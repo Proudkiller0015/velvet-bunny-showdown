@@ -786,6 +786,27 @@ class BattleAI {
 	}
 
 	/**
+	 * The sets this opponent brought in past games (`this.scouted`: base species id -> [{ moves, item, evs }]),
+	 * in foeProfile's shape. Empty when nobody scouted them.
+	 */
+	scoutedProfile(species) {
+		if (!this.scouted) return [];
+		const dex = PkmnDex.forGen(9);
+		const sheet = dex.species.get(species);
+		const key = String((sheet && sheet.exists && sheet.baseSpecies) || species).toLowerCase().replace(/[^a-z0-9]/g, '');
+		return (this.scouted[key] || []).map(set => {
+			const moves = (set.moves || []).map(n => dex.moves.get(n)).filter(m => m && m.exists);
+			const attacks = moves.filter(m => m.category !== 'Status');
+			const phys = attacks.filter(m => m.category === 'Physical').length, spec = attacks.length - phys;
+			return {
+				ids: moves.map(m => m.id), attacks: attacks.map(m => m.name),
+				item: String(set.item || '').toLowerCase().replace(/[^a-z0-9]/g, ''),
+				evs: set.evs || {}, side: phys === spec ? null : phys > spec ? 'Physical' : 'Special',
+			};
+		});
+	}
+
+	/**
 	 * The foe as its built sets say it probably is, narrowed by what it has shown:
 	 * only the sets that carry every move it has used (all of them if none do),
 	 * its attacking side, the bulk those sets average, its likely unseen attacks,
@@ -802,7 +823,9 @@ class BattleAI {
 		this._guess = this._guess || new Map();
 		if (this._guess.has(key)) return this._guess.get(key);
 		if (this._guess.size > 400) this._guess.clear();
-		const all = this.foeProfile(species);
+		const scouted = this.scoutedProfile(species);
+		// Sets this player really brought before (the clankers' scouting) count double, ahead of the built ones.
+		const all = scouted.length ? [...scouted, ...scouted, ...this.foeProfile(species)] : this.foeProfile(species);
 		let sets = all.filter(s => seen.every(m => s.ids.includes(m)));
 		if (!sets.length) sets = all;
 		const dex = PkmnDex.forGen(9);
@@ -908,12 +931,49 @@ class BattleAI {
 	 */
 	foeAttacks(gen, foe, hidden = true) {
 		const seen = foe && foe.moves ? [...foe.moves] : [];
-		const custom = hidden ? this.hiddenAttacks(gen, foe) : [];
+		const custom = hidden ? [...this.hiddenAttacks(gen, foe), ...(this.cfg.fearCoverage ? this.fearedCoverage(foe) : [])] : [];
 		if (this.modelsFoes() && seen.length < 4) {
 			const all = [...new Set([...seen, ...custom, ...this.foeGuess(foe).attacks])];
 			return all.length ? all : null;
 		}
 		return seen.length ? [...seen, ...custom] : null;
+	}
+
+	/**
+	 * The clankers' paranoia (owner, 27 Nov 2026: "expect obscure coverage that hit x4"): every type of
+	 * attack this foe can learn that hits one of our remaining Pokemon 4x, as its strongest such move.
+	 * Counted as a move it may have until its four moves are all seen.
+	 */
+	fearedCoverage(foe) {
+		const seen = foe && foe.moves ? [...foe.moves] : [];
+		if (seen.length >= 4 || !this._myTypes || !this._myTypes.length) return [];
+		const species = String((foe && (foe.transformed || foe.species)) || '').split(',')[0];
+		const key = `${species}|${this._myTypes.map(t => t.join('/')).join(',')}`;
+		this._fear = this._fear || new Map();
+		if (!this._fear.has(key)) {
+			let found = [];
+			try {
+				const dex = require('./rp-dex')();
+				const RS = require('./role-sets');
+				const sheet = dex.species.get(species);
+				if (sheet && sheet.exists) {
+					const physical = sheet.baseStats.atk >= sheet.baseStats.spa;
+					const byType = new Map();
+					for (const id of RS.learnable(dex, sheet)) {
+						const m = dex.moves.get(id);
+						if (!m.exists || m.category === 'Status' || !m.basePower || m.basePower < 60 || m.isZ || m.isMax) continue;
+						if (!this._myTypes.some(types => dex.getImmunity(m.type, types) && dex.getEffectiveness(m.type, types) >= 2)) continue;
+						const value = m.basePower * (m.category === (physical ? 'Physical' : 'Special') ? 1 : 0.75) * ((m.accuracy === true ? 100 : m.accuracy) / 100);
+						const best = byType.get(m.type);
+						if (!best || value > best.value) byType.set(m.type, { name: m.name, value });
+					}
+					found = [...byType.values()].map(b => b.name);
+				}
+			} catch (e) { found = []; }
+			if (this._fear.size > 300) this._fear.clear();
+			this._fear.set(key, found);
+		}
+		return this._fear.get(key).filter(n => !seen.includes(n));
 	}
 
 	/**
@@ -2602,6 +2662,11 @@ class BattleAI {
 		if (request.wait) return null;
 		// One decision's cache (see memo()); closed again whatever happens.
 		this._memo = new Map();
+		if (this.cfg.fearCoverage && request.side && request.side.pokemon) {
+			const dex = PkmnDex.forGen(9);
+			this._myTypes = request.side.pokemon.filter(p => !/fnt/.test(p.condition || ''))
+				.map(p => { const sp = dex.species.get(String(p.details || '').split(',')[0]); return sp && sp.exists ? sp.types : null; }).filter(Boolean);
+		}
 		try {
 			if (request.teamPreview) return this.teamOrder(request, state);
 			if (request.forceSwitch) return this.forceSwitch(request, state);
