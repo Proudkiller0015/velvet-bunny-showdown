@@ -141,6 +141,26 @@ class Clanker extends ShowdownBot {
 	// No lobby panel: this is not the house bot.
 	publishLobbyPanel() {}
 
+	/*
+	 * A restart can leave the old connection holding the name for a while, and the server refuses an
+	 * unregistered name that is in use (|nametaken|): so any connection still unnamed after 30 s, or
+	 * refused, starts over, until the old one is gone.
+	 */
+	connect() {
+		this.named = false;
+		super.connect();
+		const ws = this.ws;
+		ws.on('open', () => setTimeout(() => {
+			if (!this.named && this.ws === ws && ws.readyState === 1) { this.log('still not logged in after 30 s, reconnecting'); ws.close(); }
+		}, 30000));
+	}
+
+	onLine(roomid, parts, raw) {
+		if (parts[0] === 'updateuser' && parts[2] === '1') this.named = true;
+		if (parts[0] === 'nametaken') this.log('name refused:', (parts[2] || '').slice(0, 120));
+		return super.onLine(roomid, parts, raw);
+	}
+
 	/** Over the public socket a name needs a login-server token (unregistered names: api/getassertion). */
 	login(challstr1, challstr2) {
 		const challstr = `${challstr1}|${challstr2}`;
