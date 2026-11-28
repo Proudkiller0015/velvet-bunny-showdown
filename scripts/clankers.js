@@ -208,6 +208,20 @@ class Clanker extends ShowdownBot {
 		if (kind === 'win' || kind === 'tie') this.finish(roomid, kind === 'win' ? parts[1] : null);
 	}
 
+	/** Challenges another seat (the clankers' own game against each other: neither would ever ask first). */
+	challenge(target) {
+		const d = league();
+		const coach = coachOf(d, target);
+		if (coach && state().played[playedKey(this.name, d, coach)]) return this.log(`already played ${target}`);
+		const theirs = coach ? roster(d, coach.id) : [];
+		const team = prepTeam(roster(d, this.spec.coach), theirs);
+		if (!team) return this.log('no legal team from my roster');
+		this.pending.set(toID(target), { userid: toID(target), name: target, coach, scouted: scoutSets(target), theirs });
+		this.log(`challenging ${target} - bringing ${team.map(t => t.species).join(', ')}`);
+		this.send(`|/utm ${Teams.pack(team)}`);
+		this.send(`|/challenge ${target}, ${FORMAT}`);
+	}
+
 	analysePreview(roomid) {
 		const battle = this.battles.get(roomid);
 		if (!battle) return;
@@ -266,5 +280,18 @@ function postReplay(botName, info, url, winner) {
 module.exports = { prepTeam, readPreview, scoutSets, roster, league };
 
 if (require.main === module) {
-	for (const spec of CLANKERS) new Clanker(spec).connect();
+	const bots = CLANKERS.map(spec => new Clanker(spec));
+	for (const bot of bots) bot.connect();
+	// rp-bot/data/clanker-challenge.json { from, to } makes one clanker challenge the other once both are online.
+	const TRIGGER = path.join(RP, 'data', 'clanker-challenge.json');
+	setInterval(() => {
+		const job = readJSON(TRIGGER, null);
+		if (!job) return;
+		const from = bots.find(b => toID(b.name) === toID(job.from));
+		const to = bots.find(b => toID(b.name) === toID(job.to));
+		if (!from || !to) { fs.renameSync(TRIGGER, TRIGGER + '.bad'); return; }
+		if (!from.ready || !to.ready) return;
+		fs.unlinkSync(TRIGGER);
+		try { from.challenge(to.name); } catch (e) { from.log('challenge failed:', e.message); }
+	}, 5000);
 }
