@@ -145,10 +145,10 @@ class Clanker extends ShowdownBot {
 	login(challstr1, challstr2) {
 		const challstr = `${challstr1}|${challstr2}`;
 		const body = new URLSearchParams({ act: 'getassertion', userid: toID(this.name), challstr });
-		fetch('https://play.pokemonshowdown.com/api/getassertion', { method: 'POST', body })
+		fetch('https://play.pokemonshowdown.com/api/getassertion', { method: 'POST', body, signal: AbortSignal.timeout(15000) })
 			.then(r => r.text())
 			.then(token => this.send(`|/trn ${this.name},0,${token.trim()}`))
-			.catch(e => { this.log('assertion failed:', e.message); this.send(`|/trn ${this.name},0,`); });
+			.catch(e => { this.log('assertion failed, reconnecting:', e.message); if (this.ws) this.ws.close(); });
 	}
 
 	async acceptChallenge(user, formatId) {
