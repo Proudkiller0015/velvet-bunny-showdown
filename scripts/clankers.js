@@ -239,7 +239,9 @@ class Clanker extends ShowdownBot {
 		if (!info || info.done) return;
 		info.done = true;
 		this.send(`${roomid}|/savereplay`);
-		const id = roomid.replace(/^battle-/, '');
+		// (a hidden battle's room carries a password after its number - battle-gen9rpdraft-4-<password> - and the
+		// replay doesn't, so only format and number are matched)
+		const id = (/^battle-(\w+-\d+)/.exec(roomid) || [, roomid.replace(/^battle-/, '')])[1];
 		const record = url => {
 			if (info.coach) {
 				const s = state();
@@ -258,7 +260,7 @@ class Clanker extends ShowdownBot {
 	onData(data) {
 		if (this.replayWaiters && this.replayWaiters.size) {
 			for (const [id, done] of this.replayWaiters) {
-				const m = new RegExp(`(${id}-[a-z0-9]+)`).exec(data);
+				const m = new RegExp(`replay/(${id}-[a-z0-9]+)`).exec(data);
 				if (m) { this.replayWaiters.delete(id); done(m[1]); }
 			}
 		}
