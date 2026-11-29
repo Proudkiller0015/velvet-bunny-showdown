@@ -1,0 +1,12 @@
+{
+	"id": "gen6battlespotsingles-33-tp7qip",
+	"format": "[Gen 6] Battle Spot Singles",
+	"players": [
+		"Bunny Normal",
+		"Piscean Pianist"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆Piscean Pianist\n|t:|1795938285\n|gametype|singles\n|badge|p1|bronze|gen6battlespotsingles|3-3\n|badge|p2|silver|gen6battlespotsingles|2-2\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|Piscean Pianist|akari|1233\n|gen|6\n|tier|[Gen 6] Battle Spot Singles\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|Item Clause: Limit 1 of each item\n|clearpoke\n|poke|p1|Garchomp, L50, F|item\n|poke|p1|Heatran, L50, F|item\n|poke|p1|Dragonite, L50, M|item\n|poke|p1|Porygon2, L50|item\n|poke|p1|Gengar, L50, F|item\n|poke|p1|Blaziken, L50, M|item\n|poke|p2|Lucario, L50, F|item\n|poke|p2|Dragonite, L50, M|item\n|poke|p2|Pikachu, L50, M|item\n|teampreview|3\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1795938291\n|teamsize|p1|3\n|teamsize|p2|3\n|start\n|switch|p1a: Dragonite|Dragonite, L50, M|48/48\n|switch|p2a: Lucario|Lucario, L50, F|48/48\n|turn|1\n|\n|t:|1795938295\n|switch|p2a: Dragonite|Dragonite, L50, M|48/48\n|move|p1a: Dragonite|Earthquake|p2a: Dragonite\n|-immune|p2a: Dragonite\n|\n|upkeep\n|turn|2\n|\n|t:|1795938300\n|move|p2a: Dragonite|Dragon Dance|p2a: Dragonite\n|-boost|p2a: Dragonite|atk|1\n|-boost|p2a: Dragonite|spe|1\n|move|p1a: Dragonite|Earthquake|p2a: Dragonite\n|-immune|p2a: Dragonite\n|\n|upkeep\n|turn|3\n|\n|t:|1795938305\n|move|p2a: Dragonite|Dragon Dance|p2a: Dragonite\n|-boost|p2a: Dragonite|atk|1\n|-boost|p2a: Dragonite|spe|1\n|move|p1a: Dragonite|Earthquake|p2a: Dragonite\n|-immune|p2a: Dragonite\n|\n|upkeep\n|turn|4\n|\n|t:|1795938311\n|switch|p1a: Gengar|Gengar, L50, F|48/48\n|move|p2a: Dragonite|Dragon Dance|p2a: Dragonite\n|-boost|p2a: Dragonite|atk|1\n|-boost|p2a: Dragonite|spe|1\n|\n|upkeep\n|turn|5\n|\n|t:|1795938319\n|detailschange|p1a: Gengar|Gengar-Mega, L50, F\n|-mega|p1a: Gengar|Gengar|Gengarite\n|move|p2a: Dragonite|Dragon Claw|p1a: Gengar\n|-damage|p1a: Gengar|0 fnt\n|faint|p1a: Gengar\n|detailschange|p1: Gengar|Gengar, L50, F|[silent]\n|\n|upkeep\n|\n|t:|1795938319\n|switch|p1a: Dragonite|Dragonite, L50, M|48/48\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1795938323
+}
