@@ -1,0 +1,12 @@
+{
+	"id": "gen6battlespotsingles-32-tp7qip",
+	"format": "[Gen 6] Battle Spot Singles",
+	"players": [
+		"Piscean Pianist",
+		"Bunny Normal"
+	],
+	"rating": null,
+	"log": "|j|☆Piscean Pianist\n|j|☆Bunny Normal\n|t:|1795938006\n|gametype|singles\n|badge|p1|silver|gen6battlespotsingles|2-2\n|badge|p2|bronze|gen6battlespotsingles|3-3\n|player|p1|Piscean Pianist|akari|1217\n|player|p2|Bunny Normal|bunny.png|1211\n|gen|6\n|tier|[Gen 6] Battle Spot Singles\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|Item Clause: Limit 1 of each item\n|clearpoke\n|poke|p1|Lucario, L50, F|item\n|poke|p1|Dragonite, L50, M|item\n|poke|p1|Milotic, L50, M|item\n|poke|p2|Thundurus, L50, M|item\n|poke|p2|Garchomp, L50, F|item\n|poke|p2|Azumarill, L50, M|item\n|poke|p2|Cresselia, L50, F|item\n|poke|p2|Tyranitar, L50, F|item\n|poke|p2|Ditto, L50|item\n|teampreview|3\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1795938015\n|teamsize|p1|3\n|teamsize|p2|3\n|start\n|switch|p1a: Lucario|Lucario, L50, F|48/48\n|switch|p2a: Azumarill|Azumarill, L50, M|48/48\n|turn|1\n|\n|t:|1795938025\n|switch|p1a: Milotic|Milotic, L50, M|48/48\n|move|p2a: Azumarill|Superpower|p1a: Milotic\n|-damage|p1a: Milotic|10/48\n|-unboost|p2a: Azumarill|atk|1\n|-unboost|p2a: Azumarill|def|1\n|\n|upkeep\n|turn|2\n|\n|t:|1795938034\n|move|p1a: Milotic|Recover|p1a: Milotic\n|-heal|p1a: Milotic|34/48\n|move|p2a: Azumarill|Superpower|p1a: Milotic\n|-damage|p1a: Milotic|8/48\n|-unboost|p2a: Azumarill|atk|1\n|-unboost|p2a: Azumarill|def|1\n|\n|upkeep\n|turn|3\n|\n|t:|1795938046\n|move|p1a: Milotic|Recover|p1a: Milotic\n|-heal|p1a: Milotic|32/48\n|move|p2a: Azumarill|Superpower|p1a: Milotic\n|-damage|p1a: Milotic|14/48\n|-unboost|p2a: Azumarill|atk|1\n|-unboost|p2a: Azumarill|def|1\n|\n|upkeep\n|turn|4\n|\n|t:|1795938054\n|move|p1a: Milotic|Recover|p1a: Milotic\n|-heal|p1a: Milotic|38/48\n|move|p2a: Azumarill|Superpower|p1a: Milotic\n|-damage|p1a: Milotic|25/48\n|-unboost|p2a: Azumarill|atk|1\n|-unboost|p2a: Azumarill|def|1\n|\n|upkeep\n|turn|5\n|\n|t:|1795938059\n|switch|p2a: Garchomp|Garchomp, L50, F|48/48\n|move|p1a: Milotic|Recover|p1a: Milotic\n|-heal|p1a: Milotic|48/48\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1795938063
+}
