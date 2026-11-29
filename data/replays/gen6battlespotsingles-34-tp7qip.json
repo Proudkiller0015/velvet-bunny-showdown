@@ -1,0 +1,12 @@
+{
+	"id": "gen6battlespotsingles-34-tp7qip",
+	"format": "[Gen 6] Battle Spot Singles",
+	"players": [
+		"Bunny Normal",
+		"Piscean Pianist"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆Piscean Pianist\n|t:|1795938354\n|gametype|singles\n|badge|p1|bronze|gen6battlespotsingles|3-3\n|badge|p2|silver|gen6battlespotsingles|2-2\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|Piscean Pianist|akari|1248\n|gen|6\n|tier|[Gen 6] Battle Spot Singles\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|Item Clause: Limit 1 of each item\n|clearpoke\n|poke|p1|Aegislash, L50, F|item\n|poke|p1|Cresselia, L50, F|item\n|poke|p1|Azumarill, L50, M|item\n|poke|p1|Sylveon, L50, F|item\n|poke|p1|Garchomp, L50, M|item\n|poke|p1|Dragonite, L50, M|item\n|poke|p2|Lucario, L50, M|item\n|poke|p2|Dragonite, L50, M|item\n|poke|p2|Pikachu, L50, M|item\n|teampreview|3\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1795938359\n|teamsize|p1|3\n|teamsize|p2|3\n|start\n|switch|p1a: Dragonite|Dragonite, L50, M|48/48\n|switch|p2a: Dragonite|Dragonite, L50, M|48/48\n|turn|1\n|\n|t:|1795938362\n|move|p2a: Dragonite|Dragon Dance|p2a: Dragonite\n|-boost|p2a: Dragonite|atk|1\n|-boost|p2a: Dragonite|spe|1\n|move|p1a: Dragonite|Outrage|p2a: Dragonite\n|-supereffective|p2a: Dragonite\n|-damage|p2a: Dragonite|9/48r\n|\n|upkeep\n|turn|2\n|\n|t:|1795938369\n|move|p2a: Dragonite|Dragon Claw|p1a: Dragonite\n|-supereffective|p1a: Dragonite\n|-damage|p1a: Dragonite|8/48\n|-damage|p2a: Dragonite|1/48|[from] item: Rocky Helmet|[of] p1a: Dragonite\n|move|p1a: Dragonite|Outrage|p2a: Dragonite|[from] lockedmove\n|-supereffective|p2a: Dragonite\n|-damage|p2a: Dragonite|0 fnt\n|faint|p2a: Dragonite\n|-start|p1a: Dragonite|confusion|[fatigue]\n|\n|upkeep\n|\n|t:|1795938379\n|switch|p2a: Pikachu|Pikachu, L50, M|48/48\n|turn|3\n|\n|t:|1795938383\n|move|p2a: Pikachu|Fake Out|p1a: Dragonite\n|-damage|p1a: Dragonite|2/48\n|-damage|p2a: Pikachu|40/48|[from] item: Rocky Helmet|[of] p1a: Dragonite\n|cant|p1a: Dragonite|flinch\n|\n|upkeep\n|turn|4\n|\n|t:|1795938393\n|move|p2a: Pikachu|Thunderbolt|p1a: Dragonite\n|-crit|p1a: Dragonite\n|-damage|p1a: Dragonite|0 fnt\n|faint|p1a: Dragonite\n|\n|upkeep\n|\n|t:|1795938393\n|switch|p1a: Garchomp|Garchomp, L50, M|48/48\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1795938403
+}
