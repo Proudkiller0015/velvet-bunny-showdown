@@ -1,0 +1,12 @@
+{
+	"id": "gen9monotype-53-tp9zdi",
+	"format": "[Gen 9] Monotype",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796057298\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1000\n|player|p2|Guvila|miku-fairy|1000\n|gen|9\n|tier|[Gen 9] Monotype\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Same Type Clause: Pokémon in a team must share a type\n|rule|Terastal Clause: You cannot Terastallize\n|clearpoke\n|poke|p1|Ting-Lu|\n|poke|p1|Meowscarada, M|\n|poke|p1|Grimmsnarl, M|\n|poke|p1|Sableye, F|\n|poke|p1|Samurott-Hisui, M|\n|poke|p1|Muk-Alola, M|\n|poke|p2|Klefki, F|\n|poke|p2|Ribombee, F|\n|poke|p2|Azumarill, M|\n|poke|p2|Mimikyu, F|\n|poke|p2|Hatterene, F|\n|poke|p2|Primarina, F|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796057376\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Meowscarada|Meowscarada, M|100/100\n|switch|p2a: Klefki|Klefki, F|100/100\n|turn|1\n|\n|t:|1796057385\n|move|p2a: Klefki|Spikes|p1a: Meowscarada\n|-sidestart|p1: Bunny Easy|Spikes\n|move|p1a: Meowscarada|Knock Off|p2a: Klefki\n|-start|p1a: Meowscarada|typechange|Dark|[from] ability: Protean\n|-resisted|p2a: Klefki\n|-damage|p2a: Klefki|83/100\n|-enditem|p2a: Klefki|Light Clay|[from] move: Knock Off|[of] p1a: Meowscarada\n|\n|upkeep\n|turn|2\n|\n|t:|1796057393\n|move|p2a: Klefki|Light Screen|p2a: Klefki\n|-sidestart|p2: Guvila|move: Light Screen\n|move|p1a: Meowscarada|Knock Off|p2a: Klefki\n|-resisted|p2a: Klefki\n|-damage|p2a: Klefki|72/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796057398\n|move|p2a: Klefki|Reflect|p2a: Klefki\n|-sidestart|p2: Guvila|Reflect\n|move|p1a: Meowscarada|Knock Off|p2a: Klefki\n|-resisted|p2a: Klefki\n|-damage|p2a: Klefki|65/100\n|\n|upkeep\n|turn|4\n|\n|t:|1796057404\n|switch|p2a: Ribombee|Ribombee, F|100/100\n|move|p1a: Meowscarada|Knock Off|p2a: Ribombee\n|-resisted|p2a: Ribombee\n|-damage|p2a: Ribombee|77/100\n|-enditem|p2a: Ribombee|Focus Sash|[from] move: Knock Off|[of] p1a: Meowscarada\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796057413
+}
