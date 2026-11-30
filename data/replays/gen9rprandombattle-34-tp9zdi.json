@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-34-tp9zdi",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796043927\n|gametype|singles\n|badge|p2|bronze|gen9rprandombattle|3-3\n|player|p1|Bunny Easy|bunny.png|1267\n|player|p2|Guvila|red-masters|1326\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796043927\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Chandelure|Chandelure, L83, F|100/100\n|switch|p2a: Dugtrio|Dugtrio, L84, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796043936\n|-terastallize|p1a: Chandelure|Grass\n|move|p2a: Dugtrio|Swords Dance|p2a: Dugtrio\n|-boost|p2a: Dugtrio|atk|2\n|move|p1a: Chandelure|Fire Blast|p2a: Dugtrio\n|-damage|p2a: Dugtrio|5/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796043945\n|move|p2a: Dugtrio|Sucker Punch|p1a: Chandelure\n|-damage|p1a: Chandelure|59/100\n|move|p1a: Chandelure|Fire Blast|p2a: Dugtrio\n|-damage|p2a: Dugtrio|0 fnt\n|faint|p2a: Dugtrio\n|\n|upkeep\n|\n|t:|1796043956\n|switch|p2a: Latios|Latios, L78, M|100/100\n|turn|3\n|\n|t:|1796043960\n|move|p2a: Latios|Luster Purge|p1a: Chandelure\n|-damage|p1a: Chandelure|0 fnt\n|faint|p1a: Chandelure\n|\n|upkeep\n|\n|t:|1796043960\n|switch|p1a: Golduck|Golduck, L90, F|100/100\n|-ability|p1a: Golduck|Cloud Nine\n|turn|4\n|\n|t:|1796043974\n|switch|p2a: Dachsbun|Dachsbun, L92, F|100/100\n|move|p1a: Golduck|Undertow|p2a: Dachsbun\n|-damage|p2a: Dachsbun|60/100\n|-unboost|p2a: Dachsbun|spe|1\n|\n|-heal|p2a: Dachsbun|66/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1796043983\n|move|p1a: Golduck|Undertow|p2a: Dachsbun\n|-damage|p2a: Dachsbun|25/100\n|move|p2a: Dachsbun|Yawn|p1a: Golduck\n|-start|p1a: Golduck|move: Yawn|[of] p2a: Dachsbun\n|\n|-heal|p2a: Dachsbun|30/100|[from] item: Leftovers\n|upkeep\n|turn|6\n|\n|t:|1796043992\n|move|p1a: Golduck|Undertow|p2a: Dachsbun\n|-damage|p2a: Dachsbun|0 fnt\n|faint|p2a: Dachsbun\n|\n|-end|p1a: Golduck|move: Yawn|[silent]\n|-status|p1a: Golduck|slp\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1796043993
+}
