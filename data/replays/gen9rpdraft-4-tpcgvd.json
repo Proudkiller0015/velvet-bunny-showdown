@@ -1,0 +1,12 @@
+{
+	"id": "gen9rpdraft-4-tpcgvd",
+	"format": "[Gen 9] RP Draft",
+	"players": [
+		"CJL CoverageGoblin",
+		"CJL FatStacks"
+	],
+	"rating": null,
+	"log": "|j|☆CJL CoverageGoblin\n|j|☆CJL FatStacks\n|t:|1796100428\n|gametype|singles\n|player|p1|CJL CoverageGoblin|101|\n|player|p2|CJL FatStacks|170|\n|gen|9\n|tier|[Gen 9] RP Draft\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|rule|Z-Move Clause: Z-Moves are banned\n|clearpoke\n|poke|p1|Moltres-Galar|\n|poke|p1|Greninja-*|\n|poke|p1|Dusknoir|\n|poke|p1|Iron Treads|\n|poke|p1|Iron Valiant|\n|poke|p1|Zeraora|\n|poke|p2|Palossand|\n|poke|p2|Melmetal|\n|poke|p2|Audino|\n|poke|p2|Dragonite|\n|poke|p2|Pyukumuku|\n|poke|p2|Porygon2|\n|teampreview\n|c|☆CJL FatStacks|🤖 Clank John League. No johns.\n|c|☆CJL CoverageGoblin|🤖 Clank John League. No johns.\n|\n|t:|1796100428\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Greninja|Greninja|100/100\n|switch|p2a: Melmetal|Melmetal|100/100\n|turn|1\n|\n|t:|1796100430\n|switch|p1a: Moltres|Moltres-Galar|100/100\n|move|p2a: Melmetal|Superpower|p1a: Moltres\n|-damage|p1a: Moltres|51/100\n|-unboost|p2a: Melmetal|atk|1\n|-unboost|p2a: Melmetal|def|1\n|\n|upkeep\n|turn|2\n|\n|t:|1796100432\n|switch|p1a: Iron Treads|Iron Treads|100/100\n|switch|p2a: Dragonite|Dragonite|100/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796100434\n|move|p2a: Dragonite|Dragon Dance|p2a: Dragonite\n|-boost|p2a: Dragonite|atk|1\n|-boost|p2a: Dragonite|spe|1\n|move|p1a: Iron Treads|Stealth Rock|p2a: Dragonite\n|-sidestart|p2: CJL FatStacks|move: Stealth Rock\n|\n|upkeep\n|turn|4\n|\n|t:|1796100436\n|move|p2a: Dragonite|Dragon Dance|p2a: Dragonite\n|-boost|p2a: Dragonite|atk|1\n|-boost|p2a: Dragonite|spe|1\n|move|p1a: Iron Treads|Iron Head|p2a: Dragonite\n|-damage|p2a: Dragonite|83/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796100437
+}
