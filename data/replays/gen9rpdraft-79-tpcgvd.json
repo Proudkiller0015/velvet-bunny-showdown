@@ -1,0 +1,12 @@
+{
+	"id": "gen9rpdraft-79-tpcgvd",
+	"format": "[Gen 9] RP Draft",
+	"players": [
+		"CJL CanonEvent",
+		"CJL Boomba"
+	],
+	"rating": null,
+	"log": "|j|☆CJL CanonEvent\n|j|☆CJL Boomba\n|t:|1796162908\n|gametype|singles\n|player|p1|CJL CanonEvent|102|\n|player|p2|CJL Boomba|2|\n|gen|9\n|tier|[Gen 9] RP Draft\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|rule|Z-Move Clause: Z-Moves are banned\n|clearpoke\n|poke|p1|Granbull|\n|poke|p1|Aegislash|\n|poke|p1|Great Tusk|\n|poke|p1|Zoroark|\n|poke|p1|Zeraora|\n|poke|p1|Walking Wake|\n|poke|p2|Urshifu-*|\n|poke|p2|Garchomp|\n|poke|p2|Muk-Alola|\n|poke|p2|Torterra|\n|poke|p2|Blacephalon|\n|poke|p2|Celesteela|\n|teampreview\n|c|☆CJL CanonEvent|🤖 Clank John League. No johns.\n|c|☆CJL Boomba|🤖 Clank John League. No johns.\n|\n|t:|1796163236\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Walking Wake|Walking Wake|100/100\n|switch|p2a: Celesteela|Celesteela|100/100\n|turn|1\n|\n|t:|1796163249\n|switch|p2a: Muk|Muk-Alola|100/100\n|move|p1a: Walking Wake|Hydro Pump|p2a: Muk\n|-damage|p2a: Muk|54/100\n|\n|upkeep\n|turn|2\n|j|&SlimeQueenSamantha\n|\n|t:|1796163262\n|-end|p1a: Walking Wake|Protosynthesis|[silent]\n|switch|p1a: Great Tusk|Great Tusk|100/100\n|move|p2a: Muk|Knock Off|p1a: Great Tusk\n|-resisted|p1a: Great Tusk\n|-damage|p1a: Great Tusk|89/100\n|-enditem|p1a: Great Tusk|Leftovers|[from] move: Knock Off|[of] p2a: Muk\n|\n|upkeep\n|turn|3\n|\n|t:|1796163275\n|switch|p2a: Garchomp|Garchomp|100/100\n|move|p1a: Great Tusk|Stealth Rock|p2a: Garchomp\n|-sidestart|p2: CJL Boomba|move: Stealth Rock\n|\n|upkeep\n|turn|4\n|\n|t:|1796163288\n|move|p2a: Garchomp|Stealth Rock|p1a: Great Tusk\n|-sidestart|p1: CJL CanonEvent|move: Stealth Rock\n|move|p1a: Great Tusk|Close Combat|p2a: Garchomp\n|-damage|p2a: Garchomp|50/100\n|-unboost|p1a: Great Tusk|def|1\n|-unboost|p1a: Great Tusk|spd|1\n|-damage|p1a: Great Tusk|77/100|[from] ability: Rough Skin|[of] p2a: Garchomp\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796163299
+}
