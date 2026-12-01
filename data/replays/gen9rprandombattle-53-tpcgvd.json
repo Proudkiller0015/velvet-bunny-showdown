@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-53-tpcgvd",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796147297\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1185\n|player|p2|Guvila|alec-anime|1425\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796147297\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Flygon|Flygon, L82, M|100/100\n|switch|p2a: Appletun|Appletun, L92, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796147306\n|move|p1a: Flygon|Outrage|p2a: Appletun\n|-supereffective|p2a: Appletun\n|-damage|p2a: Appletun|25/100\n|move|p2a: Appletun|Draco Meteor|p1a: Flygon\n|-supereffective|p1a: Flygon\n|-damage|p1a: Flygon|0 fnt\n|-unboost|p2a: Appletun|spa|2\n|faint|p1a: Flygon\n|\n|-heal|p2a: Appletun|32/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1796147307\n|switch|p1a: Staraptor|Staraptor, L79, M|100/100\n|turn|2\n|\n|t:|1796147320\n|move|p1a: Staraptor|Double-Edge|p2a: Appletun\n|-damage|p2a: Appletun|0 fnt\n|faint|p2a: Appletun\n|-damage|p1a: Staraptor|87/100|[from] Recoil\n|\n|upkeep\n|\n|t:|1796147327\n|switch|p2a: Cryogonal|Cryogonal, L89|100/100\n|turn|3\n|\n|t:|1796147332\n|move|p2a: Cryogonal|Freeze-Dry|p1a: Staraptor\n|-supereffective|p1a: Staraptor\n|-damage|p1a: Staraptor|0 fnt\n|faint|p1a: Staraptor\n|\n|upkeep\n|\n|t:|1796147332\n|switch|p1a: Basculin|Basculin-Blue-Striped, L86, F|100/100\n|turn|4\n|\n|t:|1796147339\n|-terastallize|p1a: Basculin|Water\n|move|p2a: Cryogonal|Freeze-Dry|p1a: Basculin\n|-supereffective|p1a: Basculin\n|-damage|p1a: Basculin|15/100\n|move|p1a: Basculin|Wave Crash|p2a: Cryogonal\n|-damage|p2a: Cryogonal|0 fnt\n|faint|p2a: Cryogonal\n|-damage|p1a: Basculin|0 fnt|[from] Recoil\n|faint|p1a: Basculin\n|\n|upkeep\n|\n|t:|1796147350\n|switch|p2a: Masquerain|Masquerain, L87, M|100/100\n|switch|p1a: Electrode|Electrode, L92|100/100\n|-ability|p2a: Masquerain|Intimidate|boost\n|-unboost|p1a: Electrode|atk|1\n|turn|5\n|\n|t:|1796147356\n|move|p1a: Electrode|Taunt|p2a: Masquerain\n|-start|p2a: Masquerain|move: Taunt\n|cant|p2a: Masquerain|move: Taunt|Quiver Dance\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796147359
+}
