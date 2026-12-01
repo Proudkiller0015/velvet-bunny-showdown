@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-39-tpcgvd",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796144560\n|gametype|singles\n|badge|p2|silver|gen9rprandombattle|2-2\n|player|p1|Bunny Easy|bunny.png|1248\n|player|p2|Guvila|alec-anime|1340\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796144560\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Camerupt|Camerupt, L91, F|100/100\n|switch|p2a: Blaziken|Blaziken, L76, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796144603\n|switch|p2a: Dudunsparce|Dudunsparce-Three-Segment, L83, F|100/100\n|move|p1a: Camerupt|Overheat|p2a: Dudunsparce\n|-damage|p2a: Dudunsparce|44/100\n|-unboost|p1a: Camerupt|spa|2\n|\n|-heal|p2a: Dudunsparce|50/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796144613\n|move|p2a: Dudunsparce|Earthquake|p1a: Camerupt\n|-supereffective|p1a: Camerupt\n|-damage|p1a: Camerupt|55/100\n|move|p1a: Camerupt|Overheat|p2a: Dudunsparce\n|-damage|p2a: Dudunsparce|24/100\n|-unboost|p1a: Camerupt|spa|2\n|\n|-heal|p2a: Dudunsparce|30/100|[from] item: Leftovers\n|-heal|p1a: Camerupt|62/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796144622\n|-terastallize|p1a: Camerupt|Water\n|move|p2a: Dudunsparce|Earthquake|p1a: Camerupt\n|-damage|p1a: Camerupt|32/100\n|move|p1a: Camerupt|Overheat|p2a: Dudunsparce|[miss]\n|-miss|p1a: Camerupt|p2a: Dudunsparce\n|\n|-heal|p2a: Dudunsparce|36/100|[from] item: Leftovers\n|-heal|p1a: Camerupt|38/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796144632\n|move|p2a: Dudunsparce|Earthquake|p1a: Camerupt\n|-damage|p1a: Camerupt|11/100\n|move|p1a: Camerupt|Overheat|p2a: Dudunsparce\n|-damage|p2a: Dudunsparce|19/100\n|-unboost|p1a: Camerupt|spa|2\n|\n|-heal|p2a: Dudunsparce|25/100|[from] item: Leftovers\n|-heal|p1a: Camerupt|17/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796144639
+}
