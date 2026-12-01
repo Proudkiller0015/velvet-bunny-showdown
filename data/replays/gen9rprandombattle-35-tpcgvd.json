@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-35-tpcgvd",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796143403\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1227\n|player|p2|Guvila|alec-anime|1370\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796143404\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dipplin|Dipplin, L88, M|100/100\n|switch|p2a: Meganium|Meganium, L90, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796143413\n|move|p2a: Meganium|Knock Off|p1a: Dipplin\n|-damage|p1a: Dipplin|88/100\n|-activate|p1a: Dipplin|ability: Sticky Hold\n|move|p1a: Dipplin|Giga Drain|p2a: Meganium\n|-resisted|p2a: Meganium\n|-crit|p2a: Meganium\n|-damage|p2a: Meganium|80/100\n|-heal|p1a: Dipplin|98/100|[from] drain|[of] p2a: Meganium\n|\n|-heal|p2a: Meganium|87/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796143428\n|switch|p2a: Iron Jugulis|Iron Jugulis, L77|100/100\n|move|p1a: Dipplin|Dragon Pulse|p2a: Iron Jugulis\n|-crit|p2a: Iron Jugulis\n|-damage|p2a: Iron Jugulis|24/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796143435\n|move|p2a: Iron Jugulis|Hurricane|p1a: Dipplin|[miss]\n|-miss|p2a: Iron Jugulis|p1a: Dipplin\n|move|p1a: Dipplin|Giga Drain|p2a: Iron Jugulis\n|-resisted|p2a: Iron Jugulis\n|-damage|p2a: Iron Jugulis|6/100\n|-heal|p1a: Dipplin|100/100|[from] drain|[of] p2a: Iron Jugulis\n|\n|upkeep\n|turn|4\n|\n|t:|1796143443\n|move|p2a: Iron Jugulis|Hurricane|p1a: Dipplin\n|-supereffective|p1a: Dipplin\n|-damage|p1a: Dipplin|24/100\n|-start|p1a: Dipplin|confusion\n|-activate|p1a: Dipplin|confusion\n|move|p1a: Dipplin|Dragon Tail|p2a: Iron Jugulis\n|-damage|p2a: Iron Jugulis|0 fnt\n|faint|p2a: Iron Jugulis\n|-end|p2a: Iron Jugulis|Quark Drive|[silent]\n|\n|upkeep\n|\n|t:|1796143452\n|switch|p2a: Inteleon|Inteleon, L81, F|100/100\n|turn|5\n|\n|t:|1796143456\n|move|p2a: Inteleon|Ice Beam|p1a: Dipplin\n|-supereffective|p1a: Dipplin\n|-damage|p1a: Dipplin|0 fnt\n|faint|p1a: Dipplin\n|\n|upkeep\n|\n|t:|1796143456\n|switch|p1a: Sceptile|Sceptile, L87, M|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796143459
+}
