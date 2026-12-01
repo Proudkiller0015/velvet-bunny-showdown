@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-26-tpcgvd",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796135908\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1230\n|player|p2|Guvila|alec-anime|1366\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796135908\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Palossand|Palossand, L89, M|100/100\n|switch|p2a: Espeon|Espeon, L84, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796135916\n|move|p1a: Palossand|Sludge Bomb|p2a: Espeon\n|-damage|p2a: Espeon|70/100\n|-status|p2a: Espeon|psn\n|move|p2a: Espeon|Teleport|p2a: Espeon\n|\n|t:|1796135930\n|switch|p2a: Malamar|Malamar, L82, M|100/100|[from] Teleport\n|\n|upkeep\n|turn|2\n|\n|t:|1796135937\n|move|p2a: Malamar|Carrion Feast|p1a: Palossand\n|-supereffective|p1a: Palossand\n|-damage|p1a: Palossand|60/100\n|move|p1a: Palossand|Shadow Ball|p2a: Malamar\n|-damage|p2a: Malamar|63/100\n|\n|-heal|p2a: Malamar|70/100|[from] item: Leftovers\n|-heal|p1a: Palossand|66/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796135946\n|move|p2a: Malamar|Carrion Feast|p1a: Palossand\n|-supereffective|p1a: Palossand\n|-crit|p1a: Palossand\n|-damage|p1a: Palossand|5/100\n|-heal|p2a: Malamar|100/100|[from] drain|[of] p1a: Palossand\n|move|p1a: Palossand|Sludge Bomb|p2a: Malamar\n|-damage|p2a: Malamar|68/100\n|\n|-heal|p2a: Malamar|75/100|[from] item: Leftovers\n|-heal|p1a: Palossand|11/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796135954\n|move|p2a: Malamar|Carrion Feast|p1a: Palossand\n|-supereffective|p1a: Palossand\n|-damage|p1a: Palossand|0 fnt\n|-heal|p2a: Malamar|80/100|[from] drain|[of] p1a: Palossand\n|faint|p1a: Palossand\n|\n|-heal|p2a: Malamar|86/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1796135955\n|switch|p1a: Rampardos|Rampardos, L90, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796135959
+}
