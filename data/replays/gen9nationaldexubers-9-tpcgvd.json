@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexubers-9-tpcgvd",
+	"format": "[Gen 9] National Dex Ubers",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796124276\n|gametype|singles\n|badge|p2|bronze|gen9nationaldexubers|3-3\n|player|p1|Bunny Easy|bunny.png|1235\n|player|p2|Guvila|misty-lgpe|1243\n|gen|9\n|tier|[Gen 9] National Dex Ubers\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Mega Rayquaza Clause: You cannot mega evolve Rayquaza\n|clearpoke\n|poke|p1|Alomomola, M|\n|poke|p1|Clodsire, F|\n|poke|p1|Skeledirge, M|\n|poke|p1|Umbreon, F|\n|poke|p1|Skarmory, F|\n|poke|p1|Chansey, F|\n|poke|p2|Starmie|\n|poke|p2|Gyarados, F|\n|poke|p2|Kingdra, F|\n|poke|p2|Azumarill, F|\n|poke|p2|Quagsire, F|\n|poke|p2|Toxapex, F|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796124286\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Skarmory|Skarmory, F|100/100\n|switch|p2a: Starmie|Starmie|100/100\n|turn|1\n|\n|t:|1796124296\n|move|p2a: Starmie|Hydro Pump|p1a: Skarmory\n|-crit|p1a: Skarmory\n|-ability|p1a: Skarmory|Sturdy\n|-damage|p1a: Skarmory|1/100\n|move|p1a: Skarmory|Body Press|p2a: Starmie\n|-resisted|p2a: Starmie\n|-damage|p2a: Starmie|76/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796124304\n|move|p2a: Starmie|Ice Beam|p1a: Skarmory\n|-damage|p1a: Skarmory|0 fnt\n|faint|p1a: Skarmory\n|\n|upkeep\n|\n|t:|1796124304\n|switch|p1a: Chansey|Chansey, F|100/100\n|turn|3\n|\n|t:|1796124311\n|move|p2a: Starmie|Psyshock|p1a: Chansey\n|-damage|p1a: Chansey|42/100\n|move|p1a: Chansey|Stealth Rock|p2a: Starmie\n|-sidestart|p2: Guvila|move: Stealth Rock\n|\n|upkeep\n|turn|4\n|\n|t:|1796124316\n|move|p2a: Starmie|Psyshock|p1a: Chansey\n|-damage|p1a: Chansey|0 fnt\n|faint|p1a: Chansey\n|\n|upkeep\n|\n|t:|1796124316\n|switch|p1a: Umbreon|Umbreon, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796124318
+}
