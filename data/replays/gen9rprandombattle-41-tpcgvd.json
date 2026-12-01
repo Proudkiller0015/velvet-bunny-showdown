@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-41-tpcgvd",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796145019\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1226\n|player|p2|Guvila|alec-anime|1366\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796145019\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Trevenant|Trevenant, L89, M|100/100\n|switch|p2a: Ampharos|Ampharos, L88, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796145030\n|move|p1a: Trevenant|Wood Hammer|p2a: Ampharos\n|-damage|p2a: Ampharos|32/100\n|-damage|p1a: Trevenant|77/100|[from] Recoil\n|-damage|p1a: Trevenant|67/100|[from] item: Life Orb\n|move|p2a: Ampharos|Volt Switch|p1a: Trevenant\n|-resisted|p1a: Trevenant\n|-damage|p1a: Trevenant|42/100\n|\n|t:|1796145044\n|switch|p2a: Articuno|Articuno-Galar, L84|100/100|[from] Volt Switch\n|\n|upkeep\n|turn|2\n|\n|t:|1796145051\n|move|p2a: Articuno|Hurricane|p1a: Trevenant\n|-supereffective|p1a: Trevenant\n|-damage|p1a: Trevenant|0 fnt\n|faint|p1a: Trevenant\n|\n|upkeep\n|\n|t:|1796145051\n|switch|p1a: Umbreon|Umbreon, L84, F|100/100\n|turn|3\n|\n|t:|1796145061\n|move|p2a: Articuno|Velvet Press|p1a: Umbreon\n|-supereffective|p1a: Umbreon\n|-damage|p1a: Umbreon|70/100\n|move|p1a: Umbreon|Knock Off|p2a: Articuno\n|-supereffective|p2a: Articuno\n|-damage|p2a: Articuno|48/100\n|-enditem|p2a: Articuno|Heavy-Duty Boots|[from] move: Knock Off|[of] p1a: Umbreon\n|\n|-heal|p1a: Umbreon|76/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796145069\n|move|p2a: Articuno|Velvet Press|p1a: Umbreon\n|-supereffective|p1a: Umbreon\n|-damage|p1a: Umbreon|47/100\n|move|p1a: Umbreon|Knock Off|p2a: Articuno\n|-supereffective|p2a: Articuno\n|-damage|p2a: Articuno|14/100\n|\n|-heal|p1a: Umbreon|53/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1796145077\n|move|p2a: Articuno|Velvet Press|p1a: Umbreon\n|-supereffective|p1a: Umbreon\n|-damage|p1a: Umbreon|27/100\n|move|p1a: Umbreon|Knock Off|p2a: Articuno\n|-supereffective|p2a: Articuno\n|-damage|p2a: Articuno|0 fnt\n|faint|p2a: Articuno\n|\n|-heal|p1a: Umbreon|33/100|[from] item: Leftovers\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1796145079
+}
