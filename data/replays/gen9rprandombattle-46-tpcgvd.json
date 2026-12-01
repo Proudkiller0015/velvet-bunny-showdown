@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-46-tpcgvd",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796145629\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1198\n|player|p2|Guvila|alec-anime|1400\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796145630\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Granbull|Granbull, L88, F|100/100\n|switch|p2a: Baxcalibur|Baxcalibur, L75, F|100/100\n|-ability|p1a: Granbull|Intimidate|boost\n|-unboost|p2a: Baxcalibur|atk|1\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796145642\n|switch|p2a: Fezandipiti|Fezandipiti, L82, M|100/100\n|move|p1a: Granbull|Earthquake|p2a: Fezandipiti\n|-supereffective|p2a: Fezandipiti\n|-damage|p2a: Fezandipiti|0 fnt\n|faint|p2a: Fezandipiti\n|\n|upkeep\n|\n|t:|1796145659\n|switch|p2a: Girafarig|Girafarig, L89, F|100/100\n|turn|2\n|\n|t:|1796145666\n|-terastallize|p1a: Granbull|Ground\n|move|p2a: Girafarig|Nasty Plot|p2a: Girafarig\n|-boost|p2a: Girafarig|spa|2\n|move|p1a: Granbull|Earthquake|p2a: Girafarig\n|-damage|p2a: Girafarig|44/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796145677\n|move|p2a: Girafarig|Hypno Whirl|p1a: Granbull\n|-damage|p1a: Granbull|21/100\n|move|p1a: Granbull|Earthquake|p2a: Girafarig\n|-damage|p2a: Girafarig|0 fnt\n|faint|p2a: Girafarig\n|\n|upkeep\n|\n|t:|1796145684\n|switch|p2a: Manaphy|Manaphy, L78|100/100\n|turn|4\n|\n|t:|1796145697\n|move|p2a: Manaphy|Surf|p1a: Granbull\n|-supereffective|p1a: Granbull\n|-damage|p1a: Granbull|0 fnt\n|faint|p1a: Granbull\n|\n|upkeep\n|\n|t:|1796145697\n|switch|p1a: Meowscarada|Meowscarada, L78, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796145699
+}
