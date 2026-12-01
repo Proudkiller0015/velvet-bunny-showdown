@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-57-tpcgvd",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796147765\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1238\n|player|p2|Guvila|alec-anime|1377\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796147765\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Corviknight|Corviknight, L80, M|288/288\n|switch|p2a: Meloetta|Meloetta, L82|298/298\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796147779\n|switch|p2a: Ogerpon|Ogerpon-Hearthflame, L74, F|239/239\n|-ability|p2a: Ogerpon|Mold Breaker\n|move|p1a: Corviknight|Brave Bird|p2a: Ogerpon\n|-supereffective|p2a: Ogerpon\n|-damage|p2a: Ogerpon|0 fnt\n|faint|p2a: Ogerpon\n|-damage|p1a: Corviknight|209/288|[from] Recoil\n|\n|-heal|p1a: Corviknight|227/288|[from] item: Leftovers\n|upkeep\n|l|☆Guvila\n|player|p2|\n|inactive|Guvila has 2 minutes to come back and make a move, or they forfeit.\n|-message|Guvila lost due to inactivity.\n|\n|win|Bunny Easy\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,c9062dfeceab5220cc2cecf0457ce3bb\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Easy\",\"avatar\":\"bunny.png\",\"rating\":1238,\"seed\":\"sodium,60b4ddba99c5802b766e7de8939f4ea7\"}\n>player p2 {\"name\":\"Guvila\",\"avatar\":\"alec-anime\",\"rating\":1377,\"seed\":\"sodium,c4ed887bec350f4eda126bbbc707c5bd\"}\n>chat ☆Bunny Easy|Good luck! Playing on **easy**.\n>p1 move bravebird\n>p2 switch 5\n>forcelose p2",
+	"uploadtime": 1796147923
+}
