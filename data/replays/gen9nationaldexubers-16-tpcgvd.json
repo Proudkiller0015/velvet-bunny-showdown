@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexubers-16-tpcgvd",
+	"format": "[Gen 9] National Dex Ubers",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796125110\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexubers|3-3\n|player|p1|Bunny Easy|bunny.png|1268\n|player|p2|Guvila|erika-lgpe|1210\n|gen|9\n|tier|[Gen 9] National Dex Ubers\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Mega Rayquaza Clause: You cannot mega evolve Rayquaza\n|clearpoke\n|poke|p1|Ho-Oh|\n|poke|p1|Dondozo, M|\n|poke|p1|Kingambit, M|\n|poke|p1|Cresselia, F|\n|poke|p1|Eternatus|\n|poke|p1|Necrozma-Dusk-Mane|\n|poke|p2|Vileplume, F|\n|poke|p2|Rillaboom, M|\n|poke|p2|Meowscarada, F|\n|poke|p2|Tangrowth, M|\n|poke|p2|Whimsicott, M|\n|poke|p2|Leafeon, M|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796125114\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Eternatus|Eternatus|100/100\n|switch|p2a: Vileplume|Vileplume, F|100/100\n|-ability|p1a: Eternatus|Pressure\n|turn|1\n|\n|t:|1796125121\n|move|p1a: Eternatus|Draco Meteor|p2a: Vileplume\n|-damage|p2a: Vileplume|0 fnt\n|-unboost|p1a: Eternatus|spa|2\n|faint|p2a: Vileplume\n|\n|upkeep\n|\n|t:|1796125135\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|turn|2\n|\n|t:|1796125138\n|-terastallize|p1a: Eternatus|Dragon\n|move|p2a: Meowscarada|Play Rough|p1a: Eternatus|[miss]\n|-start|p2a: Meowscarada|typechange|Fairy|[from] ability: Protean\n|-miss|p2a: Meowscarada|p1a: Eternatus\n|move|p1a: Eternatus|Draco Meteor|p2a: Meowscarada\n|-immune|p2a: Meowscarada\n|\n|upkeep\n|turn|3\n|\n|t:|1796125147\n|move|p2a: Meowscarada|Play Rough|p1a: Eternatus\n|-supereffective|p1a: Eternatus\n|-damage|p1a: Eternatus|32/100\n|-unboost|p1a: Eternatus|atk|1\n|move|p1a: Eternatus|Draco Meteor|p2a: Meowscarada\n|-immune|p2a: Meowscarada\n|\n|upkeep\n|turn|4\n|\n|t:|1796125155\n|move|p2a: Meowscarada|Play Rough|p1a: Eternatus\n|-supereffective|p1a: Eternatus\n|-damage|p1a: Eternatus|0 fnt\n|faint|p1a: Eternatus\n|\n|upkeep\n|\n|t:|1796125155\n|switch|p1a: Ho-Oh|Ho-Oh|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796125158
+}
