@@ -1,0 +1,12 @@
+{
+	"id": "gen9monotype-5-tpcgvd",
+	"format": "[Gen 9] Monotype",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796123355\n|gametype|singles\n|badge|p1|bronze|gen9monotype|3-3\n|badge|p2|silver|gen9monotype|2-2\n|player|p1|Bunny Easy|bunny.png|1124\n|player|p2|Guvila|miku-fairy|1223\n|gen|9\n|tier|[Gen 9] Monotype\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Same Type Clause: Pokémon in a team must share a type\n|rule|Terastal Clause: You cannot Terastallize\n|clearpoke\n|poke|p1|Landorus-Therian, M|\n|poke|p1|Ting-Lu|\n|poke|p1|Clodsire, M|\n|poke|p1|Garchomp, M|\n|poke|p1|Great Tusk|\n|poke|p1|Iron Treads|\n|poke|p2|Klefki, F|\n|poke|p2|Ribombee, M|\n|poke|p2|Azumarill, F|\n|poke|p2|Mimikyu, F|\n|poke|p2|Hatterene, F|\n|poke|p2|Primarina, M|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796123363\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Treads|Iron Treads|100/100\n|switch|p2a: Klefki|Klefki, F|100/100\n|turn|1\n|\n|t:|1796123376\n|move|p2a: Klefki|Reflect|p2a: Klefki\n|-sidestart|p2: Guvila|Reflect\n|move|p1a: Iron Treads|Earthquake|p2a: Klefki\n|-supereffective|p2a: Klefki\n|-damage|p2a: Klefki|62/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796123381\n|move|p2a: Klefki|Light Screen|p2a: Klefki\n|-sidestart|p2: Guvila|move: Light Screen\n|move|p1a: Iron Treads|Knock Off|p2a: Klefki\n|-resisted|p2a: Klefki\n|-damage|p2a: Klefki|56/100\n|-enditem|p2a: Klefki|Light Clay|[from] move: Knock Off|[of] p1a: Iron Treads\n|\n|upkeep\n|turn|3\n|\n|t:|1796123387\n|move|p2a: Klefki|Spikes|p1a: Iron Treads\n|-sidestart|p1: Bunny Easy|Spikes\n|move|p1a: Iron Treads|Ice Spinner|p2a: Klefki\n|-resisted|p2a: Klefki\n|-damage|p2a: Klefki|51/100\n|\n|upkeep\n|turn|4\n|\n|t:|1796123393\n|move|p1a: Iron Treads|Earthquake|p2a: Klefki\n|-supereffective|p2a: Klefki\n|-damage|p2a: Klefki|10/100\n|move|p2a: Klefki|Foul Play|p1a: Iron Treads\n|-damage|p1a: Iron Treads|71/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796123398
+}
