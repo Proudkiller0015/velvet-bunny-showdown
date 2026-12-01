@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-55-tpcgvd",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796147658\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1167\n|player|p2|Guvila|alec-anime|1441\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796147658\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Baxcalibur|Baxcalibur, L75, M|295/295\n|switch|p2a: Froslass|Froslass, L87, F|263/263\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796147667\n|-terastallize|p1a: Baxcalibur|Dragon\n|move|p2a: Froslass|Will-O-Wisp|p1a: Baxcalibur\n|-immune|p1a: Baxcalibur|[from] ability: Thermal Exchange\n|move|p1a: Baxcalibur|Glaive Rush|p2a: Froslass\n|-damage|p2a: Froslass|0 fnt\n|-singlemove|p1a: Baxcalibur|Glaive Rush|[silent]\n|faint|p2a: Froslass\n|\n|upkeep\n|\n|t:|1796147681\n|switch|p2a: Swampert|Swampert, L83, F|302/302\n|turn|2\n|\n|t:|1796147684\n|move|p1a: Baxcalibur|Glaive Rush|p2a: Swampert\n|-damage|p2a: Swampert|0 fnt\n|-singlemove|p1a: Baxcalibur|Glaive Rush|[silent]\n|faint|p2a: Swampert\n|\n|upkeep\n|-message|Guvila forfeited.\n|\n|win|Bunny Easy\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,ae62592a97caf90e00a7aab133cd4394\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Easy\",\"avatar\":\"bunny.png\",\"rating\":1167,\"seed\":\"sodium,310f890f907e0f657bd88c80c27404e9\"}\n>player p2 {\"name\":\"Guvila\",\"avatar\":\"alec-anime\",\"rating\":1441,\"seed\":\"sodium,b0310ac8f9d1005d13a40cdb0d4bece0\"}\n>chat ☆Bunny Easy|Good luck! Playing on **easy**.\n>p1 move glaiverush terastallize\n>p2 move willowisp\n>p2 switch 2\n>p1 move glaiverush\n>p2 move icebeam\n>forcelose p2",
+	"uploadtime": 1796147691
+}
