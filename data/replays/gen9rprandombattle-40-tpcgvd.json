@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-40-tpcgvd",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796144832\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1236\n|player|p2|Guvila|alec-anime|1352\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796144832\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Latios|Latios, L78, M|100/100\n|switch|p2a: Probopass|Probopass, L91, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796144842\n|move|p1a: Latios|Draco Meteor|p2a: Probopass\n|-resisted|p2a: Probopass\n|-damage|p2a: Probopass|72/100\n|-unboost|p1a: Latios|spa|2\n|move|p2a: Probopass|Iron Defense|p2a: Probopass\n|-boost|p2a: Probopass|def|2\n|\n|-heal|p2a: Probopass|79/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796144850\n|move|p1a: Latios|Draco Meteor|p2a: Probopass\n|-resisted|p2a: Probopass\n|-damage|p2a: Probopass|65/100\n|-unboost|p1a: Latios|spa|2\n|move|p2a: Probopass|Iron Defense|p2a: Probopass\n|-boost|p2a: Probopass|def|2\n|\n|-heal|p2a: Probopass|71/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796144859\n|move|p1a: Latios|Draco Meteor|p2a: Probopass\n|-resisted|p2a: Probopass\n|-damage|p2a: Probopass|62/100\n|-unboost|p1a: Latios|spa|2\n|move|p2a: Probopass|Iron Defense|p2a: Probopass\n|-boost|p2a: Probopass|def|2\n|\n|-heal|p2a: Probopass|69/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796144868\n|move|p1a: Latios|Draco Meteor|p2a: Probopass|[miss]\n|-miss|p1a: Latios|p2a: Probopass\n|move|p2a: Probopass|Body Press|p1a: Latios\n|-resisted|p1a: Latios\n|-damage|p1a: Latios|25/100\n|\n|-heal|p2a: Probopass|75/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1796144877\n|move|p1a: Latios|Draco Meteor|p2a: Probopass\n|-resisted|p2a: Probopass\n|-damage|p2a: Probopass|68/100\n|move|p2a: Probopass|Body Press|p1a: Latios\n|-resisted|p1a: Latios\n|-damage|p1a: Latios|0 fnt\n|faint|p1a: Latios\n|\n|-heal|p2a: Probopass|74/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1796144877\n|switch|p1a: Enamorus|Enamorus, L79, F|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796144879
+}
