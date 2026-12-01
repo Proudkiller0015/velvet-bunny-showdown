@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexubers-7-tpcgvd",
+	"format": "[Gen 9] National Dex Ubers",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796123861\n|gametype|singles\n|badge|p2|bronze|gen9nationaldexubers|3-3\n|player|p1|Bunny Easy|bunny.png|1236\n|player|p2|Guvila|brock-lgpe|1242\n|gen|9\n|tier|[Gen 9] National Dex Ubers\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Mega Rayquaza Clause: You cannot mega evolve Rayquaza\n|clearpoke\n|poke|p1|Ho-Oh|\n|poke|p1|Eternatus|\n|poke|p1|Chien-Pao|\n|poke|p1|Deoxys-Speed|\n|poke|p1|Arceus-Ground|\n|poke|p1|Hatterene, F|\n|poke|p2|Onix, F|\n|poke|p2|Golem, F|\n|poke|p2|Tyranitar, F|\n|poke|p2|Rhyperior, M|\n|poke|p2|Aerodactyl, M|\n|poke|p2|Garganacl, M|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796123867\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Deoxys|Deoxys-Speed|100/100\n|switch|p2a: Onix|Onix, F|100/100\n|-ability|p1a: Deoxys|Pressure\n|turn|1\n|\n|t:|1796123874\n|move|p1a: Deoxys|Light Screen|p1a: Deoxys\n|-sidestart|p1: Bunny Easy|move: Light Screen\n|move|p2a: Onix|Stealth Rock|p1a: Deoxys\n|-sidestart|p1: Bunny Easy|move: Stealth Rock\n|\n|upkeep\n|turn|2\n|\n|t:|1796123881\n|move|p1a: Deoxys|Reflect|p1a: Deoxys\n|-sidestart|p1: Bunny Easy|Reflect\n|move|p2a: Onix|Earthquake|p1a: Deoxys\n|-damage|p1a: Deoxys|88/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796123890\n|switch|p2a: Tyranitar|Tyranitar, F|100/100\n|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar\n|move|p1a: Deoxys|Zen Headbutt|p2a: Tyranitar\n|-immune|p2a: Tyranitar\n|\n|-weather|Sandstorm|[upkeep]\n|-damage|p1a: Deoxys|82/100|[from] Sandstorm\n|upkeep\n|turn|4\n|\n|t:|1796123900\n|move|p1a: Deoxys|Taunt|p2a: Tyranitar\n|-start|p2a: Tyranitar|move: Taunt\n|move|p2a: Tyranitar|Crunch|p1a: Deoxys\n|-supereffective|p1a: Deoxys\n|-damage|p1a: Deoxys|0 fnt\n|faint|p1a: Deoxys\n|\n|-weather|Sandstorm|[upkeep]\n|upkeep\n|\n|t:|1796123900\n|switch|p1a: Chien-Pao|Chien-Pao|100/100\n|-damage|p1a: Chien-Pao|76/100|[from] Stealth Rock\n|-ability|p1a: Chien-Pao|Sword of Ruin\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796123918
+}
