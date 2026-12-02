@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-79-tpe6le",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796216971\n|gametype|singles\n|badge|p2|bronze|gen9rprandombattle|3-3\n|player|p1|Bunny Easy|bunny.png|1295\n|player|p2|Guvila|alec-anime|1320\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796216971\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Diancie|Diancie, L82|100/100\n|switch|p2a: Wigglytuff|Wigglytuff, L96, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796217002\n|move|p2a: Wigglytuff|Velvet Press|p1a: Diancie\n|-damage|p1a: Diancie|78/100\n|move|p1a: Diancie|Body Press|p2a: Wigglytuff\n|-damage|p2a: Wigglytuff|77/100\n|\n|-heal|p2a: Wigglytuff|83/100|[from] item: Leftovers\n|-heal|p1a: Diancie|84/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796217013\n|move|p2a: Wigglytuff|Velvet Press|p1a: Diancie\n|-damage|p1a: Diancie|63/100\n|move|p1a: Diancie|Diamond Storm|p2a: Wigglytuff\n|-damage|p2a: Wigglytuff|47/100\n|\n|-heal|p2a: Wigglytuff|54/100|[from] item: Leftovers\n|-heal|p1a: Diancie|69/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796217020\n|move|p2a: Wigglytuff|Velvet Press|p1a: Diancie\n|-damage|p1a: Diancie|46/100\n|move|p1a: Diancie|Diamond Storm|p2a: Wigglytuff|[miss]\n|-miss|p1a: Diancie|p2a: Wigglytuff\n|\n|-heal|p2a: Wigglytuff|60/100|[from] item: Leftovers\n|-heal|p1a: Diancie|52/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796217028\n|move|p2a: Wigglytuff|Wish|p2a: Wigglytuff\n|move|p1a: Diancie|Diamond Storm|p2a: Wigglytuff\n|-damage|p2a: Wigglytuff|27/100\n|\n|-heal|p2a: Wigglytuff|33/100|[from] item: Leftovers\n|-heal|p1a: Diancie|58/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796217032
+}
