@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-73-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1796204654\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1151\n|player|p2|wolfe27|170|1230\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Glimmora|\n|poke|p1|Hatterene|\n|poke|p1|Gholdengo|\n|poke|p1|Hydrapple|\n|poke|p1|Dragonite|\n|poke|p1|Great Tusk|\n|poke|p2|Gyarados|\n|poke|p2|Walking Wake|\n|poke|p2|Malaconda|\n|poke|p2|Aerodactyl|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796204656\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Great Tusk|Great Tusk|371/371\n|switch|p2a: Aerodactyl|Aerodactyl|302/302\n|turn|1\n|\n|t:|1796204662\n|move|p1a: Great Tusk|Headlong Rush|p2a: Aerodactyl\n|-immune|p2a: Aerodactyl\n|move|p2a: Aerodactyl|Tailwind|p2a: Aerodactyl\n|-sidestart|p2: wolfe27|move: Tailwind\n|\n|upkeep\n|turn|2\n|\n|t:|1796204668\n|move|p2a: Aerodactyl|Stealth Rock|p1a: Great Tusk\n|-sidestart|p1: Bunny Easy|move: Stealth Rock\n|move|p1a: Great Tusk|Headlong Rush|p2a: Aerodactyl\n|-immune|p2a: Aerodactyl\n|\n|upkeep\n|turn|3\n|\n|t:|1796204675\n|move|p2a: Aerodactyl|Double-Edge|p1a: Great Tusk\n|-damage|p1a: Great Tusk|280/371\n|debug|damage event failed\n|move|p1a: Great Tusk|Headlong Rush|p2a: Aerodactyl\n|-immune|p2a: Aerodactyl\n|\n|upkeep\n|turn|4\n|\n|t:|1796204680\n|move|p2a: Aerodactyl|Double-Edge|p1a: Great Tusk\n|-damage|p1a: Great Tusk|178/371\n|debug|damage event failed\n|move|p1a: Great Tusk|Headlong Rush|p2a: Aerodactyl\n|-immune|p2a: Aerodactyl\n|\n|-sideend|p2: wolfe27|move: Tailwind\n|upkeep\n|turn|5\n|\n|t:|1796204687\n|move|p1a: Great Tusk|Headlong Rush|p2a: Aerodactyl\n|-immune|p2a: Aerodactyl\n|move|p2a: Aerodactyl|Double-Edge|p1a: Great Tusk\n|-damage|p1a: Great Tusk|77/371\n|debug|damage event failed\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796204692
+}
