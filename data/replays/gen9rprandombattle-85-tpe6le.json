@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-85-tpe6le",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796218155\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1256\n|player|p2|Guvila|alec-anime|1359\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796218155\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Masquerain|Masquerain, L87, F|100/100\n|switch|p2a: Magearna|Magearna, L77|100/100\n|-ability|p1a: Masquerain|Intimidate|boost\n|-unboost|p2a: Magearna|atk|1\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796218164\n|move|p1a: Masquerain|Hurricane|p2a: Magearna\n|-resisted|p2a: Magearna\n|-damage|p2a: Magearna|80/100\n|move|p2a: Magearna|Shift Gear|p2a: Magearna\n|-boost|p2a: Magearna|spe|2\n|-boost|p2a: Magearna|atk|1\n|\n|-heal|p2a: Magearna|86/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796218172\n|move|p2a: Magearna|Shift Gear|p2a: Magearna\n|-boost|p2a: Magearna|spe|2\n|-boost|p2a: Magearna|atk|1\n|move|p1a: Masquerain|Hurricane|p2a: Magearna|[miss]\n|-miss|p1a: Masquerain|p2a: Magearna\n|\n|-heal|p2a: Magearna|92/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796218179\n|move|p2a: Magearna|Shift Gear|p2a: Magearna\n|-boost|p2a: Magearna|spe|2\n|-boost|p2a: Magearna|atk|1\n|move|p1a: Masquerain|Hurricane|p2a: Magearna\n|-resisted|p2a: Magearna\n|-damage|p2a: Magearna|70/100\n|-start|p2a: Magearna|confusion\n|\n|-heal|p2a: Magearna|76/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796218188\n|-activate|p2a: Magearna|confusion\n|move|p2a: Magearna|Shift Gear|p2a: Magearna\n|-boost|p2a: Magearna|spe|0\n|-boost|p2a: Magearna|atk|1\n|move|p1a: Masquerain|Hurricane|p2a: Magearna\n|-resisted|p2a: Magearna\n|-damage|p2a: Magearna|54/100\n|\n|-heal|p2a: Magearna|60/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796218192
+}
