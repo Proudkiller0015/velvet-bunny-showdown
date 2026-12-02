@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-77-tpe6le",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796209758\n|gametype|singles\n|badge|p2|bronze|gen9rprandombattle|3-3\n|player|p1|Bunny Easy|bunny.png|1291\n|player|p2|Guvila|alec-anime|1325\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796209758\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Annihilape|Annihilape, L76, M|100/100\n|switch|p2a: Miraidon|Miraidon, L65|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796209777\n|switch|p2a: Lunala|Lunala, L70|100/100\n|move|p1a: Annihilape|Drain Punch|p2a: Lunala\n|-immune|p2a: Lunala\n|\n|upkeep\n|turn|2\n|\n|t:|1796209784\n|move|p1a: Annihilape|Drain Punch|p2a: Lunala\n|-immune|p2a: Lunala\n|move|p2a: Lunala|Moongeist Beam|p1a: Annihilape\n|-supereffective|p1a: Annihilape\n|-damage|p1a: Annihilape|29/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796209792\n|move|p1a: Annihilape|Drain Punch|p2a: Lunala\n|-immune|p2a: Lunala\n|move|p2a: Lunala|Moongeist Beam|p1a: Annihilape\n|-supereffective|p1a: Annihilape\n|-damage|p1a: Annihilape|0 fnt\n|faint|p1a: Annihilape\n|\n|upkeep\n|\n|t:|1796209792\n|switch|p1a: Krookodile|Krookodile, L79, M|100/100\n|-ability|p1a: Krookodile|Intimidate|boost\n|-unboost|p2a: Lunala|atk|1\n|turn|4\n|\n|t:|1796209804\n|move|p1a: Krookodile|Earthquake|p2a: Lunala\n|-damage|p2a: Lunala|81/100\n|move|p2a: Lunala|Moonblast|p1a: Krookodile\n|-supereffective|p1a: Krookodile\n|-damage|p1a: Krookodile|48/100\n|-unboost|p1a: Krookodile|spa|1\n|\n|-heal|p1a: Krookodile|54/100|[from] item: Leftovers\n|-heal|p2a: Lunala|88/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796209812
+}
