@@ -4204,6 +4204,11 @@
 				if (ability === 'verdantsurge' && moveType === 'Grass' && grassy && grounded && out && out.modify) {
 					out.modify(4726 / 4096, 'Verdant Surge');
 				}
+				// Toxic Boost is 2x here (Champions Reg M-D, data/velvet/champions-update.js); the stock tooltip gave 1.5x.
+				var status = (pokemon && pokemon.status) || (serverPokemon && serverPokemon.status) || '';
+				if (ability === 'toxicboost' && (status === 'psn' || status === 'tox') && move && move.category === 'Physical' && out && out.modify) {
+					out.modify(2 / 1.5, 'Toxic Boost (2x)');
+				}
 				// Ribbon Hymn (Sylveon) is Pixilate: 1.3x on the Normal moves it turns Fairy.
 				if (ability === 'ribbonhymn' && move && move.type === 'Normal' && moveType === 'Fairy' && out && out.modify) {
 					out.modify(5325 / 4096, 'Ribbon Hymn');

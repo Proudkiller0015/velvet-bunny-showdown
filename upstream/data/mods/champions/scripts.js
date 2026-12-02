@@ -1,4 +1,4 @@
-// Showdown 567c1ced: data/mods/champions/scripts.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown fa76963d: data/mods/champions/scripts.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -58,6 +58,61 @@ const Scripts = {
   },
   calculatePP(move, ppUps) {
     return move.noPPBoosts ? move.pp : (move.pp / 5 + 1) * 4;
+  },
+  getTarget(pokemon, move, targetLoc, originalTarget) {
+    move = this.dex.moves.get(move);
+    let tracksTarget = move.tracksTarget;
+    if (pokemon.hasAbility(["stalwart", "propellertail"])) tracksTarget = true;
+    if (tracksTarget && originalTarget && originalTarget.isActive && !originalTarget.volatiles["commanding"]) {
+      return originalTarget;
+    }
+    if (move.smartTarget) {
+      const curTarget = pokemon.getAtLoc(targetLoc);
+      return curTarget && !curTarget.fainted && !curTarget.volatiles["commanding"] ? curTarget : this.getRandomTarget(pokemon, move);
+    }
+    const selfLoc = pokemon.getLocOf(pokemon);
+    if (["adjacentAlly", "any", "normal"].includes(move.target) && targetLoc === selfLoc && !pokemon.volatiles["twoturnmove"] && !pokemon.volatiles["iceball"] && !pokemon.volatiles["rollout"]) {
+      return move.flags["futuremove"] ? pokemon : null;
+    }
+    if (move.target !== "randomNormal" && this.validTargetLoc(targetLoc, pokemon, move.target)) {
+      const target = pokemon.getAtLoc(targetLoc);
+      if (target?.fainted || target?.volatiles["commanding"]) {
+        if (this.gameType === "freeforall") {
+          return target;
+        }
+        if (target.isAlly(pokemon)) {
+          if (move.target === "adjacentAllyOrSelf" && this.gen !== 5) {
+            return pokemon;
+          }
+          return target;
+        }
+      }
+      if (target && !target.fainted && !target.volatiles["commanding"]) {
+        return target;
+      }
+    }
+    return this.getRandomTarget(pokemon, move);
+  },
+  getRandomTarget(pokemon, move) {
+    move = this.dex.moves.get(move);
+    if (["self", "all", "allySide", "allyTeam", "adjacentAllyOrSelf"].includes(move.target)) {
+      return pokemon;
+    } else if (move.target === "adjacentAlly") {
+      if (this.gameType === "singles") return null;
+      const adjacentAllies = pokemon.adjacentAllies();
+      return adjacentAllies.length ? this.sample(adjacentAllies) : null;
+    }
+    if (this.gameType === "singles") return pokemon.side.foe.active[0];
+    if (this.activePerHalf > 2) {
+      if (move.target === "adjacentFoe" || move.target === "normal" || move.target === "randomNormal") {
+        const adjacentFoes = pokemon.adjacentFoes().filter((foe) => !foe.volatiles["commanding"]);
+        if (adjacentFoes.length) return this.sample(adjacentFoes);
+        return pokemon.side.foe.active[pokemon.side.foe.active.length - 1 - pokemon.position];
+      }
+    }
+    const foes = pokemon.side.foes();
+    if (!foes.length) return pokemon.side.foe.active[0];
+    return this.sample(foes.filter((foe) => !foe.volatiles["commanding"]));
   },
   pokemon: {
     // Remove Trick Room underflow

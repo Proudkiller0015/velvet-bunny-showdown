@@ -879,13 +879,13 @@ check(['dragapult', 'dragonitemega', 'lucariomegaz', 'greninjabond', 'magearna',
 	const present = files.every(f => src.includes(`'${f}'`) && require('fs').existsSync(require('path').join(__dirname, '..', 'client', 'sprites', `${f}.png`)) && require('fs').existsSync(require('path').join(__dirname, '..', 'client', 'sprites', `${f}-back.png`)));
 	check(present, 'Megas Showdown has no sprite for ship with ours (front and back)');
 }
-// Mega Heatran eats Ground moves.
+// Mega Heatran: Water Compaction (owner, 26 Nov 2026; the frozen draft keeps Earth Eater).
 {
-	check(JSON.stringify(Dex.species.get('heatranmega').abilities) === '{"0":"Earth Eater"}', 'Mega Heatran has Earth Eater');
-	const b = battle([{ species: 'Heatran', item: 'Heatranite', ability: 'Flash Fire', moves: ['splash'] }], [{ species: 'Garchomp', ability: 'Rough Skin', moves: ['earthquake'] }]);
+	check(JSON.stringify(Dex.species.get('heatranmega').abilities) === '{"0":"Water Compaction"}', 'Mega Heatran has Water Compaction');
+	const b = battle([{ species: 'Heatran', item: 'Heatranite', ability: 'Flash Fire', moves: ['splash'] }], [{ species: 'Starmie', ability: 'Natural Cure', moves: ['surf'] }]);
 	b.makeChoices('move 1 mega', 'move 1');
 	const h = b.p1.active[0];
-	check(h.species.name === 'Heatran-Mega' && h.hp === h.maxhp && /Earth Eater/.test(log(b)), `and Earthquake heals it instead of hitting (${h.species.name}, ${h.hp}/${h.maxhp})`);
+	check(h.species.name === 'Heatran-Mega' && h.boosts.def === 2 && /Water Compaction/.test(log(b)), `and a Water move raises its Defense by 2 (${h.species.name}, def ${h.boosts.def})`);
 }
 
 // Dewgong (7 Oct 2026): +50 bulk, a wall's kit, Thick Fat kept, Seel left alone.

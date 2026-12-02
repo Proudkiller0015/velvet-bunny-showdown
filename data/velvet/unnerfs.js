@@ -279,6 +279,7 @@ const SPECIES_TYPES = {
  * Abilities this server changed on a species, replacing the whole set.
  * Mega Heatran (Patch 1.5, the owner's call): Earth Eater, so the Ground
  * weakness it walks around with becomes a heal.
+ * Swapped to Water Compaction on 26 Nov 2026 by the owner (the draft keeps Earth Eater).
  */
 const SPECIES_ABILITIES = {
 	// The Z-A Megas whose abilities this package guessed before the games were out.
@@ -290,7 +291,8 @@ const SPECIES_ABILITIES = {
 	absolmegaz: { 0: 'Sharpness' },
 	golisopodmega: { 0: 'Tough Claws' },
 	baxcaliburmega: { 0: 'Thermal Exchange' },
-	heatranmega: { 0: 'Earth Eater' },
+	// Mega Heatran: Water Compaction (owner, 26 Nov 2026; was Earth Eater, which the frozen draft keeps).
+	heatranmega: { 0: 'Water Compaction' },
 	// Mega Zeraora (Patch 1.5, the owner's call): Speed Boost.
 	zeraoramega: { 0: 'Speed Boost' },
 };

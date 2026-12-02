@@ -102,5 +102,37 @@ check(Vanilla.forGen(9).moves.get('rockslide').accuracy === 90, 'official Gen 9 
 	check(snorlax.hp === hpBefore, `without Stalwart the Substitute takes it (${hpBefore} -> ${snorlax.hp})`);
 }
 
+// Regulation M-D: Toxic Boost is 2x in RP, 1.5x in official Gen 9.
+{
+	const power = (formatid) => {
+		const b = new Battle({ formatid, seed: [1, 2, 3, 4] });
+		const mon = { level: 100, evs: {}, ivs: {}, nature: 'Hardy', item: '' };
+		b.setPlayer('p1', { team: [{ ...mon, species: 'Zangoose', ability: 'Toxic Boost', moves: ['facade', 'crushclaw'] }] });
+		b.setPlayer('p2', { team: [{ ...mon, species: 'Snorlax', ability: 'Thick Fat', moves: ['splash'] }] });
+		if (b.requestState === 'teampreview') b.makeChoices('team 1', 'team 1');
+		const z = b.p1.active[0];
+		z.setStatus('psn');
+		const move = b.dex.getActiveMove('crushclaw');
+		return b.runEvent('BasePower', z, b.p2.active[0], move, move.basePower, true);
+	};
+	const rp = power('gen9rpcustomgame');
+	const official = power('gen9customgame');
+	check(rp === 150, `Toxic Boost: poisoned Crush Claw is 150 power in RP (${rp})`);
+	check(official === 112, `official Gen 9 Toxic Boost is untouched (${official})`);
+}
+
+// Regulation M-D: Mega Tatsugiri has Special Order, +1 Sp. Atk when it Mega Evolves.
+{
+	const b = battle(
+		[{ species: 'Tatsugiri', ability: 'Commander', item: 'Tatsugirinite', moves: ['dracometeor'] }],
+		[{ species: 'Snorlax', ability: 'Thick Fat', moves: ['splash'] }],
+	);
+	b.makeChoices('move dracometeor mega', 'move splash');
+	const t = b.p1.active[0];
+	check(t.species.isMega && t.ability === 'specialorder', `Tatsugiri Mega Evolved with Special Order (${t.species.name}, ${t.ability})`);
+	check(t.boosts.spa === -1, `it got +1 Sp. Atk before Draco Meteor's -2 (${t.boosts.spa})`);
+	check(Vanilla.forGen(9).species.get('tatsugiricurlymega').abilities[0] === 'Commander', 'official Gen 9 Mega Tatsugiri is untouched (Commander)');
+}
+
 console.log(failed ? `${failed} FAILED` : 'ALL PASS');
 process.exit(failed ? 1 : 0);

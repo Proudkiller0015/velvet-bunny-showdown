@@ -1,4 +1,4 @@
-// Showdown 567c1ced: data/mods/champions/moves.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown fa76963d: data/mods/champions/moves.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -162,14 +162,6 @@ const Moves = {
     inherit: true,
     isNonstandard: "Past"
   },
-  conversion: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
-  conversion2: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
   corrosivegas: {
     inherit: true,
     isNonstandard: null
@@ -181,10 +173,6 @@ const Moves = {
   crushclaw: {
     inherit: true,
     flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 }
-  },
-  crushgrip: {
-    inherit: true,
-    isNonstandard: "Past"
   },
   curse: {
     inherit: true,
@@ -266,10 +254,6 @@ const Moves = {
     inherit: true,
     isNonstandard: "Past"
   },
-  doodle: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
   doomdesire: {
     inherit: true,
     isNonstandard: "Past"
@@ -297,10 +281,6 @@ const Moves = {
   dragonclaw: {
     inherit: true,
     flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 }
-  },
-  dragonenergy: {
-    inherit: true,
-    isNonstandard: "Past"
   },
   dragonhammer: {
     inherit: true,
@@ -442,6 +422,10 @@ const Moves = {
   freezingglare: {
     inherit: true,
     isNonstandard: "Past"
+  },
+  frostbreath: {
+    inherit: true,
+    accuracy: 100
   },
   furyattack: {
     inherit: true,
@@ -585,6 +569,25 @@ const Moves = {
     isNonstandard: null,
     pp: 5
   },
+  lastresort: {
+    inherit: true,
+    onDisableMove(pokemon) {
+      let disable = false;
+      if (pokemon.moveSlots.length < 2) {
+        disable = true;
+      } else {
+        for (const moveSlot of pokemon.moveSlots) {
+          if (!moveSlot.used && moveSlot.id !== "lastresort") {
+            disable = true;
+            break;
+          }
+        }
+      }
+      if (disable) {
+        pokemon.disableMove("lastresort");
+      }
+    }
+  },
   leafage: {
     inherit: true,
     isNonstandard: "Past"
@@ -609,19 +612,11 @@ const Moves = {
     inherit: true,
     isNonstandard: "Past"
   },
-  lusterpurge: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
   magicalleaf: {
     inherit: true,
     isNonstandard: "Past"
   },
   magicaltorque: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
-  magmastorm: {
     inherit: true,
     isNonstandard: "Past"
   },
@@ -651,6 +646,10 @@ const Moves = {
     isNonstandard: "Past",
     flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 }
   },
+  metalsound: {
+    inherit: true,
+    accuracy: 100
+  },
   meteorassault: {
     inherit: true,
     basePower: 170,
@@ -673,10 +672,6 @@ const Moves = {
     isNonstandard: "Past"
   },
   mist: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
-  mistball: {
     inherit: true,
     isNonstandard: "Past"
   },
@@ -733,10 +728,6 @@ const Moves = {
   octolock: {
     inherit: true,
     isNonstandard: null
-  },
-  orderup: {
-    inherit: true,
-    isNonstandard: "Past"
   },
   originpulse: {
     inherit: true,
@@ -847,6 +838,14 @@ const Moves = {
     inherit: true,
     isNonstandard: "Past"
   },
+  rockslide: {
+    inherit: true,
+    accuracy: 95,
+    secondary: {
+      chance: 20,
+      volatileStatus: "flinch"
+    }
+  },
   rockthrow: {
     inherit: true,
     isNonstandard: "Past"
@@ -887,6 +886,10 @@ const Moves = {
   scratch: {
     inherit: true,
     isNonstandard: "Past"
+  },
+  screech: {
+    inherit: true,
+    accuracy: 100
   },
   secretsword: {
     inherit: true,
@@ -990,6 +993,10 @@ const Moves = {
     inherit: true,
     isNonstandard: "Past"
   },
+  steelwing: {
+    inherit: true,
+    accuracy: 100
+  },
   stomp: {
     inherit: true,
     isNonstandard: "Past"
@@ -1072,10 +1079,6 @@ const Moves = {
     isNonstandard: "Past"
   },
   terastarstorm: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
-  thundercage: {
     inherit: true,
     isNonstandard: "Past"
   },

@@ -173,7 +173,7 @@ const TIERS = {
 	ursalunabloodmoon: 'OU',
 	// Mega Zeraora (base Zeraora was already UU), unbanned by the owner's call (Patch 1.5).
 	zeraoramega: 'UUBL', // the owner, 30 Sep 2026
-	// Mega Heatran, now with Earth Eater (unnerfs.js), unbanned by the owner's call (Patch 1.5).
+	// Mega Heatran, now with Water Compaction (unnerfs.js), unbanned by the owner's call (Patch 1.5).
 	heatranmega: 'OU',
 	// Mega Blaziken, unbanned by the owner's call (Patch 1.5).
 	blazikenmega: 'OU',

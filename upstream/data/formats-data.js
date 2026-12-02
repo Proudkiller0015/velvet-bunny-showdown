@@ -1,4 +1,4 @@
-// Showdown 567c1ced: data/formats-data.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown fa76963d: data/formats-data.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -365,7 +365,7 @@ const FormatsData = {
     natDexTier: "RU"
   },
   ninetalesalola: {
-    tier: "ZU",
+    tier: "ZUBL",
     doublesTier: "DOU",
     natDexTier: "RU"
   },
@@ -891,7 +891,7 @@ const FormatsData = {
   chansey: {
     tier: "PU",
     doublesTier: "NFE",
-    natDexTier: "RU"
+    natDexTier: "NFE"
   },
   blissey: {
     tier: "RU",
@@ -5658,7 +5658,7 @@ const FormatsData = {
     natDexTier: "RU"
   },
   roaringmoon: {
-    tier: "OU",
+    tier: "Uber",
     doublesTier: "DOU",
     natDexTier: "Uber"
   },

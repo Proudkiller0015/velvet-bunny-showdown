@@ -1,4 +1,4 @@
-// Showdown 567c1ced: data/mods/champions/items.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown fa76963d: data/mods/champions/items.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -50,10 +50,6 @@ const Items = {
     inherit: true,
     isNonstandard: "Past"
   },
-  adrenalineorb: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
   aerodactylite: {
     inherit: true,
     isNonstandard: null
@@ -79,10 +75,6 @@ const Items = {
     isNonstandard: null
   },
   apicotberry: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
-  assaultvest: {
     inherit: true,
     isNonstandard: "Past"
   },
@@ -175,14 +167,6 @@ const Items = {
     isNonstandard: null
   },
   chippedpot: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
-  choiceband: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
-  choicespecs: {
     inherit: true,
     isNonstandard: "Past"
   },
@@ -346,10 +330,6 @@ const Items = {
     inherit: true,
     isNonstandard: "Past"
   },
-  flameorb: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
   flameplate: {
     inherit: true,
     isNonstandard: "Past"
@@ -466,6 +446,10 @@ const Items = {
     inherit: true,
     isNonstandard: "Past"
   },
+  heatranite: {
+    inherit: true,
+    isNonstandard: null
+  },
   heavyball: {
     inherit: true,
     isNonstandard: "Past"
@@ -529,6 +513,14 @@ const Items = {
   lansatberry: {
     inherit: true,
     isNonstandard: "Past"
+  },
+  latiasite: {
+    inherit: true,
+    isNonstandard: null
+  },
+  latiosite: {
+    inherit: true,
+    isNonstandard: null
   },
   leafstone: {
     inherit: true,
@@ -655,10 +647,6 @@ const Items = {
     isNonstandard: "Past"
   },
   mindplate: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
-  mirrorherb: {
     inherit: true,
     isNonstandard: "Past"
   },
@@ -970,6 +958,10 @@ const Items = {
     inherit: true,
     isNonstandard: "Past"
   },
+  tatsugirinite: {
+    inherit: true,
+    isNonstandard: null
+  },
   throatspray: {
     inherit: true,
     isNonstandard: "Past"
@@ -979,10 +971,6 @@ const Items = {
     isNonstandard: "Past"
   },
   timerball: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
-  toxicorb: {
     inherit: true,
     isNonstandard: "Past"
   },
@@ -1019,10 +1007,6 @@ const Items = {
     isNonstandard: null
   },
   waterstone: {
-    inherit: true,
-    isNonstandard: "Past"
-  },
-  weaknesspolicy: {
     inherit: true,
     isNonstandard: "Past"
   },

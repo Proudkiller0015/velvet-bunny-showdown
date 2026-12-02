@@ -11,6 +11,13 @@
  *              Stalwart: also hits through Substitute (it already ignored redirection).
  *   Learners   LEARNS below, exactly the update's list; balance-patch-1.js buildBuffs hands them out.
  *
+ * Regulation M-D (Champions v1.3.0, live 2 Dec 2026), owner the same day: "add buffs" (its buffs, not
+ * its nerfs: Dondozo and the Rock Slide flinch stay as they are here).
+ *   Abilities  Toxic Boost: 2x physical power while poisoned (was 1.5x).
+ *              Special Order (new): +1 Sp. Atk on entry. It is Mega Tatsugiri's ability, replacing
+ *              Commander, which does nothing in singles. Mega Heatran's Water Compaction is the same as
+ *              the owner's 26 Nov call (unnerfs.js).
+ *
  * The RP Draft stays on its frozen season data (velvet-draft-s1).
  */
 
@@ -24,6 +31,29 @@ exports.moves = (data) => {
 };
 
 exports.abilities = (data) => {
+	if (data.toxicboost) {
+		data.toxicboost = {
+			...data.toxicboost,
+			onBasePower(basePower, attacker, defender, move) {
+				if ((attacker.status === 'psn' || attacker.status === 'tox') && move.category === 'Physical') {
+					return this.chainModify(2);
+				}
+			},
+			shortDesc: "While this Pokemon is poisoned, its physical attacks have 2x power.",
+			desc: "While this Pokemon is poisoned, the power of its physical attacks is doubled.",
+		};
+	}
+	data.specialorder = {
+		onStart(pokemon) {
+			this.boost({ spa: 1 }, pokemon);
+		},
+		flags: {},
+		name: "Special Order",
+		rating: 4,
+		num: 320,
+		shortDesc: "On switch-in or Mega Evolution, this Pokemon's Sp. Atk is raised by 1 stage.",
+		desc: "On switch-in, or when it Mega Evolves, this Pokemon's Special Attack is raised by 1 stage.",
+	};
 	if (data.flashfire) {
 		const flashfire = data.flashfire;
 		const boost = function (/** @type {number} */ stat, /** @type {any} */ attacker, /** @type {any} */ defender, /** @type {any} */ move) {
@@ -69,6 +99,20 @@ exports.abilities = (data) => {
 	return data;
 };
 
+/** Mega Tatsugiri: Special Order, as in Regulation M-D. */
+const SPECIES_ABILITIES = {
+	tatsugiricurlymega: { 0: 'Special Order' },
+	tatsugiridroopymega: { 0: 'Special Order' },
+	tatsugiristretchymega: { 0: 'Special Order' },
+};
+
+exports.pokedex = (data) => {
+	for (const [id, abilities] of Object.entries(SPECIES_ABILITIES)) {
+		if (data[id]) data[id] = { ...data[id], abilities: { ...abilities } };
+	}
+	return data;
+};
+
 /** Who learns what, exactly as the update lists it. */
 exports.LEARNS = {
 	psychup: [
@@ -84,4 +128,6 @@ exports.LEARNS = {
 };
 
 exports.CHANGED_MOVES = Object.keys(ACCURACY);
-exports.CHANGED_ABILITIES = ['flashfire', 'stalwart'];
+exports.CHANGED_ABILITIES = ['flashfire', 'stalwart', 'toxicboost'];
+exports.NEW_ABILITIES = ['specialorder'];
+exports.CHANGED_SPECIES = Object.keys(SPECIES_ABILITIES);

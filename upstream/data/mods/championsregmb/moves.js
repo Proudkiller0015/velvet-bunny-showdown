@@ -1,4 +1,4 @@
-// Showdown 567c1ced: data/mods/championsregmb/moves.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown fa76963d: data/mods/championsregmb/moves.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -22,6 +22,30 @@ __export(stdin_exports, {
 });
 module.exports = __toCommonJS(stdin_exports);
 const Moves = {
+  frostbreath: {
+    inherit: true,
+    accuracy: 90
+  },
+  metalsound: {
+    inherit: true,
+    accuracy: 85
+  },
+  rockslide: {
+    inherit: true,
+    accuracy: 90,
+    secondary: {
+      chance: 30,
+      volatileStatus: "flinch"
+    }
+  },
+  screech: {
+    inherit: true,
+    accuracy: 85
+  },
+  steelwing: {
+    inherit: true,
+    accuracy: 90
+  },
   strengthsap: {
     inherit: true,
     pp: 10

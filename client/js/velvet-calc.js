@@ -360,6 +360,13 @@
 		if (attacker.item && String(attacker.item) === move.type + ' Gem') {
 			out.push([Math.round(4096 * 6144 / 5325), 4096]);
 		}
+		/*
+		 * Toxic Boost is 2x in RP (Champions Reg M-D, data/velvet/champions-update.js). The calculator
+		 * gives its own 1.5x while poisoned, so this adds the rest: 2 / 1.5.
+		 */
+		if (String(attacker.ability || '') === 'Toxic Boost' && (attacker.status === 'psn' || attacker.status === 'tox') && move.category === 'Physical') {
+			out.push([Math.round(4096 * 2 / 1.5), 4096]);
+		}
 		var trio = TRIO[String(attacker.ability || '')];
 		if (trio) {
 			var m = 4096;

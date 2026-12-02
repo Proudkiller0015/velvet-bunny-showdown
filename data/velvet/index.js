@@ -100,6 +100,7 @@ exports.pokedex = data => {
 	AbyssShrine.pokedex(data);
 	Collab.pokedex(data);
 	Touhou.pokedex(data);
+	ChampionsUpdate.pokedex(data);
 	buffedPokedex = data;
 	buffWhatWeHave();
 };

@@ -1,4 +1,4 @@
-// Showdown 567c1ced: config/formats.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown fa76963d: config/formats.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -223,6 +223,7 @@ const Formats = [
     name: "[Gen 9] CAP",
     desc: "The Create-A-Pok&eacute;mon project is a community dedicated to exploring and understanding the competitive Pok&eacute;mon metagame by designing, creating, and playtesting new Pok&eacute;mon concepts.",
     mod: "gen9",
+    searchShow: false,
     ruleset: ["[Gen 9] OU", "+CAP"],
     banlist: ["Crucibellite", "Rage Fist"]
   },
@@ -353,6 +354,7 @@ const Formats = [
   {
     name: "[Gen 9 Champions] Random Battle",
     desc: `Randomized teams of Pok&eacute;mon with sets that are generated to be competitively viable.`,
+    // TODO: Change to old mod
     mod: "champions",
     team: "random",
     bestOfDefault: true,
@@ -367,6 +369,7 @@ const Formats = [
   {
     name: "[Gen 9 Champions] UU",
     mod: "champions",
+    searchShow: false,
     ruleset: ["[Gen 9 Champions] OU"],
     banlist: ["OU", "UUBL", "Drought"]
   },
@@ -374,25 +377,40 @@ const Formats = [
     name: "[Gen 9 Champions] Doubles",
     mod: "champions",
     gameType: "doubles",
-    searchShow: false,
-    ruleset: ["Standard Doubles"],
+    ruleset: ["Standard Doubles", "Evasion Abilities Clause"],
     banlist: ["DUber"]
+  },
+  {
+    name: "[Gen 9 Champions] BSS Reg M-D",
+    mod: "champions",
+    searchShow: false,
+    bestOfDefault: true,
+    ruleset: ["Flat Rules", "VGC Timer"]
   },
   {
     name: "[Gen 9 Champions] BSS Reg M-C",
     mod: "champions",
-    bestOfDefault: true,
-    ruleset: ["Flat Rules", "VGC Timer"]
-  },
-  {
-    name: "[Gen 9 Champions] BSS Reg M-B",
-    mod: "championsregmb",
     searchShow: false,
     bestOfDefault: true,
-    ruleset: ["Flat Rules", "VGC Timer"]
+    ruleset: ["Flat Rules", "VGC Timer"],
+    banlist: [
+      "Adrenaline Orb",
+      "Assault Vest",
+      "Choice Band",
+      "Choice Specs",
+      "Flame Orb",
+      "Heatranite",
+      "Latiasite",
+      "Latiosite",
+      "Mirror Herb",
+      "Tatsugirinite",
+      "Toxic Orb",
+      "Weakness Policy"
+    ]
   },
   {
     name: "[Gen 9 Champions] Random Doubles Battle",
+    // TODO: Change to old mod
     mod: "champions",
     gameType: "doubles",
     team: "random",
@@ -400,17 +418,58 @@ const Formats = [
     ruleset: ["Obtainable", "Species Clause", "Cancel Mod", "Sleep Clause Mod", "Illusion Level Mod", "Level Clause Mod"]
   },
   {
-    name: "[Gen 9 Champions] VGC 2026 Reg M-C",
+    name: "[Gen 9 Champions] VGC 2026 Reg M-D",
     mod: "champions",
     gameType: "doubles",
     bestOfDefault: true,
     ruleset: ["Flat Rules", "VGC Timer", "Open Team Sheets"]
   },
   {
-    name: "[Gen 9 Champions] VGC 2026 Reg M-C (Bo3)",
+    name: "[Gen 9 Champions] VGC 2026 Reg M-D (Bo3)",
     mod: "champions",
     gameType: "doubles",
     ruleset: ["Flat Rules", "VGC Timer", "Force Open Team Sheets", "Best of = 3"]
+  },
+  {
+    name: "[Gen 9 Champions] VGC 2026 Reg M-C",
+    mod: "champions",
+    gameType: "doubles",
+    bestOfDefault: true,
+    ruleset: ["Flat Rules", "VGC Timer", "Open Team Sheets"],
+    banlist: [
+      "Adrenaline Orb",
+      "Assault Vest",
+      "Choice Band",
+      "Choice Specs",
+      "Flame Orb",
+      "Heatranite",
+      "Latiasite",
+      "Latiosite",
+      "Mirror Herb",
+      "Tatsugirinite",
+      "Toxic Orb",
+      "Weakness Policy"
+    ]
+  },
+  {
+    name: "[Gen 9 Champions] VGC 2026 Reg M-C (Bo3)",
+    mod: "champions",
+    gameType: "doubles",
+    ruleset: ["Flat Rules", "VGC Timer", "Force Open Team Sheets", "Best of = 3"],
+    banlist: [
+      "Adrenaline Orb",
+      "Assault Vest",
+      "Choice Band",
+      "Choice Specs",
+      "Flame Orb",
+      "Heatranite",
+      "Latiasite",
+      "Latiosite",
+      "Mirror Herb",
+      "Tatsugirinite",
+      "Toxic Orb",
+      "Weakness Policy"
+    ]
   },
   {
     name: "[Gen 9 Champions] VGC 2026 Reg M-B",
@@ -428,6 +487,15 @@ const Formats = [
     ruleset: ["Flat Rules", "VGC Timer", "Force Open Team Sheets", "Best of = 3"]
   },
   {
+    name: "[Gen 9 Champions] Roster Ranch Rumble",
+    desc: `Randomized teams of ten Pok&eacute;mon using rental sets from Pok&eacute;mon Champions. Choose four of them at Team Preview.`,
+    mod: "champions",
+    gameType: "doubles",
+    team: "randomRRR",
+    bestOfDefault: true,
+    ruleset: ["Team Preview", "Cancel Mod", "Max Team Size = 10", "Picked Team Size = 4"]
+  },
+  {
     name: "[Gen 9 Champions] Custom Game",
     mod: "champions",
     searchShow: false,
@@ -443,92 +511,6 @@ const Formats = [
     debug: true,
     battle: { trunc: Math.trunc },
     ruleset: ["Team Preview", "Cancel Mod", "Max Team Size = 24", "Max Move Count = 24", "Max Level = 9999", "Default Level = 50"]
-  },
-  {
-    name: "[Gen 9 Champions] Mega Evolution Battle",
-    desc: "A VGC-based format where only Pokemon that are able to Mega Evolve are legal.",
-    mod: "champions",
-    gameType: "doubles",
-    ruleset: ["Flat Rules", "VGC Timer"],
-    banlist: ["All Pokemon"],
-    unbanlist: [
-      "Abomasnow",
-      "Absol",
-      "Aerodactyl",
-      "Aggron",
-      "Alakazam",
-      "Altaria",
-      "Ampharos",
-      "Audino",
-      "Banette",
-      "Barbaracle",
-      "Baxcalibur",
-      "Beedrill",
-      "Blastoise",
-      "Blaziken",
-      "Camerupt",
-      "Chandelure",
-      "Charizard",
-      "Chesnaught",
-      "Chimecho",
-      "Clefable",
-      "Crabominable",
-      "Delphox",
-      "Dragalge",
-      "Dragonite",
-      "Drampa",
-      "Eelektross",
-      "Emboar",
-      "Excadrill",
-      "Falinks",
-      "Feraligatr",
-      "Floette-Eternal",
-      "Froslass",
-      "Gallade",
-      "Garchomp",
-      "Gardevoir",
-      "Gengar",
-      "Glalie",
-      "Glimmora",
-      "Golisopod",
-      "Golurk",
-      "Greninja",
-      "Gyarados",
-      "Hawlucha",
-      "Heracross",
-      "Houndoom",
-      "Kangaskhan",
-      "Lopunny",
-      "Lucario",
-      "Malamar",
-      "Manectric",
-      "Mawile",
-      "Medicham",
-      "Meganium",
-      "Meowstic",
-      "Metagross",
-      "Pidgeot",
-      "Pinsir",
-      "Pyroar",
-      "Raichu",
-      "Sableye",
-      "Salamence",
-      "Sceptile",
-      "Scizor",
-      "Scolipede",
-      "Scovillain",
-      "Scrafty",
-      "Sharpedo",
-      "Skarmory",
-      "Slowbro",
-      "Staraptor",
-      "Starmie",
-      "Steelix",
-      "Swampert",
-      "Tyranitar",
-      "Venusaur",
-      "Victreebel"
-    ]
   },
   // Unofficial Metagames
   ///////////////////////////////////////////////////////////////////
@@ -725,7 +707,7 @@ const Formats = [
     name: "[Gen 9] ZU",
     mod: "gen9",
     ruleset: ["[Gen 9] PU"],
-    banlist: ["PU", "ZUBL", "Heat Rock"]
+    banlist: ["PU", "ZUBL", "Unburden", "Heat Rock"]
   },
   {
     name: "[Gen 9] Free-For-All",
@@ -832,6 +814,7 @@ const Formats = [
       // LC UUBL
       "Deerling",
       "Minccino",
+      "Stunky",
       "Wingull",
       "Light Clay"
     ]
@@ -846,45 +829,35 @@ const Formats = [
     unbanlist: ["Archaludon", "Volcarona", "Tera Blast"]
   },
   {
-    name: "[Gen 9] NFE",
-    desc: `Only Pok&eacute;mon that can evolve are allowed.`,
-    mod: "gen9",
+    name: "[Gen 9] Statmons",
+    desc: `All Pok&eacute;mon on a team must have the same base stat be higher than 100.`,
+    mod: `gen9`,
     searchShow: false,
-    ruleset: ["Standard OMs", "Not Fully Evolved", "Sleep Moves Clause", "Terastal Clause"],
-    banlist: [
-      "Basculin-White-Striped",
-      "Bisharp",
-      "Chansey",
-      "Combusken",
-      "Dipplin",
-      "Duraludon",
-      "Dusclops",
-      "Electabuzz",
-      "Gligar",
-      "Gurdurr",
-      "Haunter",
-      "Magmar",
-      "Magneton",
-      "Misdreavus",
-      "Porygon2",
-      "Primeape",
-      "Qwilfish-Hisui",
-      "Rhydon",
-      "Scraggy",
-      "Scyther",
-      "Sneasel",
-      "Sneasel-Hisui",
-      "Ursaring",
-      "Vigoroth",
-      "Vulpix-Base",
-      "Arena Trap",
-      "Magnet Pull",
-      "Moody",
-      "Shadow Tag",
-      "Toxic Debris",
-      "Baton Pass",
-      "Toxic Spikes"
-    ]
+    ruleset: ["Standard", "Evasion Abilities Clause", "Sleep Moves Clause", "!Sleep Clause Mod"],
+    banlist: ["AG", "Uber", "Arena Trap", "Moody", "Shadow Tag", "King's Rock", "Razor Fang", "Baton Pass", "Last Respects", "Tera Blast", "Shed Tail"],
+    unbanlist: ["Archaludon"],
+    onValidateTeam(team) {
+      let statsTable = [];
+      for (const [i, set] of team.entries()) {
+        let species = this.dex.species.get(set.species);
+        if (!species.types) return [`Invalid pokemon ${set.name || set.species}`];
+        if (i === 0) {
+          statsTable = Object.keys(species.baseStats).filter((stat) => species.baseStats[stat] > 100);
+        } else {
+          statsTable = statsTable.filter((stat) => species.baseStats[stat] > 100);
+        }
+        const item = this.dex.items.get(set.item);
+        if (item.megaStone?.[species.name]) {
+          species = this.dex.species.get(item.megaStone[species.name]);
+          statsTable = statsTable.filter((stat) => species.baseStats[stat] > 100);
+        }
+        if (item.id === "ultranecroziumz" && species.baseSpecies === "Necrozma") {
+          species = this.dex.species.get("Necrozma-Ultra");
+          statsTable = statsTable.filter((stat) => species.baseStats[stat] > 100);
+        }
+        if (!statsTable.length) return [`All Pok\xE9mon on your team must have the same base stat over 100.`];
+      }
+    }
   },
   {
     name: "[Gen 9] Ubers UU",
@@ -1009,57 +982,7 @@ const Formats = [
     mod: "champions",
     searchShow: false,
     itemClauseDefault: true,
-    ruleset: ["Standard Draft", "NatDex Mod"],
-    checkCanLearn(move, species, setSources, set) {
-      if (!this.ruleTable.has("natdexmod")) return this.checkCanLearn(move, species, setSources, set);
-      const TeamValidator = require("../sim/team-validator").TeamValidator;
-      const natDex = TeamValidator.get(`gen${this.gen}nationaldexag`).checkCanLearn(move, species, this.allSources(species), set);
-      if (typeof natDex === "string") return this.checkCanLearn(move, species, setSources, set);
-      return natDex;
-    },
-    onValidateSet(set) {
-      if (!this.ruleTable.has("natdexmod")) return;
-      const species = this.dex.species.get(set.species);
-      let tier = species.tier;
-      if (tier === "Illegal") tier = this.dex.mod("gen9").species.get(species.name).natDexTier;
-      if (tier === "Illegal") {
-        if (this.ruleTable.has(`+pokemon:${species.id}`)) return;
-        return [`${set.name || set.species} does not exist in the National Dex.`];
-      }
-      const requireObtainable = this.ruleTable.has("obtainable");
-      if (requireObtainable) {
-        if (species.natDexTier === "Unreleased") {
-          const basePokemon = this.toID(species.baseSpecies);
-          if (this.ruleTable.has(`+pokemon:${species.id}`) || this.ruleTable.has(`+basepokemon:${basePokemon}`) || this.ruleTable.has("+pokemontag:unobtainable")) {
-            return;
-          }
-          return [`${set.name || set.species} does not exist in the National Dex.`];
-        }
-        for (const moveid of set.moves) {
-          const move = this.dex.moves.get(moveid);
-          if (move.isNonstandard === "Unobtainable" && move.gen === this.dex.gen) {
-            if (this.ruleTable.has(`+move:${move.id}`)) continue;
-            const problem = `${set.name}'s move ${move.name} does not exist in the National Dex.`;
-            if (this.ruleTable.has("omunobtainablemoves")) {
-              const { outOfBattleSpecies } = this.getValidationSpecies(set);
-              if (!this.omCheckCanLearn(move, outOfBattleSpecies, this.allSources(outOfBattleSpecies), set, problem)) continue;
-            }
-            return [problem];
-          }
-        }
-      }
-      if (!set.item) return;
-      let item = this.dex.items.get(set.item);
-      let gen = this.dex.gen;
-      while (item.isNonstandard && gen >= 7) {
-        item = this.dex.forGen(gen).items.get(item.id);
-        gen--;
-      }
-      if (requireObtainable && item.isNonstandard) {
-        if (this.ruleTable.has(`+item:${item.id}`)) return;
-        return [`${set.name}'s item ${item.name} does not exist in Gen ${this.dex.gen}.`];
-      }
-    }
+    ruleset: ["Standard Draft", "NatDex Mod"]
   },
   {
     name: "[Gen 8] Draft",
@@ -1144,26 +1067,24 @@ const Formats = [
     }
   },
   {
-    name: "[Gen 9] Alphabet Cup",
-    desc: `Allows Pok&eacute;mon to use any move that shares the same first letter as their name or a previous evolution's name.`,
+    name: "[Gen 9] Typemons",
+    desc: `All Pok&eacute;mon on a team can use all moves of a single type.`,
     mod: "gen9",
-    // searchShow: false,
-    ruleset: ["Standard OMs", "Alphabet Cup Move Legality", "Sleep Moves Clause", "Terastal Clause"],
+    ruleset: ["Standard OMs", "Evasion Clause", "!Obtainable Moves", "Sleep Moves Clause", "Terastal Clause"],
     banlist: [
       "Annihilape",
       "Arceus",
+      "Azumarill",
       "Baxcalibur",
-      "Blaziken",
       "Calyrex-Ice",
       "Calyrex-Shadow",
       "Chi-Yu",
       "Chien-Pao",
-      "Deoxys-Attack",
       "Deoxys-Normal",
+      "Deoxys-Attack",
       "Dialga",
       "Dialga-Origin",
-      "Dragapult",
-      "Dragonite",
+      "Enamorus-Incarnate",
       "Espathra",
       "Eternatus",
       "Flutter Mane",
@@ -1173,17 +1094,159 @@ const Formats = [
       "Groudon",
       "Ho-Oh",
       "Iron Bundle",
-      "Kingambit",
+      "Komala",
       "Koraidon",
       "Kyogre",
+      "Kyurem",
       "Kyurem-Black",
       "Kyurem-White",
       "Landorus-Incarnate",
       "Lugia",
       "Lunala",
       "Magearna",
-      "Mamoswine",
-      "Meowscarada",
+      "Mewtwo",
+      "Miraidon",
+      "Necrozma-Dawn-Wings",
+      "Necrozma-Dusk-Mane",
+      "Ogerpon-Hearthflame",
+      "Palafin",
+      "Palkia",
+      "Palkia-Origin",
+      "Porygon-Z",
+      "Raging Bolt",
+      "Rayquaza",
+      "Regieleki",
+      "Reshiram",
+      "Roaring Moon",
+      "Shaymin-Sky",
+      "Sneasler",
+      "Solgaleo",
+      "Spectrier",
+      "Ursaluna-Bloodmoon",
+      "Urshifu-Rapid-Strike",
+      "Urshifu",
+      "Volcarona",
+      "Zacian",
+      "Zacian-Crowned",
+      "Zamazenta-Crowned",
+      "Zekrom",
+      "Arena Trap",
+      "Moody",
+      "Shadow Tag",
+      "Damp Rock",
+      "King's Rock",
+      "Razor Fang",
+      "Baton Pass",
+      "Last Respects",
+      "Shed Tail"
+    ],
+    unbanlist: ["Blazing Torque", "Combat Torque", "Magical Torque", "Noxious Torque"],
+    restricted: [
+      "Belly Drum",
+      "Burning Bulwark",
+      "Ceaseless Edge",
+      "Clangorous Soul",
+      "Dire Claw",
+      "Encore",
+      "Eruption",
+      "Esper Wing",
+      "Extreme Speed",
+      "Fillet Away",
+      "Final Gambit",
+      "Glare",
+      "Lumina Crash",
+      "No Retreat",
+      "Quiver Dance",
+      "Rage Fist",
+      "Revival Blessing",
+      "Shell Smash",
+      "Shift Gear",
+      "Tail Glow",
+      "Tidy Up",
+      "Transform",
+      "Triple Arrows",
+      "V-create",
+      "Victory Dance",
+      "Water Spout",
+      "Wicked Blow",
+      "Wicked Torque"
+    ],
+    onValidateTeam(team) {
+      let typeTable = [];
+      let generated = false;
+      for (const set of team) {
+        const species = this.dex.species.get(set.species);
+        if (set.moves.length) {
+          const moves = set.moves.map((m) => this.dex.moves.get(m));
+          const illegalMoves = moves.filter((m) => typeof this.checkCanLearn(m, species, this.allSources(), set) === "string");
+          if (!illegalMoves.length) continue;
+          const restrictedMoves = illegalMoves.filter((m) => this.ruleTable.isRestricted(`move:${m.id}`));
+          if (restrictedMoves.length) {
+            const plural = restrictedMoves.length > 1;
+            return [
+              `${restrictedMoves.map((m) => m.name).join(",")} ${plural ? "are" : "is a"} restricted move${plural ? "s" : ""}.`
+            ];
+          }
+          const illegalMovesSize = new Set(illegalMoves.map((m) => m.type)).size;
+          if (illegalMovesSize > 1) {
+            return [
+              `${species.name} has illegal moves of conflicting types.`,
+              `(${illegalMoves.map((m) => m.name).join(", ")} are all different types.)`
+            ];
+          }
+          const illegalMoveTypes = illegalMoves.map((m) => m.type);
+          if (!generated) {
+            typeTable = illegalMoveTypes;
+            generated = true;
+          } else {
+            typeTable = typeTable.filter((type) => illegalMoveTypes.includes(type));
+          }
+        }
+        if (!typeTable.length) return [`Your team must only use illegal moves of a single type.`];
+      }
+    }
+  },
+  {
+    name: "[Gen 9] Camomons",
+    desc: `Pok&eacute;mon have their types set to match their first two moves.`,
+    mod: "gen9",
+    // searchShow: false,
+    ruleset: ["Standard OMs", "Sleep Clause Mod", "Evasion Items Clause", "Evasion Abilities Clause", "Terastal Clause", "Camomons Mod"],
+    banlist: [
+      "Arceus",
+      "Baxcalibur",
+      "Calyrex-Ice",
+      "Calyrex-Shadow",
+      "Chi-Yu",
+      "Chien-Pao",
+      "Darkrai",
+      "Deoxys-Normal",
+      "Deoxys-Attack",
+      "Dialga",
+      "Dialga-Origin",
+      "Dragonite",
+      "Drednaw",
+      "Enamorus-Incarnate",
+      "Espathra",
+      "Eternatus",
+      "Flutter Mane",
+      "Giratina",
+      "Giratina-Origin",
+      "Gouging Fire",
+      "Groudon",
+      "Ho-Oh",
+      "Iron Bundle",
+      "Kommo-o",
+      "Koraidon",
+      "Kyogre",
+      "Kyurem",
+      "Kyurem-Black",
+      "Kyurem-White",
+      "Landorus-Incarnate",
+      "Lugia",
+      "Lunala",
+      "Magearna",
+      "Manaphy",
       "Mewtwo",
       "Miraidon",
       "Necrozma-Dawn-Wings",
@@ -1193,14 +1256,14 @@ const Formats = [
       "Palkia-Origin",
       "Rayquaza",
       "Reshiram",
-      "Sceptile",
+      "Roaring Moon",
       "Shaymin-Sky",
       "Sneasler",
       "Solgaleo",
       "Spectrier",
-      "Ursaluna",
-      "Urshifu-Single-Strike",
-      "Weavile",
+      "Tornadus-Therian",
+      "Ursaluna-Bloodmoon",
+      "Volcarona",
       "Zacian",
       "Zacian-Crowned",
       "Zamazenta-Crowned",
@@ -1208,355 +1271,303 @@ const Formats = [
       "Arena Trap",
       "Moody",
       "Shadow Tag",
-      "Damp Rock",
-      "Heat Rock",
+      "Booster Energy",
       "King's Rock",
       "Light Clay",
       "Razor Fang",
       "Baton Pass",
       "Last Respects",
       "Shed Tail"
-    ],
-    restricted: [
-      "Belly Drum",
-      "Burning Bulwark",
-      "Ceaseless Edge",
-      "Clangorous Soul",
-      "Dire Claw",
-      "Extreme Speed",
-      "Fillet Away",
-      "Glacial Lance",
-      "Glare",
-      "Lumina Crash",
-      "Rage Fist",
-      "Revival Blessing",
-      "Sacred Fire",
-      "Salt Cure",
-      "Shell Smash",
-      "Shift Gear",
-      "Surging Strikes",
-      "Tail Glow",
-      "Triple Arrows"
     ]
   },
   {
-    name: "[Gen 9] Cross Evolution",
-    desc: `Give a Pok&eacute;mon a Pok&eacute;mon name of the next evolution stage as a nickname to inherit stat changes, typing, abilities, and moves from the next stage Pok&eacute;mon.`,
+    name: "[Gen 9] National Dex Pokebilities AAA",
+    desc: `Pok&eacute;mon have all of their released abilities simultaneously, as well as one ability they cannot normally use. National Dex version.`,
+    mod: "pokebilities",
+    ruleset: ["Standard OMs", "NatDex Mod", "!Obtainable Abilities", "Ability Clause = 2", "AAA Restricted Abilities", "Evasion Abilities Clause", "Sleep Moves Clause", "Terastal Clause", "Z-Move Clause"],
+    banlist: [
+      "Annihilape",
+      "Arcanine-Hisui",
+      "Arceus",
+      "Arctozolt",
+      "Basculin",
+      "Basculegion",
+      "Baxcalibur",
+      "Bisharp",
+      "Blacephalon",
+      "Blastoise-Mega",
+      "Blaziken-Mega",
+      "Calyrex-Ice",
+      "Calyrex-Shadow",
+      "Ceruledge",
+      "Cetitan",
+      "Chien-Pao",
+      "Chi-Yu",
+      "Clefable",
+      "Cloyster",
+      "Conkeldurr",
+      "Darkrai",
+      "Darmanitan-Galar",
+      "Deoxys-Normal",
+      "Deoxys-Attack",
+      "Dialga",
+      "Dialga-Origin",
+      "Dracovish",
+      "Dracozolt",
+      "Dragapult",
+      "Dragonite",
+      "Drednaw",
+      "Enamorus-Incarnate",
+      "Espathra",
+      "Eternatus",
+      "Flutter Mane",
+      "Genesect",
+      "Gengar-Mega",
+      "Gholdengo",
+      "Hoopa-Unbound",
+      "Giratina",
+      "Giratina-Origin",
+      "Gouging Fire",
+      "Groudon",
+      "Hawlucha",
+      "Ho-Oh",
+      "Iron Bundle",
+      "Iron Valiant",
+      "Kangaskhan-Mega",
+      "Kartana",
+      "Kingambit",
+      "Kingdra",
+      "Koraidon",
+      "Kyogre",
+      "Kyurem",
+      "Kyurem-Black",
+      "Kyurem-White",
+      "Landorus-Incarnate",
+      "Lucario-Mega",
+      "Lugia",
+      "Lunala",
+      "Magearna",
+      "Marshadow",
+      "Melmetal",
+      "Mewtwo",
+      "Miraidon",
+      "Naganadel",
+      "Necrozma-Dawn-Wings",
+      "Necrozma-Dusk-Mane",
+      "Ogerpon-Hearthflame",
+      "Palkia",
+      "Palkia-Origin",
+      "Poliwrath",
+      "Porygon-Z",
+      "Pheromosa",
+      "Raging Bolt",
+      "Rayquaza",
+      "Reshiram",
+      "Salamence-Mega",
+      "Shaymin-Sky",
+      "Shedinja",
+      "Sneasler",
+      "Solgaleo",
+      "Spectrier",
+      "Urshifu-Rapid-Strike",
+      "Urshifu-Single-Strike",
+      "Volcarona",
+      "Weavile",
+      "Xerneas",
+      "Xurkitree",
+      "Yveltal",
+      "Zacian",
+      "Zacian-Crowned",
+      "Zekrom",
+      "Zygarde-50%",
+      "Arena Trap",
+      "Emergency Exit",
+      "Magnet Pull",
+      "Moody",
+      "Neutralizing Gas",
+      "Regenerator > 2",
+      "Shadow Tag",
+      "Wimp Out",
+      "King's Rock",
+      "Quick Claw",
+      "Razor Fang",
+      "Assist",
+      "Baton Pass",
+      "Last Respects",
+      "Shed Tail"
+    ],
+    restricted: [
+      "Comatose",
+      "Contrary",
+      "Emergency Exit",
+      "Fur Coat",
+      "Good as Gold",
+      "Gorilla Tactics",
+      "Hadron Engine",
+      "Huge Power",
+      "Ice Scales",
+      "Illusion",
+      "Imposter",
+      "Innards Out",
+      "Magic Bounce",
+      "Orichalcum Pulse",
+      "Parental Bond",
+      "Poison Heal",
+      "Pure Power",
+      "Quick Draw",
+      "Simple",
+      "Speed Boost",
+      "Stakeout",
+      "Stench",
+      "Tinted Lens",
+      "Toxic Debris",
+      "Triage",
+      "Unburden",
+      "Water Bubble",
+      "Wimp Out",
+      "Wonder Guard"
+    ],
+    onValidateSet(set) {
+      const species = this.dex.species.get(set.species);
+      const unSeenAbilities = Object.keys(species.abilities).filter((key) => key !== "S" && (key !== "H" || !species.unreleasedHidden)).map((key) => species.abilities[key]).filter((ability) => ability !== set.ability);
+      if (unSeenAbilities.length && this.toID(set.ability) !== this.toID(species.abilities["S"])) {
+        for (const abilityName of unSeenAbilities) {
+          const banReason = this.ruleTable.check("ability:" + this.toID(abilityName));
+          if (banReason) {
+            return [`${set.name}'s ability ${abilityName} is ${banReason}.`];
+          }
+        }
+      }
+    },
+    onBegin() {
+      for (const pokemon of this.getAllPokemon()) {
+        if (pokemon.ability === this.toID(pokemon.species.abilities["S"])) {
+          continue;
+        }
+        pokemon.m.innates = Object.keys(pokemon.species.abilities).filter((key) => key !== "S" && (key !== "H" || !pokemon.species.unreleasedHidden)).map((key) => this.toID(pokemon.species.abilities[key])).filter((ability) => ability !== pokemon.ability);
+      }
+    },
+    onBeforeSwitchIn(pokemon) {
+      if (pokemon.m.innates) {
+        for (const innate of pokemon.m.innates) {
+          if (pokemon.hasAbility(innate)) continue;
+          const effect = "ability:" + this.toID(innate);
+          pokemon.volatiles[effect] = this.initEffectState({ id: effect, target: pokemon });
+        }
+      }
+    },
+    onSwitchOut(pokemon) {
+      for (const innate of Object.keys(pokemon.volatiles).filter((i) => i.startsWith("ability:"))) {
+        pokemon.removeVolatile(innate);
+      }
+    },
+    onFaint(pokemon) {
+      for (const innate of Object.keys(pokemon.volatiles).filter((i) => i.startsWith("ability:"))) {
+        const innateEffect = this.dex.conditions.get(innate);
+        this.singleEvent("End", innateEffect, null, pokemon);
+      }
+    },
+    onAfterMega(pokemon) {
+      for (const innate of Object.keys(pokemon.volatiles).filter((i) => i.startsWith("ability:"))) {
+        pokemon.removeVolatile(innate);
+      }
+      pokemon.m.innates = void 0;
+    }
+  },
+  {
+    name: "[Gen 9] NFE",
+    desc: `Only Pok&eacute;mon that can evolve are allowed.`,
     mod: "gen9",
     // searchShow: false,
-    ruleset: ["Standard OMs", "Sleep Moves Clause", "Terastal Clause"],
+    ruleset: ["Standard OMs", "Not Fully Evolved", "Sleep Moves Clause", "Terastal Clause"],
     banlist: [
       "Basculin-White-Striped",
+      "Bisharp",
+      "Chansey",
+      "Combusken",
+      "Dipplin",
       "Duraludon",
-      "Kyogre",
-      "Miraidon",
+      "Dusclops",
+      "Electabuzz",
+      "Gligar",
+      "Gurdurr",
+      "Haunter",
+      "Magmar",
+      "Magneton",
+      "Misdreavus",
+      "Porygon2",
+      "Primeape",
+      "Qwilfish-Hisui",
+      "Rhydon",
+      "Scraggy",
       "Scyther",
       "Sneasel",
       "Sneasel-Hisui",
       "Ursaring",
+      "Vigoroth",
+      "Vulpix-Base",
       "Arena Trap",
-      "Huge Power",
-      "Pure Power",
-      "Shadow Tag",
+      "Magnet Pull",
       "Moody",
-      "King's Rock",
-      "Razor Fang",
-      "Baton Pass",
-      "Shed Tail"
-    ],
-    restricted: ["Espathra", "Frosmoth", "Gallade", "Lilligant-Hisui", "Lunala", "Solgaleo"],
-    onValidateTeam(team) {
-      const nums = /* @__PURE__ */ new Set();
-      for (const set of team) {
-        const name = set.name;
-        const species = this.dex.species.get(name);
-        if (nums.has(species.num)) {
-          return [
-            `Your Pok\xE9mon must have different nicknames.`,
-            `(You have more than one Pok\xE9mon named after a form of '${species.name}')`
-          ];
-        }
-        if (species.exists && species.name !== set.species) nums.add(species.num);
-      }
-      if (!nums.size) {
-        return [
-          `${this.format.name} works using nicknames; your team has 0 nicknamed Pok\xE9mon.`,
-          `(If this was intentional, add a nickname to one Pok\xE9mon that isn't the name of a Pok\xE9mon species.)`
-        ];
-      }
-    },
-    checkCanLearn(move, species, lsetData, set) {
-      if (!set.sp?.exists || !set.crossSpecies?.exists) {
-        return this.checkCanLearn(move, species, lsetData, set);
-      }
-      const problem = this.checkCanLearn(move, set.sp);
-      if (!problem) return null;
-      if (this.checkCanLearn(move, set.crossSpecies)) return problem;
-      return null;
-    },
-    validateSet(set, teamHas) {
-      const crossSpecies = this.dex.species.get(set.name);
-      let problems = this.dex.formats.get("Obtainable Misc").onChangeSet?.call(this, set, this.format) || null;
-      if (Array.isArray(problems) && problems.length) return problems;
-      const crossNonstandard = !this.ruleTable.has("natdexmod") && crossSpecies.isNonstandard === "Past" || crossSpecies.isNonstandard === "Future";
-      const crossIsCap = !this.ruleTable.has("+tag:cap") && crossSpecies.isNonstandard === "CAP";
-      if (!crossSpecies.exists || crossNonstandard || crossIsCap) return this.validateSet(set, teamHas);
-      const species = this.dex.species.get(set.species);
-      const check = this.checkSpecies(set, species, species, {});
-      if (check) return [check];
-      const nonstandard = !this.ruleTable.has("natdexmod") && species.isNonstandard === "Past";
-      const isCap = !this.ruleTable.has("+tag:cap") && species.isNonstandard === "CAP";
-      if (!species.exists || nonstandard || isCap || species === crossSpecies) return this.validateSet(set, teamHas);
-      if (!species.nfe) return [`${species.name} cannot cross evolve because it doesn't evolve.`];
-      const crossIsUnreleased = crossSpecies.tier === "Unreleased" && crossSpecies.isNonstandard === "Unobtainable" && !this.ruleTable.has("+unobtainable");
-      if (crossSpecies.battleOnly || crossIsUnreleased || !crossSpecies.prevo) {
-        return [`${species.name} cannot cross evolve into ${crossSpecies.name} because it isn't an evolution.`];
-      }
-      if (this.ruleTable.isRestrictedSpecies(crossSpecies)) {
-        return [`${species.name} cannot cross evolve into ${crossSpecies.name} because it is banned.`];
-      }
-      const crossPrevoSpecies = this.dex.species.get(crossSpecies.prevo);
-      if (!crossPrevoSpecies.prevo !== !species.prevo) {
-        return [
-          `${species.name} cannot cross evolve into ${crossSpecies.name} because they are not consecutive evolution stages.`
-        ];
-      }
-      const item = this.dex.items.get(set.item);
-      if (item.itemUser?.length) {
-        if (!item.itemUser.includes(crossSpecies.name) || crossSpecies.name !== species.name) {
-          return [`${species.name} cannot use ${item.name} because it is cross evolved into ${crossSpecies.name}.`];
-        }
-      }
-      const ability = this.dex.abilities.get(set.ability);
-      if (!this.ruleTable.isRestricted(`ability:${ability.id}`) || Object.values(species.abilities).includes(ability.name)) {
-        set.species = crossSpecies.name;
-      }
-      set.sp = species;
-      set.crossSpecies = crossSpecies;
-      problems = this.validateSet(set, teamHas);
-      set.name = crossSpecies.name;
-      set.species = species.name;
-      return problems;
-    },
-    onModifySpecies(species, target, source, effect) {
-      if (!target) return;
-      if (effect && ["imposter", "transform"].includes(effect.id)) return;
-      if (target.set.name === target.set.species) return;
-      const crossSpecies = this.dex.species.get(target.set.name);
-      if (!crossSpecies.exists) return;
-      if (species.battleOnly || !species.nfe) return;
-      const crossIsUnreleased = crossSpecies.tier === "Unreleased" && crossSpecies.isNonstandard === "Unobtainable" && !this.ruleTable.has("+unobtainable");
-      if (crossSpecies.battleOnly || crossIsUnreleased || !crossSpecies.prevo) return;
-      const crossPrevoSpecies = this.dex.species.get(crossSpecies.prevo);
-      if (!crossPrevoSpecies.prevo !== !species.prevo) return;
-      const mixedSpecies = this.dex.deepClone(species);
-      mixedSpecies.weightkg = Math.max(0.1, species.weightkg + crossSpecies.weightkg - crossPrevoSpecies.weightkg).toFixed(1);
-      mixedSpecies.nfe = false;
-      mixedSpecies.evos = [];
-      mixedSpecies.eggGroups = crossSpecies.eggGroups;
-      mixedSpecies.abilities = crossSpecies.abilities;
-      mixedSpecies.bst = 0;
-      let i;
-      for (i in species.baseStats) {
-        const statChange = crossSpecies.baseStats[i] - crossPrevoSpecies.baseStats[i];
-        mixedSpecies.baseStats[i] = this.clampIntRange(species.baseStats[i] + statChange, 1, 255);
-        mixedSpecies.bst += mixedSpecies.baseStats[i];
-      }
-      if (crossSpecies.types[0] !== crossPrevoSpecies.types[0]) mixedSpecies.types[0] = crossSpecies.types[0];
-      if (crossSpecies.types[1] !== crossPrevoSpecies.types[1]) {
-        mixedSpecies.types[1] = crossSpecies.types[1] || crossSpecies.types[0];
-      }
-      if (mixedSpecies.types[0] === mixedSpecies.types[1]) mixedSpecies.types = [mixedSpecies.types[0]];
-      return mixedSpecies;
-    },
-    onBegin() {
-      for (const pokemon of this.getAllPokemon()) {
-        pokemon.baseSpecies = pokemon.species;
-      }
-    }
-  },
-  {
-    name: "[Gen 9] Convergence Megamons",
-    desc: `All Mega Evolutions can be used without holding mega stones and can hold other items instead. All Pok&eacute;mon that have identical types can also share moves and abilities.`,
-    mod: "gen9",
-    ruleset: ["Standard OMs", "!Obtainable Formes", "!Obtainable Abilities", "Convergence Legality", "Sleep Moves Clause"],
-    banlist: [
-      "Arceus-Dark",
-      "Calyrex-Shadow",
-      "Cramorant-Gorging",
-      "Ditto",
-      "Manaphy",
-      "Ogerpon-Cornerstone-Tera",
-      "Ogerpon-Hearthflame-Tera",
-      "Ogerpon-Teal-Tera",
-      "Ogerpon-Wellspring-Tera",
-      "Smeargle",
-      "Ursaring",
-      "Zacian-Crowned",
-      "Arena Trap",
-      "Comatose",
-      "Moody",
-      "Pure Power",
       "Shadow Tag",
+      "Toxic Debris",
       "Baton Pass",
-      "Belly Drum",
-      "Last Respects",
-      "Population Bomb",
-      "Rising Voltage",
-      "Shell Smash",
-      "King\u2019s Rock",
-      "Razor Fang"
-    ],
-    unbanlist: [
-      "Abomasnow-Mega",
-      "Absol-Mega",
-      "Absol-Mega-Z",
-      "Aerodactyl-Mega",
-      "Aggron-Mega",
-      "Alakazam-Mega",
-      "Ampharos-Mega",
-      "Audino-Mega",
-      "Banette-Mega",
-      "Barbaracle-Mega",
-      "Baxcalibur-Mega",
-      "Beedrill-Mega",
-      "Blastoise-Mega",
-      "Blaziken-Mega",
-      "Camerupt-Mega",
-      "Chandelure-Mega",
-      "Charizard-Mega-X",
-      "Charizard-Mega-Y",
-      "Chesnaught-Mega",
-      "Chimecho-Mega",
-      "Clefable-Mega",
-      "Crabominable-Mega",
-      "Darkrai-Mega",
-      "Delphox-Mega",
-      "Diancie-Mega",
-      "Dragalge-Mega",
-      "Dragonite-Mega",
-      "Drampa-Mega",
-      "Eelektross-Mega",
-      "Emboar-Mega",
-      "Excadrill-Mega",
-      "Falinks-Mega",
-      "Feraligatr-Mega",
-      "Floette-Mega",
-      "Froslass-Mega",
-      "Gallade-Mega",
-      "Garchomp-Mega",
-      "Garchomp-Mega-Z",
-      "Gardevoir-Mega",
-      "Gengar-Mega",
-      "Glalie-Mega",
-      "Glimmora-Mega",
-      "Golisopod-Mega",
-      "Golurk-Mega",
-      "Greninja-Mega",
-      "Gyarados-Mega",
-      "Hawlucha-Mega",
-      "Heatran-Mega",
-      "Heracross-Mega",
-      "Houndoom-Mega",
-      "Kangaskhan-Mega",
-      "Latias-Mega",
-      "Latios-Mega",
-      "Lopunny-Mega",
-      "Lucario-Mega",
-      "Lucario-Mega-Z",
-      "Magearna-Mega",
-      "Magearna-Original-Mega",
-      "Malamar-Mega",
-      "Manectric-Mega",
-      "Mawile-Mega",
-      "Medicham-Mega",
-      "Meganium-Mega",
-      "Meowstic-F-Mega",
-      "Meowstic-M-Mega",
-      "Metagross-Mega",
-      "Pidgeot-Mega",
-      "Pinsir-Mega",
-      "Pyroar-Mega",
-      "Raichu-Mega-X",
-      "Raichu-Mega-Y",
-      "Sableye-Mega",
-      "Salamence-Mega",
-      "Sceptile-Mega",
-      "Scizor-Mega",
-      "Scolipede-Mega",
-      "Scovillain-Mega",
-      "Scrafty-Mega",
-      "Sharpedo-Mega",
-      "Slowbro-Mega",
-      "Skarmory-Mega",
-      "Staraptor-Mega",
-      "Starmie-Mega",
-      "Steelix-Mega",
-      "Swampert-Mega",
-      "Tatsugiri-Curly-Mega",
-      "Tatsugiri-Droopy-Mega",
-      "Tatsugiri-Stretchy-Mega",
-      "Tyranitar-Mega",
-      "Venusaur-Mega",
-      "Victreebel-Mega",
-      "Zeraora-Mega"
+      "Toxic Spikes"
     ]
   },
   {
-    name: "[Gen 9] Statmons",
-    desc: `All Pok&eacute;mon on a team must have the same base stat be higher than 100.`,
-    mod: `gen9`,
-    // searchShow: false,
-    ruleset: ["Standard", "Evasion Abilities Clause", "Sleep Moves Clause", "!Sleep Clause Mod"],
-    banlist: ["AG", "Uber", "Arena Trap", "Moody", "Shadow Tag", "King's Rock", "Razor Fang", "Baton Pass", "Last Respects", "Tera Blast", "Shed Tail"],
-    unbanlist: ["Archaludon"],
-    onValidateTeam(team) {
-      let statsTable = [];
-      for (const [i, set] of team.entries()) {
-        let species = this.dex.species.get(set.species);
-        if (!species.types) return [`Invalid pokemon ${set.name || set.species}`];
-        if (i === 0) {
-          statsTable = Object.keys(species.baseStats).filter((stat) => species.baseStats[stat] > 100);
-        } else {
-          statsTable = statsTable.filter((stat) => species.baseStats[stat] > 100);
-        }
-        const item = this.dex.items.get(set.item);
-        if (item.megaStone?.[species.name]) {
-          species = this.dex.species.get(item.megaStone[species.name]);
-          statsTable = statsTable.filter((stat) => species.baseStats[stat] > 100);
-        }
-        if (item.id === "ultranecroziumz" && species.baseSpecies === "Necrozma") {
-          species = this.dex.species.get("Necrozma-Ultra");
-          statsTable = statsTable.filter((stat) => species.baseStats[stat] > 100);
-        }
-        if (!statsTable.length) return [`All Pok\xE9mon on your team must have the same base stat over 100.`];
-      }
-    }
-  },
-  {
-    name: "[Gen 9] National Dex Monotype Ubers",
+    name: "[Gen 9] National Dex Ubers UU",
     mod: "gen9",
-    ruleset: ["Standard NatDex", "Same Type Clause", "Terastal Clause", "!Evasion Clause", "Evasion Moves Clause", "Evasion Abilities Clause", "Mega Rayquaza Clause", "Dynamax Clause"],
+    // searchShow: false,
+    ruleset: ["[Gen 9] National Dex Ubers"],
     banlist: [
-      "Calyrex-Shadow",
-      "Gengar-Mega",
+      "Alomomola",
+      "Arceus-Normal",
+      "Arceus-Dark",
+      "Arceus-Ground",
+      "Calyrex-Ice",
+      "Deoxys-Attack",
+      "Deoxys-Speed",
+      "Ditto",
+      "Dondozo",
+      "Eternatus",
+      "Giratina-Origin",
       "Groudon-Primal",
-      "Koraidon",
-      "Miraidon",
+      "Ho-Oh",
+      "Kyogre-Primal",
+      "Lunala",
       "Marshadow",
+      "Mewtwo-Mega-Y",
+      "Necrozma-Dusk-Mane",
       "Necrozma-Ultra",
-      "Rayquaza-Mega",
-      "Xerneas",
+      "Salamence-Mega",
+      "Smeargle",
+      "Yveltal",
       "Zacian-Crowned",
-      "Zygarde-Complete",
-      "Moody",
+      "Zygarde-50%",
+      // UUBL
+      "Arceus-Dragon",
+      "Arceus-Fairy",
+      "Arceus-Fire",
+      "Arceus-Flying",
+      "Arceus-Ghost",
+      "Arceus-Water",
+      "Blaziken-Mega",
+      "Chi-Yu",
+      "Chien-Pao",
+      "Dracovish",
+      "Flutter Mane",
+      "Groudon",
+      "Kyogre",
+      "Kyurem-Black",
+      "Rayquaza",
+      "Shaymin-Sky",
+      "Zacian",
+      "Zekrom",
       "Power Construct",
-      "Focus Band",
-      "King's Rock",
-      "Quick Claw",
+      "Light Clay",
       "Ultranecrozium Z",
-      "Assist",
-      "Baton Pass"
+      "Last Respects"
     ]
   },
   {
@@ -1576,27 +1587,48 @@ const Formats = [
     }
   },
   {
-    name: "[Gen 5] BW1 OU",
-    desc: "A time capsule metagame that reflects the state of [Gen 5] OU before the release of Pok&eacute;mon Black 2 and White 2.",
-    mod: "gen5bw1",
+    name: "[Gen 5] UU",
+    mod: "gen5",
     // searchShow: false,
-    ruleset: ["Standard", "Sleep Clause Mod", "Baton Pass Stat Clause"],
-    banlist: ["Uber", "Drizzle ++ Swift Swim", "King's Rock", "Razor Fang", "Soul Dew", "Swagger"]
+    ruleset: ["Standard", "Evasion Abilities Clause", "Sleep Clause Mod"],
+    banlist: ["Uber", "OU", "UUBL", "Arena Trap", "Drought", "Sand Stream", "Snow Warning", "Prankster + Assist", "Prankster + Copycat", "Baton Pass", "Swagger"]
   },
   {
-    name: "[Gen 4] UU",
-    mod: "gen4",
-    // searchShow: false,
-    ruleset: ["[Gen 4] OU", "!Baton Pass Stat Trap Clause", "!Freeze Clause Mod"],
-    banlist: ["OU", "UUBL", "Baton Pass"],
-    unbanlist: ["Arena Trap", "Snow Cloak", "Quick Claw", "Swagger"]
+    name: "[Gen 1] SU",
+    mod: "gen1",
+    ruleset: ["[Gen 1] ZU"],
+    banlist: [
+      "Butterfree",
+      "Dragonair",
+      "Drowzee",
+      "Flareon",
+      "Kingler",
+      "Machamp",
+      "Muk",
+      "Nidoqueen",
+      "Omanyte",
+      "Onix",
+      "Parasect",
+      "Sandslash",
+      "Slowpoke",
+      "Tentacool",
+      "Vileplume",
+      "Weezing",
+      "Wigglytuff",
+      "Flash",
+      "Sand Attack",
+      "Smokescreen"
+    ]
   },
   {
-    name: "[Gen 8 BDSP] Battle Festival Doubles",
-    mod: "gen8bdsp",
+    name: "[Gen 6] VGC 2016",
+    mod: "gen6",
     gameType: "doubles",
     // searchShow: false,
-    ruleset: ["Flat Rules", "Min Source Gen = 8"]
+    bestOfDefault: true,
+    ruleset: ["Flat Rules", "Min Source Gen = 6", "Limit Two Restricted"],
+    restricted: ["Restricted Legendary"],
+    banlist: ["Soul Dew"]
   },
   // Other Metagames
   ///////////////////////////////////////////////////////////////////
@@ -1722,6 +1754,7 @@ const Formats = [
     banlist: [
       "Calyrex-Shadow",
       "Deoxys-Attack",
+      "Diancie-Mega",
       "Gengar-Mega",
       "Mewtwo-Mega-X",
       "Mewtwo-Mega-Y",
@@ -1780,6 +1813,7 @@ const Formats = [
     name: "[Gen 9] Godly Gift",
     desc: `Each Pok&eacute;mon receives one base stat from a God (Restricted Pok&eacute;mon) depending on its position in the team. If there is no restricted Pok&eacute;mon, it uses the Pok&eacute;mon in the first slot.`,
     mod: "gen9",
+    searchShow: false,
     ruleset: ["Standard OMs", "Evasion Abilities Clause", "Evasion Items Clause", "Sleep Moves Clause", "Godly Gift Mod"],
     banlist: [
       "Blissey",
@@ -2299,6 +2333,7 @@ const Formats = [
     name: "[Gen 9] STABmons",
     desc: `Pok&eacute;mon can use any move of their typing, in addition to the moves they can normally learn.`,
     mod: "gen9",
+    searchShow: false,
     ruleset: ["Standard OMs", "STABmons Move Legality", "Sleep Moves Clause", "Terastal Clause"],
     banlist: [
       "Arceus",
@@ -2508,6 +2543,102 @@ const Formats = [
     searchShow: false,
     ruleset: ["Standard OMs", "Sleep Moves Clause", "350 Cup Mod", "Evasion Clause"],
     banlist: ["Calyrex-Shadow", "Clefairy", "Flittle", "Gastly", "Miraidon", "Pikachu", "Rufflet", "Smeargle", "Arena Trap", "Moody", "Shadow Tag", "Eviolite", "Baton Pass"]
+  },
+  {
+    name: "[Gen 9] Alphabet Cup",
+    desc: `Allows Pok&eacute;mon to use any move that shares the same first letter as their name or a previous evolution's name.`,
+    mod: "gen9",
+    searchShow: false,
+    ruleset: ["Standard OMs", "Alphabet Cup Move Legality", "Sleep Moves Clause", "Terastal Clause"],
+    banlist: [
+      "Annihilape",
+      "Arceus",
+      "Baxcalibur",
+      "Blaziken",
+      "Calyrex-Ice",
+      "Calyrex-Shadow",
+      "Chi-Yu",
+      "Chien-Pao",
+      "Deoxys-Attack",
+      "Deoxys-Normal",
+      "Dialga",
+      "Dialga-Origin",
+      "Dragapult",
+      "Dragonite",
+      "Espathra",
+      "Eternatus",
+      "Flutter Mane",
+      "Giratina",
+      "Giratina-Origin",
+      "Gouging Fire",
+      "Groudon",
+      "Ho-Oh",
+      "Iron Bundle",
+      "Kingambit",
+      "Koraidon",
+      "Kyogre",
+      "Kyurem-Black",
+      "Kyurem-White",
+      "Landorus-Incarnate",
+      "Lugia",
+      "Lunala",
+      "Magearna",
+      "Mamoswine",
+      "Meowscarada",
+      "Mewtwo",
+      "Miraidon",
+      "Necrozma-Dawn-Wings",
+      "Necrozma-Dusk-Mane",
+      "Palafin",
+      "Palkia",
+      "Palkia-Origin",
+      "Rayquaza",
+      "Reshiram",
+      "Sceptile",
+      "Shaymin-Sky",
+      "Sneasler",
+      "Solgaleo",
+      "Spectrier",
+      "Ursaluna",
+      "Urshifu-Single-Strike",
+      "Weavile",
+      "Zacian",
+      "Zacian-Crowned",
+      "Zamazenta-Crowned",
+      "Zekrom",
+      "Arena Trap",
+      "Moody",
+      "Shadow Tag",
+      "Damp Rock",
+      "Heat Rock",
+      "King's Rock",
+      "Light Clay",
+      "Razor Fang",
+      "Baton Pass",
+      "Last Respects",
+      "Shed Tail"
+    ],
+    restricted: [
+      "Belly Drum",
+      "Burning Bulwark",
+      "Ceaseless Edge",
+      "Clangorous Soul",
+      "Dire Claw",
+      "Extreme Speed",
+      "Fillet Away",
+      "Glacial Lance",
+      "Glare",
+      "Lumina Crash",
+      "Rage Fist",
+      "Revival Blessing",
+      "Sacred Fire",
+      "Salt Cure",
+      "Shell Smash",
+      "Shift Gear",
+      "Surging Strikes",
+      "Tail Glow",
+      "Triple Arrows"
+    ]
   },
   {
     name: "[Gen 9] Bad 'n Boosted",
@@ -2875,80 +3006,6 @@ const Formats = [
     }
   },
   {
-    name: "[Gen 9] Camomons",
-    desc: `Pok&eacute;mon have their types set to match their first two moves.`,
-    mod: "gen9",
-    searchShow: false,
-    ruleset: ["Standard OMs", "Sleep Clause Mod", "Evasion Items Clause", "Evasion Abilities Clause", "Terastal Clause", "Camomons Mod"],
-    banlist: [
-      "Arceus",
-      "Baxcalibur",
-      "Calyrex-Ice",
-      "Calyrex-Shadow",
-      "Chi-Yu",
-      "Chien-Pao",
-      "Darkrai",
-      "Deoxys-Normal",
-      "Deoxys-Attack",
-      "Dialga",
-      "Dialga-Origin",
-      "Dragonite",
-      "Drednaw",
-      "Enamorus-Incarnate",
-      "Espathra",
-      "Eternatus",
-      "Flutter Mane",
-      "Giratina",
-      "Giratina-Origin",
-      "Gouging Fire",
-      "Groudon",
-      "Ho-Oh",
-      "Iron Bundle",
-      "Kommo-o",
-      "Koraidon",
-      "Kyogre",
-      "Kyurem",
-      "Kyurem-Black",
-      "Kyurem-White",
-      "Landorus-Incarnate",
-      "Lugia",
-      "Lunala",
-      "Magearna",
-      "Manaphy",
-      "Mewtwo",
-      "Miraidon",
-      "Necrozma-Dawn-Wings",
-      "Necrozma-Dusk-Mane",
-      "Palafin",
-      "Palkia",
-      "Palkia-Origin",
-      "Rayquaza",
-      "Reshiram",
-      "Roaring Moon",
-      "Shaymin-Sky",
-      "Sneasler",
-      "Solgaleo",
-      "Spectrier",
-      "Tornadus-Therian",
-      "Ursaluna-Bloodmoon",
-      "Volcarona",
-      "Zacian",
-      "Zacian-Crowned",
-      "Zamazenta-Crowned",
-      "Zekrom",
-      "Arena Trap",
-      "Moody",
-      "Shadow Tag",
-      "Booster Energy",
-      "King's Rock",
-      "Light Clay",
-      "Razor Fang",
-      "Baton Pass",
-      "Last Respects",
-      "Shed Tail"
-    ]
-  },
-  {
     name: "[Gen 9] Category Swap",
     desc: `All Special moves become Physical, and all Physical moves become Special.`,
     mod: "gen9",
@@ -3110,6 +3167,142 @@ const Formats = [
       "Shell Smash",
       "Transform"
     ]
+  },
+  {
+    name: "[Gen 9] Cross Evolution",
+    desc: `Give a Pok&eacute;mon a Pok&eacute;mon name of the next evolution stage as a nickname to inherit stat changes, typing, abilities, and moves from the next stage Pok&eacute;mon.`,
+    mod: "gen9",
+    searchShow: false,
+    ruleset: ["Standard OMs", "Sleep Moves Clause", "Terastal Clause"],
+    banlist: [
+      "Basculin-White-Striped",
+      "Duraludon",
+      "Kyogre",
+      "Miraidon",
+      "Scyther",
+      "Sneasel",
+      "Sneasel-Hisui",
+      "Ursaring",
+      "Arena Trap",
+      "Huge Power",
+      "Pure Power",
+      "Shadow Tag",
+      "Moody",
+      "King's Rock",
+      "Razor Fang",
+      "Baton Pass",
+      "Shed Tail"
+    ],
+    restricted: ["Cloyster", "Espathra", "Frosmoth", "Gallade", "Lilligant-Hisui", "Lunala", "Solgaleo"],
+    onValidateTeam(team) {
+      const nums = /* @__PURE__ */ new Set();
+      for (const set of team) {
+        const name = set.name;
+        const species = this.dex.species.get(name);
+        if (nums.has(species.num)) {
+          return [
+            `Your Pok\xE9mon must have different nicknames.`,
+            `(You have more than one Pok\xE9mon named after a form of '${species.name}')`
+          ];
+        }
+        if (species.exists && species.name !== set.species) nums.add(species.num);
+      }
+      if (!nums.size) {
+        return [
+          `${this.format.name} works using nicknames; your team has 0 nicknamed Pok\xE9mon.`,
+          `(If this was intentional, add a nickname to one Pok\xE9mon that isn't the name of a Pok\xE9mon species.)`
+        ];
+      }
+    },
+    checkCanLearn(move, species, lsetData, set) {
+      if (!set.sp?.exists || !set.crossSpecies?.exists) {
+        return this.checkCanLearn(move, species, lsetData, set);
+      }
+      const problem = this.checkCanLearn(move, set.sp);
+      if (!problem) return null;
+      if (this.checkCanLearn(move, set.crossSpecies)) return problem;
+      return null;
+    },
+    validateSet(set, teamHas) {
+      const crossSpecies = this.dex.species.get(set.name);
+      let problems = this.dex.formats.get("Obtainable Misc").onChangeSet?.call(this, set, this.format) || null;
+      if (Array.isArray(problems) && problems.length) return problems;
+      const crossNonstandard = !this.ruleTable.has("natdexmod") && crossSpecies.isNonstandard === "Past" || crossSpecies.isNonstandard === "Future";
+      const crossIsCap = !this.ruleTable.has("+tag:cap") && crossSpecies.isNonstandard === "CAP";
+      if (!crossSpecies.exists || crossNonstandard || crossIsCap) return this.validateSet(set, teamHas);
+      const species = this.dex.species.get(set.species);
+      const check = this.checkSpecies(set, species, species, {});
+      if (check) return [check];
+      const nonstandard = !this.ruleTable.has("natdexmod") && species.isNonstandard === "Past";
+      const isCap = !this.ruleTable.has("+tag:cap") && species.isNonstandard === "CAP";
+      if (!species.exists || nonstandard || isCap || species === crossSpecies) return this.validateSet(set, teamHas);
+      if (!species.nfe) return [`${species.name} cannot cross evolve because it doesn't evolve.`];
+      const crossIsUnreleased = crossSpecies.tier === "Unreleased" && crossSpecies.isNonstandard === "Unobtainable" && !this.ruleTable.has("+unobtainable");
+      if (crossSpecies.battleOnly || crossIsUnreleased || !crossSpecies.prevo) {
+        return [`${species.name} cannot cross evolve into ${crossSpecies.name} because it isn't an evolution.`];
+      }
+      if (this.ruleTable.isRestrictedSpecies(crossSpecies)) {
+        return [`${species.name} cannot cross evolve into ${crossSpecies.name} because it is banned.`];
+      }
+      const crossPrevoSpecies = this.dex.species.get(crossSpecies.prevo);
+      if (!crossPrevoSpecies.prevo !== !species.prevo) {
+        return [
+          `${species.name} cannot cross evolve into ${crossSpecies.name} because they are not consecutive evolution stages.`
+        ];
+      }
+      const item = this.dex.items.get(set.item);
+      if (item.itemUser?.length) {
+        if (!item.itemUser.includes(crossSpecies.name) || crossSpecies.name !== species.name) {
+          return [`${species.name} cannot use ${item.name} because it is cross evolved into ${crossSpecies.name}.`];
+        }
+      }
+      const ability = this.dex.abilities.get(set.ability);
+      if (!this.ruleTable.isRestricted(`ability:${ability.id}`) || Object.values(species.abilities).includes(ability.name)) {
+        set.species = crossSpecies.name;
+      }
+      set.sp = species;
+      set.crossSpecies = crossSpecies;
+      problems = this.validateSet(set, teamHas);
+      set.name = crossSpecies.name;
+      set.species = species.name;
+      return problems;
+    },
+    onModifySpecies(species, target, source, effect) {
+      if (!target) return;
+      if (effect && ["imposter", "transform"].includes(effect.id)) return;
+      if (target.set.name === target.set.species) return;
+      const crossSpecies = this.dex.species.get(target.set.name);
+      if (!crossSpecies.exists) return;
+      if (species.battleOnly || !species.nfe) return;
+      const crossIsUnreleased = crossSpecies.tier === "Unreleased" && crossSpecies.isNonstandard === "Unobtainable" && !this.ruleTable.has("+unobtainable");
+      if (crossSpecies.battleOnly || crossIsUnreleased || !crossSpecies.prevo) return;
+      const crossPrevoSpecies = this.dex.species.get(crossSpecies.prevo);
+      if (!crossPrevoSpecies.prevo !== !species.prevo) return;
+      const mixedSpecies = this.dex.deepClone(species);
+      mixedSpecies.weightkg = Math.max(0.1, species.weightkg + crossSpecies.weightkg - crossPrevoSpecies.weightkg).toFixed(1);
+      mixedSpecies.nfe = false;
+      mixedSpecies.evos = [];
+      mixedSpecies.eggGroups = crossSpecies.eggGroups;
+      mixedSpecies.abilities = crossSpecies.abilities;
+      mixedSpecies.bst = 0;
+      let i;
+      for (i in species.baseStats) {
+        const statChange = crossSpecies.baseStats[i] - crossPrevoSpecies.baseStats[i];
+        mixedSpecies.baseStats[i] = this.clampIntRange(species.baseStats[i] + statChange, 1, 255);
+        mixedSpecies.bst += mixedSpecies.baseStats[i];
+      }
+      if (crossSpecies.types[0] !== crossPrevoSpecies.types[0]) mixedSpecies.types[0] = crossSpecies.types[0];
+      if (crossSpecies.types[1] !== crossPrevoSpecies.types[1]) {
+        mixedSpecies.types[1] = crossSpecies.types[1] || crossSpecies.types[0];
+      }
+      if (mixedSpecies.types[0] === mixedSpecies.types[1]) mixedSpecies.types = [mixedSpecies.types[0]];
+      return mixedSpecies;
+    },
+    onBegin() {
+      for (const pokemon of this.getAllPokemon()) {
+        pokemon.baseSpecies = pokemon.species;
+      }
+    }
   },
   {
     name: "[Gen 9] Fervent Impersonation",
@@ -3433,7 +3626,8 @@ const Formats = [
       "Sleep Moves Clause",
       "Species Reveal Clause",
       "Hackmons Forme Legality",
-      "Mega Rayquaza Clause"
+      "Mega Rayquaza Clause",
+      "Terastal Clause"
     ],
     banlist: ["Calyrex-Shadow", "Gengar-Mega", "Miraidon", "Moody", "King's Rock", "Razor Fang", "Baton Pass"],
     onValidateSet(set, format, setHas, teamHas) {
@@ -3741,6 +3935,84 @@ const Formats = [
           ignoreKlutz: true,
           onTakeItem: false
         };
+      }
+    },
+    actions: {
+      modifyDamage(baseDamage, pokemon, target, move, suppressMessages) {
+        const tr = this.battle.trunc;
+        if (!move.type) move.type = "???";
+        const type = move.type;
+        baseDamage += 2;
+        if (move.spreadHit) {
+          const spreadModifier = this.battle.gameType === "freeforall" ? 0.5 : 0.75;
+          this.battle.debug(`Spread modifier: ${spreadModifier}`);
+          baseDamage = this.battle.modify(baseDamage, spreadModifier);
+        } else if (move.multihitType === "parentalbond" && move.hit > 1) {
+          const bondModifier = this.battle.gen > 6 ? 0.25 : 0.5;
+          this.battle.debug(`Parental Bond modifier: ${bondModifier}`);
+          baseDamage = this.battle.modify(baseDamage, bondModifier);
+        }
+        baseDamage = this.battle.priorityEvent("WeatherModifyDamage", pokemon, target, move, baseDamage);
+        const isCrit = target.getMoveHitData(move).crit;
+        if (isCrit) {
+          baseDamage = tr(baseDamage * (move.critModifier || (this.battle.gen >= 6 ? 1.5 : 2)));
+        }
+        baseDamage = this.battle.randomizer(baseDamage);
+        if (type !== "???") {
+          let stab = 1;
+          const isSTAB = move.forceSTAB || pokemon.hasType(type) || pokemon.getTypes(false, true).includes(type);
+          if (isSTAB) {
+            stab = 1.5;
+          }
+          if (pokemon.terastallized === "Stellar") {
+            if (!pokemon.stellarBoostedTypes.includes(type) || move.stellarBoosted) {
+              stab = isSTAB ? 2 : [4915, 4096];
+              move.stellarBoosted = true;
+              if (pokemon.species.name !== "Terapagos-Stellar") {
+                pokemon.stellarBoostedTypes.push(type);
+              }
+            }
+          } else {
+            if (pokemon.terastallized === type && pokemon.getTypes(false, true).includes(type)) {
+              stab = 2;
+            }
+            stab = this.battle.runEvent("ModifySTAB", pokemon, target, move, stab);
+          }
+          baseDamage = this.battle.modify(baseDamage, stab);
+        }
+        let typeMod = target.runEffectiveness(move);
+        typeMod = this.battle.clampIntRange(typeMod, -6, 6);
+        target.getMoveHitData(move).typeMod = typeMod;
+        if (typeMod > 0) {
+          if (!suppressMessages) this.battle.add("-supereffective", target);
+          for (let i = 0; i < typeMod; i++) {
+            baseDamage *= 2;
+          }
+        }
+        if (typeMod < 0) {
+          if (!suppressMessages) this.battle.add("-resisted", target);
+          for (let i = 0; i > typeMod; i--) {
+            baseDamage = tr(baseDamage / 2);
+          }
+        }
+        if (isCrit && !suppressMessages) this.battle.add("-crit", target);
+        if (pokemon.status === "brn" && move.category === "Physical" && !pokemon.hasAbility("guts")) {
+          if (this.battle.gen < 6 || move.id !== "facade" && pokemon.m.forte?.id !== "facade") {
+            baseDamage = this.battle.modify(baseDamage, 0.5);
+          }
+        }
+        if (this.battle.gen === 5 && !baseDamage) baseDamage = 1;
+        baseDamage = this.battle.runEvent("ModifyDamage", pokemon, target, move, baseDamage);
+        const bypassProtect = target.getMoveHitData(move).bypassProtect;
+        if (bypassProtect) {
+          baseDamage = this.battle.modify(baseDamage, 0.25);
+          if (bypassProtect !== true && bypassProtect.effectType === "Ability") {
+            this.battle.add("-ability", pokemon, bypassProtect.name);
+          }
+          this.battle.add("-zbroken", target);
+        }
+        if (this.battle.gen !== 5 && !baseDamage) return 1;
+        return tr(baseDamage, 16);
       }
     }
   },
@@ -6479,587 +6751,6 @@ const Formats = [
     section: "Temporary Tour Metas"
   },
   {
-    name: "[Gen 9] AAA Doubles",
-    desc: `Almost Any Ability, but in a Doubles format.`,
-    mod: "gen9",
-    searchShow: false,
-    gameType: "doubles",
-    ruleset: ["Standard OMs", "Sleep Moves Clause", "!Obtainable Abilities", "Ability Clause = 2"],
-    banlist: [
-      "Annihilape",
-      "Arceus",
-      "Basculegion-M",
-      "Calyrex-Ice",
-      "Calyrex-Shadow",
-      "Dragonite",
-      "Deoxys-Attack",
-      "Dialga",
-      "Dialga-Origin",
-      "Eternatus",
-      "Flutter Mane",
-      "Gholdengo",
-      "Giratina",
-      "Giratina-Origin",
-      "Groudon",
-      "Ho-Oh",
-      "Kyurem-Black",
-      "Kyurem-White",
-      "Koraidon",
-      "Kyogre",
-      "Lugia",
-      "Lunala",
-      "Mewtwo",
-      "Miraidon",
-      "Necrozma-Dawn-Wings",
-      "Necrozma-Dusk-Mane",
-      "Palkia",
-      "Palkia-Origin",
-      "Rayquaza",
-      "Raging Bolt",
-      "Regigigas",
-      "Reshiram",
-      "Solgaleo",
-      "Slaking",
-      "Terapagos",
-      "Zacian",
-      "Zacian-Crowned",
-      "Zamazenta",
-      "Zamazenta-Crowned",
-      "Zekrom",
-      "Anger Point",
-      "Arena Trap",
-      "Comatose",
-      "Commander",
-      "Contrary",
-      "Costar",
-      "Dancer",
-      "Fur Coat",
-      "Gorilla Tactics",
-      "Huge Power",
-      "Ice Scales",
-      "Illusion",
-      "Imposter",
-      "Innards Out",
-      "Orichalcum Pulse",
-      "Moody",
-      "Neutralizing Gas",
-      "Parental Bond",
-      "Prankster",
-      "Pure Power",
-      "Serene Grace",
-      "Shadow Tag",
-      "Simple",
-      "Soul-Heart",
-      "Speed Boost",
-      "Stamina",
-      "Steam Engine",
-      "Water Bubble",
-      "Wonder Guard",
-      "King's Rock",
-      "Razor Fang",
-      "Beat Up"
-    ]
-  },
-  {
-    name: "[Gen 9] AAA Draft",
-    desc: `Almost Any Ability, but Draft League format.`,
-    mod: "gen9",
-    searchShow: false,
-    ruleset: ["[Gen 9] Almost Any Ability", "Evasion Abilities Clause", "Evasion Items Clause"],
-    banlist: [
-      "Deoxys-Speed",
-      "Roaring Moon",
-      "Zamazenta-Hero",
-      "Quick Claw",
-      "Revival Blessing"
-    ],
-    unbanlist: ["Volcarona"]
-  },
-  {
-    name: "[Gen 9] AAA Ubers",
-    desc: `Almost Any Ability, but higher power level.`,
-    mod: "gen9",
-    searchShow: false,
-    ruleset: ["Standard OMs", "Sleep Moves Clause", "!Obtainable Abilities", "Terastal Clause"],
-    banlist: [
-      "Calyrex-Shadow",
-      "Miraidon",
-      "Slaking",
-      "Arena Trap",
-      "Comatose",
-      "Contrary",
-      "Good as Gold",
-      "Gorilla Tactics",
-      "Huge Power",
-      "Illusion",
-      "Imposter",
-      "Innards Out",
-      "Magnet Pull",
-      "Moody",
-      "Neutralizing Gas",
-      "Parental Bond",
-      "Pure Power",
-      "Shadow Tag",
-      "Simple",
-      "Stakeout",
-      "Speed Boost",
-      "Toxic Debris",
-      "Water Bubble",
-      "Wonder Guard",
-      "Baton Pass"
-    ]
-  },
-  {
-    name: "[Gen 9] AAA UU",
-    desc: `Almost Any Ability, with Pok&eacute;mon above B- in the Viability Rankings banned.`,
-    mod: "gen9",
-    searchShow: false,
-    ruleset: ["[Gen 9] Almost Any Ability"],
-    banlist: [
-      "Archaludon",
-      "Brambleghast",
-      "Chien-Pao",
-      "Cinderace",
-      "Cobalion",
-      "Corviknight",
-      "Deoxys-Speed",
-      "Garchomp",
-      "Gholdengo",
-      "Gliscor",
-      "Great Tusk",
-      "Hydreigon",
-      "Iron Boulder",
-      "Iron Crown",
-      "Iron Hands",
-      "Iron Moth",
-      "Iron Treads",
-      "Kingambit",
-      "Landorus",
-      "Landorus-Therian",
-      "Latios",
-      "Mamoswine",
-      "Manaphy",
-      "Meowscarada",
-      "Moltres-Base",
-      "Ogerpon-Cornerstone",
-      "Ogerpon-Hearthflame",
-      "Ogerpon-Wellspring",
-      "Pecharunt",
-      "Polteageist",
-      "Primarina",
-      "Roaring Moon",
-      "Scream Tail",
-      "Sinistcha",
-      "Skarmory",
-      "Slither Wing",
-      "Swampert",
-      "Ting-Lu",
-      "Ursaluna-Bloodmoon",
-      "Zamazenta",
-      "Zamazenta-Crowned",
-      "Zapdos",
-      "Zapdos-Galar",
-      "Zarude",
-      "Light Clay"
-    ]
-  },
-  {
-    name: "[Gen 8] Almost Any Ability",
-    desc: `Gen 8 Almost Any Ability.`,
-    mod: "gen8",
-    searchShow: false,
-    ruleset: ["Standard OMs", "Sleep Moves Clause", "!Obtainable Abilities", "Ability Clause = 2"],
-    banlist: [
-      "Archeops",
-      "Blacephalon",
-      "Buzzwole",
-      "Calyrex-Ice",
-      "Calyrex-Shadow",
-      "Dialga",
-      "Dracovish",
-      "Dragapult",
-      "Dragonite",
-      "Eternatus",
-      "Genesect",
-      "Gengar",
-      "Giratina",
-      "Giratina-Origin",
-      "Groudon",
-      "Ho-Oh",
-      "Kartana",
-      "Keldeo",
-      "Kyogre",
-      "Kyurem",
-      "Kyurem-Black",
-      "Kyurem-White",
-      "Lugia",
-      "Lunala",
-      "Magearna",
-      "Marshadow",
-      "Melmetal",
-      "Mewtwo",
-      "Naganadel",
-      "Necrozma-Dawn-Wings",
-      "Necrozma-Dusk-Mane",
-      "Noivern",
-      "Palkia",
-      "Pheromosa",
-      "Rayquaza",
-      "Regigigas",
-      "Reshiram",
-      "Shedinja",
-      "Solgaleo",
-      "Spectrier",
-      "Urshifu",
-      "Urshifu-Rapid-Strike",
-      "Victini",
-      "Weavile",
-      "Xerneas",
-      "Yveltal",
-      "Zacian",
-      "Zacian-Crowned",
-      "Zamazenta-Hero",
-      "Zekrom",
-      "Zeraora",
-      "Zygarde-50%",
-      "Arena Trap",
-      "Comatose",
-      "Contrary",
-      "Fluffy",
-      "Fur Coat",
-      "Gorilla Tactics",
-      "Huge Power",
-      "Ice Scales",
-      "Illusion",
-      "Imposter",
-      "Innards Out",
-      "Intrepid Sword",
-      "Libero",
-      "Magic Bounce",
-      "Magnet Pull",
-      "Moody",
-      "Neutralizing Gas",
-      "Parental Bond",
-      "Poison Heal",
-      "Protean",
-      "Pure Power",
-      "Shadow Tag",
-      "Simple",
-      "Speed Boost",
-      "Stakeout",
-      "Unburden",
-      "Water Bubble",
-      "Wonder Guard",
-      "King's Rock",
-      "Baton Pass",
-      "Electrify"
-    ]
-  },
-  {
-    name: "[Gen 8] Balanced Hackmons",
-    desc: `Anything directly hackable onto a set (EVs, IVs, forme, ability, item, and move) and is usable in local battles is allowed.`,
-    mod: "gen8",
-    searchShow: false,
-    ruleset: ["-Nonexistent", "OHKO Clause", "Evasion Moves Clause", "Forme Clause", "Team Preview", "HP Percentage Mod", "Cancel Mod", "Dynamax Clause", "Sleep Moves Clause", "Endless Battle Clause"],
-    banlist: [
-      "Calyrex-Shadow",
-      "Cramorant-Gorging",
-      "Darmanitan-Galar-Zen",
-      "Eternatus-Eternamax",
-      "Shedinja",
-      "Zacian-Crowned",
-      "Arena Trap",
-      "Contrary",
-      "Gorilla Tactics",
-      "Huge Power",
-      "Illusion",
-      "Innards Out",
-      "Intrepid Sword",
-      "Libero",
-      "Magnet Pull",
-      "Moody",
-      "Neutralizing Gas",
-      "Parental Bond",
-      "Protean",
-      "Pure Power",
-      "Shadow Tag",
-      "Stakeout",
-      "Water Bubble",
-      "Wonder Guard",
-      "Rusted Sword",
-      "Baton Pass",
-      "Belly Drum",
-      "Bolt Beak",
-      "Court Change",
-      "Double Iron Bash",
-      "Octolock",
-      "Shell Smash",
-      "Transform",
-      "Comatose + Sleep Talk"
-    ],
-    unbanlist: ["Acupressure"]
-  },
-  {
-    name: "[Gen 7] Balanced Hackmons",
-    desc: `Anything directly hackable onto a set (EVs, IVs, forme, ability, item, and move) and is usable in local battles is allowed.`,
-    mod: "gen7",
-    searchShow: false,
-    ruleset: ["-Nonexistent", "Ability Clause = 2", "CFZ Clause", "OHKO Clause", "Evasion Moves Clause", "Forme Clause", "Team Preview", "HP Percentage Mod", "Cancel Mod", "Sleep Moves Clause", "Endless Battle Clause"],
-    banlist: [
-      "Groudon-Primal",
-      "Rayquaza-Mega",
-      "Arena Trap",
-      "Contrary",
-      "Huge Power",
-      "Illusion",
-      "Innards Out",
-      "Magnet Pull",
-      "Moody",
-      "Parental Bond",
-      "Protean",
-      "Psychic Surge",
-      "Pure Power",
-      "Shadow Tag",
-      "Stakeout",
-      "Water Bubble",
-      "Wonder Guard",
-      "Gengarite",
-      "Baton Pass",
-      "Belly Drum",
-      "Chatter",
-      "Electrify",
-      "Shell Smash",
-      "Comatose + Sleep Talk"
-    ],
-    unbanlist: ["Acupressure"]
-  },
-  {
-    name: "[Gen 9] Chimera 1v1 Random Battle (Bo5)",
-    desc: `Randomized teams of 24 Pok&eacute;mon with sets that are generated to be competitively viable. Merges a chosen team of 6 into a single Pok\xE9mon depending on the order chosen at team preview: It gains the typing of the first, item of the second, ability of the third, stats of the fourth, the first two moves of the fifth, and the last two moves of the sixth.`,
-    mod: "gen9",
-    searchShow: false,
-    bestOfDefault: true,
-    team: "random",
-    ruleset: ["Obtainable", "Chimera 1v1 Rule", "Species Clause", "HP Percentage Mod", "Cancel Mod", "Sleep Clause Mod", "Max Team Size = 24", "Adjust Level = 100", "Best of = 5"]
-  },
-  {
-    name: "[Gen 9] Mix and Mega LC",
-    desc: `Little Cup-based. Mega evolve any Pok&eacute;mon with any mega stone, or transform them with Genesect Drives, Primal orbs, Origin orbs, Rusted items, Ogerpon Masks, Arceus Plates, and Silvally Memories with no limit. Mega and Primal boosts based on form changes from gen 7.`,
-    mod: "mixandmega",
-    searchShow: false,
-    ruleset: ["Standard OMs", "Little Cup", "Sleep Clause Mod", "Terastal Clause"],
-    banlist: [
-      "Basculin-White-Striped",
-      "Diglett-Base",
-      "Dunsparce",
-      "Duraludon",
-      "Meditite",
-      "Rufflet",
-      "Scyther",
-      "Sneasel",
-      "Sneasel-Hisui",
-      "Stantler",
-      "Moody",
-      "Baton Pass",
-      "Sticky Web",
-      "Absolite Z",
-      "Beedrillite",
-      "Blazikenite",
-      "Gengarite",
-      "Glimmoranite",
-      "Kangaskhanite",
-      "Lucarionite",
-      "Lucarionite Z",
-      "Mawilite",
-      "Medichamite",
-      "Pidgeotite",
-      "Raichunite Y",
-      "Scovillainite",
-      "Staraptite",
-      "Starminite",
-      "Victreebelite",
-      "Zygardite"
-    ],
-    restricted: [
-      "Aipom",
-      "Buizel",
-      "Cutiefly",
-      "Dratini",
-      "Elekid",
-      "Gastly",
-      "Girafarig",
-      "Gligar",
-      "Mienfoo",
-      "Misdreavus",
-      "Murkrow",
-      "Pawniard",
-      "Qwilfish-Hisui",
-      "Voltorb-Hisui",
-      "Wattrel",
-      "Yanma"
-    ],
-    onValidateTeam(team) {
-      const itemTable = /* @__PURE__ */ new Set();
-      for (const set of team) {
-        const item = this.dex.items.get(set.item);
-        if (!(item.forcedForme && !item.zMove) && !item.megaStone && !item.isPrimalOrb && !item.name.startsWith("Rusted")) continue;
-        const natdex = this.ruleTable.has("natdexmod");
-        if (natdex && item.id !== "ultranecroziumz") continue;
-        const species = this.dex.species.get(set.species);
-        if (species.isNonstandard && !this.ruleTable.has(`+tag:${this.toID(species.isNonstandard)}`)) {
-          return [`${species.baseSpecies} does not exist in gen 9.`];
-        }
-        if ((item.itemUser?.includes(species.name) || item.forcedForme === species.name) && !item.megaStone && !item.isPrimalOrb || natdex && species.name.startsWith("Necrozma-") && item.id === "ultranecroziumz") {
-          continue;
-        }
-        if (this.ruleTable.isRestrictedSpecies(species) || this.toID(set.ability) === "powerconstruct") {
-          return [`${species.name} is not allowed to hold ${item.name}.`];
-        }
-        if (itemTable.has(item.id)) {
-          return [
-            `You are limited to one of each Mega Stone/Primal Orb/Rusted item/Origin item/Ogerpon Mask/Arceus Plate/Silvally Memory.`,
-            `(You have more than one ${item.name})`
-          ];
-        }
-        itemTable.add(item.id);
-      }
-    },
-    onBegin() {
-      for (const pokemon of this.getAllPokemon()) {
-        pokemon.m.originalSpecies = pokemon.baseSpecies.name;
-      }
-    },
-    onSwitchIn(pokemon) {
-      const originalSpecies = this.dex.species.get(pokemon.species.originalSpecies);
-      if (originalSpecies.exists) {
-        this.add("-start", pokemon, originalSpecies.requiredItems?.[0] || originalSpecies.requiredItem || originalSpecies.requiredMove, "[silent]");
-        const oSpecies = this.dex.species.get(pokemon.m.originalSpecies);
-        if (oSpecies.types.join("/") !== pokemon.species.types.join("/")) {
-          this.add("-start", pokemon, "typechange", pokemon.species.types.join("/"), "[silent]", "[from] format: Mix and Mega");
-        }
-      }
-    },
-    onSwitchOut(pokemon) {
-      const originalSpecies = this.dex.species.get(pokemon.species.originalSpecies);
-      if (originalSpecies.exists && pokemon.m.originalSpecies !== originalSpecies.baseSpecies) {
-        this.add("-end", pokemon, originalSpecies.requiredItems?.[0] || originalSpecies.requiredItem || originalSpecies.requiredMove, "[silent]");
-      }
-    }
-  },
-  {
-    name: "[Gen 9] Mix and Mega Doubles",
-    desc: `Doubles-based. Mega evolve any Pok&eacute;mon with any mega stone, or transform them with Genesect Drives, Primal orbs, Origin orbs, Rusted items, Ogerpon Masks, Arceus Plates, and Silvally Memories with no limit. Mega and Primal boosts based on form changes from gen 7.`,
-    mod: "mixandmega",
-    searchShow: false,
-    gameType: "doubles",
-    ruleset: ["Standard OMs", "Sleep Moves Clause", "Terastal Clause"],
-    banlist: [
-      "Calyrex-Shadow",
-      "Miraidon",
-      "Moody",
-      "Shadow Tag",
-      "Banettite",
-      "Beedrillite",
-      "Blazikenite",
-      "Blue Orb",
-      "Gengarite",
-      "Kangaskhanite",
-      "Lucarionite Z",
-      "Magearnite",
-      "Malamarite",
-      "Mawilite",
-      "Medichamite",
-      "Pidgeotite",
-      "Raichunite Y",
-      "Red Orb",
-      "Scovillainite",
-      "Staraptite",
-      "Starminite",
-      "Zygardite"
-    ],
-    restricted: [
-      "Arceus",
-      "Calyrex-Ice",
-      "Deoxys-Normal",
-      "Deoxys-Attack",
-      "Dialga",
-      "Dondozo",
-      "Eternatus",
-      "Flutter Mane",
-      "Giratina",
-      "Groudon",
-      "Ho-Oh",
-      "Koraidon",
-      "Kyogre",
-      "Kyurem-Black",
-      "Kyurem-White",
-      "Lugia",
-      "Lunala",
-      "Magearna",
-      "Mewtwo",
-      "Necrozma-Dawn-Wings",
-      "Necrozma-Dusk-Mane",
-      "Palkia",
-      "Rayquaza",
-      "Regigigas",
-      "Reshiram",
-      "Slaking",
-      "Solgaleo",
-      "Ursaluna-Bloodmoon",
-      "Urshifu-Rapid-Strike",
-      "Zacian-Base",
-      "Zamazenta-Base",
-      "Zekrom"
-    ],
-    onValidateTeam(team) {
-      const itemTable = /* @__PURE__ */ new Set();
-      for (const set of team) {
-        const item = this.dex.items.get(set.item);
-        if (!(item.forcedForme && !item.zMove) && !item.megaStone && !item.isPrimalOrb && !item.name.startsWith("Rusted")) continue;
-        const natdex = this.ruleTable.has("natdexmod");
-        if (natdex && item.id !== "ultranecroziumz") continue;
-        const species = this.dex.species.get(set.species);
-        if (species.isNonstandard && !this.ruleTable.has(`+tag:${this.toID(species.isNonstandard)}`)) {
-          return [`${species.baseSpecies} does not exist in gen 9.`];
-        }
-        if ((item.itemUser?.includes(species.name) || item.forcedForme === species.name) && !item.megaStone && !item.isPrimalOrb || natdex && species.name.startsWith("Necrozma-") && item.id === "ultranecroziumz") {
-          continue;
-        }
-        if (this.ruleTable.isRestrictedSpecies(species) || this.toID(set.ability) === "powerconstruct") {
-          return [`${species.name} is not allowed to hold ${item.name}.`];
-        }
-        if (itemTable.has(item.id)) {
-          return [
-            `You are limited to one of each Mega Stone/Primal Orb/Rusted item/Origin item/Ogerpon Mask/Arceus Plate/Silvally Memory.`,
-            `(You have more than one ${item.name})`
-          ];
-        }
-        itemTable.add(item.id);
-      }
-    },
-    onBegin() {
-      for (const pokemon of this.getAllPokemon()) {
-        pokemon.m.originalSpecies = pokemon.baseSpecies.name;
-      }
-    },
-    onSwitchIn(pokemon) {
-      const originalSpecies = this.dex.species.get(pokemon.species.originalSpecies);
-      if (originalSpecies.exists) {
-        this.add("-start", pokemon, originalSpecies.requiredItems?.[0] || originalSpecies.requiredItem || originalSpecies.requiredMove, "[silent]");
-        const oSpecies = this.dex.species.get(pokemon.m.originalSpecies);
-        if (oSpecies.types.join("/") !== pokemon.species.types.join("/")) {
-          this.add("-start", pokemon, "typechange", pokemon.species.types.join("/"), "[silent]", "[from] format: Mix and Mega");
-        }
-      }
-    },
-    onSwitchOut(pokemon) {
-      const originalSpecies = this.dex.species.get(pokemon.species.originalSpecies);
-      if (originalSpecies.exists && pokemon.m.originalSpecies !== originalSpecies.baseSpecies) {
-        this.add("-end", pokemon, originalSpecies.requiredItems?.[0] || originalSpecies.requiredItem || originalSpecies.requiredMove, "[silent]");
-      }
-    }
-  },
-  {
     name: "[Gen 9] National Dex Mix and Mega",
     desc: `Mega evolve any Pok&eacute;mon with any mega stone, or transform them with Genesect Drives, Primal orbs, Origin orbs, Rusted items, Ogerpon Masks, Arceus Plates, and Silvally Memories with no limit. Mega and Primal boosts based on form changes from gen 7.`,
     mod: "mixandmega",
@@ -7175,179 +6866,30 @@ const Formats = [
       }
     }
   },
-  {
-    name: "[Gen 9] National Dex Ubers (!Unobtainable Formes)",
-    mod: "gen9",
-    searchShow: false,
-    ruleset: ["Standard NatDex", "!Obtainable Formes", "!Evasion Clause", "Evasion Moves Clause", "Evasion Items Clause", "Terastal Clause"],
-    banlist: ["Gengar-Mega", "Miraidon", "Assist", "Baton Pass"]
-  },
-  {
-    name: "[Gen 9] NatDex Camove Chaos",
-    desc: `National Dex-based format where Pokemon can use almost any move in the game, and their first two move types determine their type.`,
-    mod: "gen9",
-    searchShow: false,
-    ruleset: [
-      "Standard OMs",
-      "Camomons Mod",
-      "NatDex Mod",
-      "!Obtainable Moves",
-      "!Team Preview",
-      "Team Type Preview",
-      "CFZ Clause",
-      "Sleep Moves Clause",
-      "Terastal Clause"
-    ],
-    banlist: [
-      "Aerodactyl-Mega",
-      "Alakazam",
-      "Arceus",
-      "Beedrill-Mega",
-      "Blaziken-Mega",
-      "Calyrex-Ice",
-      "Calyrex-Shadow",
-      "Charizard-Mega-Y",
-      "Chi-Yu",
-      "Chien-Pao",
-      "Comfey",
-      "Darmanitan",
-      "Darmanitan-Galar",
-      "Deoxys-Attack",
-      "Deoxys-Normal",
-      "Dhelmise",
-      "Dialga",
-      "Dialga-Origin",
-      "Dondozo",
-      "Enamorus-Incarnate",
-      "Eternatus",
-      "Flutter Mane",
-      "Genesect",
-      "Gengar-Mega",
-      "Giratina",
-      "Giratina-Origin",
-      "Groudon",
-      "Ho-Oh",
-      "Hoopa-Unbound",
-      "Kangaskhan-Mega",
-      "Kartana",
-      "Komala",
-      "Koraidon",
-      "Kyogre",
-      "Kyurem",
-      "Kyurem-Black",
-      "Kyurem-White",
-      "Landorus-Incarnate",
-      "Lucario-Mega",
-      "Lugia",
-      "Lunala",
-      "Marshadow",
-      "Mawile-Mega",
-      "Medicham-Mega",
-      "Melmetal",
-      "Metagross-Mega",
-      "Mewtwo",
-      "Miraidon",
-      "Necrozma-Dawn-Wings",
-      "Necrozma-Dusk-Mane",
-      "Necrozma-Ultra",
-      "Palafin",
-      "Palkia",
-      "Palkia-Origin",
-      "Pheromosa",
-      "Porygon-Z",
-      "Rayquaza",
-      "Regieleki",
-      "Reshiram",
-      "Roserade",
-      "Salamence-Mega",
-      "Sceptile-Mega",
-      "Serperior",
-      "Shedinja",
-      "Sneasler",
-      "Solgaleo",
-      "Spectrier",
-      "Tapu Koko",
-      "Ting-Lu",
-      "Ursaluna",
-      "Ursaluna-Bloodmoon",
-      "Xerneas",
-      "Xurkitree",
-      "Yveltal",
-      "Zacian",
-      "Zacian-Crowned",
-      "Zamazenta",
-      "Zamazenta-Crowned",
-      "Zekrom",
-      "Zoroark",
-      "Arena Trap",
-      "Magnet Pull",
-      "Moody",
-      "Power Construct",
-      "Regenerator > 2",
-      "Shadow Tag",
-      "Damp Rock",
-      "Heat Rock",
-      "King's Rock",
-      "Quick Claw",
-      "Razor Fang",
-      "Smooth Rock",
-      "Assist",
-      "Astral Barrage",
-      "Baneful Bunker",
-      "Baton Pass",
-      "Belly Drum",
-      "Bolt Beak",
-      "Boomburst",
-      "Burning Bulwark",
-      "Ceaseless Edge",
-      "Chatter",
-      "Clangorous Soul",
-      "Dire Claw",
-      "Double Iron Bash",
-      "Dragon Energy",
-      "Eruption",
-      "Extreme Speed",
-      "Electrify",
-      "Electro Shot",
-      "Fillet Away",
-      "Final Gambit",
-      "Fishious Rend",
-      "Geomancy",
-      "Heal Order",
-      "Jet Punch",
-      "Last Respects",
-      "Lumina Crash",
-      "No Retreat",
-      "Octolock",
-      "Population Bomb",
-      "Power Trip",
-      "Quiver Dance",
-      "Rage Fist",
-      "Revival Blessing",
-      "Rising Voltage",
-      "Salt Cure",
-      "Shed Tail",
-      "Shell Smash",
-      "Shift Gear",
-      "Stored Power",
-      "Substitute",
-      "Surging Strikes",
-      "Tail Glow",
-      "Take Heart",
-      "Thousand Arrows",
-      "Transform",
-      "Triple Arrows",
-      "V-create",
-      "Victory Dance",
-      "Water Spout",
-      "Wicked Blow"
-    ],
-    unbanlist: ["Blazing Torque", "Combat Torque", "Light of Ruin", "Magical Torque", "Noxious Torque", "Power Shift", "Wicked Torque"]
-  },
   // National Dex
   ///////////////////////////////////////////////////////////////////
   {
     section: "National Dex"
+  },
+  {
+    name: "[Gen 9 Champions] National Dex",
+    mod: "champions",
+    ruleset: ["Standard NatDex"],
+    banlist: [
+      "ND Uber",
+      "ND AG",
+      "Arena Trap",
+      "Moody",
+      "Power Construct",
+      "Shadow Tag",
+      "King's Rock",
+      "Quick Claw",
+      "Razor Fang",
+      "Assist",
+      "Baton Pass",
+      "Last Respects",
+      "Shed Tail"
+    ]
   },
   {
     name: "[Gen 9] National Dex",
@@ -7372,6 +6914,7 @@ const Formats = [
   {
     name: "[Gen 8] National Dex",
     mod: "gen8",
+    searchShow: false,
     ruleset: ["Standard NatDex", "Dynamax Clause"],
     banlist: ["ND Uber", "ND AG", "Arena Trap", "Moody", "Power Construct", "Shadow Tag", "King's Rock", "Razor Fang", "Quick Claw", "Baton Pass"]
   },
@@ -7720,43 +7263,41 @@ const Formats = [
       "Baton Pass + Well-Baked Body"
     ],
     unbanlist: [
-      "Abomasnow-Base",
-      "Altaria-Base",
-      "Ampharos-Base",
-      "Appletun",
-      "Arboliva",
-      "Avalugg-Base",
-      "Brambleghast",
-      "Dewgong",
-      "Dusknoir",
-      "Eelektross-Base",
-      "Florges",
-      "Gastrodon",
-      "Golem-Base",
-      "Granbull",
-      "Grumpig",
-      "Hariyama",
-      "Hitmontop",
-      "Honchkrow",
-      "Klefki",
-      "Luvdisc",
-      "Lycanroc-Base",
-      "Maushold",
-      "Mimikyu-Base",
-      "Morpeko-Base",
-      "Oinkologne-M",
-      "Primeape",
-      "Raticate-Base",
-      "Spidops",
-      "Spiritomb",
-      "Sudowoodo",
-      "Swalot",
-      "Tatsugiri-Curly",
-      "Tatsugiri-Droopy",
-      "Tatsugiri-Stretchy",
-      "Thwackey",
-      "Trapinch",
-      "Wyrdeer",
+      "Alakazam-Base",
+      "Ludicolo",
+      "Gorebyss",
+      "Dugtrio-Alola",
+      "Bruxish",
+      "Camerupt-Base",
+      "Absol-Base",
+      "Furret",
+      "Samurott-Base",
+      "Heracross-Base",
+      "Sawk",
+      "Pachirisu",
+      "Regirock",
+      "Illumise",
+      "Bastiodon",
+      "Lycanroc-Midnight",
+      "Maractus",
+      "Tropius",
+      "Swampert-Base",
+      "Scrafty-Base",
+      "Lapras",
+      "Vanilluxe",
+      "Kingler",
+      "Snorlax",
+      "Bouffalant",
+      "Omastar",
+      "Tyrantrum",
+      "Shuckle",
+      "Hitmonchan",
+      "Noctowl",
+      "Dodrio",
+      "Zangoose",
+      "Floatzel",
+      "Mismagius",
+      "Machamp",
       "Ultranecrozium Z",
       "Solganium Z",
       "Lunalium Z",
@@ -8093,8 +7634,8 @@ const Formats = [
     mod: "gen9",
     searchShow: false,
     ruleset: ["[Gen 9] National Dex", "Same Letter Clause"],
-    banlist: ["Light Clay"],
-    unbanlist: ["Ogerpon-Hearthflame", "Ursaluna-Bloodmoon", "Walking Wake", "Yveltal", "Urshifu", "Naganadel"]
+    banlist: ["Light Clay", "Tapu Lele"],
+    unbanlist: ["Naganadel", "Ogerpon-Hearthflame", "Ursaluna-Bloodmoon", "Urshifu", "Walking Wake", "Yveltal"]
   },
   {
     name: "[Gen 9] National Dex STABmons",
@@ -8237,61 +7778,6 @@ const Formats = [
     searchShow: false,
     ruleset: ["Standard NatDex", "!Evasion Clause", "Evasion Moves Clause", "Evasion Abilities Clause", "Mega Rayquaza Clause", "Dynamax Clause"],
     banlist: ["ND AG", "Ultranecrozium Z", "Moody", "Shadow Tag", "Baton Pass"]
-  },
-  {
-    name: "[Gen 9] National Dex Ubers UU",
-    mod: "gen9",
-    searchShow: false,
-    ruleset: ["[Gen 9] National Dex Ubers"],
-    banlist: [
-      "Alomomola",
-      "Arceus-Normal",
-      "Arceus-Dark",
-      "Arceus-Ground",
-      "Calyrex-Ice",
-      "Deoxys-Attack",
-      "Deoxys-Speed",
-      "Ditto",
-      "Dondozo",
-      "Eternatus",
-      "Giratina-Origin",
-      "Groudon-Primal",
-      "Ho-Oh",
-      "Kyogre-Primal",
-      "Lunala",
-      "Marshadow",
-      "Mewtwo-Mega-Y",
-      "Necrozma-Dusk-Mane",
-      "Necrozma-Ultra",
-      "Salamence-Mega",
-      "Smeargle",
-      "Yveltal",
-      "Zacian-Crowned",
-      "Zygarde-50%",
-      // UUBL
-      "Arceus-Dragon",
-      "Arceus-Fairy",
-      "Arceus-Fire",
-      "Arceus-Flying",
-      "Arceus-Ghost",
-      "Arceus-Water",
-      "Blaziken-Mega",
-      "Chi-Yu",
-      "Chien-Pao",
-      "Dracovish",
-      "Flutter Mane",
-      "Groudon",
-      "Kyogre",
-      "Kyurem-Black",
-      "Rayquaza",
-      "Shaymin-Sky",
-      "Zacian",
-      "Zekrom",
-      "Power Construct",
-      "Light Clay",
-      "Ultranecrozium Z",
-      "Last Respects"
-    ]
   },
   {
     name: "[Gen 8] National Dex UU",
@@ -8642,16 +8128,6 @@ const Formats = [
         if (!pokemon.m.abils) pokemon.m.abils = [];
         if (!pokemon.m.abils.includes(effect)) pokemon.m.abils.push(effect);
       }
-    }
-  },
-  {
-    name: "[Gen 9] Live Patch Battles Ver 1.0.0",
-    threads: [`&bullet; <a href="https://twitter.com/pokemonpatches">https://twitter.com/pokemonpatches</a>`],
-    mod: "afd",
-    team: "random",
-    ruleset: ["[Gen 9] Random Battle"],
-    onBegin() {
-      this.add(`raw|<div class="broadcast-blue"><b><a href="https://twitter.com/pokemonpatches">Check out the patch notes!</a></b></div>`);
     }
   },
   {
@@ -10007,6 +9483,7 @@ const Formats = [
     name: "[Gen 8] Doubles OU",
     mod: "gen8",
     gameType: "doubles",
+    searchShow: false,
     ruleset: ["Standard Doubles", "Dynamax Clause"],
     banlist: ["DUber", "Power Construct", "Shadow Tag", "Swagger"]
   },
@@ -10021,6 +9498,7 @@ const Formats = [
     name: "[Gen 6] Doubles OU",
     mod: "gen6",
     gameType: "doubles",
+    searchShow: false,
     ruleset: ["Standard Doubles"],
     banlist: ["DUber", "Soul Dew", "Dark Void", "Swagger"]
   },
@@ -10355,6 +9833,13 @@ const Formats = [
     searchShow: false,
     ruleset: ["Standard Doubles", "Evasion Abilities Clause", "Evasion Items Clause"],
     banlist: ["DUber", "Dark Void"]
+  },
+  {
+    name: "[Gen 8 BDSP] Battle Festival Doubles",
+    mod: "gen8bdsp",
+    gameType: "doubles",
+    searchShow: false,
+    ruleset: ["Flat Rules", "Min Source Gen = 8"]
   },
   {
     name: "[Gen 8] Doubles Custom Game",
@@ -10907,16 +10392,6 @@ const Formats = [
     column: 4
   },
   {
-    name: "[Gen 6] VGC 2016",
-    mod: "gen6",
-    gameType: "doubles",
-    searchShow: false,
-    bestOfDefault: true,
-    ruleset: ["Flat Rules", "Min Source Gen = 6", "Limit Two Restricted"],
-    restricted: ["Restricted Legendary"],
-    banlist: ["Soul Dew"]
-  },
-  {
     name: "[Gen 6] VGC 2015",
     mod: "gen6",
     gameType: "doubles",
@@ -10980,13 +10455,6 @@ const Formats = [
     mod: "gen5",
     searchShow: false,
     ruleset: ["Standard", "Sleep Clause Mod"]
-  },
-  {
-    name: "[Gen 5] UU",
-    mod: "gen5",
-    searchShow: false,
-    ruleset: ["Standard", "Evasion Abilities Clause", "Sleep Clause Mod"],
-    banlist: ["Uber", "OU", "UUBL", "Arena Trap", "Drought", "Sand Stream", "Snow Warning", "Prankster + Assist", "Prankster + Copycat", "Baton Pass", "Swagger"]
   },
   {
     name: "[Gen 5] RU",
@@ -11118,6 +10586,14 @@ const Formats = [
     banlist: ["Chatot", "Dark Void", "Sky Drop", "Soul Dew"]
   },
   {
+    name: "[Gen 5] BW1 OU",
+    desc: "A time capsule metagame that reflects the state of [Gen 5] OU before the release of Pok&eacute;mon Black 2 and White 2.",
+    mod: "gen5bw1",
+    searchShow: false,
+    ruleset: ["Standard", "Sleep Clause Mod", "Baton Pass Stat Clause"],
+    banlist: ["Uber", "Drizzle ++ Swift Swim", "King's Rock", "Razor Fang", "Soul Dew", "Swagger"]
+  },
+  {
     name: "[Gen 5] Custom Game",
     mod: "gen5",
     searchShow: false,
@@ -11191,6 +10667,14 @@ const Formats = [
     searchShow: false,
     ruleset: ["Standard"],
     banlist: ["AG"]
+  },
+  {
+    name: "[Gen 4] UU",
+    mod: "gen4",
+    searchShow: false,
+    ruleset: ["[Gen 4] OU", "!Baton Pass Stat Trap Clause", "!Freeze Clause Mod"],
+    banlist: ["OU", "UUBL", "Baton Pass"],
+    unbanlist: ["Arena Trap", "Snow Cloak", "Quick Claw", "Swagger"]
   },
   {
     name: "[Gen 4] NU",

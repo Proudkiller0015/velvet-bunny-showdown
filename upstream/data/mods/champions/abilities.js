@@ -1,4 +1,4 @@
-// Showdown 567c1ced: data/mods/champions/abilities.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown fa76963d: data/mods/champions/abilities.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -59,6 +59,28 @@ const Abilities = {
     inherit: true,
     isNonstandard: null
   },
+  flashfire: {
+    inherit: true,
+    onEnd(pokemon) {
+      if (!pokemon.species.isMega) {
+        pokemon.removeVolatile("flashfire");
+      }
+    },
+    condition: {
+      onModifyAtk(atk, attacker, defender, move) {
+        if (move.type === "Fire" && (attacker.hasAbility("flashfire") || attacker.species.isMega)) {
+          this.debug("Flash Fire boost");
+          return this.chainModify(1.5);
+        }
+      },
+      onModifySpA(atk, attacker, defender, move) {
+        if (move.type === "Fire" && (attacker.hasAbility("flashfire") || attacker.species.isMega)) {
+          this.debug("Flash Fire boost");
+          return this.chainModify(1.5);
+        }
+      }
+    }
+  },
   healer: {
     inherit: true,
     onResidual(pokemon) {
@@ -110,6 +132,21 @@ const Abilities = {
   spicyspray: {
     inherit: true,
     isNonstandard: null
+  },
+  stalwart: {
+    inherit: true,
+    onModifyMove(move) {
+      move.tracksTarget = move.target !== "scripted";
+      move.flags.bypasssub = 1;
+    }
+  },
+  toxicboost: {
+    inherit: true,
+    onBasePower(basePower, attacker, defender, move) {
+      if ((attacker.status === "psn" || attacker.status === "tox") && move.category === "Physical") {
+        return this.chainModify(2);
+      }
+    }
   },
   unseenfist: {
     inherit: true,
