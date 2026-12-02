@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-23-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796190565\n|gametype|singles\n|player|p1|Som_Times|102|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Annihilape|\n|poke|p1|Hawlucha|\n|poke|p1|Iron Hands|\n|poke|p1|Breloom|\n|poke|p1|Tauros-Paldea-Aqua, M|\n|poke|p1|Great Tusk|\n|poke|p2|Kingambit|\n|poke|p2|Walking Wake|\n|poke|p2|Cinderace|\n|poke|p2|Hatterene|\n|poke|p2|Iron Valiant|\n|poke|p2|Deoxys-Speed|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1796190577\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Great Tusk|Great Tusk|371/371\n|switch|p2a: Deoxys|Deoxys-Speed|241/241\n|-ability|p2a: Deoxys|Pressure\n|-enditem|p1a: Great Tusk|Booster Energy\n|-activate|p1a: Great Tusk|ability: Protosynthesis|[fromitem]\n|-start|p1a: Great Tusk|protosynthesisatk\n|turn|1\n|\n|t:|1796190592\n|-terastallize|p2a: Deoxys|Psychic\n|-terastallize|p1a: Great Tusk|Ground\n|move|p2a: Deoxys|Psycho Boost|p1a: Great Tusk\n|-damage|p1a: Great Tusk|0 fnt\n|-unboost|p2a: Deoxys|spa|2\n|faint|p1a: Great Tusk\n|-end|p1a: Great Tusk|Protosynthesis|[silent]\n|-damage|p2a: Deoxys|217/241|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796190637\n|switch|p1a: Breloom|Breloom|261/261\n|turn|2\n|\n|t:|1796190640\n|move|p2a: Deoxys|Psycho Boost|p1a: Breloom\n|-supereffective|p1a: Breloom\n|-enditem|p1a: Breloom|Focus Sash\n|-damage|p1a: Breloom|1/261\n|-unboost|p2a: Deoxys|spa|2\n|-damage|p2a: Deoxys|193/241|[from] item: Life Orb\n|move|p1a: Breloom|Swords Dance|p1a: Breloom\n|-boost|p1a: Breloom|atk|2\n|\n|upkeep\n|turn|3\n|\n|t:|1796190657\n|move|p1a: Breloom|Mach Punch|p2a: Deoxys\n|debug|Base Power: 40\n|debug|Technician boost\n|-resisted|p2a: Deoxys\n|-damage|p2a: Deoxys|83/241\n|move|p2a: Deoxys|Stealth Rock|p1a: Breloom\n|-sidestart|p1: Som_Times|move: Stealth Rock\n|\n|upkeep\n|turn|4\n|\n|t:|1796190664\n|move|p1a: Breloom|Mach Punch|p2a: Deoxys\n|debug|Base Power: 40\n|debug|Technician boost\n|-resisted|p2a: Deoxys\n|-damage|p2a: Deoxys|0 fnt\n|faint|p2a: Deoxys\n|\n|upkeep\n|\n|t:|1796190664\n|switch|p2a: Walking Wake|Walking Wake|342/342\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796190671
+}
