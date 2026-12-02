@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-44-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1796196655\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|wolfe27|170|1143\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Rillaboom|\n|poke|p1|Gholdengo|\n|poke|p1|Great Tusk|\n|poke|p1|Moltres|\n|poke|p1|Raging Bolt|\n|poke|p1|Kingambit|\n|poke|p2|Kyogre|\n|poke|p2|Ceruledge|\n|poke|p2|Absol|\n|poke|p2|Blaziken|\n|poke|p2|Ninetales|\n|poke|p2|Scyther|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1796196661\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Raging Bolt|Raging Bolt|391/391\n|switch|p2a: Blaziken|Blaziken|302/302\n|turn|1\n|\n|t:|1796196672\n|detailschange|p2a: Blaziken|Blaziken-Mega\n|-mega|p2a: Blaziken|Blaziken|Blazikenite\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Raging Bolt|Draco Meteor|p2a: Blaziken\n|-damage|p2a: Blaziken|0 fnt\n|-unboost|p1a: Raging Bolt|spa|2\n|faint|p2a: Blaziken\n|detailschange|p2: Blaziken|Blaziken|[silent]\n|\n|upkeep\n|\n|t:|1796196682\n|switch|p2a: Absol|Absol|271/271\n|turn|2\n|\n|t:|1796196686\n|-end|p1a: Raging Bolt|Protosynthesis|[silent]\n|switch|p1a: Great Tusk|Great Tusk|371/371\n|move|p2a: Absol|Swords Dance|p2a: Absol\n|-boost|p2a: Absol|atk|2\n|\n|upkeep\n|turn|3\n|\n|t:|1796196694\n|-terastallize|p1a: Great Tusk|Fighting\n|move|p1a: Great Tusk|Close Combat|p2a: Absol\n|-supereffective|p2a: Absol\n|-damage|p2a: Absol|0 fnt\n|-unboost|p1a: Great Tusk|def|1\n|-unboost|p1a: Great Tusk|spd|1\n|faint|p2a: Absol\n|\n|upkeep\n|\n|t:|1796196703\n|switch|p2a: Kyogre|Kyogre|404/404\n|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Kyogre\n|turn|4\n|\n|t:|1796196709\n|move|p1a: Great Tusk|Close Combat|p2a: Kyogre\n|-damage|p2a: Kyogre|172/404\n|-unboost|p1a: Great Tusk|def|1\n|-unboost|p1a: Great Tusk|spd|1\n|move|p2a: Kyogre|Calm Mind|p2a: Kyogre\n|-boost|p2a: Kyogre|spa|1\n|-boost|p2a: Kyogre|spd|1\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796196711
+}
