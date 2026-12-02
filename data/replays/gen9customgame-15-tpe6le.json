@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-15-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796188743\n|gametype|singles\n|player|p1|Som_Times|102|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Garganacl|\n|poke|p1|Glimmora|\n|poke|p1|Tyranitar|\n|poke|p1|Kleavor|\n|poke|p1|Coalossal|\n|poke|p1|Ogerpon-Cornerstone, F|\n|poke|p2|Slowking-Galar|\n|poke|p2|Ribombee-Totem|\n|poke|p2|Dondozo|\n|poke|p2|Zamazenta-*|\n|poke|p2|Hydreigon|\n|poke|p2|Kingambit|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1796188765\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Glimmora|Glimmora|369/369\n|switch|p2a: Kingambit|Kingambit|341/341\n|-item|p1a: Glimmora|Air Balloon\n|turn|1\n|\n|t:|1796188777\n|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora\n|-singleturn|p1a: Glimmora|move: Protect\n|move|p2a: Kingambit|Iron Head|p1a: Glimmora\n|-activate|p1a: Glimmora|move: Protect\n|-damage|p2a: Kingambit|299/341|[from] Spiky Shield|[of] p1a: Glimmora\n|\n|upkeep\n|turn|2\n|\n|t:|1796188817\n|move|p2a: Kingambit|Iron Head|p1a: Glimmora\n|-supereffective|p1a: Glimmora\n|-damage|p1a: Glimmora|79/369\n|-activate|p1a: Glimmora|ability: Toxic Debris\n|-sidestart|p2: Velvet Bunny|move: Toxic Spikes\n|-enditem|p1a: Glimmora|Air Balloon\n|move|p1a: Glimmora|Spikes|p2a: Kingambit\n|-sidestart|p2: Velvet Bunny|Spikes\n|\n|upkeep\n|turn|3\n|\n|t:|1796188825\n|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora\n|-singleturn|p1a: Glimmora|move: Protect\n|move|p2a: Kingambit|Iron Head|p1a: Glimmora\n|-activate|p1a: Glimmora|move: Protect\n|-damage|p2a: Kingambit|257/341|[from] Spiky Shield|[of] p1a: Glimmora\n|\n|upkeep\n|turn|4\n|\n|t:|1796188832\n|move|p2a: Kingambit|Iron Head|p1a: Glimmora\n|-supereffective|p1a: Glimmora\n|-damage|p1a: Glimmora|0 fnt\n|-activate|p1a: Glimmora|ability: Toxic Debris\n|-sidestart|p2: Velvet Bunny|move: Toxic Spikes\n|faint|p1a: Glimmora\n|\n|upkeep\n|\n|t:|1796188842\n|switch|p1a: Coalossal|Coalossal|416/416\n|-item|p1a: Coalossal|Air Balloon\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796188851
+}
