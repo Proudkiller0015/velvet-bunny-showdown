@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-20-tpe6le",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1796189549\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1095\n|player|p2|wolfe27|170|1027\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Dragapult, F|\n|poke|p1|Tinkaton, F|\n|poke|p1|Indeedee-F, F|\n|poke|p1|Mimikyu, M|\n|poke|p1|Kyurem-Black|\n|poke|p1|Volcanion|\n|poke|p2|Blastoise, M|\n|poke|p2|Walking Wake|\n|poke|p2|Politoed, M|\n|poke|p2|Aerodactyl, F|\n|poke|p2|Ursaluna-Bloodmoon, M|\n|poke|p2|Charizard, M|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796189587\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dragapult|Dragapult, F|100/100\n|switch|p2a: Politoed|Politoed, M|100/100\n|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed\n|turn|1\n|\n|t:|1796189638\n|-terastallize|p1a: Dragapult|Dragon\n|move|p2a: Politoed|Detect|p2a: Politoed\n|-singleturn|p2a: Politoed|Protect\n|move|p1a: Dragapult|Outrage|p2a: Politoed\n|-activate|p2a: Politoed|move: Protect\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1796189660\n|move|p2a: Politoed|Detect|p2a: Politoed\n|-singleturn|p2a: Politoed|Protect\n|move|p1a: Dragapult|Outrage|p2a: Politoed\n|-activate|p2a: Politoed|move: Protect\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|3\n|\n|t:|1796189666\n|move|p2a: Politoed|Detect||[still]\n|-fail|p2a: Politoed\n|move|p1a: Dragapult|Outrage|p2a: Politoed\n|-damage|p2a: Politoed|6/100\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1796189671\n|move|p2a: Politoed|Detect|p2a: Politoed\n|-singleturn|p2a: Politoed|Protect\n|move|p1a: Dragapult|Outrage|p2a: Politoed|[from] lockedmove\n|-activate|p2a: Politoed|move: Protect\n|-start|p1a: Dragapult|confusion|[fatigue]\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|5\n|\n|t:|1796189683\n|move|p2a: Politoed|Detect||[still]\n|-fail|p2a: Politoed\n|-activate|p1a: Dragapult|confusion\n|move|p1a: Dragapult|Outrage|p2a: Politoed\n|-damage|p2a: Politoed|0 fnt\n|faint|p2a: Politoed\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|\n|t:|1796189690\n|switch|p2a: Blastoise|Blastoise, M|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796189691
+}
