@@ -1,0 +1,12 @@
+{
+	"id": "gen9randombattle-3-tpfar3",
+	"format": "[Gen 9] Random Battle",
+	"players": [
+		"Bunny Hard",
+		"ildemarrrrr"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆ildemarrrrr\n|t:|1796230872\n|gametype|singles\n|player|p1|Bunny Hard|bunny.png|1298\n|player|p2|ildemarrrrr|2|1000\n|gen|9\n|tier|[Gen 9] Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796230872\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dachsbun|Dachsbun, L92, M|100/100\n|switch|p2a: Polteageist|Polteageist, L78|100/100\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1796230906\n|switch|p1a: Porygon-Z|Porygon-Z, L83|100/100\n|switch|p2a: Phione|Phione, L91|100/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796230916\n|move|p1a: Porygon-Z|Tri Attack|p2a: Phione\n|-damage|p2a: Phione|55/100\n|move|p2a: Phione|Scald|p1a: Porygon-Z\n|-damage|p1a: Porygon-Z|63/100\n|\n|-heal|p2a: Phione|61/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796230935\n|switch|p1a: Amoonguss|Amoonguss, L82, M|100/100\n|switch|p2a: Kyurem|Kyurem, L77|100/100\n|-ability|p2a: Kyurem|Pressure\n|\n|upkeep\n|turn|4\n|\n|t:|1796230946\n|switch|p1a: Dachsbun|Dachsbun, L92, M|100/100\n|move|p2a: Kyurem|Freeze-Dry|p1a: Dachsbun\n|-damage|p1a: Dachsbun|71/100\n|\n|-heal|p1a: Dachsbun|77/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796230956
+}
