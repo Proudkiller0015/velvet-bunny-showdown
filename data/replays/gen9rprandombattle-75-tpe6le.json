@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-75-tpe6le",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796209258\n|gametype|singles\n|badge|p2|bronze|gen9rprandombattle|3-3\n|player|p1|Bunny Easy|bunny.png|1286\n|player|p2|Guvila|alec-anime|1330\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796209259\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Banette|Banette, L93, M|100/100\n|switch|p2a: Politoed|Politoed, L88, M|100/100\n|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796209269\n|move|p1a: Banette|Poltergeist|p2a: Politoed\n|-activate|p2a: Politoed|move: Poltergeist|Choice Specs\n|-damage|p2a: Politoed|30/100\n|-damage|p1a: Banette|90/100|[from] item: Life Orb\n|move|p2a: Politoed|Weather Ball|p1a: Banette\n|-damage|p1a: Banette|0 fnt\n|faint|p1a: Banette\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|\n|t:|1796209269\n|switch|p1a: Sunflora|Sunflora, M|100/100\n|turn|2\n|\n|t:|1796209289\n|switch|p2a: Lokix|Lokix, L82, F|100/100\n|move|p1a: Sunflora|Fire Blast|p2a: Lokix\n|-supereffective|p2a: Lokix\n|-damage|p2a: Lokix|6/100\n|-damage|p1a: Sunflora|91/100|[from] item: Life Orb\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|3\n|\n|t:|1796209298\n|-terastallize|p1a: Sunflora|Fire\n|move|p2a: Lokix|First Impression|p1a: Sunflora\n|-resisted|p1a: Sunflora\n|-damage|p1a: Sunflora|50/100\n|move|p1a: Sunflora|Fire Blast|p2a: Lokix|[miss]\n|-miss|p1a: Sunflora|p2a: Lokix\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1796209307\n|move|p2a: Lokix|U-turn|p1a: Sunflora\n|-resisted|p1a: Sunflora\n|-damage|p1a: Sunflora|19/100\n|\n|t:|1796209312\n|switch|p2a: Politoed|Politoed, L88, M|30/100|[from] U-turn\n|move|p1a: Sunflora|Fire Blast|p2a: Politoed\n|-resisted|p2a: Politoed\n|-damage|p2a: Politoed|14/100\n|-damage|p1a: Sunflora|9/100|[from] item: Life Orb\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|5\n|\n|t:|1796209322\n|move|p2a: Politoed|Undertow|p1a: Sunflora\n|-supereffective|p1a: Sunflora\n|-damage|p1a: Sunflora|0 fnt\n|faint|p1a: Sunflora\n|\n|-weather|none\n|upkeep\n|\n|t:|1796209322\n|switch|p1a: Brute Bonnet|Brute Bonnet, L80|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796209332
+}
