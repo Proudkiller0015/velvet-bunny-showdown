@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-80-tpe6le",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796217244\n|gametype|singles\n|badge|p2|silver|gen9rprandombattle|2-2\n|player|p1|Bunny Easy|bunny.png|1281\n|player|p2|Guvila|alec-anime|1335\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796217244\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Mimikyu|Mimikyu, L79, M|100/100\n|switch|p2a: Blastoise|Blastoise, L80, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796217251\n|move|p1a: Mimikyu|Play Rough|p2a: Blastoise\n|-damage|p2a: Blastoise|64/100\n|-damage|p1a: Mimikyu|91/100|[from] item: Life Orb\n|move|p2a: Blastoise|Shell Smash|p2a: Blastoise\n|-unboost|p2a: Blastoise|def|1\n|-unboost|p2a: Blastoise|spd|1\n|-boost|p2a: Blastoise|atk|2\n|-boost|p2a: Blastoise|spa|2\n|-boost|p2a: Blastoise|spe|2\n|-enditem|p2a: Blastoise|White Herb\n|-clearnegativeboost|p2a: Blastoise|[silent]\n|\n|upkeep\n|turn|2\n|\n|t:|1796217263\n|move|p2a: Blastoise|Ice Beam|p1a: Mimikyu\n|-activate|p1a: Mimikyu|ability: Disguise\n|-damage|p1a: Mimikyu|91/100\n|detailschange|p1a: Mimikyu|Mimikyu-Busted, L79, M\n|-damage|p1a: Mimikyu|78/100|[from] pokemon: Mimikyu-Busted\n|move|p1a: Mimikyu|Play Rough|p2a: Blastoise\n|-damage|p2a: Blastoise|27/100\n|-damage|p1a: Mimikyu|69/100|[from] item: Life Orb\n|\n|upkeep\n|turn|3\n|\n|t:|1796217274\n|move|p2a: Blastoise|Hydro Pump|p1a: Mimikyu\n|-damage|p1a: Mimikyu|0 fnt\n|faint|p1a: Mimikyu\n|\n|upkeep\n|\n|t:|1796217274\n|switch|p1a: Brute Bonnet|Brute Bonnet, L80|100/100\n|turn|4\n|\n|t:|1796217281\n|move|p2a: Blastoise|Ice Beam|p1a: Brute Bonnet\n|-supereffective|p1a: Brute Bonnet\n|-damage|p1a: Brute Bonnet|38/100\n|move|p1a: Brute Bonnet|Seed Bomb|p2a: Blastoise\n|-supereffective|p2a: Blastoise\n|-damage|p2a: Blastoise|0 fnt\n|faint|p2a: Blastoise\n|\n|-heal|p1a: Brute Bonnet|45/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1796217292\n|switch|p2a: Charizard|Charizard, L85, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796217292
+}
