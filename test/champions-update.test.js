@@ -121,6 +121,26 @@ check(Vanilla.forGen(9).moves.get('rockslide').accuracy === 90, 'official Gen 9 
 	check(official === 112, `official Gen 9 Toxic Boost is untouched (${official})`);
 }
 
+// Toxic Boost: bad poison stays at 1/16 a turn in RP; it still grows in official Gen 9.
+{
+	const lost = (formatid) => {
+		const b = new Battle({ formatid, seed: [1, 2, 3, 4] });
+		const mon = { level: 100, evs: {}, ivs: {}, nature: 'Hardy', item: '' };
+		b.setPlayer('p1', { team: [{ ...mon, species: 'Zangoose', ability: 'Toxic Boost', moves: ['splash'] }] });
+		b.setPlayer('p2', { team: [{ ...mon, species: 'Snorlax', ability: 'Thick Fat', moves: ['splash'] }] });
+		if (b.requestState === 'teampreview') b.makeChoices('team 1', 'team 1');
+		const z = b.p1.active[0];
+		z.setStatus('tox');
+		const hits = [];
+		for (let n = 0; n < 4; n++) { const hp = z.hp; b.makeChoices('move splash', 'move splash'); hits.push(hp - z.hp); }
+		return hits;
+	};
+	const rp = lost('gen9rpcustomgame');
+	const official = lost('gen9customgame');
+	check(rp.every(h => h === rp[0]) && rp[0] > 0, `Toxic Boost: bad poison stays the same each turn in RP (${rp.join(', ')})`);
+	check(official[3] === 4 * official[0], `official Gen 9 bad poison still grows (${official.join(', ')})`);
+}
+
 // Regulation M-D: Mega Tatsugiri has Special Order, +1 Sp. Atk when it Mega Evolves.
 {
 	const b = battle(

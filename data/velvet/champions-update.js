@@ -13,7 +13,8 @@
  *
  * Regulation M-D (Champions v1.3.0, live 2 Dec 2026), owner the same day: "add buffs" (its buffs, not
  * its nerfs: Dondozo and the Rock Slide flinch stay as they are here).
- *   Abilities  Toxic Boost: 2x physical power while poisoned (was 1.5x).
+ *   Abilities  Toxic Boost: 2x physical power while poisoned (was 1.5x), and bad poison stays at its first
+ *              turn's 1/16 instead of growing (the owner, 2 Dec 2026).
  *              Special Order (new): +1 Sp. Atk on entry. It is Mega Tatsugiri's ability, replacing
  *              Commander, which does nothing in singles. Mega Heatran's Water Compaction is the same as
  *              the owner's 26 Nov call (unnerfs.js).
@@ -39,8 +40,12 @@ exports.abilities = (data) => {
 					return this.chainModify(2);
 				}
 			},
-			shortDesc: "While this Pokemon is poisoned, its physical attacks have 2x power.",
-			desc: "While this Pokemon is poisoned, the power of its physical attacks is doubled.",
+			// Badly poisoned: the first turn's 1/16 every turn, never more.
+			onDamage(damage, target, source, effect) {
+				if (effect && effect.id === 'tox') return this.clampIntRange(target.baseMaxhp / 16, 1);
+			},
+			shortDesc: "While poisoned, physical attacks have 2x power. Bad poison doesn't worsen.",
+			desc: "While this Pokemon is poisoned, the power of its physical attacks is doubled. If it is badly poisoned, it loses 1/16 of its maximum HP each turn, as on the first turn, instead of more each turn.",
 		};
 	}
 	data.specialorder = {
