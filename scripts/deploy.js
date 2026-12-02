@@ -99,8 +99,15 @@ function writeFlag(flag) {
 	const run = cmd => execSync(cmd, { cwd: root, stdio: 'pipe' });
 	run('git add data/deploy-pending.json');
 	try { run(`git commit -q -m "deploy hold: ${flag.at ? 'pending' : 'released'}"`); } catch (e) { /* nothing changed */ }
-	run('git pull -q --rebase --autostash');
-	run('git push -q');
+	// The live server commits to main on its own (replays, ladder, friends), and one landing between
+	// the pull and the push gets the push refused ("cannot lock ref", 2 Dec 2026). Pull and try again.
+	for (let tries = 1; ; tries++) {
+		run('git pull -q --rebase --autostash');
+		try { run('git push -q'); return; } catch (e) {
+			if (tries >= 5) throw e;
+			execSync(process.platform === 'win32' ? 'ping -n 4 127.0.0.1' : 'sleep 3', { stdio: 'ignore' });
+		}
+	}
 }
 
 (async () => {
