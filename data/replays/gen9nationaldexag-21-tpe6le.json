@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-21-tpe6le",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1796189731\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1124\n|player|p2|wolfe27|170|1021\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Kingambit, M|\n|poke|p1|Cresselia, F|\n|poke|p1|Kyurem-Black|\n|poke|p1|Iron Valiant|\n|poke|p1|Talonflame, F|\n|poke|p1|Clefable, M|\n|poke|p2|Blastoise, F|\n|poke|p2|Walking Wake|\n|poke|p2|Politoed, F|\n|poke|p2|Aerodactyl, F|\n|poke|p2|Ursaluna-Bloodmoon, M|\n|poke|p2|Charizard, M|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796189737\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Valiant|Iron Valiant|100/100\n|switch|p2a: Aerodactyl|Aerodactyl, F|100/100\n|-enditem|p1a: Iron Valiant|Booster Energy\n|-activate|p1a: Iron Valiant|ability: Quark Drive|[fromitem]\n|-start|p1a: Iron Valiant|quarkdrivespe\n|turn|1\n|\n|t:|1796189750\n|-terastallize|p1a: Iron Valiant|Steel\n|move|p1a: Iron Valiant|Spirit Break|p2a: Aerodactyl\n|-damage|p2a: Aerodactyl|33/100\n|-unboost|p2a: Aerodactyl|spa|1\n|move|p2a: Aerodactyl|Tailwind|p2a: Aerodactyl\n|-sidestart|p2: wolfe27|move: Tailwind\n|\n|upkeep\n|turn|2\n|\n|t:|1796189758\n|move|p2a: Aerodactyl|Stealth Rock|p1a: Iron Valiant\n|-sidestart|p1: Bunny Easy|move: Stealth Rock\n|move|p1a: Iron Valiant|Knock Off|p2a: Aerodactyl\n|-damage|p2a: Aerodactyl|0 fnt\n|faint|p2a: Aerodactyl\n|\n|upkeep\n|\n|t:|1796189763\n|switch|p2a: Politoed|Politoed, F|100/100\n|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed\n|turn|3\n|\n|t:|1796189771\n|move|p2a: Politoed|Detect|p2a: Politoed\n|-singleturn|p2a: Politoed|Protect\n|move|p1a: Iron Valiant|Spirit Break|p2a: Politoed\n|-activate|p2a: Politoed|move: Protect\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1796189785\n|switch|p2a: Blastoise|Blastoise, F|100/100\n|move|p1a: Iron Valiant|Spirit Break|p2a: Blastoise\n|-damage|p2a: Blastoise|70/100\n|-unboost|p2a: Blastoise|spa|1\n|\n|-weather|RainDance|[upkeep]\n|-heal|p2a: Blastoise|76/100|[from] ability: Rain Dish\n|-heal|p2a: Blastoise|82/100|[from] item: Leftovers\n|-sideend|p2: wolfe27|move: Tailwind\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796189791
+}
