@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-83-tpe6le",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796217781\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1243\n|player|p2|Guvila|alec-anime|1375\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796217781\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Deoxys|Deoxys, L74|100/100\n|switch|p2a: Copperajah|Copperajah, L86, M|100/100\n|-ability|p1a: Deoxys|Pressure\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796217789\n|move|p1a: Deoxys|Psycho Boost|p2a: Copperajah|[miss]\n|-miss|p1a: Deoxys|p2a: Copperajah\n|move|p2a: Copperajah|Knock Off|p1a: Deoxys\n|-supereffective|p1a: Deoxys\n|-damage|p1a: Deoxys|0 fnt\n|-enditem|p1a: Deoxys|Life Orb|[from] move: Knock Off|[of] p2a: Copperajah\n|faint|p1a: Deoxys\n|\n|upkeep\n|\n|t:|1796217789\n|switch|p1a: Toxicroak|Toxicroak, L84, F|100/100\n|turn|2\n|\n|t:|1796217805\n|switch|p2a: Malamar|Malamar, L82, M|100/100\n|-terastallize|p1a: Toxicroak|Fighting\n|move|p1a: Toxicroak|Close Combat|p2a: Malamar\n|-damage|p2a: Malamar|7/100\n|-unboost|p1a: Toxicroak|def|1\n|-unboost|p1a: Toxicroak|spd|1\n|-damage|p1a: Toxicroak|91/100|[from] item: Life Orb\n|\n|upkeep\n|turn|3\n|\n|t:|1796217819\n|move|p1a: Toxicroak|Close Combat|p2a: Malamar\n|-damage|p2a: Malamar|0 fnt\n|-unboost|p1a: Toxicroak|def|1\n|-unboost|p1a: Toxicroak|spd|1\n|faint|p2a: Malamar\n|-damage|p1a: Toxicroak|81/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796217840\n|switch|p2a: Terapagos|Terapagos, L77, M|100/100\n|-activate|p2a: Terapagos|ability: Tera Shift\n|detailschange|p2a: Terapagos|Terapagos-Terastal, L77, M\n|-heal|p2a: Terapagos|100/100|[silent]\n|turn|4\n|\n|t:|1796217849\n|move|p1a: Toxicroak|Close Combat|p2a: Terapagos\n|-activate|p2a: Terapagos|ability: Tera Shell\n|-resisted|p2a: Terapagos\n|-damage|p2a: Terapagos|58/100\n|-unboost|p1a: Toxicroak|def|1\n|-unboost|p1a: Toxicroak|spd|1\n|-damage|p1a: Toxicroak|71/100|[from] item: Life Orb\n|move|p2a: Terapagos|Tera Starstorm|p1a: Toxicroak\n|-damage|p1a: Toxicroak|0 fnt\n|faint|p1a: Toxicroak\n|\n|upkeep\n|\n|t:|1796217849\n|switch|p1a: Arceus|Arceus-Grass, L73|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796217852
+}
