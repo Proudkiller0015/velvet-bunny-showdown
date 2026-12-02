@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-54-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1796200796\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|wolfe27|170|1238\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Dragonite|\n|poke|p1|Great Tusk|\n|poke|p1|Ceruledge|\n|poke|p1|Dragapult|\n|poke|p1|Primarina|\n|poke|p1|Deoxys-Speed|\n|poke|p2|Gyarados|\n|poke|p2|Walking Wake|\n|poke|p2|Malaconda|\n|poke|p2|Aerodactyl|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1796200810\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dragonite|Dragonite|323/323\n|switch|p2a: Gyarados|Gyarados, shiny|370/370\n|-ability|p2a: Gyarados|Intimidate|boost\n|-unboost|p1a: Dragonite|atk|1\n|turn|1\n|\n|t:|1796200818\n|move|p1a: Dragonite|Outrage|p2a: Gyarados\n|-damage|p2a: Gyarados|195/370\n|move|p2a: Gyarados|Rain Dance|p2a: Gyarados\n|-weather|RainDance\n|\n|-weather|RainDance|[upkeep]\n|-heal|p2a: Gyarados|218/370|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796200826\n|move|p1a: Dragonite|Outrage|p2a: Gyarados|[from] lockedmove\n|-damage|p2a: Gyarados|56/370\n|-start|p1a: Dragonite|confusion|[fatigue]\n|move|p2a: Gyarados|Thunder|p1a: Dragonite\n|debug|Multiscale weaken\n|-damage|p1a: Dragonite|281/323\n|\n|-weather|RainDance|[upkeep]\n|-heal|p2a: Gyarados|79/370|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796200839\n|-terastallize|p2a: Gyarados|Electric\n|-activate|p1a: Dragonite|confusion\n|-damage|p1a: Dragonite|244/323|[from] confusion\n|move|p2a: Gyarados|Thunder|p1a: Dragonite\n|-damage|p1a: Dragonite|123/323\n|-status|p1a: Dragonite|par\n|\n|-weather|RainDance|[upkeep]\n|-heal|p2a: Gyarados|102/370|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796200848\n|switch|p1a: Dragapult|Dragapult|317/317\n|move|p2a: Gyarados|Thunder|p1a: Dragapult\n|-resisted|p1a: Dragapult\n|-damage|p1a: Dragapult|230/317\n|-status|p1a: Dragapult|par\n|\n|-weather|RainDance|[upkeep]\n|-heal|p2a: Gyarados|125/370|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796200851
+}
