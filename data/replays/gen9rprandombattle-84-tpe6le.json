@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-84-tpe6le",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796218018\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1233\n|player|p2|Guvila|alec-anime|1388\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796218018\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Necrozma|Necrozma-Dawn-Wings, L76|100/100\n|switch|p2a: Manaphy|Manaphy, L78|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796218026\n|move|p2a: Manaphy|Tail Glow|p2a: Manaphy\n|-boost|p2a: Manaphy|spa|3\n|move|p1a: Necrozma|Moongeist Beam|p2a: Manaphy\n|-damage|p2a: Manaphy|39/100\n|-damage|p1a: Necrozma|91/100|[from] item: Life Orb\n|\n|-heal|p2a: Manaphy|45/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796218037\n|move|p2a: Manaphy|Surf|p1a: Necrozma\n|-damage|p1a: Necrozma|24/100\n|move|p1a: Necrozma|Moongeist Beam|p2a: Manaphy\n|-damage|p2a: Manaphy|0 fnt\n|faint|p2a: Manaphy\n|-damage|p1a: Necrozma|14/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796218057\n|switch|p2a: Skeledirge|Skeledirge, L79, M|100/100\n|turn|3\n|\n|t:|1796218060\n|move|p1a: Necrozma|Moongeist Beam|p2a: Skeledirge\n|-supereffective|p2a: Skeledirge\n|-damage|p2a: Skeledirge|0 fnt\n|faint|p2a: Skeledirge\n|-damage|p1a: Necrozma|4/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796218069\n|switch|p2a: Hydreigon|Hydreigon, L79, F|100/100\n|turn|4\n|\n|t:|1796218072\n|move|p2a: Hydreigon|Dark Pulse|p1a: Necrozma\n|-supereffective|p1a: Necrozma\n|-damage|p1a: Necrozma|0 fnt\n|faint|p1a: Necrozma\n|-damage|p2a: Hydreigon|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796218072\n|switch|p1a: Hydreigon|Hydreigon, L79, M|100/100\n|turn|5\n|\n|t:|1796218080\n|move|p2a: Hydreigon|Draco Meteor|p1a: Hydreigon\n|-supereffective|p1a: Hydreigon\n|-damage|p1a: Hydreigon|0 fnt\n|-unboost|p2a: Hydreigon|spa|2\n|faint|p1a: Hydreigon\n|-damage|p2a: Hydreigon|81/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796218080\n|switch|p1a: Dodrio|Dodrio, L85, F|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796218092
+}
