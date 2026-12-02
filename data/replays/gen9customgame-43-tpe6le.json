@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-43-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1796196415\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1069\n|player|p2|wolfe27|170|1113\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Tinkaton|\n|poke|p1|Blissey|\n|poke|p1|Kyurem|\n|poke|p1|Enamorus|\n|poke|p1|Cinderace|\n|poke|p1|Landorus-Therian|\n|poke|p2|Kyogre|\n|poke|p2|Ceruledge|\n|poke|p2|Absol|\n|poke|p2|Blaziken|\n|poke|p2|Ninetales|\n|poke|p2|Scyther|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796196419\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Cinderace|Cinderace|357/357\n|switch|p2a: Absol|Absol|271/271\n|turn|1\n|\n|t:|1796196427\n|move|p1a: Cinderace|U-turn|p2a: Absol\n|-supereffective|p2a: Absol\n|-damage|p2a: Absol|133/271\n|\n|t:|1796196427\n|switch|p1a: Enamorus|Enamorus|289/289|[from] U-turn\n|move|p2a: Absol|Swords Dance|p2a: Absol\n|-boost|p2a: Absol|atk|2\n|\n|upkeep\n|turn|2\n|\n|t:|1796196436\n|move|p1a: Enamorus|Earth Power|p2a: Absol\n|-damage|p2a: Absol|0 fnt\n|faint|p2a: Absol\n|-damage|p1a: Enamorus|261/289|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796196444\n|switch|p2a: Kyogre|Kyogre|404/404\n|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Kyogre\n|turn|3\n|\n|t:|1796196448\n|move|p1a: Enamorus|Moonblast|p2a: Kyogre\n|-damage|p2a: Kyogre|231/404\n|-unboost|p2a: Kyogre|spa|1\n|-damage|p1a: Enamorus|233/289|[from] item: Life Orb\n|move|p2a: Kyogre|Ice Beam|p1a: Enamorus\n|-supereffective|p1a: Enamorus\n|-damage|p1a: Enamorus|85/289\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1796196457\n|move|p1a: Enamorus|Moonblast|p2a: Kyogre\n|-crit|p2a: Kyogre\n|-damage|p2a: Kyogre|0 fnt\n|faint|p2a: Kyogre\n|-damage|p1a: Enamorus|57/289|[from] item: Life Orb\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|\n|t:|1796196465\n|switch|p2a: Blaziken|Blaziken|302/302\n|turn|5\n|\n|t:|1796196471\n|detailschange|p2a: Blaziken|Blaziken-Mega\n|-mega|p2a: Blaziken|Blaziken|Blazikenite\n|move|p1a: Enamorus|Moonblast|p2a: Blaziken\n|-damage|p2a: Blaziken|82/302\n|-damage|p1a: Enamorus|29/289|[from] item: Life Orb\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|\n|-weather|RainDance|[upkeep]\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796196471
+}
