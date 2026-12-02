@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-37-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Champion",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Champion\n|j|☆wolfe27\n|t:|1796194838\n|gametype|singles\n|player|p1|Bunny Champion|bunny.png|1000\n|player|p2|wolfe27|170|1000\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Samurott-Hisui|\n|poke|p1|Tornadus-Therian|\n|poke|p1|Cinderace|\n|poke|p1|Darkrai|\n|poke|p1|Kyurem|\n|poke|p1|Gholdengo|\n|poke|p2|Kyogre|\n|poke|p2|Ceruledge|\n|poke|p2|Absol|\n|poke|p2|Blaziken|\n|poke|p2|Ninetales|\n|poke|p2|Scyther|\n|teampreview\n|c|☆Bunny Champion|Good luck! Playing on **champion**.\n|\n|t:|1796194863\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Tornadus|Tornadus-Therian|362/362\n|switch|p2a: Absol|Absol|271/271\n|turn|1\n|\n|t:|1796194870\n|switch|p1a: Cinderace|Cinderace|301/301\n|move|p2a: Absol|Swords Dance|p2a: Absol\n|-boost|p2a: Absol|atk|2\n|\n|upkeep\n|turn|2\n|\n|t:|1796194879\n|move|p2a: Absol|Sucker Punch|p1a: Cinderace\n|-damage|p1a: Cinderace|0 fnt\n|faint|p1a: Cinderace\n|\n|upkeep\n|\n|t:|1796194879\n|switch|p1a: Samurott|Samurott-Hisui|321/321\n|turn|3\n|\n|t:|1796194895\n|move|p1a: Samurott|Razor Shell|p2a: Absol\n|debug|Sharpness boost\n|-damage|p2a: Absol|19/271\n|move|p2a: Absol|Baton Pass|p2a: Absol\n|\n|t:|1796194902\n|switch|p2a: Scyther|Scyther|282/282|[from] Baton Pass\n|\n|upkeep\n|turn|4\n|\n|t:|1796194911\n|move|p1a: Samurott|Razor Shell|p2a: Scyther\n|debug|Sharpness boost\n|-damage|p2a: Scyther|125/282\n|-unboost|p2a: Scyther|def|1\n|move|p2a: Scyther|Bug Bite|p1a: Samurott\n|debug|Base Power: 60\n|debug|Technician boost\n|-supereffective|p1a: Samurott\n|-enditem|p1a: Samurott|Focus Sash\n|-damage|p1a: Samurott|1/321\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796194911
+}
