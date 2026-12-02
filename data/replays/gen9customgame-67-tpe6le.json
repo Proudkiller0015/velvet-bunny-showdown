@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-67-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1796203428\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1027\n|player|p2|wolfe27|170|1267\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Cresselia|\n|poke|p1|Skeledirge|\n|poke|p1|Blissey|\n|poke|p1|Dragonite|\n|poke|p1|Fezandipiti|\n|poke|p1|Quagsire|\n|poke|p2|Kyogre|\n|poke|p2|Ceruledge|\n|poke|p2|Absol|\n|poke|p2|Blaziken|\n|poke|p2|Ninetales|\n|poke|p2|Scyther|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796203522\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Fezandipiti|Fezandipiti|380/380\n|switch|p2a: Absol|Absol|271/271\n|turn|1\n|\n|t:|1796203638\n|move|p2a: Absol|Swords Dance|p2a: Absol\n|-boost|p2a: Absol|atk|2\n|move|p1a: Fezandipiti|Sludge Bomb|p2a: Absol\n|-damage|p2a: Absol|156/271\n|-status|p2a: Absol|tox|[from] ability: Toxic Chain|[of] p1a: Fezandipiti\n|\n|-damage|p2a: Absol|140/271 tox|[from] psn\n|upkeep\n|turn|2\n|\n|t:|1796203646\n|-terastallize|p1a: Fezandipiti|Poison\n|move|p2a: Absol|Baton Pass|p2a: Absol\n|\n|t:|1796203650\n|switch|p2a: Blaziken|Blaziken|302/302|[from] Baton Pass\n|move|p1a: Fezandipiti|Sludge Bomb|p2a: Blaziken\n|-damage|p2a: Blaziken|200/302\n|\n|upkeep\n|turn|3\n|\n|t:|1796203660\n|detailschange|p2a: Blaziken|Blaziken-Mega\n|-mega|p2a: Blaziken|Blaziken|Blazikenite\n|move|p2a: Blaziken|Blaze Kick|p1a: Fezandipiti\n|-damage|p1a: Fezandipiti|58/380\n|move|p1a: Fezandipiti|Sludge Bomb|p2a: Blaziken\n|-damage|p2a: Blaziken|110/302\n|\n|-heal|p1a: Fezandipiti|81/380|[from] item: Black Sludge\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|4\n|\n|t:|1796203669\n|move|p2a: Blaziken|Blaze Kick|p1a: Fezandipiti\n|-damage|p1a: Fezandipiti|0 fnt\n|faint|p1a: Fezandipiti\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|\n|t:|1796203669\n|switch|p1a: Cresselia|Cresselia|444/444\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796203672
+}
