@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-34-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1796193685\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1015\n|player|p2|wolfe27|170|1000\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|bigerror|Warning: One player isn't adhering to a 510 EV limit, and the other player is.\n|clearpoke\n|poke|p1|Heatran|\n|poke|p1|Walking Wake|\n|poke|p1|Sinistcha|\n|poke|p1|Raging Bolt|\n|poke|p1|Clodsire|\n|poke|p1|Samurott-Hisui|\n|poke|p2|Kyogre|\n|poke|p2|Ceruledge|\n|poke|p2|Absol|\n|poke|p2|Hydrapple|\n|poke|p2|Ninetales|\n|poke|p2|Scyther|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796193702\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Walking Wake|Walking Wake|339/339\n|switch|p2a: Kyogre|Kyogre|404/404\n|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Kyogre\n|turn|1\n|\n|t:|1796193710\n|move|p1a: Walking Wake|Draco Meteor|p2a: Kyogre\n|-damage|p2a: Kyogre|221/404\n|-unboost|p1a: Walking Wake|spa|2\n|move|p2a: Kyogre|Ice Beam|p1a: Walking Wake\n|-damage|p1a: Walking Wake|228/339\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1796193723\n|move|p1a: Walking Wake|Draco Meteor|p2a: Kyogre|[miss]\n|-miss|p1a: Walking Wake|p2a: Kyogre\n|move|p2a: Kyogre|Ice Beam|p1a: Walking Wake\n|-damage|p1a: Walking Wake|118/339\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|3\n|\n|t:|1796193730\n|move|p1a: Walking Wake|Draco Meteor|p2a: Kyogre\n|-damage|p2a: Kyogre|131/404\n|-unboost|p1a: Walking Wake|spa|2\n|move|p2a: Kyogre|Ice Beam|p1a: Walking Wake\n|-damage|p1a: Walking Wake|11/339\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1796193738\n|move|p1a: Walking Wake|Draco Meteor|p2a: Kyogre\n|-damage|p2a: Kyogre|74/404\n|-unboost|p1a: Walking Wake|spa|2\n|move|p2a: Kyogre|Ice Beam|p1a: Walking Wake\n|-damage|p1a: Walking Wake|0 fnt\n|faint|p1a: Walking Wake\n|-end|p1a: Walking Wake|Protosynthesis|[silent]\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|\n|t:|1796193738\n|switch|p1a: Raging Bolt|Raging Bolt|391/391\n|turn|5\n|\n|t:|1796193751\n|move|p1a: Raging Bolt|Draco Meteor|p2a: Kyogre\n|-damage|p2a: Kyogre|0 fnt\n|-unboost|p1a: Raging Bolt|spa|2\n|faint|p2a: Kyogre\n|\n|-weather|none\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1796193751
+}
