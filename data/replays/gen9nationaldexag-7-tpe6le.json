@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-7-tpe6le",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Easy",
+		"kriswolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆kriswolfe27\n|t:|1796186834\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1041\n|player|p2|kriswolfe27|1|1000\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Deoxys-Speed|\n|poke|p1|Gholdengo|\n|poke|p1|Kyurem-White|\n|poke|p1|Hydreigon, M|\n|poke|p1|Dragapult, F|\n|poke|p1|Skarmory, F|\n|poke|p2|Blastoise, M|\n|poke|p2|Walking Wake|\n|poke|p2|Dragonite, M|\n|poke|p2|Aerodactyl, F|\n|poke|p2|Ursaluna-Bloodmoon, M|\n|poke|p2|Charizard, M|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796186853\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Deoxys|Deoxys-Speed|100/100\n|switch|p2a: Dragonite|Dragonite, M, shiny|100/100\n|-ability|p1a: Deoxys|Pressure\n|turn|1\n|\n|t:|1796186863\n|move|p1a: Deoxys|Zen Headbutt|p2a: Dragonite\n|-damage|p2a: Dragonite|91/100\n|move|p2a: Dragonite|Dragon Dance|p2a: Dragonite\n|-boost|p2a: Dragonite|atk|1\n|-boost|p2a: Dragonite|spe|1\n|\n|upkeep\n|turn|2\n|\n|t:|1796186869\n|move|p1a: Deoxys|Zen Headbutt|p2a: Dragonite\n|-damage|p2a: Dragonite|71/100\n|move|p2a: Dragonite|Dragon Dance|p2a: Dragonite\n|-boost|p2a: Dragonite|atk|1\n|-boost|p2a: Dragonite|spe|1\n|\n|upkeep\n|turn|3\n|\n|t:|1796186877\n|move|p1a: Deoxys|Zen Headbutt|p2a: Dragonite\n|-damage|p2a: Dragonite|50/100\n|cant|p2a: Dragonite|flinch\n|\n|upkeep\n|turn|4\n|\n|t:|1796186881\n|move|p1a: Deoxys|Stealth Rock|p2a: Dragonite\n|-sidestart|p2: kriswolfe27|move: Stealth Rock\n|move|p2a: Dragonite|Iron Head|p1a: Deoxys\n|-damage|p1a: Deoxys|5/100\n|-damage|p2a: Dragonite|34/100|[from] item: Rocky Helmet|[of] p1a: Deoxys\n|\n|upkeep\n|turn|5\n|\n|t:|1796186888\n|move|p1a: Deoxys|Zen Headbutt|p2a: Dragonite\n|-damage|p2a: Dragonite|15/100\n|move|p2a: Dragonite|Iron Head|p1a: Deoxys\n|-damage|p1a: Deoxys|0 fnt\n|-damage|p2a: Dragonite|0 fnt|[from] item: Rocky Helmet|[of] p1a: Deoxys\n|faint|p1a: Deoxys\n|faint|p2a: Dragonite\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1796186891
+}
