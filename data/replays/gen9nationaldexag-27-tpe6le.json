@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-27-tpe6le",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1796191155\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1237\n|player|p2|wolfe27|170|1171\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Skarmory, F|\n|poke|p1|Corviknight, M|\n|poke|p1|Clodsire, M|\n|poke|p1|Darkrai|\n|poke|p1|Tyranitar, F|\n|poke|p1|Iron Valiant|\n|poke|p2|Blastoise, M|\n|poke|p2|Walking Wake|\n|poke|p2|Pelipper, M|\n|poke|p2|Aerodactyl, M|\n|poke|p2|Ursaluna-Bloodmoon, M|\n|poke|p2|Charizard, F|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1796191159\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Tyranitar|Tyranitar, F|100/100\n|switch|p2a: Aerodactyl|Aerodactyl, M|100/100\n|-ability|p1a: Tyranitar|Unnerve\n|turn|1\n|\n|t:|1796191237\n|move|p2a: Aerodactyl|Tailwind|p2a: Aerodactyl\n|-sidestart|p2: wolfe27|move: Tailwind\n|move|p1a: Tyranitar|Low Kick|p2a: Aerodactyl\n|-damage|p2a: Aerodactyl|26/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796191241\n|move|p2a: Aerodactyl|Stealth Rock|p1a: Tyranitar\n|-sidestart|p1: Bunny Normal|move: Stealth Rock\n|move|p1a: Tyranitar|Low Kick|p2a: Aerodactyl\n|-damage|p2a: Aerodactyl|0 fnt\n|faint|p2a: Aerodactyl\n|\n|upkeep\n|\n|t:|1796191252\n|switch|p2a: Charizard|Charizard, F, shiny|100/100\n|turn|3\n|\n|t:|1796191256\n|detailschange|p2a: Charizard|Charizard-Mega-Y, F, shiny\n|-mega|p2a: Charizard|Charizard|Charizardite Y\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard\n|move|p2a: Charizard|Solar Beam||[still]\n|-prepare|p2a: Charizard|Solar Beam\n|-anim|p2a: Charizard|Solar Beam|p1a: Tyranitar\n|-supereffective|p1a: Tyranitar\n|-damage|p1a: Tyranitar|9/100\n|move|p1a: Tyranitar|Low Kick|p2a: Charizard\n|-resisted|p2a: Charizard\n|-damage|p2a: Charizard|72/100\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1796191266\n|switch|p1a: Corviknight|Corviknight, M|100/100\n|-ability|p1a: Corviknight|Unnerve\n|-damage|p1a: Corviknight|88/100|[from] Stealth Rock\n|move|p2a: Charizard|Solar Beam||[still]\n|-prepare|p2a: Charizard|Solar Beam\n|-anim|p2a: Charizard|Solar Beam|p1a: Corviknight\n|-resisted|p1a: Corviknight\n|-damage|p1a: Corviknight|77/100\n|\n|-weather|SunnyDay|[upkeep]\n|-sideend|p2: wolfe27|move: Tailwind\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796191271
+}
