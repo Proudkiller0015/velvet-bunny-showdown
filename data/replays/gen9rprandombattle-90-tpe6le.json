@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-90-tpe6le",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796222503\n|gametype|singles\n|badge|p2|bronze|gen9rprandombattle|3-3\n|player|p1|Bunny Easy|bunny.png|1285\n|player|p2|Guvila|alec-anime|1325\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796222503\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Falinks|Falinks, L84|100/100\n|switch|p2a: Volbeat|Volbeat, L90, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796222516\n|switch|p2a: Mismagius|Mismagius, L86, M|100/100\n|move|p1a: Falinks|Close Combat|p2a: Mismagius\n|-immune|p2a: Mismagius\n|\n|upkeep\n|turn|2\n|\n|t:|1796222524\n|move|p2a: Mismagius|Dazzling Gleam|p1a: Falinks\n|-supereffective|p1a: Falinks\n|-crit|p1a: Falinks\n|-damage|p1a: Falinks|0 fnt\n|faint|p1a: Falinks\n|\n|upkeep\n|\n|t:|1796222524\n|switch|p1a: Dragalge|Dragalge, L88, M|100/100\n|turn|3\n|\n|t:|1796222538\n|switch|p2a: Smeargle|Smeargle, L95, F|100/100\n|move|p1a: Dragalge|Draco Meteor|p2a: Smeargle\n|-enditem|p2a: Smeargle|Focus Sash\n|-damage|p2a: Smeargle|1/100\n|-unboost|p1a: Dragalge|spa|2\n|\n|upkeep\n|turn|4\n|\n|t:|1796222546\n|move|p2a: Smeargle|Spore|p1a: Dragalge\n|-status|p1a: Dragalge|slp|[from] move: Spore\n|cant|p1a: Dragalge|slp\n|\n|upkeep\n|turn|5\n|\n|t:|1796222551\n|move|p2a: Smeargle|Sticky Web|p1a: Dragalge\n|-sidestart|p1: Bunny Easy|move: Sticky Web\n|cant|p1a: Dragalge|slp\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796222552
+}
