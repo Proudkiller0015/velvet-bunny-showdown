@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-64-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1796202877\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1038\n|player|p2|wolfe27|170|1245\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Iron Treads|\n|poke|p1|Rillaboom|\n|poke|p1|Tornadus-Therian|\n|poke|p1|Darkrai|\n|poke|p1|Dragonite|\n|poke|p1|Zamazenta-*|\n|poke|p2|Kyogre|\n|poke|p2|Ceruledge|\n|poke|p2|Absol|\n|poke|p2|Blaziken|\n|poke|p2|Ninetales|\n|poke|p2|Scyther|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796202881\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Darkrai|Darkrai|281/281\n|switch|p2a: Absol|Absol|328/328\n|turn|1\n|\n|t:|1796202887\n|move|p1a: Darkrai|Knock Off|p2a: Absol\n|-resisted|p2a: Absol\n|-crit|p2a: Absol\n|-damage|p2a: Absol|240/328\n|-enditem|p2a: Absol|Razor Claw|[from] move: Knock Off|[of] p1a: Darkrai\n|move|p2a: Absol|Swords Dance|p2a: Absol\n|-boost|p2a: Absol|atk|2\n|\n|upkeep\n|turn|2\n|\n|t:|1796202894\n|move|p1a: Darkrai|Dark Pulse|p2a: Absol\n|-resisted|p2a: Absol\n|-damage|p2a: Absol|153/328\n|move|p2a: Absol|Baton Pass|p2a: Absol\n|\n|t:|1796202901\n|switch|p2a: Blaziken|Blaziken|302/302|[from] Baton Pass\n|\n|upkeep\n|turn|3\n|\n|t:|1796202912\n|detailschange|p2a: Blaziken|Blaziken-Mega\n|-mega|p2a: Blaziken|Blaziken|Blazikenite\n|-terastallize|p1a: Darkrai|Poison\n|move|p1a: Darkrai|Dark Pulse|p2a: Blaziken\n|-resisted|p2a: Blaziken\n|-damage|p2a: Blaziken|240/302\n|move|p2a: Blaziken|Swords Dance|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|2\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|4\n|\n|t:|1796202923\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Darkrai|Dark Pulse|p2a: Blaziken\n|-resisted|p2a: Blaziken\n|-crit|p2a: Blaziken\n|-damage|p2a: Blaziken|142/302\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796202932
+}
