@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-2-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Hard",
+		"ildemarrrrr"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆ildemarrrrr\n|t:|1796230660\n|gametype|singles\n|player|p1|Bunny Hard|bunny.png|1283\n|player|p2|ildemarrrrr|2|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796230661\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Krookodile|Krookodile, L79, M|100/100\n|switch|p2a: Coalossal|Coalossal, L89, F|100/100\n|-ability|p1a: Krookodile|Intimidate|boost\n|-unboost|p2a: Coalossal|atk|1\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1796230684\n|move|p1a: Krookodile|Bulk Up|p1a: Krookodile\n|-boost|p1a: Krookodile|atk|1\n|-boost|p1a: Krookodile|def|1\n|move|p2a: Coalossal|Spikes|p1a: Krookodile\n|-sidestart|p1: Bunny Hard|Spikes\n|\n|upkeep\n|turn|2\n|\n|t:|1796230693\n|move|p1a: Krookodile|Gunk Shot|p2a: Coalossal\n|-resisted|p2a: Coalossal\n|-damage|p2a: Coalossal|87/100\n|-status|p2a: Coalossal|psn\n|move|p2a: Coalossal|Spikes|p1a: Krookodile\n|-sidestart|p1: Bunny Hard|Spikes\n|\n|-damage|p2a: Coalossal|75/100 psn|[from] psn\n|upkeep\n|turn|3\n|\n|t:|1796230703\n|move|p1a: Krookodile|Earthquake|p2a: Coalossal\n|-supereffective|p2a: Coalossal\n|-damage|p2a: Coalossal|0 fnt\n|faint|p2a: Coalossal\n|\n|upkeep\n|\n|t:|1796230713\n|switch|p2a: Palafin|Palafin, L77, F|100/100\n|turn|4\n|\n|t:|1796230720\n|move|p2a: Palafin|Jet Punch|p1a: Krookodile\n|-supereffective|p1a: Krookodile\n|-damage|p1a: Krookodile|66/100\n|move|p1a: Krookodile|Carrion Feast|p2a: Palafin\n|-damage|p2a: Palafin|39/100\n|-heal|p1a: Krookodile|97/100|[from] drain|[of] p2a: Palafin\n|\n|-heal|p1a: Krookodile|100/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1796230733\n|move|p2a: Palafin|Jet Punch|p1a: Krookodile\n|-supereffective|p1a: Krookodile\n|-damage|p1a: Krookodile|68/100\n|move|p1a: Krookodile|Bulk Up|p1a: Krookodile\n|-boost|p1a: Krookodile|atk|1\n|-boost|p1a: Krookodile|def|1\n|\n|-heal|p1a: Krookodile|74/100|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796230736
+}
