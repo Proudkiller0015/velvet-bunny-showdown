@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-69-tpe6le",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1796204061\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1093\n|player|p2|wolfe27|170|1247\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Cinderace|\n|poke|p1|Kyurem-White|\n|poke|p1|Iron Treads|\n|poke|p1|Garchomp|\n|poke|p1|Rillaboom|\n|poke|p1|Dragapult|\n|poke|p2|Gyarados|\n|poke|p2|Walking Wake|\n|poke|p2|Malaconda|\n|poke|p2|Aerodactyl|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796204065\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dragapult|Dragapult|317/317\n|switch|p2a: Aerodactyl|Aerodactyl|302/302\n|turn|1\n|\n|t:|1796204073\n|move|p1a: Dragapult|Draco Meteor|p2a: Aerodactyl\n|-damage|p2a: Aerodactyl|37/302\n|-unboost|p1a: Dragapult|spa|2\n|move|p2a: Aerodactyl|Tailwind|p2a: Aerodactyl\n|-sidestart|p2: wolfe27|move: Tailwind\n|\n|upkeep\n|turn|2\n|\n|t:|1796204079\n|move|p2a: Aerodactyl|Stealth Rock|p1a: Dragapult\n|-sidestart|p1: Bunny Easy|move: Stealth Rock\n|move|p1a: Dragapult|Draco Meteor|p2a: Aerodactyl|[miss]\n|-miss|p1a: Dragapult|p2a: Aerodactyl\n|\n|upkeep\n|turn|3\n|\n|t:|1796204084\n|move|p2a: Aerodactyl|Taunt|p1a: Dragapult\n|-start|p1a: Dragapult|move: Taunt\n|move|p1a: Dragapult|Draco Meteor|p2a: Aerodactyl\n|-damage|p2a: Aerodactyl|0 fnt\n|-unboost|p1a: Dragapult|spa|2\n|faint|p2a: Aerodactyl\n|\n|upkeep\n|\n|t:|1796204101\n|switch|p2a: Charizard|Charizard, shiny|297/297\n|turn|4\n|\n|t:|1796204106\n|detailschange|p2a: Charizard|Charizard-Mega-Y, shiny\n|-mega|p2a: Charizard|Charizard|Charizardite Y\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard\n|move|p2a: Charizard|Dragon Pulse|p1a: Dragapult\n|-supereffective|p1a: Dragapult\n|-damage|p1a: Dragapult|35/317\n|move|p1a: Dragapult|Draco Meteor|p2a: Charizard\n|debug|Negating (sp)atk boost/penalty.\n|-crit|p2a: Charizard\n|-damage|p2a: Charizard|44/297\n|-unboost|p1a: Dragapult|spa|2\n|\n|-weather|SunnyDay|[upkeep]\n|-sideend|p2: wolfe27|move: Tailwind\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796204112
+}
