@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-70-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796322004\n|gametype|singles\n|badge|p2|bronze|gen9rprandombattle|3-3\n|player|p1|Bunny Easy|bunny.png|1293\n|player|p2|Guvila|alec-anime|1328\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796322004\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Swalot|Swalot, L90, F|100/100\n|switch|p2a: Slither Wing|Slither Wing, L81|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796322021\n|-end|p2a: Slither Wing|Protosynthesis|[silent]\n|switch|p2a: Stantler|Stantler, L92, M|100/100\n|-ability|p2a: Stantler|Intimidate|boost\n|-unboost|p1a: Swalot|atk|1\n|move|p1a: Swalot|Sludge Bomb|p2a: Stantler\n|-damage|p2a: Stantler|76/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796322031\n|move|p2a: Stantler|Thunder Wave|p1a: Swalot\n|-status|p1a: Swalot|par\n|move|p1a: Swalot|Sludge Bomb|p2a: Stantler\n|-damage|p2a: Stantler|53/100\n|-status|p2a: Stantler|psn\n|\n|-damage|p2a: Stantler|41/100 psn|[from] psn\n|upkeep\n|turn|3\n|\n|t:|1796322040\n|move|p2a: Stantler|Earthquake|p1a: Swalot\n|-supereffective|p1a: Swalot\n|-damage|p1a: Swalot|50/100 par\n|move|p1a: Swalot|Sludge Bomb|p2a: Stantler\n|-damage|p2a: Stantler|15/100 psn\n|\n|-heal|p1a: Swalot|56/100 par|[from] item: Leftovers\n|-damage|p2a: Stantler|2/100 psn|[from] psn\n|upkeep\n|turn|4\n|\n|t:|1796322049\n|-terastallize|p1a: Swalot|Ground\n|move|p2a: Stantler|Earthquake|p1a: Swalot\n|-damage|p1a: Swalot|31/100 par\n|move|p1a: Swalot|Sludge Bomb|p2a: Stantler\n|-damage|p2a: Stantler|0 fnt\n|faint|p2a: Stantler\n|\n|-heal|p1a: Swalot|37/100 par|[from] item: Leftovers\n|upkeep\n|\n|t:|1796322060\n|switch|p2a: Drednaw|Drednaw, L81, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796322060
+}
