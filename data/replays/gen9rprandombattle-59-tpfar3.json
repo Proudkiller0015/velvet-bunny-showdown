@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-59-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796316067\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1260\n|player|p2|Guvila|alec-anime|1366\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796316068\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ampharos|Ampharos, L88, M|100/100\n|switch|p2a: Uxie|Uxie, L83|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796316077\n|move|p2a: Uxie|U-turn|p1a: Ampharos\n|-damage|p1a: Ampharos|87/100\n|\n|t:|1796316081\n|switch|p2a: Rhyperior|Rhyperior, L82, F|100/100|[from] U-turn\n|move|p1a: Ampharos|Focus Blast|p2a: Rhyperior\n|-supereffective|p2a: Rhyperior\n|-damage|p2a: Rhyperior|57/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796316088\n|move|p1a: Ampharos|Focus Blast|p2a: Rhyperior|[miss]\n|-miss|p1a: Ampharos|p2a: Rhyperior\n|move|p2a: Rhyperior|Earthquake|p1a: Ampharos\n|-supereffective|p1a: Ampharos\n|-damage|p1a: Ampharos|5/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796316094\n|move|p1a: Ampharos|Focus Blast|p2a: Rhyperior|[miss]\n|-miss|p1a: Ampharos|p2a: Rhyperior\n|move|p2a: Rhyperior|Earthquake|p1a: Ampharos\n|-supereffective|p1a: Ampharos\n|-crit|p1a: Ampharos\n|-damage|p1a: Ampharos|0 fnt\n|faint|p1a: Ampharos\n|\n|upkeep\n|\n|t:|1796316094\n|switch|p1a: Primarina|Primarina, L83, F|100/100\n|turn|4\n|\n|t:|1796316110\n|switch|p2a: Revavroom|Revavroom, L79, M|100/100\n|move|p1a: Primarina|Sparkling Aria|p2a: Revavroom\n|-damage|p2a: Revavroom|39/100\n|\n|upkeep\n|turn|5\n|\n|t:|1796316117\n|-terastallize|p1a: Primarina|Steel\n|move|p2a: Revavroom|Gunk Shot|p1a: Primarina\n|-immune|p1a: Primarina\n|move|p1a: Primarina|Sparkling Aria|p2a: Revavroom\n|-damage|p2a: Revavroom|0 fnt\n|faint|p2a: Revavroom\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1796316120
+}
