@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexubers-27-tpfar3",
+	"format": "[Gen 9] National Dex Ubers",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796301906\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexubers|3-3\n|player|p1|Bunny Easy|bunny.png|1305\n|player|p2|Guvila|alec-anime|1163\n|gen|9\n|tier|[Gen 9] National Dex Ubers\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Mega Rayquaza Clause: You cannot mega evolve Rayquaza\n|clearpoke\n|poke|p1|Landorus-Therian, M|\n|poke|p1|Necrozma-Dusk-Mane|\n|poke|p1|Eternatus|\n|poke|p1|Kyurem-Black|\n|poke|p1|Hatterene, F|\n|poke|p1|Ribombee, F|\n|poke|p2|Pikachu, F|\n|poke|p2|Lucario, F|\n|poke|p2|Greninja-*, M|\n|poke|p2|Garchomp, M|\n|poke|p2|Volcarona, M|\n|poke|p2|Great Tusk|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796301923\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ribombee|Ribombee, F|100/100\n|switch|p2a: Great Tusk|Great Tusk|100/100\n|turn|1\n|\n|t:|1796301932\n|-end|p2a: Great Tusk|Protosynthesis|[silent]\n|switch|p2a: Lucario|Lucario, F|100/100\n|move|p1a: Ribombee|Bug Buzz|p2a: Lucario\n|-resisted|p2a: Lucario\n|-damage|p2a: Lucario|89/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796301941\n|detailschange|p2a: Lucario|Lucario-Mega, F\n|-mega|p2a: Lucario|Lucario|Lucarionite\n|move|p1a: Ribombee|Bug Buzz|p2a: Lucario\n|-resisted|p2a: Lucario\n|-damage|p2a: Lucario|78/100\n|move|p2a: Lucario|Swords Dance|p2a: Lucario\n|-boost|p2a: Lucario|atk|2\n|\n|upkeep\n|turn|3\n|\n|t:|1796301950\n|move|p2a: Lucario|Extreme Speed|p1a: Ribombee\n|-damage|p1a: Ribombee|11/100\n|move|p1a: Ribombee|Hidden Power|p2a: Lucario\n|-supereffective|p2a: Lucario\n|-damage|p2a: Lucario|33/100\n|\n|upkeep\n|turn|4\n|\n|t:|1796301956\n|move|p2a: Lucario|Extreme Speed|p1a: Ribombee\n|-damage|p1a: Ribombee|0 fnt\n|faint|p1a: Ribombee\n|\n|upkeep\n|\n|t:|1796301956\n|switch|p1a: Eternatus|Eternatus|100/100\n|-ability|p1a: Eternatus|Pressure\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796301959
+}
