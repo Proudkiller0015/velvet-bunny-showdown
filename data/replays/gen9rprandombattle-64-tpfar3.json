@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-64-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796320316\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1242\n|player|p2|Guvila|alec-anime|1389\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796320317\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dudunsparce|Dudunsparce, L83, M|100/100\n|switch|p2a: Ursaluna|Ursaluna-Bloodmoon, L79, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796320324\n|-terastallize|p1a: Dudunsparce|Ground\n|move|p1a: Dudunsparce|Earthquake|p2a: Ursaluna\n|-damage|p2a: Ursaluna|74/100\n|move|p2a: Ursaluna|Calm Mind|p2a: Ursaluna\n|-boost|p2a: Ursaluna|spa|1\n|-boost|p2a: Ursaluna|spd|1\n|\n|-heal|p2a: Ursaluna|80/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796320332\n|move|p1a: Dudunsparce|Headbutt|p2a: Ursaluna\n|-damage|p2a: Ursaluna|58/100\n|move|p2a: Ursaluna|Calm Mind|p2a: Ursaluna\n|-boost|p2a: Ursaluna|spa|1\n|-boost|p2a: Ursaluna|spd|1\n|\n|-heal|p2a: Ursaluna|64/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796320339\n|move|p1a: Dudunsparce|Earthquake|p2a: Ursaluna\n|-damage|p2a: Ursaluna|36/100\n|move|p2a: Ursaluna|Calm Mind|p2a: Ursaluna\n|-boost|p2a: Ursaluna|spa|1\n|-boost|p2a: Ursaluna|spd|1\n|\n|-heal|p2a: Ursaluna|42/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796320347\n|move|p1a: Dudunsparce|Headbutt|p2a: Ursaluna\n|-damage|p2a: Ursaluna|20/100\n|cant|p2a: Ursaluna|flinch\n|\n|-heal|p2a: Ursaluna|26/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1796320353\n|move|p1a: Dudunsparce|Earthquake|p2a: Ursaluna\n|-damage|p2a: Ursaluna|0 fnt\n|faint|p2a: Ursaluna\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1796320360
+}
