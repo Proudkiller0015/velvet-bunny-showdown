@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-66-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796320718\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1285\n|player|p2|Guvila|alec-anime|1335\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796320719\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ursaring|Ursaring, L84, M|100/100\n|switch|p2a: Glimmora|Glimmora, L75, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796320728\n|-terastallize|p1a: Ursaring|Ground\n|move|p2a: Glimmora|Sludge Wave|p1a: Ursaring\n|-resisted|p1a: Ursaring\n|-damage|p1a: Ursaring|80/100\n|move|p1a: Ursaring|Earthquake|p2a: Glimmora\n|-supereffective|p2a: Glimmora\n|-damage|p2a: Glimmora|0 fnt\n|-activate|p2a: Glimmora|ability: Toxic Debris\n|-sidestart|p1: Bunny Easy|move: Toxic Spikes\n|faint|p2a: Glimmora\n|\n|upkeep\n|\n|t:|1796320744\n|switch|p2a: Kleavor|Kleavor, L78, M|100/100\n|turn|2\n|\n|t:|1796320749\n|move|p2a: Kleavor|Stone Axe|p1a: Ursaring\n|-resisted|p1a: Ursaring\n|-damage|p1a: Ursaring|64/100\n|-sidestart|p1: Bunny Easy|move: Stealth Rock\n|move|p1a: Ursaring|Body Slam|p2a: Kleavor\n|-resisted|p2a: Kleavor\n|-damage|p2a: Kleavor|78/100\n|-status|p2a: Kleavor|par\n|\n|upkeep\n|turn|3\n|\n|t:|1796320758\n|move|p1a: Ursaring|Body Slam|p2a: Kleavor\n|-resisted|p2a: Kleavor\n|-damage|p2a: Kleavor|55/100 par\n|move|p2a: Kleavor|Hive Frenzy|p1a: Ursaring\n|-damage|p1a: Ursaring|39/100\n|-boost|p2a: Kleavor|atk|1\n|\n|upkeep\n|turn|4\n|\n|t:|1796320769\n|move|p1a: Ursaring|Earthquake|p2a: Kleavor\n|-damage|p2a: Kleavor|0 fnt\n|faint|p2a: Kleavor\n|\n|upkeep\n|\n|t:|1796320775\n|switch|p2a: Trevenant|Trevenant, L89, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796320780
+}
