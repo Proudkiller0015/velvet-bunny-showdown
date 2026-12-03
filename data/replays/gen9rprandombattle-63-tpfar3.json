@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-63-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796320025\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1253\n|player|p2|Guvila|alec-anime|1376\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796320025\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Milotic|Milotic, L83, M|100/100\n|switch|p2a: Vikavolt|Vikavolt, L83, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796320033\n|-terastallize|p1a: Milotic|Dragon\n|move|p1a: Milotic|Undertow|p2a: Vikavolt\n|-damage|p2a: Vikavolt|58/100\n|-unboost|p2a: Vikavolt|spe|1\n|move|p2a: Vikavolt|Sticky Web|p1a: Milotic\n|-sidestart|p1: Bunny Easy|move: Sticky Web\n|\n|upkeep\n|turn|2\n|\n|t:|1796320092\n|move|p1a: Milotic|Recover||[still]\n|-fail|p1a: Milotic|heal\n|move|p2a: Vikavolt|Bug Buzz|p1a: Milotic\n|-damage|p1a: Milotic|65/100\n|\n|-heal|p1a: Milotic|71/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796320099\n|move|p1a: Milotic|Undertow|p2a: Vikavolt\n|-damage|p2a: Vikavolt|18/100\n|-unboost|p2a: Vikavolt|spe|1\n|move|p2a: Vikavolt|Bug Buzz|p1a: Milotic\n|-damage|p1a: Milotic|34/100\n|\n|-heal|p1a: Milotic|40/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796320107\n|move|p1a: Milotic|Undertow|p2a: Vikavolt\n|-damage|p2a: Vikavolt|0 fnt\n|faint|p2a: Vikavolt\n|\n|-heal|p1a: Milotic|46/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1796320121\n|switch|p2a: Cinccino|Cinccino, L83, F|100/100\n|turn|5\n|\n|t:|1796320126\n|move|p2a: Cinccino|Triple Axel|p1a: Milotic\n|-supereffective|p1a: Milotic\n|-damage|p1a: Milotic|28/100\n|-supereffective|p1a: Milotic\n|-damage|p1a: Milotic|0 fnt\n|faint|p1a: Milotic\n|-hitcount|p1: Milotic|2\n|\n|upkeep\n|\n|t:|1796320126\n|switch|p1a: Hoopa|Hoopa-Unbound, L80|100/100\n|-activate|p1a: Hoopa|move: Sticky Web\n|-unboost|p1a: Hoopa|spe|1\n|turn|6\n|\n|t:|1796320136\n|move|p2a: Cinccino|U-turn|p1a: Hoopa\n|-supereffective|p1a: Hoopa\n|-damage|p1a: Hoopa|0 fnt\n|faint|p1a: Hoopa\n",
+	"inputlog": null,
+	"uploadtime": 1796320140
+}
