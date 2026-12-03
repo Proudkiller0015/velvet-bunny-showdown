@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-58-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796315699\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1273\n|player|p2|Guvila|alec-anime|1351\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796315700\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Reuniclus|Reuniclus, L88, F|100/100\n|switch|p2a: Glastrier|Glastrier, L86|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796315738\n|move|p1a: Reuniclus|Hypno Whirl|p2a: Glastrier\n|-crit|p2a: Glastrier\n|-damage|p2a: Glastrier|36/100\n|move|p2a: Glastrier|Heavy Slam|p1a: Reuniclus\n|-crit|p1a: Reuniclus\n|-damage|p1a: Reuniclus|8/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796315745\n|-terastallize|p1a: Reuniclus|Fighting\n|move|p1a: Reuniclus|Focus Blast|p2a: Glastrier\n|-supereffective|p2a: Glastrier\n|-damage|p2a: Glastrier|0 fnt\n|faint|p2a: Glastrier\n|\n|upkeep\n|\n|t:|1796315754\n|switch|p2a: Kingambit|Kingambit, L74, M, shiny|100/100\n|-activate|p2a: Kingambit|ability: Supreme Overlord\n|-start|p2a: Kingambit|fallen1|[silent]\n|turn|3\n|\n|t:|1796315760\n|move|p2a: Kingambit|Sucker Punch|p1a: Reuniclus\n|-resisted|p1a: Reuniclus\n|-damage|p1a: Reuniclus|0 fnt\n|faint|p1a: Reuniclus\n|\n|upkeep\n|\n|t:|1796315760\n|switch|p1a: Zarude|Zarude, L77|100/100\n|turn|4\n|\n|t:|1796315774\n|-end|p2a: Kingambit|fallen1|[silent]\n|switch|p2a: Iron Moth|Iron Moth, L78|100/100\n|move|p1a: Zarude|Power Whip|p2a: Iron Moth\n|-resisted|p2a: Iron Moth\n|-damage|p2a: Iron Moth|76/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796315780
+}
