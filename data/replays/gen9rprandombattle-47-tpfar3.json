@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-47-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796307803\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1195\n|player|p2|Guvila|alec-anime|1432\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796307803\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Brambleghast|Brambleghast, L88, M|100/100\n|switch|p2a: Groudon|Groudon, L72|100/100\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Groudon\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796307811\n|move|p1a: Brambleghast|Power Whip|p2a: Groudon\n|-supereffective|p2a: Groudon\n|-damage|p2a: Groudon|0 fnt\n|-damage|p1a: Brambleghast|84/100|[from] item: Rocky Helmet|[of] p2a: Groudon\n|faint|p2a: Groudon\n|\n|-weather|SunnyDay|[upkeep]\n|-heal|p1a: Brambleghast|90/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1796307824\n|switch|p2a: Kricketune|Kricketune, L99, F|100/100\n|turn|2\n|\n|t:|1796307832\n|move|p1a: Brambleghast|Leech Seed|p2a: Kricketune\n|-start|p2a: Kricketune|move: Leech Seed\n|move|p2a: Kricketune|Knock Off|p1a: Brambleghast\n|-supereffective|p1a: Brambleghast\n|-damage|p1a: Brambleghast|17/100\n|-enditem|p1a: Brambleghast|Leftovers|[from] move: Knock Off|[of] p2a: Kricketune\n|\n|-weather|SunnyDay|[upkeep]\n|-damage|p2a: Kricketune|88/100|[from] Leech Seed|[of] p1a: Brambleghast\n|-heal|p1a: Brambleghast|33/100|[silent]\n|upkeep\n|turn|3\n|\n|t:|1796307840\n|move|p1a: Brambleghast|Power Whip|p2a: Kricketune|[miss]\n|-miss|p1a: Brambleghast|p2a: Kricketune\n|move|p2a: Kricketune|Knock Off|p1a: Brambleghast\n|-supereffective|p1a: Brambleghast\n|-damage|p1a: Brambleghast|0 fnt\n|faint|p1a: Brambleghast\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1796307840\n|switch|p1a: Coalossal|Coalossal, L89, M|100/100\n|turn|4\n|\n|t:|1796307851\n|switch|p2a: Cacturne|Cacturne, L92, F|100/100\n|move|p1a: Coalossal|Overheat|p2a: Cacturne|[miss]\n|-miss|p1a: Coalossal|p2a: Cacturne\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796307859
+}
