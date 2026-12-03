@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-68-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796321672\n|gametype|singles\n|badge|p2|bronze|gen9rprandombattle|3-3\n|player|p1|Bunny Easy|bunny.png|1291\n|player|p2|Guvila|alec-anime|1330\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796321672\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Cinccino|Cinccino, L83, M|100/100\n|switch|p2a: Salazzle|Salazzle, L83, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796321685\n|move|p2a: Salazzle|Nasty Plot|p2a: Salazzle\n|-boost|p2a: Salazzle|spa|2\n|move|p1a: Cinccino|U-turn|p2a: Salazzle\n|-resisted|p2a: Salazzle\n|-damage|p2a: Salazzle|94/100\n|\n|t:|1796321685\n|switch|p1a: Rhydon|Rhydon, L85, F|100/100|[from] U-turn\n|\n|upkeep\n|turn|2\n|\n|t:|1796321694\n|move|p2a: Salazzle|Fire Blast|p1a: Rhydon|[miss]\n|-miss|p2a: Salazzle|p1a: Rhydon\n|move|p1a: Rhydon|Earthquake|p2a: Salazzle\n|-supereffective|p2a: Salazzle\n|-damage|p2a: Salazzle|0 fnt\n|faint|p2a: Salazzle\n|\n|upkeep\n|\n|t:|1796321712\n|switch|p2a: Forretress|Forretress, L84, M|100/100\n|turn|3\n|\n|t:|1796321738\n|move|p1a: Rhydon|Earthquake|p2a: Forretress\n|-damage|p2a: Forretress|62/100\n|move|p2a: Forretress|Iron Head|p1a: Rhydon\n|-supereffective|p1a: Rhydon\n|-damage|p1a: Rhydon|72/100\n|\n|-heal|p2a: Forretress|69/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796321745\n|move|p1a: Rhydon|Crag Hammer|p2a: Forretress\n|-damage|p2a: Forretress|36/100\n|move|p2a: Forretress|Iron Head|p1a: Rhydon\n|-supereffective|p1a: Rhydon\n|-damage|p1a: Rhydon|43/100\n|\n|-heal|p2a: Forretress|42/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1796321752\n|-terastallize|p1a: Rhydon|Grass\n|move|p1a: Rhydon|Crag Hammer|p2a: Forretress\n|-damage|p2a: Forretress|10/100\n|move|p2a: Forretress|Iron Head|p1a: Rhydon\n|-damage|p1a: Rhydon|30/100\n|\n|-heal|p2a: Forretress|16/100|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796321760
+}
