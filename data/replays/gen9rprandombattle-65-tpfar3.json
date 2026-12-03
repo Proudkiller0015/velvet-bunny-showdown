@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-65-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796320546\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1265\n|player|p2|Guvila|alec-anime|1361\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796320546\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ursaluna|Ursaluna, L79, F|100/100\n|switch|p2a: Ceruledge|Ceruledge, L78, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796320554\n|move|p2a: Ceruledge|Swords Dance|p2a: Ceruledge\n|-boost|p2a: Ceruledge|atk|2\n|move|p1a: Ursaluna|Headlong Rush|p2a: Ceruledge\n|-supereffective|p2a: Ceruledge\n|-damage|p2a: Ceruledge|0 fnt\n|-unboost|p1a: Ursaluna|def|1\n|-unboost|p1a: Ursaluna|spd|1\n|faint|p2a: Ceruledge\n|\n|-status|p1a: Ursaluna|brn|[from] item: Flame Orb\n|upkeep\n|\n|t:|1796320594\n|switch|p2a: Empoleon|Empoleon, L84, M|100/100\n|turn|2\n|\n|t:|1796320607\n|-terastallize|p1a: Ursaluna|Normal\n|move|p2a: Empoleon|Imperial Torrent|p1a: Ursaluna\n|-damage|p1a: Ursaluna|10/100 brn\n|move|p1a: Ursaluna|Headlong Rush|p2a: Empoleon\n|-supereffective|p2a: Empoleon\n|-damage|p2a: Empoleon|0 fnt\n|-unboost|p1a: Ursaluna|def|1\n|-unboost|p1a: Ursaluna|spd|1\n|faint|p2a: Empoleon\n|\n|-damage|p1a: Ursaluna|4/100 brn|[from] brn\n|upkeep\n|\n|t:|1796320621\n|switch|p2a: Dugtrio|Dugtrio, L84, M|100/100\n|turn|3\n|\n|t:|1796320630\n|move|p2a: Dugtrio|Sucker Punch|p1a: Ursaluna\n|-damage|p1a: Ursaluna|0 fnt\n|faint|p1a: Ursaluna\n|-damage|p2a: Dugtrio|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796320630\n|switch|p1a: Inteleon|Inteleon, L81, F|100/100\n|turn|4\n|\n|t:|1796320642\n|switch|p2a: Clefable|Clefable, L83, F|100/100\n|move|p1a: Inteleon|Hydro Pump|p2a: Clefable|[miss]\n|-miss|p1a: Inteleon|p2a: Clefable\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796320660
+}
