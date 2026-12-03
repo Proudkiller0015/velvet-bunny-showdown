@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-46-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796307536\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1202\n|player|p2|Guvila|alec-anime|1423\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796307536\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dragalge|Dragalge, L88, M|100/100\n|switch|p2a: Victreebel|Victreebel, L90, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796307557\n|switch|p2a: Dewgong|Dewgong, L94, F|100/100\n|move|p1a: Dragalge|Draco Meteor|p2a: Dewgong\n|-damage|p2a: Dewgong|53/100\n|-unboost|p1a: Dragalge|spa|2\n|\n|upkeep\n|turn|2\n|\n|t:|1796307564\n|-terastallize|p1a: Dragalge|Fighting\n|move|p2a: Dewgong|Ice Beam|p1a: Dragalge\n|-damage|p1a: Dragalge|76/100\n|move|p1a: Dragalge|Draco Meteor|p2a: Dewgong\n|-damage|p2a: Dewgong|36/100\n|-unboost|p1a: Dragalge|spa|2\n|\n|-heal|p1a: Dragalge|82/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796307575\n|move|p2a: Dewgong|Slack Off|p2a: Dewgong\n|-heal|p2a: Dewgong|87/100\n|move|p1a: Dragalge|Sludge Wave|p2a: Dewgong\n|-damage|p2a: Dewgong|78/100\n|\n|-heal|p1a: Dragalge|88/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796307582\n|move|p2a: Dewgong|Ice Beam|p1a: Dragalge\n|-damage|p1a: Dragalge|62/100\n|move|p1a: Dragalge|Draco Meteor|p2a: Dewgong\n|-damage|p2a: Dewgong|67/100\n|-unboost|p1a: Dragalge|spa|2\n|\n|-heal|p1a: Dragalge|68/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1796307591\n|move|p2a: Dewgong|Ice Beam|p1a: Dragalge\n|-damage|p1a: Dragalge|39/100\n|-status|p1a: Dragalge|frz\n|cant|p1a: Dragalge|frz\n|\n|-heal|p1a: Dragalge|45/100 frz|[from] item: Leftovers\n|upkeep\n|turn|6\n|\n|t:|1796307599\n|move|p2a: Dewgong|Slack Off|p2a: Dewgong\n|-heal|p2a: Dewgong|100/100\n|cant|p1a: Dragalge|frz\n|\n|-heal|p1a: Dragalge|52/100 frz|[from] item: Leftovers\n|upkeep\n|turn|7\n",
+	"inputlog": null,
+	"uploadtime": 1796307599
+}
