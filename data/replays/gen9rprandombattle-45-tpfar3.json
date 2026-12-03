@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-45-tpfar3",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796307297\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1209\n|player|p2|Guvila|alec-anime|1414\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796307297\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Tauros|Tauros-Paldea-Combat, L82, M|100/100\n|switch|p2a: Oranguru|Oranguru, L92, M|100/100\n|-ability|p1a: Tauros|Intimidate|boost\n|-fail|p2a: Oranguru|unboost|Attack|[from] ability: Inner Focus|[of] p2a: Oranguru\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796307306\n|-terastallize|p1a: Tauros|Steel\n|move|p1a: Tauros|Close Combat|p2a: Oranguru\n|-damage|p2a: Oranguru|48/100\n|-unboost|p1a: Tauros|def|1\n|-unboost|p1a: Tauros|spd|1\n|-damage|p1a: Tauros|91/100|[from] item: Life Orb\n|move|p2a: Oranguru|Hypno Whirl|p1a: Tauros\n|-resisted|p1a: Tauros\n|-damage|p1a: Tauros|34/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796307317\n|move|p1a: Tauros|Close Combat|p2a: Oranguru\n|-damage|p2a: Oranguru|0 fnt\n|-unboost|p1a: Tauros|def|1\n|-unboost|p1a: Tauros|spd|1\n|faint|p2a: Oranguru\n|-damage|p1a: Tauros|25/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796307326\n|switch|p2a: Gurdurr|Gurdurr, L85, F|100/100\n|turn|3\n|\n|t:|1796307330\n|move|p2a: Gurdurr|Mach Punch|p1a: Tauros\n|-supereffective|p1a: Tauros\n|-damage|p1a: Tauros|0 fnt\n|faint|p1a: Tauros\n|\n|upkeep\n|\n|t:|1796307331\n|switch|p1a: Whimsicott|Whimsicott, L84, M|100/100\n|turn|4\n|\n|t:|1796307338\n|switch|p2a: Shaymin|Shaymin-Sky, L73|100/100\n|move|p1a: Whimsicott|Velvet Press|p2a: Shaymin\n|-damage|p2a: Shaymin|68/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796307339
+}
