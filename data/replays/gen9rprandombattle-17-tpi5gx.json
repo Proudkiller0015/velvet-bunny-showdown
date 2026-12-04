@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-17-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796388887\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1216\n|player|p2|Guvila|alec-anime|1417\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796388887\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Wo-Chien|Wo-Chien, L83|100/100\n|switch|p2a: Ogerpon|Ogerpon-Wellspring, L76, F|100/100\n|-ability|p1a: Wo-Chien|Tablets of Ruin\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796388898\n|switch|p2a: Blaziken|Blaziken, L76, F|100/100\n|move|p1a: Wo-Chien|Giga Drain|p2a: Blaziken\n|-resisted|p2a: Blaziken\n|-damage|p2a: Blaziken|81/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796388906\n|move|p2a: Blaziken|Swords Dance|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|2\n|move|p1a: Wo-Chien|Knock Off|p2a: Blaziken\n|-resisted|p2a: Blaziken\n|-damage|p2a: Blaziken|58/100\n|-enditem|p2a: Blaziken|Life Orb|[from] move: Knock Off|[of] p1a: Wo-Chien\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1796388917\n|move|p2a: Blaziken|Close Combat|p1a: Wo-Chien\n|-supereffective|p1a: Wo-Chien\n|-damage|p1a: Wo-Chien|0 fnt\n|-unboost|p2a: Blaziken|def|1\n|-unboost|p2a: Blaziken|spd|1\n|faint|p1a: Wo-Chien\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|\n|t:|1796388917\n|switch|p1a: Tatsugiri|Tatsugiri, L87, M|100/100\n|turn|4\n|\n|t:|1796388926\n|move|p2a: Blaziken|Close Combat|p1a: Tatsugiri\n|-damage|p1a: Tatsugiri|0 fnt\n|-unboost|p2a: Blaziken|def|1\n|-unboost|p2a: Blaziken|spd|1\n|faint|p1a: Tatsugiri\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|\n|t:|1796388926\n|switch|p1a: Banette|Banette, L93, M|100/100\n|turn|5\n|\n|t:|1796388936\n|move|p2a: Blaziken|Flare Blitz|p1a: Banette\n|-damage|p1a: Banette|0 fnt\n|faint|p1a: Banette\n|-damage|p2a: Blaziken|22/100|[from] Recoil\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|\n|t:|1796388936\n|switch|p1a: Magmortar|Magmortar, L88, M|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796388938
+}
