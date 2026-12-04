@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-27-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796395605\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1185\n|player|p2|Guvila|alec-anime|1451\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796395606\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Leaves|Iron Leaves, L80|100/100\n|switch|p2a: Chesnaught|Chesnaught, L84, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796395674\n|switch|p2a: Ogerpon|Ogerpon-Hearthflame, L74, F|100/100\n|-ability|p2a: Ogerpon|Mold Breaker\n|move|p1a: Iron Leaves|Close Combat|p2a: Ogerpon\n|-damage|p2a: Ogerpon|41/100\n|-unboost|p1a: Iron Leaves|def|1\n|-unboost|p1a: Iron Leaves|spd|1\n|-damage|p1a: Iron Leaves|91/100|[from] item: Life Orb\n|\n|upkeep\n|turn|2\n|\n|t:|1796395691\n|-terastallize|p1a: Iron Leaves|Fighting\n|move|p1a: Iron Leaves|Psyblade|p2a: Ogerpon\n|-damage|p2a: Ogerpon|0 fnt\n|faint|p2a: Ogerpon\n|-damage|p1a: Iron Leaves|81/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796395714\n|switch|p2a: Lycanroc|Lycanroc, L86, M|100/100\n|turn|3\n|\n|t:|1796395721\n|move|p2a: Lycanroc|Psychic Fangs|p1a: Iron Leaves\n|-supereffective|p1a: Iron Leaves\n|-damage|p1a: Iron Leaves|0 fnt\n|faint|p1a: Iron Leaves\n|-end|p1a: Iron Leaves|Quark Drive|[silent]\n|-damage|p2a: Lycanroc|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796395722\n|switch|p1a: Stonjourner|Stonjourner, L91, M|100/100\n|turn|4\n|\n|t:|1796395750\n|move|p2a: Lycanroc|Swords Dance|p2a: Lycanroc\n|-boost|p2a: Lycanroc|atk|2\n|move|p1a: Stonjourner|Crag Hammer|p2a: Lycanroc\n|-damage|p2a: Lycanroc|7/100\n|-damage|p1a: Stonjourner|90/100|[from] item: Life Orb\n|\n|upkeep\n|turn|5\n|\n|t:|1796395758\n|move|p2a: Lycanroc|Close Combat|p1a: Stonjourner\n|-supereffective|p1a: Stonjourner\n|-damage|p1a: Stonjourner|0 fnt\n|-unboost|p2a: Lycanroc|def|1\n|-unboost|p2a: Lycanroc|spd|1\n|faint|p1a: Stonjourner\n|-damage|p2a: Lycanroc|0 fnt|[from] item: Life Orb\n|faint|p2a: Lycanroc\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1796395759
+}
