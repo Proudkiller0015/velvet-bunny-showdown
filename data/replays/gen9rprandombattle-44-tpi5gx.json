@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-44-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796407420\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1223\n|player|p2|Guvila|alec-anime|1444\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796407420\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Tinkaton|Tinkaton, L82, F|100/100\n|switch|p2a: Salazzle|Salazzle, L83, F|100/100\n|-ability|p1a: Tinkaton|Mold Breaker\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796407438\n|-terastallize|p1a: Tinkaton|Water\n|move|p2a: Salazzle|Flamethrower|p1a: Tinkaton\n|-resisted|p1a: Tinkaton\n|-damage|p1a: Tinkaton|83/100\n|move|p1a: Tinkaton|Gigaton Hammer|p2a: Salazzle\n|-resisted|p2a: Salazzle\n|-damage|p2a: Salazzle|64/100\n|\n|-heal|p2a: Salazzle|70/100|[from] item: Leftovers\n|-heal|p1a: Tinkaton|89/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796407449\n|move|p2a: Salazzle|Toxic|p1a: Tinkaton\n|-status|p1a: Tinkaton|tox\n|move|p1a: Tinkaton|Velvet Press|p2a: Salazzle\n|-resisted|p2a: Salazzle\n|-damage|p2a: Salazzle|58/100\n|\n|-heal|p2a: Salazzle|64/100|[from] item: Leftovers\n|-heal|p1a: Tinkaton|95/100 tox|[from] item: Leftovers\n|-damage|p1a: Tinkaton|89/100 tox|[from] psn\n|upkeep\n|turn|3\n|\n|t:|1796407460\n|switch|p2a: Pawmot|Pawmot, L80, M|100/100\n|move|p1a: Tinkaton|Gigaton Hammer|p2a: Pawmot\n|-resisted|p2a: Pawmot\n|-damage|p2a: Pawmot|65/100\n|\n|-heal|p1a: Tinkaton|95/100 tox|[from] item: Leftovers\n|-damage|p1a: Tinkaton|83/100 tox|[from] psn\n|upkeep\n|turn|4\n|\n|t:|1796407509\n|move|p2a: Pawmot|Voltaic Lance|p1a: Tinkaton\n|-supereffective|p1a: Tinkaton\n|-damage|p1a: Tinkaton|0 fnt\n|faint|p1a: Tinkaton\n|-damage|p2a: Pawmot|55/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796407509\n|switch|p1a: Zarude|Zarude, L77|100/100\n|turn|5\n|\n|t:|1796407518\n|switch|p2a: Arcanine|Arcanine, L84, M|100/100\n|-ability|p2a: Arcanine|Intimidate|boost\n|-unboost|p1a: Zarude|atk|1\n|move|p1a: Zarude|Power Whip|p2a: Arcanine\n|-resisted|p2a: Arcanine\n|-damage|p2a: Arcanine|84/100\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796407520
+}
