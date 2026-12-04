@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-78-tpi5gx",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796424795\n|gametype|singles\n|player|p1|Som_Times|101|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|bigerror|Warning: One player isn't adhering to a 510 EV limit, and the other player is.\n|clearpoke\n|poke|p1|Flutter Mane|\n|poke|p1|Sinistcha-Masterpiece|\n|poke|p1|Pecharunt|\n|poke|p1|Sableye|\n|poke|p1|Zoroark-Hisui|\n|poke|p1|Basculegion, M|\n|poke|p2|Iron Crown|\n|poke|p2|Kyurem-White|\n|poke|p2|Keldeo|\n|poke|p2|Ceruledge|\n|poke|p2|Dragonite|\n|poke|p2|Kingambit|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1796424830\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Sableye|Sableye|303/303\n|switch|p2a: Kingambit|Kingambit|404/404\n|turn|1\n|\n|t:|1796424840\n|detailschange|p1a: Sableye|Sableye-Mega\n|-mega|p1a: Sableye|Sableye|Sablenite\n|move|p2a: Kingambit|Iron Head|p1a: Sableye\n|-damage|p1a: Sableye|189/303\n|move|p1a: Sableye|Will-O-Wisp|p2a: Kingambit\n|-status|p2a: Kingambit|brn\n|\n|-damage|p2a: Kingambit|379/404 brn|[from] brn\n|upkeep\n|turn|2\n|\n|t:|1796424855\n|move|p2a: Kingambit|Iron Head|p1a: Sableye\n|-damage|p1a: Sableye|131/303\n|move|p1a: Sableye|Recover|p1a: Sableye\n|-heal|p1a: Sableye|283/303\n|\n|-damage|p2a: Kingambit|354/404 brn|[from] brn\n|upkeep\n|turn|3\n|\n|t:|1796424862\n|move|p2a: Kingambit|Iron Head|p1a: Sableye\n|-damage|p1a: Sableye|217/303\n|move|p1a: Sableye|Knock Off|p2a: Kingambit\n|-resisted|p2a: Kingambit\n|-damage|p2a: Kingambit|311/404 brn\n|-enditem|p2a: Kingambit|Black Glasses|[from] move: Knock Off|[of] p1a: Sableye\n|\n|-damage|p2a: Kingambit|286/404 brn|[from] brn\n|upkeep\n|turn|4\n|\n|t:|1796424871\n|move|p2a: Kingambit|Sucker Punch|p1a: Sableye\n|-damage|p1a: Sableye|166/303\n|move|p1a: Sableye|Snarl|p2a: Kingambit\n|-resisted|p2a: Kingambit\n|-damage|p2a: Kingambit|256/404 brn\n|-unboost|p2a: Kingambit|spa|1\n|\n|-damage|p2a: Kingambit|231/404 brn|[from] brn\n|upkeep\n|turn|5\n|\n|t:|1796424882\n|move|p2a: Kingambit|Sucker Punch||[still]\n|-fail|p2a: Kingambit\n|move|p1a: Sableye|Recover|p1a: Sableye\n|-heal|p1a: Sableye|303/303\n|\n|-damage|p2a: Kingambit|206/404 brn|[from] brn\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796424883
+}
