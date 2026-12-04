@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-80-tpi5gx",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796427205\n|gametype|singles\n|player|p1|Som_Times|101|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Spidops|\n|poke|p1|Scizor|\n|poke|p1|Araquanid|\n|poke|p1|Kleavor|\n|poke|p1|Frosmoth|\n|poke|p1|Yanmega|\n|poke|p2|Ninetales-Alola|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Gholdengo|\n|poke|p2|Glimmora|\n|poke|p2|Dragonite|\n|poke|p2|Alomomola|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1796427209\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Spidops|Spidops|323/323\n|switch|p2a: Glimmora|Glimmora|307/307\n|turn|1\n|\n|t:|1796427221\n|move|p1a: Spidops|Silk Trap|p1a: Spidops\n|-singleturn|p1a: Spidops|Protect\n|move|p2a: Glimmora|Meteor Beam||[still]\n|-prepare|p2a: Glimmora|Meteor Beam\n|-boost|p2a: Glimmora|spa|1\n|-enditem|p2a: Glimmora|Power Herb\n|debug|power herb - remove charge turn for meteorbeam\n|-anim|p2a: Glimmora|Meteor Beam|p1a: Spidops\n|-activate|p1a: Spidops|move: Protect\n|\n|upkeep\n|turn|2\n|\n|t:|1796427240\n|move|p2a: Glimmora|Meteor Beam||[still]\n|-prepare|p2a: Glimmora|Meteor Beam\n|-boost|p2a: Glimmora|spa|1\n|move|p1a: Spidops|Spikes|p2a: Glimmora\n|-sidestart|p2: Velvet Bunny|Spikes\n|\n|upkeep\n|turn|3\n|\n|t:|1796427245\n|move|p1a: Spidops|Silk Trap|p1a: Spidops\n|-singleturn|p1a: Spidops|Protect\n|move|p2a: Glimmora|Meteor Beam|p1a: Spidops|[from] lockedmove\n|-activate|p1a: Spidops|move: Protect\n|\n|upkeep\n|turn|4\n|\n|t:|1796427251\n|move|p2a: Glimmora|Meteor Beam||[still]\n|-prepare|p2a: Glimmora|Meteor Beam\n|-boost|p2a: Glimmora|spa|1\n|move|p1a: Spidops|Sticky Web|p2a: Glimmora\n|-sidestart|p2: Velvet Bunny|move: Sticky Web\n|\n|upkeep\n|turn|5\n|\n|t:|1796427256\n|move|p1a: Spidops|Silk Trap|p1a: Spidops\n|-singleturn|p1a: Spidops|Protect\n|move|p2a: Glimmora|Meteor Beam|p1a: Spidops|[from] lockedmove\n|-activate|p1a: Spidops|move: Protect\n|\n|upkeep\n|turn|6\n|\n|t:|1796427262\n|move|p2a: Glimmora|Meteor Beam||[still]\n|-prepare|p2a: Glimmora|Meteor Beam\n|-boost|p2a: Glimmora|spa|1\n|move|p1a: Spidops|Spikes|p2a: Glimmora\n|-sidestart|p2: Velvet Bunny|Spikes\n|\n|upkeep\n|turn|7\n",
+	"inputlog": null,
+	"uploadtime": 1796427263
+}
