@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-40-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796404603\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1238\n|player|p2|Guvila|alec-anime|1424\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796404603\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Seviper|Seviper, L93, F|100/100\n|switch|p2a: Frosmoth|Frosmoth, L82, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796404610\n|-terastallize|p1a: Seviper|Poison\n|move|p1a: Seviper|Gunk Shot|p2a: Frosmoth|[miss]\n|-miss|p1a: Seviper|p2a: Frosmoth\n|move|p2a: Frosmoth|Quiver Dance|p2a: Frosmoth\n|-boost|p2a: Frosmoth|spa|1\n|-boost|p2a: Frosmoth|spd|1\n|-boost|p2a: Frosmoth|spe|1\n|\n|upkeep\n|turn|2\n|\n|t:|1796404618\n|move|p2a: Frosmoth|Quiver Dance|p2a: Frosmoth\n|-boost|p2a: Frosmoth|spa|1\n|-boost|p2a: Frosmoth|spd|1\n|-boost|p2a: Frosmoth|spe|1\n|move|p1a: Seviper|Gunk Shot|p2a: Frosmoth\n|-damage|p2a: Frosmoth|0 fnt\n|faint|p2a: Frosmoth\n|-damage|p1a: Seviper|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796404635\n|switch|p2a: Kleavor|Kleavor, L78, F|100/100\n|turn|3\n|\n|t:|1796404639\n|move|p2a: Kleavor|Stone Axe|p1a: Seviper\n|-damage|p1a: Seviper|41/100\n|-sidestart|p1: Bunny Easy|move: Stealth Rock\n|move|p1a: Seviper|Gunk Shot|p2a: Kleavor|[miss]\n|-miss|p1a: Seviper|p2a: Kleavor\n|\n|upkeep\n|turn|4\n|\n|t:|1796404645\n|move|p2a: Kleavor|Stone Axe|p1a: Seviper\n|-damage|p1a: Seviper|0 fnt\n|faint|p1a: Seviper\n|\n|upkeep\n|\n|t:|1796404645\n|switch|p1a: Cobalion|Cobalion, L80|100/100\n|-damage|p1a: Cobalion|98/100|[from] Stealth Rock\n|turn|5\n|\n|t:|1796404658\n|switch|p2a: Rillaboom|Rillaboom, L79, F|100/100\n|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom\n|move|p1a: Cobalion|Iron Head|p2a: Rillaboom\n|-damage|p2a: Rillaboom|75/100\n|\n|-heal|p1a: Cobalion|100/100|[from] Grassy Terrain\n|-heal|p2a: Rillaboom|81/100|[from] Grassy Terrain\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796404660
+}
