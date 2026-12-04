@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-28-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796396021\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1177\n|player|p2|Guvila|alec-anime|1459\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796396021\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Stantler|Stantler, L92, M|284/284\n|switch|p2a: Cacturne|Cacturne, L92, M|278/278\n|-ability|p1a: Stantler|Intimidate|boost\n|-unboost|p2a: Cacturne|atk|1\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796396056\n|move|p1a: Stantler|Body Slam|p2a: Cacturne\n|-damage|p2a: Cacturne|151/278\n|move|p2a: Cacturne|Gunk Shot|p1a: Stantler\n|-damage|p1a: Stantler|201/284\n|-damage|p2a: Cacturne|124/278|[from] item: Life Orb\n|\n|upkeep\n|turn|2\n|\n|t:|1796396067\n|switch|p2a: Poliwrath|Poliwrath, L88, M|302/302\n|move|p1a: Stantler|Body Slam|p2a: Poliwrath\n|-damage|p2a: Poliwrath|209/302\n|\n|upkeep\n|turn|3\n|\n|t:|1796396075\n|-terastallize|p1a: Stantler|Poison\n|move|p1a: Stantler|Body Slam|p2a: Poliwrath\n|-damage|p2a: Poliwrath|106/302\n|move|p2a: Poliwrath|Close Combat|p1a: Stantler\n|-resisted|p1a: Stantler\n|-damage|p1a: Stantler|150/284\n|-unboost|p2a: Poliwrath|def|1\n|-unboost|p2a: Poliwrath|spd|1\n|\n|upkeep\n|turn|4\n|l|☆Guvila\n|player|p2|\n|inactive|Guvila has 2 minutes to come back and make a move, or they forfeit.\n|-message|Guvila lost due to inactivity.\n|\n|win|Bunny Easy\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,5f1c754e84a79f4876e8696a389c614d\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Easy\",\"avatar\":\"bunny.png\",\"rating\":1177,\"seed\":\"sodium,758143c4ea542e3285c34fe252ba6e8c\"}\n>player p2 {\"name\":\"Guvila\",\"avatar\":\"alec-anime\",\"rating\":1459,\"seed\":\"sodium,67c698c5f3fcf6f035247febf373270f\"}\n>chat ☆Bunny Easy|Good luck! Playing on **easy**.\n>p1 move bodyslam\n>p2 move gunkshot\n>p1 move bodyslam\n>p2 switch 5\n>p1 move bodyslam terastallize\n>p2 move closecombat\n>forcelose p2",
+	"uploadtime": 1796396237
+}
