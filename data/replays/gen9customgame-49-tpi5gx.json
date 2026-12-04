@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-49-tpi5gx",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796409853\n|gametype|singles\n|player|p1|Som_Times|101|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Groudon|\n|poke|p1|Palkia-Origin|\n|poke|p1|Lugia|\n|poke|p1|Deoxys-Defense|\n|poke|p1|Giratina-Origin|\n|poke|p1|Ursaluna-Bloodmoon|\n|poke|p2|Kyurem|\n|poke|p2|Corviknight|\n|poke|p2|Okidogi|\n|poke|p2|Glimmora|\n|poke|p2|Moltres|\n|poke|p2|Ceruledge|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1796409858\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Deoxys|Deoxys-Defense|242/242\n|switch|p2a: Kyurem|Kyurem|391/391\n|-ability|p2a: Kyurem|Pressure\n|-ability|p1a: Deoxys|Pressure\n|turn|1\n|\n|t:|1796409874\n|-terastallize|p1a: Deoxys|Fairy\n|move|p2a: Kyurem|Psychic|p1a: Deoxys\n|-damage|p1a: Deoxys|154/242\n|move|p1a: Deoxys|Stealth Rock|p2a: Kyurem\n|-sidestart|p2: Velvet Bunny|move: Stealth Rock\n|\n|upkeep\n|turn|2\n|\n|t:|1796409884\n|move|p2a: Kyurem|Psychic|p1a: Deoxys\n|-damage|p1a: Deoxys|60/242\n|move|p1a: Deoxys|Knock Off|p2a: Kyurem\n|-damage|p2a: Kyurem|332/391\n|-enditem|p2a: Kyurem|Choice Specs|[from] move: Knock Off|[of] p1a: Deoxys\n|\n|upkeep\n|turn|3\n|\n|t:|1796409891\n|move|p2a: Kyurem|Ice Beam|p1a: Deoxys\n|-damage|p1a: Deoxys|0 fnt\n|faint|p1a: Deoxys\n|\n|upkeep\n|\n|t:|1796409912\n|switch|p1a: Palkia|Palkia-Origin|321/321\n|-ability|p1a: Palkia|Pressure\n|turn|4\n|\n|t:|1796409927\n|move|p1a: Palkia|Spacial Rend|p2a: Kyurem\n|-supereffective|p2a: Kyurem\n|-damage|p2a: Kyurem|0 fnt\n|faint|p2a: Kyurem\n|\n|upkeep\n|\n|t:|1796409927\n|switch|p2a: Okidogi|Okidogi|377/377\n|-damage|p2a: Okidogi|354/377|[from] Stealth Rock\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796409941
+}
