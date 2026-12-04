@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-9-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796385010\n|gametype|singles\n|badge|p1|bronze|gen9rprandombattle|3-3\n|player|p1|Bunny Easy|bunny.png|1311\n|player|p2|Guvila|alec-anime|1310\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796385010\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Noivern|Noivern, L82, F|100/100\n|switch|p2a: Ho-Oh|Ho-Oh, L71|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796385023\n|move|p1a: Noivern|Draco Meteor|p2a: Ho-Oh\n|-damage|p2a: Ho-Oh|46/100\n|-unboost|p1a: Noivern|spa|2\n|move|p2a: Ho-Oh|Brave Bird|p1a: Noivern\n|-damage|p1a: Noivern|53/100\n|-damage|p2a: Ho-Oh|30/100|[from] Recoil\n|\n|upkeep\n|turn|2\n|\n|t:|1796385032\n|move|p1a: Noivern|Draco Meteor|p2a: Ho-Oh\n|-damage|p2a: Ho-Oh|2/100\n|-unboost|p1a: Noivern|spa|2\n|move|p2a: Ho-Oh|Brave Bird|p1a: Noivern\n|-damage|p1a: Noivern|6/100\n|-damage|p2a: Ho-Oh|0 fnt|[from] Recoil\n|faint|p2a: Ho-Oh\n|\n|upkeep\n|\n|t:|1796385056\n|switch|p2a: Clefable|Clefable, L83, M|100/100\n|turn|3\n|\n|t:|1796385061\n|move|p1a: Noivern|Draco Meteor|p2a: Clefable\n|-immune|p2a: Clefable\n|move|p2a: Clefable|Velvet Press|p1a: Noivern\n|-supereffective|p1a: Noivern\n|-damage|p1a: Noivern|0 fnt\n|faint|p1a: Noivern\n|\n|upkeep\n|\n|t:|1796385061\n|switch|p1a: Klefki|Klefki, L84, M|100/100\n|turn|4\n|\n|t:|1796385146\n|move|p1a: Klefki|Play Rough|p2a: Clefable\n|-damage|p2a: Clefable|70/100\n|move|p2a: Clefable|Fire Blast|p1a: Klefki\n|-supereffective|p1a: Klefki\n|-damage|p1a: Klefki|40/100\n|\n|-heal|p1a: Klefki|46/100|[from] item: Leftovers\n|-heal|p2a: Clefable|76/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1796385157\n|move|p1a: Klefki|Velvet Press|p2a: Clefable\n|-damage|p2a: Clefable|50/100\n|move|p2a: Clefable|Fire Blast|p1a: Klefki\n|-supereffective|p1a: Klefki\n|-damage|p1a: Klefki|0 fnt\n|faint|p1a: Klefki\n|\n|-heal|p2a: Clefable|56/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1796385157\n|switch|p1a: Mamoswine|Mamoswine, L81, M|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796385158
+}
