@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-83-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796428554\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1211\n|player|p2|Guvila|102|1469\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796428554\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Golurk|Golurk, L87|100/100\n|switch|p2a: Furret|Furret, L94, F|100/100\n|-item|p1a: Golurk|Life Orb|[from] ability: Frisk|[of] p2a: Furret\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796428567\n|move|p2a: Furret|Tidy Up|p2a: Furret\n|-boost|p2a: Furret|atk|1\n|-boost|p2a: Furret|spe|1\n|move|p1a: Golurk|Poltergeist|p2a: Furret\n|-immune|p2a: Furret\n|\n|upkeep\n|turn|2\n|\n|t:|1796428576\n|move|p2a: Furret|Tidy Up|p2a: Furret\n|-boost|p2a: Furret|atk|1\n|-boost|p2a: Furret|spe|1\n|move|p1a: Golurk|Earthquake|p2a: Furret\n|-damage|p2a: Furret|33/100\n|-damage|p1a: Golurk|91/100|[from] item: Life Orb\n|\n|upkeep\n|turn|3\n|\n|t:|1796428585\n|move|p2a: Furret|Knock Off|p1a: Golurk\n|-supereffective|p1a: Golurk\n|-damage|p1a: Golurk|0 fnt\n|-enditem|p1a: Golurk|Life Orb|[from] move: Knock Off|[of] p2a: Furret\n|faint|p1a: Golurk\n|-damage|p2a: Furret|23/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796428585\n|switch|p1a: Zamazenta|Zamazenta, L71|100/100\n|-ability|p1a: Zamazenta|Dauntless Shield|boost\n|-boost|p1a: Zamazenta|def|1\n|turn|4\n|\n|t:|1796428601\n|move|p2a: Furret|Double-Edge|p1a: Zamazenta\n|-damage|p1a: Zamazenta|14/100\n|-damage|p2a: Furret|0 fnt|[from] Recoil\n|faint|p2a: Furret\n|move|p1a: Zamazenta|Body Press|p2: Furret|[notarget]\n|-fail|p1a: Zamazenta\n|\n|-heal|p1a: Zamazenta|20/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1796428614\n|switch|p2a: Slowbro|Slowbro, L85, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796428623
+}
