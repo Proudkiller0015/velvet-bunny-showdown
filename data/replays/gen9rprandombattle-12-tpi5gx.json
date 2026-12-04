@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-12-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796385680\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1267\n|player|p2|Guvila|alec-anime|1354\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796385680\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Glalie|Glalie, L96, F|100/100\n|switch|p2a: Rhyperior|Rhyperior, L82, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796385688\n|-terastallize|p1a: Glalie|Water\n|move|p1a: Glalie|Rime Cleaver|p2a: Rhyperior\n|-supereffective|p2a: Rhyperior\n|-damage|p2a: Rhyperior|57/100\n|move|p2a: Rhyperior|Crag Hammer|p1a: Glalie\n|-damage|p1a: Glalie|42/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796385696\n|move|p1a: Glalie|Rime Cleaver|p2a: Rhyperior\n|-supereffective|p2a: Rhyperior\n|-damage|p2a: Rhyperior|12/100\n|move|p2a: Rhyperior|Crag Hammer|p1a: Glalie\n|-damage|p1a: Glalie|0 fnt\n|faint|p1a: Glalie\n|\n|upkeep\n|\n|t:|1796385696\n|switch|p1a: Sawsbuck|Sawsbuck-Summer, L88, F|100/100\n|turn|3\n|\n|t:|1796385706\n|move|p1a: Sawsbuck|Headbutt|p2a: Rhyperior\n|-resisted|p2a: Rhyperior\n|-damage|p2a: Rhyperior|0 fnt\n|faint|p2a: Rhyperior\n|\n|upkeep\n|\n|t:|1796385712\n|switch|p2a: Heracross|Heracross, L80, M|100/100\n|turn|4\n|\n|t:|1796385716\n|move|p2a: Heracross|Megahorn|p1a: Sawsbuck\n|-supereffective|p1a: Sawsbuck\n|-damage|p1a: Sawsbuck|0 fnt\n|faint|p1a: Sawsbuck\n|-ability|p2a: Heracross|Moxie|boost\n|-boost|p2a: Heracross|atk|1\n|\n|upkeep\n|\n|t:|1796385716\n|switch|p1a: Blaziken|Blaziken, L76, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796385718
+}
