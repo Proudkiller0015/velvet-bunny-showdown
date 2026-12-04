@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-45-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796407800\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1216\n|player|p2|Guvila|alec-anime|1453\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796407801\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Arceus|Arceus-Bug, L73|100/100\n|switch|p2a: Rotom|Rotom, L88|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796407818\n|move|p1a: Arceus|Earth Power|p2a: Rotom\n|-immune|p2a: Rotom|[from] ability: Levitate\n|move|p2a: Rotom|Nasty Plot|p2a: Rotom\n|-boost|p2a: Rotom|spa|2\n|\n|upkeep\n|turn|2\n|\n|t:|1796407826\n|move|p1a: Arceus|Judgment|p2a: Rotom\n|-resisted|p2a: Rotom\n|-damage|p2a: Rotom|75/100\n|move|p2a: Rotom|Nasty Plot|p2a: Rotom\n|-boost|p2a: Rotom|spa|2\n|\n|upkeep\n|turn|3\n|\n|t:|1796407848\n|move|p1a: Arceus|Judgment|p2a: Rotom\n|-resisted|p2a: Rotom\n|-damage|p2a: Rotom|47/100\n|move|p2a: Rotom|Nasty Plot|p2a: Rotom\n|-boost|p2a: Rotom|spa|2\n|\n|upkeep\n|turn|4\n|\n|t:|1796407855\n|move|p1a: Arceus|Judgment|p2a: Rotom\n|-resisted|p2a: Rotom\n|-damage|p2a: Rotom|20/100\n|move|p2a: Rotom|Thunderbolt|p1a: Arceus\n|-damage|p1a: Arceus|0 fnt\n|faint|p1a: Arceus\n|-damage|p2a: Rotom|10/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796407856\n|switch|p1a: Sandy Shocks|Sandy Shocks, L80|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796407861
+}
