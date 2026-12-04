@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-62-tpi5gx",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796417815\n|gametype|singles\n|player|p1|Som_Times|101|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Gliscor|\n|poke|p1|Ursaluna-Bloodmoon, M|\n|poke|p1|Ting-Lu|\n|poke|p1|Palossand|\n|poke|p1|Gastrodon|\n|poke|p1|Garchomp|\n|poke|p2|Dragonite|\n|poke|p2|Alomomola|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Iron Treads|\n|poke|p2|Cresselia|\n|poke|p2|Slowking-Galar|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|c|☆Som_Times|hello\n|\n|t:|1796417830\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ting-Lu|Ting-Lu|513/513\n|switch|p2a: Ursaluna|Ursaluna-Bloodmoon|430/430\n|-ability|p1a: Ting-Lu|Vessel of Ruin\n|turn|1\n|\n|t:|1796417851\n|move|p2a: Ursaluna|Blood Moon|p1a: Ting-Lu\n|debug|Vessel of Ruin SpA drop\n|-damage|p1a: Ting-Lu|288/513\n|move|p1a: Ting-Lu|Stealth Rock|p2a: Ursaluna\n|-sidestart|p2: Velvet Bunny|move: Stealth Rock\n|\n|-heal|p1a: Ting-Lu|320/513|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796417866\n|move|p2a: Ursaluna|Earth Power|p1a: Ting-Lu\n|debug|Vessel of Ruin SpA drop\n|-damage|p1a: Ting-Lu|185/513\n|move|p1a: Ting-Lu|Earthquake|p2a: Ursaluna\n|-damage|p2a: Ursaluna|327/430\n|\n|-heal|p2a: Ursaluna|353/430|[from] item: Leftovers\n|-heal|p1a: Ting-Lu|217/513|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796417875\n|move|p2a: Ursaluna|Blood Moon|p1a: Ting-Lu\n|debug|Vessel of Ruin SpA drop\n|-crit|p1a: Ting-Lu\n|-damage|p1a: Ting-Lu|0 fnt\n|faint|p1a: Ting-Lu\n|\n|-heal|p2a: Ursaluna|379/430|[from] item: Leftovers\n|upkeep\n|\n|t:|1796417892\n|switch|p1a: Gliscor|Gliscor|353/353\n|turn|4\n|\n|t:|1796417899\n|move|p1a: Gliscor|Knock Off|p2a: Ursaluna\n|-damage|p2a: Ursaluna|322/430\n|-enditem|p2a: Ursaluna|Leftovers|[from] move: Knock Off|[of] p1a: Gliscor\n|move|p2a: Ursaluna|Calm Mind|p2a: Ursaluna\n|-boost|p2a: Ursaluna|spa|1\n|-boost|p2a: Ursaluna|spd|1\n|\n|-status|p1a: Gliscor|tox|[from] item: Toxic Orb\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796417902
+}
