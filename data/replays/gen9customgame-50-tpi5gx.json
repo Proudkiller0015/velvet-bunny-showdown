@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-50-tpi5gx",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796410111\n|gametype|singles\n|player|p1|Som_Times|101|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Groudon|\n|poke|p1|Palkia-Origin|\n|poke|p1|Lugia|\n|poke|p1|Deoxys-Defense|\n|poke|p1|Giratina-Origin|\n|poke|p1|Ursaluna-Bloodmoon|\n|poke|p2|Alomomola|\n|poke|p2|Drifblim|\n|poke|p2|Clodsire|\n|poke|p2|Clefable|\n|poke|p2|Chansey|\n|poke|p2|Kyurem-Black|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|l|☆Som_Times\n|player|p1|\n|inactive|Som_Times has 2 minutes to come back and make a move, or they forfeit.\n|j|☆Som_Times\n|player|p1|Som_Times|101|\n|\n|t:|1796410122\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Deoxys|Deoxys-Defense|242/242\n|switch|p2a: Kyurem|Kyurem-Black|454/454\n|-ability|p2a: Kyurem|Teravolt\n|-ability|p1a: Deoxys|Pressure\n|turn|1\n|inactiveoff|Som_Times is back; the countdown is off.\n|\n|t:|1796410133\n|move|p2a: Kyurem|Ice Beam|p1a: Deoxys\n|-damage|p1a: Deoxys|176/242\n|move|p1a: Deoxys|Stealth Rock|p2a: Kyurem\n|-sidestart|p2: Velvet Bunny|move: Stealth Rock\n|\n|upkeep\n|turn|2\n|\n|t:|1796410142\n|move|p2a: Kyurem|Ice Beam|p1a: Deoxys\n|-damage|p1a: Deoxys|104/242\n|move|p1a: Deoxys|Knock Off|p2a: Kyurem\n|-damage|p2a: Kyurem|410/454\n|-enditem|p2a: Kyurem|Heavy-Duty Boots|[from] move: Knock Off|[of] p1a: Deoxys\n|\n|upkeep\n|turn|3\n|\n|t:|1796410148\n|move|p2a: Kyurem|Ice Beam|p1a: Deoxys\n|-damage|p1a: Deoxys|34/242\n|move|p1a: Deoxys|Spikes|p2a: Kyurem\n|-sidestart|p2: Velvet Bunny|Spikes\n|\n|upkeep\n|turn|4\n|\n|t:|1796410159\n|move|p2a: Kyurem|Ice Beam|p1a: Deoxys\n|-damage|p1a: Deoxys|0 fnt\n|debug|move failed because it did nothing\n|faint|p1a: Deoxys\n|\n|upkeep\n|\n|t:|1796410173\n|switch|p1a: Palkia|Palkia-Origin|321/321\n|-ability|p1a: Palkia|Pressure\n|turn|5\n|\n|t:|1796410181\n|switch|p2a: Chansey|Chansey|704/704\n|-damage|p2a: Chansey|616/704|[from] Stealth Rock\n|-damage|p2a: Chansey|528/704|[from] Spikes\n|move|p1a: Palkia|Spacial Rend|p2a: Chansey\n|-damage|p2a: Chansey|408/704\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796410181
+}
