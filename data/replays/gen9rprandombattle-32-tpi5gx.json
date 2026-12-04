@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-32-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796402741\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1208\n|player|p2|Guvila|alec-anime|1443\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796402742\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Thundurus|Thundurus-Therian, L80, M|100/100\n|switch|p2a: Iron Crown|Iron Crown, L78|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796402752\n|-terastallize|p1a: Thundurus|Electric\n|move|p1a: Thundurus|Thunderbolt|p2a: Iron Crown\n|-damage|p2a: Iron Crown|42/100\n|move|p2a: Iron Crown|Calm Mind|p2a: Iron Crown\n|-boost|p2a: Iron Crown|spa|1\n|-boost|p2a: Iron Crown|spd|1\n|\n|-heal|p2a: Iron Crown|48/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796402760\n|move|p1a: Thundurus|Thunderbolt|p2a: Iron Crown\n|-damage|p2a: Iron Crown|8/100\n|move|p2a: Iron Crown|Calm Mind|p2a: Iron Crown\n|-boost|p2a: Iron Crown|spa|1\n|-boost|p2a: Iron Crown|spd|1\n|\n|-heal|p2a: Iron Crown|14/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796402769\n|move|p1a: Thundurus|Psychic|p2a: Iron Crown\n|-resisted|p2a: Iron Crown\n|-damage|p2a: Iron Crown|11/100\n|move|p2a: Iron Crown|Psyshock|p1a: Thundurus\n|-damage|p1a: Thundurus|19/100\n|\n|-heal|p2a: Iron Crown|17/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796402778\n|move|p1a: Thundurus|Thunderbolt|p2a: Iron Crown\n|-damage|p2a: Iron Crown|0 fnt\n|faint|p2a: Iron Crown\n|-end|p2a: Iron Crown|Quark Drive|[silent]\n|\n|upkeep\n|\n|t:|1796402786\n|switch|p2a: Gastrodon|Gastrodon, L86, M|100/100\n|turn|5\n|\n|t:|1796402790\n|move|p2a: Gastrodon|Tremor Shot|p1a: Thundurus\n|-supereffective|p1a: Thundurus\n|-damage|p1a: Thundurus|0 fnt\n|faint|p1a: Thundurus\n|\n|upkeep\n|\n|t:|1796402790\n|switch|p1a: Flygon|Flygon, L82, M|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796402799
+}
