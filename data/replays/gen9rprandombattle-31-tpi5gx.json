@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-31-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796402493\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1215\n|player|p2|Guvila|alec-anime|1435\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796402494\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Moth|Iron Moth, L78|100/100\n|switch|p2a: Passimian|Passimian, L83, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796402502\n|move|p1a: Iron Moth|Fiery Dance|p2a: Passimian\n|-damage|p2a: Passimian|60/100\n|move|p2a: Passimian|Earthquake|p1a: Iron Moth\n|-supereffective|p1a: Iron Moth\n|-damage|p1a: Iron Moth|0 fnt\n|faint|p1a: Iron Moth\n|-end|p1a: Iron Moth|Quark Drive|[silent]\n|\n|upkeep\n|\n|t:|1796402502\n|switch|p1a: Deoxys|Deoxys-Attack, L72|100/100\n|-ability|p1a: Deoxys|Pressure\n|turn|2\n|\n|t:|1796402516\n|move|p1a: Deoxys|Psycho Boost|p2a: Passimian\n|-supereffective|p2a: Passimian\n|-damage|p2a: Passimian|0 fnt\n|-unboost|p1a: Deoxys|spa|2\n|faint|p2a: Passimian\n|-damage|p1a: Deoxys|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796402524\n|switch|p2a: Crawdaunt|Crawdaunt, L84, M|100/100\n|turn|3\n|\n|t:|1796402529\n|move|p1a: Deoxys|Psycho Boost|p2a: Crawdaunt\n|-immune|p2a: Crawdaunt\n|move|p2a: Crawdaunt|Knock Off|p1a: Deoxys\n|-supereffective|p1a: Deoxys\n|-damage|p1a: Deoxys|0 fnt\n|-enditem|p1a: Deoxys|Life Orb|[from] move: Knock Off|[of] p2a: Crawdaunt\n|faint|p1a: Deoxys\n|-damage|p2a: Crawdaunt|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796402529\n|switch|p1a: Weezing|Weezing-Galar, L86, F|100/100\n|turn|4\n|\n|t:|1796402550\n|switch|p2a: Carbink|Carbink, L90|100/100\n|move|p1a: Weezing|Gunk Shot|p2a: Carbink\n|-damage|p2a: Carbink|66/100\n|\n|upkeep\n|turn|5\n|\n|t:|1796402558\n|move|p1a: Weezing|Velvet Press|p2a: Carbink\n|-damage|p2a: Carbink|47/100\n|move|p2a: Carbink|Iron Defense|p2a: Carbink\n|-boost|p2a: Carbink|def|2\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796402559
+}
