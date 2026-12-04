@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-20-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796389240\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1225\n|player|p2|Guvila|alec-anime|1407\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796389240\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Glastrier|Glastrier, L86|100/100\n|switch|p2a: Dunsparce|Dunsparce, L86, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796389248\n|move|p2a: Dunsparce|Coil|p2a: Dunsparce\n|-boost|p2a: Dunsparce|atk|1\n|-boost|p2a: Dunsparce|def|1\n|-boost|p2a: Dunsparce|accuracy|1\n|move|p1a: Glastrier|High Horsepower|p2a: Dunsparce\n|-damage|p2a: Dunsparce|85/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796389255\n|move|p2a: Dunsparce|Coil|p2a: Dunsparce\n|-boost|p2a: Dunsparce|atk|1\n|-boost|p2a: Dunsparce|def|1\n|-boost|p2a: Dunsparce|accuracy|1\n|move|p1a: Glastrier|Icicle Crash|p2a: Dunsparce|[miss]\n|-miss|p1a: Glastrier|p2a: Dunsparce\n|\n|upkeep\n|turn|3\n|\n|t:|1796389262\n|move|p2a: Dunsparce|Coil|p2a: Dunsparce\n|-boost|p2a: Dunsparce|atk|1\n|-boost|p2a: Dunsparce|def|1\n|-boost|p2a: Dunsparce|accuracy|1\n|move|p1a: Glastrier|Icicle Crash|p2a: Dunsparce\n|-damage|p2a: Dunsparce|73/100\n|\n|upkeep\n|turn|4\n|\n|t:|1796389269\n|move|p2a: Dunsparce|Coil|p2a: Dunsparce\n|-boost|p2a: Dunsparce|atk|1\n|-boost|p2a: Dunsparce|def|1\n|-boost|p2a: Dunsparce|accuracy|1\n|move|p1a: Glastrier|Icicle Crash|p2a: Dunsparce\n|-damage|p2a: Dunsparce|62/100\n|\n|upkeep\n|turn|5\n|\n|t:|1796389275\n|-terastallize|p1a: Glastrier|Fighting\n|move|p2a: Dunsparce|Coil|p2a: Dunsparce\n|-boost|p2a: Dunsparce|atk|1\n|-boost|p2a: Dunsparce|def|1\n|-boost|p2a: Dunsparce|accuracy|1\n|move|p1a: Glastrier|Close Combat|p2a: Dunsparce\n|-supereffective|p2a: Dunsparce\n|-damage|p2a: Dunsparce|38/100\n|-unboost|p1a: Glastrier|def|1\n|-unboost|p1a: Glastrier|spd|1\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796389278
+}
