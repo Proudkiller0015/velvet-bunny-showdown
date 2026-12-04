@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-81-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Keiko_sama"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Keiko_sama\n|t:|1796428093\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1203\n|player|p2|Keiko_sama|keiko-yume.png|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796428094\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Latios|Latios, L78, M|253/253\n|switch|p2a: Pawmot|Pawmot, L80, F|243/243\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|l|☆Keiko_sama\n|player|p2|\n|inactive|Keiko_sama has 2 minutes to come back and make a move, or they forfeit.\n|-message|Keiko_sama lost due to inactivity.\n|\n|win|Bunny Easy\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,936cce2d9a1d68cfeccb37314dbbd03b\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Easy\",\"avatar\":\"bunny.png\",\"rating\":1203,\"seed\":\"sodium,3c5f68e1b4001b4095720cbf84b6fd32\"}\n>player p2 {\"name\":\"Keiko_sama\",\"avatar\":\"keiko-yume.png\",\"rating\":1000,\"seed\":\"sodium,e5b95db3686314d7eb7c1315060ddcc4\"}\n>chat ☆Bunny Easy|Good luck! Playing on **easy**.\n>forcelose p2",
+	"uploadtime": 1796428328
+}
