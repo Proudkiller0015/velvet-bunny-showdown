@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-35-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796403503\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1217\n|player|p2|Guvila|alec-anime|1432\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796403503\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Milotic|Milotic, L83, M|100/100\n|switch|p2a: Magcargo|Magcargo, L95, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796403512\n|switch|p2a: Glalie|Glalie, L96, F|100/100\n|move|p1a: Milotic|Undertow|p2a: Glalie\n|-damage|p2a: Glalie|72/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796403519\n|move|p2a: Glalie|Freeze-Dry|p1a: Milotic\n|-supereffective|p1a: Milotic\n|-crit|p1a: Milotic\n|-damage|p1a: Milotic|38/100\n|move|p1a: Milotic|Recover|p1a: Milotic\n|-heal|p1a: Milotic|89/100\n|\n|-heal|p1a: Milotic|95/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796403528\n|move|p2a: Glalie|Freeze-Dry|p1a: Milotic\n|-supereffective|p1a: Milotic\n|-crit|p1a: Milotic\n|-damage|p1a: Milotic|35/100\n|move|p1a: Milotic|Recover|p1a: Milotic\n|-heal|p1a: Milotic|85/100\n|\n|-heal|p1a: Milotic|91/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796403535\n|move|p2a: Glalie|Freeze-Dry|p1a: Milotic\n|-supereffective|p1a: Milotic\n|-damage|p1a: Milotic|44/100\n|move|p1a: Milotic|Undertow|p2a: Glalie\n|-damage|p2a: Glalie|42/100\n|\n|-heal|p1a: Milotic|50/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796403539
+}
