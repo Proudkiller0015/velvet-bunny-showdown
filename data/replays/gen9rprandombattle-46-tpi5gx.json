@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-46-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796408034\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1209\n|player|p2|Guvila|alec-anime|1461\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796408034\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Mabosstiff|Mabosstiff, L86, M|100/100\n|switch|p2a: Clodsire|Clodsire, L81, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796408058\n|move|p1a: Mabosstiff|Wild Charge|p2a: Clodsire\n|-immune|p2a: Clodsire\n|move|p2a: Clodsire|Toxic|p1a: Mabosstiff\n|-status|p1a: Mabosstiff|tox\n|\n|-damage|p1a: Mabosstiff|94/100 tox|[from] psn\n|upkeep\n|turn|2\n|\n|t:|1796408066\n|move|p1a: Mabosstiff|Wild Charge|p2a: Clodsire\n|-immune|p2a: Clodsire\n|move|p2a: Clodsire|Earthquake|p1a: Mabosstiff\n|-damage|p1a: Mabosstiff|64/100 tox\n|\n|-damage|p1a: Mabosstiff|52/100 tox|[from] psn\n|upkeep\n|turn|3\n|\n|t:|1796408075\n|move|p1a: Mabosstiff|Wild Charge|p2a: Clodsire\n|-immune|p2a: Clodsire\n|move|p2a: Clodsire|Earthquake|p1a: Mabosstiff\n|-damage|p1a: Mabosstiff|22/100 tox\n|\n|-damage|p1a: Mabosstiff|3/100 tox|[from] psn\n|upkeep\n|turn|4\n|\n|t:|1796408092\n|move|p1a: Mabosstiff|Wild Charge|p2a: Clodsire\n|-immune|p2a: Clodsire\n|move|p2a: Clodsire|Earthquake|p1a: Mabosstiff\n|-damage|p1a: Mabosstiff|0 fnt\n|faint|p1a: Mabosstiff\n|\n|upkeep\n|\n|t:|1796408092\n|switch|p1a: Rotom|Rotom, L88|100/100\n|turn|5\n|\n|t:|1796408101\n|move|p1a: Rotom|Shadow Ball|p2a: Clodsire\n|-damage|p2a: Clodsire|65/100\n|-damage|p1a: Rotom|91/100|[from] item: Life Orb\n|move|p2a: Clodsire|Toxic|p1a: Rotom\n|-status|p1a: Rotom|tox\n|\n|-heal|p2a: Clodsire|71/100|[from] item: Leftovers\n|-damage|p1a: Rotom|84/100 tox|[from] psn\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796408101
+}
