@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-34-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796403180\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1225\n|player|p2|Guvila|alec-anime|1422\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796403180\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Swampert|Swampert, L83, F|100/100\n|switch|p2a: Sunflora|Sunflora, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796403187\n|-terastallize|p1a: Swampert|Poison\n|move|p1a: Swampert|Earthquake|p2a: Sunflora\n|-resisted|p2a: Sunflora\n|-damage|p2a: Sunflora|80/100\n|move|p2a: Sunflora|Solar Nectar|p1a: Swampert\n|-resisted|p1a: Swampert\n|-damage|p1a: Swampert|69/100\n|-heal|p2a: Sunflora|88/100|[from] drain|[of] p1a: Swampert\n|\n|-heal|p1a: Swampert|75/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796403200\n|switch|p2a: Rayquaza|Rayquaza, L72|100/100\n|-ability|p2a: Rayquaza|Air Lock\n|move|p1a: Swampert|Earthquake|p2a: Rayquaza\n|-immune|p2a: Rayquaza\n|\n|-heal|p1a: Swampert|81/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796403211\n|move|p2a: Rayquaza|Swords Dance|p2a: Rayquaza\n|-boost|p2a: Rayquaza|atk|2\n|move|p1a: Swampert|Earthquake|p2a: Rayquaza\n|-immune|p2a: Rayquaza\n|\n|-heal|p1a: Swampert|87/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796403219\n|move|p2a: Rayquaza|Earthquake|p1a: Swampert\n|-supereffective|p1a: Swampert\n|-damage|p1a: Swampert|0 fnt\n|faint|p1a: Swampert\n|\n|upkeep\n|\n|t:|1796403219\n|switch|p1a: Bombirdier|Bombirdier, L85, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796403219
+}
