@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-41-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796405311\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1230\n|player|p2|Guvila|alec-anime|1435\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796405312\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Whimsicott|Whimsicott, L84, F|100/100\n|switch|p2a: Coalossal|Coalossal, L89, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796405322\n|move|p1a: Whimsicott|Velvet Press|p2a: Coalossal\n|-resisted|p2a: Coalossal\n|-damage|p2a: Coalossal|91/100\n|move|p2a: Coalossal|Overheat|p1a: Whimsicott|[miss]\n|-miss|p2a: Coalossal|p1a: Whimsicott\n|\n|upkeep\n|turn|2\n|\n|t:|1796405328\n|move|p1a: Whimsicott|Alluring Voice|p2a: Coalossal\n|-resisted|p2a: Coalossal\n|-damage|p2a: Coalossal|81/100\n|move|p2a: Coalossal|Overheat|p1a: Whimsicott\n|-supereffective|p1a: Whimsicott\n|-damage|p1a: Whimsicott|0 fnt\n|-unboost|p2a: Coalossal|spa|2\n|faint|p1a: Whimsicott\n|\n|upkeep\n|\n|t:|1796405328\n|switch|p1a: Swanna|Swanna, L89, M|100/100\n|turn|3\n|\n|t:|1796405353\n|move|p1a: Swanna|Brave Bird|p2a: Coalossal\n|-resisted|p2a: Coalossal\n|-damage|p2a: Coalossal|67/100\n|-damage|p1a: Swanna|95/100|[from] Recoil\n|move|p2a: Coalossal|Crag Hammer|p1a: Swanna\n|-supereffective|p1a: Swanna\n|-damage|p1a: Swanna|19/100\n|-unboost|p1a: Swanna|def|1\n|\n|upkeep\n|turn|4\n|\n|t:|1796405361\n|move|p1a: Swanna|Brave Bird|p2a: Coalossal\n|-resisted|p2a: Coalossal\n|-damage|p2a: Coalossal|53/100\n|-damage|p1a: Swanna|13/100|[from] Recoil\n|move|p2a: Coalossal|Crag Hammer|p1a: Swanna\n|-supereffective|p1a: Swanna\n|-damage|p1a: Swanna|0 fnt\n|faint|p1a: Swanna\n|\n|upkeep\n|\n|t:|1796405361\n|switch|p1a: Dialga|Dialga, L73|100/100\n|-ability|p1a: Dialga|Pressure\n|turn|5\n|\n|t:|1796405376\n|switch|p2a: Dedenne|Dedenne, L88, M|100/100\n|move|p1a: Dialga|Draco Meteor|p2a: Dedenne\n|-immune|p2a: Dedenne\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796405380
+}
