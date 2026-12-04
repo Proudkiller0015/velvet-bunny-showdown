@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-75-tpi5gx",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796422028\n|gametype|singles\n|player|p1|Som_Times|101|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Ribombee|\n|poke|p1|Glimmora|\n|poke|p1|Ting-Lu|\n|poke|p1|Skarmory|\n|poke|p1|Gholdengo|\n|poke|p1|Great Tusk|\n|poke|p2|Tinkaton|\n|poke|p2|Dragonite|\n|poke|p2|Alomomola|\n|poke|p2|Kyurem-White|\n|poke|p2|Pecharunt|\n|poke|p2|Darkrai|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1796422032\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ribombee|Ribombee|261/261\n|switch|p2a: Dragonite|Dragonite|323/323\n|turn|1\n|\n|t:|1796422044\n|move|p1a: Ribombee|Sticky Web|p2a: Dragonite\n|-sidestart|p2: Velvet Bunny|move: Sticky Web\n|move|p2a: Dragonite|Fire Punch|p1a: Ribombee\n|-supereffective|p1a: Ribombee\n|-enditem|p1a: Ribombee|Focus Sash\n|-damage|p1a: Ribombee|1/261\n|debug|Shield Dust prevent secondary\n|\n|upkeep\n|turn|2\n|\n|t:|1796422054\n|move|p1a: Ribombee|Moonblast|p2a: Dragonite\n|-supereffective|p2a: Dragonite\n|debug|Multiscale weaken\n|-damage|p2a: Dragonite|175/323\n|-unboost|p2a: Dragonite|spa|1\n|move|p2a: Dragonite|Fire Punch|p1a: Ribombee\n|-supereffective|p1a: Ribombee\n|-damage|p1a: Ribombee|0 fnt\n|debug|Shield Dust prevent secondary\n|faint|p1a: Ribombee\n|\n|upkeep\n|\n|t:|1796422069\n|switch|p1a: Glimmora|Glimmora|369/369\n|turn|3\n|\n|t:|1796422084\n|switch|p2a: Tinkaton|Tinkaton|374/374\n|-item|p2a: Tinkaton|Air Balloon\n|move|p1a: Glimmora|Spiky Shield||[still]\n|-fail|p1a: Glimmora\n|\n|upkeep\n|turn|4\n|\n|t:|1796422091\n|move|p2a: Tinkaton|Gigaton Hammer|p1a: Glimmora\n|-supereffective|p1a: Glimmora\n|-damage|p1a: Glimmora|37/369\n|-activate|p1a: Glimmora|ability: Toxic Debris\n|-sidestart|p2: Velvet Bunny|move: Toxic Spikes\n|-enditem|p1a: Glimmora|Red Card|[of] p2a: Tinkaton\n|drag|p2a: Kyurem|Kyurem-White|454/454\n|-ability|p2a: Kyurem|Turboblaze\n|move|p1a: Glimmora|Stealth Rock|p2a: Kyurem\n|-sidestart|p2: Velvet Bunny|move: Stealth Rock\n|\n|upkeep\n|turn|5\n|\n|t:|1796422102\n|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora\n|-singleturn|p1a: Glimmora|move: Protect\n|move|p2a: Kyurem|Earth Power|p1a: Glimmora\n|-activate|p1a: Glimmora|move: Protect\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796422103
+}
