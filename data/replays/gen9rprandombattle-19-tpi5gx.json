@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-19-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796389033\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1234\n|player|p2|Guvila|alec-anime|1395\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796389033\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Muk|Muk, L86, F|100/100\n|switch|p2a: Blaziken|Blaziken, L76, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796389044\n|switch|p2a: Grumpig|Grumpig, L92, F|100/100\n|move|p1a: Muk|Gunk Shot|p2a: Grumpig\n|-damage|p2a: Grumpig|47/100\n|-status|p2a: Grumpig|psn\n|\n|-heal|p2a: Grumpig|53/100 psn|[from] item: Leftovers\n|-damage|p2a: Grumpig|40/100 psn|[from] psn\n|upkeep\n|turn|2\n|\n|t:|1796389055\n|move|p2a: Grumpig|Hypno Whirl|p1a: Muk\n|-supereffective|p1a: Muk\n|-damage|p1a: Muk|61/100\n|move|p1a: Muk|Gunk Shot|p2a: Grumpig\n|-damage|p2a: Grumpig|0 fnt\n|faint|p2a: Grumpig\n|\n|upkeep\n|\n|t:|1796389061\n|switch|p2a: Blaziken|Blaziken, L76, M|100/100\n|turn|3\n|\n|t:|1796389066\n|move|p2a: Blaziken|Swords Dance|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|2\n|move|p1a: Muk|Gunk Shot|p2a: Blaziken|[miss]\n|-miss|p1a: Muk|p2a: Blaziken\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|4\n|\n|t:|1796389074\n|move|p2a: Blaziken|Flare Blitz|p1a: Muk\n|-damage|p1a: Muk|0 fnt\n|faint|p1a: Muk\n|-damage|p2a: Blaziken|75/100|[from] Recoil\n|-damage|p2a: Blaziken|65/100|[from] item: Life Orb\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|\n|t:|1796389075\n|switch|p1a: Gyarados|Gyarados, L79, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796389078
+}
