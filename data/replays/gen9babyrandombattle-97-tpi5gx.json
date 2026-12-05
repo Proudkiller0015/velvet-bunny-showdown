@@ -1,0 +1,12 @@
+{
+	"id": "gen9babyrandombattle-97-tpi5gx",
+	"format": "[Gen 9] Baby Random Battle",
+	"players": [
+		"Bunny Champion",
+		"vini_koraidon"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Champion\n|j|☆vini_koraidon\n|t:|1796486534\n|gametype|singles\n|player|p1|Bunny Champion|bunny.png|1000\n|player|p2|vini_koraidon|170|1000\n|gen|9\n|tier|[Gen 9] Baby Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796486534\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Skiddo|Skiddo, L6, M|100/100\n|switch|p2a: Espurr|Espurr, L6, F|100/100\n|turn|1\n|c|☆Bunny Champion|Good luck! Playing on **champion**.\n|\n|t:|1796486543\n|move|p2a: Espurr|Nasty Plot|p2a: Espurr\n|-boost|p2a: Espurr|spa|2\n|move|p1a: Skiddo|Bulk Up|p1a: Skiddo\n|-boost|p1a: Skiddo|atk|1\n|-boost|p1a: Skiddo|def|1\n|\n|upkeep\n|turn|2\n|\n|t:|1796486550\n|switch|p1a: Murkrow|Murkrow, L5, M|100/100\n|move|p2a: Espurr|Psychic|p1a: Murkrow\n|-immune|p1a: Murkrow\n|\n|upkeep\n|turn|3\n|\n|t:|1796486561\n|-terastallize|p2a: Espurr|Fighting\n|move|p1a: Murkrow|Dark Pulse|p2a: Espurr\n|-resisted|p2a: Espurr\n|-damage|p2a: Espurr|77/100\n|-damage|p1a: Murkrow|92/100|[from] item: Life Orb\n|cant|p2a: Espurr|flinch\n|\n|upkeep\n|turn|4\n|\n|t:|1796486570\n|switch|p2a: Wooper|Wooper-Paldea, L7, M|100/100\n|move|p1a: Murkrow|Hurricane|p2a: Wooper\n|-damage|p2a: Wooper|43/100\n|-damage|p1a: Murkrow|83/100|[from] item: Life Orb\n|\n|upkeep\n|turn|5\n|\n|t:|1796486573\n|move|p1a: Murkrow|Dark Pulse|p2a: Wooper\n|-damage|p2a: Wooper|0 fnt\n|faint|p2a: Wooper\n|-damage|p1a: Murkrow|74/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796486576\n|switch|p2a: Trapinch|Trapinch, L6, M|100/100\n|turn|6\n|\n|t:|1796486580\n|switch|p1a: Shellder|Shellder, L6, F|100/100\n|move|p2a: Trapinch|Stone Edge|p1a: Shellder|[miss]\n|-miss|p2a: Trapinch|p1a: Shellder\n|\n|upkeep\n|turn|7\n",
+	"inputlog": null,
+	"uploadtime": 1796486588
+}
