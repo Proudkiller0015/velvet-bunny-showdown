@@ -1,0 +1,12 @@
+{
+	"id": "gen8lc-101-tpi5gx",
+	"format": "[Gen 8] LC",
+	"players": [
+		"Bunny Stockfish",
+		"vini_koraidon"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆vini_koraidon\n|t:|1796487526\n|gametype|singles\n|badge|p1|gold|gen8lc|1-1\n|badge|p2|silver|gen8lc|2-2\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|vini_koraidon|170|1078\n|gen|8\n|tier|[Gen 8] LC\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Diglett-Alola, L5, F|\n|poke|p1|Porygon, L5|\n|poke|p1|Slowpoke, L5, M|\n|poke|p1|Timburr, L5, M|\n|poke|p1|Grookey, L5, M|\n|poke|p1|Dwebble, L5, F|\n|poke|p2|Abra, L5, M|\n|poke|p2|Vullaby, L5, F|\n|poke|p2|Mienfoo, L5, M|\n|poke|p2|Ponyta-Galar, L5, F|\n|poke|p2|Onix, L5, M|\n|poke|p2|Diglett, L5, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1796487552\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Timburr|Timburr, L5, M|100/100\n|switch|p2a: Mienfoo|Mienfoo, L5, M|100/100\n|turn|1\n|\n|t:|1796487555\n|move|p2a: Mienfoo|Fake Out|p1a: Timburr\n|-damage|p1a: Timburr|88/100\n|cant|p1a: Timburr|flinch\n|\n|upkeep\n|turn|2\n|\n|t:|1796487557\n|move|p2a: Mienfoo|Knock Off|p1a: Timburr\n|-resisted|p1a: Timburr\n|-damage|p1a: Timburr|75/100\n|-enditem|p1a: Timburr|Eviolite|[from] move: Knock Off|[of] p2a: Mienfoo\n|move|p1a: Timburr|Drain Punch|p2a: Mienfoo\n|-damage|p2a: Mienfoo|43/100\n|-heal|p1a: Timburr|100/100|[from] drain|[of] p2a: Mienfoo\n|\n|upkeep\n|turn|3\n|\n|t:|1796487561\n|move|p2a: Mienfoo|U-turn|p1a: Timburr\n|-resisted|p1a: Timburr\n|-damage|p1a: Timburr|88/100\n|\n|t:|1796487564\n|switch|p2a: Ponyta|Ponyta-Galar, L5, F|100/100|[from] U-turn\n|move|p1a: Timburr|Drain Punch|p2a: Ponyta\n|-resisted|p2a: Ponyta\n|-damage|p2a: Ponyta|72/100\n|-heal|p1a: Timburr|100/100|[from] drain|[of] p2a: Ponyta\n|\n|upkeep\n|turn|4\n|\n|t:|1796487570\n|move|p2a: Ponyta|Psychic|p1a: Timburr\n|-supereffective|p1a: Timburr\n|-damage|p1a: Timburr|0 fnt\n|faint|p1a: Timburr\n|\n|upkeep\n|\n|t:|1796487571\n|switch|p1a: Porygon|Porygon, L5|100/100\n|-ability|p1a: Porygon|Download|boost\n|-boost|p1a: Porygon|atk|1\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796487588
+}
