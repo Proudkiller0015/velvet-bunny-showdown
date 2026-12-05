@@ -1,0 +1,12 @@
+{
+	"id": "gen8lc-102-tpi5gx",
+	"format": "[Gen 8] LC",
+	"players": [
+		"Bunny Stockfish",
+		"vini_koraidon"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆vini_koraidon\n|t:|1796487778\n|gametype|singles\n|badge|p1|gold|gen8lc|1-1\n|badge|p2|silver|gen8lc|2-2\n|player|p1|Bunny Stockfish|bunny.png|1338\n|player|p2|vini_koraidon|170|1074\n|gen|8\n|tier|[Gen 8] LC\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Golett, L5|\n|poke|p1|Diglett-Alola, L5, M|\n|poke|p1|Timburr, L5, M|\n|poke|p1|Meowth, L5, F|\n|poke|p1|Grookey, L5, M|\n|poke|p1|Staryu, L5|\n|poke|p2|Timburr, L5, F|\n|poke|p2|Vullaby, L5, F|\n|poke|p2|Chinchou, L5, F|\n|poke|p2|Pawniard, L5, F|\n|poke|p2|Abra, L5, M|\n|poke|p2|Koffing, L5, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1796487797\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Timburr|Timburr, L5, M|100/100\n|switch|p2a: Koffing|Koffing, L5, F|100/100\n|-ability|p2a: Koffing|Neutralizing Gas\n|turn|1\n|\n|t:|1796487800\n|move|p2a: Koffing|Will-O-Wisp|p1a: Timburr\n|-status|p1a: Timburr|brn\n|move|p1a: Timburr|Thunder Punch|p2a: Koffing\n|-damage|p2a: Koffing|91/100\n|\n|-damage|p1a: Timburr|96/100 brn|[from] brn\n|upkeep\n|turn|2\n|\n|t:|1796487804\n|switch|p1a: Golett|Golett, L5|100/100\n|move|p2a: Koffing|Sludge Bomb|p1a: Golett\n|-resisted|p1a: Golett\n|-damage|p1a: Golett|87/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796487810\n|-end|p2a: Koffing|ability: Neutralizing Gas\n|switch|p2a: Vullaby|Vullaby, L5, F|100/100\n|move|p1a: Golett|Earthquake|p2a: Vullaby\n|-immune|p2a: Vullaby\n|\n|upkeep\n|turn|4\n|\n|t:|1796487813\n|switch|p1a: Staryu|Staryu, L5|100/100\n|move|p2a: Vullaby|U-turn|p1a: Staryu\n|-damage|p1a: Staryu|79/100\n|\n|t:|1796487818\n|switch|p2a: Chinchou|Chinchou, L5, F|100/100|[from] U-turn\n|\n|upkeep\n|turn|5\n|\n|t:|1796487824\n|switch|p1a: Meowth|Meowth, L5, F|100/100\n|move|p2a: Chinchou|Volt Switch|p1a: Meowth\n|-damage|p1a: Meowth|32/100\n",
+	"inputlog": null,
+	"uploadtime": 1796487828
+}
