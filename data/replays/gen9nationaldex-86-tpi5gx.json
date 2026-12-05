@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldex-86-tpi5gx",
+	"format": "[Gen 9] National Dex",
+	"players": [
+		"Bunny Easy",
+		"Myc3n"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Myc3n\n|t:|1796431290\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1036\n|player|p2|Myc3n|backpacker-gen6|1000\n|gen|9\n|tier|[Gen 9] National Dex\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|clearpoke\n|poke|p1|Iron Treads|\n|poke|p1|Hatterene, F|\n|poke|p1|Volcarona, F|\n|poke|p1|Alomomola, M|\n|poke|p1|Samurott-Hisui, M|\n|poke|p1|Dragonite, F|\n|poke|p2|Serperior, F|\n|poke|p2|Zeraora|\n|poke|p2|Toxapex, F|\n|poke|p2|Garganacl, M|\n|poke|p2|Dragonite, M|\n|poke|p2|Scizor, M|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796431300\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Samurott|Samurott-Hisui, M|100/100\n|switch|p2a: Garganacl|Garganacl, M, shiny|100/100\n|turn|1\n|\n|t:|1796431310\n|move|p1a: Samurott|Megahorn|p2a: Garganacl|[miss]\n|-miss|p1a: Samurott|p2a: Garganacl\n|move|p2a: Garganacl|Stealth Rock|p1a: Samurott\n|-sidestart|p1: Bunny Easy|move: Stealth Rock\n|\n|upkeep\n|turn|2\n|\n|t:|1796431317\n|switch|p2a: Serperior|Serperior, F|100/100\n|move|p1a: Samurott|Razor Shell|p2a: Serperior\n|-resisted|p2a: Serperior\n|-damage|p2a: Serperior|68/100\n|-boost|p2a: Serperior|def|1\n|\n|-heal|p2a: Serperior|74/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796431322\n|move|p1a: Samurott|Sucker Punch|p2a: Serperior\n|-damage|p2a: Serperior|47/100\n|move|p2a: Serperior|Leaf Storm|p1a: Samurott\n|-supereffective|p1a: Samurott\n|-damage|p1a: Samurott|0 fnt\n|-boost|p2a: Serperior|spa|2\n|faint|p1a: Samurott\n|\n|-heal|p2a: Serperior|53/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1796431323\n|switch|p1a: Volcarona|Volcarona, F|100/100\n|turn|4\n|\n|t:|1796431338\n|switch|p2a: Dragonite|Dragonite, M|100/100\n|move|p1a: Volcarona|Flamethrower|p2a: Dragonite\n|-resisted|p2a: Dragonite\n|-damage|p2a: Dragonite|90/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796431343
+}
