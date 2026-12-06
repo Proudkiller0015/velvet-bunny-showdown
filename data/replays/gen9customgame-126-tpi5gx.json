@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-126-tpi5gx",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"21312hh1221"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆21312hh1221\n|t:|1796560610\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1110\n|player|p2|21312hh1221|170|1062\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Dragonite|\n|poke|p1|Darkrai|\n|poke|p1|Samurott-Hisui|\n|poke|p1|Iron Treads|\n|poke|p1|Slowking-Galar|\n|poke|p1|Iron Crown|\n|poke|p2|Araquanid|\n|poke|p2|Pinsir|\n|poke|p2|Golisopod|\n|poke|p2|Ninjask|\n|poke|p2|Kleavor|\n|poke|p2|Volcarona|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796560616\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Darkrai|Darkrai|281/281\n|switch|p2a: Araquanid|Araquanid|295/295\n|turn|1\n|\n|t:|1796560621\n|move|p1a: Darkrai|Dark Pulse|p2a: Araquanid\n|-damage|p2a: Araquanid|147/295\n|-damage|p1a: Darkrai|253/281|[from] item: Life Orb\n|move|p2a: Araquanid|Sticky Web|p1a: Darkrai\n|-sidestart|p1: Bunny Easy|move: Sticky Web\n|\n|upkeep\n|turn|2\n|\n|t:|1796560631\n|move|p1a: Darkrai|Knock Off|p2a: Araquanid\n|-damage|p2a: Araquanid|30/295\n|-enditem|p2a: Araquanid|Mystic Water|[from] move: Knock Off|[of] p1a: Darkrai\n|-damage|p1a: Darkrai|225/281|[from] item: Life Orb\n|move|p2a: Araquanid|Leech Life|p1a: Darkrai\n|-supereffective|p1a: Darkrai\n|-damage|p1a: Darkrai|43/281\n|-heal|p2a: Araquanid|121/295|[from] drain|[of] p1a: Darkrai\n|\n|upkeep\n|turn|3\n|\n|t:|1796560641\n|move|p1a: Darkrai|Sucker Punch|p2a: Araquanid\n|-damage|p2a: Araquanid|31/295\n|-damage|p1a: Darkrai|15/281|[from] item: Life Orb\n|move|p2a: Araquanid|Leech Life|p1a: Darkrai\n|-supereffective|p1a: Darkrai\n|-damage|p1a: Darkrai|0 fnt\n|-heal|p2a: Araquanid|39/295|[from] drain|[of] p1a: Darkrai\n|faint|p1a: Darkrai\n|\n|upkeep\n|\n|t:|1796560641\n|switch|p1a: Slowking|Slowking-Galar|394/394\n|-activate|p1a: Slowking|move: Sticky Web\n|-unboost|p1a: Slowking|spe|1\n|turn|4\n|\n|t:|1796560657\n|move|p2a: Araquanid|Leech Life|p1a: Slowking\n|-damage|p1a: Slowking|312/394\n|-heal|p2a: Araquanid|80/295|[from] drain|[of] p1a: Slowking\n|move|p1a: Slowking|Sludge Bomb|p2a: Araquanid\n|-damage|p2a: Araquanid|0 fnt\n|faint|p2a: Araquanid\n|\n|upkeep\n|\n|t:|1796560671\n|switch|p2a: Golisopod|Golisopod|291/291\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796560674
+}
