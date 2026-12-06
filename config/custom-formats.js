@@ -340,7 +340,8 @@ const RP_RULES = ['!Obtainable Misc', '+Floette-Eternal'];
 const RP_GEMS = ['normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'].map(t => `+item:${t}gem`);
 // Corrosive Gas, which Scarlet and Violet made unobtainable, in every RP tier from the eighth generation on
 // (data/velvet/corrosive-gas.js). Not the draft: its rules are frozen for the season.
-const RP_UNBANNED_MOVES = ['+move:corrosivegas'];
+// Burn Up and Power Shift, back in Pokemon Champions (data/velvet/champions-update.js UNBANNED).
+const RP_UNBANNED_MOVES = ['+move:corrosivegas', '+move:burnup', '+move:powershift'];
 
 /**
  * The tiers below RU, National Dex style.

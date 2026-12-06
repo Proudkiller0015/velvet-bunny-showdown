@@ -1,4 +1,4 @@
-// Showdown fa76963d: data/mods/champions/abilities.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown 7aa073fb: data/mods/champions/abilities.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -61,20 +61,18 @@ const Abilities = {
   },
   flashfire: {
     inherit: true,
-    onEnd(pokemon) {
-      if (!pokemon.species.isMega) {
-        pokemon.removeVolatile("flashfire");
-      }
-    },
+    onEnd: void 0,
+    // no inherit
     condition: {
+      inherit: true,
       onModifyAtk(atk, attacker, defender, move) {
-        if (move.type === "Fire" && (attacker.hasAbility("flashfire") || attacker.species.isMega)) {
+        if (move.type === "Fire") {
           this.debug("Flash Fire boost");
           return this.chainModify(1.5);
         }
       },
       onModifySpA(atk, attacker, defender, move) {
-        if (move.type === "Fire" && (attacker.hasAbility("flashfire") || attacker.species.isMega)) {
+        if (move.type === "Fire") {
           this.debug("Flash Fire boost");
           return this.chainModify(1.5);
         }

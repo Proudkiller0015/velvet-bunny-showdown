@@ -478,6 +478,7 @@ function distributionFor(Pokedex, rule, Learnsets) {
  */
 exports.applied = {};
 
+const CHAMPIONS_LEARNS = require('./champions-update.js').LEARNS;
 /** Put the buffs into the dex the server is about to use. */
 const NOT_LIKE_MEW = ['auraresonance'];
 exports.applyBuffs = (Pokedex, Learnsets) => {
@@ -592,6 +593,15 @@ exports.applyBuffs = (Pokedex, Learnsets) => {
 				// straight past and the move comes back unlearnable. '9a' belongs to
 				// the client's teambuilder table, which is a different file in a
 				// different format - see installBuffs() in client/js/velvet-data.js.
+				/*
+				 * A Champions learner (champions-update.js LEARNS) gets a generation 9 source even when it
+				 * knew the move before: Rock Climb from Gen 4 is an HM, which can't be carried forward.
+				 */
+				if (CHAMPIONS_LEARNS[move]?.includes(id) && !(entry.learnset[move] || []).some(source => source.charAt(0) === '9')) {
+					entry.learnset[move] = [...(entry.learnset[move] || []), '9M'];
+					if (!record.moves.includes(move)) record.moves.push(move);
+					continue;
+				}
 				if (alreadyKnows(Pokedex, Learnsets, id, move)) {
 					/*
 					 * Inherited from a pre-evolution. For one of our own moves that is

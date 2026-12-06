@@ -2654,6 +2654,10 @@ exports.buildBuffs = (Pokedex) => {
 	for (const [move, ids] of Object.entries(TM_DISTRIBUTION)) {
 		for (const id of ids) if (Pokedex[id] && ['regigigas', 'articuno', 'regice', 'regirock', 'uxie', 'mesprit', 'azelf'].includes(id)) add(id, [move], []);
 	}
+	// And the Champions learners among them (Regice's Mirror Coat), for the same reason.
+	for (const [move, ids] of Object.entries(require('./champions-update.js').LEARNS)) {
+		for (const id of ids) if (Pokedex[id] && ['regigigas', 'articuno', 'regice', 'regirock', 'uxie', 'mesprit', 'azelf'].includes(id)) add(id, [move], []);
+	}
 	return out;
 };
 
@@ -2669,7 +2673,8 @@ exports.PAIRED_MOVES = PAIRED_MOVES;
 /** The species that learn this move in the official dex, and Samantha, who learns every move (index.js teachHerEverything). */
 const officialLearners = move => {
 	const { Learnsets } = require('pokemon-showdown/dist/data/learnsets.js');
-	return [...Object.keys(Learnsets).filter(id => Learnsets[id].learnset && Learnsets[id].learnset[move]), 'samantha'];
+	// Champions counts as Game Freak putting it there too (Pinsir's Hard Press, champions-update.js LEARNS).
+	return [...Object.keys(Learnsets).filter(id => Learnsets[id].learnset && Learnsets[id].learnset[move]), ...(require('./champions-update.js').LEARNS[move] || []), 'samantha'];
 };
 /** For the client builder: each paired move, its partner and who keeps it. */
 exports.pairedMoves = () => {

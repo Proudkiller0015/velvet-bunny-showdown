@@ -154,5 +154,35 @@ check(Vanilla.forGen(9).moves.get('rockslide').accuracy === 90, 'official Gen 9 
 	check(Vanilla.forGen(9).species.get('tatsugiricurlymega').abilities[0] === 'Commander', 'official Gen 9 Mega Tatsugiri is untouched (Commander)');
 }
 
+// The rest of the Champions era (6 Dec 2026): power, flags, Toxic Thread, Run Away, Flash Fire, unbans, learners.
+{
+	for (const [id, bp] of Object.entries({ psyshieldbash: 90, tropkick: 85, meteorassault: 170, hyperdrill: 120, slash: 80, bonerush: 30, geargrind: 60 })) {
+		check(Dex.moves.get(id).basePower === bp, `${Dex.moves.get(id).name}: ${bp} power in RP (${Dex.moves.get(id).basePower})`);
+	}
+	check(Dex.moves.get('crabhammer').accuracy === 95 && Dex.moves.get('geargrind').accuracy === 90, 'Crabhammer 95%, Gear Grind 90%');
+	check(Dex.moves.get('astralbarrage').basePower === 120 && Dex.moves.get('moonblast').secondary?.chance === 30, 'the nerfs stay out (Astral Barrage 120, Moonblast 30%)');
+	check(!!Dex.moves.get('dragonclaw').flags.slicing && !!Dex.moves.get('doubleshock').flags.punch, 'Dragon Claw slices, Double Shock punches');
+	check(Dex.moves.get('toxicthread').boosts?.spe === -2, 'Toxic Thread: -2 Speed');
+	check(Vanilla.forGen(9).moves.get('psyshieldbash').basePower === 70, 'official Gen 9 Psyshield Bash is untouched (70)');
+	const tv = TeamValidator.get('gen9rpubers');
+	const legal = set => !tv.validateTeam([{ level: 100, evs: { hp: 4 }, ivs: {}, nature: 'Hardy', item: '', ...set }]);
+	check(legal({ species: 'Porygon-Z', ability: 'Adaptability', moves: ['voltswitch', 'selfdestruct', 'metalsound', 'confuseray'] }), 'Porygon-Z: Volt Switch, Self-Destruct, Metal Sound, Confuse Ray');
+	check(legal({ species: 'Terrakion', ability: 'Justified', moves: ['headsmash'] }), 'Terrakion: Head Smash');
+	check(legal({ species: 'Ceruledge', ability: 'Flash Fire', moves: ['burnup'] }), 'Burn Up is legal again (Ceruledge)');
+	check(legal({ species: 'Pinsir', ability: 'Moxie', moves: ['hardpress'] }), 'Pinsir keeps Hard Press (Champions gave it, not Anvil Drop only)');
+	check(legal({ species: 'Nidoking', ability: 'Sheer Force', moves: ['rockclimb'] }), 'Nidoking: Rock Climb, past the Gen 4 HM rule');
+	// Run Away: Shadow Tag can't hold it.
+	const b = battle([{ species: 'Rattata', ability: 'Run Away', moves: ['tackle'] }, { species: 'Snorlax', ability: 'Thick Fat', moves: ['splash'] }],
+		[{ species: 'Gothitelle', ability: 'Shadow Tag', moves: ['splash'] }]);
+	b.makeChoices('switch 2', 'move splash');
+	check(b.p1.active[0].species.name === 'Snorlax', `Run Away switches out of Shadow Tag (${b.p1.active[0].species.name})`);
+	// Flash Fire: the boost outlasts the ability (Skill Swap takes it away).
+	const f = battle([{ species: 'Heatran', ability: 'Flash Fire', moves: ['flamethrower', 'splash'] }],
+		[{ species: 'Ninetales', ability: 'Drought', moves: ['ember', 'skillswap'] }]);
+	f.makeChoices('move splash', 'move ember');
+	f.makeChoices('move splash', 'move skillswap');
+	check(!!f.p1.active[0].volatiles['flashfire'] && f.p1.active[0].ability !== 'flashfire', `Flash Fire's boost stays after Skill Swap (${f.p1.active[0].ability})`);
+}
+
 console.log(failed ? `${failed} FAILED` : 'ALL PASS');
 process.exit(failed ? 1 : 0);

@@ -1,4 +1,4 @@
-// Showdown fa76963d: data/mods/champions/scripts.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown 7aa073fb: data/mods/champions/scripts.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -59,11 +59,12 @@ const Scripts = {
   calculatePP(move, ppUps) {
     return move.noPPBoosts ? move.pp : (move.pp / 5 + 1) * 4;
   },
+  // Redirect moves that target a commanding Pokemon
   getTarget(pokemon, move, targetLoc, originalTarget) {
     move = this.dex.moves.get(move);
     let tracksTarget = move.tracksTarget;
     if (pokemon.hasAbility(["stalwart", "propellertail"])) tracksTarget = true;
-    if (tracksTarget && originalTarget && originalTarget.isActive && !originalTarget.volatiles["commanding"]) {
+    if (tracksTarget && originalTarget?.isActive && !originalTarget.volatiles["commanding"]) {
       return originalTarget;
     }
     if (move.smartTarget) {
@@ -93,13 +94,14 @@ const Scripts = {
     }
     return this.getRandomTarget(pokemon, move);
   },
+  // Redirect moves that target a commanding Pokemon
   getRandomTarget(pokemon, move) {
     move = this.dex.moves.get(move);
     if (["self", "all", "allySide", "allyTeam", "adjacentAllyOrSelf"].includes(move.target)) {
       return pokemon;
     } else if (move.target === "adjacentAlly") {
       if (this.gameType === "singles") return null;
-      const adjacentAllies = pokemon.adjacentAllies();
+      const adjacentAllies = pokemon.adjacentAllies().filter((ally) => !ally.volatiles["commanding"]);
       return adjacentAllies.length ? this.sample(adjacentAllies) : null;
     }
     if (this.gameType === "singles") return pokemon.side.foe.active[0];
@@ -110,11 +112,85 @@ const Scripts = {
         return pokemon.side.foe.active[pokemon.side.foe.active.length - 1 - pokemon.position];
       }
     }
-    const foes = pokemon.side.foes();
-    if (!foes.length) return pokemon.side.foe.active[0];
-    return this.sample(foes.filter((foe) => !foe.volatiles["commanding"]));
+    const foes = pokemon.side.foes().filter((foe) => !foe.volatiles["commanding"]);
+    return foes.length ? this.sample(foes) : pokemon.side.foe.active[0];
   },
   pokemon: {
+    // Exclude commanding Pokemon before spread damage is calculated
+    getSmartTargets(target, move) {
+      const target2 = target.adjacentAllies()[0];
+      if (!target2 || target2 === this || !target2.hp || target2.volatiles["commanding"]) {
+        move.smartTarget = false;
+        return [target];
+      }
+      if (!target.hp || target.volatiles["commanding"]) {
+        move.smartTarget = false;
+        return [target2];
+      }
+      return [target, target2];
+    },
+    // Exclude commanding Pokemon before spread damage is calculated
+    getMoveTargets(move, target) {
+      let targets = [];
+      switch (move.target) {
+        case "all":
+        case "foeSide":
+        case "allySide":
+        case "allyTeam":
+          if (!move.target.startsWith("foe")) {
+            targets.push(...this.alliesAndSelf().filter((ally) => !ally.volatiles["commanding"]));
+          }
+          if (!move.target.startsWith("ally")) {
+            targets.push(...this.foes(true));
+          }
+          if (targets.length && !targets.includes(target)) {
+            this.battle.retargetLastMove(targets[targets.length - 1]);
+          }
+          break;
+        case "allAdjacent":
+          targets.push(...this.adjacentAllies().filter((ally) => !ally.volatiles["commanding"]));
+        // falls through
+        case "allAdjacentFoes":
+          targets.push(...this.adjacentFoes().filter((foe) => !foe.volatiles["commanding"]));
+          if (targets.length && !targets.includes(target)) {
+            this.battle.retargetLastMove(targets[targets.length - 1]);
+          }
+          break;
+        case "allies":
+          targets = this.alliesAndSelf().filter((ally) => !ally.volatiles["commanding"]);
+          break;
+        default:
+          const selectedTarget = target;
+          if (!target || (target.fainted || target.volatiles["commanding"]) && !target.isAlly(this) && this.battle.gameType !== "freeforall") {
+            const possibleTarget = this.battle.getRandomTarget(this, move);
+            if (!possibleTarget) return { targets: [], pressureTargets: [] };
+            target = possibleTarget;
+          }
+          if (this.battle.activePerHalf > 1 && !move.tracksTarget) {
+            target = this.battle.priorityEvent("RedirectTarget", this, this, move, target);
+          }
+          if (move.smartTarget) {
+            targets = this.getSmartTargets(target, move);
+            target = targets[0];
+          } else {
+            targets.push(target);
+          }
+          if ((target.fainted || target.volatiles["commanding"]) && !move.flags["futuremove"]) {
+            return { targets: [], pressureTargets: [] };
+          }
+          if (selectedTarget !== target) {
+            this.battle.retargetLastMove(target);
+          }
+      }
+      let pressureTargets = targets;
+      if (move.target === "foeSide") {
+        pressureTargets = [];
+      }
+      if (move.flags["mustpressure"]) {
+        pressureTargets = this.foes().filter((foe) => !foe.volatiles["commanding"]);
+      }
+      return { targets, pressureTargets };
+    },
     // Remove Trick Room underflow
     getActionSpeed() {
       let speed = this.getStat("spe", false, false);

@@ -1,4 +1,4 @@
-// Showdown fa76963d: data/mods/champions/moves.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown 7aa073fb: data/mods/champions/moves.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -652,8 +652,8 @@ const Moves = {
   },
   meteorassault: {
     inherit: true,
-    basePower: 170,
-    isNonstandard: null
+    isNonstandard: null,
+    basePower: 170
   },
   metronome: {
     inherit: true,
@@ -728,6 +728,25 @@ const Moves = {
   octolock: {
     inherit: true,
     isNonstandard: null
+  },
+  orderup: {
+    inherit: true,
+    onAfterMoveSecondarySelf(pokemon, target, move) {
+      if (!pokemon.volatiles["commanded"]) return;
+      const tatsugiri = pokemon.volatiles["commanded"].source;
+      if (!tatsugiri.isActive || tatsugiri.baseSpecies.baseSpecies !== "Tatsugiri") return;
+      switch (tatsugiri.baseSpecies.forme) {
+        case "Droopy":
+          this.boost({ def: 1 }, pokemon, pokemon);
+          break;
+        case "Stretchy":
+          this.boost({ spe: 1 }, pokemon, pokemon);
+          break;
+        default:
+          this.boost({ atk: 1 }, pokemon, pokemon);
+          break;
+      }
+    }
   },
   originpulse: {
     inherit: true,

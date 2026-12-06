@@ -1,4 +1,4 @@
-// Showdown fa76963d: base data the Champions mods rely on that this package's base lacks or has
+// Showdown 7aa073fb: base data the Champions mods rely on that this package's base lacks or has
 // differently (scripts/sync-showdown.js baseAdditions). Laid into the Champions mod only. Do not edit.
 exports.Pokedex = {
 	"absolmegaz": { "inherit": true, "abilities": { "0": "Sharpness" } },

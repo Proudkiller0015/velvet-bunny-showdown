@@ -1,4 +1,4 @@
-// Showdown fa76963d: data/mods/championsregmb/scripts.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown 7aa073fb: data/mods/championsregmb/scripts.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;

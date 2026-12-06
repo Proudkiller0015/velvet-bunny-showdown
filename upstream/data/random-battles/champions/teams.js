@@ -1,4 +1,4 @@
-// Showdown fa76963d: data/random-battles/champions/teams.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown 7aa073fb: data/random-battles/champions/teams.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -288,7 +288,7 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
       Fire: (movePool, moves, abilities, types, counter) => !counter.get("Fire"),
       Flying: (movePool, moves, abilities, types, counter, species) => !counter.get("Flying"),
       Ghost: (movePool, moves, abilities, types, counter) => !counter.get("Ghost"),
-      Grass: (movePool, moves, abilities, types, counter, species) => !counter.get("Grass") && (species.baseStats.atk >= 100 || movePool.includes("leafstorm") || types.has("Ghost") || abilities.includes("Seed Sower")),
+      Grass: (movePool, moves, abilities, types, counter, species) => !counter.get("Grass") && species.id !== "abomasnowmega" && (species.baseStats.atk >= 100 || movePool.includes("leafstorm") || types.has("Ghost") || abilities.includes("Seed Sower")),
       Ground: (movePool, moves, abilities, types, counter) => !counter.get("Ground"),
       Ice: (movePool, moves, abilities, types, counter) => !counter.get("Ice"),
       Normal: (movePool, moves, abilities, types, counter, species) => !counter.get("Normal") && (movePool.includes("boomburst") || ["Electric", "Fire", "Ghost", "Grass", "Ground"].some((t) => types.has(t)) || species.baseSpecies === "Squawkabilly"),
@@ -357,7 +357,7 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
       const doublesIncompatiblePairs = [
         // In order of decreasing generalizability
         [SPEED_CONTROL, SPEED_CONTROL],
-        [SETUP, ["fakeout", "helpinghand"]],
+        [SETUP, "helpinghand"],
         [RECOVERY_MOVES, ["healpulse", "lifedew"]],
         ["healpulse", "lifedew"],
         ["coaching", "helpinghand"]
@@ -372,10 +372,10 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
       [statusMoves, ["healingwish", "switcheroo", "trick"]],
       [SETUP, PIVOT_MOVES],
       [SETUP, HAZARDS],
-      [SETUP, ["defog", "haze", "toxic"]],
+      [SETUP, ["defog", "fakeout", "haze", "toxic"]],
       [PHYSICAL_SETUP, PHYSICAL_SETUP],
-      [SPEED_SETUP, "quickattack"],
-      ["curse", "rapidspin"],
+      [SPEED_SETUP, ["aquajet", "quickattack"]],
+      ["curse", ["irondefense", "rapidspin"]],
       ["defog", HAZARDS],
       ["uturn", "trick"],
       ["substitute", PIVOT_MOVES],
@@ -383,12 +383,14 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
       [["psychic", "psychicnoise"], ["psyshock", "psychicnoise"]],
       [["scald", "surf", "waterfall"], "hydropump"],
       ["muddywater", "weatherball"],
-      [["gigadrain", "hornleech", "tropkick"], ["leafstorm", "powerwhip", "woodhammer"]],
+      ["aquajet", "flipturn"],
+      [["gigadrain", "hornleech", "tropkick"], ["leafblade", "leafstorm", "powerwhip", "woodhammer"]],
       ["dazzlinggleam", ["alluringvoice", "moonblast", "playrough"]],
-      [["fireblast", "flamethrower", "weatherball"], ["fierydance", "heatwave", "overheat"]],
+      [["fireblast", "flamethrower", "weatherball", "magmastorm"], ["fierydance", "heatwave", "overheat", "lavaplume"]],
       ["aurasphere", "focusblast"],
       ["closecombat", "drainpunch"],
       [["dragonpulse", "ficklebeam"], "dracometeor"],
+      ["thunderbolt", "discharge"],
       ["risingvoltage", "volttackle"],
       ["bodyslam", "doubleedge"],
       ["gunkshot", "sludgewave"],
@@ -480,7 +482,22 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
         isDoubles
       );
     }
-    for (const moveid of ["auroraveil", "blizzard", "courtchange", "revivalblessing", "stickyweb"]) {
+    if (movePool.includes("facade") && abilities.includes("Guts")) {
+      counter = this.addMove(
+        "facade",
+        moves,
+        types,
+        abilities,
+        teamDetails,
+        species,
+        isLead,
+        movePool,
+        preferredType,
+        role,
+        isDoubles
+      );
+    }
+    for (const moveid of ["auroraveil", "blizzard", "revivalblessing", "stickyweb"]) {
       if (movePool.includes(moveid)) {
         counter = this.addMove(
           moveid,
@@ -563,7 +580,7 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
         );
       }
     }
-    if (["dragontail", "roar", "whirlwind"].some((m) => movePool.includes(m))) {
+    if (["dragontail", "roar", "whirlwind"].some((m) => movePool.includes(m)) && species.baseStats.spe <= 60) {
       if (movePool.includes("stealthrock") && !teamDetails.stealthRock) {
         counter = this.addMove(
           "stealthrock",
@@ -631,7 +648,7 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
         );
       }
     }
-    if (["Wallbreaker", "Doubles Wallbreaker"].includes(role) || this.priorityPokemon.includes(species.id)) {
+    if (["Bulky Setup", "Wallbreaker", "Doubles Wallbreaker"].includes(role) || this.priorityPokemon.includes(species.id)) {
       const priorityMoves = [];
       for (const moveid of movePool) {
         const move = this.dex.moves.get(moveid);
@@ -740,6 +757,25 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
       const recoveryMoves = movePool.filter((moveid) => RECOVERY_MOVES.includes(moveid));
       if (recoveryMoves.length) {
         const moveid = this.sample(recoveryMoves);
+        counter = this.addMove(
+          moveid,
+          moves,
+          types,
+          abilities,
+          teamDetails,
+          species,
+          isLead,
+          movePool,
+          preferredType,
+          role,
+          isDoubles
+        );
+      }
+    }
+    if (role === "AV Pivot") {
+      const pivotMoves = movePool.filter((moveid) => ["uturn", "voltswitch"].includes(moveid));
+      if (pivotMoves.length) {
+        const moveid = this.sample(pivotMoves);
         counter = this.addMove(
           moveid,
           moves,
@@ -977,7 +1013,14 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
         );
       }
     }
-    if (!["Fast Support", "Bulky Support", "Bulky Setup", "Doubles Bulky Setup", "Doubles Support"].includes(role)) {
+    if (![
+      "AV Pivot",
+      "Fast Support",
+      "Bulky Support",
+      "Bulky Setup",
+      "Doubles Bulky Setup",
+      "Doubles Support"
+    ].includes(role)) {
       if (counter.damagingMoves.size === 1) {
         const currentAttackType = counter.damagingMoves.values().next().value.type;
         const coverageMoves = [];
@@ -1103,23 +1146,33 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
   getPriorityItem(ability, types, moves, counter, teamDetails, species, isLead, preferredType, role, isDoubles) {
     if (species.requiredItems) return this.sample(species.requiredItems);
     if (species.id === "pikachu") return "Light Ball";
+    if (role === "AV Pivot") return "Assault Vest";
     if (["farfetchd", "sirfetchd"].includes(species.id)) return "Leek";
     if (role === "Choice Item user") return "Choice Scarf";
     if (["Cheek Pouch", "Cud Chew", "Emergency Exit", "Harvest", "Ripen"].some((m) => ability === m) || moves.has("bellydrum")) return "Sitrus Berry";
     if (species.id === "alakazam" && this.randomChance(1, 2)) return "Focus Sash";
     if (species.id === "glimmora") return "Focus Sash";
+    if (moves.has("dragonenergy")) return "Choice Scarf";
     if (species.id === "rampardos" && role === "Fast Attacker") return "Choice Scarf";
     if (species.id === "ditto" && !isDoubles) return "Choice Scarf";
     if (species.id === "inteleon" && moves.has("focusenergy")) return "Scope Lens";
-    if (["healingwish", "switcheroo", "trick"].some((m) => moves.has(m))) return "Choice Scarf";
+    if (["switcheroo", "trick"].some((m) => moves.has(m))) {
+      if (species.baseStats.spe >= 60 && species.baseStats.spe <= 108 && role !== "Wallbreaker" && !counter.get("priority")) {
+        return "Choice Scarf";
+      } else {
+        return counter.get("Physical") > counter.get("Special") ? "Choice Band" : "Choice Specs";
+      }
+    }
     if (ability === "Unburden") return moves.has("closecombat") || moves.has("leafstorm") ? "White Herb" : "Sitrus Berry";
     if (moves.has("shellsmash")) return "White Herb";
+    if (ability === "Poison Heal" || ability === "Toxic Boost") return "Toxic Orb";
+    if (ability === "Guts") return types.has("Fire") ? "Toxic Orb" : "Flame Orb";
     if ((ability === "Magic Guard" || ability === "Sheer Force") && species.id !== "toucannon") return "Life Orb";
     if (moves.has("acrobatics")) return "";
     if (moves.has("auroraveil") || moves.has("lightscreen") && moves.has("reflect")) return "Light Clay";
     if (moves.has("rest") && !moves.has("sleeptalk") && ability !== "Natural Cure" && ability !== "Shed Skin") return "Chesto Berry";
     if (types.has("Normal") && moves.has("doubleedge") && moves.has("fakeout")) return "Silk Scarf";
-    if (species.id === "froslass" && moves.has("tripleaxel") || moves.has("populationbomb") || ability === "Hustle" && this.randomChance(1, 2) || species.id === "tsareena" && role === "Offensive Protect") return "Wide Lens";
+    if (species.id === "froslass" && moves.has("tripleaxel") || moves.has("populationbomb") || ability === "Hustle" && counter.get("setup") && this.randomChance(1, 2) || species.id === "tsareena" && role === "Offensive Protect") return "Wide Lens";
     if (types.has(preferredType)) return TYPE_BOOSTING_ITEMS[preferredType];
   }
   getDoublesItem(ability, types, moves, counter, teamDetails, species, isLead, preferredType, role) {
@@ -1130,9 +1183,23 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
     return "Sitrus Berry";
   }
   getItem(ability, types, moves, counter, teamDetails, species, isLead, preferredType, role) {
-    if (role === "Fast Attacker" && !counter.get("priority") && ["fakeout", "trailblaze"].every((m) => !moves.has(m)) && (!counter.get("Status") || counter.get("Status") === 1 && moves.has("partingshot"))) return "Choice Scarf";
+    if ((counter.get("Physical") >= moves.size || counter.get("Physical") >= moves.size - 1 && moves.has("partingshot") && role === "Wallbreaker") && ["dragontail", "fakeout", "firstimpression", "flamecharge", "rapidspin", "trailblaze"].every((m) => !moves.has(m))) {
+      const scarfReqs = role !== "Wallbreaker" && (species.baseStats.atk >= 100 || ability === "Huge Power" || ability === "Pure Power") && species.baseStats.spe >= 60 && species.baseStats.spe <= 108 && ability !== "Speed Boost" && !counter.get("priority");
+      return scarfReqs && this.randomChance(1, 2) ? "Choice Scarf" : "Choice Band";
+    }
+    if (counter.get("Special") >= moves.size || counter.get("Special") >= moves.size - 1 && ["flipturn", "healingwish", "uturn"].some((m) => moves.has(m))) {
+      const scarfReqs = role !== "Wallbreaker" && species.baseStats.spe >= 60 && species.baseStats.spe <= 108 && ability !== "Speed Boost" && !moves.has("uturn") && !counter.get("priority");
+      return scarfReqs && this.randomChance(1, 2) ? "Choice Scarf" : "Choice Specs";
+    }
+    if (role === "Bulky Setup" && counter.get("speedsetup") && !counter.get("physicalsetup") && counter.get("Status") <= 1) {
+      return "Weakness Policy";
+    }
+    if (!counter.get("Status") && ["Fast Support", "Bulky Support", "Bulky Attacker"].some((m) => role === m)) {
+      return "Assault Vest";
+    }
     if (["flamecharge", "kingsshield", "nuzzle", "substitute"].some((m) => moves.has(m))) return "Leftovers";
     if (moves.has("outrage") && counter.get("setup")) return "Lum Berry";
+    if (moves.has("dragondance") && role === "Bulky Setup") return "Weakness Policy";
     if (ability === "Rough Skin" || ability === "Regenerator" && (role === "Bulky Support" || role === "Bulky Attacker") && species.baseStats.hp + species.baseStats.def >= 180 && this.randomChance(1, 2) || ability !== "Regenerator" && !counter.get("setup") && counter.get("recovery") && species.baseStats.hp + species.baseStats.def > 200 && this.randomChance(1, 2)) return "Rocky Helmet";
     if (role.includes("Bulky")) return "Leftovers";
     if (["Fast Attacker", "Setup Sweeper", "Wallbreaker"].includes(role) && this.dex.getEffectiveness("Rock", species) < 2) return "Life Orb";
@@ -1145,7 +1212,7 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
   randomSet(species, teamDetails = {}, isLead = false, isDoubles = false) {
     const ruleTable = this.dex.formats.getRuleTable(this.format);
     species = this.dex.species.get(species);
-    const forme = this.getForme(species);
+    let forme = this.getForme(species);
     const sets = this[`random${isDoubles ? "Doubles" : ""}Sets`][species.id]["sets"];
     const possibleSets = [];
     for (const set2 of sets) possibleSets.push(set2);
@@ -1177,6 +1244,7 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
     );
     const counter = this.queryMoves(moves, species, preferredType, abilities);
     ability = this.getAbility(types, moves, baseAbilities, counter, teamDetails, species);
+    if (species.id === "greninjamega" && ability === "Battle Bond") forme = "Greninja-Bond";
     item = this.getPriorityItem(
       ability,
       types,
@@ -1235,7 +1303,7 @@ class RandomChampionsTeams extends import_teams.RandomTeams {
       name: species.baseSpecies,
       species: forme,
       speciesId: species.id,
-      gender: species.gender || (this.random(2) ? "F" : "M"),
+      gender: species.baseSpecies === "Greninja" ? "M" : species.gender || (this.random(2) ? "F" : "M"),
       shiny: this.randomChance(1, 1024),
       level,
       moves: shuffledMoves,

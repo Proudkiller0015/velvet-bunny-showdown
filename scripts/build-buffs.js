@@ -345,6 +345,7 @@ for (const id of Object.keys(require(path.join(PACKAGE, 'dist', 'data', 'velvet'
 {
 	const champions = require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'champions-update.js'));
 	for (const id of champions.CHANGED_MOVES) overrides.moves[id] = moveRow(Dex.moves.get(id));
+	for (const id of champions.UNBANNED) overrides.moves[id] = { ...moveRow(Dex.moves.get(id)), isNonstandard: '' };
 	for (const id of champions.CHANGED_ABILITIES) overrides.abilities[id] = abilityRow(Dex.abilities.get(id));
 	for (const id of champions.NEW_ABILITIES) abilities[id] = abilityRow(Dex.abilities.get(id));
 	for (const id of champions.CHANGED_SPECIES) {

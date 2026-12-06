@@ -1,4 +1,4 @@
-// Showdown fa76963d: data/mods/championsregmb/moves.ts, transpiled by scripts/sync-showdown.js. Do not edit.
+// Showdown 7aa073fb: data/mods/championsregmb/moves.ts, transpiled by scripts/sync-showdown.js. Do not edit.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -22,13 +22,85 @@ __export(stdin_exports, {
 });
 module.exports = __toCommonJS(stdin_exports);
 const Moves = {
+  conversion: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  conversion2: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  courtchange: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  crushgrip: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  doodle: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  doubleshock: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  dragonenergy: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  drumbeating: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
   frostbreath: {
     inherit: true,
     accuracy: 90
   },
+  glaiverush: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  jawlock: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  lusterpurge: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  magmastorm: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
   metalsound: {
     inherit: true,
     accuracy: 85
+  },
+  milkdrink: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  mistball: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  orderup: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  overdrive: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  pyroball: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  revivalblessing: {
+    inherit: true,
+    isNonstandard: "Future"
   },
   rockslide: {
     inherit: true,
@@ -42,6 +114,18 @@ const Moves = {
     inherit: true,
     accuracy: 85
   },
+  shiftgear: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  slash: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
+  snipeshot: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
   steelwing: {
     inherit: true,
     accuracy: 90
@@ -50,9 +134,17 @@ const Moves = {
     inherit: true,
     pp: 10
   },
+  thundercage: {
+    inherit: true,
+    isNonstandard: "Future"
+  },
   wish: {
     inherit: true,
     pp: 10
+  },
+  zingzap: {
+    inherit: true,
+    isNonstandard: "Future"
   }
 };
 // Annotate the CommonJS export names for ESM import in node:
