@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-125-tpi5gx",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"21312hh1221"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆21312hh1221\n|t:|1796560194\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1136\n|player|p2|21312hh1221|170|1000\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Blissey|\n|poke|p1|Ceruledge|\n|poke|p1|Iron Treads|\n|poke|p1|Keldeo|\n|poke|p1|Iron Valiant|\n|poke|p1|Rotom-Wash|\n|poke|p2|Muk-Alola|\n|poke|p2|Beedrill|\n|poke|p2|Naganadel|\n|poke|p2|Nidoking, M|\n|poke|p2|Arbok|\n|poke|p2|Toxapex|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796560201\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Valiant|Iron Valiant|289/289\n|switch|p2a: Sbocco|Muk-Alola|414/414\n|turn|1\n|\n|t:|1796560210\n|move|p1a: Iron Valiant|Moonblast|p2a: Sbocco\n|-damage|p2a: Sbocco|285/414\n|move|p2a: Sbocco|Knock Off|p1a: Iron Valiant\n|-resisted|p1a: Iron Valiant\n|-damage|p1a: Iron Valiant|252/289\n|-enditem|p1a: Iron Valiant|Choice Specs|[from] move: Knock Off|[of] p2a: Sbocco\n|\n|upkeep\n|turn|2\n|\n|t:|1796560217\n|move|p1a: Iron Valiant|Moonblast|p2a: Sbocco\n|-damage|p2a: Sbocco|203/414\n|move|p2a: Sbocco|Poison Fang|p1a: Iron Valiant\n|-supereffective|p1a: Iron Valiant\n|-damage|p1a: Iron Valiant|102/289\n|\n|upkeep\n|turn|3\n|\n|t:|1796560224\n|move|p1a: Iron Valiant|Vacuum Wave|p2a: Sbocco\n|-damage|p2a: Sbocco|167/414\n|move|p2a: Sbocco|Poison Fang|p1a: Iron Valiant\n|-supereffective|p1a: Iron Valiant\n|-damage|p1a: Iron Valiant|0 fnt\n|faint|p1a: Iron Valiant\n|-end|p1a: Iron Valiant|Quark Drive|[silent]\n|\n|upkeep\n|\n|t:|1796560224\n|switch|p1a: Keldeo|Keldeo|323/323\n|turn|4\n|\n|t:|1796560237\n|move|p1a: Keldeo|Hydro Pump|p2a: Sbocco\n|-damage|p2a: Sbocco|11/414\n|move|p2a: Sbocco|Knock Off|p1a: Keldeo\n|-resisted|p1a: Keldeo\n|-damage|p1a: Keldeo|257/323\n|-ability|p1a: Keldeo|Justified|boost\n|-boost|p1a: Keldeo|atk|1\n|-status|p1a: Keldeo|psn|[from] ability: Poison Touch|[of] p2a: Sbocco\n|-enditem|p1a: Keldeo|Choice Specs|[from] move: Knock Off|[of] p2a: Sbocco\n|\n|-damage|p1a: Keldeo|217/323 psn|[from] psn\n|upkeep\n|turn|5\n|\n|t:|1796560247\n|move|p2a: Sbocco|Shadow Sneak|p1a: Keldeo\n|-damage|p1a: Keldeo|177/323 psn\n|move|p1a: Keldeo|Hydro Pump|p2a: Sbocco\n|-damage|p2a: Sbocco|0 fnt\n|faint|p2a: Sbocco\n|\n|-damage|p1a: Keldeo|137/323 psn|[from] psn\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1796560254
+}
