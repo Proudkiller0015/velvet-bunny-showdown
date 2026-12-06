@@ -1,0 +1,12 @@
+{
+	"id": "gen9lc-139-tpi5gx",
+	"format": "[Gen 9] LC",
+	"players": [
+		"Bunny Stockfish",
+		"vini_koraidon"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆vini_koraidon\n|t:|1796572826\n|gametype|singles\n|badge|p1|silver|gen9lc|2-2\n|badge|p2|gold|gen9lc|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|vini_koraidon|1|1388\n|gen|9\n|tier|[Gen 9] LC\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|clearpoke\n|poke|p1|Deerling-Winter, L5, F|\n|poke|p1|Diglett-Alola, L5, F|\n|poke|p1|Larvesta, L5, M|\n|poke|p1|Mienfoo, L5, F|\n|poke|p1|Glimmet, L5, M|\n|poke|p1|Toedscool, L5, M|\n|poke|p2|Growlithe-Hisui, L5, F|\n|poke|p2|Mareanie, L5, M|\n|poke|p2|Mienfoo, L5, M|\n|poke|p2|Mudbray, L5, F|\n|poke|p2|Stunky, L5, F|\n|poke|p2|Toedscool, L5, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by vini_koraidon)\n|\n|t:|1796572833\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Mienfoo|Mienfoo, L5, F|100/100\n|switch|p2a: Mienfoo|Mienfoo, L5, M|100/100\n|turn|1\n|\n|t:|1796572836\n|switch|p1a: Larvesta|Larvesta, L5, M|100/100\n|move|p2a: Mienfoo|Fake Out|p1a: Larvesta\n|-damage|p1a: Larvesta|87/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796572840\n|switch|p2a: Mareanie|Mareanie, L5, M|100/100\n|move|p1a: Larvesta|Flare Blitz|p2a: Mareanie\n|-resisted|p2a: Mareanie\n|-damage|p2a: Mareanie|83/100\n|-damage|p1a: Larvesta|83/100|[from] Recoil\n|\n|upkeep\n|turn|3\n|\n|t:|1796572844\n|switch|p1a: Deerling|Deerling-Winter, L5, F|100/100\n|move|p2a: Mareanie|Sludge Bomb|p1a: Deerling\n|-supereffective|p1a: Deerling\n|-damage|p1a: Deerling|37/100\n|-status|p1a: Deerling|psn\n|\n|-damage|p1a: Deerling|28/100 psn|[from] psn\n|upkeep\n|turn|4\n|\n|t:|1796572851\n|switch|p1a: Glimmet|Glimmet, L5, M|100/100\n|move|p2a: Mareanie|Ice Beam|p1a: Glimmet\n|-crit|p1a: Glimmet\n|-damage|p1a: Glimmet|66/100\n|\n|upkeep\n|turn|5\n|\n|t:|1796572854\n|switch|p1a: Mienfoo|Mienfoo, L5, F|100/100\n|move|p2a: Mareanie|Mud Shot|p1a: Mienfoo\n|-damage|p1a: Mienfoo|87/100\n|-unboost|p1a: Mienfoo|spe|1\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796572854
+}
