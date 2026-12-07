@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-21-tpn9qv",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796642877\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1234\n|player|p2|Guvila|alec-anime|1459\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796642877\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Seviper|Seviper, L93, F|100/100\n|switch|p2a: Comfey|Comfey, L85, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796642884\n|move|p2a: Comfey|Calm Mind|p2a: Comfey\n|-boost|p2a: Comfey|spa|1\n|-boost|p2a: Comfey|spd|1\n|move|p1a: Seviper|Gunk Shot|p2a: Comfey\n|-supereffective|p2a: Comfey\n|-damage|p2a: Comfey|0 fnt\n|faint|p2a: Comfey\n|\n|upkeep\n|\n|t:|1796642897\n|switch|p2a: Veluza|Veluza, L85, F|100/100\n|turn|2\n|\n|t:|1796642902\n|move|p1a: Seviper|Gunk Shot|p2a: Veluza\n|-damage|p2a: Veluza|37/100\n|move|p2a: Veluza|Psycho Cut|p1a: Seviper\n|-supereffective|p1a: Seviper\n|-damage|p1a: Seviper|0 fnt\n|faint|p1a: Seviper\n|\n|upkeep\n|\n|t:|1796642902\n|switch|p1a: Meowscarada|Meowscarada, L78, F|100/100\n|turn|3\n|\n|t:|1796642912\n|switch|p2a: Sylveon|Sylveon, L85, M|100/100\n|move|p1a: Meowscarada|Flower Trick|p2a: Sylveon\n|-start|p1a: Meowscarada|typechange|Grass|[from] ability: Protean\n|-crit|p2a: Sylveon\n|-damage|p2a: Sylveon|40/100\n|-damage|p1a: Meowscarada|91/100|[from] item: Life Orb\n|\n|-heal|p2a: Sylveon|46/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796642928\n|-terastallize|p1a: Meowscarada|Grass\n|move|p1a: Meowscarada|Flower Trick|p2a: Sylveon\n|-crit|p2a: Sylveon\n|-damage|p2a: Sylveon|0 fnt\n|faint|p2a: Sylveon\n|-damage|p1a: Meowscarada|81/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796642939\n|switch|p2a: Darkrai|Darkrai, L77|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796642941
+}
