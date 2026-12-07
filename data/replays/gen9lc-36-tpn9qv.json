@@ -1,0 +1,12 @@
+{
+	"id": "gen9lc-36-tpn9qv",
+	"format": "[Gen 9] LC",
+	"players": [
+		"Bunny Stockfish",
+		"vini_koraidon"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆vini_koraidon\n|t:|1796656007\n|gametype|singles\n|badge|p1|silver|gen9lc|2-2\n|badge|p2|gold|gen9lc|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|vini_koraidon|265|1463\n|gen|9\n|tier|[Gen 9] LC\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|clearpoke\n|poke|p1|Elekid, L5, M|\n|poke|p1|Trapinch, L5, F|\n|poke|p1|Toedscool, L5, M|\n|poke|p1|Diglett-Alola, L5, M|\n|poke|p1|Tinkatink, L5, F|\n|poke|p1|Gothita, L5, M|\n|poke|p2|Stunky, L5, M|\n|poke|p2|Mudbray, L5, M|\n|poke|p2|Foongus, L5, F|\n|poke|p2|Mienfoo, L5, F|\n|poke|p2|Drifloon, L5, M|\n|poke|p2|Growlithe-Hisui, L5, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by vini_koraidon)\n|\n|t:|1796656015\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Trapinch|Trapinch, L5, F|100/100\n|switch|p2a: Mienfoo|Mienfoo, L5, F|100/100\n|turn|1\n|\n|t:|1796656018\n|move|p2a: Mienfoo|Fake Out|p1a: Trapinch\n|-damage|p1a: Trapinch|86/100\n|cant|p1a: Trapinch|flinch\n|\n|upkeep\n|turn|2\n|\n|t:|1796656020\n|move|p2a: Mienfoo|Knock Off|p1a: Trapinch\n|-damage|p1a: Trapinch|58/100\n|-enditem|p1a: Trapinch|Eviolite|[from] move: Knock Off|[of] p2a: Mienfoo\n|move|p1a: Trapinch|Earthquake|p2a: Mienfoo\n|-damage|p2a: Mienfoo|43/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796656024\n|move|p2a: Mienfoo|High Jump Kick|p1a: Trapinch\n|-damage|p1a: Trapinch|0 fnt\n|faint|p1a: Trapinch\n|\n|upkeep\n|\n|t:|1796656025\n|switch|p1a: Gothita|Gothita, L5, M|100/100\n|turn|4\n|\n|t:|1796656033\n|-terastallize|p1a: Gothita|Fairy\n|-terastallize|p2a: Mienfoo|Steel\n|move|p1a: Gothita|Psychic|p2a: Mienfoo\n|-resisted|p2a: Mienfoo\n|-damage|p2a: Mienfoo|20/100\n|move|p2a: Mienfoo|U-turn|p1a: Gothita\n|-resisted|p1a: Gothita\n|-damage|p1a: Gothita|86/100\n|\n|t:|1796656041\n|switch|p2a: Stunky|Stunky, L5, M|100/100|[from] U-turn\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796656041
+}
