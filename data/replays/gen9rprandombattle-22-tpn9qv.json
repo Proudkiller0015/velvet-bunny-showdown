@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-22-tpn9qv",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796643072\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1259\n|player|p2|Guvila|alec-anime|1427\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796643072\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Inteleon|Inteleon, L81, F|100/100\n|switch|p2a: Keldeo|Keldeo-Resolute, L79|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796643085\n|-terastallize|p1a: Inteleon|Water\n|move|p1a: Inteleon|Hydro Pump|p2a: Keldeo|[miss]\n|-miss|p1a: Inteleon|p2a: Keldeo\n|move|p2a: Keldeo|Air Slash|p1a: Inteleon\n|-damage|p1a: Inteleon|54/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796643094\n|move|p1a: Inteleon|Hydro Pump|p2a: Keldeo\n|-resisted|p2a: Keldeo\n|-damage|p2a: Keldeo|52/100\n|move|p2a: Keldeo|Air Slash|p1a: Inteleon\n|-damage|p1a: Inteleon|8/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796643100\n|move|p1a: Inteleon|Hydro Pump|p2a: Keldeo\n|-resisted|p2a: Keldeo\n|-damage|p2a: Keldeo|0 fnt\n|faint|p2a: Keldeo\n|\n|upkeep\n|\n|t:|1796643104\n|switch|p2a: Glimmora|Glimmora, L75, M|100/100\n|-item|p2a: Glimmora|Air Balloon\n|turn|4\n|\n|t:|1796643110\n|move|p1a: Inteleon|Hydro Pump|p2a: Glimmora|[miss]\n|-miss|p1a: Inteleon|p2a: Glimmora\n|move|p2a: Glimmora|Sludge Wave|p1a: Inteleon\n|-damage|p1a: Inteleon|0 fnt\n|faint|p1a: Inteleon\n|\n|upkeep\n|\n|t:|1796643110\n|switch|p1a: Reuniclus|Reuniclus, L88, M|100/100\n|turn|5\n|\n|t:|1796643119\n|move|p2a: Glimmora|Spikes|p1a: Reuniclus\n|-sidestart|p1: Bunny Easy|Spikes\n|move|p1a: Reuniclus|Hypno Whirl|p2a: Glimmora\n|-supereffective|p2a: Glimmora\n|-damage|p2a: Glimmora|0 fnt\n|-enditem|p2a: Glimmora|Air Balloon\n|faint|p2a: Glimmora\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1796643121
+}
