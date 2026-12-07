@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-18-tpn9qv",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796642169\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1205\n|player|p2|Guvila|alec-anime|1476\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796642169\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Bombirdier|Bombirdier, L85, M|100/100\n|switch|p2a: Klawf|Klawf, L90, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796642178\n|-terastallize|p1a: Bombirdier|Steel\n|move|p2a: Klawf|Crag Hammer|p1a: Bombirdier\n|-resisted|p1a: Bombirdier\n|-damage|p1a: Bombirdier|80/100\n|move|p1a: Bombirdier|Brave Bird|p2a: Klawf\n|-resisted|p2a: Klawf\n|-damage|p2a: Klawf|81/100\n|-damage|p1a: Bombirdier|73/100|[from] Recoil\n|\n|upkeep\n|turn|2\n|\n|t:|1796642205\n|switch|p2a: Clefable|Clefable, L83, M|100/100\n|move|p1a: Bombirdier|Brave Bird|p2a: Clefable\n|-damage|p2a: Clefable|47/100\n|-damage|p1a: Bombirdier|53/100|[from] Recoil\n|\n|upkeep\n|turn|3\n|\n|t:|1796642213\n|move|p1a: Bombirdier|Brave Bird|p2a: Clefable\n|-damage|p2a: Clefable|0 fnt\n|faint|p2a: Clefable\n|-damage|p1a: Bombirdier|36/100|[from] Recoil\n|\n|upkeep\n|\n|t:|1796642222\n|switch|p2a: Malamar|Malamar, L82, M|100/100\n|turn|4\n|\n|t:|1796642226\n|move|p1a: Bombirdier|Brave Bird|p2a: Malamar\n|-damage|p2a: Malamar|52/100\n|-damage|p1a: Bombirdier|19/100|[from] Recoil\n|move|p2a: Malamar|Superpower|p1a: Bombirdier\n|-supereffective|p1a: Bombirdier\n|-damage|p1a: Bombirdier|0 fnt\n|-boost|p2a: Malamar|atk|1\n|-boost|p2a: Malamar|def|1\n|faint|p1a: Bombirdier\n|\n|upkeep\n|\n|t:|1796642226\n|switch|p1a: Regieleki|Regieleki, L79|100/100\n|turn|5\n|\n|t:|1796642238\n|move|p1a: Regieleki|Thunderbolt|p2a: Malamar\n|-damage|p2a: Malamar|0 fnt\n|faint|p2a: Malamar\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1796642241
+}
