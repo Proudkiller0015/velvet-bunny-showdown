@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-25-tpn9qv",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796643842\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1235\n|player|p2|Guvila|alec-anime|1458\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796643842\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Regigigas|Regigigas, L84|100/100\n|switch|p2a: Honchkrow|Honchkrow, L86, M|100/100\n|-ability|p1a: Regigigas|Colossus Unbound\n|-message|Regigigas has awoken, and it is unbound!\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796643851\n|move|p1a: Regigigas|Rest|p1a: Regigigas\n|-fail|p1a: Regigigas|heal\n|move|p2a: Honchkrow|Thunder Wave|p1a: Regigigas\n|-status|p1a: Regigigas|par\n|\n|upkeep\n|turn|2\n|\n|t:|1796643858\n|move|p2a: Honchkrow|Brave Bird|p1a: Regigigas\n|-damage|p1a: Regigigas|57/100 par\n|-damage|p2a: Honchkrow|85/100|[from] Recoil\n|cant|p1a: Regigigas|par\n|\n|-heal|p1a: Regigigas|63/100 par|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796643865\n|move|p2a: Honchkrow|Brave Bird|p1a: Regigigas\n|-damage|p1a: Regigigas|17/100 par\n|-damage|p2a: Honchkrow|70/100|[from] Recoil\n|move|p1a: Regigigas|Continental Heave|p2a: Honchkrow\n|-damage|p2a: Honchkrow|0 fnt\n|faint|p2a: Honchkrow\n|\n|-heal|p1a: Regigigas|23/100 par|[from] item: Leftovers\n|upkeep\n|\n|t:|1796643876\n|switch|p2a: Tsareena|Tsareena, L87, F|100/100\n|turn|4\n|\n|t:|1796643882\n|move|p2a: Tsareena|High Jump Kick|p1a: Regigigas\n|-supereffective|p1a: Regigigas\n|-damage|p1a: Regigigas|0 fnt\n|faint|p1a: Regigigas\n|\n|upkeep\n|\n|t:|1796643882\n|switch|p1a: Pelipper|Pelipper, L86, M|100/100\n|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper\n|turn|5\n|\n|t:|1796643891\n|switch|p2a: Ludicolo|Ludicolo, L90, F|100/100\n|move|p1a: Pelipper|Surf|p2a: Ludicolo\n|-resisted|p2a: Ludicolo\n|-damage|p2a: Ludicolo|90/100\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796643901
+}
