@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-62-tpn9qv",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Normal",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆quinjets\n|t:|1796709005\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1220\n|player|p2|quinjets|265|1047\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Dragapult, M|\n|poke|p1|Goodra-Hisui, M|\n|poke|p1|Corviknight, M|\n|poke|p1|Hoopa-Unbound|\n|poke|p1|Indeedee-F, F|\n|poke|p1|Jolteon, F|\n|poke|p2|Gliscor, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Skeledirge, M|\n|poke|p2|Cryogonal|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1796709028\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Hoopa|Hoopa-Unbound|100/100\n|switch|p2a: Miraidon|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|1\n|\n|t:|1796709077\n|-terastallize|p1a: Hoopa|Dark\n|move|p2a: Miraidon|Electro Drift|p1a: Hoopa\n|-damage|p1a: Hoopa|0 fnt\n|faint|p1a: Hoopa\n|-damage|p2a: Miraidon|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1796709077\n|switch|p1a: Goodra|Goodra-Hisui, M|100/100\n|turn|2\n|\n|t:|1796709155\n|switch|p2a: Mawile|Mawile, F|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Goodra|atk|1\n|move|p1a: Goodra|Dragon Tail|p2a: Mawile\n|-immune|p2a: Mawile\n|\n|upkeep\n|turn|3\n|\n|t:|1796709168\n|detailschange|p2a: Mawile|Mawile-Mega, F\n|-mega|p2a: Mawile|Mawile|Mawilite\n|move|p1a: Goodra|Flamethrower|p2a: Mawile\n|-supereffective|p2a: Mawile\n|-damage|p2a: Mawile|34/100\n|-status|p2a: Mawile|brn\n|move|p2a: Mawile|Swords Dance|p2a: Mawile\n|-boost|p2a: Mawile|atk|2\n|\n|-damage|p2a: Mawile|28/100 brn|[from] brn\n|upkeep\n|turn|4\n|\n|t:|1796709185\n|move|p1a: Goodra|Flamethrower|p2a: Mawile\n|-supereffective|p2a: Mawile\n|-damage|p2a: Mawile|0 fnt\n|faint|p2a: Mawile\n|detailschange|p2: Mawile|Mawile, F|[silent]\n|\n|upkeep\n|\n|t:|1796709201\n|switch|p2a: Gliscor|Gliscor, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796709204
+}
