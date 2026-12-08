@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-77-tpn9qv",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Hard",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆quinjets\n|t:|1796720656\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Hard|bunny.png|1338\n|player|p2|quinjets|265|1094\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Dragapult, M|\n|poke|p1|Tornadus-Therian, M|\n|poke|p1|Toxapex, F|\n|poke|p1|Clefable, M|\n|poke|p1|Hatterene, F|\n|poke|p1|Ditto|\n|poke|p2|Gliscor, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Skeledirge, M|\n|poke|p2|Blissey, F|\n|teampreview\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1796720672\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Toxapex|Toxapex, F|100/100\n|switch|p2a: Blissey|Blissey, F|100/100\n|turn|1\n|\n|t:|1796720680\n|move|p2a: Blissey|Stealth Rock|p1a: Toxapex\n|-sidestart|p1: Bunny Hard|move: Stealth Rock\n|move|p1a: Toxapex|Surf|p2a: Blissey\n|-damage|p2a: Blissey|92/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796720689\n|switch|p1a: Dragapult|Dragapult, M|100/100\n|-damage|p1a: Dragapult|88/100|[from] Stealth Rock\n|move|p2a: Blissey|Wish|p2a: Blissey\n|\n|upkeep\n|turn|3\n|\n|t:|1796720699\n|switch|p2a: Mawile|Mawile, M|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Dragapult|atk|1\n|-terastallize|p1a: Dragapult|Dragon\n|move|p1a: Dragapult|Outrage|p2a: Mawile\n|-immune|p2a: Mawile\n|\n|upkeep\n|turn|4\n|\n|t:|1796720715\n|switch|p1a: Toxapex|Toxapex, F|100/100\n|-damage|p1a: Toxapex|88/100|[from] Stealth Rock\n|detailschange|p2a: Mawile|Mawile-Mega, M\n|-mega|p2a: Mawile|Mawile|Mawilite\n|move|p2a: Mawile|Play Rough|p1a: Toxapex\n|-resisted|p1a: Toxapex\n|-damage|p1a: Toxapex|52/100\n|\n|upkeep\n|turn|5\n|\n|t:|1796720723\n|move|p2a: Mawile|Swords Dance|p2a: Mawile\n|-boost|p2a: Mawile|atk|2\n|move|p1a: Toxapex|Surf|p2a: Mawile\n|-damage|p2a: Mawile|67/100\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796720725
+}
