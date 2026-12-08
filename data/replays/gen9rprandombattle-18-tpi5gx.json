@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-18-tpi5gx",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796388988\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1209\n|player|p2|Guvila|alec-anime|1426\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796388988\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Arceus|Arceus-Rock, L74|300/300\n|switch|p2a: Illumise|Illumise, L91, F|266/266\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796388996\n|move|p1a: Arceus|Stone Edge|p2a: Illumise\n|-supereffective|p2a: Illumise\n|-damage|p2a: Illumise|14/266\n|move|p2a: Illumise|Energy Ball|p1a: Arceus\n|-supereffective|p1a: Arceus\n|-damage|p1a: Arceus|186/300\n|\n|upkeep\n|turn|2\n|\n|t:|1796389003\n|move|p1a: Arceus|Earthquake|p2a: Illumise\n|-resisted|p2a: Illumise\n|-damage|p2a: Illumise|0 fnt\n|faint|p2a: Illumise\n|\n|upkeep\n|\n|t:|1796389013\n|switch|p2a: Arceus|Arceus-Ice, L72|291/291\n|turn|3\n|\n|t:|1796389017\n|move|p1a: Arceus|Stone Edge|p2a: Arceus\n|-supereffective|p2a: Arceus\n|-damage|p2a: Arceus|79/291\n|move|p2a: Arceus|Earth Power|p1a: Arceus\n|-supereffective|p1a: Arceus\n|-crit|p1a: Arceus\n|-damage|p1a: Arceus|30/300\n|\n|upkeep\n|turn|4\n|-message|Guvila forfeited.\n|l|☆Guvila\n|player|p2|\n|\n|win|Bunny Easy\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,beab4686dae1e60f79a8947cc77f66ef\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Easy\",\"avatar\":\"bunny.png\",\"rating\":1209,\"seed\":\"sodium,4ff17e46f6dceb2fe57725021280b28a\"}\n>player p2 {\"name\":\"Guvila\",\"avatar\":\"alec-anime\",\"rating\":1426,\"seed\":\"sodium,fcf0204978a216b3b0b98829d8045ee4\"}\n>chat ☆Bunny Easy|Good luck! Playing on **easy**.\n>p1 move stoneedge\n>p2 move energyball\n>p1 move earthquake\n>p2 move energyball\n>p2 switch 2\n>p1 move stoneedge\n>p2 move earthpower\n>forcelose p2",
+	"uploadtime": 1796389028
+}
