@@ -107,6 +107,8 @@ const TIERS = {
 
 	// Walking Wake, unbanned by the owner's call (Patch 1.5) "for the funny".
 	walkingwake: 'UUBL', // the owner, 30 Sep 2026
+	// Slaking with Comatose (no more Truant turns): "Raise straight to uubl" (the owner, 8 Dec 2026).
+	slaking: 'UUBL',
 	// Dragapult too (Patch 1.5), by the owner's call.
 	dragapult: 'OU',
 	// Derived Uber from its 700 base stats; unbanned by the owner's call (Patch 1.5).

@@ -1875,6 +1875,8 @@ const ABILITY_GRANTS = {
 	stunfiskgalar: 'Mudflat Ambush',
 	magcargo: 'Solid Rock',
 	banette: 'Prankster',
+	// The owner (8 Dec 2026): "Give the truant mon of gen 3 comatose": Slaking can sleep through its slacking instead of loafing.
+	slaking: 'Comatose',
 	seviper: 'Intimidate',
 	stonjourner: 'Sturdy',
 	// For the funny (the owner): the illusion fox that really becomes you. Not the Hisuian ones.
