@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-81-tpn9qv",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Hard",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆quinjets\n|t:|1796727138\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Hard|bunny.png|1330\n|player|p2|quinjets|265|1130\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Corviknight, F|\n|poke|p1|Dondozo, F|\n|poke|p1|Skeledirge, F|\n|poke|p1|Grimmsnarl, M|\n|poke|p1|Clodsire, F|\n|poke|p1|Sinistcha-Masterpiece|\n|poke|p2|Gliscor, M|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Skeledirge, M|\n|poke|p2|Blissey, F|\n|teampreview\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1796727155\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Clodsire|Clodsire, F|100/100\n|switch|p2a: Blissey|Blissey, F|100/100\n|turn|1\n|\n|t:|1796727161\n|move|p2a: Blissey|Stealth Rock|p1a: Clodsire\n|-sidestart|p1: Bunny Hard|move: Stealth Rock\n|move|p1a: Clodsire|Stealth Rock|p2a: Blissey\n|-sidestart|p2: quinjets|move: Stealth Rock\n|\n|upkeep\n|turn|2\n|\n|t:|1796727165\n|move|p2a: Blissey|Ice Beam|p1a: Clodsire\n|-supereffective|p1a: Clodsire\n|-damage|p1a: Clodsire|84/100\n|move|p1a: Clodsire|Recover|p1a: Clodsire\n|-heal|p1a: Clodsire|100/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796727172\n|move|p2a: Blissey|Ice Beam|p1a: Clodsire\n|-supereffective|p1a: Clodsire\n|-damage|p1a: Clodsire|83/100\n|move|p1a: Clodsire|Earthquake|p2a: Blissey\n|-damage|p2a: Blissey|45/100\n|\n|upkeep\n|turn|4\n|\n|t:|1796727182\n|switch|p2a: Gliscor|Gliscor, M|100/100\n|-damage|p2a: Gliscor|88/100|[from] Stealth Rock\n|move|p1a: Clodsire|Earthquake|p2a: Gliscor\n|-immune|p2a: Gliscor\n|\n|-status|p2a: Gliscor|tox|[from] item: Toxic Orb\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796727187
+}
