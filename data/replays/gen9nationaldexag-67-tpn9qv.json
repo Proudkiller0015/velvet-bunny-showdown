@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-67-tpn9qv",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Normal",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆quinjets\n|t:|1796714976\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1237\n|player|p2|quinjets|265|1037\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Glimmora, M|\n|poke|p1|Excadrill, F|\n|poke|p1|Hatterene, F|\n|poke|p1|Grimmsnarl, M|\n|poke|p1|Darkrai|\n|poke|p1|Kyurem-White|\n|poke|p2|Gliscor, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Skeledirge, M|\n|poke|p2|Gallade, M|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1796715005\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Skeledirge|Skeledirge, M|100/100\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1796715035\n|move|p1a: Kyurem|Earth Power|p2a: Skeledirge\n|-supereffective|p2a: Skeledirge\n|-damage|p2a: Skeledirge|23/100\n|move|p2a: Skeledirge|Will-O-Wisp|p1a: Kyurem\n|-status|p1a: Kyurem|brn\n|\n|-damage|p1a: Kyurem|94/100 brn|[from] brn\n|upkeep\n|turn|2\n|\n|t:|1796715045\n|switch|p2a: Gliscor|Gliscor, F|100/100\n|move|p1a: Kyurem|Earth Power|p2a: Gliscor\n|-immune|p2a: Gliscor\n|\n|-damage|p1a: Kyurem|88/100 brn|[from] brn\n|-status|p2a: Gliscor|tox|[from] item: Toxic Orb\n|upkeep\n|turn|3\n|\n|t:|1796715086\n|switch|p2a: Mawile|Mawile, M|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Kyurem|atk|1\n|move|p1a: Kyurem|Freeze-Dry|p2a: Mawile\n|-resisted|p2a: Mawile\n|-damage|p2a: Mawile|58/100\n|\n|-damage|p1a: Kyurem|82/100 brn|[from] brn\n|upkeep\n|turn|4\n|\n|t:|1796715108\n|detailschange|p2a: Mawile|Mawile-Mega, M\n|-mega|p2a: Mawile|Mawile|Mawilite\n|move|p1a: Kyurem|Earth Power|p2a: Mawile\n|-supereffective|p2a: Mawile\n|-damage|p2a: Mawile|0 fnt\n|faint|p2a: Mawile\n|detailschange|p2: Mawile|Mawile, M|[silent]\n|\n|-damage|p1a: Kyurem|76/100 brn|[from] brn\n|upkeep\n|\n|t:|1796715139\n|switch|p2a: Miraidon|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796715144
+}
