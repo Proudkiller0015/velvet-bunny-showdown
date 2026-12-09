@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-50-tpqp7n",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Hard",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆quinjets\n|t:|1796826961\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Hard|bunny.png|1315\n|player|p2|quinjets|2|1204\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Toxapex, M|\n|poke|p1|Tyranitar, M|\n|poke|p1|Hatterene, F|\n|poke|p1|Ditto|\n|poke|p1|Kyurem-White|\n|poke|p1|Skarmory, M|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, M|\n|poke|p2|Meowscarada, F|\n|teampreview\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1796826968\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1796826986\n|move|p2a: Meowscarada|U-turn|p1a: Kyurem\n|-start|p2a: Meowscarada|typechange|Bug|[from] ability: Protean\n|-damage|p1a: Kyurem|75/100\n|\n|t:|1796826992\n|switch|p2a: Slowking|Slowking, F|100/100|[from] U-turn\n|move|p1a: Kyurem|Freeze-Dry|p2a: Slowking\n|-supereffective|p2a: Slowking\n|-damage|p2a: Slowking|26/100\n|\n|upkeep\n|turn|2\n|\n|t:|1796827018\n|switch|p2a: Mawile|Mawile, F|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Kyurem|atk|1\n|move|p1a: Kyurem|Freeze-Dry|p2a: Mawile\n|-resisted|p2a: Mawile\n|-damage|p2a: Mawile|48/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796827036\n|detailschange|p2a: Mawile|Mawile-Mega, F\n|-mega|p2a: Mawile|Mawile|Mawilite\n|move|p1a: Kyurem|Freeze-Dry|p2a: Mawile\n|-resisted|p2a: Mawile\n|-damage|p2a: Mawile|9/100\n|move|p2a: Mawile|Play Rough|p1a: Kyurem\n|-supereffective|p1a: Kyurem\n|-damage|p1a: Kyurem|0 fnt\n|faint|p1a: Kyurem\n|\n|upkeep\n|\n|t:|1796827036\n|switch|p1a: Skarmory|Skarmory, M|100/100\n|turn|4\n|\n|t:|1796827063\n|switch|p2a: Miraidon|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|move|p1a: Skarmory|Body Press|p2a: Miraidon\n|-damage|p2a: Miraidon|65/100\n|\n|upkeep\n|turn|5\n|\n|t:|1796827072\n|switch|p1a: Tyranitar|Tyranitar, M|100/100\n|-ability|p1a: Tyranitar|Unnerve\n|move|p2a: Miraidon|Electro Drift|p1a: Tyranitar\n|-damage|p1a: Tyranitar|32/100\n|-damage|p2a: Miraidon|55/100|[from] item: Life Orb\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796827075
+}
