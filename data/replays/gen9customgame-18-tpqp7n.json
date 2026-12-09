@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-18-tpqp7n",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796782505\n|gametype|singles\n|player|p1|Som_Times|265|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Whimsicott, F|\n|poke|p1|Golurk|\n|poke|p1|Reuniclus|\n|poke|p1|Rotom-Wash|\n|poke|p1|Meowscarada|\n|poke|p1|Gholdengo|\n|poke|p2|Roaring Moon|\n|poke|p2|Gliscor|\n|poke|p2|Skeledirge|\n|poke|p2|Skarmory|\n|poke|p2|Pecharunt|\n|poke|p2|Blissey|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1796782518\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Golurk|Golurk|382/382\n|switch|p2a: Roaring Moon|Roaring Moon|414/414\n|debug|End handler suppressed by Embargo, Klutz or Magic Room\n|debug|DisableMove handler suppressed by Embargo, Klutz or Magic Room\n|turn|1\n|\n|t:|1796782537\n|debug|End handler suppressed by Embargo, Klutz or Magic Room\n|switch|p1a: Whimsicott|Whimsicott, F|324/324\n|move|p2a: Roaring Moon|Knock Off|p1a: Whimsicott\n|-resisted|p1a: Whimsicott\n|-damage|p1a: Whimsicott|243/324\n|-enditem|p1a: Whimsicott|Lagging Tail|[from] move: Knock Off|[of] p2a: Roaring Moon\n|\n|upkeep\n|turn|2\n|\n|t:|1796782546\n|move|p1a: Whimsicott|Moonblast|p2a: Roaring Moon\n|-supereffective|p2a: Roaring Moon\n|-damage|p2a: Roaring Moon|158/414\n|-unboost|p2a: Roaring Moon|spa|1\n|move|p2a: Roaring Moon|Roost|p2a: Roaring Moon\n|-heal|p2a: Roaring Moon|365/414\n|-singleturn|p2a: Roaring Moon|move: Roost\n|\n|-heal|p2a: Roaring Moon|390/414|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796782554\n|-terastallize|p2a: Roaring Moon|Water\n|move|p1a: Whimsicott|Moonblast|p2a: Roaring Moon\n|-damage|p2a: Roaring Moon|327/414\n|move|p2a: Roaring Moon|Knock Off|p1a: Whimsicott\n|-resisted|p1a: Whimsicott\n|-damage|p1a: Whimsicott|187/324\n|\n|-heal|p2a: Roaring Moon|352/414|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796782569\n|move|p1a: Whimsicott|Switcheroo|p2a: Roaring Moon\n|-activate|p1a: Whimsicott|move: Trick|[of] p2a: Roaring Moon\n|-enditem|p2a: Roaring Moon|Leftovers|[silent]|[from] move: Switcheroo\n|-item|p1a: Whimsicott|Leftovers|[from] move: Switcheroo\n|move|p2a: Roaring Moon|Knock Off|p1a: Whimsicott\n|-resisted|p1a: Whimsicott\n|-damage|p1a: Whimsicott|95/324\n|-enditem|p1a: Whimsicott|Leftovers|[from] move: Knock Off|[of] p2a: Roaring Moon\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796782573
+}
