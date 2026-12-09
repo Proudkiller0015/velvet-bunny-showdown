@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-60-tpqp7n",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796833616\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1216\n|player|p2|Guvila|alec-anime|1489\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796833617\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyogre|Kyogre, L71|100/100\n|switch|p2a: Copperajah|Copperajah, L86, M|100/100\n|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Kyogre\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796833672\n|move|p1a: Kyogre|Undertow|p2a: Copperajah\n|-damage|p2a: Copperajah|49/100\n|move|p2a: Copperajah|Supercell Slam|p1a: Kyogre\n|-supereffective|p1a: Kyogre\n|-damage|p1a: Kyogre|0 fnt\n|faint|p1a: Kyogre\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|\n|t:|1796833672\n|switch|p1a: Flygon|Flygon, L82, F|100/100\n|turn|2\n|\n|t:|1796833685\n|switch|p2a: Basculegion|Basculegion, L80, M|100/100\n|move|p1a: Flygon|Outrage|p2a: Basculegion\n|-damage|p2a: Basculegion|38/100\n|-damage|p1a: Flygon|91/100|[from] item: Life Orb\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|3\n|\n|t:|1796833695\n|move|p1a: Flygon|Outrage|p2a: Basculegion|[from] lockedmove\n|-damage|p2a: Basculegion|0 fnt\n|faint|p2a: Basculegion\n|-damage|p1a: Flygon|81/100|[from] item: Life Orb\n|-start|p1a: Flygon|confusion|[fatigue]\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|\n|t:|1796833709\n|switch|p2a: Leafeon|Leafeon, L88, F|100/100\n|-weather|SunnyDay|[from] ability: Solstice|[of] p2a: Leafeon\n|turn|4\n|\n|t:|1796833714\n|-terastallize|p1a: Flygon|Steel\n|move|p2a: Leafeon|Swords Dance|p2a: Leafeon\n|-boost|p2a: Leafeon|atk|2\n|-activate|p1a: Flygon|confusion\n|-damage|p1a: Flygon|70/100|[from] confusion\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796833715
+}
