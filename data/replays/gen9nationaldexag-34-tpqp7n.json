@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-34-tpqp7n",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Hard",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆quinjets\n|t:|1796789390\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Hard|bunny.png|1337\n|player|p2|quinjets|170|1121\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Hatterene, F|\n|poke|p1|Mamoswine, M|\n|poke|p1|Darkrai|\n|poke|p1|Kyurem-White|\n|poke|p1|Skarmory, M|\n|poke|p1|Corviknight, M|\n|poke|p2|Gliscor, M|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Treads|\n|poke|p2|Slowking, F|\n|teampreview\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1796789489\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Iron Treads|Iron Treads|100/100\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1796789507\n|-terastallize|p1a: Kyurem|Dragon\n|move|p1a: Kyurem|Fusion Flare|p2a: Iron Treads\n|-supereffective|p2a: Iron Treads\n|-damage|p2a: Iron Treads|7/100\n|move|p2a: Iron Treads|Stealth Rock|p1a: Kyurem\n|-sidestart|p1: Bunny Hard|move: Stealth Rock\n|\n|upkeep\n|turn|2\n|\n|t:|1796789579\n|-end|p2a: Iron Treads|Quark Drive|[silent]\n|switch|p2a: Slowking|Slowking, F|100/100\n|move|p1a: Kyurem|Earth Power|p2a: Slowking\n|-damage|p2a: Slowking|77/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796789592\n|move|p1a: Kyurem|Draco Meteor|p2a: Slowking\n|-damage|p2a: Slowking|11/100\n|-unboost|p1a: Kyurem|spa|2\n|move|p2a: Slowking|Thunder Wave|p1a: Kyurem\n|-status|p1a: Kyurem|par\n|\n|upkeep\n|turn|4\n|\n|t:|1796789601\n|move|p1a: Kyurem|Earth Power|p2a: Slowking\n|-damage|p2a: Slowking|0 fnt\n|faint|p2a: Slowking\n|\n|upkeep\n|\n|t:|1796789612\n|switch|p2a: Iron Bundle|Iron Bundle|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796789613
+}
