@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-55-tpqp7n",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796832884\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1228\n|player|p2|Guvila|alec-anime|1474\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796832884\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Cloyster|Cloyster, L80, F|100/100\n|switch|p2a: Barraskewda|Barraskewda, L81, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796832901\n|move|p2a: Barraskewda|Flip Turn|p1a: Cloyster\n|-resisted|p1a: Cloyster\n|-damage|p1a: Cloyster|86/100\n|-damage|p2a: Barraskewda|91/100|[from] item: Life Orb\n|\n|t:|1796832911\n|switch|p2a: Decidueye|Decidueye-Hisui, L87, F|100/100|[from] Flip Turn\n|move|p1a: Cloyster|Drill Run|p2a: Decidueye\n|-resisted|p2a: Decidueye\n|-crit|p2a: Decidueye\n|-damage|p2a: Decidueye|88/100\n|\n|-heal|p2a: Decidueye|94/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796832927\n|move|p1a: Cloyster|Drill Run|p2a: Decidueye\n|-resisted|p2a: Decidueye\n|-damage|p2a: Decidueye|84/100\n|move|p2a: Decidueye|Leaf Blade|p1a: Cloyster\n|-supereffective|p1a: Cloyster\n|-damage|p1a: Cloyster|26/100\n|\n|-heal|p2a: Decidueye|90/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796832935\n|move|p1a: Cloyster|Drill Run|p2a: Decidueye\n|-resisted|p2a: Decidueye\n|-damage|p2a: Decidueye|81/100\n|move|p2a: Decidueye|Leaf Blade|p1a: Cloyster\n|-supereffective|p1a: Cloyster\n|-damage|p1a: Cloyster|0 fnt\n|faint|p1a: Cloyster\n|\n|-heal|p2a: Decidueye|87/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1796832935\n|switch|p1a: Pelipper|Pelipper, L86, F|100/100\n|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper\n|turn|4\n|\n|t:|1796832950\n|switch|p2a: Stonjourner|Stonjourner, L91, M|100/100\n|move|p1a: Pelipper|Hurricane|p2a: Stonjourner\n|-resisted|p2a: Stonjourner\n|-damage|p2a: Stonjourner|60/100\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796832955
+}
