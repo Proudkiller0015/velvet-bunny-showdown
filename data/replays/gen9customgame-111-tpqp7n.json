@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-111-tpqp7n",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796938884\n|gametype|singles\n|player|p1|Som_Times|2|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Groudon|\n|poke|p1|Palkia-Origin|\n|poke|p1|Lugia|\n|poke|p1|Deoxys-Defense|\n|poke|p1|Giratina-Origin|\n|poke|p1|Ursaluna-Bloodmoon|\n|poke|p2|Ho-Oh|\n|poke|p2|Gliscor|\n|poke|p2|Pecharunt|\n|poke|p2|Arghonaut|\n|poke|p2|Gholdengo|\n|poke|p2|Blissey|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1796938891\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Deoxys|Deoxys-Defense|242/242\n|switch|p2a: Ho-Oh|Ho-Oh|416/416\n|-ability|p1a: Deoxys|Pressure\n|turn|1\n|\n|t:|1796938904\n|-terastallize|p2a: Ho-Oh|Fire\n|move|p1a: Deoxys|Stealth Rock|p2a: Ho-Oh\n|-sidestart|p2: Velvet Bunny|move: Stealth Rock\n|move|p2a: Ho-Oh|Sacred Fire|p1a: Deoxys\n|-damage|p1a: Deoxys|142/242\n|-status|p1a: Deoxys|brn\n|\n|-damage|p1a: Deoxys|127/242 brn|[from] brn\n|upkeep\n|turn|2\n|\n|t:|1796938916\n|move|p2a: Ho-Oh|Sacred Fire|p1a: Deoxys\n|-damage|p1a: Deoxys|15/242 brn\n|debug|move failed because it did nothing\n|move|p1a: Deoxys|Spikes|p2a: Ho-Oh\n|-sidestart|p2: Velvet Bunny|Spikes\n|\n|-damage|p1a: Deoxys|0 fnt|[from] brn\n|faint|p1a: Deoxys\n|upkeep\n|\n|t:|1796938932\n|switch|p1a: Palkia|Palkia-Origin|321/321\n|-ability|p1a: Palkia|Pressure\n|turn|3\n|\n|t:|1796938949\n|move|p1a: Palkia|Chilling Water|p2a: Ho-Oh\n|-supereffective|p2a: Ho-Oh\n|-damage|p2a: Ho-Oh|284/416\n|-unboost|p2a: Ho-Oh|atk|1\n|move|p2a: Ho-Oh|Recover|p2a: Ho-Oh\n|-heal|p2a: Ho-Oh|416/416\n|\n|upkeep\n|turn|4\n|\n|t:|1796938978\n|move|p1a: Palkia|Chilling Water|p2a: Ho-Oh\n|-supereffective|p2a: Ho-Oh\n|-crit|p2a: Ho-Oh\n|-damage|p2a: Ho-Oh|204/416\n|-unboost|p2a: Ho-Oh|atk|1\n|move|p2a: Ho-Oh|Will-O-Wisp|p1a: Palkia\n|-status|p1a: Palkia|brn\n|\n|-damage|p1a: Palkia|301/321 brn|[from] brn\n|upkeep\n|turn|5\n|\n|t:|1796938988\n|move|p1a: Palkia|Spacial Rend|p2a: Ho-Oh\n|-crit|p2a: Ho-Oh\n|-damage|p2a: Ho-Oh|0 fnt\n|faint|p2a: Ho-Oh\n|\n|-damage|p1a: Palkia|281/321 brn|[from] brn\n|upkeep\n|\n|t:|1796938988\n|switch|p2a: Blissey|Blissey|714/714\n|-damage|p2a: Blissey|625/714|[from] Stealth Rock\n|-damage|p2a: Blissey|536/714|[from] Spikes\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1796938988
+}
