@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-105-tpqp7n",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Som_Times",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Som_Times\n|j|☆Velvet Bunny\n|t:|1796937943\n|gametype|singles\n|player|p1|Som_Times|2|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Spidops|\n|poke|p1|Scizor|\n|poke|p1|Araquanid|\n|poke|p1|Kleavor|\n|poke|p1|Frosmoth|\n|poke|p1|Yanmega|\n|poke|p2|Glimmora|\n|poke|p2|Dragapult|\n|poke|p2|Moltres-Galar|\n|poke|p2|Gholdengo|\n|poke|p2|Ogerpon|\n|poke|p2|Corviknight|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1796937949\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Spidops|Spidops|323/323\n|switch|p2a: Glimmora|Glimmora|370/370\n|turn|1\n|\n|t:|1796937961\n|move|p2a: Glimmora|Power Gem|p1a: Spidops\n|-supereffective|p1a: Spidops\n|-damage|p1a: Spidops|53/323\n|move|p1a: Spidops|Sticky Web|p2a: Glimmora\n|-sidestart|p2: Velvet Bunny|move: Sticky Web\n|\n|upkeep\n|turn|2\n|\n|t:|1796937975\n|move|p1a: Spidops|Silk Trap|p1a: Spidops\n|-singleturn|p1a: Spidops|Protect\n|move|p2a: Glimmora|Power Gem|p1a: Spidops\n|-activate|p1a: Spidops|move: Protect\n|\n|upkeep\n|turn|3\n|\n|t:|1796937981\n|move|p2a: Glimmora|Power Gem|p1a: Spidops\n|-supereffective|p1a: Spidops\n|-damage|p1a: Spidops|0 fnt\n|faint|p1a: Spidops\n|\n|upkeep\n|\n|t:|1796938001\n|switch|p1a: Scizor|Scizor|324/324\n|turn|4\n|\n|t:|1796938004\n|detailschange|p1a: Scizor|Scizor-Mega\n|-mega|p1a: Scizor|Scizor|Scizorite\n|move|p2a: Glimmora|Power Gem|p1a: Scizor\n|-damage|p1a: Scizor|215/324\n|move|p1a: Scizor|Swords Dance|p1a: Scizor\n|-boost|p1a: Scizor|atk|2\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796938008
+}
