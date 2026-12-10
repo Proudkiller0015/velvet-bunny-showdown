@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-78-tpqp7n",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796902925\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1205\n|player|p2|Guvila|alec-anime|1503\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796902926\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Lumineon|Lumineon, L93, M|100/100\n|switch|p2a: Empoleon|Empoleon, L84, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796903115\n|switch|p2a: Breloom|Breloom, L83, M|100/100\n|move|p1a: Lumineon|Undertow|p2a: Breloom\n|-resisted|p2a: Breloom\n|-damage|p2a: Breloom|73/100\n|-unboost|p2a: Breloom|spe|1\n|\n|upkeep\n|turn|2\n|\n|t:|1796903172\n|-terastallize|p1a: Lumineon|Fire\n|move|p1a: Lumineon|Undertow|p2a: Breloom\n|-resisted|p2a: Breloom\n|-damage|p2a: Breloom|47/100\n|move|p2a: Breloom|Solar Nectar|p1a: Lumineon\n|-resisted|p1a: Lumineon\n|-damage|p1a: Lumineon|88/100\n|-heal|p2a: Breloom|51/100|[from] drain|[of] p1a: Lumineon\n|-damage|p2a: Breloom|41/100|[from] item: Life Orb\n|\n|upkeep\n|turn|3\n|\n|t:|1796903228\n|move|p1a: Lumineon|Undertow|p2a: Breloom\n|-resisted|p2a: Breloom\n|-damage|p2a: Breloom|15/100\n|-unboost|p2a: Breloom|spe|1\n|move|p2a: Breloom|Rock Tomb|p1a: Lumineon\n|-supereffective|p1a: Lumineon\n|-damage|p1a: Lumineon|9/100\n|-unboost|p1a: Lumineon|spe|1\n|-damage|p2a: Breloom|6/100|[from] item: Life Orb\n|\n|upkeep\n|turn|4\n|\n|t:|1796903274\n|move|p2a: Breloom|Mach Punch|p1a: Lumineon\n|-damage|p1a: Lumineon|0 fnt\n|faint|p1a: Lumineon\n|-damage|p2a: Breloom|0 fnt|[from] item: Life Orb\n|faint|p2a: Breloom\n|\n|upkeep\n|\n|t:|1796903410\n|switch|p1a: Honchkrow|Honchkrow, L86, F|100/100\n|switch|p2a: Dudunsparce|Dudunsparce, L83, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796903424
+}
