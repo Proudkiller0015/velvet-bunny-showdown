@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-85-tpqp7n",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Normal",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆Guvila\n|t:|1796921753\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Normal|bunny.png|1226\n|player|p2|Guvila|alec-anime|1477\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796921754\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Mabosstiff|Mabosstiff, L86, F|100/100\n|switch|p2a: Conkeldurr|Conkeldurr, L80, F|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1796921765\n|-terastallize|p1a: Mabosstiff|Fairy\n|move|p2a: Conkeldurr|Mach Punch|p1a: Mabosstiff\n|-resisted|p1a: Mabosstiff\n|-damage|p1a: Mabosstiff|92/100\n|move|p1a: Mabosstiff|Play Rough|p2a: Conkeldurr\n|-supereffective|p2a: Conkeldurr\n|-damage|p2a: Conkeldurr|0 fnt\n|faint|p2a: Conkeldurr\n|\n|upkeep\n|\n|t:|1796921779\n|switch|p2a: Arbok|Arbok, L87, F|100/100\n|-ability|p2a: Arbok|Intimidate|boost\n|-unboost|p1a: Mabosstiff|atk|1\n|turn|2\n|\n|t:|1796921788\n|switch|p1a: Kingambit|Kingambit, L74, M|100/100\n|move|p2a: Arbok|Toxic Spikes|p1a: Kingambit\n|-sidestart|p1: Bunny Normal|move: Toxic Spikes\n|\n|upkeep\n|turn|3\n|\n|t:|1796921796\n|switch|p2a: Quaquaval|Quaquaval, L79, M|100/100\n|move|p1a: Kingambit|Kowtow Cleave|p2a: Quaquaval\n|-resisted|p2a: Quaquaval\n|-crit|p2a: Quaquaval\n|-damage|p2a: Quaquaval|73/100\n|\n|upkeep\n|turn|4\n|\n|t:|1796921805\n|-end|p1a: Kingambit|fallenundefined|[silent]\n|switch|p1a: Dondozo|Dondozo, L78, F|100/100\n|-status|p1a: Dondozo|psn\n|move|p2a: Quaquaval|Close Combat|p1a: Dondozo\n|-damage|p1a: Dondozo|55/100 psn\n|-unboost|p2a: Quaquaval|def|1\n|-unboost|p2a: Quaquaval|spd|1\n|\n|-heal|p1a: Dondozo|62/100 psn|[from] item: Leftovers\n|-damage|p1a: Dondozo|49/100 psn|[from] psn\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796921806
+}
