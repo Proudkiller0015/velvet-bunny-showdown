@@ -1,0 +1,12 @@
+{
+	"id": "gen1customgame-77-tpqp7n",
+	"format": "[Gen 1] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"BelaDela"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆BelaDela\n|t:|1796870594\n|gametype|singles\n|badge|p1|silver|gen1customgame|2-2\n|badge|p2|bronze|gen1customgame|3-3\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|BelaDela|leaf-gen3|1168\n|gen|1\n|tier|[Gen 1] Custom Game\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Desync Clause Mod: Desyncs resolve to link battle behavior from the acting player's perspective.\n|\n|t:|1796870594\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Gengar|Gengar|323/323\n|switch|p2a: Venusaur|Venusaur|363/363\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1796870601\n|move|p1a: Gengar|Explosion|p2a: Venusaur\n|-damage|p2a: Venusaur|146/363\n|faint|p1a: Gengar\n|\n|t:|1796870601\n|switch|p1a: Zapdos|Zapdos|383/383\n|turn|2\n|\n|t:|1796870609\n|move|p1a: Zapdos|Drill Peck|p2a: Venusaur\n|-supereffective|p2a: Venusaur\n|-damage|p2a: Venusaur|0 fnt\n|faint|p2a: Venusaur\n|\n|t:|1796870615\n|switch|p2a: Rhydon|Rhydon|413/413\n|turn|3\n|\n|t:|1796870619\n|switch|p1a: Starmie|Starmie|323/323\n|move|p2a: Rhydon|Substitute|p2a: Rhydon\n|-start|p2a: Rhydon|Substitute\n|-damage|p2a: Rhydon|310/413\n|\n|upkeep\n|turn|4\n|\n|t:|1796870628\n|move|p1a: Starmie|Surf|p2a: Rhydon\n|-supereffective|p2a: Rhydon\n|-end|p2a: Rhydon|Substitute\n|move|p2a: Rhydon|Earthquake|p1a: Starmie\n|-damage|p1a: Starmie|158/323\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796870640
+}
