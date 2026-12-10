@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-89-tpqp7n",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796922813\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1219\n|player|p2|Guvila|alec-anime|1469\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796922813\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Tsareena|Tsareena, L87, F|100/100\n|switch|p2a: Spiritomb|Spiritomb, L88, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796922825\n|move|p1a: Tsareena|Power Whip|p2a: Spiritomb\n|-damage|p2a: Spiritomb|60/100\n|move|p2a: Spiritomb|Will-O-Wisp|p1a: Tsareena\n|-status|p1a: Tsareena|brn\n|\n|-heal|p2a: Spiritomb|66/100|[from] item: Leftovers\n|-damage|p1a: Tsareena|95/100 brn|[from] brn\n|upkeep\n|turn|2\n|\n|t:|1796922836\n|move|p1a: Tsareena|Power Whip|p2a: Spiritomb|[miss]\n|-miss|p1a: Tsareena|p2a: Spiritomb\n|move|p2a: Spiritomb|Parting Shot|p1a: Tsareena\n|-unboost|p1a: Tsareena|atk|1\n|-unboost|p1a: Tsareena|spa|1\n|\n|t:|1796922843\n|switch|p2a: Dragalge|Dragalge, L88, M|100/100|[from] Parting Shot\n|\n|-damage|p1a: Tsareena|89/100 brn|[from] brn\n|upkeep\n|turn|3\n|\n|t:|1796922851\n|move|p1a: Tsareena|Power Whip|p2a: Dragalge\n|-resisted|p2a: Dragalge\n|-damage|p2a: Dragalge|96/100\n|move|p2a: Dragalge|Toxic Spikes|p1a: Tsareena\n|-sidestart|p1: Bunny Easy|move: Toxic Spikes\n|\n|-heal|p2a: Dragalge|100/100|[from] item: Leftovers\n|-damage|p1a: Tsareena|83/100 brn|[from] brn\n|upkeep\n|turn|4\n|\n|t:|1796922860\n|move|p1a: Tsareena|Power Whip|p2a: Dragalge\n|-resisted|p2a: Dragalge\n|-damage|p2a: Dragalge|96/100\n|move|p2a: Dragalge|Poison Jab|p1a: Tsareena\n|-supereffective|p1a: Tsareena\n|-damage|p1a: Tsareena|15/100 brn\n|\n|-heal|p2a: Dragalge|100/100|[from] item: Leftovers\n|-damage|p1a: Tsareena|9/100 brn|[from] brn\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796922866
+}
