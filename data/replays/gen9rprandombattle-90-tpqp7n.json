@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-90-tpqp7n",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796923124\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1213\n|player|p2|Guvila|alec-anime|1476\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796923124\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Darkrai|Darkrai, L77|100/100\n|switch|p2a: Probopass|Probopass, L91, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796923132\n|move|p1a: Darkrai|Dark Pulse|p2a: Probopass\n|-damage|p2a: Probopass|78/100\n|move|p2a: Probopass|Thunder Wave|p1a: Darkrai\n|-status|p1a: Darkrai|par\n|\n|-heal|p2a: Probopass|85/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1796923141\n|move|p2a: Probopass|Iron Defense|p2a: Probopass\n|-boost|p2a: Probopass|def|2\n|move|p1a: Darkrai|Dark Pulse|p2a: Probopass\n|-damage|p2a: Probopass|62/100\n|\n|-heal|p2a: Probopass|69/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1796923152\n|move|p2a: Probopass|Iron Defense|p2a: Probopass\n|-boost|p2a: Probopass|def|2\n|move|p1a: Darkrai|Sludge Bomb|p2a: Probopass\n|-immune|p2a: Probopass\n|\n|-heal|p2a: Probopass|75/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1796923160\n|move|p2a: Probopass|Iron Defense|p2a: Probopass\n|-boost|p2a: Probopass|def|2\n|cant|p1a: Darkrai|par\n|\n|-heal|p2a: Probopass|81/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796923166
+}
