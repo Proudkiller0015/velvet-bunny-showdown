@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-5-tpwetw",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"som_times"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆som_times\n|t:|1797025936\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1223\n|player|p2|som_times|102|1112\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Scizor|\n|poke|p1|Glimmora|\n|poke|p1|Deoxys-Speed|\n|poke|p1|Gholdengo|\n|poke|p1|Dragonite|\n|poke|p1|Enamorus|\n|poke|p2|Kingambit|\n|poke|p2|Klefki|\n|poke|p2|Orthworm|\n|poke|p2|Goodra-Hisui|\n|poke|p2|Scizor|\n|poke|p2|Bronzong|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797025950\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Scizor|Scizor|311/311\n|switch|p2a: Klefki|Klefki|317/317\n|turn|1\n|\n|t:|1797025959\n|move|p2a: Klefki|Switcheroo|p1a: Scizor\n|-activate|p2a: Klefki|move: Trick|[of] p1a: Scizor\n|-item|p1a: Scizor|Choice Scarf|[from] move: Switcheroo\n|-item|p2a: Klefki|Life Orb|[from] move: Switcheroo\n|move|p1a: Scizor|Close Combat|p2a: Klefki\n|debug|Base Power: 120\n|-damage|p2a: Klefki|175/317\n|-unboost|p1a: Scizor|def|1\n|-unboost|p1a: Scizor|spd|1\n|\n|upkeep\n|turn|2\n|\n|t:|1797025976\n|move|p2a: Klefki|Thunder Wave|p1a: Scizor\n|-status|p1a: Scizor|par\n|cant|p1a: Scizor|par\n|\n|upkeep\n|turn|3\n|\n|t:|1797025982\n|move|p2a: Klefki|Spikes|p1a: Scizor\n|-sidestart|p1: Bunny Normal|Spikes\n|move|p1a: Scizor|Close Combat|p2a: Klefki\n|debug|Base Power: 120\n|-damage|p2a: Klefki|30/317\n|-unboost|p1a: Scizor|def|1\n|-unboost|p1a: Scizor|spd|1\n|\n|upkeep\n|turn|4\n|\n|t:|1797025990\n|move|p2a: Klefki|Spikes|p1a: Scizor\n|-sidestart|p1: Bunny Normal|Spikes\n|move|p1a: Scizor|Close Combat|p2a: Klefki\n|debug|Base Power: 120\n|-damage|p2a: Klefki|0 fnt\n|-unboost|p1a: Scizor|def|1\n|-unboost|p1a: Scizor|spd|1\n|faint|p2a: Klefki\n|\n|upkeep\n|\n|t:|1797026043\n|switch|p2a: Bronzong|Bronzong|337/337\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797026055
+}
