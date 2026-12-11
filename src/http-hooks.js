@@ -43,6 +43,7 @@ const https = require('https');
 let replayStore = null;
 
 const UPSTREAM_HOST = 'play.pokemonshowdown.com';
+const { serveMirror } = require('./ps-mirror');
 // Showdown's own id. What comes back is bound to our challstr either way, and
 // the id inside the assertion is not checked unless `legalhosts` says to.
 const UPSTREAM_PATH = '/~~showdown/action.php';
@@ -202,7 +203,8 @@ function calcRedirect(url) {
  */
 function dataRedirect(url) {
 	if (!url.startsWith('/data/')) return null;
-	return 'https://' + UPSTREAM_HOST + url;
+	// Through our mirror of their files (src/ps-mirror.js), so it still loads while their server is down.
+	return '/pscdn' + url;
 }
 
 /**
@@ -571,6 +573,7 @@ function hookServer(server, log) {
 				res.end();
 				return true;
 			}
+			if (serveMirror(req, res)) return true;
 			if (serveLadderStatus(req.url, res)) return true;
 			if (serveHealth(req.url, res)) return true;
 			if (serveReplay(req.url, res, log)) return true;
