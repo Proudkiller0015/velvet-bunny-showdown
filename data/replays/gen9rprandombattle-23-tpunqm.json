@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-23-tpunqm",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796992041\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1165\n|player|p2|Guvila|alec-anime|1524\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796992041\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Emboar|Emboar, L84, M|100/100\n|switch|p2a: Victreebel|Victreebel, L90, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796992066\n|switch|p2a: Enamorus|Enamorus, L79, F|100/100\n|move|p1a: Emboar|Flare Blitz|p2a: Enamorus\n|-damage|p2a: Enamorus|12/100\n|-damage|p1a: Emboar|78/100|[from] Recoil\n|\n|upkeep\n|turn|2\n|\n|t:|1796992076\n|move|p2a: Enamorus|Zen Headbutt|p1a: Emboar|[miss]\n|-miss|p2a: Enamorus|p1a: Emboar\n|move|p1a: Emboar|Wild Charge|p2a: Enamorus\n|-supereffective|p2a: Enamorus\n|-damage|p2a: Enamorus|0 fnt\n|faint|p2a: Enamorus\n|-damage|p1a: Emboar|76/100|[from] Recoil\n|\n|upkeep\n|\n|t:|1796992084\n|switch|p2a: Ogerpon|Ogerpon-Wellspring, L76, F|100/100\n|turn|3\n|\n|t:|1796992089\n|move|p2a: Ogerpon|Ivy Cudgel|p1a: Emboar|[anim] Ivy Cudgel Water\n|-supereffective|p1a: Emboar\n|-damage|p1a: Emboar|0 fnt\n|faint|p1a: Emboar\n|\n|upkeep\n|\n|t:|1796992089\n|switch|p1a: Slaking|Slaking, L84, F|100/100\n|-ability|p1a: Slaking|Comatose\n|turn|4\n|\n|t:|1796992098\n|move|p1a: Slaking|Giga Impact|p2a: Ogerpon\n|-damage|p2a: Ogerpon|0 fnt\n|faint|p2a: Ogerpon\n|-message|Slaking doesn't need to recharge after the knockout!\n|\n|upkeep\n|\n|t:|1796992109\n|switch|p2a: Snorlax|Snorlax, L82, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796992113
+}
