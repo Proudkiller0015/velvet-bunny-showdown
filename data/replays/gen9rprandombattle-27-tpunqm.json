@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-27-tpunqm",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796992988\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1200\n|player|p2|Guvila|alec-anime|1508\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796992989\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Miraidon|Miraidon, L65|100/100\n|switch|p2a: Wyrdeer|Wyrdeer, L87, M|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p1a: Miraidon\n|-ability|p2a: Wyrdeer|Intimidate|boost\n|-unboost|p1a: Miraidon|atk|1\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796993013\n|-terastallize|p2a: Wyrdeer|Ground\n|move|p1a: Miraidon|Draco Meteor|p2a: Wyrdeer\n|-damage|p2a: Wyrdeer|50/100\n|-unboost|p1a: Miraidon|spa|2\n|move|p2a: Wyrdeer|Earthquake|p1a: Miraidon\n|-supereffective|p1a: Miraidon\n|-damage|p1a: Miraidon|0 fnt\n|faint|p1a: Miraidon\n|\n|upkeep\n|\n|t:|1796993013\n|switch|p1a: Swanna|Swanna, L89, F|100/100\n|turn|2\n|\n|t:|1796993026\n|move|p1a: Swanna|Brave Bird|p2a: Wyrdeer\n|-damage|p2a: Wyrdeer|6/100\n|-damage|p1a: Swanna|84/100|[from] Recoil\n|move|p2a: Wyrdeer|Body Slam|p1a: Swanna\n|-damage|p1a: Swanna|40/100\n|\n|upkeep\n|turn|3\n|\n|t:|1796993033\n|move|p1a: Swanna|Brave Bird|p2a: Wyrdeer\n|-damage|p2a: Wyrdeer|0 fnt\n|faint|p2a: Wyrdeer\n|-damage|p1a: Swanna|38/100|[from] Recoil\n|\n|upkeep\n|\n|t:|1796993046\n|switch|p2a: Drifblim|Drifblim, L86, M|100/100\n|turn|4\n|\n|t:|1796993050\n|move|p1a: Swanna|Brave Bird|p2a: Drifblim\n|-damage|p2a: Drifblim|46/100\n|-enditem|p2a: Drifblim|Sitrus Berry|[eat]\n|-heal|p2a: Drifblim|71/100|[from] item: Sitrus Berry\n|-damage|p1a: Swanna|12/100|[from] Recoil\n|move|p2a: Drifblim|Shadow Ball|p1a: Swanna\n|-damage|p1a: Swanna|0 fnt\n|faint|p1a: Swanna\n|\n|upkeep\n|\n|t:|1796993050\n|switch|p1a: Electivire|Electivire, L84, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796993053
+}
