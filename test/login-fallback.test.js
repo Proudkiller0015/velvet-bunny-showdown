@@ -95,11 +95,11 @@ async function waitFor(c, test, ms = 8000) {
 		b.ws.send(`|/trn Velvet Bunny,0,${botTok}`);
 		check(!!(await waitFor(b, l => l.startsWith('|nametaken|'))), "the bot's name is refused");
 
-		// 3. A token for connection B does not work on connection C, and a forged one is refused.
-		const cTok = await post({ act: 'getassertion', userid: 'someplayer', challstr: b.challstr });
+		// 3. A token for one name does not work for another, and a forged one is refused.
+		const cTok = await post({ act: 'getassertion', userid: 'someoneelse', challstr: b.challstr });
 		const c = await connect();
 		c.ws.send(`|/trn Some Player,0,${cTok}`);
-		check(!!(await waitFor(c, l => l.startsWith('|nametaken|'))), "another connection's token is refused");
+		check(!!(await waitFor(c, l => l.startsWith('|nametaken|'))), "another name's token is refused");
 		const d = await connect();
 		d.ws.send('|/trn Some Player,0,velvetnologin,someplayer;' + '0'.repeat(64));
 		check(!!(await waitFor(d, l => l.startsWith('|nametaken|'))), 'a forged token is refused');
@@ -107,6 +107,12 @@ async function waitFor(c, test, ms = 8000) {
 		const eTok = await post({ act: 'getassertion', userid: 'someplayer', challstr: e.challstr });
 		e.ws.send(`|/trn Some Player,0,${eTok}`);
 		check(!!(await waitFor(e, l => l.startsWith('|updateuser|') && /Some Player/.test(l))), 'a plain name works with its own token');
+		// The real client's request did not carry the challstr the way the socket had it (11 Dec).
+		const f = await connect();
+		const fTok = await post({ act: 'getassertion', userid: 'clientstyle', challstr: 'something else entirely' });
+		f.ws.send(`|/trn Client Style,0,${fTok}`);
+		check(!!(await waitFor(f, l => l.startsWith('|updateuser|') && /Client Style/.test(l))), "a token works whatever challstr the client sent");
+		f.ws.close();
 		for (const x of [a, b, c, d, e]) x.ws.close();
 	} catch (e) {
 		check(false, `crashed: ${e.stack}`);

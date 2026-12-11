@@ -1295,7 +1295,7 @@ function acceptNamesWithoutLoginServer(botIds) {
 				this.send(`|nametaken|${name}|That name belongs to the server's bot.`);
 				return Promise.resolve(null);
 			}
-			if (!watch.check(token, userid, connection && connection.challenge)) {
+			if (!watch.check(token, userid)) {
 				this.send(`|nametaken|${name}|Your authentication token was invalid.`);
 				return Promise.resolve(null);
 			}

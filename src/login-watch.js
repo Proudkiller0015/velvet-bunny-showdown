@@ -90,27 +90,33 @@ function onChange(fn) { listeners.push(fn); }
 /** True while names are taken without proof. */
 function isDown() { return enabled && state.down; }
 
-function sign(userid, challstr) {
-	// The client sends the challstr as it got it, `<key id>|<challenge>`; the server holds the challenge alone.
-	const challenge = String(challstr).split('|').pop();
-	return crypto.createHmac('sha256', SECRET).update(`${userid}\n${challenge}`).digest('hex');
+/*
+ * Signed for the name alone, not the connection. While the login server is down
+ * anyone can ask for a token for any name, so tying it to a challstr proved
+ * nothing - and the client's own request carried the challstr in a form that
+ * never matched the connection's, so every real login was refused (11 Dec 2026,
+ * "Auth token invalid"). What the signature still does: only this boot's relay
+ * can make one, so nobody can hand-craft a token, and a restart voids them all.
+ */
+function sign(userid) {
+	return crypto.createHmac('sha256', SECRET).update(String(userid)).digest('hex');
 }
 
 /** What the relay hands the client instead of the login server's assertion. */
 function assertionFor(userid, challstr) {
-	return `${PREFIX}${userid};${sign(userid, challstr || '')}`;
+	return `${PREFIX}${userid};${sign(userid)}`;
 }
 
 function isFallbackToken(token) {
 	return typeof token === 'string' && token.startsWith(PREFIX);
 }
 
-/** Whether a token is one of ours, for this name on this connection. */
-function check(token, userid, challstr) {
-	if (!enabled || !isFallbackToken(token) || !challstr) return false;
+/** Whether a token is one of ours, for this name. */
+function check(token, userid) {
+	if (!enabled || !isFallbackToken(token)) return false;
 	const [data, sig] = token.split(';');
 	if (!sig || data !== PREFIX + userid) return false;
-	const want = Buffer.from(sign(userid, challstr), 'hex');
+	const want = Buffer.from(sign(userid), 'hex');
 	const got = Buffer.from(sig, 'hex');
 	return got.length === want.length && crypto.timingSafeEqual(got, want);
 }
