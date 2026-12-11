@@ -85,6 +85,29 @@ function answerWithoutLoginServer(res, fields, log) {
 	return true;
 }
 
+/**
+ * The page's first question to the login server ("who is this?", `upkeep`), answered here while it is down. The
+ * client shows "Loading..." in place of "Choose name" until this is answered, so without it nobody could pick a
+ * name except by typing /nick. A name the browser remembers (Showdown's `showdown_username` cookie) is handed back
+ * with one of our assertions, so a returning player is named again as usual; otherwise the button appears.
+ */
+function answerUpkeepWithoutLoginServer(req, res, fields, log) {
+	const match = /(?:^|;\s*)showdown_username=([^;]*)/.exec(req.headers.cookie || '');
+	let name = '';
+	try {
+		name = match ? decodeURIComponent(match[1]).replace(/[|,;]+/g, '').trim().slice(0, 18) : '';
+	} catch {}
+	const userid = toId(name);
+	const answer = { loggedin: false, username: userid ? name : '' };
+	if (userid) {
+		answer.assertion = loginWatch.assertionFor(userid, fields.challstr);
+		log(`login server down: ${userid} named again from their browser, without proof`);
+	}
+	res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+	res.end(']' + JSON.stringify(answer));
+	return true;
+}
+
 /** Send one request on to Showdown and hand their answer straight back. */
 function relay(req, res, log) {
 	const chunks = [];
@@ -105,6 +128,8 @@ function relay(req, res, log) {
 		const naming = fields.act === 'getassertion';
 		// Their login server is down: hand out a name ourselves rather than an error.
 		if (naming && loginWatch.isDown() && answerWithoutLoginServer(res, fields, log)) return;
+		const upkeep = fields.act === 'upkeep';
+		if (upkeep && loginWatch.isDown() && answerUpkeepWithoutLoginServer(req, res, fields, log)) return;
 		const headers = {
 			'Content-Type': req.headers['content-type'] || 'application/x-www-form-urlencoded',
 			'Content-Length': body.length,
@@ -131,6 +156,10 @@ function relay(req, res, log) {
 				upstreamRes.resume();
 				if (answerWithoutLoginServer(res, fields, log)) return;
 			}
+			if (upkeep && code >= 500 && !res.headersSent) {
+				upstreamRes.resume();
+				if (answerUpkeepWithoutLoginServer(req, res, fields, log)) return;
+			}
 			const out = { ...upstreamRes.headers };
 			// The cookie comes back scoped to their domain, which a browser on ours
 			// would drop. Without the scope it belongs to whatever host served it,
@@ -149,6 +178,7 @@ function relay(req, res, log) {
 			log(`login server unreachable: ${e.message}`);
 			loginWatch.noteResult(false, e.message);
 			if (naming && !res.headersSent && answerWithoutLoginServer(res, fields, log)) return;
+			if (upkeep && !res.headersSent && answerUpkeepWithoutLoginServer(req, res, fields, log)) return;
 			if (!res.headersSent) res.writeHead(502, { 'Content-Type': 'text/plain' });
 			res.end('');
 		});
