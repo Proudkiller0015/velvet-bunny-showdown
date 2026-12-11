@@ -1,0 +1,12 @@
+{
+	"id": "gen3randombattle-7-tpwetw",
+	"format": "[Gen 3] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1797026822\n|gametype|singles\n|badge|p1|silver|gen3randombattle|2-2\n|badge|p2|gold|gen3randombattle|1-1\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|0p9o9i8|266|1233\n|gen|3\n|tier|[Gen 3] Random Battle\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Switch Priority Clause Mod: Faster Pokémon switch first\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797026822\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Volbeat|Volbeat, L93, M|100/100\n|switch|p2a: Metagross|Metagross, L73|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797026835\n|move|p1a: Volbeat|Seismic Toss|p2a: Metagross\n|-damage|p2a: Metagross|61/100\n|move|p2a: Metagross|Rock Slide|p1a: Volbeat\n|-supereffective|p1a: Volbeat\n|-damage|p1a: Volbeat|25/100\n|\n|-heal|p1a: Volbeat|32/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797026844\n|move|p1a: Volbeat|Signal Beam|p2a: Metagross\n|-damage|p2a: Metagross|16/100\n|-start|p2a: Metagross|confusion\n|-activate|p2a: Metagross|confusion\n|move|p2a: Metagross|Rock Slide|p1a: Volbeat\n|-supereffective|p1a: Volbeat\n|-damage|p1a: Volbeat|0 fnt\n|faint|p1a: Volbeat\n|\n|t:|1797026844\n|switch|p1a: Pikachu|Pikachu, L87, M|100/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797026854\n|move|p1a: Pikachu|Volt Tackle|p2a: Metagross\n|-damage|p2a: Metagross|0 fnt\n|-damage|p1a: Pikachu|95/100|[from] Recoil\n|faint|p2a: Metagross\n|\n|t:|1797026876\n|switch|p2a: Seviper|Seviper, L88, F|100/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797026881\n|move|p1a: Pikachu|Volt Tackle|p2a: Seviper\n|-damage|p2a: Seviper|27/100\n|-damage|p1a: Pikachu|62/100|[from] Recoil\n|move|p2a: Seviper|Earthquake|p1a: Pikachu\n|-supereffective|p1a: Pikachu\n|-damage|p1a: Pikachu|0 fnt\n|faint|p1a: Pikachu\n|\n|t:|1797026881\n|switch|p1a: Masquerain|Masquerain, L96, M|100/100\n|-ability|p1a: Masquerain|Intimidate|boost\n|-unboost|p2a: Seviper|atk|1\n|\n|-heal|p2a: Seviper|33/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797026895
+}
