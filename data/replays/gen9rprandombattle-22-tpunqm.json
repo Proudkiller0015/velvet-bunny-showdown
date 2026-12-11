@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-22-tpunqm",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1796991605\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1171\n|player|p2|Guvila|alec-anime|1519\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1796991605\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Skuntank|Skuntank, L84, F|100/100\n|switch|p2a: Decidueye|Decidueye, L88, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1796991626\n|switch|p2a: Klefki|Klefki, L84, M|100/100\n|move|p1a: Skuntank|Gunk Shot|p2a: Klefki\n|-immune|p2a: Klefki\n|\n|upkeep\n|turn|2\n|\n|t:|1796991633\n|move|p2a: Klefki|Thunder Wave|p1a: Skuntank\n|-hint|Since gen 7, Dark is immune to Prankster moves.\n|-immune|p1a: Skuntank\n|move|p1a: Skuntank|Gunk Shot|p2a: Klefki\n|-immune|p2a: Klefki\n|\n|upkeep\n|turn|3\n|\n|t:|1796991639\n|move|p2a: Klefki|Spikes|p1a: Skuntank\n|-sidestart|p1: Bunny Easy|Spikes\n|move|p1a: Skuntank|Gunk Shot|p2a: Klefki\n|-immune|p2a: Klefki\n|\n|upkeep\n|turn|4\n|\n|t:|1796991649\n|move|p1a: Skuntank|Gunk Shot|p2a: Klefki\n|-immune|p2a: Klefki\n|move|p2a: Klefki|Velvet Press|p1a: Skuntank\n|-damage|p1a: Skuntank|68/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1796991653
+}
