@@ -1273,6 +1273,52 @@ function exemptBots(botIds) {
 }
 
 /**
+ * Names without proof while Showdown's login server is down (src/login-watch.js).
+ *
+ * The relay hands the client a token signed by this process; it is accepted as
+ * an unproven name, user type '1', for that name on that connection only. Who
+ * came in that way is remembered by id until they log in properly, and the rank
+ * pass in the startup hook gives them nothing: a borrowed staff name is just a
+ * name. The bot's names are never handed out this way.
+ */
+const noLoginIds = new Set();
+function acceptNamesWithoutLoginServer(botIds) {
+	const watch = require('../../../src/login-watch');
+	const proto = Users && Users.User && Users.User.prototype;
+	if (!proto || typeof proto.validateToken !== 'function' || proto.velvetNoLogin) return;
+	proto.velvetNoLogin = true;
+	const refused = new Set([...botIds, toID(RP_BOT)]);
+	const original = proto.validateToken;
+	proto.validateToken = function (token, name, userid, connection) {
+		if (watch.isFallbackToken(token)) {
+			if (refused.has(userid)) {
+				this.send(`|nametaken|${name}|That name belongs to the server's bot.`);
+				return Promise.resolve(null);
+			}
+			if (!watch.check(token, userid, connection && connection.challenge)) {
+				this.send(`|nametaken|${name}|Your authentication token was invalid.`);
+				return Promise.resolve(null);
+			}
+			noLoginIds.add(userid);
+			return Promise.resolve('1');
+		}
+		return Promise.resolve(original.call(this, token, name, userid, connection)).then(type => {
+			// A real login (or the bot's own way in) clears an earlier borrowed name.
+			if (type) noLoginIds.delete(userid);
+			return type;
+		});
+	};
+	watch.onChange(down => {
+		const lobby = Rooms.get('lobby');
+		if (!lobby) return;
+		lobby.add(down
+			? `|html|<div class="broadcast-red"><b>Showdown's login server is down.</b> You can still pick any name and play, but names are not checked until it is back, and nobody gets a rank meanwhile.</div>`
+			: `|html|<div class="broadcast-green"><b>Showdown's login server is back.</b> Names are checked again; log in again to get your account back.</div>`).update();
+	});
+	console.log('[config] if the login server goes down, names are taken without proof (no ranks)');
+}
+
+/**
  * Keep replays here instead of asking Smogon to host them.
  *
  * A battle room uploads by calling the login server with `addreplay`. That is
@@ -2775,6 +2821,7 @@ exports.startuphook = function () {
 	fixMatchmaking(BOT_IDS);
 	summonBots(BOT_IDS);
 	exemptBots(BOT_IDS);
+	acceptNamesWithoutLoginServer(BOT_IDS);
 	botLadderPlateaus();
 	hostReplays();
 	friendsInProcess();
@@ -2840,6 +2887,15 @@ exports.startuphook = function () {
 			// exception and always come from the config - a server that can be
 			// permanently demoted out of its own ownership by one mistyped command is
 			// a server nobody can get back into.
+			// A name taken while the login server was down proves nothing: no rank.
+			if (noLoginIds.has(user.id)) {
+				if (user.tempGroup !== Users.Auth.defaultSymbol()) {
+					user.setGroup(Users.Auth.defaultSymbol());
+					try { user.updateIdentity(); user.update(); } catch (e) { /* on their way out */ }
+				}
+				lastApplied.set(user.id, user.tempGroup);
+				continue;
+			}
 			const declared = owners.includes(user.id) ? '&'
 				: admins.includes(user.id) ? '~'
 				: mods.includes(user.id) ? '@'
