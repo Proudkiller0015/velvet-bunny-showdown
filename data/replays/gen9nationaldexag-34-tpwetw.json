@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-34-tpwetw",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆quinjets\n|t:|1797080617\n|gametype|singles\n|badge|p1|silver|gen9nationaldexag|2-2\n|badge|p2|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Stockfish|bunny.png|1348\n|player|p2|quinjets|169|1324\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Toxapex, M|\n|poke|p1|Corviknight, F|\n|poke|p1|Glimmora, M|\n|poke|p1|Hatterene, F|\n|poke|p1|Arcanine-Hisui, F|\n|poke|p1|Ting-Lu|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, M|\n|poke|p2|Meowscarada, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797080622\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Glimmora|Glimmora, M|100/100\n|switch|p2a: Meowscarada|Meowscarada, M|100/100\n|turn|1\n|\n|t:|1797080631\n|move|p2a: Meowscarada|Knock Off|p1a: Glimmora\n|-start|p2a: Meowscarada|typechange|Dark|[from] ability: Protean\n|-damage|p1a: Glimmora|49/100\n|-enditem|p1a: Glimmora|Power Herb|[from] move: Knock Off|[of] p2a: Meowscarada\n|move|p1a: Glimmora|Meteor Beam||[still]\n|-prepare|p1a: Glimmora|Meteor Beam\n|-boost|p1a: Glimmora|spa|1\n|\n|upkeep\n|turn|2\n|\n|t:|1797080645\n|move|p2a: Meowscarada|Knock Off|p1a: Glimmora\n|-damage|p1a: Glimmora|9/100\n|move|p1a: Glimmora|Meteor Beam|p2a: Meowscarada|[from] lockedmove\n|-damage|p2a: Meowscarada|0 fnt\n|faint|p2a: Meowscarada\n|\n|upkeep\n|\n|t:|1797080651\n|switch|p2a: Mawile|Mawile, M|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Glimmora|atk|1\n|turn|3\n|\n|t:|1797080656\n|move|p2a: Mawile|Sucker Punch|p1a: Glimmora\n|-damage|p1a: Glimmora|0 fnt\n|faint|p1a: Glimmora\n|\n|upkeep\n|\n|t:|1797080656\n|switch|p1a: Arcanine|Arcanine-Hisui, F|100/100\n|turn|4\n|\n|t:|1797080664\n|switch|p2a: Slowking|Slowking, F|100/100\n|move|p1a: Arcanine|Flare Blitz|p2a: Slowking\n|-resisted|p2a: Slowking\n|-damage|p2a: Slowking|58/100\n|\n|upkeep\n|turn|5\n|\n|t:|1797080673\n|switch|p1a: Ting-Lu|Ting-Lu|100/100\n|-ability|p1a: Ting-Lu|Vessel of Ruin\n|move|p2a: Slowking|Thunder Wave|p1a: Ting-Lu\n|-immune|p1a: Ting-Lu\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797080678
+}
