@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-45-tpxwya",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆quinjets\n|t:|1797143789\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|silver|gen9nationaldexag|2-2\n|player|p1|Bunny Stockfish|bunny.png|1350\n|player|p2|quinjets|169|1354\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Skarmory, M|\n|poke|p1|Darkrai|\n|poke|p1|Torkoal, F|\n|poke|p1|Clefable, F|\n|poke|p1|Mimikyu, F|\n|poke|p1|Dragapult, M|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797143858\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Clefable|Clefable, F|100/100\n|switch|p2a: Miraidon|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|1\n|\n|t:|1797143864\n|-terastallize|p2a: Miraidon|Electric\n|move|p2a: Miraidon|Electro Drift|p1a: Clefable\n|-damage|p1a: Clefable|0 fnt\n|faint|p1a: Clefable\n|\n|upkeep\n|\n|t:|1797143865\n|switch|p1a: Mimikyu|Mimikyu, F|100/100\n|turn|2\n|\n|t:|1797143874\n|move|p1a: Mimikyu|Shadow Sneak|p2a: Miraidon\n|-damage|p2a: Miraidon|81/100\n|-damage|p1a: Mimikyu|91/100|[from] item: Life Orb\n|move|p2a: Miraidon|Electro Drift|p1a: Mimikyu\n|-activate|p1a: Mimikyu|ability: Disguise\n|-damage|p1a: Mimikyu|91/100\n|detailschange|p1a: Mimikyu|Mimikyu-Busted, F\n|-damage|p1a: Mimikyu|78/100|[from] pokemon: Mimikyu-Busted\n|\n|upkeep\n|turn|3\n|\n|t:|1797143884\n|move|p1a: Mimikyu|Shadow Sneak|p2a: Miraidon\n|-damage|p2a: Miraidon|61/100\n|-damage|p1a: Mimikyu|68/100|[from] item: Life Orb\n|move|p2a: Miraidon|Electro Drift|p1a: Mimikyu\n|-damage|p1a: Mimikyu|0 fnt\n|faint|p1a: Mimikyu\n|\n|upkeep\n|\n|t:|1797143884\n|switch|p1a: Darkrai|Darkrai|100/100\n|turn|4\n|\n|t:|1797143903\n|move|p1a: Darkrai|Dark Pulse|p2a: Miraidon\n|-damage|p2a: Miraidon|21/100\n|move|p2a: Miraidon|Electro Drift|p1a: Darkrai\n|-damage|p1a: Darkrai|0 fnt\n|faint|p1a: Darkrai\n|\n|upkeep\n|\n|t:|1797143903\n|switch|p1a: Dragapult|Dragapult, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797143916
+}
