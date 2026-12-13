@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-33-tpxwya",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆quinjets\n|t:|1797138642\n|gametype|singles\n|badge|p1|silver|gen9nationaldexag|2-2\n|player|p1|Bunny Stockfish|bunny.png|1389\n|player|p2|quinjets|169|1290\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Kyurem-White|\n|poke|p1|Volcanion|\n|poke|p1|Hawlucha, M|\n|poke|p1|Corviknight, M|\n|poke|p1|Ursaluna-Bloodmoon, M|\n|poke|p1|Hatterene, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797138684\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Meowscarada|Meowscarada, M|100/100\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1797138707\n|move|p2a: Meowscarada|U-turn|p1a: Kyurem\n|-start|p2a: Meowscarada|typechange|Bug|[from] ability: Protean\n|-damage|p1a: Kyurem|72/100\n|\n|t:|1797138712\n|switch|p2a: Slowking|Slowking, F|100/100|[from] U-turn\n|move|p1a: Kyurem|Freeze-Dry|p2a: Slowking\n|-supereffective|p2a: Slowking\n|-damage|p2a: Slowking|24/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797138749\n|switch|p2a: Mawile|Mawile, M|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Kyurem|atk|1\n|move|p1a: Kyurem|Freeze-Dry|p2a: Mawile\n|-resisted|p2a: Mawile\n|-damage|p2a: Mawile|45/100\n|-status|p2a: Mawile|frz\n|\n|upkeep\n|turn|3\n|\n|t:|1797138817\n|detailschange|p2a: Mawile|Mawile-Mega, M\n|-mega|p2a: Mawile|Mawile|Mawilite\n|move|p1a: Kyurem|Freeze-Dry|p2a: Mawile\n|-resisted|p2a: Mawile\n|-damage|p2a: Mawile|5/100 frz\n|cant|p2a: Mawile|frz\n|\n|upkeep\n|turn|4\n|\n|t:|1797138824\n|cant|p2a: Mawile|frz\n|move|p1a: Kyurem|Freeze-Dry|p2a: Mawile\n|-resisted|p2a: Mawile\n|-damage|p2a: Mawile|0 fnt\n|faint|p2a: Mawile\n|detailschange|p2: Mawile|Mawile, M|[silent]\n|\n|upkeep\n|\n|t:|1797138831\n|switch|p2a: Miraidon|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|5\n|\n|t:|1797138835\n|switch|p1a: Hatterene|Hatterene, F|100/100\n|move|p2a: Miraidon|Draco Meteor|p1a: Hatterene\n|-immune|p1a: Hatterene\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797138835
+}
