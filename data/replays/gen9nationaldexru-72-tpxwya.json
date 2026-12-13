@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexru-72-tpxwya",
+	"format": "[Gen 9] National Dex RU",
+	"players": [
+		"Bunny Stockfish",
+		"caradopikachu"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆caradopikachu\n|t:|1797179095\n|gametype|singles\n|badge|p1|gold|gen9nationaldexru|1-1\n|badge|p2|silver|gen9nationaldexru|2-2\n|player|p1|Bunny Stockfish|bunny.png|1340\n|player|p2|caradopikachu|170|1000\n|gen|9\n|tier|[Gen 9] National Dex RU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|clearpoke\n|poke|p1|Tinkaton, F|\n|poke|p1|Iron Jugulis|\n|poke|p1|Lycanroc-Dusk, F|\n|poke|p1|Rotom-Heat|\n|poke|p1|Zarude|\n|poke|p1|Azelf|\n|poke|p2|Gligar, M|\n|poke|p2|Gastrodon, M|\n|poke|p2|Tinkaton, F|\n|poke|p2|Lokix, M|\n|poke|p2|Gardevoir, F|\n|poke|p2|Mimikyu, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797179126\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Jugulis|Iron Jugulis|100/100\n|switch|p2a: Gligar|Gligar, M|100/100\n|turn|1\n|\n|t:|1797179138\n|move|p1a: Iron Jugulis|Dark Pulse|p2a: Gligar\n|-damage|p2a: Gligar|46/100\n|move|p2a: Gligar|U-turn|p1a: Iron Jugulis\n|-damage|p1a: Iron Jugulis|87/100\n|\n|t:|1797179148\n|switch|p2a: Mimikyu|Mimikyu, M|100/100|[from] U-turn\n|\n|upkeep\n|turn|2\n|\n|t:|1797179152\n|-end|p1a: Iron Jugulis|Quark Drive|[silent]\n|switch|p1a: Tinkaton|Tinkaton, F|100/100\n|-item|p1a: Tinkaton|Air Balloon\n|move|p2a: Mimikyu|Swords Dance|p2a: Mimikyu\n|-boost|p2a: Mimikyu|atk|2\n|\n|upkeep\n|turn|3\n|\n|t:|1797179166\n|switch|p2a: Gligar|Gligar, M|46/100\n|move|p1a: Tinkaton|Gigaton Hammer|p2a: Gligar\n|-damage|p2a: Gligar|22/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797179172\n|move|p1a: Tinkaton|Play Rough|p2a: Gligar\n|-damage|p2a: Gligar|9/100\n|move|p2a: Gligar|Roost|p2a: Gligar\n|-heal|p2a: Gligar|59/100\n|-singleturn|p2a: Gligar|move: Roost\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797179178
+}
