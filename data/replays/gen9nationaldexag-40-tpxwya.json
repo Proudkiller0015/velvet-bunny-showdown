@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-40-tpxwya",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆quinjets\n|t:|1797141434\n|gametype|singles\n|badge|p1|silver|gen9nationaldexag|2-2\n|badge|p2|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Stockfish|bunny.png|1349\n|player|p2|quinjets|169|1339\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Necrozma-Dusk-Mane|\n|poke|p1|Ho-Oh|\n|poke|p1|Pecharunt|\n|poke|p1|Roaring Moon|\n|poke|p1|Blissey, F|\n|poke|p1|Quagsire, M|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Slowking, M|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797141438\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ho-Oh|Ho-Oh|100/100\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|turn|1\n|\n|t:|1797141453\n|-terastallize|p1a: Ho-Oh|Fire\n|move|p2a: Meowscarada|U-turn|p1a: Ho-Oh\n|-start|p2a: Meowscarada|typechange|Bug|[from] ability: Protean\n|-resisted|p1a: Ho-Oh\n|-damage|p1a: Ho-Oh|85/100\n|\n|t:|1797141465\n|switch|p2a: Iron Bundle|Iron Bundle|100/100|[from] U-turn\n|-item|p2a: Iron Bundle|Air Balloon\n|move|p1a: Ho-Oh|Sacred Fire|p2a: Iron Bundle\n|-damage|p2a: Iron Bundle|34/100\n|-enditem|p2a: Iron Bundle|Air Balloon\n|\n|upkeep\n|turn|2\n|\n|t:|1797141474\n|move|p2a: Iron Bundle|Hydro Pump|p1a: Ho-Oh\n|-supereffective|p1a: Ho-Oh\n|-damage|p1a: Ho-Oh|33/100\n|move|p1a: Ho-Oh|Sacred Fire|p2a: Iron Bundle\n|-damage|p2a: Iron Bundle|0 fnt\n|faint|p2a: Iron Bundle\n|-end|p2a: Iron Bundle|Quark Drive|[silent]\n|\n|upkeep\n|\n|t:|1797141495\n|switch|p2a: Miraidon|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|3\n|\n|t:|1797141504\n|switch|p1a: Blissey|Blissey, F|100/100\n|move|p2a: Miraidon|Draco Meteor|p1a: Blissey\n|-damage|p1a: Blissey|76/100\n|-unboost|p2a: Miraidon|spa|2\n|\n|-heal|p1a: Blissey|82/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797141512\n|switch|p2a: Mawile|Mawile, F|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Blissey|atk|1\n|move|p1a: Blissey|Toxic|p2a: Mawile\n|-immune|p2a: Mawile\n|\n|-heal|p1a: Blissey|88/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797141516
+}
