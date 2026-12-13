@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-57-tpxwya",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆quinjets\n|t:|1797157975\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|quinjets|169|1415\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Cresselia, F|\n|poke|p1|Corviknight, M|\n|poke|p1|Ting-Lu|\n|poke|p1|Kyurem-White|\n|poke|p1|Kingambit, F|\n|poke|p1|Toxapex, M|\n|poke|p2|Dragapult, F|\n|poke|p2|Lucario, F|\n|poke|p2|Ting-Lu|\n|poke|p2|Corviknight, M|\n|poke|p2|Rotom-Wash|\n|poke|p2|Meowscarada, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797157986\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1797158008\n|-terastallize|p1a: Kyurem|Ice\n|move|p2a: Meowscarada|U-turn|p1a: Kyurem\n|-start|p2a: Meowscarada|typechange|Bug|[from] ability: Protean\n|-damage|p1a: Kyurem|69/100\n|\n|t:|1797158047\n|switch|p2a: Lucario|Lucario, F|100/100|[from] U-turn\n|move|p1a: Kyurem|Ice Beam|p2a: Lucario\n|-resisted|p2a: Lucario\n|-damage|p2a: Lucario|15/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797158058\n|detailschange|p2a: Lucario|Lucario-Mega, F\n|-mega|p2a: Lucario|Lucario|Lucarionite\n|move|p2a: Lucario|Aura Sphere|p1a: Kyurem\n|-supereffective|p1a: Kyurem\n|-damage|p1a: Kyurem|0 fnt\n|faint|p1a: Kyurem\n|\n|upkeep\n|\n|t:|1797158058\n|switch|p1a: Corviknight|Corviknight, M|100/100\n|-ability|p1a: Corviknight|Unnerve\n|turn|3\n|\n|t:|1797158175\n|switch|p2a: Rotom|Rotom-Wash|100/100\n|move|p1a: Corviknight|Body Press|p2a: Rotom\n|-damage|p2a: Rotom|85/100\n|\n|-heal|p2a: Rotom|91/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797158184\n|switch|p2a: Ting-Lu|Ting-Lu|100/100\n|-ability|p2a: Ting-Lu|Vessel of Ruin\n|switch|p1a: Cresselia|Cresselia, F|100/100\n|\n|upkeep\n|turn|5\n|\n|t:|1797158195\n|switch|p1a: Ting-Lu|Ting-Lu|100/100\n|-ability|p1a: Ting-Lu|Vessel of Ruin\n|move|p2a: Ting-Lu|Stealth Rock|p1a: Ting-Lu\n|-sidestart|p1: Bunny Stockfish|move: Stealth Rock\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797158196
+}
