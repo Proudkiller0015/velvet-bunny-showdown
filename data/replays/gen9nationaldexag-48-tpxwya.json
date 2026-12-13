@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-48-tpxwya",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆quinjets\n|t:|1797149533\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|quinjets|169|1408\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Comfey, F|\n|poke|p1|Talonflame, M|\n|poke|p1|Ditto|\n|poke|p1|Tyranitar, F|\n|poke|p1|Cresselia, F|\n|poke|p1|Corviknight, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Slowking, M|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797149544\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Corviknight|Corviknight, F|100/100\n|switch|p2a: Miraidon|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|1\n|\n|t:|1797149553\n|switch|p1a: Tyranitar|Tyranitar, F|100/100\n|-ability|p1a: Tyranitar|Unnerve\n|-terastallize|p2a: Miraidon|Electric\n|move|p2a: Miraidon|Electro Drift|p1a: Tyranitar\n|-damage|p1a: Tyranitar|1/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797149578\n|move|p2a: Miraidon|Volt Switch|p1a: Tyranitar\n|-damage|p1a: Tyranitar|0 fnt\n|faint|p1a: Tyranitar\n|\n|t:|1797149586\n|switch|p2a: Mawile|Mawile, F|100/100|[from] Volt Switch\n|\n|upkeep\n|\n|t:|1797149586\n|switch|p1a: Talonflame|Talonflame, M|100/100\n|turn|3\n|\n|t:|1797149600\n|switch|p2a: Slowking|Slowking, M|100/100\n|move|p1a: Talonflame|Flamethrower|p2a: Slowking\n|-resisted|p2a: Slowking\n|-damage|p2a: Slowking|93/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797149610\n|switch|p1a: Corviknight|Corviknight, F|100/100\n|move|p2a: Slowking|Future Sight|p1a: Corviknight\n|-start|p2a: Slowking|move: Future Sight\n|\n|upkeep\n|turn|5\n|\n|t:|1797149615\n|move|p1a: Corviknight|Brave Bird|p2a: Slowking\n|-damage|p2a: Slowking|56/100\n|-damage|p1a: Corviknight|88/100|[from] Recoil\n|-prepare|p2a: Slowking|Chilly Reception|[premajor]\n|move|p2a: Slowking|Chilly Reception|p2a: Slowking\n|-weather|Snowscape\n",
+	"inputlog": null,
+	"uploadtime": 1797149616
+}
