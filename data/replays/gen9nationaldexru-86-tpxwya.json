@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexru-86-tpxwya",
+	"format": "[Gen 9] National Dex RU",
+	"players": [
+		"Bunny Stockfish",
+		"caradopikachu"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆caradopikachu\n|t:|1797199502\n|gametype|singles\n|badge|p1|gold|gen9nationaldexru|1-1\n|badge|p2|silver|gen9nationaldexru|2-2\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|caradopikachu|101|1079\n|gen|9\n|tier|[Gen 9] National Dex RU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|clearpoke\n|poke|p1|Rotom-Heat|\n|poke|p1|Slither Wing|\n|poke|p1|Gligar, F|\n|poke|p1|Slowking, M|\n|poke|p1|Mandibuzz, F|\n|poke|p1|Scream Tail|\n|poke|p2|Gligar, F|\n|poke|p2|Gastrodon, M|\n|poke|p2|Tinkaton, F|\n|poke|p2|Lokix, M|\n|poke|p2|Gardevoir, M|\n|poke|p2|Mimikyu, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797199514\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Slither Wing|Slither Wing|100/100\n|switch|p2a: Tinkaton|Tinkaton, F|100/100\n|-ability|p2a: Tinkaton|Mold Breaker\n|turn|1\n|\n|t:|1797199522\n|-end|p1a: Slither Wing|Protosynthesis|[silent]\n|switch|p1a: Rotom|Rotom-Heat|100/100\n|switch|p2a: Gligar|Gligar, F|100/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797199531\n|move|p1a: Rotom|Overheat|p2a: Gligar\n|-damage|p2a: Gligar|48/100\n|-unboost|p1a: Rotom|spa|2\n|move|p2a: Gligar|Earthquake|p1a: Rotom\n|-immune|p1a: Rotom|[from] ability: Levitate\n|\n|upkeep\n|turn|3\n|\n|t:|1797199543\n|switch|p2a: Gastrodon|Gastrodon, M|100/100\n|move|p1a: Rotom|Overheat|p2a: Gastrodon\n|-resisted|p2a: Gastrodon\n|-crit|p2a: Gastrodon\n|-damage|p2a: Gastrodon|72/100\n|-unboost|p1a: Rotom|spa|2\n|\n|-heal|p2a: Gastrodon|78/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797199554\n|switch|p1a: Slither Wing|Slither Wing|100/100\n|move|p2a: Gastrodon|Muddy Water|p1a: Slither Wing|[miss]\n|-miss|p2a: Gastrodon|p1a: Slither Wing\n|\n|-heal|p2a: Gastrodon|84/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797199559
+}
