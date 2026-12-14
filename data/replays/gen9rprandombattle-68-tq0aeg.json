@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-68-tq0aeg",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797271820\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1273\n|player|p2|Guvila|alec-anime|1436\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797271820\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Palossand|Palossand, L89, M|100/100\n|switch|p2a: Stantler|Stantler, L92, F|100/100\n|-ability|p2a: Stantler|Intimidate|boost\n|-unboost|p1a: Palossand|atk|1\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797271859\n|switch|p2a: Scovillain|Scovillain, L91, F|100/100\n|move|p1a: Palossand|Shore Up|p1a: Palossand\n|-fail|p1a: Palossand|heal\n|\n|upkeep\n|turn|2\n|\n|t:|1797271866\n|-terastallize|p1a: Palossand|Poison\n|move|p2a: Scovillain|Energy Ball|p1a: Palossand\n|-resisted|p1a: Palossand\n|-damage|p1a: Palossand|79/100\n|-unboost|p1a: Palossand|spd|1\n|move|p1a: Palossand|Earth Power|p2a: Scovillain\n|-damage|p2a: Scovillain|55/100\n|\n|-heal|p1a: Palossand|85/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797271877\n|switch|p2a: Golem|Golem, L87, M|100/100\n|move|p1a: Palossand|Earth Power|p2a: Golem\n|-supereffective|p2a: Golem\n|-damage|p2a: Golem|13/100\n|-enditem|p2a: Golem|Weakness Policy\n|-boost|p2a: Golem|atk|2|[from] item: Weakness Policy\n|-boost|p2a: Golem|spa|2|[from] item: Weakness Policy\n|\n|-heal|p1a: Palossand|91/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797271892\n|move|p2a: Golem|Earthquake|p1a: Palossand\n|-supereffective|p1a: Palossand\n|-damage|p1a: Palossand|0 fnt\n|faint|p1a: Palossand\n|\n|upkeep\n|\n|t:|1797271893\n|switch|p1a: Greninja|Greninja, L80, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797271903
+}
