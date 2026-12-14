@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-33-tq0aeg",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797234016\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|Quinjets|265|1430\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Dragapult, M|\n|poke|p1|Skarmory, M|\n|poke|p1|Landorus-Therian, M|\n|poke|p1|Ditto|\n|poke|p1|Hatterene, F|\n|poke|p1|Clefable, F|\n|poke|p2|Dragapult, F|\n|poke|p2|Lucario, M|\n|poke|p2|Ting-Lu|\n|poke|p2|Corviknight, M|\n|poke|p2|Rotom-Wash|\n|poke|p2|Meowscarada, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797234029\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Clefable|Clefable, F|100/100\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|turn|1\n|\n|t:|1797234044\n|move|p2a: Meowscarada|Flower Trick|p1a: Clefable\n|-start|p2a: Meowscarada|typechange|Grass|[from] ability: Protean\n|-crit|p1a: Clefable\n|-damage|p1a: Clefable|60/100\n|move|p1a: Clefable|Moonblast|p2a: Meowscarada\n|-damage|p2a: Meowscarada|48/100\n|\n|-heal|p1a: Clefable|66/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797234061\n|switch|p2a: Lucario|Lucario, M|100/100\n|move|p1a: Clefable|Moonblast|p2a: Lucario\n|-damage|p2a: Lucario|51/100\n|\n|-heal|p1a: Clefable|72/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797234071\n|switch|p1a: Landorus|Landorus-Therian, M|100/100\n|-ability|p1a: Landorus|Intimidate|boost\n|-fail|p2a: Lucario|unboost|Attack|[from] ability: Inner Focus|[of] p2a: Lucario\n|detailschange|p2a: Lucario|Lucario-Mega, M\n|-mega|p2a: Lucario|Lucario|Lucarionite\n|move|p2a: Lucario|Nasty Plot|p2a: Lucario\n|-boost|p2a: Lucario|spa|2\n|\n|upkeep\n|turn|4\n|\n|t:|1797234089\n|move|p2a: Lucario|Flash Cannon|p1a: Landorus\n|-damage|p1a: Landorus|0 fnt\n|faint|p1a: Landorus\n|\n|upkeep\n|\n|t:|1797234090\n|switch|p1a: Dragapult|Dragapult, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797234100
+}
