@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-34-tq0aeg",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797234229\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1352\n|player|p2|Quinjets|265|1405\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Skeledirge, M|\n|poke|p1|Hatterene, F|\n|poke|p1|Cresselia, F|\n|poke|p1|Ditto|\n|poke|p1|Iron Moth|\n|poke|p1|Toxapex, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Slowking, M|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797234312\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Hatterene|Hatterene, F|100/100\n|switch|p2a: Meowscarada|Meowscarada, M|100/100\n|turn|1\n|\n|t:|1797234321\n|switch|p1a: Toxapex|Toxapex, F|100/100\n|move|p2a: Meowscarada|Knock Off|p1a: Toxapex\n|-start|p2a: Meowscarada|typechange|Dark|[from] ability: Protean\n|-damage|p1a: Toxapex|75/100\n|-enditem|p1a: Toxapex|Heavy-Duty Boots|[from] move: Knock Off|[of] p2a: Meowscarada\n|\n|upkeep\n|turn|2\n|\n|t:|1797234332\n|switch|p2a: Slowking|Slowking, M|100/100\n|move|p1a: Toxapex|Recover|p1a: Toxapex\n|-heal|p1a: Toxapex|100/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797234339\n|switch|p1a: Hatterene|Hatterene, F|100/100\n|move|p2a: Slowking|Future Sight|p1a: Hatterene\n|-start|p2a: Slowking|move: Future Sight\n|\n|upkeep\n|turn|4\n|\n|t:|1797234344\n|move|p1a: Hatterene|Shadow Ball|p2a: Slowking\n|-supereffective|p2a: Slowking\n|-damage|p2a: Slowking|68/100\n|move|p2a: Slowking|Thunder Wave|p1a: Hatterene\n|move|p1a: Hatterene|Thunder Wave|p2a: Slowking|[from] ability: Magic Bounce\n|-status|p2a: Slowking|par\n|\n|upkeep\n|turn|5\n|\n|t:|1797234355\n|move|p1a: Hatterene|Shadow Ball|p2a: Slowking\n|-supereffective|p2a: Slowking\n|-damage|p2a: Slowking|33/100 par\n|-prepare|p2a: Slowking|Chilly Reception|[premajor]\n|move|p2a: Slowking|Chilly Reception|p2a: Slowking\n|-weather|Snowscape\n",
+	"inputlog": null,
+	"uploadtime": 1797234360
+}
