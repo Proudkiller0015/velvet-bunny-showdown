@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-47-tq0aeg",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797248870\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1205\n|player|p2|Guvila|alec-anime|1502\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797248870\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Zebstrika|Zebstrika, L87, M|100/100\n|switch|p2a: Tropius|Tropius, L91, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797248879\n|move|p1a: Zebstrika|Voltaic Lance|p2a: Tropius\n|-damage|p2a: Tropius|58/100\n|-damage|p1a: Zebstrika|91/100|[from] item: Life Orb\n|move|p2a: Tropius|Earthquake|p1a: Zebstrika\n|-supereffective|p1a: Zebstrika\n|-damage|p1a: Zebstrika|37/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797248886\n|move|p1a: Zebstrika|Voltaic Lance|p2a: Tropius\n|-damage|p2a: Tropius|12/100\n|-enditem|p2a: Tropius|Sitrus Berry|[eat]\n|-heal|p2a: Tropius|37/100|[from] item: Sitrus Berry\n|-damage|p1a: Zebstrika|27/100|[from] item: Life Orb\n|move|p2a: Tropius|Earthquake|p1a: Zebstrika\n|-supereffective|p1a: Zebstrika\n|-damage|p1a: Zebstrika|0 fnt\n|faint|p1a: Zebstrika\n|\n|-item|p2a: Tropius|Sitrus Berry|[from] ability: Harvest\n|upkeep\n|-enditem|p2a: Tropius|Sitrus Berry|[eat]\n|-heal|p2a: Tropius|62/100|[from] item: Sitrus Berry\n|\n|t:|1797248886\n|switch|p1a: Cramorant|Cramorant, L86, M|100/100\n|turn|3\n|\n|t:|1797248904\n|move|p1a: Cramorant|Brave Bird|p2a: Tropius\n|-supereffective|p2a: Tropius\n|-damage|p2a: Tropius|0 fnt\n|faint|p2a: Tropius\n|-damage|p1a: Cramorant|75/100|[from] Recoil\n|\n|upkeep\n|\n|t:|1797248913\n|switch|p2a: Zekrom|Zekrom, L71|100/100\n|-ability|p2a: Zekrom|Teravolt\n|turn|4\n|\n|t:|1797248919\n|move|p1a: Cramorant|Brave Bird|p2a: Zekrom\n|-resisted|p2a: Zekrom\n|-crit|p2a: Zekrom\n|-damage|p2a: Zekrom|66/100\n|-damage|p1a: Cramorant|63/100|[from] Recoil\n|move|p2a: Zekrom|Dragon Dance|p2a: Zekrom\n|-boost|p2a: Zekrom|atk|1\n|-boost|p2a: Zekrom|spe|1\n|\n|-heal|p2a: Zekrom|72/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797248922
+}
