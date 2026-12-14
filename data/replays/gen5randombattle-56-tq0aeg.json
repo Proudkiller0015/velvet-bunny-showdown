@@ -1,0 +1,12 @@
+{
+	"id": "gen5randombattle-56-tq0aeg",
+	"format": "[Gen 5] Random Battle",
+	"players": [
+		"Bunny Easy",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆0p9o9i8\n|t:|1797260056\n|gametype|singles\n|badge|p2|silver|gen5randombattle|2-2\n|player|p1|Bunny Easy|bunny.png|1000\n|player|p2|0p9o9i8|265|1069\n|gen|5\n|tier|[Gen 5] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797260056\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Politoed|Politoed, L85, F|100/100\n|switch|p2a: Magmortar|Magmortar, L83, M|100/100\n|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797260101\n|switch|p2a: Gastrodon|Gastrodon-East, L85, M|100/100\n|move|p1a: Politoed|Scald|p2a: Gastrodon\n|-ability|p2a: Gastrodon|Storm Drain|boost\n|-boost|p2a: Gastrodon|spa|1\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1797260119\n|move|p1a: Politoed|Scald|p2a: Gastrodon\n|-ability|p2a: Gastrodon|Storm Drain|boost\n|-boost|p2a: Gastrodon|spa|1\n|move|p2a: Gastrodon|Earthquake|p1a: Politoed\n|-crit|p1a: Politoed\n|-damage|p1a: Politoed|29/100\n|\n|-weather|RainDance|[upkeep]\n|-heal|p1a: Politoed|35/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797260127\n|move|p1a: Politoed|Ice Beam|p2a: Gastrodon\n|-damage|p2a: Gastrodon|78/100\n|-status|p2a: Gastrodon|frz\n|-curestatus|p2a: Gastrodon|frz|[from] move: Scald\n|move|p2a: Gastrodon|Scald|p1a: Politoed\n|-resisted|p1a: Politoed\n|-damage|p1a: Politoed|0 fnt\n|faint|p1a: Politoed\n|\n|-weather|RainDance|[upkeep]\n|-heal|p2a: Gastrodon|84/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1797260127\n|switch|p1a: Slaking|Slaking, L82, M|100/100\n|turn|4\n|\n|t:|1797260140\n|move|p1a: Slaking|Giga Impact|p2a: Gastrodon\n|-crit|p2a: Gastrodon\n|-damage|p2a: Gastrodon|0 fnt\n|-mustrecharge|p1a: Slaking\n|faint|p2a: Gastrodon\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|\n|t:|1797260155\n|switch|p2a: Blaziken|Blaziken, L75, M|100/100\n|turn|5\n|\n|t:|1797260159\n|cant|p1a: Slaking|recharge\n|move|p2a: Blaziken|High Jump Kick|p1a: Slaking\n|-supereffective|p1a: Slaking\n|-damage|p1a: Slaking|9/100\n|-damage|p2a: Blaziken|91/100|[from] item: Life Orb\n|\n|-weather|RainDance|[upkeep]\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797260162
+}
