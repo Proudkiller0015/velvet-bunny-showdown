@@ -1,0 +1,12 @@
+{
+	"id": "gen9babyrandombattle-65-tq0aeg",
+	"format": "[Gen 9] Baby Random Battle",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1797270724\n|gametype|singles\n|player|p1|GospelBillie|2|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Baby Random Battle\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797270724\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Poochyena|Poochyena, L8, F|100/100\n|switch|p2a: Rockruff|Rockruff, L7, M|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1797270747\n|move|p2a: Rockruff|Swords Dance|p2a: Rockruff\n|-boost|p2a: Rockruff|atk|2\n|move|p1a: Poochyena|Crunch|p2a: Rockruff\n|-damage|p2a: Rockruff|62/100\n|-unboost|p2a: Rockruff|def|1\n|\n|upkeep\n|turn|2\n|\n|t:|1797270752\n|move|p1a: Poochyena|Sucker Punch|p2a: Rockruff\n|-damage|p2a: Rockruff|4/100\n|move|p2a: Rockruff|Play Rough|p1a: Poochyena|[miss]\n|-miss|p2a: Rockruff|p1a: Poochyena\n|\n|upkeep\n|turn|3\n|\n|t:|1797270755\n|switch|p2a: Noibat|Noibat, L8, M|100/100\n|move|p1a: Poochyena|Sucker Punch||[still]\n|-fail|p1a: Poochyena\n|\n|upkeep\n|turn|4\n|\n|t:|1797270758\n|move|p2a: Noibat|Draco Meteor|p1a: Poochyena\n|-damage|p1a: Poochyena|41/100\n|-unboost|p2a: Noibat|spa|2\n|move|p1a: Poochyena|Play Rough|p2a: Noibat\n|-supereffective|p2a: Noibat\n|-damage|p2a: Noibat|50/100\n|\n|upkeep\n|turn|5\n|\n|t:|1797270760\n|switch|p2a: Arrokuda|Arrokuda, L7, M|100/100\n|move|p1a: Poochyena|Sucker Punch||[still]\n|-fail|p1a: Poochyena\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797270763
+}
