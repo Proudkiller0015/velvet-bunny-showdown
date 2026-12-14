@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-43-tq0aeg",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797247785\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1227\n|player|p2|Guvila|alec-anime|1473\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797247786\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Basculegion|Basculegion, L80, M|100/100\n|switch|p2a: Grumpig|Grumpig, L92, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797247812\n|move|p2a: Grumpig|Shadow Ball|p1a: Basculegion\n|-supereffective|p1a: Basculegion\n|-damage|p1a: Basculegion|70/100\n|move|p1a: Basculegion|Wave Crash|p2a: Grumpig\n|-damage|p2a: Grumpig|30/100\n|-damage|p1a: Basculegion|48/100|[from] Recoil\n|\n|-heal|p2a: Grumpig|37/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797247823\n|-terastallize|p1a: Basculegion|Water\n|move|p2a: Grumpig|Shadow Ball|p1a: Basculegion\n|-damage|p1a: Basculegion|31/100\n|move|p1a: Basculegion|Wave Crash|p2a: Grumpig\n|-damage|p2a: Grumpig|0 fnt\n|faint|p2a: Grumpig\n|-damage|p1a: Basculegion|21/100|[from] Recoil\n|\n|upkeep\n|\n|t:|1797247834\n|switch|p2a: Exeggutor|Exeggutor-Alola, L89, F|100/100\n|-item|p1a: Basculegion|Assault Vest|[from] ability: Frisk|[of] p2a: Exeggutor\n|turn|3\n|\n|t:|1797247840\n|move|p1a: Basculegion|Flip Turn|p2a: Exeggutor\n|-resisted|p2a: Exeggutor\n|-damage|p2a: Exeggutor|92/100\n|\n|t:|1797247840\n|switch|p1a: Eiscue|Eiscue, L88, M|100/100|[from] Flip Turn\n|move|p2a: Exeggutor|Solar Nectar|p1a: Eiscue\n|-damage|p1a: Eiscue|39/100\n|-heal|p2a: Exeggutor|100/100|[from] drain|[of] p1a: Eiscue\n|-enditem|p1a: Eiscue|Sitrus Berry|[eat]\n|-heal|p1a: Eiscue|64/100|[from] item: Sitrus Berry\n|\n|upkeep\n|turn|4\n|\n|t:|1797247860\n|switch|p2a: Keldeo|Keldeo-Resolute, L79|100/100\n|move|p1a: Eiscue|Rime Cleaver|p2a: Keldeo\n|-resisted|p2a: Keldeo\n|-damage|p2a: Keldeo|81/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797247861
+}
