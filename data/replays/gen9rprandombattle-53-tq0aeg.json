@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-53-tq0aeg",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797250268\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1218\n|player|p2|Guvila|alec-anime|1504\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797250268\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Hariyama|Hariyama, L87, F|392/392\n|switch|p2a: Altaria|Altaria, L89, M|278/278\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|l|☆Guvila\n|player|p2|\n|inactive|Guvila has 2 minutes to come back and make a move, or they forfeit.\n|-message|Guvila lost due to inactivity.\n|\n|win|Bunny Easy\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,04dd6eca7ebe97f4344664d0d78214a7\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Easy\",\"avatar\":\"bunny.png\",\"rating\":1218,\"seed\":\"sodium,2cd4503fac407b944f93e9a1f6d017e6\"}\n>player p2 {\"name\":\"Guvila\",\"avatar\":\"alec-anime\",\"rating\":1504,\"seed\":\"sodium,3983b4432077b1428e46cb4b08ad4620\"}\n>chat ☆Bunny Easy|Good luck! Playing on **easy**.\n>forcelose p2",
+	"uploadtime": 1797250589
+}
