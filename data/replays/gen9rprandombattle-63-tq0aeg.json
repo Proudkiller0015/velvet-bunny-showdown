@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-63-tq0aeg",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797268501\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1256\n|player|p2|Guvila|alec-anime|1458\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797268501\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Breloom|Breloom, L83, F|100/100\n|switch|p2a: Talonflame|Talonflame, L83, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797268550\n|move|p2a: Talonflame|Swords Dance|p2a: Talonflame\n|-boost|p2a: Talonflame|atk|2\n|move|p1a: Breloom|Solar Nectar|p2a: Talonflame\n|-resisted|p2a: Talonflame\n|-damage|p2a: Talonflame|93/100\n|-damage|p1a: Breloom|91/100|[from] item: Life Orb\n|\n|upkeep\n|turn|2\n|\n|t:|1797268558\n|move|p2a: Talonflame|Swords Dance|p2a: Talonflame\n|-boost|p2a: Talonflame|atk|2\n|move|p1a: Breloom|Solar Nectar|p2a: Talonflame\n|-resisted|p2a: Talonflame\n|-damage|p2a: Talonflame|83/100\n|-heal|p1a: Breloom|93/100|[from] drain|[of] p2a: Talonflame\n|-damage|p1a: Breloom|83/100|[from] item: Life Orb\n|\n|upkeep\n|turn|3\n|\n|t:|1797268566\n|move|p2a: Talonflame|Swords Dance|p2a: Talonflame\n|-boost|p2a: Talonflame|atk|2\n|move|p1a: Breloom|Solar Nectar|p2a: Talonflame\n|-resisted|p2a: Talonflame\n|-damage|p2a: Talonflame|75/100\n|-heal|p1a: Breloom|86/100|[from] drain|[of] p2a: Talonflame\n|-damage|p1a: Breloom|76/100|[from] item: Life Orb\n|\n|upkeep\n|turn|4\n|\n|t:|1797268581\n|-terastallize|p1a: Breloom|Fighting\n|move|p1a: Breloom|Mach Punch|p2a: Talonflame\n|-resisted|p2a: Talonflame\n|-damage|p2a: Talonflame|47/100\n|-status|p1a: Breloom|brn|[from] ability: Flame Body|[of] p2a: Talonflame\n|-damage|p1a: Breloom|66/100 brn|[from] item: Life Orb\n|move|p2a: Talonflame|Sky Attack||[still]\n|-prepare|p2a: Talonflame|Sky Attack\n|\n|-damage|p1a: Breloom|60/100 brn|[from] brn\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797268583
+}
