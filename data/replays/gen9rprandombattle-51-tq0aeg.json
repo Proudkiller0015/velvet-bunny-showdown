@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-51-tq0aeg",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797249844\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1230\n|player|p2|Guvila|alec-anime|1490\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797249844\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Revavroom|Revavroom, L79, M|100/100\n|switch|p2a: Kricketune|Kricketune, L99, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797249868\n|move|p1a: Revavroom|Shift Gear|p1a: Revavroom\n|-boost|p1a: Revavroom|spe|2\n|-boost|p1a: Revavroom|atk|1\n|move|p2a: Kricketune|Sticky Web|p1a: Revavroom\n|-sidestart|p1: Bunny Easy|move: Sticky Web\n|\n|upkeep\n|turn|2\n|\n|t:|1797249873\n|move|p1a: Revavroom|Gunk Shot|p2a: Kricketune|[miss]\n|-miss|p1a: Revavroom|p2a: Kricketune\n|move|p2a: Kricketune|Taunt|p1a: Revavroom\n|-start|p1a: Revavroom|move: Taunt\n|\n|upkeep\n|turn|3\n|\n|t:|1797249879\n|move|p1a: Revavroom|Gunk Shot|p2a: Kricketune\n|-enditem|p2a: Kricketune|Focus Sash\n|-damage|p2a: Kricketune|1/100\n|-damage|p1a: Revavroom|91/100|[from] item: Life Orb\n|move|p2a: Kricketune|Knock Off|p1a: Revavroom\n|-damage|p1a: Revavroom|58/100\n|-enditem|p1a: Revavroom|Life Orb|[from] move: Knock Off|[of] p2a: Kricketune\n|\n|upkeep\n|turn|4\n|\n|t:|1797249906\n|move|p1a: Revavroom|Gunk Shot|p2a: Kricketune\n|-damage|p2a: Kricketune|0 fnt\n|faint|p2a: Kricketune\n|\n|upkeep\n|\n|t:|1797249911\n|switch|p2a: Rillaboom|Rillaboom, L79, F|100/100\n|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom\n|turn|5\n|\n|t:|1797249916\n|move|p1a: Revavroom|Gunk Shot|p2a: Rillaboom\n|-supereffective|p2a: Rillaboom\n|-damage|p2a: Rillaboom|0 fnt\n|faint|p2a: Rillaboom\n|\n|-heal|p1a: Revavroom|64/100|[from] Grassy Terrain\n|-end|p1a: Revavroom|move: Taunt\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1797249922
+}
