@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-61-tq0aeg",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797267885\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1238\n|player|p2|Guvila|alec-anime|1479\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797267885\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Latias|Latias, L79, F|100/100\n|switch|p2a: Maushold|Maushold-Four, L76|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797267894\n|move|p1a: Latias|Draco Meteor|p2a: Maushold\n|-damage|p2a: Maushold|21/100\n|-unboost|p1a: Latias|spa|2\n|move|p2a: Maushold|Tidy Up|p2a: Maushold\n|-boost|p2a: Maushold|atk|1\n|-boost|p2a: Maushold|spe|1\n|\n|upkeep\n|turn|2\n|\n|t:|1797267903\n|move|p2a: Maushold|Population Bomb|p1a: Latias\n|-damage|p1a: Latias|86/100\n|-damage|p1a: Latias|72/100\n|-damage|p1a: Latias|58/100\n|-damage|p1a: Latias|42/100\n|-damage|p1a: Latias|28/100\n|-damage|p1a: Latias|15/100\n|-damage|p1a: Latias|1/100\n|-damage|p1a: Latias|0 fnt\n|faint|p1a: Latias\n|-hitcount|p1: Latias|8\n|\n|upkeep\n|\n|t:|1797267903\n|switch|p1a: Exeggutor|Exeggutor-Alola, L89, M|100/100\n|-item|p2a: Maushold|Wide Lens|[from] ability: Frisk|[of] p1a: Exeggutor\n|turn|3\n|\n|t:|1797267919\n|move|p2a: Maushold|Population Bomb|p1a: Exeggutor\n|-damage|p1a: Exeggutor|90/100\n|-damage|p1a: Exeggutor|79/100\n|-damage|p1a: Exeggutor|69/100\n|-damage|p1a: Exeggutor|59/100\n|-damage|p1a: Exeggutor|49/100\n|-damage|p1a: Exeggutor|38/100\n|-damage|p1a: Exeggutor|27/100\n|-damage|p1a: Exeggutor|16/100\n|-damage|p1a: Exeggutor|7/100\n|-damage|p1a: Exeggutor|0 fnt\n|faint|p1a: Exeggutor\n|-hitcount|p1: Exeggutor|10\n|\n|upkeep\n|\n|t:|1797267920\n|switch|p1a: Sudowoodo|Sudowoodo, L94, M|100/100\n|turn|4\n|\n|t:|1797267938\n|switch|p2a: Milotic|Milotic, L83, M|100/100\n|move|p1a: Sudowoodo|Crag Hammer|p2a: Milotic\n|-damage|p2a: Milotic|54/100\n|\n|-heal|p2a: Milotic|60/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797267943
+}
