@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-45-tq0aeg",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797248225\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1215\n|player|p2|Guvila|alec-anime|1489\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797248225\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Eiscue|Eiscue, L88, M|100/100\n|switch|p2a: Gastrodon|Gastrodon, L86, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797248252\n|switch|p2a: Lucario|Lucario, L84, M|100/100\n|move|p1a: Eiscue|Rime Cleaver|p2a: Lucario\n|-resisted|p2a: Lucario\n|-damage|p2a: Lucario|77/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797248261\n|-terastallize|p1a: Eiscue|Water\n|move|p2a: Lucario|Swords Dance|p2a: Lucario\n|-boost|p2a: Lucario|atk|2\n|move|p1a: Eiscue|Rime Cleaver|p2a: Lucario\n|-resisted|p2a: Lucario\n|-damage|p2a: Lucario|52/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797248269\n|move|p2a: Lucario|Meteor Mash|p1a: Eiscue\n|-activate|p1a: Eiscue|ability: Ice Face\n|-damage|p1a: Eiscue|100/100\n|detailschange|p1a: Eiscue|Eiscue-Noice, L88, M, tera:Water\n|-damage|p2a: Lucario|42/100|[from] item: Life Orb\n|move|p1a: Eiscue|Rime Cleaver|p2a: Lucario\n|-resisted|p2a: Lucario\n|-damage|p2a: Lucario|19/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797248279\n|move|p1a: Eiscue|Rime Cleaver|p2a: Lucario\n|-resisted|p2a: Lucario\n|-damage|p2a: Lucario|0 fnt\n|faint|p2a: Lucario\n|\n|upkeep\n|\n|t:|1797248284\n|switch|p2a: Annihilape|Annihilape, L76, F|100/100\n|turn|5\n|\n|t:|1797248289\n|move|p1a: Eiscue|Rime Cleaver|p2a: Annihilape\n|-damage|p2a: Annihilape|62/100\n|move|p2a: Annihilape|Bulk Up|p2a: Annihilape\n|-boost|p2a: Annihilape|atk|1\n|-boost|p2a: Annihilape|def|1\n|\n|-heal|p2a: Annihilape|69/100|[from] item: Leftovers\n|upkeep\n|turn|6\n|\n|t:|1797248297\n|move|p1a: Eiscue|Rime Cleaver|p2a: Annihilape\n|-damage|p2a: Annihilape|43/100\n|move|p2a: Annihilape|Bulk Up|p2a: Annihilape\n|-boost|p2a: Annihilape|atk|1\n|-boost|p2a: Annihilape|def|1\n|\n|-heal|p2a: Annihilape|49/100|[from] item: Leftovers\n|upkeep\n|turn|7\n",
+	"inputlog": null,
+	"uploadtime": 1797248301
+}
