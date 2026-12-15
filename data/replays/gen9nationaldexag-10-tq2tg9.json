@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-10-tq2tg9",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797334115\n|gametype|singles\n|badge|p1|gold|gen9nationaldexag|1-1\n|badge|p2|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Stockfish|bunny.png|1423\n|player|p2|Quinjets|169|1324\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Enamorus, F|\n|poke|p1|Iron Valiant|\n|poke|p1|Iron Treads|\n|poke|p1|Rotom-Wash|\n|poke|p1|Clodsire, F|\n|poke|p1|Cresselia, F|\n|poke|p2|Mawile, F|\n|poke|p2|Calyrex-Ice|\n|poke|p2|Hatterene, F|\n|poke|p2|Primarina, M|\n|poke|p2|Farigiraf, F|\n|poke|p2|Donphan, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797334128\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Rotom|Rotom-Wash|100/100\n|switch|p2a: Hatterene|Hatterene, F|100/100\n|turn|1\n|\n|t:|1797334150\n|switch|p1a: Cresselia|Cresselia, F|100/100\n|move|p2a: Hatterene|Trick Room|p2a: Hatterene\n|-fieldstart|move: Trick Room|[of] p2a: Hatterene\n|\n|upkeep\n|turn|2\n|\n|t:|1797334188\n|switch|p2a: Calyrex|Calyrex-Ice|100/100\n|-ability|p2a: Calyrex|As One\n|-ability|p2a: Calyrex|Unnerve\n|move|p1a: Cresselia|Calm Mind|p1a: Cresselia\n|-boost|p1a: Cresselia|spa|1\n|-boost|p1a: Cresselia|spd|1\n|\n|upkeep\n|turn|3\n|\n|t:|1797334198\n|switch|p1a: Rotom|Rotom-Wash|100/100\n|move|p2a: Calyrex|Swords Dance|p2a: Calyrex\n|-boost|p2a: Calyrex|atk|2\n|\n|upkeep\n|turn|4\n|\n|t:|1797334208\n|switch|p1a: Clodsire|Clodsire, F|100/100\n|move|p2a: Calyrex|High Horsepower|p1a: Clodsire\n|-supereffective|p1a: Clodsire\n|-damage|p1a: Clodsire|11/100\n|\n|upkeep\n|turn|5\n|\n|t:|1797334214\n|move|p1a: Clodsire|Earthquake|p2a: Calyrex\n|-damage|p2a: Calyrex|84/100\n|move|p2a: Calyrex|High Horsepower|p1a: Clodsire\n|-supereffective|p1a: Clodsire\n|-damage|p1a: Clodsire|0 fnt\n|faint|p1a: Clodsire\n|-ability|p2a: Calyrex|Chilling Neigh|boost\n|-boost|p2a: Calyrex|atk|1\n|\n|-fieldend|move: Trick Room\n|upkeep\n|\n|t:|1797334215\n|switch|p1a: Rotom|Rotom-Wash|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797334216
+}
