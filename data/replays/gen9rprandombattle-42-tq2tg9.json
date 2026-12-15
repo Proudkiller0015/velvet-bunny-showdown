@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-42-tq2tg9",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797352317\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1260\n|player|p2|Guvila|alec-anime|1452\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797352317\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Zapdos|Zapdos, L78|100/100\n|switch|p2a: Braviary|Braviary-Hisui, L85, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797352357\n|switch|p2a: Ursaring|Ursaring, L84, M|100/100\n|move|p1a: Zapdos|Hurricane|p2a: Ursaring\n|-damage|p2a: Ursaring|70/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797352367\n|move|p1a: Zapdos|Hurricane|p2a: Ursaring|[miss]\n|-miss|p1a: Zapdos|p2a: Ursaring\n|move|p2a: Ursaring|Body Slam|p1a: Zapdos\n|-damage|p1a: Zapdos|55/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797352374\n|move|p1a: Zapdos|Hurricane|p2a: Ursaring\n|-damage|p2a: Ursaring|36/100\n|move|p2a: Ursaring|Body Slam|p1a: Zapdos\n|-damage|p1a: Zapdos|9/100\n|-status|p2a: Ursaring|par|[from] ability: Static|[of] p1a: Zapdos\n|\n|upkeep\n|turn|4\n|\n|t:|1797352382\n|move|p1a: Zapdos|Hurricane|p2a: Ursaring\n|-crit|p2a: Ursaring\n|-damage|p2a: Ursaring|0 fnt\n|faint|p2a: Ursaring\n|\n|upkeep\n|\n|t:|1797352392\n|switch|p2a: Braviary|Braviary-Hisui, L85, M|100/100\n|turn|5\n|\n|t:|1797352396\n|move|p1a: Zapdos|Hurricane|p2a: Braviary\n|-damage|p2a: Braviary|53/100\n|-start|p2a: Braviary|confusion\n|-activate|p2a: Braviary|confusion\n|move|p2a: Braviary|Esper Wing|p1a: Zapdos\n|-damage|p1a: Zapdos|0 fnt\n|-boost|p2a: Braviary|spe|1\n|faint|p1a: Zapdos\n|\n|upkeep\n|\n|t:|1797352396\n|switch|p1a: Persian|Persian, L92, M|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797352398
+}
