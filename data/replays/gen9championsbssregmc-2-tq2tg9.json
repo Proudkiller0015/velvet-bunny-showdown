@@ -1,0 +1,12 @@
+{
+	"id": "gen9championsbssregmc-2-tq2tg9",
+	"format": "[Gen 9 Champions] BSS Reg M-C",
+	"players": [
+		"Bunny Normal",
+		"Piscean Pianist"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆Piscean Pianist\n|t:|1797330417\n|gametype|singles\n|badge|p2|gold|gen9championsbssregmc|1-1\n|player|p1|Bunny Normal|bunny.png|1234\n|player|p2|Piscean Pianist|akari|1521\n|gen|9\n|tier|[Gen 9 Champions] BSS Reg M-C\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|Item Clause: Limit 1 of each item\n|clearpoke\n|poke|p1|Goodra-Hisui, L50, F|\n|poke|p1|Mimikyu, L50, F|\n|poke|p1|Gholdengo, L50|\n|poke|p1|Dragonite, L50, F|\n|poke|p1|Scizor, L50, F|\n|poke|p1|Hippowdon, L50, M|\n|poke|p2|Lucario, L50, M|\n|poke|p2|Dragonite, L50, F|\n|poke|p2|Zoroark-Hisui, L50, M|\n|poke|p2|Charizard, L50, F|\n|poke|p2|Milotic, L50, M|\n|poke|p2|Aegislash, L50, M|\n|teampreview|3\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797330427\n|teamsize|p1|3\n|teamsize|p2|3\n|start\n|switch|p1a: Dragonite|Dragonite, L50, F|100/100\n|switch|p2a: Dragonite|Dragonite, L50, F|100/100\n|turn|1\n|\n|t:|1797330430\n|move|p2a: Dragonite|Dragon Dance|p2a: Dragonite\n|-boost|p2a: Dragonite|atk|1\n|-boost|p2a: Dragonite|spe|1\n|move|p1a: Dragonite|Iron Head|p2a: Dragonite\n|-damage|p2a: Dragonite|84/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797330436\n|move|p2a: Dragonite|Dragon Claw|p1a: Dragonite\n|-supereffective|p1a: Dragonite|1\n|-damage|p1a: Dragonite|21/100\n|-damage|p2a: Dragonite|68/100|[from] item: Rocky Helmet|[of] p1a: Dragonite\n|move|p1a: Dragonite|Iron Head|p2a: Dragonite\n|-damage|p2a: Dragonite|39/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797330444\n|move|p2a: Dragonite|Extreme Speed|p1a: Dragonite\n|-damage|p1a: Dragonite|0 fnt\n|-damage|p2a: Dragonite|23/100|[from] item: Rocky Helmet|[of] p1a: Dragonite\n|faint|p1a: Dragonite\n|\n|upkeep\n|\n|t:|1797330444\n|switch|p1a: Mimikyu|Mimikyu, L50, F|100/100\n|turn|4\n|\n|t:|1797330452\n|move|p1a: Mimikyu|Play Rough|p2a: Dragonite\n|-supereffective|p2a: Dragonite|1\n|-damage|p2a: Dragonite|0 fnt\n|faint|p2a: Dragonite\n|\n|upkeep\n|\n|t:|1797330456\n|switch|p2a: Lucario|Lucario, L50, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797330456
+}
