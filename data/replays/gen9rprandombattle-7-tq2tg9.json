@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-7-tq2tg9",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797333415\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1295\n|player|p2|Guvila|alec-anime|1408\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797333415\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Mabosstiff|Mabosstiff, L86, M|100/100\n|switch|p2a: Tornadus|Tornadus, L82, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797333446\n|move|p1a: Mabosstiff|Carrion Feast|p2a: Tornadus\n|-damage|p2a: Tornadus|50/100\n|move|p2a: Tornadus|Focus Blast|p1a: Mabosstiff|[miss]\n|-miss|p2a: Tornadus|p1a: Mabosstiff\n|\n|upkeep\n|turn|2\n|\n|t:|1797333452\n|move|p1a: Mabosstiff|Carrion Feast|p2a: Tornadus\n|-damage|p2a: Tornadus|3/100\n|move|p2a: Tornadus|Focus Blast|p1a: Mabosstiff|[miss]\n|-miss|p2a: Tornadus|p1a: Mabosstiff\n|\n|upkeep\n|turn|3\n|\n|t:|1797333458\n|-terastallize|p1a: Mabosstiff|Fairy\n|move|p1a: Mabosstiff|Carrion Feast|p2a: Tornadus\n|-damage|p2a: Tornadus|0 fnt\n|faint|p2a: Tornadus\n|\n|upkeep\n|\n|t:|1797333467\n|switch|p2a: Glimmora|Glimmora, L75, F|100/100\n|-item|p2a: Glimmora|Air Balloon\n|turn|4\n|\n|t:|1797333472\n|move|p1a: Mabosstiff|Carrion Feast|p2a: Glimmora\n|-damage|p2a: Glimmora|50/100\n|-activate|p2a: Glimmora|ability: Toxic Debris\n|-sidestart|p1: Bunny Easy|move: Toxic Spikes\n|-enditem|p2a: Glimmora|Air Balloon\n|move|p2a: Glimmora|Stealth Rock|p1a: Mabosstiff\n|-sidestart|p1: Bunny Easy|move: Stealth Rock\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797333476
+}
