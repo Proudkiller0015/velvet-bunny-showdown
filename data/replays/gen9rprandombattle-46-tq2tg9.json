@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-46-tq2tg9",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797354435\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1257\n|player|p2|Guvila|alec-anime|1456\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797354435\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Victreebel|Victreebel, L90, M|100/100\n|switch|p2a: Victreebel|Victreebel, L90, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797354478\n|switch|p2a: Dodrio|Dodrio, L85, M|100/100\n|move|p1a: Victreebel|Power Whip|p2a: Dodrio|[miss]\n|-miss|p1a: Victreebel|p2a: Dodrio\n|\n|upkeep\n|turn|2\n|\n|t:|1797354485\n|-terastallize|p1a: Victreebel|Fire\n|move|p2a: Dodrio|Swords Dance|p2a: Dodrio\n|-boost|p2a: Dodrio|atk|2\n|move|p1a: Victreebel|Power Whip|p2a: Dodrio\n|-resisted|p2a: Dodrio\n|-damage|p2a: Dodrio|48/100\n|-damage|p1a: Victreebel|90/100|[from] item: Life Orb\n|\n|upkeep\n|turn|3\n|\n|t:|1797354505\n|move|p2a: Dodrio|Double-Edge|p1a: Victreebel\n|-damage|p1a: Victreebel|0 fnt\n|faint|p1a: Victreebel\n|-damage|p2a: Dodrio|13/100|[from] Recoil\n|\n|upkeep\n|\n|t:|1797354505\n|switch|p1a: Luxray|Luxray, L88, M|100/100\n|turn|4\n|\n|t:|1797354512\n|move|p2a: Dodrio|Double-Edge|p1a: Luxray\n|-damage|p1a: Luxray|0 fnt\n|faint|p1a: Luxray\n|-damage|p2a: Dodrio|0 fnt|[from] Recoil\n|faint|p2a: Dodrio\n|\n|upkeep\n|\n|t:|1797354522\n|switch|p2a: Pincurchin|Pincurchin, M|100/100\n|switch|p1a: Dragonite|Dragonite, L74, M|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p2a: Pincurchin\n|turn|5\n|\n|t:|1797354535\n|move|p2a: Pincurchin|Spark Scamper|p1a: Dragonite\n|-damage|p1a: Dragonite|83/100\n|move|p1a: Dragonite|Outrage|p2a: Pincurchin\n|-crit|p2a: Pincurchin\n|-damage|p2a: Pincurchin|38/100\n|\n|-heal|p2a: Pincurchin|44/100|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797354538
+}
