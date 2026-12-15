@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-14-tq2tg9",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797334975\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1269\n|player|p2|Guvila|alec-anime|1441\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797334975\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Poliwrath|Poliwrath, L88, M|100/100\n|switch|p2a: Magnezone|Magnezone, L85|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797335007\n|move|p1a: Poliwrath|Close Combat|p2a: Magnezone\n|-supereffective|p2a: Magnezone\n|-damage|p2a: Magnezone|9/100\n|-unboost|p1a: Poliwrath|def|1\n|-unboost|p1a: Poliwrath|spd|1\n|move|p2a: Magnezone|Iron Defense|p2a: Magnezone\n|-boost|p2a: Magnezone|def|2\n|\n|-heal|p2a: Magnezone|15/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797335017\n|move|p1a: Poliwrath|Close Combat|p2a: Magnezone\n|-supereffective|p2a: Magnezone\n|-damage|p2a: Magnezone|0 fnt\n|-unboost|p1a: Poliwrath|def|1\n|-unboost|p1a: Poliwrath|spd|1\n|faint|p2a: Magnezone\n|\n|upkeep\n|\n|t:|1797335025\n|switch|p2a: Serperior|Serperior, L79, F|100/100\n|turn|3\n|\n|t:|1797335031\n|-terastallize|p1a: Poliwrath|Dark\n|move|p2a: Serperior|Glare|p1a: Poliwrath\n|-status|p1a: Poliwrath|par\n|cant|p1a: Poliwrath|par\n|\n|upkeep\n|turn|4\n|\n|t:|1797335042\n|move|p2a: Serperior|Leaf Storm|p1a: Poliwrath\n|-damage|p1a: Poliwrath|47/100 par\n|-boost|p2a: Serperior|spa|2\n|-damage|p2a: Serperior|91/100|[from] item: Life Orb\n|move|p1a: Poliwrath|Close Combat|p2a: Serperior\n|-damage|p2a: Serperior|34/100\n|-unboost|p1a: Poliwrath|def|1\n|-unboost|p1a: Poliwrath|spd|1\n|\n|upkeep\n|turn|5\n|\n|t:|1797335055\n|move|p2a: Serperior|Leaf Storm|p1a: Poliwrath\n|-damage|p1a: Poliwrath|0 fnt\n|-boost|p2a: Serperior|spa|2\n|faint|p1a: Poliwrath\n|-damage|p2a: Serperior|24/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1797335055\n|switch|p1a: Hydreigon|Hydreigon, L79, F|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797335056
+}
