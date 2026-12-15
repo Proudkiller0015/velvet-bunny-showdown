@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-44-tq2tg9",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797353129\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1274\n|player|p2|Guvila|alec-anime|1434\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797353130\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Hypno|Hypno, L95, M|100/100\n|switch|p2a: Poliwrath|Poliwrath, L88, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797353152\n|-terastallize|p2a: Poliwrath|Dark\n|move|p1a: Hypno|Hypno Whirl|p2a: Poliwrath\n|-immune|p2a: Poliwrath\n|move|p2a: Poliwrath|Knock Off|p1a: Hypno\n|-supereffective|p1a: Hypno\n|-damage|p1a: Hypno|8/100\n|-enditem|p1a: Hypno|Leftovers|[from] move: Knock Off|[of] p2a: Poliwrath\n|-damage|p2a: Poliwrath|91/100|[from] item: Life Orb\n|\n|upkeep\n|turn|2\n|\n|t:|1797353161\n|move|p1a: Hypno|Hypno Whirl|p2a: Poliwrath\n|-immune|p2a: Poliwrath\n|move|p2a: Poliwrath|Rain Dance|p2a: Poliwrath\n|-weather|RainDance\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|3\n|\n|t:|1797353166\n|move|p2a: Poliwrath|Knock Off|p1a: Hypno\n|-supereffective|p1a: Hypno\n|-damage|p1a: Hypno|0 fnt\n|faint|p1a: Hypno\n|-damage|p2a: Poliwrath|81/100|[from] item: Life Orb\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|\n|t:|1797353167\n|switch|p1a: Chesnaught|Chesnaught, L84, M|100/100\n|turn|4\n|\n|t:|1797353190\n|switch|p2a: Calyrex|Calyrex, L93|100/100\n|-ability|p2a: Calyrex|Unnerve\n|move|p1a: Chesnaught|Wood Hammer|p2a: Calyrex\n|-resisted|p2a: Calyrex\n|-damage|p2a: Calyrex|81/100\n|-damage|p1a: Chesnaught|93/100|[from] Recoil\n|\n|-weather|RainDance|[upkeep]\n|-heal|p2a: Calyrex|87/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797353198
+}
