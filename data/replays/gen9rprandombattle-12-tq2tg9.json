@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-12-tq2tg9",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797334535\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1289\n|player|p2|Guvila|alec-anime|1416\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797334535\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Copperajah|Copperajah, L86, M|100/100\n|switch|p2a: Solgaleo|Solgaleo, L74|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797334555\n|move|p2a: Solgaleo|Knock Off|p1a: Copperajah\n|-damage|p1a: Copperajah|78/100\n|-enditem|p1a: Copperajah|Choice Band|[from] move: Knock Off|[of] p2a: Solgaleo\n|move|p1a: Copperajah|Superpower|p2a: Solgaleo\n|-damage|p2a: Solgaleo|67/100\n|-unboost|p1a: Copperajah|atk|1\n|-unboost|p1a: Copperajah|def|1\n|\n|upkeep\n|turn|2\n|\n|t:|1797334563\n|move|p2a: Solgaleo|Close Combat|p1a: Copperajah\n|-supereffective|p1a: Copperajah\n|-damage|p1a: Copperajah|0 fnt\n|-unboost|p2a: Solgaleo|def|1\n|-unboost|p2a: Solgaleo|spd|1\n|faint|p1a: Copperajah\n|\n|upkeep\n|\n|t:|1797334563\n|switch|p1a: Hitmonlee|Hitmonlee, L85, M|100/100\n|turn|3\n|\n|t:|1797334573\n|move|p1a: Hitmonlee|Drain Punch|p2a: Solgaleo\n|-damage|p2a: Solgaleo|22/100\n|move|p2a: Solgaleo|Knock Off|p1a: Hitmonlee\n|-resisted|p1a: Hitmonlee\n|-crit|p1a: Hitmonlee\n|-damage|p1a: Hitmonlee|66/100\n|-enditem|p1a: Hitmonlee|Choice Scarf|[from] move: Knock Off|[of] p2a: Solgaleo\n|\n|upkeep\n|turn|4\n|\n|t:|1797334585\n|move|p1a: Hitmonlee|High Jump Kick|p2a: Solgaleo|[miss]\n|-miss|p1a: Hitmonlee|p2a: Solgaleo\n|-damage|p1a: Hitmonlee|17/100|[from] highjumpkick\n|move|p2a: Solgaleo|Sunsteel Strike|p1a: Hitmonlee\n|-damage|p1a: Hitmonlee|0 fnt\n|faint|p1a: Hitmonlee\n|\n|upkeep\n|\n|t:|1797334585\n|switch|p1a: Quaquaval|Quaquaval, L79, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797334596
+}
