@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-18-tq23mz",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797312156\n|gametype|singles\n|badge|p1|gold|gen9nationaldexag|1-1\n|badge|p2|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Stockfish|bunny.png|1417\n|player|p2|Quinjets|1|1335\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Iron Valiant|\n|poke|p1|Dragapult, F|\n|poke|p1|Tyranitar, F|\n|poke|p1|Corviknight, M|\n|poke|p1|Hatterene, F|\n|poke|p1|Toxapex, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797312171\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Tyranitar|Tyranitar, F|100/100\n|switch|p2a: Meowscarada|Meowscarada, M|100/100\n|-ability|p1a: Tyranitar|Unnerve\n|turn|1\n|\n|t:|1797312181\n|switch|p1a: Corviknight|Corviknight, M|100/100\n|-ability|p1a: Corviknight|Pressure\n|move|p2a: Meowscarada|U-turn|p1a: Corviknight\n|-start|p2a: Meowscarada|typechange|Bug|[from] ability: Protean\n|-resisted|p1a: Corviknight\n|-damage|p1a: Corviknight|96/100\n|-damage|p2a: Meowscarada|84/100|[from] item: Rocky Helmet|[of] p1a: Corviknight\n|\n|t:|1797312192\n|switch|p2a: Miraidon|Miraidon, shiny|100/100|[from] U-turn\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|\n|upkeep\n|turn|2\n|\n|t:|1797312199\n|switch|p1a: Tyranitar|Tyranitar, F|100/100\n|-ability|p1a: Tyranitar|Unnerve\n|move|p2a: Miraidon|Electro Drift|p1a: Tyranitar\n|-damage|p1a: Tyranitar|28/100\n|\n|-heal|p1a: Tyranitar|34/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797312207\n|move|p2a: Miraidon|Electro Drift|p1a: Tyranitar\n|-damage|p1a: Tyranitar|0 fnt\n|faint|p1a: Tyranitar\n|\n|upkeep\n|\n|t:|1797312208\n|switch|p1a: Iron Valiant|Iron Valiant|100/100\n|-activate|p1a: Iron Valiant|ability: Quark Drive\n|-start|p1a: Iron Valiant|quarkdrivespe\n|turn|4\n|\n|t:|1797312218\n|move|p1a: Iron Valiant|Moonblast|p2a: Miraidon\n|-supereffective|p2a: Miraidon\n|-damage|p2a: Miraidon|0 fnt\n|faint|p2a: Miraidon\n|\n|upkeep\n|\n|t:|1797312225\n|switch|p2a: Mawile|Mawile, M, shiny|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Iron Valiant|atk|1\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797312227
+}
