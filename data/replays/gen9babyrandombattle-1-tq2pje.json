@@ -1,0 +1,12 @@
+{
+	"id": "gen9babyrandombattle-1-tq2pje",
+	"format": "[Gen 9] Baby Random Battle",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1797317622\n|gametype|singles\n|player|p1|GospelBillie|170|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Baby Random Battle\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797317622\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Drilbur|Drilbur, L6, F|100/100\n|switch|p2a: Corphish|Corphish, L6, M|100/100\n|-ability|p1a: Drilbur|Mold Breaker\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1797317632\n|switch|p1a: Treecko|Treecko, L6, M|100/100\n|move|p2a: Corphish|Aqua Jet|p1a: Treecko\n|-resisted|p1a: Treecko\n|-damage|p1a: Treecko|74/100\n|-damage|p2a: Corphish|92/100|[from] item: Life Orb\n|\n|upkeep\n|turn|2\n|\n|t:|1797317635\n|switch|p2a: Rellor|Rellor, L7, M|100/100\n|move|p1a: Treecko|Leaf Storm|p2a: Rellor\n|-resisted|p2a: Rellor\n|-damage|p2a: Rellor|77/100\n|-unboost|p1a: Treecko|spa|2\n|-damage|p1a: Treecko|66/100|[from] item: Life Orb\n|\n|upkeep\n|turn|3\n|\n|t:|1797317643\n|switch|p1a: Fennekin|Fennekin, L6, M|100/100\n|move|p2a: Rellor|Recover|p2a: Rellor\n|-heal|p2a: Rellor|100/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797317645\n|switch|p2a: Corphish|Corphish, L6, M|92/100\n|move|p1a: Fennekin|Calm Mind|p1a: Fennekin\n|-boost|p1a: Fennekin|spa|1\n|-boost|p1a: Fennekin|spd|1\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797317648
+}
