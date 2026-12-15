@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-13-tq2tg9",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797334867\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1278\n|player|p2|Guvila|alec-anime|1429\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797334867\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Hawlucha|Hawlucha, L80, M|100/100\n|switch|p2a: Tauros|Tauros-Paldea-Blaze, L81, M|100/100\n|-ability|p2a: Tauros|Intimidate|boost\n|-unboost|p1a: Hawlucha|atk|1\n|-enditem|p1a: Hawlucha|White Herb\n|-clearnegativeboost|p1a: Hawlucha|[silent]\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797334878\n|switch|p2a: Necrozma|Necrozma-Dawn-Wings, L76|100/100\n|-terastallize|p1a: Hawlucha|Fighting\n|move|p1a: Hawlucha|Close Combat|p2a: Necrozma\n|-immune|p2a: Necrozma\n|\n|upkeep\n|turn|2\n|\n|t:|1797334886\n|move|p1a: Hawlucha|Close Combat|p2a: Necrozma\n|-immune|p2a: Necrozma\n|move|p2a: Necrozma|Dragon Dance|p2a: Necrozma\n|-boost|p2a: Necrozma|atk|1\n|-boost|p2a: Necrozma|spe|1\n|\n|upkeep\n|turn|3\n|\n|t:|1797334892\n|move|p1a: Hawlucha|Close Combat|p2a: Necrozma\n|-immune|p2a: Necrozma\n|move|p2a: Necrozma|Dragon Dance|p2a: Necrozma\n|-boost|p2a: Necrozma|atk|1\n|-boost|p2a: Necrozma|spe|1\n|\n|upkeep\n|turn|4\n|\n|t:|1797334898\n|move|p1a: Hawlucha|Close Combat|p2a: Necrozma\n|-immune|p2a: Necrozma\n|move|p2a: Necrozma|Dragon Dance|p2a: Necrozma\n|-boost|p2a: Necrozma|atk|1\n|-boost|p2a: Necrozma|spe|1\n|\n|upkeep\n|turn|5\n|\n|t:|1797334904\n|move|p1a: Hawlucha|Close Combat|p2a: Necrozma\n|-immune|p2a: Necrozma\n|move|p2a: Necrozma|Dragon Dance|p2a: Necrozma\n|-boost|p2a: Necrozma|atk|1\n|-boost|p2a: Necrozma|spe|1\n|\n|upkeep\n|turn|6\n|\n|t:|1797334910\n|move|p2a: Necrozma|Dragon Dance|p2a: Necrozma\n|-boost|p2a: Necrozma|atk|1\n|-boost|p2a: Necrozma|spe|1\n|move|p1a: Hawlucha|Close Combat|p2a: Necrozma\n|-immune|p2a: Necrozma\n|\n|upkeep\n|turn|7\n|\n|t:|1797334916\n|move|p2a: Necrozma|Dragon Dance|p2a: Necrozma\n|-boost|p2a: Necrozma|atk|1\n|-boost|p2a: Necrozma|spe|1\n|move|p1a: Hawlucha|Close Combat|p2a: Necrozma\n|-immune|p2a: Necrozma\n|\n|upkeep\n|turn|8\n",
+	"inputlog": null,
+	"uploadtime": 1797334916
+}
