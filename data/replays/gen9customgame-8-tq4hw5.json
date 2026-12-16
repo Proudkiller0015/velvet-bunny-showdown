@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-8-tq4hw5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"digital david",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆digital david\n|j|☆Velvet Bunny\n|t:|1797404777\n|gametype|singles\n|player|p1|digital david|1|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Ribombee|\n|poke|p1|Volcarona|\n|poke|p1|Scizor|\n|poke|p1|Araquanid|\n|poke|p1|Kleavor|\n|poke|p1|Lokix|\n|poke|p2|Kingambit|\n|poke|p2|Dragonite|\n|poke|p2|Cinderace|\n|poke|p2|Excadrill|\n|poke|p2|Hatterene|\n|poke|p2|Deoxys-Speed|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1797404813\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ribombee|Ribombee|261/261\n|switch|p2a: Kingambit|Kingambit|404/404\n|turn|1\n|\n|t:|1797404820\n|move|p1a: Ribombee|Sticky Web|p2a: Kingambit\n|-sidestart|p2: Velvet Bunny|move: Sticky Web\n|move|p2a: Kingambit|Iron Head|p1a: Ribombee\n|-supereffective|p1a: Ribombee\n|-enditem|p1a: Ribombee|Focus Sash\n|-damage|p1a: Ribombee|1/261\n|debug|Shield Dust prevent secondary\n|\n|upkeep\n|turn|2\n|\n|t:|1797404827\n|move|p1a: Ribombee|Stun Spore|p2a: Kingambit|[miss]\n|-miss|p1a: Ribombee|p2a: Kingambit\n|move|p2a: Kingambit|Iron Head|p1a: Ribombee\n|-supereffective|p1a: Ribombee\n|-damage|p1a: Ribombee|0 fnt\n|debug|Shield Dust prevent secondary\n|faint|p1a: Ribombee\n|\n|upkeep\n|\n|t:|1797404847\n|switch|p1a: Scizor|Scizor|343/343\n|turn|3\n|\n|t:|1797404853\n|detailschange|p1a: Scizor|Scizor-Mega\n|-mega|p1a: Scizor|Scizor|Scizorite\n|move|p1a: Scizor|Close Combat|p2a: Kingambit\n|debug|Base Power: 120\n|-supereffective|p2a: Kingambit\n|-damage|p2a: Kingambit|0 fnt\n|-unboost|p1a: Scizor|def|1\n|-unboost|p1a: Scizor|spd|1\n|faint|p2a: Kingambit\n|-end|p2a: Kingambit|fallenundefined|[silent]\n|\n|upkeep\n|\n|t:|1797404854\n|switch|p2a: Cinderace|Cinderace|357/357\n|turn|4\n|\n|t:|1797404866\n|switch|p1a: Araquanid|Araquanid|340/340\n|move|p2a: Cinderace|Pyro Ball|p1a: Araquanid\n|-damage|p1a: Araquanid|256/340\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797404870
+}
