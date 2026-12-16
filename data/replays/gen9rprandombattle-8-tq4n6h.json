@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-8-tq4n6h",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797417768\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1229\n|player|p2|Guvila|alec-anime|1491\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797417769\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Squawkabilly|Squawkabilly-White, L89, M|100/100\n|switch|p2a: Chi-Yu|Chi-Yu, L77|100/100\n|-ability|p2a: Chi-Yu|Beads of Ruin\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797417780\n|move|p1a: Squawkabilly|Brave Bird|p2a: Chi-Yu\n|-damage|p2a: Chi-Yu|0 fnt\n|faint|p2a: Chi-Yu\n|-damage|p1a: Squawkabilly|76/100|[from] Recoil\n|\n|upkeep\n|\n|t:|1797417798\n|switch|p2a: Drifblim|Drifblim, L86, F|100/100\n|turn|2\n|\n|t:|1797417803\n|move|p1a: Squawkabilly|Brave Bird|p2a: Drifblim\n|-damage|p2a: Drifblim|13/100\n|-damage|p1a: Squawkabilly|37/100|[from] Recoil\n|move|p2a: Drifblim|Air Slash|p1a: Squawkabilly\n|-damage|p1a: Squawkabilly|0 fnt\n|faint|p1a: Squawkabilly\n|\n|upkeep\n|\n|t:|1797417803\n|switch|p1a: Terrakion|Terrakion, L79|100/100\n|turn|3\n|\n|t:|1797417813\n|move|p1a: Terrakion|Head Smash|p2a: Drifblim\n|-supereffective|p2a: Drifblim\n|-damage|p2a: Drifblim|0 fnt\n|-damage|p1a: Terrakion|76/100|[from] ability: Aftermath|[of] p2a: Drifblim\n|faint|p2a: Drifblim\n|-damage|p1a: Terrakion|66/100|[from] Recoil\n|\n|upkeep\n|\n|t:|1797417824\n|switch|p2a: Vigoroth|Vigoroth, L85, M|100/100\n|turn|4\n|\n|t:|1797417828\n|move|p1a: Terrakion|Head Smash|p2a: Vigoroth\n|-damage|p2a: Vigoroth|31/100\n|-damage|p1a: Terrakion|31/100|[from] Recoil\n|move|p2a: Vigoroth|Earthquake|p1a: Terrakion\n|-supereffective|p1a: Terrakion\n|-damage|p1a: Terrakion|0 fnt\n|faint|p1a: Terrakion\n|\n|upkeep\n|\n|t:|1797417828\n|switch|p1a: Hariyama|Hariyama, L87, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797417842
+}
