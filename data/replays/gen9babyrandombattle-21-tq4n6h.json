@@ -1,0 +1,12 @@
+{
+	"id": "gen9babyrandombattle-21-tq4n6h",
+	"format": "[Gen 9] Baby Random Battle",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1797458384\n|gametype|singles\n|player|p1|GospelBillie|2|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Baby Random Battle\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797458384\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Tyrogue|Tyrogue, L9, M|100/100\n|switch|p2a: Girafarig|Girafarig, L5, M|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1797458391\n|switch|p2a: Slowpoke|Slowpoke-Galar, L6, F|100/100\n|-terastallize|p1a: Tyrogue|Dark\n|move|p1a: Tyrogue|Thief|p2a: Slowpoke\n|-supereffective|p2a: Slowpoke\n|-damage|p2a: Slowpoke|38/100\n|-enditem|p2a: Slowpoke|Eviolite|[silent]|[from] move: Thief|[of] p1a: Tyrogue\n|-item|p1a: Tyrogue|Eviolite|[from] move: Thief|[of] p2a: Slowpoke\n|\n|upkeep\n|turn|2\n|\n|t:|1797458393\n|switch|p2a: Bagon|Bagon, L6, M|100/100\n|move|p1a: Tyrogue|Thief|p2a: Bagon\n|-damage|p2a: Bagon|63/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797458397\n|switch|p2a: Skiddo|Skiddo, L6, M|100/100\n|move|p1a: Tyrogue|High Jump Kick|p2a: Skiddo\n|-damage|p2a: Skiddo|41/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797458401\n|move|p1a: Tyrogue|Thief|p2a: Skiddo\n|-damage|p2a: Skiddo|15/100\n|move|p2a: Skiddo|Rock Slide|p1a: Tyrogue\n|-damage|p1a: Tyrogue|83/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797458403
+}
