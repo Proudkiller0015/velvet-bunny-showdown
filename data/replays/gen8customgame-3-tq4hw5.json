@@ -1,0 +1,12 @@
+{
+	"id": "gen8customgame-3-tq4hw5",
+	"format": "[Gen 8] Custom Game",
+	"players": [
+		"digital david",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆digital david\n|j|☆Velvet Bunny\n|t:|1797399978\n|gametype|singles\n|player|p1|digital david|1|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|8\n|tier|[Gen 8] Custom Game\n|clearpoke\n|poke|p1|Glimmora|\n|poke|p1|Weezing-Galar|\n|poke|p1|Toxapex|\n|poke|p1|Overqwil|\n|poke|p1|Venusaur|\n|poke|p1|Sneasler|\n|poke|p2|Hippowdon|\n|poke|p2|Blissey|\n|poke|p2|Clefable|\n|poke|p2|Toxapex|\n|poke|p2|Decidueye|\n|poke|p2|Mew|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1797399986\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Glimmora|Glimmora|307/307\n|switch|p2a: Mew|Mew|404/404\n|turn|1\n|\n|t:|1797399994\n|move|p1a: Glimmora|Stealth Rock|p2a: Mew\n|-sidestart|p2: Velvet Bunny|move: Stealth Rock\n|move|p2a: Mew|Future Sight|p1a: Glimmora\n|-start|p2a: Mew|move: Future Sight\n|\n|upkeep\n|turn|2\n|\n|t:|1797399998\n|move|p1a: Glimmora|Mortal Spin|p2a: Mew\n|-damage|p2a: Mew|389/404\n|-status|p2a: Mew|psn\n|-activate|p2a: Mew|ability: Synchronize\n|debug|natural status immunity\n|debug|immune to status\n|-immune|p1a: Glimmora\n|move|p2a: Mew|Spikes|p1a: Glimmora\n|-sidestart|p1: digital david|Spikes\n|\n|-heal|p2a: Mew|404/404 psn|[from] item: Leftovers\n|-damage|p2a: Mew|354/404 psn|[from] psn\n|upkeep\n|turn|3\n|\n|t:|1797400015\n|switch|p1a: Overqwil|Overqwil|374/374\n|-damage|p1a: Overqwil|328/374|[from] Spikes\n|-ability|p1a: Overqwil|Intimidate|boost\n|-unboost|p2a: Mew|atk|1\n|move|p2a: Mew|Will-O-Wisp|p1a: Overqwil\n|-status|p1a: Overqwil|brn\n|\n|-end|p1a: Overqwil|move: Future Sight\n|-immune|p1a: Overqwil\n|-heal|p2a: Mew|379/404 psn|[from] item: Leftovers\n|-damage|p2a: Mew|329/404 psn|[from] psn\n|-damage|p1a: Overqwil|305/374 brn|[from] brn\n|upkeep\n|turn|4\n|\n|t:|1797400028\n|move|p2a: Mew|Future Sight|p1a: Overqwil\n|-start|p2a: Mew|move: Future Sight\n|-zpower|p1a: Overqwil\n|move|p1a: Overqwil|Black Hole Eclipse|p2a: Mew|[zeffect]\n|-supereffective|p2a: Mew\n|-damage|p2a: Mew|182/404 psn\n|\n|-heal|p2a: Mew|207/404 psn|[from] item: Leftovers\n|-damage|p2a: Mew|157/404 psn|[from] psn\n|-damage|p1a: Overqwil|282/374 brn|[from] brn\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797400029
+}
