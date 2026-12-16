@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-2-tq4n6h",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797407729\n|gametype|singles\n|badge|p1|gold|gen9nationaldexag|1-1\n|badge|p2|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Stockfish|bunny.png|1450\n|player|p2|Quinjets|265|1302\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Mimikyu, M|\n|poke|p1|Ditto|\n|poke|p1|Goodra-Hisui, F|\n|poke|p1|Blaziken, F|\n|poke|p1|Kyurem-Black|\n|poke|p1|Glimmora, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, F|\n|poke|p2|Alomomola, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797407736\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Glimmora|Glimmora, F|100/100\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|turn|1\n|\n|t:|1797407755\n|move|p2a: Meowscarada|Knock Off|p1a: Glimmora\n|-start|p2a: Meowscarada|typechange|Dark|[from] ability: Protean\n|-damage|p1a: Glimmora|50/100\n|-enditem|p1a: Glimmora|Power Herb|[from] move: Knock Off|[of] p2a: Meowscarada\n|move|p1a: Glimmora|Meteor Beam||[still]\n|-prepare|p1a: Glimmora|Meteor Beam\n|-boost|p1a: Glimmora|spa|1\n|\n|upkeep\n|turn|2\n|\n|t:|1797407771\n|switch|p2a: Alomomola|Alomomola, M|100/100\n|move|p1a: Glimmora|Meteor Beam|p2a: Alomomola|[from] lockedmove\n|-damage|p2a: Alomomola|24/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797407777\n|-terastallize|p1a: Glimmora|Ghost\n|move|p2a: Alomomola|Protect|p2a: Alomomola\n|-singleturn|p2a: Alomomola|Protect\n|move|p1a: Glimmora|Earth Power|p2a: Alomomola\n|-activate|p2a: Alomomola|move: Protect\n|\n|upkeep\n|turn|4\n|\n|t:|1797407804\n|switch|p2a: Gliscor|Gliscor, F, shiny|100/100\n|move|p1a: Glimmora|Earth Power|p2a: Gliscor\n|-immune|p2a: Gliscor\n|\n|-status|p2a: Gliscor|tox|[from] item: Toxic Orb\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797407822
+}
