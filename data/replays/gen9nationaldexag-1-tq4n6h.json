@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-1-tq4n6h",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797405872\n|gametype|singles\n|badge|p1|gold|gen9nationaldexag|1-1\n|badge|p2|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Stockfish|bunny.png|1437\n|player|p2|Quinjets|265|1313\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Gligar, F|\n|poke|p1|Pecharunt|\n|poke|p1|Arceus|\n|poke|p1|Blissey, F|\n|poke|p1|Sylveon, F|\n|poke|p1|Toxapex, M|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Gliscor, M|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797405929\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Arceus|Arceus|100/100\n|switch|p2a: Miraidon|Miraidon, shiny|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|1\n|\n|t:|1797405937\n|switch|p1a: Blissey|Blissey, F|100/100\n|move|p2a: Miraidon|Electro Drift|p1a: Blissey\n|-damage|p1a: Blissey|71/100\n|\n|-heal|p1a: Blissey|77/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797405947\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|move|p1a: Blissey|Calm Mind|p1a: Blissey\n|-boost|p1a: Blissey|spa|1\n|-boost|p1a: Blissey|spd|1\n|\n|-heal|p1a: Blissey|83/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797405955\n|switch|p1a: Sylveon|Sylveon, F|100/100\n|move|p2a: Meowscarada|Knock Off|p1a: Sylveon\n|-start|p2a: Meowscarada|typechange|Dark|[from] ability: Protean\n|-resisted|p1a: Sylveon\n|-damage|p1a: Sylveon|71/100\n|-enditem|p1a: Sylveon|Leftovers|[from] move: Knock Off|[of] p2a: Meowscarada\n|\n|upkeep\n|turn|4\n|\n|t:|1797405989\n|switch|p2a: Mawile|Mawile, F, shiny|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Sylveon|atk|1\n|-terastallize|p1a: Sylveon|Fairy\n|move|p1a: Sylveon|Moonblast|p2a: Mawile\n|-resisted|p2a: Mawile\n|-damage|p2a: Mawile|61/100\n|-unboost|p2a: Mawile|spa|1\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797406002
+}
