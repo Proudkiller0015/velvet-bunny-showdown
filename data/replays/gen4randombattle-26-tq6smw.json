@@ -1,0 +1,12 @@
+{
+	"id": "gen4randombattle-26-tq6smw",
+	"format": "[Gen 4] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1797551728\n|gametype|singles\n|badge|p1|gold|gen4randombattle|1-1\n|badge|p2|silver|gen4randombattle|2-2\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|0p9o9i8|169|1184\n|gen|4\n|tier|[Gen 4] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|\n|t:|1797551728\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Zapdos|Zapdos, L75|100/100\n|switch|p2a: Feraligatr|Feraligatr, L82, M|100/100\n|-ability|p1a: Zapdos|Pressure\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797551766\n|switch|p2a: Golem|Golem, L86, M|100/100\n|move|p1a: Zapdos|Thunderbolt|p2a: Golem\n|-immune|p2a: Golem\n|\n|upkeep\n|turn|2\n|\n|t:|1797551778\n|switch|p1a: Sunflora|Sunflora, L99, M|100/100\n|move|p2a: Golem|Stone Edge|p1a: Sunflora\n|-crit|p1a: Sunflora\n|-damage|p1a: Sunflora|0 fnt\n|faint|p1a: Sunflora\n|\n|upkeep\n|\n|t:|1797551778\n|switch|p1a: Kabutops|Kabutops, L83, M|100/100\n|turn|3\n|\n|t:|1797551786\n|move|p1a: Kabutops|Waterfall|p2a: Golem\n|-supereffective|p2a: Golem\n|-crit|p2a: Golem\n|-damage|p2a: Golem|0 fnt\n|faint|p2a: Golem\n|-damage|p1a: Kabutops|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1797551793\n|switch|p2a: Feraligatr|Feraligatr, L82, M|100/100\n|turn|4\n|\n|t:|1797551800\n|move|p1a: Kabutops|Stone Edge|p2a: Feraligatr\n|-damage|p2a: Feraligatr|48/100\n|-damage|p1a: Kabutops|81/100|[from] item: Life Orb\n|move|p2a: Feraligatr|Superpower|p1a: Kabutops\n|-supereffective|p1a: Kabutops\n|-damage|p1a: Kabutops|0 fnt\n|-unboost|p2a: Feraligatr|atk|1\n|-unboost|p2a: Feraligatr|def|1\n|faint|p1a: Kabutops\n|\n|upkeep\n|\n|t:|1797551800\n|switch|p1a: Zapdos|Zapdos, L75|100/100\n|-ability|p1a: Zapdos|Pressure\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797551806
+}
