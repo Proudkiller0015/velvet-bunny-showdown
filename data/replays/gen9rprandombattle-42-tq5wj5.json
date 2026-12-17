@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-42-tq5wj5",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Guvila"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Guvila\n|t:|1797505258\n|gametype|singles\n|badge|p2|gold|gen9rprandombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1238\n|player|p2|Guvila|alec-anime|1480\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797505258\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Pachirisu|Pachirisu, L96, F|100/100\n|switch|p2a: Greninja|Greninja, L80, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797505270\n|switch|p2a: Zekrom|Zekrom, L71|100/100\n|-ability|p2a: Zekrom|Teravolt\n|move|p1a: Pachirisu|Discharge|p2a: Zekrom\n|-resisted|p2a: Zekrom\n|-damage|p2a: Zekrom|94/100\n|\n|-heal|p2a: Zekrom|100/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797505285\n|switch|p2a: Golurk|Golurk, L87|100/100\n|move|p1a: Pachirisu|U-turn|p2a: Golurk\n|-resisted|p2a: Golurk\n|-damage|p2a: Golurk|94/100\n|\n|t:|1797505286\n|switch|p1a: Sudowoodo|Sudowoodo, L94, F|100/100|[from] U-turn\n|\n|upkeep\n|turn|3\n|\n|t:|1797505294\n|-terastallize|p1a: Sudowoodo|Rock\n|move|p2a: Golurk|Headlong Rush|p1a: Sudowoodo\n|-supereffective|p1a: Sudowoodo\n|-damage|p1a: Sudowoodo|0 fnt\n|-unboost|p2a: Golurk|def|1\n|-unboost|p2a: Golurk|spd|1\n|faint|p1a: Sudowoodo\n|\n|upkeep\n|\n|t:|1797505294\n|switch|p1a: Vespiquen|Vespiquen, L99, F|100/100\n|-ability|p1a: Vespiquen|Pressure\n|turn|4\n|\n|t:|1797505309\n|switch|p2a: Chi-Yu|Chi-Yu, L77|100/100\n|-ability|p2a: Chi-Yu|Beads of Ruin\n|move|p1a: Vespiquen|Hurricane|p2a: Chi-Yu\n|-damage|p2a: Chi-Yu|43/100\n|-start|p2a: Chi-Yu|confusion\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797505321
+}
