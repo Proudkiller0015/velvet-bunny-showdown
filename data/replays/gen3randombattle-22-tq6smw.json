@@ -1,0 +1,12 @@
+{
+	"id": "gen3randombattle-22-tq6smw",
+	"format": "[Gen 3] Random Battle",
+	"players": [
+		"Bunny Hard",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆0p9o9i8\n|t:|1797535953\n|gametype|singles\n|badge|p1|gold|gen3randombattle|1-1\n|badge|p2|silver|gen3randombattle|2-2\n|player|p1|Bunny Hard|bunny.png|1283\n|player|p2|0p9o9i8|266|1254\n|gen|3\n|tier|[Gen 3] Random Battle\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Switch Priority Clause Mod: Faster Pokémon switch first\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797535954\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Moltres|Moltres, L78|100/100\n|switch|p2a: Aggron|Aggron, L85, M|100/100\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1797535969\n|switch|p1a: Lanturn|Lanturn, L82, F|100/100\n|move|p2a: Aggron|Rock Slide|p1a: Lanturn\n|-damage|p1a: Lanturn|60/100\n|\n|-heal|p1a: Lanturn|67/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797536010\n|switch|p2a: Castform|Castform, L90, M|100/100\n|move|p1a: Lanturn|Surf|p2a: Castform\n|-damage|p2a: Castform|70/100\n|\n|-heal|p2a: Castform|76/100|[from] item: Leftovers\n|-heal|p1a: Lanturn|73/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797536027\n|move|p2a: Castform|Return|p1a: Lanturn\n|-damage|p1a: Lanturn|36/100\n|move|p1a: Lanturn|Thunderbolt|p2a: Castform\n|-damage|p2a: Castform|46/100\n|\n|-heal|p2a: Castform|52/100|[from] item: Leftovers\n|-heal|p1a: Lanturn|42/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797536035\n|move|p2a: Castform|Return|p1a: Lanturn\n|-damage|p1a: Lanturn|0 fnt\n|faint|p1a: Lanturn\n|\n|t:|1797536036\n|switch|p1a: Glalie|Glalie, L82, M|100/100\n|\n|-heal|p2a: Castform|59/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797536046
+}
