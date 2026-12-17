@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-16-tq6smw",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797522701\n|gametype|singles\n|badge|p1|gold|gen9nationaldexag|1-1\n|badge|p2|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Stockfish|bunny.png|1424\n|player|p2|Quinjets|1|1323\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Tinkaton, F|\n|poke|p1|Latios, M|\n|poke|p1|Kyurem-White|\n|poke|p1|Corviknight, F|\n|poke|p1|Ditto|\n|poke|p1|Skeledirge, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797522706\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Meowscarada|Meowscarada, M|100/100\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1797522716\n|move|p2a: Meowscarada|U-turn|p1a: Kyurem\n|-start|p2a: Meowscarada|typechange|Bug|[from] ability: Protean\n|-damage|p1a: Kyurem|73/100\n|\n|t:|1797522752\n|switch|p2a: Slowking|Slowking, F, shiny|100/100|[from] U-turn\n|move|p1a: Kyurem|Fusion Flare|p2a: Slowking\n|-resisted|p2a: Slowking\n|-damage|p2a: Slowking|83/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797522764\n|switch|p1a: Latios|Latios, M|100/100\n|move|p2a: Slowking|Future Sight|p1a: Latios\n|-start|p2a: Slowking|move: Future Sight\n|\n|upkeep\n|turn|3\n|\n|t:|1797522768\n|move|p1a: Latios|Draco Meteor|p2a: Slowking|[miss]\n|-miss|p1a: Latios|p2a: Slowking\n|move|p2a: Slowking|Thunder Wave|p1a: Latios\n|-status|p1a: Latios|par\n|\n|upkeep\n|turn|4\n|\n|t:|1797522777\n|switch|p2a: Mawile|Mawile, F, shiny|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Latios|atk|1\n|move|p1a: Latios|Draco Meteor|p2a: Mawile\n|-immune|p2a: Mawile\n|\n|-end|p1a: Latios|move: Future Sight\n|-resisted|p1a: Latios\n|-damage|p1a: Latios|78/100 par\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797522785
+}
