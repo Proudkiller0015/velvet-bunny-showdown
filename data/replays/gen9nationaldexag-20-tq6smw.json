@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-20-tq6smw",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797523468\n|gametype|singles\n|badge|p1|silver|gen9nationaldexag|2-2\n|badge|p2|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Stockfish|bunny.png|1372\n|player|p2|Quinjets|1|1361\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Cresselia, F|\n|poke|p1|Okidogi, M|\n|poke|p1|Darkrai|\n|poke|p1|Hatterene, F|\n|poke|p1|Skarmory, M|\n|poke|p1|Clefable, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Gliscor, M|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797523476\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Okidogi|Okidogi, M|100/100\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|turn|1\n|\n|t:|1797523482\n|move|p2a: Meowscarada|U-turn|p1a: Okidogi\n|-start|p2a: Meowscarada|typechange|Bug|[from] ability: Protean\n|-resisted|p1a: Okidogi\n|-damage|p1a: Okidogi|94/100\n|\n|t:|1797523505\n|switch|p2a: Slowking|Slowking, M, shiny|100/100|[from] U-turn\n|move|p1a: Okidogi|Drain Punch|p2a: Slowking\n|-resisted|p2a: Slowking\n|-damage|p2a: Slowking|77/100\n|-heal|p1a: Okidogi|100/100|[from] drain|[of] p2a: Slowking\n|\n|upkeep\n|turn|2\n|\n|t:|1797523512\n|switch|p1a: Cresselia|Cresselia, F|100/100\n|move|p2a: Slowking|Future Sight|p1a: Cresselia\n|-start|p2a: Slowking|move: Future Sight\n|\n|upkeep\n|turn|3\n|\n|t:|1797523517\n|move|p1a: Cresselia|Thunderbolt|p2a: Slowking\n|-supereffective|p2a: Slowking\n|-damage|p2a: Slowking|51/100\n|move|p2a: Slowking|Thunder Wave|p1a: Cresselia\n|-status|p1a: Cresselia|par\n|\n|upkeep\n|turn|4\n|\n|t:|1797523524\n|move|p1a: Cresselia|Thunderbolt|p2a: Slowking\n|-supereffective|p2a: Slowking\n|-damage|p2a: Slowking|21/100\n|-status|p2a: Slowking|par\n|-prepare|p2a: Slowking|Chilly Reception|[premajor]\n|move|p2a: Slowking|Chilly Reception|p2a: Slowking\n|-weather|Snowscape\n|\n|t:|1797523545\n|switch|p2a: Meowscarada|Meowscarada, F|100/100|[from] Chilly Reception\n|\n|-weather|Snowscape|[upkeep]\n|-end|p1a: Cresselia|move: Future Sight\n|-resisted|p1a: Cresselia\n|-damage|p1a: Cresselia|87/100 par\n|-heal|p1a: Cresselia|93/100 par|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797523545
+}
