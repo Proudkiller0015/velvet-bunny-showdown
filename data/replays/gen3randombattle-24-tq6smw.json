@@ -1,0 +1,12 @@
+{
+	"id": "gen3randombattle-24-tq6smw",
+	"format": "[Gen 3] Random Battle",
+	"players": [
+		"Bunny Hard",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆0p9o9i8\n|t:|1797537386\n|gametype|singles\n|badge|p1|gold|gen3randombattle|1-1\n|badge|p2|silver|gen3randombattle|2-2\n|player|p1|Bunny Hard|bunny.png|1298\n|player|p2|0p9o9i8|266|1256\n|gen|3\n|tier|[Gen 3] Random Battle\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Switch Priority Clause Mod: Faster Pokémon switch first\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797537386\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Pikachu|Pikachu, L87, M|100/100\n|switch|p2a: Breloom|Breloom, L84, F|100/100\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1797537393\n|switch|p1a: Seviper|Seviper, L88, F|100/100\n|move|p2a: Breloom|Spore|p1a: Seviper\n|-status|p1a: Seviper|slp|[from] move: Spore\n|\n|-activate|p1a: Seviper|ability: Shed Skin\n|-curestatus|p1a: Seviper|slp|[msg]\n|upkeep\n|turn|2\n|\n|t:|1797537401\n|move|p2a: Breloom|Swords Dance|p2a: Breloom\n|-boost|p2a: Breloom|atk|2\n|move|p1a: Seviper|Sludge Bomb|p2a: Breloom\n|-supereffective|p2a: Breloom\n|-damage|p2a: Breloom|0 fnt\n|faint|p2a: Breloom\n|\n|t:|1797537421\n|switch|p2a: Flareon|Flareon, L89, F|100/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797537426\n|switch|p1a: Kabutops|Kabutops, L84, M|100/100\n|move|p2a: Flareon|Fire Blast|p1a: Kabutops\n|-resisted|p1a: Kabutops\n|-damage|p1a: Kabutops|82/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797537429\n|move|p1a: Kabutops|Surf|p2a: Flareon\n|-supereffective|p2a: Flareon\n|-damage|p2a: Flareon|53/100\n|move|p2a: Flareon|Hidden Power|p1a: Kabutops\n|-supereffective|p1a: Kabutops\n|-damage|p1a: Kabutops|0 fnt\n|faint|p1a: Kabutops\n|\n|t:|1797537429\n|switch|p1a: Armaldo|Armaldo, L83, M|100/100\n|\n|-heal|p2a: Flareon|59/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797537446
+}
