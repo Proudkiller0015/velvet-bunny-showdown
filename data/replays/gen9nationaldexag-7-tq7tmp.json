@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-7-tq7tmp",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797556623\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|silver|gen9nationaldexag|2-2\n|player|p1|Bunny Stockfish|bunny.png|1352\n|player|p2|Quinjets|102|1381\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Toxapex, M|\n|poke|p1|Skarmory, F|\n|poke|p1|Comfey, M|\n|poke|p1|Scizor, M|\n|poke|p1|Kyurem-White|\n|poke|p1|Ditto|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Gliscor, M|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797556629\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Miraidon|Miraidon, shiny|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1797556637\n|move|p2a: Miraidon|Draco Meteor|p1a: Kyurem\n|-supereffective|p1a: Kyurem\n|-damage|p1a: Kyurem|0 fnt\n|-unboost|p2a: Miraidon|spa|2\n|faint|p1a: Kyurem\n|\n|upkeep\n|\n|t:|1797556637\n|switch|p1a: Comfey|Comfey, M|100/100\n|turn|2\n|\n|t:|1797556647\n|move|p2a: Miraidon|Electro Drift|p1a: Comfey\n|-damage|p1a: Comfey|48/100\n|move|p1a: Comfey|Alluring Voice|p2a: Miraidon\n|-supereffective|p2a: Miraidon\n|-damage|p2a: Miraidon|22/100\n|-damage|p1a: Comfey|38/100|[from] item: Life Orb\n|\n|upkeep\n|turn|3\n|\n|t:|1797556654\n|switch|p1a: Ditto|Ditto|100/100\n|-transform|p1a: Ditto|p2a: Miraidon|[from] ability: Imposter\n|-activate|p1a: Ditto|ability: Hadron Engine\n|move|p2a: Miraidon|Electro Drift|p1a: Ditto\n|-resisted|p1a: Ditto\n|-damage|p1a: Ditto|85/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797556671\n|switch|p1a: Scizor|Scizor, M|100/100\n|move|p2a: Miraidon|Draco Meteor|p1a: Scizor|[miss]\n|-miss|p2a: Miraidon|p1a: Scizor\n|\n|upkeep\n|turn|5\n|\n|t:|1797556677\n|move|p1a: Scizor|Bullet Punch|p2a: Miraidon\n|-resisted|p2a: Miraidon\n|-damage|p2a: Miraidon|0 fnt\n|faint|p2a: Miraidon\n|-damage|p1a: Scizor|91/100|[from] item: Life Orb\n|\n|-fieldend|move: Electric Terrain\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1797556688
+}
