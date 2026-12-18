@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-21-tq8ay5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797586367\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|wolfe27|2|1285\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Kingambit|\n|poke|p1|Glimmora|\n|poke|p1|Landorus-Therian|\n|poke|p1|Serperior|\n|poke|p1|Kyurem|\n|poke|p1|Clefable|\n|poke|p2|Gyarados|\n|poke|p2|Walking Wake|\n|poke|p2|Malaconda|\n|poke|p2|Aerodactyl|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797586377\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem|391/391\n|switch|p2a: Ursaluna|Ursaluna-Bloodmoon, shiny|400/400\n|-ability|p1a: Kyurem|Pressure\n|turn|1\n|\n|t:|1797586393\n|move|p1a: Kyurem|Psychic|p2a: Ursaluna\n|-damage|p2a: Ursaluna|226/400\n|move|p2a: Ursaluna|Blood Moon|p1a: Kyurem\n|-damage|p1a: Kyurem|87/391\n|\n|upkeep\n|turn|2\n|\n|t:|1797586400\n|switch|p1a: Kingambit|Kingambit|404/404\n|move|p2a: Ursaluna|Hyper Voice|p1a: Kingambit\n|-resisted|p1a: Kingambit\n|-crit|p1a: Kingambit\n|-damage|p1a: Kingambit|249/404\n|\n|-heal|p1a: Kingambit|274/404|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797586408\n|move|p1a: Kingambit|Sucker Punch|p2a: Ursaluna\n|-damage|p2a: Ursaluna|106/400\n|move|p2a: Ursaluna|Earth Power|p1a: Kingambit\n|-supereffective|p1a: Kingambit\n|-damage|p1a: Kingambit|0 fnt\n|faint|p1a: Kingambit\n|-end|p1a: Kingambit|fallenundefined|[silent]\n|\n|upkeep\n|\n|t:|1797586408\n|switch|p1a: Serperior|Serperior|291/291\n|turn|4\n|\n|t:|1797586417\n|-terastallize|p1a: Serperior|Grass\n|move|p1a: Serperior|Leaf Storm|p2a: Ursaluna|[miss]\n|-miss|p1a: Serperior|p2a: Ursaluna\n|move|p2a: Ursaluna|Blood Moon|p1a: Serperior\n|-damage|p1a: Serperior|11/291\n|\n|upkeep\n|turn|5\n|\n|t:|1797586427\n|move|p1a: Serperior|Leaf Storm|p2a: Ursaluna\n|-supereffective|p2a: Ursaluna\n|-damage|p2a: Ursaluna|0 fnt\n|-boost|p1a: Serperior|spa|2\n|faint|p2a: Ursaluna\n|\n|upkeep\n|\n|t:|1797586435\n|switch|p2a: Charizard|Charizard, shiny|297/297\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797586435
+}
