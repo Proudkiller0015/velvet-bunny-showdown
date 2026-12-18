@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-37-tq8ay5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797592479\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1275\n|player|p2|wolfe27|2|1240\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Dragonite|\n|poke|p1|Iron Treads|\n|poke|p1|Gholdengo|\n|poke|p1|Zapdos|\n|poke|p1|Walking Wake|\n|poke|p1|Ting-Lu|\n|poke|p2|Gyarados|\n|poke|p2|Walking Wake|\n|poke|p2|Blaziken|\n|poke|p2|Aerodactyl|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797592490\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ting-Lu|Ting-Lu|514/514\n|switch|p2a: Blaziken|Blaziken|364/364\n|-ability|p1a: Ting-Lu|Vessel of Ruin\n|turn|1\n|\n|t:|1797592500\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Ting-Lu|Earthquake|p2a: Blaziken\n|-supereffective|p2a: Blaziken\n|-damage|p2a: Blaziken|196/364\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|2\n|\n|t:|1797592507\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Ting-Lu|Ruination|p2a: Blaziken\n|-damage|p2a: Blaziken|98/364\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1797592515\n|move|p2a: Blaziken|Baton Pass|p2a: Blaziken\n|\n|t:|1797592517\n|switch|p2a: Walking Wake|Walking Wake|402/402|[from] Baton Pass\n|-enditem|p2a: Walking Wake|Booster Energy\n|-activate|p2a: Walking Wake|ability: Protosynthesis|[fromitem]\n|-start|p2a: Walking Wake|protosynthesisatk\n|move|p1a: Ting-Lu|Ruination|p2a: Walking Wake\n|-damage|p2a: Walking Wake|201/402\n|\n|upkeep\n|turn|4\n|\n|t:|1797592532\n|move|p2a: Walking Wake|Waterfall|p1a: Ting-Lu\n|debug|Protosynthesis atk boost\n|-supereffective|p1a: Ting-Lu\n|-damage|p1a: Ting-Lu|0 fnt\n|debug|move failed because it did nothing\n|faint|p1a: Ting-Lu\n|\n|upkeep\n|\n|t:|1797592532\n|switch|p1a: Walking Wake|Walking Wake|339/339\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797592535
+}
