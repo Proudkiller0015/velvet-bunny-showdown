@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-31-tq8ay5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797591500\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1276\n|player|p2|wolfe27|2|1239\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Corviknight|\n|poke|p1|Weavile|\n|poke|p1|Primarina|\n|poke|p1|Clefable|\n|poke|p1|Ting-Lu|\n|poke|p1|Enamorus|\n|poke|p2|Gyarados|\n|poke|p2|Walking Wake|\n|poke|p2|Malaconda|\n|poke|p2|Aerodactyl|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797591515\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Primarina|Primarina|364/364\n|switch|p2a: Walking Wake|Walking Wake|339/339\n|-enditem|p2a: Walking Wake|Booster Energy\n|-activate|p2a: Walking Wake|ability: Protosynthesis|[fromitem]\n|-start|p2a: Walking Wake|protosynthesisatk\n|turn|1\n|\n|t:|1797591522\n|-end|p2a: Walking Wake|Protosynthesis|[silent]\n|switch|p2a: Malaconda|Malaconda, shiny|372/372\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Malaconda\n|move|p1a: Primarina|Moonblast|p2a: Malaconda\n|-supereffective|p2a: Malaconda\n|-damage|p2a: Malaconda|102/372\n|-unboost|p2a: Malaconda|spa|1\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1797591536\n|-terastallize|p1a: Primarina|Poison\n|move|p1a: Primarina|Moonblast|p2a: Malaconda\n|-supereffective|p2a: Malaconda\n|-damage|p2a: Malaconda|0 fnt\n|faint|p2a: Malaconda\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1797591545\n|switch|p2a: Ursaluna|Ursaluna-Bloodmoon, shiny|400/400\n|turn|3\n|\n|t:|1797591547\n|move|p1a: Primarina|Surf|p2a: Ursaluna\n|debug|Sunny Day water suppress\n|-supereffective|p2a: Ursaluna\n|-damage|p2a: Ursaluna|232/400\n|move|p2a: Ursaluna|Earth Power|p1a: Primarina\n|-supereffective|p1a: Primarina\n|-damage|p1a: Primarina|178/364\n|-unboost|p1a: Primarina|spd|1\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1797591555\n|move|p1a: Primarina|Moonblast|p2a: Ursaluna\n|-damage|p2a: Ursaluna|60/400\n|-unboost|p2a: Ursaluna|spa|1\n|move|p2a: Ursaluna|Earth Power|p1a: Primarina\n|-supereffective|p1a: Primarina\n|-damage|p1a: Primarina|0 fnt\n|faint|p1a: Primarina\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1797591555\n|switch|p1a: Enamorus|Enamorus|289/289\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797591575
+}
