@@ -1,0 +1,12 @@
+{
+	"id": "gen4randombattle-10-tq8omj",
+	"format": "[Gen 4] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1797598797\n|gametype|singles\n|badge|p1|silver|gen4randombattle|2-2\n|badge|p2|gold|gen4randombattle|1-1\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|0p9o9i8|1|1229\n|gen|4\n|tier|[Gen 4] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|\n|t:|1797598797\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Phione|Phione, L91|100/100\n|switch|p2a: Mesprit|Mesprit, L81|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797598808\n|move|p1a: Phione|Surf|p2a: Mesprit\n|-damage|p2a: Mesprit|64/100\n|move|p2a: Mesprit|Calm Mind|p2a: Mesprit\n|-boost|p2a: Mesprit|spa|1\n|-boost|p2a: Mesprit|spd|1\n|\n|upkeep\n|turn|2\n|\n|t:|1797598818\n|switch|p1a: Azelf|Azelf, L77|100/100\n|move|p2a: Mesprit|Psychic|p1a: Azelf\n|-resisted|p1a: Azelf\n|-damage|p1a: Azelf|53/100\n|-damage|p2a: Mesprit|54/100|[from] item: Life Orb\n|\n|upkeep\n|turn|3\n|\n|t:|1797598827\n|move|p1a: Azelf|Explosion|p2a: Mesprit\n|-damage|p2a: Mesprit|0 fnt\n|faint|p1a: Azelf\n|faint|p2a: Mesprit\n|\n|upkeep\n|\n|t:|1797598841\n|switch|p1a: Butterfree|Butterfree, L91, F|100/100\n|switch|p2a: Vespiquen|Vespiquen, L96, F|100/100\n|-ability|p2a: Vespiquen|Pressure\n|turn|4\n|\n|t:|1797598849\n|move|p1a: Butterfree|U-turn|p2a: Vespiquen\n|-resisted|p2a: Vespiquen\n|-damage|p2a: Vespiquen|94/100\n|\n|t:|1797598849\n|switch|p1a: Phione|Phione, L91|100/100|[from] U-turn\n|move|p2a: Vespiquen|Hidden Power|p1a: Phione\n|-damage|p1a: Phione|71/100\n|\n|-heal|p1a: Phione|77/100|[from] item: Leftovers\n|-heal|p2a: Vespiquen|99/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797598859
+}
