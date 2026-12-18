@@ -1,0 +1,12 @@
+{
+	"id": "gen9monotyperandombattle-14-tq8omj",
+	"format": "[Gen 9] Monotype Random Battle",
+	"players": [
+		"Bunny Easy",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆0p9o9i8\n|t:|1797601998\n|gametype|singles\n|badge|p1|gold|gen9monotyperandombattle|1-1\n|badge|p2|silver|gen9monotyperandombattle|2-2\n|player|p1|Bunny Easy|bunny.png|1045\n|player|p2|0p9o9i8|1|1000\n|gen|9\n|tier|[Gen 9] Monotype Random Battle\n|rated|\n|rule|Same Type Clause: Pokémon in a team must share a type\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797601998\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Cresselia|Cresselia, L80, F|100/100\n|switch|p2a: Lucario|Lucario, L84, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797602010\n|move|p2a: Lucario|Nasty Plot|p2a: Lucario\n|-boost|p2a: Lucario|spa|2\n|move|p1a: Cresselia|Psyshock|p2a: Lucario\n|-damage|p2a: Lucario|72/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797602014\n|move|p2a: Lucario|Flash Cannon|p1a: Cresselia\n|-damage|p1a: Cresselia|42/100\n|-damage|p2a: Lucario|62/100|[from] item: Life Orb\n|move|p1a: Cresselia|Psyshock|p2a: Lucario\n|-damage|p2a: Lucario|30/100\n|\n|-heal|p1a: Cresselia|48/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797602022\n|move|p2a: Lucario|Flash Cannon|p1a: Cresselia\n|-damage|p1a: Cresselia|0 fnt\n|faint|p1a: Cresselia\n|-damage|p2a: Lucario|20/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1797602022\n|switch|p1a: Iron Leaves|Iron Leaves, L80|100/100\n|turn|4\n|\n|t:|1797602032\n|-terastallize|p1a: Iron Leaves|Fighting\n|move|p1a: Iron Leaves|Close Combat|p2a: Lucario\n|-supereffective|p2a: Lucario\n|-damage|p2a: Lucario|0 fnt\n|-unboost|p1a: Iron Leaves|def|1\n|-unboost|p1a: Iron Leaves|spd|1\n|faint|p2a: Lucario\n|-damage|p1a: Iron Leaves|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1797602050\n|switch|p2a: Tinkaton|Tinkaton, L82, F|100/100\n|-ability|p2a: Tinkaton|Mold Breaker\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797602060
+}
