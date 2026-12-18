@@ -1,0 +1,12 @@
+{
+	"id": "gen9randomroulette-15-tq8omj",
+	"format": "[Gen 9] Random Roulette",
+	"players": [
+		"Bunny Easy",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆0p9o9i8\n|t:|1797602528\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1000\n|player|p2|0p9o9i8|1|1000\n|gen|8\n|tier|[Gen 8] Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797602528\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Tapu Koko|Tapu Koko, L77|100/100\n|switch|p2a: Glaceon|Glaceon, L90, F|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1a: Tapu Koko\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797602553\n|move|p2a: Glaceon|Protect|p2a: Glaceon\n|-singleturn|p2a: Glaceon|Protect\n|move|p1a: Tapu Koko|Wild Charge|p2a: Glaceon\n|-activate|p2a: Glaceon|move: Protect\n|\n|upkeep\n|turn|2\n|\n|t:|1797602561\n|move|p1a: Tapu Koko|Dazzling Gleam|p2a: Glaceon\n|-damage|p2a: Glaceon|78/100\n|move|p2a: Glaceon|Freeze-Dry|p1a: Tapu Koko\n|-damage|p1a: Tapu Koko|47/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797602576\n|move|p1a: Tapu Koko|Wild Charge|p2a: Glaceon\n|-damage|p2a: Glaceon|40/100\n|-damage|p1a: Tapu Koko|36/100|[from] Recoil\n|move|p2a: Glaceon|Freeze-Dry|p1a: Tapu Koko\n|-damage|p1a: Tapu Koko|0 fnt\n|faint|p1a: Tapu Koko\n|\n|upkeep\n|\n|t:|1797602576\n|switch|p1a: Cinderace|Cinderace, L73, F|100/100\n|turn|4\n|\n|t:|1797602592\n|move|p2a: Glaceon|Protect|p2a: Glaceon\n|-singleturn|p2a: Glaceon|Protect\n|move|p1a: Cinderace|Court Change||[still]\n|-start|p1a: Cinderace|typechange|Normal|[from] ability: Libero\n|-fail|p1a: Cinderace\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797602600
+}
