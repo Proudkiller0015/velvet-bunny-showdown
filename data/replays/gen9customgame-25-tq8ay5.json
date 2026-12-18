@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-25-tq8ay5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797589487\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|wolfe27|2|1304\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Pecharunt|\n|poke|p1|Corviknight|\n|poke|p1|Clodsire|\n|poke|p1|Cinderace|\n|poke|p1|Samurott-Hisui|\n|poke|p1|Cresselia|\n|poke|p2|Gyarados|\n|poke|p2|Walking Wake|\n|poke|p2|Malaconda|\n|poke|p2|Aerodactyl|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797589497\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Cresselia|Cresselia|444/444\n|switch|p2a: Aerodactyl|Aerodactyl, shiny|302/302\n|turn|1\n|\n|t:|1797589505\n|move|p2a: Aerodactyl|Stealth Rock|p1a: Cresselia\n|-sidestart|p1: Bunny Normal|move: Stealth Rock\n|move|p1a: Cresselia|Psyshock|p2a: Aerodactyl\n|-damage|p2a: Aerodactyl|134/302\n|\n|upkeep\n|turn|2\n|\n|t:|1797589510\n|move|p2a: Aerodactyl|Tailwind|p2a: Aerodactyl\n|-sidestart|p2: wolfe27|move: Tailwind\n|move|p1a: Cresselia|Thunderbolt|p2a: Aerodactyl\n|-supereffective|p2a: Aerodactyl\n|-damage|p2a: Aerodactyl|0 fnt\n|faint|p2a: Aerodactyl\n|\n|upkeep\n|\n|t:|1797589522\n|switch|p2a: Malaconda|Malaconda, shiny|372/372\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Malaconda\n|turn|3\n|\n|t:|1797589526\n|switch|p1a: Cinderace|Cinderace|301/301\n|move|p2a: Malaconda|Sucker Punch||[still]\n|-fail|p2a: Malaconda\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1797589533\n|switch|p2a: Walking Wake|Walking Wake|339/339\n|-activate|p2a: Walking Wake|ability: Protosynthesis\n|-start|p2a: Walking Wake|protosynthesisatk\n|-terastallize|p1a: Cinderace|Fire\n|move|p1a: Cinderace|Pyro Ball|p2a: Walking Wake\n|debug|Sunny Day fire boost\n|-resisted|p2a: Walking Wake\n|-damage|p2a: Walking Wake|240/339\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797589535
+}
