@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-5-tq8ay5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"digital david",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆digital david\n|j|☆Velvet Bunny\n|t:|1797577747\n|gametype|singles\n|player|p1|digital david|1|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Lycanroc-Dusk|\n|poke|p1|Tyranitar|\n|poke|p1|Arcanine-Hisui|\n|poke|p1|Cradily|\n|poke|p1|Minior|\n|poke|p1|Garganacl|\n|poke|p2|Clodsire|\n|poke|p2|Mandibuzz|\n|poke|p2|Skeledirge|\n|poke|p2|Clefable|\n|poke|p2|Alomomola|\n|poke|p2|Blissey|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **champion**. (PM me to change it.)\n|\n|t:|1797577757\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Lycanroc|Lycanroc-Dusk|291/291\n|switch|p2a: Clodsire|Clodsire|464/464\n|turn|1\n|\n|t:|1797577762\n|move|p1a: Lycanroc|Stealth Rock|p2a: Clodsire\n|-sidestart|p2: Velvet Bunny|move: Stealth Rock\n|move|p2a: Clodsire|Spikes|p1a: Lycanroc\n|-sidestart|p1: digital david|Spikes\n|\n|upkeep\n|turn|2\n|\n|t:|1797577772\n|move|p1a: Lycanroc|Taunt|p2a: Clodsire\n|-start|p2a: Clodsire|move: Taunt\n|cant|p2a: Clodsire|move: Taunt|Toxic Spikes\n|\n|upkeep\n|turn|3\n|\n|t:|1797577777\n|move|p1a: Lycanroc|Accelerock|p2a: Clodsire\n|-resisted|p2a: Clodsire\n|-damage|p2a: Clodsire|404/464\n|move|p2a: Clodsire|Poison Jab|p1a: Lycanroc\n|-resisted|p1a: Lycanroc\n|-crit|p1a: Lycanroc\n|-damage|p1a: Lycanroc|212/291\n|\n|-heal|p2a: Clodsire|433/464|[from] item: Black Sludge\n|upkeep\n|turn|4\n|\n|t:|1797577787\n|switch|p1a: Garganacl|Garganacl|404/404\n|-damage|p1a: Garganacl|354/404|[from] Spikes\n|move|p2a: Clodsire|Poison Jab|p1a: Garganacl\n|-resisted|p1a: Garganacl\n|-damage|p1a: Garganacl|331/404\n|-damage|p2a: Clodsire|356/464|[from] item: Rocky Helmet|[of] p1a: Garganacl\n|\n|-heal|p2a: Clodsire|385/464|[from] item: Black Sludge\n|-end|p2a: Clodsire|move: Taunt\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797577794
+}
