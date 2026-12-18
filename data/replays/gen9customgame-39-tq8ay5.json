@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-39-tq8ay5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797592953\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1241\n|player|p2|wolfe27|2|1274\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Sylveon|\n|poke|p1|Quagsire|\n|poke|p1|Skeledirge|\n|poke|p1|Dragonite|\n|poke|p1|Chansey|\n|poke|p1|Cresselia|\n|poke|p2|Gyarados|\n|poke|p2|Walking Wake|\n|poke|p2|Blaziken|\n|poke|p2|Aerodactyl|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797592956\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dragonite|Dragonite|386/386\n|switch|p2a: Blaziken|Blaziken|364/364\n|turn|1\n|\n|t:|1797592970\n|move|p1a: Dragonite|Dragon Claw|p2a: Blaziken\n|-damage|p2a: Blaziken|226/364\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|2\n|\n|t:|1797592978\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Dragonite|Roost||[still]\n|-fail|p1a: Dragonite|heal\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1797592984\n|-terastallize|p1a: Dragonite|Dragon\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Dragonite|Dragon Claw|p2a: Blaziken\n|-damage|p2a: Blaziken|156/364\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|4\n|\n|t:|1797592993\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Dragonite|Defog|p2a: Blaziken\n|-unboost|p2a: Blaziken|evasion|1\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797592995
+}
