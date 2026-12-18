@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-7-tq8omj",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797595795\n|gametype|singles\n|badge|p1|bronze|gen9customgame|3-3\n|player|p1|Bunny Normal|bunny.png|1322\n|player|p2|wolfe27|169|1193\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Roaring Moon|\n|poke|p1|Corviknight|\n|poke|p1|Skeledirge|\n|poke|p1|Blissey|\n|poke|p1|Eternatus-Eternamax|\n|poke|p1|Skarmory|\n|poke|p2|Gyarados|\n|poke|p2|Gouging Fire|\n|poke|p2|Blaziken|\n|poke|p2|Tyrantrum|\n|poke|p2|Ursaluna|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797595833\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Eternatus|Eternatus-Eternamax|714/714\n|switch|p2a: Blaziken|Blaziken|323/323\n|-ability|p1a: Eternatus|Pressure\n|-item|p2a: Blaziken|Air Balloon\n|turn|1\n|\n|t:|1797595842\n|move|p2a: Blaziken|Protect|p2a: Blaziken\n|-singleturn|p2a: Blaziken|Protect\n|move|p1a: Eternatus|Sludge Bomb|p2a: Blaziken\n|-activate|p2a: Blaziken|move: Protect\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|2\n|\n|t:|1797595855\n|move|p1a: Eternatus|Sludge Bomb|p2a: Blaziken\n|-damage|p2a: Blaziken|200/323\n|-enditem|p2a: Blaziken|Air Balloon\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1797595864\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Eternatus|Sludge Bomb|p2a: Blaziken\n|-damage|p2a: Blaziken|80/323\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|4\n|\n|t:|1797595874\n|move|p2a: Blaziken|Protect|p2a: Blaziken\n|-singleturn|p2a: Blaziken|Protect\n|move|p1a: Eternatus|Sludge Bomb|p2a: Blaziken\n|-activate|p2a: Blaziken|move: Protect\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797595879
+}
