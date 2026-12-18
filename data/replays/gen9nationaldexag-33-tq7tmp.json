@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-33-tq7tmp",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797572729\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1379\n|player|p2|Quinjets|102|1416\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Sylveon, M|\n|poke|p1|Ho-Oh|\n|poke|p1|Clodsire, M|\n|poke|p1|Kyurem-Black|\n|poke|p1|Gholdengo|\n|poke|p1|Chansey, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797572759\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ho-Oh|Ho-Oh|100/100\n|switch|p2a: Meowscarada|Meowscarada, M|100/100\n|turn|1\n|\n|t:|1797572767\n|-terastallize|p1a: Ho-Oh|Fire\n|move|p2a: Meowscarada|U-turn|p1a: Ho-Oh\n|-start|p2a: Meowscarada|typechange|Bug|[from] ability: Protean\n|-resisted|p1a: Ho-Oh\n|-damage|p1a: Ho-Oh|87/100\n|\n|t:|1797572773\n|switch|p2a: Slowking|Slowking, M, shiny|100/100|[from] U-turn\n|move|p1a: Ho-Oh|Sacred Fire|p2a: Slowking\n|-resisted|p2a: Slowking\n|-damage|p2a: Slowking|73/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797572781\n|move|p1a: Ho-Oh|Sacred Fire|p2a: Slowking|[miss]\n|-miss|p1a: Ho-Oh|p2a: Slowking\n|move|p2a: Slowking|Thunder Wave|p1a: Ho-Oh\n|-status|p1a: Ho-Oh|par\n|\n|upkeep\n|turn|3\n|\n|t:|1797572788\n|move|p1a: Ho-Oh|Sacred Fire|p2a: Slowking\n|-resisted|p2a: Slowking\n|-damage|p2a: Slowking|45/100\n|move|p2a: Slowking|Future Sight|p1a: Ho-Oh\n|-start|p2a: Slowking|move: Future Sight\n|\n|upkeep\n|turn|4\n|\n|t:|1797572794\n|move|p1a: Ho-Oh|Sacred Fire|p2a: Slowking\n|-resisted|p2a: Slowking\n|-damage|p2a: Slowking|12/100\n|-status|p2a: Slowking|brn\n|-prepare|p2a: Slowking|Chilly Reception|[premajor]\n|move|p2a: Slowking|Chilly Reception|p2a: Slowking\n|-weather|Snowscape\n|\n|t:|1797572807\n|switch|p2a: Iron Bundle|Iron Bundle, shiny|100/100|[from] Chilly Reception\n|-item|p2a: Iron Bundle|Air Balloon\n|\n|-weather|Snowscape|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797572810
+}
