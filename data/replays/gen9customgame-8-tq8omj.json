@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-8-tq8omj",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797596141\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1301\n|player|p2|wolfe27|169|1228\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Raging Bolt|\n|poke|p1|Dragapult|\n|poke|p1|Landorus-Therian|\n|poke|p1|Iron Valiant|\n|poke|p1|Zamazenta-*|\n|poke|p1|Darkrai|\n|poke|p2|Gyarados|\n|poke|p2|Gouging Fire|\n|poke|p2|Blaziken|\n|poke|p2|Tyrantrum|\n|poke|p2|Ursaluna|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797596145\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Landorus|Landorus-Therian|319/319\n|switch|p2a: Blaziken|Blaziken|323/323\n|-ability|p1a: Landorus|Intimidate|boost\n|-unboost|p2a: Blaziken|atk|1\n|-item|p2a: Blaziken|Air Balloon\n|turn|1\n|\n|t:|1797596165\n|move|p1a: Landorus|Stone Edge|p2a: Blaziken\n|-damage|p2a: Blaziken|194/323\n|-enditem|p2a: Blaziken|Air Balloon\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|2\n|\n|t:|1797596174\n|move|p1a: Landorus|U-turn|p2a: Blaziken\n|-resisted|p2a: Blaziken\n|-damage|p2a: Blaziken|180/323\n|\n|t:|1797596174\n|switch|p1a: Zamazenta|Zamazenta|325/325|[from] U-turn\n|-ability|p1a: Zamazenta|Dauntless Shield|boost\n|-boost|p1a: Zamazenta|def|1\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1797596187\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Zamazenta|Close Combat|p2a: Blaziken\n|-damage|p2a: Blaziken|47/323\n|-unboost|p1a: Zamazenta|def|1\n|-unboost|p1a: Zamazenta|spd|1\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|4\n|\n|t:|1797596197\n|move|p2a: Blaziken|Baton Pass|p2a: Blaziken\n|\n|t:|1797596209\n|switch|p2a: Charizard|Charizard|297/297|[from] Baton Pass\n|move|p1a: Zamazenta|Close Combat|p2a: Charizard\n|-resisted|p2a: Charizard\n|-damage|p2a: Charizard|213/297\n|-unboost|p1a: Zamazenta|def|1\n|-unboost|p1a: Zamazenta|spd|1\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797596219
+}
