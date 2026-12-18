@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-48-tq8ay5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797594102\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1236\n|player|p2|wolfe27|2|1279\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Alomomola|\n|poke|p1|Ting-Lu|\n|poke|p1|Skarmory|\n|poke|p1|Corviknight|\n|poke|p1|Raging Bolt|\n|poke|p1|Hatterene|\n|poke|p2|Gyarados|\n|poke|p2|Gouging Fire|\n|poke|p2|Blaziken|\n|poke|p2|Tyrantrum|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797594138\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ting-Lu|Ting-Lu|514/514\n|switch|p2a: Blaziken|Blaziken, shiny|364/364\n|-ability|p1a: Ting-Lu|Vessel of Ruin\n|turn|1\n|\n|t:|1797594146\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Ting-Lu|Earthquake|p2a: Blaziken\n|-supereffective|p2a: Blaziken\n|-damage|p2a: Blaziken|182/364\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|2\n|\n|t:|1797594154\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Ting-Lu|Earthquake|p2a: Blaziken\n|-supereffective|p2a: Blaziken\n|-damage|p2a: Blaziken|42/364\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1797594163\n|move|p2a: Blaziken|Baton Pass|p2a: Blaziken\n|\n|t:|1797594166\n|switch|p2a: Charizard|Charizard|297/297|[from] Baton Pass\n|move|p1a: Ting-Lu|Earthquake|p2a: Charizard\n|-immune|p2a: Charizard\n|\n|upkeep\n|turn|4\n|\n|t:|1797594184\n|detailschange|p2a: Charizard|Charizard-Mega-X\n|-mega|p2a: Charizard|Charizard|Charizardite X\n|move|p2a: Charizard|Dragon Claw|p1a: Ting-Lu\n|-damage|p1a: Ting-Lu|292/514\n|move|p1a: Ting-Lu|Rest|p1a: Ting-Lu\n|-status|p1a: Ting-Lu|slp|[from] move: Rest\n|-heal|p1a: Ting-Lu|514/514 slp|[silent]\n|\n|upkeep\n|turn|5\n|\n|t:|1797594193\n|move|p2a: Charizard|Dragon Claw|p1a: Ting-Lu\n|-damage|p1a: Ting-Lu|285/514 slp\n|cant|p1a: Ting-Lu|slp\n|\n|-heal|p1a: Ting-Lu|317/514 slp|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797594195
+}
