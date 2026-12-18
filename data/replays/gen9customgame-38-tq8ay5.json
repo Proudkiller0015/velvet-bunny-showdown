@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-38-tq8ay5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797592660\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1257\n|player|p2|wolfe27|2|1258\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Corviknight|\n|poke|p1|Clodsire|\n|poke|p1|Mew|\n|poke|p1|Roaring Moon|\n|poke|p1|Avalugg-Hisui|\n|poke|p1|Sinistcha|\n|poke|p2|Gyarados|\n|poke|p2|Walking Wake|\n|poke|p2|Blaziken|\n|poke|p2|Aerodactyl|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797592704\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Mew|Mew|404/404\n|switch|p2a: Blaziken|Blaziken|364/364\n|turn|1\n|\n|t:|1797592716\n|move|p1a: Mew|Future Sight|p2a: Blaziken\n|-start|p1a: Mew|move: Future Sight\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|2\n|\n|t:|1797592722\n|switch|p1a: Clodsire|Clodsire|464/464\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1797592729\n|move|p2a: Blaziken|Baton Pass|p2a: Blaziken\n|\n|t:|1797592731\n|switch|p2a: Walking Wake|Walking Wake|402/402|[from] Baton Pass\n|-enditem|p2a: Walking Wake|Booster Energy\n|-activate|p2a: Walking Wake|ability: Protosynthesis|[fromitem]\n|-start|p2a: Walking Wake|protosynthesisatk\n|move|p1a: Clodsire|Poison Jab|p2a: Walking Wake\n|-damage|p2a: Walking Wake|324/402\n|\n|-end|p2a: Walking Wake|move: Future Sight\n|-damage|p2a: Walking Wake|173/402\n|upkeep\n|turn|4\n|\n|t:|1797592746\n|move|p2a: Walking Wake|Waterfall|p1a: Clodsire\n|debug|Protosynthesis atk boost\n|-supereffective|p1a: Clodsire\n|-damage|p1a: Clodsire|0 fnt\n|faint|p1a: Clodsire\n|\n|upkeep\n|\n|t:|1797592746\n|switch|p1a: Roaring Moon|Roaring Moon|414/414\n|turn|5\n|\n|t:|1797592753\n|move|p2a: Walking Wake|Dragon Claw|p1a: Roaring Moon\n|debug|Protosynthesis atk boost\n|-supereffective|p1a: Roaring Moon\n|-damage|p1a: Roaring Moon|0 fnt\n|faint|p1a: Roaring Moon\n|-end|p1a: Roaring Moon|Protosynthesis|[silent]\n|\n|upkeep\n|\n|t:|1797592753\n|switch|p1a: Sinistcha|Sinistcha|346/346\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797592755
+}
