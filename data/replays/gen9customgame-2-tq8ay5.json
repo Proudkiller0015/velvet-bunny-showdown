@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-2-tq8ay5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"digital david",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆digital david\n|j|☆Velvet Bunny\n|t:|1797576942\n|gametype|singles\n|player|p1|digital david|1|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Custom Game\n|clearpoke\n|poke|p1|Tyranitar|\n|poke|p1|Cradily|\n|poke|p1|Arcanine-Hisui|\n|poke|p1|Lycanroc-Dusk|\n|poke|p1|Minior|\n|poke|p1|Garganacl|\n|poke|p2|Landorus-Therian|\n|poke|p2|Samurott-Hisui|\n|poke|p2|Iron Valiant|\n|poke|p2|Corviknight|\n|poke|p2|Ursaluna|\n|poke|p2|Raging Bolt|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1797576948\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Cradily|Cradily|376/376\n|switch|p2a: Ursaluna|Ursaluna|463/463\n|-ability|p2a: Ursaluna|Unnerve\n|turn|1\n|\n|t:|1797576959\n|move|p2a: Ursaluna|Ice Punch|p1a: Cradily\n|-supereffective|p1a: Cradily\n|-damage|p1a: Cradily|152/376\n|move|p1a: Cradily|Stealth Rock|p2a: Ursaluna\n|-sidestart|p2: Velvet Bunny|move: Stealth Rock\n|\n|-heal|p1a: Cradily|175/376|[from] item: Leftovers\n|-status|p2a: Ursaluna|brn|[from] item: Flame Orb\n|upkeep\n|turn|2\n|\n|t:|1797576969\n|move|p2a: Ursaluna|Facade|p1a: Cradily\n|-resisted|p1a: Cradily\n|-damage|p1a: Cradily|37/376\n|move|p1a: Cradily|Giga Drain|p2a: Ursaluna\n|-supereffective|p2a: Ursaluna\n|-damage|p2a: Ursaluna|287/463 brn\n|-heal|p1a: Cradily|125/376|[from] drain|[of] p2a: Ursaluna\n|\n|-heal|p1a: Cradily|148/376|[from] item: Leftovers\n|-damage|p2a: Ursaluna|259/463 brn|[from] brn\n|upkeep\n|turn|3\n|\n|t:|1797576980\n|-terastallize|p2a: Ursaluna|Ghost\n|move|p2a: Ursaluna|Facade|p1a: Cradily\n|-resisted|p1a: Cradily\n|-damage|p1a: Cradily|0 fnt\n|faint|p1a: Cradily\n|\n|-damage|p2a: Ursaluna|231/463 brn|[from] brn\n|upkeep\n|\n|t:|1797576989\n|switch|p1a: Arcanine|Arcanine-Hisui|331/331\n|turn|4\n|\n|t:|1797576993\n|move|p1a: Arcanine|Head Smash|p2a: Ursaluna\n|-damage|p2a: Ursaluna|0 fnt\n|faint|p2a: Ursaluna\n|debug|damage event failed\n|\n|upkeep\n|\n|t:|1797576993\n|switch|p2a: Landorus|Landorus-Therian|382/382\n|-damage|p2a: Landorus|335/382|[from] Stealth Rock\n|-ability|p2a: Landorus|Intimidate|boost\n|-unboost|p1a: Arcanine|atk|1\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797576994
+}
