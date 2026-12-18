@@ -1,0 +1,12 @@
+{
+	"id": "gen5randombattle-19-tq8omj",
+	"format": "[Gen 5] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1797612027\n|gametype|singles\n|badge|p1|gold|gen5randombattle|1-1\n|badge|p2|silver|gen5randombattle|2-2\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|0p9o9i8|101|1125\n|gen|5\n|tier|[Gen 5] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797612027\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Lugia|Lugia, L70|100/100\n|switch|p2a: Eelektross|Eelektross, L86, M|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797612041\n|move|p1a: Lugia|Roost||[still]\n|-fail|p1a: Lugia|heal\n|move|p2a: Eelektross|Thunderbolt|p1a: Lugia\n|-supereffective|p1a: Lugia\n|-damage|p1a: Lugia|65/100\n|\n|-heal|p1a: Lugia|71/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797612049\n|move|p1a: Lugia|Aeroblast|p2a: Eelektross\n|-resisted|p2a: Eelektross\n|-damage|p2a: Eelektross|87/100\n|move|p2a: Eelektross|Thunderbolt|p1a: Lugia\n|-supereffective|p1a: Lugia\n|-damage|p1a: Lugia|10/100\n|\n|-heal|p1a: Lugia|16/100|[from] item: Leftovers\n|-heal|p2a: Eelektross|93/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797612056\n|move|p1a: Lugia|Aeroblast|p2a: Eelektross\n|-resisted|p2a: Eelektross\n|-damage|p2a: Eelektross|78/100\n|move|p2a: Eelektross|Thunderbolt|p1a: Lugia\n|-supereffective|p1a: Lugia\n|-damage|p1a: Lugia|0 fnt\n|faint|p1a: Lugia\n|\n|-heal|p2a: Eelektross|84/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1797612056\n|switch|p1a: Genesect|Genesect, L72|100/100\n|-ability|p1a: Genesect|Download|boost\n|-boost|p1a: Genesect|atk|1\n|turn|4\n|\n|t:|1797612069\n|move|p1a: Genesect|Ice Beam|p2a: Eelektross\n|-damage|p2a: Eelektross|64/100\n|move|p2a: Eelektross|Thunderbolt|p1a: Genesect\n|-damage|p1a: Genesect|45/100\n|\n|-heal|p2a: Eelektross|70/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1797612076\n|move|p1a: Genesect|Ice Beam|p2a: Eelektross\n|-damage|p2a: Eelektross|48/100\n|move|p2a: Eelektross|Thunderbolt|p1a: Genesect\n|-damage|p1a: Genesect|0 fnt\n|faint|p1a: Genesect\n|\n|-heal|p2a: Eelektross|54/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1797612076\n|switch|p1a: Hitmonchan|Hitmonchan, L86, M|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797612080
+}
