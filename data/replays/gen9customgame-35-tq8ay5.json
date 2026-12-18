@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-35-tq8ay5",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797592021\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1315\n|player|p2|wolfe27|2|1200\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Samurott-Hisui|\n|poke|p1|Landorus-Therian|\n|poke|p1|Kingambit|\n|poke|p1|Gholdengo|\n|poke|p1|Sinistcha|\n|poke|p1|Hoopa-Unbound|\n|poke|p2|Gyarados|\n|poke|p2|Walking Wake|\n|poke|p2|Blaziken|\n|poke|p2|Aerodactyl|\n|poke|p2|Ursaluna-Bloodmoon|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797592027\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Samurott|Samurott-Hisui|383/383\n|switch|p2a: Blaziken|Blaziken|364/364\n|turn|1\n|\n|t:|1797592040\n|-terastallize|p1a: Samurott|Poison\n|move|p1a: Samurott|Aqua Cutter|p2a: Blaziken\n|debug|Sharpness boost\n|-supereffective|p2a: Blaziken\n|-crit|p2a: Blaziken\n|-enditem|p2a: Blaziken|Focus Sash\n|-damage|p2a: Blaziken|1/364\n|move|p2a: Blaziken|Swords Dance|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|2\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|2\n|\n|t:|1797592050\n|move|p2a: Blaziken|Baton Pass|p2a: Blaziken\n|\n|t:|1797592052\n|switch|p2a: Walking Wake|Walking Wake|402/402|[from] Baton Pass\n|-enditem|p2a: Walking Wake|Booster Energy\n|-activate|p2a: Walking Wake|ability: Protosynthesis|[fromitem]\n|-start|p2a: Walking Wake|protosynthesisatk\n|move|p1a: Samurott|Aqua Cutter|p2a: Walking Wake\n|debug|Sharpness boost\n|-resisted|p2a: Walking Wake\n|-damage|p2a: Walking Wake|361/402\n|\n|upkeep\n|turn|3\n|\n|t:|1797592066\n|move|p2a: Walking Wake|Waterfall|p1a: Samurott\n|debug|Protosynthesis atk boost\n|-damage|p1a: Samurott|13/383\n|move|p1a: Samurott|Sacred Sword|p2a: Walking Wake\n|debug|Sharpness boost\n|debug|Negating (sp)def boost/penalty.\n|-damage|p2a: Walking Wake|215/402\n|\n|upkeep\n|turn|4\n|\n|t:|1797592072\n|switch|p1a: Sinistcha|Sinistcha|346/346\n|move|p2a: Walking Wake|Waterfall|p1a: Sinistcha\n|debug|Protosynthesis atk boost\n|-resisted|p1a: Sinistcha\n|-damage|p1a: Sinistcha|235/346\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797592075
+}
