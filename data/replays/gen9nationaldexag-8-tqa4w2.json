@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-8-tqa4w2",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797668263\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1350\n|player|p2|Quinjets|169|1434\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Great Tusk|\n|poke|p1|Hatterene, F|\n|poke|p1|Deoxys-Speed|\n|poke|p1|Tyranitar, M|\n|poke|p1|Ditto|\n|poke|p1|Iron Valiant|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Gliscor, M|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797668265\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Valiant|Iron Valiant|100/100\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|turn|1\n|\n|t:|1797668288\n|move|p2a: Meowscarada|U-turn|p1a: Iron Valiant\n|-start|p2a: Meowscarada|typechange|Bug|[from] ability: Protean\n|-resisted|p1a: Iron Valiant\n|-crit|p1a: Iron Valiant\n|-damage|p1a: Iron Valiant|84/100\n|\n|t:|1797668294\n|switch|p2a: Slowking|Slowking, F, shiny|100/100|[from] U-turn\n|move|p1a: Iron Valiant|Moonblast|p2a: Slowking\n|-damage|p2a: Slowking|59/100\n|-unboost|p2a: Slowking|spa|1\n|\n|upkeep\n|turn|2\n|\n|t:|1797668302\n|-terastallize|p1a: Iron Valiant|Ghost\n|move|p1a: Iron Valiant|Moonblast|p2a: Slowking\n|-damage|p2a: Slowking|16/100\n|move|p2a: Slowking|Future Sight|p1a: Iron Valiant\n|-start|p2a: Slowking|move: Future Sight\n|\n|upkeep\n|turn|3\n|\n|t:|1797668314\n|switch|p2a: Mawile|Mawile, F, shiny|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Iron Valiant|atk|1\n|move|p1a: Iron Valiant|Moonblast|p2a: Mawile\n|-resisted|p2a: Mawile\n|-damage|p2a: Mawile|38/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797668322\n|detailschange|p2a: Mawile|Mawile-Mega, F, shiny\n|-mega|p2a: Mawile|Mawile|Mawilite\n|move|p2a: Mawile|Sucker Punch|p1a: Iron Valiant\n|-supereffective|p1a: Iron Valiant\n|-damage|p1a: Iron Valiant|0 fnt\n|faint|p1a: Iron Valiant\n|-end|p1a: Iron Valiant|Quark Drive|[silent]\n|\n|-hint|Future Sight did not hit because the target is fainted.\n|upkeep\n|\n|t:|1797668322\n|switch|p1a: Great Tusk|Great Tusk|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797668336
+}
