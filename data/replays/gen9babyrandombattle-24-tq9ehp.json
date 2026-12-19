@@ -1,0 +1,12 @@
+{
+	"id": "gen9babyrandombattle-24-tq9ehp",
+	"format": "[Gen 9] Baby Random Battle",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1797648935\n|gametype|singles\n|player|p1|GospelBillie|1|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Baby Random Battle\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797648935\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Eevee|Eevee, L7, F|100/100\n|switch|p2a: Snover|Snover, L7, M|100/100\n|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Snover\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1797648939\n|move|p1a: Eevee|Wish|p1a: Eevee\n|move|p2a: Snover|Swords Dance|p2a: Snover\n|-boost|p2a: Snover|atk|2\n|\n|-weather|Snowscape|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1797648943\n|move|p1a: Eevee|Body Slam|p2a: Snover\n|-crit|p2a: Snover\n|-damage|p2a: Snover|59/100\n|move|p2a: Snover|Swords Dance|p2a: Snover\n|-boost|p2a: Snover|atk|2\n|\n|-weather|Snowscape|[upkeep]\n|upkeep\n|turn|3\n|\n|t:|1797648947\n|move|p2a: Snover|Ice Shard|p1a: Eevee\n|-damage|p1a: Eevee|58/100\n|move|p1a: Eevee|Body Slam|p2a: Snover\n|-damage|p2a: Snover|32/100\n|\n|-weather|Snowscape|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1797648951\n|move|p2a: Snover|Ice Shard|p1a: Eevee\n|-damage|p1a: Eevee|22/100\n|move|p1a: Eevee|Body Slam|p2a: Snover\n|-damage|p2a: Snover|4/100\n|-status|p2a: Snover|par\n|\n|-weather|Snowscape|[upkeep]\n|upkeep\n|turn|5\n|\n|t:|1797648953\n|move|p2a: Snover|Ice Shard|p1a: Eevee\n|-damage|p1a: Eevee|0 fnt\n|faint|p1a: Eevee\n|\n|-weather|none\n|upkeep\n|\n|t:|1797648959\n|switch|p1a: Drilbur|Drilbur, L6, M|100/100\n|-ability|p1a: Drilbur|Mold Breaker\n|turn|6\n|\n|t:|1797648962\n|move|p2a: Snover|Ice Shard|p1a: Drilbur\n|-supereffective|p1a: Drilbur\n|-damage|p1a: Drilbur|0 fnt\n|faint|p1a: Drilbur\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1797648963
+}
