@@ -1,0 +1,12 @@
+{
+	"id": "gen9babyrandombattle-4-tqa1py",
+	"format": "[Gen 9] Baby Random Battle",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1797661242\n|gametype|singles\n|player|p1|GospelBillie|170|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Baby Random Battle\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797661242\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Koffing|Koffing, L7, F|100/100\n|switch|p2a: Shroomish|Shroomish, L8, M|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1797661247\n|move|p2a: Shroomish|Giga Drain|p1a: Koffing\n|-resisted|p1a: Koffing\n|-damage|p1a: Koffing|85/100\n|move|p1a: Koffing|Toxic Spikes|p2a: Shroomish\n|-sidestart|p2: Velvet Bunny|move: Toxic Spikes\n|\n|upkeep\n|turn|2\n|\n|t:|1797661249\n|move|p2a: Shroomish|Sludge Bomb|p1a: Koffing\n|-resisted|p1a: Koffing\n|-damage|p1a: Koffing|74/100\n|move|p1a: Koffing|Toxic Spikes|p2a: Shroomish\n|-sidestart|p2: Velvet Bunny|move: Toxic Spikes\n|\n|upkeep\n|turn|3\n|\n|t:|1797661251\n|move|p2a: Shroomish|Stun Spore|p1a: Koffing|[miss]\n|-miss|p2a: Shroomish|p1a: Koffing\n|move|p1a: Koffing|Pain Split|p2a: Shroomish\n|-sethp|p2a: Shroomish|81/100|[from] move: Pain Split|[silent]\n|-sethp|p1a: Koffing|97/100|[from] move: Pain Split\n|\n|upkeep\n|turn|4\n|\n|t:|1797661253\n|move|p2a: Shroomish|Stun Spore|p1a: Koffing\n|-status|p1a: Koffing|par\n|move|p1a: Koffing|Sludge Bomb|p2a: Shroomish\n|-supereffective|p2a: Shroomish\n|-damage|p2a: Shroomish|36/100\n|\n|upkeep\n|turn|5\n|\n|t:|1797661255\n|switch|p2a: Trapinch|Trapinch, L6, F|100/100\n|-status|p2a: Trapinch|tox\n|move|p1a: Koffing|Sludge Bomb|p2a: Trapinch\n|-resisted|p2a: Trapinch\n|-damage|p2a: Trapinch|80/100 tox\n|\n|-damage|p2a: Trapinch|75/100 tox|[from] psn\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797661267
+}
