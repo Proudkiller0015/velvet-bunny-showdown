@@ -1,0 +1,12 @@
+{
+	"id": "gen2ou-32-tqa4w2",
+	"format": "[Gen 2] OU",
+	"players": [
+		"Bunny Easy",
+		"gogo0829"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆gogo0829\n|t:|1797686794\n|gametype|singles\n|badge|p2|silver|gen2ou|2-2\n|player|p1|Bunny Easy|bunny.png|1026\n|player|p2|gogo0829|102|1089\n|gen|2\n|tier|[Gen 2] OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797686794\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Starmie|Starmie|100/100\n|switch|p2a: Gengar|Gengar, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797686802\n|move|p1a: Starmie|Surf|p2a: Gengar\n|-crit|p2a: Gengar\n|-damage|p2a: Gengar|24/100\n|move|p2a: Gengar|Confuse Ray|p1a: Starmie\n|-start|p1a: Starmie|confusion\n|\n|-heal|p2a: Gengar|30/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797686829\n|switch|p2a: Raikou|Raikou|100/100\n|-activate|p1a: Starmie|confusion\n|move|p1a: Starmie|Surf|p2a: Raikou\n|-damage|p2a: Raikou|69/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797686837\n|-end|p1a: Starmie|confusion\n|move|p1a: Starmie|Surf|p2a: Raikou\n|-damage|p2a: Raikou|39/100\n|move|p2a: Raikou|Thunderbolt|p1a: Starmie\n|-supereffective|p1a: Starmie\n|-damage|p1a: Starmie|3/100\n|\n|-heal|p1a: Starmie|9/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797686847\n|move|p1a: Starmie|Surf|p2a: Raikou\n|-damage|p2a: Raikou|11/100\n|move|p2a: Raikou|Thunderbolt|p1a: Starmie\n|-supereffective|p1a: Starmie\n|-damage|p1a: Starmie|0 fnt\n|faint|p1a: Starmie\n|\n|t:|1797686847\n|switch|p1a: Marowak|Marowak, M|100/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797686856
+}
