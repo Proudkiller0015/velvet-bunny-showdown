@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-21-tqa4w2",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797677175\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1358\n|player|p2|Quinjets|169|1416\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Torkoal, F|\n|poke|p1|Hatterene, F|\n|poke|p1|Corviknight, F|\n|poke|p1|Deoxys-Speed|\n|poke|p1|Grimmsnarl, M|\n|poke|p1|Kyurem-White|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, F|\n|poke|p2|Gliscor, M|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797677201\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Miraidon|Miraidon, shiny|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1797677208\n|move|p2a: Miraidon|Draco Meteor|p1a: Kyurem\n|-supereffective|p1a: Kyurem\n|-damage|p1a: Kyurem|0 fnt\n|-unboost|p2a: Miraidon|spa|2\n|faint|p1a: Kyurem\n|\n|upkeep\n|\n|t:|1797677210\n|switch|p1a: Hatterene|Hatterene, F|100/100\n|turn|2\n|\n|t:|1797677216\n|move|p2a: Miraidon|Volt Switch|p1a: Hatterene\n|-damage|p1a: Hatterene|77/100\n|\n|t:|1797677219\n|switch|p2a: Slowking|Slowking, M, shiny|100/100|[from] Volt Switch\n|move|p1a: Hatterene|Future Sight|p2a: Slowking\n|-start|p1a: Hatterene|move: Future Sight\n|\n|upkeep\n|turn|3\n|\n|t:|1797677223\n|move|p1a: Hatterene|Shadow Ball|p2a: Slowking\n|-supereffective|p2a: Slowking\n|-damage|p2a: Slowking|65/100\n|move|p2a: Slowking|Future Sight|p1a: Hatterene\n|-start|p2a: Slowking|move: Future Sight\n|\n|upkeep\n|turn|4\n|\n|t:|1797677230\n|move|p1a: Hatterene|Shadow Ball|p2a: Slowking\n|-supereffective|p2a: Slowking\n|-damage|p2a: Slowking|30/100\n|move|p2a: Slowking|Thunder Wave|p1a: Hatterene\n|move|p1a: Hatterene|Thunder Wave|p2a: Slowking|[from] ability: Magic Bounce\n|-status|p2a: Slowking|par\n|\n|-end|p2a: Slowking|move: Future Sight\n|-resisted|p2a: Slowking\n|-damage|p2a: Slowking|10/100 par\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797677236
+}
