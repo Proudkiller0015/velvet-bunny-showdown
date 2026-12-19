@@ -1,0 +1,12 @@
+{
+	"id": "gen2ou-4-tqap13",
+	"format": "[Gen 2] OU",
+	"players": [
+		"Bunny Hard",
+		"gogo0829"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆gogo0829\n|t:|1797689306\n|gametype|singles\n|badge|p1|gold|gen2ou|1-1\n|badge|p2|bronze|gen2ou|3-3\n|player|p1|Bunny Hard|bunny.png|1298\n|player|p2|gogo0829|170|1077\n|gen|2\n|tier|[Gen 2] OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797689306\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Snorlax|Snorlax, M|100/100\n|switch|p2a: Snorlax|Snorlax, M|100/100\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1797689315\n|move|p2a: Snorlax|Ice Beam|p1a: Snorlax\n|-damage|p1a: Snorlax|91/100\n|move|p1a: Snorlax|Lovely Kiss|p2a: Snorlax\n|-status|p2a: Snorlax|slp|[from] move: Lovely Kiss\n|\n|-heal|p1a: Snorlax|97/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797689329\n|switch|p1a: Zapdos|Zapdos|100/100\n|cant|p2a: Snorlax|slp\n|\n|upkeep\n|turn|3\n|\n|t:|1797689334\n|move|p1a: Zapdos|Thunder|p2a: Snorlax|[miss]\n|-miss|p1a: Zapdos\n|cant|p2a: Snorlax|slp\n|\n|upkeep\n|turn|4\n|\n|t:|1797689339\n|move|p1a: Zapdos|Rest|p1a: Zapdos\n|-fail|p1a: Zapdos\n|-curestatus|p2a: Snorlax|slp|[msg]\n|move|p2a: Snorlax|Counter|p1a: Zapdos\n|-fail|p1a: Zapdos\n|\n|upkeep\n|turn|5\n|\n|t:|1797689350\n|move|p1a: Zapdos|Hidden Power|p2a: Snorlax\n|-damage|p2a: Snorlax|88/100\n|move|p2a: Snorlax|Ice Beam|p1a: Zapdos\n|-supereffective|p1a: Zapdos\n|-damage|p1a: Zapdos|69/100\n|\n|-heal|p1a: Zapdos|75/100|[from] item: Leftovers\n|-heal|p2a: Snorlax|95/100|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797689354
+}
