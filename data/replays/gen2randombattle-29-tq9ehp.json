@@ -1,0 +1,12 @@
+{
+	"id": "gen2randombattle-29-tq9ehp",
+	"format": "[Gen 2] Random Battle",
+	"players": [
+		"Bunny Easy",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆0p9o9i8\n|t:|1797651992\n|gametype|singles\n|badge|p1|silver|gen2randombattle|2-2\n|badge|p2|gold|gen2randombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1003\n|player|p2|0p9o9i8|266|1081\n|gen|2\n|tier|[Gen 2] Random Battle\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797651992\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Rhydon|Rhydon, L65, M|100/100\n|switch|p2a: Ariados|Ariados, L81, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797652042\n|switch|p2a: Feraligatr|Feraligatr, L69, M|100/100\n|move|p1a: Rhydon|Rock Slide|p2a: Feraligatr\n|-damage|p2a: Feraligatr|72/100\n|\n|-heal|p2a: Feraligatr|79/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797652049\n|move|p2a: Feraligatr|Surf|p1a: Rhydon\n|-supereffective|p1a: Rhydon\n|-damage|p1a: Rhydon|0 fnt\n|faint|p1a: Rhydon\n|\n|t:|1797652049\n|switch|p1a: Zapdos|Zapdos, L65|100/100\n|\n|-heal|p2a: Feraligatr|85/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797652069\n|move|p1a: Zapdos|Thunder|p2a: Feraligatr\n|-supereffective|p2a: Feraligatr\n|-damage|p2a: Feraligatr|0 fnt\n|faint|p2a: Feraligatr\n|\n|t:|1797652089\n|switch|p2a: Raikou|Raikou, L65|100/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797652093\n|move|p2a: Raikou|Thunder|p1a: Zapdos\n|-damage|p1a: Zapdos|56/100\n|-status|p1a: Zapdos|par\n|move|p1a: Zapdos|Thunder|p2a: Raikou\n|-resisted|p2a: Raikou\n|-damage|p2a: Raikou|80/100\n|\n|-heal|p2a: Raikou|86/100|[from] item: Leftovers\n|-heal|p1a: Zapdos|62/100 par|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797652103
+}
