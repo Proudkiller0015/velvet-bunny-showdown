@@ -1,0 +1,12 @@
+{
+	"id": "gen2ou-31-tqa4w2",
+	"format": "[Gen 2] OU",
+	"players": [
+		"Bunny Easy",
+		"gogo0829"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆gogo0829\n|t:|1797685556\n|gametype|singles\n|badge|p2|silver|gen2ou|2-2\n|player|p1|Bunny Easy|bunny.png|1034\n|player|p2|gogo0829|102|1051\n|gen|2\n|tier|[Gen 2] OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797685556\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Forretress|Forretress, M|100/100\n|switch|p2a: Gengar|Gengar, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797685562\n|move|p2a: Gengar|Confuse Ray|p1a: Forretress\n|-start|p1a: Forretress|confusion\n|-activate|p1a: Forretress|confusion\n|-damage|p1a: Forretress|93/100|[from] confusion\n|\n|-heal|p1a: Forretress|99/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797685569\n|move|p2a: Gengar|Hypnosis|p1a: Forretress|[miss]\n|-miss|p2a: Gengar\n|-activate|p1a: Forretress|confusion\n|move|p1a: Forretress|Hidden Power|p2a: Gengar\n|-damage|p2a: Gengar|85/100\n|\n|-heal|p2a: Gengar|91/100|[from] item: Leftovers\n|-heal|p1a: Forretress|100/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797685577\n|move|p2a: Gengar|Hypnosis|p1a: Forretress\n|-status|p1a: Forretress|slp|[from] move: Hypnosis\n|cant|p1a: Forretress|slp\n|\n|-heal|p2a: Gengar|97/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797685584\n|move|p2a: Gengar|Nightmare|p1a: Forretress\n|-start|p1a: Forretress|Nightmare\n|cant|p1a: Forretress|slp\n|-damage|p1a: Forretress|76/100 slp|[from] Nightmare|[of] p2a: Gengar\n|\n|-heal|p2a: Gengar|100/100|[from] item: Leftovers\n|-heal|p1a: Forretress|82/100 slp|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797685596
+}
