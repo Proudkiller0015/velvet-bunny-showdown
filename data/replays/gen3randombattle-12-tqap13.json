@@ -1,0 +1,12 @@
+{
+	"id": "gen3randombattle-12-tqap13",
+	"format": "[Gen 3] Random Battle",
+	"players": [
+		"Bunny Hard",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆0p9o9i8\n|t:|1797701946\n|gametype|singles\n|badge|p1|silver|gen3randombattle|2-2\n|badge|p2|gold|gen3randombattle|1-1\n|player|p1|Bunny Hard|bunny.png|1283\n|player|p2|0p9o9i8|170|1291\n|gen|3\n|tier|[Gen 3] Random Battle\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Switch Priority Clause Mod: Faster Pokémon switch first\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797701946\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Hitmonlee|Hitmonlee, L84, M|100/100\n|switch|p2a: Granbull|Granbull, L83, M|100/100\n|-ability|p2a: Granbull|Intimidate|boost\n|-unboost|p1a: Hitmonlee|atk|1\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1797701958\n|switch|p1a: Cacturne|Cacturne, L96, M|100/100\n|move|p2a: Granbull|Double-Edge|p1a: Cacturne\n|-damage|p1a: Cacturne|11/100\n|-damage|p2a: Granbull|70/100|[from] Recoil\n|\n|-heal|p1a: Cacturne|17/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797701962\n|-singleturn|p1a: Cacturne|move: Focus Punch\n|move|p2a: Granbull|Double-Edge|p1a: Cacturne\n|-damage|p1a: Cacturne|0 fnt\n|-damage|p2a: Granbull|65/100|[from] Recoil\n|faint|p1a: Cacturne\n|\n|t:|1797701963\n|switch|p1a: Hitmonlee|Hitmonlee, L84, M|100/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797701965\n|move|p1a: Hitmonlee|Brick Break|p2a: Granbull\n|-supereffective|p2a: Granbull\n|-damage|p2a: Granbull|0 fnt\n|faint|p2a: Granbull\n|\n|t:|1797701977\n|switch|p2a: Ariados|Ariados, L98, M|100/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797701981\n|switch|p1a: Wigglytuff|Wigglytuff, L92, M|100/100\n|move|p2a: Ariados|Sludge Bomb|p1a: Wigglytuff\n|-damage|p1a: Wigglytuff|56/100\n|-status|p1a: Wigglytuff|psn\n|\n|-heal|p1a: Wigglytuff|62/100 psn|[from] item: Leftovers\n|-damage|p1a: Wigglytuff|50/100 psn|[from] psn\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797701996
+}
