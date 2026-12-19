@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-20-tqa4w2",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797675016\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1338\n|player|p2|Quinjets|169|1441\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Gholdengo|\n|poke|p1|Corviknight, M|\n|poke|p1|Kyurem-White|\n|poke|p1|Rillaboom, F|\n|poke|p1|Tyranitar, F|\n|poke|p1|Glimmora, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797675019\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1797675023\n|move|p2a: Meowscarada|U-turn|p1a: Kyurem\n|-start|p2a: Meowscarada|typechange|Bug|[from] ability: Protean\n|-damage|p1a: Kyurem|71/100\n|\n|t:|1797675026\n|switch|p2a: Slowking|Slowking, M, shiny|100/100|[from] U-turn\n|move|p1a: Kyurem|Freeze-Dry|p2a: Slowking\n|-supereffective|p2a: Slowking\n|-damage|p2a: Slowking|28/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797675067\n|move|p1a: Kyurem|Freeze-Dry|p2a: Slowking\n|-supereffective|p2a: Slowking\n|-damage|p2a: Slowking|0 fnt\n|faint|p2a: Slowking\n|\n|upkeep\n|\n|t:|1797675089\n|switch|p2a: Miraidon|Miraidon, shiny|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|3\n|\n|t:|1797675095\n|move|p2a: Miraidon|Draco Meteor|p1a: Kyurem\n|-supereffective|p1a: Kyurem\n|-damage|p1a: Kyurem|0 fnt\n|-unboost|p2a: Miraidon|spa|2\n|faint|p1a: Kyurem\n|\n|upkeep\n|\n|t:|1797675096\n|switch|p1a: Rillaboom|Rillaboom, F|100/100\n|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom\n|turn|4\n|\n|t:|1797675103\n|move|p2a: Miraidon|Volt Switch|p1a: Rillaboom\n|-resisted|p1a: Rillaboom\n|-damage|p1a: Rillaboom|85/100\n|\n|t:|1797675112\n|switch|p2a: Meowscarada|Meowscarada, F|100/100|[from] Volt Switch\n|move|p1a: Rillaboom|Swords Dance|p1a: Rillaboom\n|-boost|p1a: Rillaboom|atk|2\n|\n|-heal|p1a: Rillaboom|91/100|[from] Grassy Terrain\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797675116
+}
