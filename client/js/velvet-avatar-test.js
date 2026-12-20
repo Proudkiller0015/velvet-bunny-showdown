@@ -10,6 +10,10 @@
  * real battle screen.
  *
  * Open it with /avatartest, from Options ("Test a custom avatar") or from the avatar picker.
+ *
+ * Animated GIFs stay animated (custom avatars can be .gif, as on main Showdown), with "Download GIF"
+ * to keep the animation, or a Static mode that shows one chosen frame and downloads it as a PNG.
+ * Reading and writing GIFs is lib/omggif.js.
  */
 (function () {
 	'use strict';
@@ -116,10 +120,17 @@
 		cur.getContext('2d').drawImage(c0, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
 
 		var block = blockSize(cur.getContext('2d').getImageData(0, 0, box.w, box.h).data, box.w, box.h);
+		var out = shrink(cur, block, mode);
+		return { src: out.canvas.toDataURL('image/png'), from: [w0, h0], to: out.to, pixelArt: out.pixelArt, opaque: box.w === w0 && box.h === h0 && data[3] > 8 };
+	}
+
+	// The figure, already cut out of its picture, to 80x80: every frame of an animation goes through here
+	// with the same cut-out and block size, so the figure doesn't jump between frames.
+	function shrink(cur, block, mode) {
 		var pixelArt = mode === 'pixel' || (mode !== 'smooth' && block > 1);
 		if (block > 1) {
 			// Undo the blow-up first, exactly: every art pixel becomes one pixel again.
-			var un = canvas(box.w / block, box.h / block);
+			var un = canvas(cur.width / block, cur.height / block);
 			var uctx = un.getContext('2d');
 			uctx.imageSmoothingEnabled = false;
 			uctx.drawImage(cur, 0, 0, un.width, un.height);
@@ -164,7 +175,183 @@
 		var octx = out.getContext('2d');
 		octx.imageSmoothingEnabled = false;
 		octx.drawImage(cur, Math.floor((SIZE - cur.width) / 2), SIZE - cur.height);
-		return { src: out.toDataURL('image/png'), from: [w0, h0], to: [cur.width, cur.height], pixelArt: pixelArt, opaque: box.w === w0 && box.h === h0 && data[3] > 8 };
+		return { canvas: out, to: [cur.width, cur.height], pixelArt: pixelArt };
+	}
+
+	// ---- Animated GIFs (lib/omggif.js reads and writes them) ----
+
+	/** Every frame of a GIF as a full-size canvas, as a browser would show it. Null if it isn't animated. */
+	function readGif(bytes) {
+		if (!window.GifReader) return null;
+		var reader = new GifReader(bytes);
+		var n = reader.numFrames();
+		if (n < 2) return null;
+		var w = reader.width, h = reader.height;
+		var pixels = new Uint8ClampedArray(w * h * 4);
+		var frames = [], delays = [];
+		var prev = null, saved = null;
+		for (var i = 0; i < n && i < 500; i++) {
+			var info = reader.frameInfo(i);
+			if (prev && prev.disposal === 2) {
+				for (var y = prev.y; y < prev.y + prev.height && y < h; y++) {
+					for (var x = prev.x; x < prev.x + prev.width && x < w; x++) {
+						var p = (y * w + x) * 4;
+						pixels[p] = pixels[p + 1] = pixels[p + 2] = pixels[p + 3] = 0;
+					}
+				}
+			} else if (prev && prev.disposal === 3 && saved) {
+				pixels.set(saved);
+			}
+			saved = info.disposal === 3 ? new Uint8ClampedArray(pixels) : null;
+			reader.decodeAndBlitFrameRGBA(i, pixels);
+			var c = canvas(w, h);
+			c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(pixels), w, h), 0, 0);
+			frames.push(c);
+			delays.push(info.delay);
+			prev = info;
+		}
+		return { frames: frames, delays: delays, w: w, h: h };
+	}
+
+	/** The same full-body fit as makeAvatar, one cut-out for all the frames. */
+	function makeAnimation(gif, mode) {
+		var w0 = gif.w, h0 = gif.h;
+		var datas = [], box = null, i;
+		for (i = 0; i < gif.frames.length; i++) {
+			var data = gif.frames[i].getContext('2d').getImageData(0, 0, w0, h0).data;
+			var b = contentBox(data, w0, h0);
+			datas.push(data);
+			if (!box) { box = b; continue; }
+			var x2 = Math.max(box.x + box.w, b.x + b.w), y2 = Math.max(box.y + box.h, b.y + b.h);
+			box = { x: Math.min(box.x, b.x), y: Math.min(box.y, b.y) };
+			box.w = x2 - box.x;
+			box.h = y2 - box.y;
+		}
+		var crops = [], block = 0;
+		for (i = 0; i < gif.frames.length; i++) {
+			var cur = canvas(box.w, box.h);
+			cur.getContext('2d').drawImage(gif.frames[i], box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+			crops.push(cur);
+			if (block !== 1) {
+				var bs = blockSize(cur.getContext('2d').getImageData(0, 0, box.w, box.h).data, box.w, box.h);
+				block = block ? gcdOf(block, bs) : bs;
+			}
+		}
+		var frames = [], out = null;
+		for (i = 0; i < crops.length; i++) {
+			out = shrink(crops[i], block || 1, mode);
+			frames.push(out.canvas);
+		}
+		var opaque = box.w === w0 && box.h === h0 && datas[0][3] > 8;
+		return { frames: frames, delays: gif.delays, from: [w0, h0], to: out.to, pixelArt: out.pixelArt, opaque: opaque };
+	}
+
+	function gcdOf(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+
+	// GIF has one transparent colour and 256 colours in all: index 0 is see-through, the rest are the
+	// picture's own colours if it has 255 or fewer, or a median cut of them if it has more.
+	function palette(frames) {
+		var counts = {}, keys = [], i, p;
+		for (i = 0; i < frames.length; i++) {
+			var d = frames[i];
+			for (p = 0; p < d.length; p += 4) {
+				if (d[p + 3] < 128) continue;
+				var key = (d[p] << 16) | (d[p + 1] << 8) | d[p + 2];
+				if (counts[key] === undefined) { counts[key] = 0; keys.push(key); }
+				counts[key]++;
+			}
+		}
+		if (keys.length <= 255) return keys;
+		var boxes = [keys];
+		while (boxes.length < 255) {
+			var best = -1, bestRange = 0, bestCh = 0;
+			for (i = 0; i < boxes.length; i++) {
+				if (boxes[i].length < 2) continue;
+				for (var ch = 0; ch < 3; ch++) {
+					var shift = 16 - ch * 8, lo = 255, hi = 0;
+					for (p = 0; p < boxes[i].length; p++) {
+						var v = (boxes[i][p] >> shift) & 255;
+						if (v < lo) lo = v;
+						if (v > hi) hi = v;
+					}
+					if (hi - lo > bestRange) { bestRange = hi - lo; best = i; bestCh = shift; }
+				}
+			}
+			if (best < 0) break;
+			var sh = bestCh;
+			var box = boxes[best].sort(function (a, b) { return ((a >> sh) & 255) - ((b >> sh) & 255); });
+			// Split where half the pixels (not half the colours) fall on each side.
+			var total = 0, half = 0, cut = 1;
+			for (p = 0; p < box.length; p++) total += counts[box[p]];
+			for (p = 0; p < box.length - 1; p++) {
+				half += counts[box[p]];
+				if (half * 2 >= total) { cut = p + 1; break; }
+			}
+			boxes.splice(best, 1, box.slice(0, cut), box.slice(cut));
+		}
+		var colours = [];
+		for (i = 0; i < boxes.length; i++) {
+			var r = 0, g = 0, bl = 0, n = 0;
+			for (p = 0; p < boxes[i].length; p++) {
+				var k = boxes[i][p], c = counts[k];
+				r += (k >> 16 & 255) * c; g += (k >> 8 & 255) * c; bl += (k & 255) * c; n += c;
+			}
+			colours.push((Math.round(r / n) << 16) | (Math.round(g / n) << 8) | Math.round(bl / n));
+		}
+		return colours;
+	}
+
+	/** 80x80 canvases + delays (hundredths of a second) -> animated GIF bytes that loop forever. */
+	function encodeGif(canvases, delays) {
+		var datas = [], i, p;
+		for (i = 0; i < canvases.length; i++) datas.push(canvases[i].getContext('2d').getImageData(0, 0, SIZE, SIZE).data);
+		var colours = palette(datas);
+		var pal = [0];
+		for (i = 0; i < colours.length; i++) pal.push(colours[i]);
+		while (pal.length < 256) pal.push(0);
+		var nearest = {};
+		var lookup = function (key) {
+			if (nearest[key] !== undefined) return nearest[key];
+			var r = key >> 16 & 255, g = key >> 8 & 255, b = key & 255, best = 1, bestD = Infinity;
+			for (var j = 0; j < colours.length; j++) {
+				var c = colours[j];
+				var dr = (c >> 16 & 255) - r, dg = (c >> 8 & 255) - g, db = (c & 255) - b;
+				var dist = dr * dr * 2 + dg * dg * 4 + db * db * 3;
+				if (dist < bestD) { bestD = dist; best = j + 1; if (!dist) break; }
+			}
+			nearest[key] = best;
+			return best;
+		};
+		var buf = new Uint8Array(4096 + datas.length * (SIZE * SIZE * 2 + 64));
+		var writer = new GifWriter(buf, SIZE, SIZE, { palette: pal, loop: 0 });
+		var indexed = new Uint8Array(SIZE * SIZE);
+		for (i = 0; i < datas.length; i++) {
+			var d = datas[i];
+			for (p = 0; p < indexed.length; p++) {
+				var q = p * 4;
+				indexed[p] = d[q + 3] < 128 ? 0 : lookup((d[q] << 16) | (d[q + 1] << 8) | d[q + 2]);
+			}
+			// Each frame is whole and is cleared before the next, so see-through parts never keep the last one.
+			writer.addFrame(0, 0, SIZE, SIZE, indexed, { delay: delays[i] || 0, disposal: 2, transparent: 0 });
+		}
+		return buf.subarray(0, writer.end());
+	}
+
+	function dataURL(bytes, type) {
+		var s = '';
+		for (var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+		return 'data:' + type + ';base64,' + btoa(s);
+	}
+
+	// The cleanest still: the frame with the least drawn on it (the fewest raindrops, snowflakes...).
+	function cleanestFrame(frames) {
+		var best = 0, fewest = Infinity;
+		for (var i = 0; i < frames.length; i++) {
+			var d = frames[i].getContext('2d').getImageData(0, 0, SIZE, SIZE).data, n = 0;
+			for (var p = 3; p < d.length; p += 4) if (d[p] > 8) n++;
+			if (n < fewest) { fewest = n; best = i; }
+		}
+		return best;
 	}
 
 	// ---- Showing it, on this screen only ----
@@ -354,6 +541,7 @@
 			events: {
 				'change input[type=file]': 'pickFile',
 				'change select[name=mode]': 'pickMode',
+				'input input[name=frame]': 'pickFrame',
 				'dragover': 'dragOver',
 				'drop': 'dropFile',
 			},
@@ -376,6 +564,19 @@
 					'</select></label></p>';
 				if (src) {
 					buf += '<div class="velvet-avatar-previews">' + previewHTML(src) + '</div>';
+					var anim = this.anim;
+					if (anim) {
+						buf += '<p><small>Animated GIF, ' + anim.frames.length + ' frames:</small> ' +
+							'<button class="button' + (anim.animated ? ' cur' : '') + '" name="setAnimated" value="1"><i class="fa fa-film"></i> Animated</button> ' +
+							'<button class="button' + (anim.animated ? '' : ' cur') + '" name="setAnimated" value=""><i class="fa fa-image"></i> Static</button>';
+						if (!anim.animated) {
+							buf += '<br /><label><small>Frame:</small> <input type="range" name="frame" min="0" max="' + (anim.frames.length - 1) + '" value="' + anim.frame + '" style="vertical-align:middle;width:200px" /> ' +
+								'<small class="velvet-avatar-frame">' + (anim.frame + 1) + ' / ' + anim.frames.length + '</small></label> ' +
+								'<small>pick the cleanest one (the least rain, snow...)</small>';
+						}
+						buf += '</p>';
+					}
+					var isGif = /^data:image\/gif/.test(src);
 					if (this.result) {
 						var r = this.result;
 						buf += '<p><small>' + esc(r.from[0] + 'x' + r.from[1]) + ' &rarr; ' + esc(r.to[0] + 'x' + r.to[1]) + ' inside 80x80' +
@@ -386,10 +587,10 @@
 					buf += '<p>' +
 						'<button class="button" name="toggle">' + (on && !this.result ? '<i class="fa fa-eye-slash"></i> Stop showing it' : '<i class="fa fa-eye"></i> Show it as my avatar (only me)') + '</button> ' +
 						'<button class="button" name="seeInGame"><i class="fa fa-gamepad"></i> See in-game</button> ' +
-						'<button class="button" name="download"><i class="fa fa-download"></i> Download PNG</button> ' +
+						'<button class="button" name="download"><i class="fa fa-download"></i> Download ' + (isGif ? 'GIF' : 'PNG') + '</button> ' +
 						'<button class="button" name="clear">Clear</button></p>' +
 						'<p><small>See in-game opens a quick battle against the bot, which forfeits right away, so you can look at your avatar in a real battle. ' +
-						'Nothing is recorded. To get it for real, download the PNG and send it to the server owner.</small></p>';
+						'Nothing is recorded. To get it for real, download the ' + (isGif ? 'GIF' : 'PNG') + ' and send it to the server owner.</small></p>';
 				} else {
 					buf += '<p style="padding:30px;text-align:center;border:2px dashed #999;border-radius:6px"><small>Pick a picture to start. ' +
 						'Avatars are the whole body, 80x80. A PNG with a transparent background works best.</small></p>';
@@ -399,7 +600,35 @@
 			},
 			pickMode: function (e) {
 				this.mode = e.currentTarget.value;
-				if (this.image) this.process();
+				if (this.image || this.gif) this.process();
+			},
+			// Animated or one still frame (rain and the like can look busy at 80x80).
+			setAnimated: function (value) {
+				if (!this.anim) return;
+				this.anim.animated = !!value;
+				this.showAnim();
+				this.render();
+			},
+			// Dragging the slider redraws only the previews, so the slider itself isn't replaced mid-drag.
+			pickFrame: function (e) {
+				if (!this.anim) return;
+				this.anim.frame = Math.max(0, Math.min(this.anim.frames.length - 1, parseInt(e.currentTarget.value, 10) || 0));
+				var src = this.showAnim();
+				this.$el.find('.velvet-avatar-previews').html(previewHTML(src));
+				this.$el.find('.velvet-avatar-frame').text((this.anim.frame + 1) + ' / ' + this.anim.frames.length);
+			},
+			// What the animation shows now, put wherever the old one was: the picture being looked at,
+			// or the saved test avatar if it was already being shown.
+			showAnim: function () {
+				var anim = this.anim;
+				var src = anim.animated ? anim.gif : (anim.pngs[anim.frame] || (anim.pngs[anim.frame] = anim.frames[anim.frame].toDataURL('image/png')));
+				if (this.result) {
+					this.result.src = src;
+				} else {
+					var state = load();
+					if (state.src && state.src !== src) save({ src: src, on: state.on });
+				}
+				return src;
 			},
 			pickFile: function (e) {
 				var file = e.currentTarget.files && e.currentTarget.files[0];
@@ -418,10 +647,31 @@
 				if (!file || !/^image\//.test(file.type)) return;
 				if (file.size > 20 * 1024 * 1024) { app.addPopupMessage('That picture is over 20 MB. Try a smaller one.'); return; }
 				var self = this;
+				// An animated GIF is read frame by frame; a still one goes the usual way.
+				if (file.type === 'image/gif' && window.GifReader && file.arrayBuffer) {
+					file.arrayBuffer().then(function (buffer) {
+						var bytes = new Uint8Array(buffer), gif = null;
+						try { gif = readGif(bytes); } catch (e) { gif = null; }
+						if (!gif) return self.readImage(file);
+						self.image = null;
+						self.gif = gif;
+						self.gifBytes = bytes;
+						self.process();
+					}, function () {
+						self.readImage(file);
+					});
+					return;
+				}
+				this.readImage(file);
+			},
+			readImage: function (file) {
+				var self = this;
 				var url = URL.createObjectURL(file);
 				var image = new Image();
 				image.onload = function () {
 					self.image = image;
+					self.gif = null;
+					self.anim = null;
 					self.process();
 					URL.revokeObjectURL(url);
 				};
@@ -433,9 +683,32 @@
 			},
 			process: function () {
 				try {
-					this.result = makeAvatar(this.image, this.mode);
+					if (this.gif) {
+						var gif = this.gif, old = this.anim;
+						var anim;
+						if (gif.w === SIZE && gif.h === SIZE) {
+							// Already avatar-sized: the file itself is the animation, byte for byte, and its frames are the stills.
+							anim = { frames: gif.frames, delays: gif.delays, from: [SIZE, SIZE], to: [SIZE, SIZE], pixelArt: false,
+								opaque: gif.frames[0].getContext('2d').getImageData(0, 0, 1, 1).data[3] > 8 };
+							anim.gif = dataURL(this.gifBytes, 'image/gif');
+						} else {
+							anim = makeAnimation(gif, this.mode);
+							anim.gif = dataURL(encodeGif(anim.frames, anim.delays), 'image/gif');
+						}
+						anim.pngs = [];
+						var same = old && old.frames.length === anim.frames.length;
+						anim.animated = same ? old.animated : true;
+						anim.frame = same ? old.frame : cleanestFrame(anim.frames);
+						this.anim = anim;
+						this.result = { from: anim.from, to: anim.to, pixelArt: anim.pixelArt, opaque: anim.opaque };
+						this.showAnim();
+					} else {
+						this.anim = null;
+						this.result = makeAvatar(this.image, this.mode);
+					}
 				} catch (e) {
 					this.result = null;
+					this.anim = null;
 					app.addPopupMessage("That picture couldn't be converted: " + e.message);
 				}
 				this.render();
@@ -464,7 +737,7 @@
 				if (!src) return;
 				var a = document.createElement('a');
 				a.href = src;
-				a.download = (ownId() || 'avatar') + '-avatar.png';
+				a.download = (ownId() || 'avatar') + '-avatar.' + (/^data:image\/gif/.test(src) ? 'gif' : 'png');
 				document.body.appendChild(a);
 				a.click();
 				document.body.removeChild(a);
@@ -472,6 +745,8 @@
 			clear: function () {
 				this.result = null;
 				this.image = null;
+				this.gif = null;
+				this.anim = null;
 				save(null);
 				this.render();
 			},
@@ -483,7 +758,7 @@
 		var P = makeStation();
 		if (P && window.app && app.addPopup) app.addPopup(P, { sourceEl: null });
 	}
-	window.velvetAvatarTest = { open: openStation, make: makeAvatar, active: active };
+	window.velvetAvatarTest = { open: openStation, make: makeAvatar, active: active, readGif: readGif, animate: makeAnimation, encodeGif: encodeGif };
 
 	// The client's classes arrive over several scripts; keep trying until every hook is in.
 	var tries = 0;
