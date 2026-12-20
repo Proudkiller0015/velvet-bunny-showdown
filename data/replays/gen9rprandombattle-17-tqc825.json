@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-17-tqc825",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Stockfish",
+		"gogo0829"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆gogo0829\n|t:|1797767081\n|gametype|singles\n|badge|p1|silver|gen9rprandombattle|2-2\n|player|p1|Bunny Stockfish|bunny.png|1366\n|player|p2|gogo0829|101|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797767081\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Entei|Entei, L78|307/307\n|switch|p2a: Alcremie|Alcremie-Lemon-Cream, L90, F|263/263\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|-message|gogo0829 forfeited.\n|\n|win|Bunny Stockfish\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,59da9c36ebbbebbab55ec490e1fb2ccd\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Stockfish\",\"avatar\":\"bunny.png\",\"rating\":1366,\"seed\":\"sodium,b8948fe41563005ff952980994df2d46\"}\n>player p2 {\"name\":\"gogo0829\",\"avatar\":\"101\",\"rating\":1000,\"seed\":\"sodium,daf5470005ed99ca5a329bf8911ecad2\"}\n>chat ☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n>forcelose p2",
+	"uploadtime": 1797767089
+}
