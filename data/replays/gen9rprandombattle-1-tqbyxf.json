@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-1-tqbyxf",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Stockfish",
+		"gogo0829"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆gogo0829\n|t:|1797747684\n|gametype|singles\n|badge|p1|silver|gen9rprandombattle|2-2\n|player|p1|Bunny Stockfish|bunny.png|1357\n|player|p2|gogo0829|102|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797747685\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Corviknight|Corviknight, L80, M|288/288\n|switch|p2a: Cryogonal|Cryogonal, L89|287/287\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|-message|gogo0829 forfeited.\n|\n|win|Bunny Stockfish\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,0fb530e9f77760857190f52def8abea2\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Stockfish\",\"avatar\":\"bunny.png\",\"rating\":1357,\"seed\":\"sodium,04921a7949b8bad4704c4ea5a6003577\"}\n>player p2 {\"name\":\"gogo0829\",\"avatar\":\"102\",\"rating\":1000,\"seed\":\"sodium,2605c459c8fe1633eb8bb262ea6876e4\"}\n>chat ☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n>forcelose p2",
+	"uploadtime": 1797747694
+}
