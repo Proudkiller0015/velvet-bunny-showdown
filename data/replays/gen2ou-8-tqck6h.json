@@ -1,0 +1,12 @@
+{
+	"id": "gen2ou-8-tqck6h",
+	"format": "[Gen 2] OU",
+	"players": [
+		"Bunny Stockfish",
+		"gogo08291"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆gogo08291\n|t:|1797784553\n|gametype|singles\n|badge|p1|gold|gen2ou|1-1\n|player|p1|Bunny Stockfish|bunny.png|1340\n|player|p2|gogo08291|102|1130\n|gen|2\n|tier|[Gen 2] OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797784553\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Forretress|Forretress, M|100/100\n|switch|p2a: Dragonite|Dragonite, M|100/100\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797784569\n|move|p2a: Dragonite|Flamethrower|p1a: Forretress\n|-supereffective|p1a: Forretress\n|-damage|p1a: Forretress|0 fnt\n|faint|p1a: Forretress\n|\n|t:|1797784569\n|switch|p1a: Exeggutor|Exeggutor, M|100/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797784575\n|switch|p1a: Vaporeon|Vaporeon, M|100/100\n|move|p2a: Dragonite|Flamethrower|p1a: Vaporeon\n|-resisted|p1a: Vaporeon\n|-damage|p1a: Vaporeon|92/100\n|\n|-heal|p1a: Vaporeon|98/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797784589\n|move|p2a: Dragonite|Thunderbolt|p1a: Vaporeon\n|-supereffective|p1a: Vaporeon\n|-damage|p1a: Vaporeon|63/100\n|move|p1a: Vaporeon|Growth|p1a: Vaporeon\n|-boost|p1a: Vaporeon|spa|1\n|\n|-heal|p1a: Vaporeon|69/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797784596\n|move|p2a: Dragonite|Thunderbolt|p1a: Vaporeon\n|-supereffective|p1a: Vaporeon\n|-damage|p1a: Vaporeon|34/100\n|move|p1a: Vaporeon|Hydro Pump|p2a: Dragonite\n|-resisted|p2a: Dragonite\n|-damage|p2a: Dragonite|69/100\n|\n|-heal|p1a: Vaporeon|40/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797784603
+}
