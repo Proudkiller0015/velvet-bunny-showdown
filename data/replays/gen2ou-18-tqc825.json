@@ -1,0 +1,12 @@
+{
+	"id": "gen2ou-18-tqc825",
+	"format": "[Gen 2] OU",
+	"players": [
+		"Bunny Stockfish",
+		"gogo0829"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆gogo0829\n|t:|1797767109\n|gametype|singles\n|badge|p1|gold|gen2ou|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|gogo0829|101|1216\n|gen|2\n|tier|[Gen 2] OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797767109\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Misdreavus|Misdreavus, M|100/100\n|switch|p2a: Gengar|Gengar, M|100/100\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797767130\n|switch|p1a: Vaporeon|Vaporeon, M|100/100\n|move|p2a: Gengar|Confuse Ray|p1a: Vaporeon\n|-start|p1a: Vaporeon|confusion\n|\n|upkeep\n|turn|2\n|\n|t:|1797767145\n|move|p2a: Gengar|Night Shade|p1a: Vaporeon\n|-damage|p1a: Vaporeon|79/100\n|-activate|p1a: Vaporeon|confusion\n|move|p1a: Vaporeon|Surf|p2a: Gengar\n|-damage|p2a: Gengar|57/100\n|\n|-heal|p2a: Gengar|64/100|[from] item: Leftovers\n|-heal|p1a: Vaporeon|85/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797767157\n|move|p2a: Gengar|Night Shade|p1a: Vaporeon\n|-damage|p1a: Vaporeon|63/100\n|-end|p1a: Vaporeon|confusion\n|move|p1a: Vaporeon|Surf|p2a: Gengar\n|-damage|p2a: Gengar|20/100\n|\n|-heal|p2a: Gengar|27/100|[from] item: Leftovers\n|-heal|p1a: Vaporeon|69/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797767168\n|move|p2a: Gengar|Destiny Bond|p2a: Gengar\n|-singlemove|p2a: Gengar|Destiny Bond\n|move|p1a: Vaporeon|Surf|p2a: Gengar\n|-damage|p2a: Gengar|0 fnt\n|faint|p2a: Gengar\n|-activate|p2a: Gengar|move: Destiny Bond\n|faint|p1a: Vaporeon\n|\n|t:|1797767180\n|switch|p2a: Blastoise|Blastoise, M|100/100\n|switch|p1a: Misdreavus|Misdreavus, M|100/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797767193
+}
