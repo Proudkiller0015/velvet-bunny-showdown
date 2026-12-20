@@ -1,0 +1,12 @@
+{
+	"id": "gen2ou-22-tqc825",
+	"format": "[Gen 2] OU",
+	"players": [
+		"Bunny Stockfish",
+		"gogo0829"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆gogo0829\n|t:|1797774367\n|gametype|singles\n|badge|p1|gold|gen2ou|1-1\n|player|p1|Bunny Stockfish|bunny.png|1356\n|player|p2|gogo0829|101|1234\n|gen|2\n|tier|[Gen 2] OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797774367\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Raikou|Raikou|100/100\n|switch|p2a: Gengar|Gengar, M|100/100\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797774383\n|move|p1a: Raikou|Thunder|p2a: Gengar\n|-damage|p2a: Gengar|43/100\n|-status|p2a: Gengar|par\n|move|p2a: Gengar|Destiny Bond|p2a: Gengar\n|-singlemove|p2a: Gengar|Destiny Bond\n|\n|-heal|p2a: Gengar|49/100 par|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797774391\n|move|p1a: Raikou|Thunder|p2a: Gengar\n|-damage|p2a: Gengar|0 fnt\n|faint|p2a: Gengar\n|-activate|p2a: Gengar|move: Destiny Bond\n|faint|p1a: Raikou\n|\n|t:|1797774444\n|switch|p1a: Suicune|Suicune|100/100\n|switch|p2a: Snorlax|Snorlax, M|100/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797774459\n|move|p1a: Suicune|Surf|p2a: Snorlax\n|-damage|p2a: Snorlax|83/100\n|move|p2a: Snorlax|Double-Edge|p1a: Suicune\n|-crit|p1a: Suicune\n|-damage|p1a: Suicune|36/100\n|-damage|p2a: Snorlax|71/100|[from] Recoil\n|\n|-heal|p1a: Suicune|43/100|[from] item: Leftovers\n|-heal|p2a: Snorlax|77/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797774469\n|move|p1a: Suicune|Rest|p1a: Suicune\n|-status|p1a: Suicune|slp|[from] move: Rest\n|-heal|p1a: Suicune|100/100 slp|[silent]\n|move|p2a: Snorlax|Double-Edge|p1a: Suicune\n|-damage|p1a: Suicune|65/100 slp\n|-damage|p2a: Snorlax|70/100|[from] Recoil\n|\n|-heal|p1a: Suicune|71/100 slp|[from] item: Leftovers\n|-heal|p2a: Snorlax|76/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797774474
+}
