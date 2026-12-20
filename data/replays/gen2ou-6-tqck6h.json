@@ -1,0 +1,12 @@
+{
+	"id": "gen2ou-6-tqck6h",
+	"format": "[Gen 2] OU",
+	"players": [
+		"Bunny Stockfish",
+		"gogo08291"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆gogo08291\n|t:|1797782196\n|gametype|singles\n|badge|p1|gold|gen2ou|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|gogo08291|102|1080\n|gen|2\n|tier|[Gen 2] OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797782196\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Forretress|Forretress, M|100/100\n|switch|p2a: Gengar|Gengar, M|100/100\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797782208\n|switch|p2a: Blastoise|Blastoise, M|100/100\n|switch|p1a: Nidoking|Nidoking, M|100/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797782220\n|switch|p1a: Cloyster|Cloyster, M|100/100\n|move|p2a: Blastoise|Hydro Pump|p1a: Cloyster\n|-resisted|p1a: Cloyster\n|-damage|p1a: Cloyster|66/100\n|\n|-heal|p1a: Cloyster|72/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797782229\n|move|p2a: Blastoise|Hydro Pump|p1a: Cloyster\n|-resisted|p1a: Cloyster\n|-damage|p1a: Cloyster|42/100\n|move|p1a: Cloyster|Explosion|p2a: Blastoise\n|-damage|p2a: Blastoise|0 fnt\n|faint|p1a: Cloyster\n|faint|p2a: Blastoise\n|\n|t:|1797782240\n|switch|p2a: Snorlax|Snorlax, M|100/100\n|switch|p1a: Forretress|Forretress, M|100/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797782270\n|switch|p2a: Dragonite|Dragonite, M|100/100\n|move|p1a: Forretress|Explosion|p2a: Dragonite\n|-damage|p2a: Dragonite|1/100\n|faint|p1a: Forretress\n|\n|t:|1797782270\n|switch|p1a: Nidoking|Nidoking, M|100/100\n|\n|upkeep\n|turn|5\n|\n|t:|1797782278\n|switch|p1a: Zapdos|Zapdos|100/100\n|move|p2a: Dragonite|Rest|p2a: Dragonite\n|-status|p2a: Dragonite|slp|[from] move: Rest\n|-heal|p2a: Dragonite|100/100 slp|[silent]\n|-enditem|p2a: Dragonite|Mint Berry|[eat]\n|-curestatus|p2a: Dragonite|slp|[msg]\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797782281
+}
