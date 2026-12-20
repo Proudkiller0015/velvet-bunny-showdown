@@ -13,7 +13,8 @@
  *
  * Animated GIFs stay animated (custom avatars can be .gif, as on main Showdown), with "Download GIF"
  * to keep the animation, or a Static mode that shows one chosen frame and downloads it as a PNG.
- * Reading and writing GIFs is lib/omggif.js.
+ * Reading and writing GIFs is lib/omggif.js. A still picture can be given an animation (Breathe, Bounce, Float,
+ * Sparkles, Glow, Shimmer), which turns it into an animated GIF the same way.
  */
 (function () {
 	'use strict';
@@ -121,7 +122,7 @@
 
 		var block = blockSize(cur.getContext('2d').getImageData(0, 0, box.w, box.h).data, box.w, box.h);
 		var out = shrink(cur, block, mode);
-		return { src: out.canvas.toDataURL('image/png'), from: [w0, h0], to: out.to, pixelArt: out.pixelArt, opaque: box.w === w0 && box.h === h0 && data[3] > 8 };
+		return { src: out.canvas.toDataURL('image/png'), canvas: out.canvas, from: [w0, h0], to: out.to, pixelArt: out.pixelArt, opaque: box.w === w0 && box.h === h0 && data[3] > 8 };
 	}
 
 	// The figure, already cut out of its picture, to 80x80: every frame of an animation goes through here
@@ -354,6 +355,111 @@
 		return best;
 	}
 
+	// ---- Animating a still picture (owner, 20 Dec 2026: "no gif adder ... so u cant add an animation to a static image") ----
+	// Each effect turns the finished 80x80 still into frames for encodeGif. GIF transparency is on/off, so the
+	// effects change shape, position and colour, never see-through-ness.
+	var EFFECTS = [['none', 'None (still)'], ['breathe', 'Breathe'], ['bounce', 'Bounce'], ['float', 'Float'], ['sparkles', 'Sparkles'], ['glow', 'Glow'], ['shimmer', 'Shimmer']];
+
+	function rng(seed) { return function () { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }; }
+
+	// The still drawn into a frame: scaled from its feet (bottom centre) and lifted by dy pixels.
+	function drawFrom(base, sx, sy, dy, sharp) {
+		var c = canvas(SIZE, SIZE), x = c.getContext('2d');
+		x.imageSmoothingEnabled = !sharp;
+		if (!sharp) x.imageSmoothingQuality = 'high';
+		var w = SIZE * sx, h = SIZE * sy;
+		x.drawImage(base, Math.round((SIZE - w) / 2), Math.round(SIZE - h - dy), Math.round(w), Math.round(h));
+		return c;
+	}
+	// How far the figure's top is from the frame's top: movement uses that space before shrinking anything.
+	function headroom(base) {
+		var d = base.getContext('2d').getImageData(0, 0, SIZE, SIZE).data;
+		for (var y = 0; y < SIZE; y++) for (var x = 0; x < SIZE; x++) if (d[(y * SIZE + x) * 4 + 3] > 8) return y;
+		return SIZE;
+	}
+	function mixPixels(c, fn) {
+		var x = c.getContext('2d'), img = x.getImageData(0, 0, SIZE, SIZE), d = img.data;
+		for (var p = 0; p < SIZE * SIZE; p++) fn(d, p * 4, p % SIZE, (p / SIZE) | 0);
+		x.putImageData(img, 0, 0);
+		return c;
+	}
+	function hexRgb(h) { var n = parseInt(String(h || '#ffd34d').slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+
+	function addEffect(base, effect, colour, sharp) {
+		var frames = [], delays = [], i, n, t;
+		var room = headroom(base);
+		if (effect === 'breathe') {
+			n = 16;
+			var fitB = room >= 3 ? 1 : (SIZE - 3) / (SIZE - room);   // the in-breath grows ~3 px: keep the head inside the frame
+			for (i = 0; i < n; i++) { t = Math.sin(i / n * Math.PI * 2); frames.push(drawFrom(base, fitB * (1 - 0.012 * t), fitB * (1 + 0.03 * t), 0, sharp)); delays.push(8); }
+		} else if (effect === 'bounce' || effect === 'float') {
+			var lift = effect === 'bounce' ? 6 : 5;
+			var fit = room >= lift ? 1 : (SIZE - lift) / (SIZE - room);   // shrink only if the figure has no room above it
+			n = effect === 'bounce' ? 12 : 20;
+			for (i = 0; i < n; i++) {
+				t = i / n;
+				var dy = effect === 'bounce' ? Math.abs(Math.sin(t * Math.PI)) * lift : (0.5 - 0.5 * Math.cos(t * Math.PI * 2)) * lift;
+				var squash = effect === 'bounce' && i === 0 ? 0.05 : 0;   // a little squash as it lands
+				frames.push(drawFrom(base, fit * (1 + squash), fit * (1 - squash), Math.round(dy), sharp));
+				delays.push(effect === 'bounce' ? 5 : 7);
+			}
+		} else if (effect === 'sparkles') {
+			var bd = base.getContext('2d').getImageData(0, 0, SIZE, SIZE).data, edge = [], r = rng(SIZE * 7 + 3);
+			for (var y = 1; y < SIZE - 1; y++) for (var x = 1; x < SIZE - 1; x++) {
+				var o = (y * SIZE + x) * 4;
+				if (bd[o + 3] < 128 && (bd[o + 7] > 127 || bd[o - 1] > 127 || bd[o + SIZE * 4 + 3] > 127 || bd[o - SIZE * 4 + 3] > 127)) edge.push([x, y]);
+			}
+			var stars = [];
+			for (i = 0; i < 5 && edge.length; i++) stars.push({ at: edge[Math.floor(r() * edge.length)], phase: i / 5 });
+			var col = hexRgb(colour);
+			n = 15;
+			for (i = 0; i < n; i++) {
+				var c = drawFrom(base, 1, 1, 0, true), cx = c.getContext('2d');
+				for (var s2 = 0; s2 < stars.length; s2++) {
+					var k = Math.sin(((i / n) + stars[s2].phase) * Math.PI * 2);   // grows, shines, shrinks, rests
+					if (k <= 0) continue;
+					var len = Math.round(k * 3), sxp = stars[s2].at[0], syp = stars[s2].at[1];
+					cx.fillStyle = 'rgb(' + col.join(',') + ')';
+					cx.fillRect(sxp - len, syp, len * 2 + 1, 1);
+					cx.fillRect(sxp, syp - len, 1, len * 2 + 1);
+					cx.fillStyle = '#ffffff';
+					cx.fillRect(sxp, syp, 1, 1);
+				}
+				frames.push(c); delays.push(7);
+			}
+		} else if (effect === 'glow') {
+			// A coloured outline that breathes between 1 and 2 pixels wide and dim and bright.
+			var a0 = base.getContext('2d').getImageData(0, 0, SIZE, SIZE).data, gc = hexRgb(colour);
+			var solid = function (x, y) { return x >= 0 && y >= 0 && x < SIZE && y < SIZE && a0[(y * SIZE + x) * 4 + 3] > 127; };
+			var near = function (x, y, rad) { for (var yy = -rad; yy <= rad; yy++) for (var xx = -rad; xx <= rad; xx++) if (xx * xx + yy * yy <= rad * rad + 1 && solid(x + xx, y + yy)) return true; return false; };
+			n = 12;
+			for (i = 0; i < n; i++) {
+				t = 0.5 - 0.5 * Math.cos(i / n * Math.PI * 2);
+				var rad = t > 0.5 ? 2 : 1, bright = 0.55 + 0.45 * t;
+				frames.push(mixPixels(drawFrom(base, 1, 1, 0, true), function (d, o, x, y) {
+					if (d[o + 3] > 127 || !near(x, y, rad)) return;
+					d[o] = Math.min(255, gc[0] * bright + 255 * (1 - bright) * 0.35); d[o + 1] = Math.min(255, gc[1] * bright + 255 * (1 - bright) * 0.35); d[o + 2] = Math.min(255, gc[2] * bright + 255 * (1 - bright) * 0.35); d[o + 3] = 255;
+				}));
+				delays.push(7);
+			}
+		} else if (effect === 'shimmer') {
+			// A shine that sweeps across the figure, then a pause.
+			n = 18;
+			for (i = 0; i < n; i++) {
+				var pos = -20 + i * 14;   // along x + y; the figure spans 0..160
+				frames.push(mixPixels(drawFrom(base, 1, 1, 0, true), function (d, o, x, y) {
+					if (d[o + 3] < 128) return;
+					var dist = Math.abs(x + y - pos);
+					if (dist > 7) return;
+					var m = 0.6 * (1 - dist / 8);
+					d[o] += (255 - d[o]) * m; d[o + 1] += (255 - d[o + 1]) * m; d[o + 2] += (255 - d[o + 2]) * m;
+				}));
+				delays.push(i === n - 1 ? 120 : 5);
+			}
+		}
+		return frames.length ? { frames: frames, delays: delays } : null;
+	}
+
 	// ---- Showing it, on this screen only ----
 
 	function installResolve() {
@@ -523,6 +629,8 @@
 			type: 'semimodal',
 			initialize: function () {
 				this.mode = 'auto';
+				this.effect = 'none';
+				this.colour = '#ffd34d';
 				this.result = null;
 				this.render();
 				var self = this;
@@ -542,6 +650,8 @@
 				'change input[type=file]': 'pickFile',
 				'change select[name=mode]': 'pickMode',
 				'input input[name=frame]': 'pickFrame',
+				'change select[name=effect]': 'pickEffect',
+				'change input[name=colour]': 'pickColour',
 				'dragover': 'dragOver',
 				'drop': 'dropFile',
 			},
@@ -576,6 +686,13 @@
 						}
 						buf += '</p>';
 					}
+					if (this.image && this.result) {
+						var self = this;
+						buf += '<p><label><small>Add an animation:</small> <select name="effect" class="button">' +
+							EFFECTS.map(function (e) { return '<option value="' + e[0] + '"' + (self.effect === e[0] ? ' selected' : '') + '>' + e[1] + '</option>'; }).join('') + '</select></label>' +
+							(this.effect === 'sparkles' || this.effect === 'glow' ? ' <label><small>Colour:</small> <input type="color" name="colour" value="' + esc(this.colour) + '" style="vertical-align:middle;width:44px;height:26px;padding:0;border:1px solid #888" /></label>' : '') +
+							(this.effect !== 'none' ? ' <small>makes it an animated GIF</small>' : '') + '</p>';
+					}
 					var isGif = /^data:image\/gif/.test(src);
 					if (this.result) {
 						var r = this.result;
@@ -597,6 +714,14 @@
 				}
 				buf += '<p style="text-align:right"><button class="button" name="close">Close</button></p>';
 				this.$el.html(buf).css({ 'max-width': 640 });
+			},
+			pickEffect: function (e) {
+				this.effect = e.currentTarget.value;
+				if (this.image) this.process();
+			},
+			pickColour: function (e) {
+				this.colour = e.currentTarget.value;
+				if (this.image && this.effect !== 'none') this.process();
 			},
 			pickMode: function (e) {
 				this.mode = e.currentTarget.value;
@@ -705,6 +830,8 @@
 					} else {
 						this.anim = null;
 						this.result = makeAvatar(this.image, this.mode);
+						var fx = this.effect !== 'none' && addEffect(this.result.canvas, this.effect, this.colour, this.result.pixelArt);
+						if (fx) this.result.src = dataURL(encodeGif(fx.frames, fx.delays), 'image/gif');
 					}
 				} catch (e) {
 					this.result = null;
