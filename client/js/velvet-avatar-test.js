@@ -14,7 +14,7 @@
  * Animated GIFs stay animated (custom avatars can be .gif, as on main Showdown), with "Download GIF"
  * to keep the animation, or a Static mode that shows one chosen frame and downloads it as a PNG.
  * Reading and writing GIFs is lib/omggif.js. A still picture can be given an animation (Breathe, Bounce, Float,
- * Sparkles, Glow, Shimmer), which turns it into an animated GIF the same way.
+ * Sparkles, Glow, Shimmer) or a GIF of your own on top (Custom), which turns it into an animated GIF the same way.
  */
 (function () {
 	'use strict';
@@ -358,7 +358,7 @@
 	// ---- Animating a still picture (owner, 20 Dec 2026: "no gif adder ... so u cant add an animation to a static image") ----
 	// Each effect turns the finished 80x80 still into frames for encodeGif. GIF transparency is on/off, so the
 	// effects change shape, position and colour, never see-through-ness.
-	var EFFECTS = [['none', 'None (still)'], ['breathe', 'Breathe'], ['bounce', 'Bounce'], ['float', 'Float'], ['sparkles', 'Sparkles'], ['glow', 'Glow'], ['shimmer', 'Shimmer']];
+	var EFFECTS = [['none', 'None (still)'], ['breathe', 'Breathe'], ['bounce', 'Bounce'], ['float', 'Float'], ['sparkles', 'Sparkles'], ['glow', 'Glow'], ['shimmer', 'Shimmer'], ['zoom', 'Zoom in/out']];
 
 	function rng(seed) { return function () { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }; }
 
@@ -383,6 +383,69 @@
 		x.putImageData(img, 0, 0);
 		return c;
 	}
+	// ---- Smart background remover (owner, 20 Dec 2026) ----
+	// For pictures with a backdrop: finds the backdrop's colour on the picture's border, grows it inward (it may
+	// shade gradually, like a gradient or a soft shadow), clears pockets of the same colour the border can't reach
+	// (between the legs, inside an arm), then trims the halo left around the outline. No model download: plain and
+	// simple backgrounds work best, busy photos don't. strength 1..100.
+	function removeBackground(image, strength) {
+		var w0 = image.naturalWidth || image.width, h0 = image.naturalHeight || image.height;
+		var k = Math.min(1, 1200 / Math.max(w0, h0));   // the avatar ends up 80 px: no need to work on 12 MP
+		var w = Math.max(1, Math.round(w0 * k)), h = Math.max(1, Math.round(h0 * k));
+		var c = canvas(w, h), x = c.getContext('2d');
+		x.imageSmoothingQuality = 'high';
+		x.drawImage(image, 0, 0, w, h);
+		var img = x.getImageData(0, 0, w, h), d = img.data, n = w * h, i, j;
+		var dist = function (a, r, g, b) { var dr = d[a] - r, dg = d[a + 1] - g, db = d[a + 2] - b; return Math.sqrt((2 * dr * dr + 4 * dg * dg + 3 * db * db) / 9); };
+		var tol = 6 + strength * 0.9;
+		// the backdrop: the commonest colour on the border (by 16-step buckets), averaged
+		var buckets = {}, bestKey = null, best = 0, border = [];
+		for (i = 0; i < w; i++) { border.push(i, (h - 1) * w + i); }
+		for (j = 0; j < h; j++) { border.push(j * w, j * w + w - 1); }
+		border.forEach(function (p) {
+			var a = p * 4; if (d[a + 3] < 128) return;
+			var key = (d[a] >> 4) + ',' + (d[a + 1] >> 4) + ',' + (d[a + 2] >> 4);
+			var b = buckets[key] || (buckets[key] = [0, 0, 0, 0]); b[0] += d[a]; b[1] += d[a + 1]; b[2] += d[a + 2]; b[3]++;
+			if (b[3] > best) { best = b[3]; bestKey = key; }
+		});
+		if (!bestKey) return { canvas: c, removed: 0 };
+		var bb = buckets[bestKey], bg = [bb[0] / bb[3], bb[1] / bb[3], bb[2] / bb[3]];
+		var gone = new Uint8Array(n), queue = new Int32Array(n), qh = 0, qt = 0;
+		border.forEach(function (p) { if (!gone[p] && (d[p * 4 + 3] < 128 || dist(p * 4, bg[0], bg[1], bg[2]) < tol)) { gone[p] = 1; queue[qt++] = p; } });
+		// grow: a neighbour joins if it's close to the backdrop, or very close to the backdrop pixel next to it (gradients)
+		while (qh < qt) {
+			var p = queue[qh++], px = p % w, a = p * 4, nb = [px > 0 ? p - 1 : -1, px < w - 1 ? p + 1 : -1, p - w, p + w];
+			for (var m = 0; m < 4; m++) {
+				var q = nb[m]; if (q < 0 || q >= n || gone[q]) continue;
+				var qa = q * 4;
+				if (d[qa + 3] < 128 || dist(qa, bg[0], bg[1], bg[2]) < tol || dist(qa, d[a], d[a + 1], d[a + 2]) < tol * 0.25) { gone[q] = 1; queue[qt++] = q; }
+			}
+		}
+		// pockets: enclosed patches of backdrop colour bigger than a few pixels
+		var seen = new Uint8Array(n), minPocket = Math.max(12, n * 0.0004);
+		for (i = 0; i < n; i++) {
+			if (gone[i] || seen[i] || dist(i * 4, bg[0], bg[1], bg[2]) >= tol * 0.7) continue;
+			var comp = [i]; seen[i] = 1;
+			for (var ci = 0; ci < comp.length; ci++) {
+				var cp = comp[ci], cx2 = cp % w, nn = [cx2 > 0 ? cp - 1 : -1, cx2 < w - 1 ? cp + 1 : -1, cp - w, cp + w];
+				for (var mm = 0; mm < 4; mm++) { var cq = nn[mm]; if (cq >= 0 && cq < n && !seen[cq] && !gone[cq] && dist(cq * 4, bg[0], bg[1], bg[2]) < tol * 0.7) { seen[cq] = 1; comp.push(cq); } }
+			}
+			if (comp.length >= minPocket) for (var z = 0; z < comp.length; z++) gone[comp[z]] = 1;
+		}
+		// halo: outline pixels still tinted by the backdrop fade out
+		var removed = 0;
+		for (i = 0; i < n; i++) if (gone[i]) { d[i * 4 + 3] = 0; removed++; }
+		for (i = 0; i < n; i++) {
+			if (gone[i]) continue;
+			var ix = i % w, edge = (ix > 0 && gone[i - 1]) || (ix < w - 1 && gone[i + 1]) || (i >= w && gone[i - w]) || (i < n - w && gone[i + w]);
+			if (!edge) continue;
+			var dd = dist(i * 4, bg[0], bg[1], bg[2]);
+			if (dd < tol * 1.6) d[i * 4 + 3] = Math.min(d[i * 4 + 3], Math.round(255 * Math.max(0, (dd - tol) / (tol * 0.6))));
+		}
+		x.putImageData(img, 0, 0);
+		return { canvas: c, removed: removed / n };
+	}
+
 	function hexRgb(h) { var n = parseInt(String(h || '#ffd34d').slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 
 	function addEffect(base, effect, colour, sharp) {
@@ -442,6 +505,21 @@
 				}));
 				delays.push(7);
 			}
+		} else if (effect === 'zoom') {
+			// A slow camera push towards the face (the top of the figure) and back out, holding at each end.
+			var zb = base.getContext('2d').getImageData(0, 0, SIZE, SIZE).data, top = room, left = SIZE, right = 0;
+			for (var zy = 0; zy < SIZE; zy++) for (var zx = 0; zx < SIZE; zx++) if (zb[(zy * SIZE + zx) * 4 + 3] > 8) { if (zx < left) left = zx; if (zx > right) right = zx; }
+			var fx0 = (left + right) / 2, fy0 = top + (SIZE - top) * 0.22;
+			n = 24;
+			for (i = 0; i < n; i++) {
+				t = 0.5 - 0.5 * Math.cos(i / n * Math.PI * 2);
+				var z = 1 + 0.6 * t, zc = canvas(SIZE, SIZE), zx2 = zc.getContext('2d');
+				zx2.imageSmoothingEnabled = !sharp; if (!sharp) zx2.imageSmoothingQuality = 'high';
+				// the face drifts toward the middle as it grows
+				var cxp = fx0 + (SIZE / 2 - fx0) * t, cyp = fy0 + (SIZE * 0.4 - fy0) * t;
+				zx2.drawImage(base, cxp - fx0 * z, cyp - fy0 * z, SIZE * z, SIZE * z);
+				frames.push(zc); delays.push(i === 0 || i === n / 2 ? 60 : 6);
+			}
 		} else if (effect === 'shimmer') {
 			// A shine that sweeps across the figure, then a pause.
 			n = 18;
@@ -458,6 +536,48 @@
 			}
 		}
 		return frames.length ? { frames: frames, delays: delays } : null;
+	}
+
+	// ---- Layers (owner: "slap gif on top", "with layering edition and a merge") ----
+	// Any GIFs or pictures over (or behind) the avatar. Each layer: size = % of 80 px, x/y = where its centre sits
+	// (% across / down), behind = drawn before the avatar. All of them play on one shared clock, so GIFs of
+	// different speeds and lengths keep their own timing; the whole thing loops at the longest one (6 s at most).
+	function frameAt(seq, t) {
+		if (seq.frames.length < 2) return seq.frames[0];
+		var total = seq.total, at = t % total, sum = 0;
+		for (var i = 0; i < seq.frames.length; i++) { sum += seq.d[i]; if (at < sum) return seq.frames[i]; }
+		return seq.frames[seq.frames.length - 1];
+	}
+	function timed(frames, delays) {
+		var d = [], total = 0;
+		for (var i = 0; i < frames.length; i++) { d.push(Math.max(2, delays[i] || 10)); total += d[i]; }   // browsers play 0-1 as 10
+		return { frames: frames, d: d, total: total };
+	}
+	function compose(base, layers) {
+		var seqs = [timed(base.frames, base.delays)].concat(layers.map(function (l) { return timed(l.frames, l.delays); }));
+		var moving = seqs.filter(function (q) { return q.frames.length > 1; });
+		var total = 0, step = 0;
+		moving.forEach(function (q) { total = Math.max(total, q.total); step = step ? Math.min(step, Math.min.apply(null, q.d)) : Math.min.apply(null, q.d); });
+		total = Math.min(total, 600);
+		if (!moving.length) { total = 1; step = 1; }
+		while (total / step > 150) step++;
+		var frames = [], delays = [];
+		for (var t = 0; t < total; t += step) {
+			var c = canvas(SIZE, SIZE), cx = c.getContext('2d');
+			cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+			var draw = function (l, q) {
+				var sc = SIZE * l.size / 100 / Math.max(l.w, l.h), w = Math.max(1, Math.round(l.w * sc)), h = Math.max(1, Math.round(l.h * sc));
+				cx.drawImage(frameAt(q, t), Math.round(SIZE * l.x / 100 - w / 2), Math.round(SIZE * l.y / 100 - h / 2), w, h);
+			};
+			layers.forEach(function (l, i) { if (l.behind) draw(l, seqs[i + 1]); });
+			cx.imageSmoothingEnabled = false;
+			cx.drawImage(frameAt(seqs[0], t), 0, 0);
+			cx.imageSmoothingEnabled = true;
+			layers.forEach(function (l, i) { if (!l.behind) draw(l, seqs[i + 1]); });
+			frames.push(c);
+			delays.push(Math.min(step, total - t));
+		}
+		return { frames: frames, delays: delays };
 	}
 
 	// ---- Showing it, on this screen only ----
@@ -631,6 +751,9 @@
 				this.mode = 'auto';
 				this.effect = 'none';
 				this.colour = '#ffd34d';
+				this.layers = [];
+				this.bgOn = false;
+				this.bgStrength = 35;
 				this.result = null;
 				this.render();
 				var self = this;
@@ -652,6 +775,10 @@
 				'input input[name=frame]': 'pickFrame',
 				'change select[name=effect]': 'pickEffect',
 				'change input[name=colour]': 'pickColour',
+				'change input[name=overlay]': 'pickOverlay',
+				'change input.velvet-ov': 'moveLayer',
+				'change input[name=bgon]': 'pickBg',
+				'change input[name=bgstrength]': 'pickBgStrength',
 				'dragover': 'dragOver',
 				'drop': 'dropFile',
 			},
@@ -693,12 +820,18 @@
 							(this.effect === 'sparkles' || this.effect === 'glow' ? ' <label><small>Colour:</small> <input type="color" name="colour" value="' + esc(this.colour) + '" style="vertical-align:middle;width:44px;height:26px;padding:0;border:1px solid #888" /></label>' : '') +
 							(this.effect !== 'none' ? ' <small>makes it an animated GIF</small>' : '') + '</p>';
 					}
+					if (this.image && this.result) {
+						buf += '<p><label><input type="checkbox" name="bgon"' + (this.bgOn ? ' checked' : '') + ' /> <small><b>Remove the background</b></small></label>' +
+							(this.bgOn ? ' <label><small>Strength</small> <input type="range" name="bgstrength" min="1" max="100" value="' + this.bgStrength + '" style="vertical-align:middle;width:120px" /></label> <small>' +
+								(this.result.bgRemoved != null ? Math.round(this.result.bgRemoved * 100) + '% removed. ' : '') + 'Too much gone: lower it. Bits left: raise it. Plain backgrounds work best.</small>' : '') + '</p>';
+					}
+					if ((this.image || this.gif) && this.result) buf += this.layersHTML();
 					var isGif = /^data:image\/gif/.test(src);
 					if (this.result) {
 						var r = this.result;
 						buf += '<p><small>' + esc(r.from[0] + 'x' + r.from[1]) + ' &rarr; ' + esc(r.to[0] + 'x' + r.to[1]) + ' inside 80x80' +
 							(r.pixelArt ? ', kept as pixel art' : '') + '.' +
-							(r.opaque ? ' <b>The picture has no transparent background</b>, so the box around the figure shows: a cut-out PNG looks much better.' : '') +
+							(r.opaque ? ' <b>The picture has no transparent background</b>, so the box around the figure shows: tick <b>Remove the background</b> below, or use a cut-out PNG.' : '') +
 							'</small></p>';
 					}
 					buf += '<p>' +
@@ -719,6 +852,85 @@
 				this.effect = e.currentTarget.value;
 				if (this.image) this.process();
 			},
+			// The layer editor: one row per layer, top of the list = drawn last (on top).
+			layersHTML: function () {
+				var buf = '<div style="border:1px solid #888;border-radius:6px;padding:6px 8px;margin:6px 0"><p style="margin:2px 0"><b>Layers</b> <small>GIFs or pictures on top of (or behind) your avatar</small></p>';
+				var slider = function (i, k, label, min, val) { return '<label style="margin-right:8px"><small>' + label + '</small> <input type="range" class="velvet-ov" data-i="' + i + '" data-k="' + k + '" min="' + min + '" max="100" value="' + val + '" style="vertical-align:middle;width:90px" /></label>'; };
+				for (var i = this.layers.length - 1; i >= 0; i--) {
+					var l = this.layers[i];
+					buf += '<div style="border-top:1px dashed #aaa;padding:4px 0"><small><b>' + (i + 1) + '. ' + esc(l.name) + '</b> (' + l.frames.length + ' frame' + (l.frames.length > 1 ? 's' : '') + ')</small> ' +
+						'<button class="button" name="layerSide" value="' + i + '">' + (l.behind ? 'Behind' : 'Front') + '</button> ' +
+						'<button class="button" name="layerMove" value="' + i + ',1" title="Up a layer"' + (i === this.layers.length - 1 ? ' disabled' : '') + '>&#9650;</button>' +
+						'<button class="button" name="layerMove" value="' + i + ',-1" title="Down a layer"' + (i === 0 ? ' disabled' : '') + '>&#9660;</button> ' +
+						'<button class="button" name="layerRemove" value="' + i + '" title="Remove">&#10005;</button><br />' +
+						slider(i, 'size', 'Size', 5, l.size) + slider(i, 'x', 'Left/right', 0, l.x) + slider(i, 'y', 'Up/down', 0, l.y) + '</div>';
+				}
+				buf += '<p style="margin:4px 0"><label class="button" style="cursor:pointer"><i class="fa fa-plus"></i> Add a layer&hellip;<input type="file" name="overlay" accept="image/gif,image/png,image/webp,image/jpeg" style="display:none" /></label> ' +
+					(this.layers.length ? '<button class="button" name="mergeLayers"><i class="fa fa-compress"></i> Merge</button> <small>flattens the layers into the picture</small>' : '<small>fire, sparkles, an aura, rain&hellip; anything</small>') + '</p></div>';
+				return buf;
+			},
+			pickOverlay: function (e) {
+				var file = e.currentTarget.files && e.currentTarget.files[0];
+				if (!file || !/^image\//.test(file.type)) return;
+				if (file.size > 20 * 1024 * 1024) { app.addPopupMessage('That GIF is over 20 MB. Try a smaller one.'); return; }
+				var self = this, name = file.name.replace(/\.[^.]*$/, '').slice(0, 30) || 'layer';
+				var add = function (layer) {
+					layer.name = name; layer.size = 100; layer.x = 50; layer.y = 50; layer.behind = false;
+					if (self.layers.length >= 8) { app.addPopupMessage('8 layers at most: merge some first.'); return; }
+					self.layers.push(layer); self.process();
+				};
+				var still = function () {
+					var url = URL.createObjectURL(file), img = new Image();
+					img.onload = function () {
+						var c = canvas(img.naturalWidth, img.naturalHeight); c.getContext('2d').drawImage(img, 0, 0);
+						URL.revokeObjectURL(url); add({ frames: [c], delays: [10], w: c.width, h: c.height });
+					};
+					img.onerror = function () { URL.revokeObjectURL(url); app.addPopupMessage("That file couldn't be read as a picture."); };
+					img.src = url;
+				};
+				if (file.type !== 'image/gif' || !file.arrayBuffer) return still();
+				file.arrayBuffer().then(function (buffer) {
+					var gif = null;
+					try { gif = readGif(new Uint8Array(buffer)); } catch (er) { gif = null; }
+					if (!gif) return still();
+					add(gif);
+				}, still);
+			},
+			moveLayer: function (e) {
+				var l = this.layers[parseInt(e.currentTarget.getAttribute('data-i'), 10)];
+				if (!l) return;
+				l[e.currentTarget.getAttribute('data-k')] = parseInt(e.currentTarget.value, 10) || 0;
+				this.process();
+			},
+			layerSide: function (i) { var l = this.layers[+i]; if (l) { l.behind = !l.behind; this.process(); } },
+			layerMove: function (v) {
+				var p = String(v).split(','), i = +p[0], j = i + (+p[1]);
+				if (j < 0 || j >= this.layers.length) return;
+				var t = this.layers[i]; this.layers[i] = this.layers[j]; this.layers[j] = t;
+				this.process();
+			},
+			layerRemove: function (i) { this.layers.splice(+i, 1); this.process(); },
+			// Merge: what's shown now (avatar + effect + layers) becomes the picture itself, and the layer list empties,
+			// so more can go on top. It becomes an 80x80 GIF (or a still if nothing moves).
+			mergeLayers: function () {
+				var seq = this.lastSeq;
+				if (!seq || !this.layers.length) return;
+				this.layers = [];
+				this.effect = 'none';
+				if (seq.frames.length > 1) {
+					this.image = null;
+					this.anim = null;
+					this.gif = { frames: seq.frames, delays: seq.delays, w: SIZE, h: SIZE };
+					this.gifBytes = encodeGif(seq.frames, seq.delays);
+					this.process();
+				} else {
+					var self = this, img = new Image();
+					img.onload = function () { self.image = img; self.gif = null; self.anim = null; self.process(); };
+					img.src = seq.frames[0].toDataURL('image/png');
+				}
+			},
+			pickBg: function (e) { this.bgOn = e.currentTarget.checked; if (this.image) this.process(); },
+			pickBgStrength: function (e) { this.bgStrength = parseInt(e.currentTarget.value, 10) || 35; if (this.image) this.process(); },
 			pickColour: function (e) {
 				this.colour = e.currentTarget.value;
 				if (this.image && this.effect !== 'none') this.process();
@@ -797,6 +1009,7 @@
 					self.image = image;
 					self.gif = null;
 					self.anim = null;
+					self.bgOn = false;
 					self.process();
 					URL.revokeObjectURL(url);
 				};
@@ -820,6 +1033,12 @@
 							anim = makeAnimation(gif, this.mode);
 							anim.gif = dataURL(encodeGif(anim.frames, anim.delays), 'image/gif');
 						}
+						if (this.layers.length) {
+							var lseq = compose({ frames: anim.frames, delays: anim.delays }, this.layers);
+							anim.frames = lseq.frames; anim.delays = lseq.delays;
+							anim.gif = dataURL(encodeGif(lseq.frames, lseq.delays), 'image/gif');
+						}
+						this.lastSeq = { frames: anim.frames, delays: anim.delays };
 						anim.pngs = [];
 						var same = old && old.frames.length === anim.frames.length;
 						anim.animated = same ? old.animated : true;
@@ -829,9 +1048,15 @@
 						this.showAnim();
 					} else {
 						this.anim = null;
-						this.result = makeAvatar(this.image, this.mode);
-						var fx = this.effect !== 'none' && addEffect(this.result.canvas, this.effect, this.colour, this.result.pixelArt);
-						if (fx) this.result.src = dataURL(encodeGif(fx.frames, fx.delays), 'image/gif');
+						var src0 = this.image, cut = null;
+						if (this.bgOn) { cut = removeBackground(this.image, this.bgStrength); src0 = cut.canvas; }
+						this.result = makeAvatar(src0, this.mode);
+						if (cut) { this.result.bgRemoved = cut.removed; this.result.opaque = false; }
+						var seq = (this.effect !== 'none' && addEffect(this.result.canvas, this.effect, this.colour, this.result.pixelArt)) || { frames: [this.result.canvas], delays: [0] };
+						if (this.layers.length) seq = compose(seq, this.layers);
+						this.lastSeq = seq;
+						if (seq.frames.length > 1) this.result.src = dataURL(encodeGif(seq.frames, seq.delays), 'image/gif');
+						else if (this.layers.length) this.result.src = seq.frames[0].toDataURL('image/png');
 					}
 				} catch (e) {
 					this.result = null;
