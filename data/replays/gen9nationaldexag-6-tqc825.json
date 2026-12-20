@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-6-tqc825",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797763672\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|Quinjets|170|1479\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Corviknight, F|\n|poke|p1|Skeledirge, M|\n|poke|p1|Comfey, F|\n|poke|p1|Hatterene, F|\n|poke|p1|Kyurem-White|\n|poke|p1|Ting-Lu|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Gliscor, M|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797763678\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Miraidon|Miraidon, shiny|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1797763685\n|switch|p1a: Ting-Lu|Ting-Lu|100/100\n|-ability|p1a: Ting-Lu|Vessel of Ruin\n|move|p2a: Miraidon|Draco Meteor|p1a: Ting-Lu\n|-damage|p1a: Ting-Lu|60/100\n|-unboost|p2a: Miraidon|spa|2\n|\n|-heal|p1a: Ting-Lu|66/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797763701\n|switch|p2a: Iron Bundle|Iron Bundle, shiny|100/100\n|-item|p2a: Iron Bundle|Air Balloon\n|-activate|p2a: Iron Bundle|ability: Quark Drive\n|-start|p2a: Iron Bundle|quarkdrivespe\n|move|p1a: Ting-Lu|Earthquake|p2a: Iron Bundle\n|-immune|p2a: Iron Bundle\n|\n|-heal|p1a: Ting-Lu|72/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797763705\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|-ability|p1a: Kyurem|Turboblaze\n|move|p2a: Iron Bundle|Freeze-Dry|p1a: Kyurem\n|-damage|p1a: Kyurem|71/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797763709\n|move|p2a: Iron Bundle|Flip Turn|p1a: Kyurem\n|-resisted|p1a: Kyurem\n|-damage|p1a: Kyurem|64/100\n|\n|t:|1797763712\n|-end|p2a: Iron Bundle|Quark Drive|[silent]\n|switch|p2a: Slowking|Slowking, M, shiny|100/100|[from] Flip Turn\n|move|p1a: Kyurem|Draco Meteor|p2a: Slowking\n|-crit|p2a: Slowking\n|-damage|p2a: Slowking|24/100\n|-unboost|p1a: Kyurem|spa|2\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797763712
+}
