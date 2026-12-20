@@ -355,6 +355,8 @@ const BOT_DIFFICULTIES = [...new Set(BOT_QUEUES.map(queue => queue.difficulty))]
 
 const BOT_IDS = botAccountIds(BOT_BASE, BOT_QUEUES);
 const BOT_RUNG = botDifficulties(BOT_BASE, BOT_QUEUES);
+// Last avatar test battle per user (/avatartestbattle), so the button cannot be spammed.
+const avatarTestAt = new Map();
 
 /* The top three of a ladder wear it: in the ladder tab, on /rank and beside their name. */
 const MEDALS = ['🥇 ', '🥈 ', '🥉 '];
@@ -572,6 +574,44 @@ exports.commands = {
 		if (user.id !== toID(RP_BOT) || !isRpBot(user)) return;
 		rpBusy(toID(target));
 	},
+	/**
+	 * The avatar test station's "See in-game" (client/js/velvet-avatar-test.js): a Random Battle
+	 * against the house bot, which forfeits as soon as it starts, so the player sees the avatar
+	 * they are trying (shown only on their own screen) in a real battle. Unrated, hidden, kept
+	 * out of the lobby, the logs room and the battle log.
+	 */
+	avatartestbattle(target, room, user) {
+		if (!user.named) throw new Chat.ErrorMessage('Choose a name first.');
+		const bot = Users.get(toID(BOT_BASE));
+		if (!bot || !bot.connected) throw new Chat.ErrorMessage('The bot is not online right now. Try again in a minute.');
+		if (user === bot) return;
+		const last = avatarTestAt.get(user.id) || 0;
+		if (Date.now() - last < 10000) throw new Chat.ErrorMessage('Wait a few seconds before opening another test battle.');
+		avatarTestAt.set(user.id, Date.now());
+		const battleRoom = Rooms.createBattle({
+			format: 'gen9randombattle',
+			players: [{ user, hidden: true }, { user: bot, hidden: true }],
+			rated: 0,
+			velvetAvatarTest: true,
+		});
+		if (!battleRoom) throw new Chat.ErrorMessage('The server would not open a battle just now (it may be restarting).');
+		battleRoom.velvetAvatarTest = true;
+		// forfeit() does nothing until the battle has started, which is a moment after the room opens.
+		const until = Date.now() + 15000;
+		const tryForfeit = () => {
+			const battle = battleRoom.battle;
+			if (!battle || battle.ended) return;
+			if (battle.started && battle.forfeit(bot, ' forfeited (avatar test).')) return;
+			if (Date.now() < until) setTimeout(tryForfeit, 250);
+		};
+		setTimeout(tryForfeit, 250);
+	},
+	// Our client opens the station itself and never sends this; it answers players on the psim.us mirror.
+	avatartest() {
+		this.sendReplyBox('The avatar test station is part of our own client: open <a href="/">this server\'s page</a>, then Options &rarr; <b>Test a custom avatar</b> (or type /avatartest there).');
+	},
+	avatartesthelp: ['/avatartest - Opens the avatar test station: try a picture as your avatar, seen only by you, in menus and in a test battle.'],
+	avatartestbattlehelp: ['/avatartestbattle - Opens a quick battle against the bot, which forfeits at once, to see your test avatar in a battle. The avatar test station (/avatartest) has the button.'],
 	tutorialhelp: ['/tutorial - A practice wild battle: a Lv. 5 Pikachu with 1 Potion and 1 Pokéball against a Lv. 5 Rattata. Nothing is recorded.'],
 
 	useitemhelp: ["/useitem [item], [pokemon] - In any RP battle, use an item from your character's bag instead of attacking: Potions, status heals, Revives (on a benched Pokémon), Ethers, X items... The item panel's buttons do this for you. NPCs have 5 of each; RP Custom Game is unlimited."],
@@ -1597,9 +1637,11 @@ function rpBattlesToRoleplay() {
 	G.onCreateBattleRoom = function (players, room, options) {
 		const format = String((room && room.battle && room.battle.format) || (options && options.format) || '');
 		const hidden = isHidden(room);
-		if (!hidden && !/^gen\d+rp/.test(format)) return original.call(this, players, room, options);
+		const avatarTest = !!(options && options.velvetAvatarTest);
+		if (!hidden && !avatarTest && !/^gen\d+rp/.test(format)) return original.call(this, players, room, options);
 		const saved = Config.reportbattles;
-		Config.reportbattles = hidden ? ['logs'] : ['roleplay', 'logs'];
+		// Avatar test battles (/avatartestbattle) are reported nowhere: they end before anyone could watch.
+		Config.reportbattles = avatarTest ? [] : hidden ? ['logs'] : ['roleplay', 'logs'];
 		try {
 			return original.call(this, players, room, options);
 		} finally {
@@ -1996,6 +2038,8 @@ function battleLog() {
 
 	const original = battleProto.logBattle;
 	battleProto.logBattle = function (p1score, ...rest) {
+		// Avatar test battles (/avatartestbattle) are not games: nothing to keep.
+		if (this.room && this.room.velvetAvatarTest) return original.call(this, p1score, ...rest);
 		try {
 			const players = this.players.map(player => player.name);
 			const result = p1score === 1 ? `${players[0]} won` :
