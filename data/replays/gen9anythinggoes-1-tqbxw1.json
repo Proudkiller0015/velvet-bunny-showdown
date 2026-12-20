@@ -1,0 +1,12 @@
+{
+	"id": "gen9anythinggoes-1-tqbxw1",
+	"format": "[Gen 9] Anything Goes",
+	"players": [
+		"nintenjuice",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆nintenjuice\n|j|☆Velvet Bunny\n|t:|1797746323\n|gametype|singles\n|player|p1|nintenjuice|265|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Anything Goes\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Gliscor, F|\n|poke|p1|Vivillon-Pokeball, M|\n|poke|p1|Cinccino, F|\n|poke|p1|Forretress, F|\n|poke|p1|Iron Valiant|\n|poke|p1|Greninja-*, M|\n|poke|p2|Deoxys-Speed|\n|poke|p2|Calyrex-Shadow|\n|poke|p2|Grimmsnarl, M|\n|poke|p2|Kyogre|\n|poke|p2|Ho-Oh|\n|poke|p2|Miraidon|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **easy**. (PM me to change it.)\n|\n|t:|1797746337\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Forretress|Forretress, F|100/100\n|switch|p2a: Deoxys|Deoxys-Speed|100/100\n|-ability|p2a: Deoxys|Pressure\n|turn|1\n|\n|t:|1797746344\n|-terastallize|p2a: Deoxys|Psychic\n|move|p2a: Deoxys|Psycho Boost|p1a: Forretress\n|-resisted|p1a: Forretress\n|-damage|p1a: Forretress|20/100\n|-unboost|p2a: Deoxys|spa|2\n|-damage|p2a: Deoxys|91/100|[from] item: Life Orb\n|move|p1a: Forretress|Stealth Rock|p2a: Deoxys\n|-sidestart|p2: Velvet Bunny|move: Stealth Rock\n|\n|-heal|p1a: Forretress|26/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797746355\n|move|p1a: Forretress|Protect|p1a: Forretress\n|-singleturn|p1a: Forretress|Protect\n|move|p2a: Deoxys|Psycho Boost|p1a: Forretress\n|-activate|p1a: Forretress|move: Protect\n|\n|-heal|p1a: Forretress|32/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797746372\n|switch|p1a: Greninja|Greninja, M|100/100\n|move|p2a: Deoxys|Psycho Boost|p1a: Greninja\n|-immune|p1a: Greninja\n|\n|upkeep\n|turn|4\n|\n|t:|1797746380\n|move|p2a: Deoxys|Psycho Boost|p1a: Greninja\n|-immune|p1a: Greninja\n|move|p1a: Greninja|Dark Pulse|p2a: Deoxys\n|-supereffective|p2a: Deoxys\n|-damage|p2a: Deoxys|0 fnt\n|faint|p2a: Deoxys\n|-ability|p1a: Greninja|Battle Bond|boost\n|-boost|p1a: Greninja|atk|1\n|-boost|p1a: Greninja|spa|1\n|-boost|p1a: Greninja|spe|1\n|-activate|p1a: Greninja|ability: Battle Bond\n|-damage|p1a: Greninja|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1797746380\n|switch|p2a: Miraidon|Miraidon|100/100\n|-damage|p2a: Miraidon|88/100|[from] Stealth Rock\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797746395
+}
