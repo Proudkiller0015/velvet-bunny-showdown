@@ -1,0 +1,12 @@
+{
+	"id": "gen2ou-8-tqdvev",
+	"format": "[Gen 2] OU",
+	"players": [
+		"Bunny Stockfish",
+		"gogo0829"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆gogo0829\n|t:|1797840273\n|gametype|singles\n|badge|p1|gold|gen2ou|1-1\n|player|p1|Bunny Stockfish|bunny.png|1367\n|player|p2|gogo0829|1|1204\n|gen|2\n|tier|[Gen 2] OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797840273\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Raikou|Raikou|100/100\n|switch|p2a: Snorlax|Snorlax, M|100/100\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797840289\n|switch|p1a: Forretress|Forretress, M|100/100\n|move|p2a: Snorlax|Double-Edge|p1a: Forretress\n|-resisted|p1a: Forretress\n|-damage|p1a: Forretress|83/100\n|-damage|p2a: Snorlax|98/100|[from] Recoil\n|\n|-heal|p1a: Forretress|89/100|[from] item: Leftovers\n|-heal|p2a: Snorlax|100/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1797840321\n|move|p1a: Forretress|Explosion|p2a: Snorlax\n|-damage|p2a: Snorlax|8/100\n|faint|p1a: Forretress\n|\n|t:|1797840322\n|switch|p1a: Skarmory|Skarmory, M|100/100\n|\n|-heal|p2a: Snorlax|14/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797840361\n|switch|p2a: Dragonite|Dragonite, M|100/100\n|move|p1a: Skarmory|Drill Peck|p2a: Dragonite\n|-damage|p2a: Dragonite|80/100\n|\n|upkeep\n|turn|4\n|\n|t:|1797840379\n|move|p2a: Dragonite|Flamethrower|p1a: Skarmory\n|-supereffective|p1a: Skarmory\n|-damage|p1a: Skarmory|48/100\n|move|p1a: Skarmory|Drill Peck|p2a: Dragonite\n|-damage|p2a: Dragonite|60/100\n|\n|-heal|p1a: Skarmory|54/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1797840388\n|switch|p1a: Zapdos|Zapdos|100/100\n|move|p2a: Dragonite|Flamethrower|p1a: Zapdos\n|-damage|p1a: Zapdos|80/100\n|\n|-heal|p1a: Zapdos|86/100|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797840396
+}
