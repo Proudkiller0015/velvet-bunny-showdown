@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-40-tqck6h",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Stockfish",
+		"gogo0829"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆gogo0829\n|t:|1797836288\n|gametype|singles\n|badge|p1|silver|gen9rprandombattle|2-2\n|player|p1|Bunny Stockfish|bunny.png|1375\n|player|p2|gogo0829|102|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797836289\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Pecharunt|Pecharunt, L77|262/262\n|switch|p2a: Furret|Furret, L94, F|312/312\n|-item|p1a: Pecharunt|Rocky Helmet|[from] ability: Frisk|[of] p2a: Furret\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|-message|gogo0829 forfeited.\n|\n|win|Bunny Stockfish\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,010f0951cd3b77488fb899798472f562\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Stockfish\",\"avatar\":\"bunny.png\",\"rating\":1375,\"seed\":\"sodium,1d1f00e3e5439d30347979c7d55fddd9\"}\n>player p2 {\"name\":\"gogo0829\",\"avatar\":\"102\",\"rating\":1000,\"seed\":\"sodium,b98bd007fc6401250dbc7dad27bcf0e0\"}\n>chat ☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n>forcelose p2",
+	"uploadtime": 1797836294
+}
