@@ -1,0 +1,12 @@
+{
+	"id": "gen9babyrandombattle-24-tqedas",
+	"format": "[Gen 9] Baby Random Battle",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1797884194\n|gametype|singles\n|player|p1|GospelBillie|169|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Baby Random Battle\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797884195\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Frigibax|Frigibax, L6, M|100/100\n|switch|p2a: Phanpy|Phanpy, L7, F|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1797884200\n|move|p1a: Frigibax|Swords Dance|p1a: Frigibax\n|-boost|p1a: Frigibax|atk|2\n|move|p2a: Phanpy|Stone Edge|p1a: Frigibax\n|-supereffective|p1a: Frigibax\n|-damage|p1a: Frigibax|47/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797884202\n|move|p2a: Phanpy|Earthquake|p1a: Frigibax\n|-damage|p1a: Frigibax|0 fnt\n|faint|p1a: Frigibax\n|\n|upkeep\n|\n|t:|1797884209\n|switch|p1a: Treecko|Treecko, L6, M|100/100\n|turn|3\n|\n|t:|1797884210\n|-terastallize|p2a: Phanpy|Poison\n|move|p1a: Treecko|Giga Drain|p2a: Phanpy\n|-resisted|p2a: Phanpy\n|-damage|p2a: Phanpy|88/100\n|-damage|p1a: Treecko|92/100|[from] item: Life Orb\n|move|p2a: Phanpy|Gunk Shot|p1a: Treecko\n|-supereffective|p1a: Treecko\n|-damage|p1a: Treecko|0 fnt\n|faint|p1a: Treecko\n|\n|upkeep\n|\n|t:|1797884217\n|switch|p1a: Pawniard|Pawniard, L6, M|100/100\n|turn|4\n|\n|t:|1797884218\n|move|p1a: Pawniard|Swords Dance|p1a: Pawniard\n|-boost|p1a: Pawniard|atk|2\n|move|p2a: Phanpy|Earthquake|p1a: Pawniard\n|-supereffective|p1a: Pawniard\n|-damage|p1a: Pawniard|25/100\n|\n|upkeep\n|turn|5\n|\n|t:|1797884220\n|move|p1a: Pawniard|Iron Head|p2a: Phanpy\n|-damage|p2a: Phanpy|43/100\n|cant|p2a: Phanpy|flinch\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797884221
+}
