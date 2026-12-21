@@ -1,0 +1,12 @@
+{
+	"id": "gen8ru-2-tqedas",
+	"format": "[Gen 8] RU",
+	"players": [
+		"Bunny Normal",
+		"larvestasupremacy"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆larvestasupremacy\n|t:|1797860458\n|gametype|singles\n|badge|p2|silver|gen8ru|2-2\n|player|p1|Bunny Normal|bunny.png|1000\n|player|p2|larvestasupremacy|169|1000\n|gen|8\n|tier|[Gen 8] RU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Pangoro, F|\n|poke|p1|Diancie|\n|poke|p1|Klefki, M|\n|poke|p1|Golisopod, M|\n|poke|p1|Raikou|\n|poke|p1|Noivern, F|\n|poke|p2|Vileplume, F|\n|poke|p2|Pangoro, F|\n|poke|p2|Flygon, F|\n|poke|p2|Xurkitree|\n|poke|p2|Crobat, M|\n|poke|p2|Metagross|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797860473\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Golisopod|Golisopod, M|100/100\n|switch|p2a: Flygon|Flygon, F|100/100\n|turn|1\n|\n|t:|1797860477\n|switch|p2a: Vileplume|Vileplume, F|100/100\n|move|p1a: Golisopod|First Impression|p2a: Vileplume\n|-damage|p2a: Vileplume|60/100\n|-damage|p1a: Golisopod|84/100|[from] item: Rocky Helmet|[of] p2a: Vileplume\n|-status|p1a: Golisopod|par|[from] ability: Effect Spore|[of] p2a: Vileplume\n|\n|upkeep\n|turn|2\n|\n|t:|1797860486\n|switch|p1a: Noivern|Noivern, F|100/100\n|move|p2a: Vileplume|Strength Sap|p1a: Noivern\n|-unboost|p1a: Noivern|atk|1\n|-heal|p2a: Vileplume|100/100\n|\n|upkeep\n|turn|3\n|\n|t:|1797860491\n|switch|p2a: Crobat|Crobat, M|100/100\n|move|p1a: Noivern|Roost||[still]\n|-fail|p1a: Noivern|heal\n|\n|upkeep\n|turn|4\n|\n|t:|1797860498\n|move|p2a: Crobat|U-turn|p1a: Noivern\n|-resisted|p1a: Noivern\n|-damage|p1a: Noivern|91/100\n|\n|t:|1797860501\n|switch|p2a: Metagross|Metagross|100/100|[from] U-turn\n|move|p1a: Noivern|Draco Meteor|p2a: Metagross\n|-resisted|p2a: Metagross\n|-damage|p2a: Metagross|71/100\n|-unboost|p1a: Noivern|spa|2\n|\n|upkeep\n|turn|5\n|\n|t:|1797860504\n|switch|p1a: Pangoro|Pangoro, F|100/100\n|move|p2a: Metagross|Meteor Mash|p1a: Pangoro\n|-damage|p1a: Pangoro|41/100\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797860517
+}
