@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-13-tqfke2",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797932333\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1369\n|player|p2|Quinjets|265|1423\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Glimmora, F|\n|poke|p1|Grimmsnarl, M|\n|poke|p1|Dragapult, F|\n|poke|p1|Corviknight, F|\n|poke|p1|Iron Moth|\n|poke|p1|Iron Valiant|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797932343\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Moth|Iron Moth|100/100\n|switch|p2a: Miraidon|Miraidon, shiny|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|-activate|p1a: Iron Moth|ability: Quark Drive\n|-start|p1a: Iron Moth|quarkdrivespa\n|turn|1\n|\n|t:|1797932347\n|-terastallize|p2a: Miraidon|Electric\n|move|p2a: Miraidon|Electro Drift|p1a: Iron Moth\n|-damage|p1a: Iron Moth|0 fnt\n|faint|p1a: Iron Moth\n|-end|p1a: Iron Moth|Quark Drive|[silent]\n|\n|upkeep\n|\n|t:|1797932348\n|switch|p1a: Glimmora|Glimmora, F|100/100\n|turn|2\n|\n|t:|1797932355\n|move|p2a: Miraidon|Electro Drift|p1a: Glimmora\n|-damage|p1a: Glimmora|0 fnt\n|faint|p1a: Glimmora\n|\n|upkeep\n|\n|t:|1797932355\n|switch|p1a: Grimmsnarl|Grimmsnarl, M|100/100\n|turn|3\n|\n|t:|1797932359\n|move|p2a: Miraidon|Electro Drift|p1a: Grimmsnarl\n|-damage|p1a: Grimmsnarl|0 fnt\n|faint|p1a: Grimmsnarl\n|\n|upkeep\n|\n|t:|1797932359\n|switch|p1a: Iron Valiant|Iron Valiant|100/100\n|-activate|p1a: Iron Valiant|ability: Quark Drive\n|-start|p1a: Iron Valiant|quarkdrivespe\n|turn|4\n|\n|t:|1797932361\n|move|p1a: Iron Valiant|Vacuum Wave|p2a: Miraidon\n|-damage|p2a: Miraidon|73/100\n|move|p2a: Miraidon|Electro Drift|p1a: Iron Valiant\n|-damage|p1a: Iron Valiant|0 fnt\n|faint|p1a: Iron Valiant\n|-end|p1a: Iron Valiant|Quark Drive|[silent]\n|\n|upkeep\n|\n|t:|1797932362\n|switch|p1a: Dragapult|Dragapult, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797932362
+}
