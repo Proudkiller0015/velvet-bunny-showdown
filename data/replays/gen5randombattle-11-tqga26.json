@@ -1,0 +1,12 @@
+{
+	"id": "gen5randombattle-11-tqga26",
+	"format": "[Gen 5] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1797980726\n|gametype|singles\n|badge|p1|gold|gen5randombattle|1-1\n|badge|p2|silver|gen5randombattle|2-2\n|player|p1|Bunny Normal|bunny.png|1225\n|player|p2|0p9o9i8|2|1147\n|gen|5\n|tier|[Gen 5] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797980727\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Tornadus|Tornadus-Therian, L72, M|100/100\n|switch|p2a: Charizard|Charizard, L80, M|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797980736\n|switch|p1a: Hitmonchan|Hitmonchan, L86, M|100/100\n|move|p2a: Charizard|Fire Blast|p1a: Hitmonchan\n|-damage|p1a: Hitmonchan|41/100\n|-damage|p2a: Charizard|91/100|[from] item: Life Orb\n|\n|upkeep\n|turn|2\n|\n|t:|1797980749\n|move|p2a: Charizard|Air Slash|p1a: Hitmonchan\n|-supereffective|p1a: Hitmonchan\n|-damage|p1a: Hitmonchan|0 fnt\n|faint|p1a: Hitmonchan\n|-damage|p2a: Charizard|81/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1797980749\n|switch|p1a: Electivire|Electivire, L84, F|100/100\n|turn|3\n|\n|t:|1797980786\n|switch|p2a: Beheeyem|Beheeyem, L89, F|100/100\n|move|p1a: Electivire|Wild Charge|p2a: Beheeyem\n|-damage|p2a: Beheeyem|53/100\n|-damage|p1a: Electivire|88/100|[from] Recoil\n|\n|upkeep\n|turn|4\n|\n|t:|1797980794\n|move|p1a: Electivire|Earthquake|p2a: Beheeyem\n|-damage|p2a: Beheeyem|18/100\n|move|p2a: Beheeyem|Psychic|p1a: Electivire\n|-damage|p1a: Electivire|6/100\n|-damage|p2a: Beheeyem|8/100|[from] item: Life Orb\n|\n|upkeep\n|turn|5\n|\n|t:|1797980806\n|move|p1a: Electivire|Wild Charge|p2a: Beheeyem\n|-damage|p2a: Beheeyem|0 fnt\n|faint|p2a: Beheeyem\n|-damage|p1a: Electivire|4/100|[from] Recoil\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1797980812
+}
