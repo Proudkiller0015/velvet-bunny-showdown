@@ -1,0 +1,12 @@
+{
+	"id": "gen8ubers-5-tqga26",
+	"format": "[Gen 8] Ubers",
+	"players": [
+		"Bunny Stockfish",
+		"LarvestaSupremacy"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆LarvestaSupremacy\n|t:|1797969034\n|gametype|singles\n|player|p1|Bunny Stockfish|bunny.png|1000\n|player|p2|LarvestaSupremacy|266|1000\n|gen|8\n|tier|[Gen 8] Ubers\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Toxapex, M|\n|poke|p1|Shuckle, F|\n|poke|p1|Zygarde|\n|poke|p1|Yveltal|\n|poke|p1|Necrozma-Dusk-Mane|\n|poke|p1|Zekrom|\n|poke|p2|Xerneas-*|\n|poke|p2|Groudon|\n|poke|p2|Calyrex-Shadow|\n|poke|p2|Necrozma-Dusk-Mane|\n|poke|p2|Eternatus|\n|poke|p2|Yveltal|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797969087\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Yveltal|Yveltal|100/100\n|switch|p2a: Necrozma|Necrozma-Dusk-Mane|100/100\n|-ability|p1a: Yveltal|Dark Aura\n|turn|1\n|\n|t:|1797969093\n|switch|p1a: Zygarde|Zygarde|100/100\n|switch|p2a: Xerneas|Xerneas|100/100\n|-ability|p2a: Xerneas|Fairy Aura\n|-item|p2a: Xerneas|Air Balloon\n|\n|upkeep\n|turn|2\n|\n|t:|1797969098\n|switch|p1a: Necrozma|Necrozma-Dusk-Mane|100/100\n|move|p2a: Xerneas|Moonblast|p1a: Necrozma\n|-resisted|p1a: Necrozma\n|-damage|p1a: Necrozma|75/100\n|\n|-heal|p1a: Necrozma|82/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797969104\n|switch|p2a: Yveltal|Yveltal|100/100\n|-ability|p2a: Yveltal|Dark Aura\n|move|p1a: Necrozma|Sunsteel Strike|p2a: Yveltal\n|-damage|p2a: Yveltal|41/100\n|\n|-heal|p1a: Necrozma|88/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797969111\n|move|p2a: Yveltal|Roost|p2a: Yveltal\n|-heal|p2a: Yveltal|91/100\n|-singleturn|p2a: Yveltal|move: Roost\n|move|p1a: Necrozma|Sunsteel Strike|p2a: Yveltal\n|-damage|p2a: Yveltal|37/100\n|\n|-heal|p1a: Necrozma|94/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797969112
+}
