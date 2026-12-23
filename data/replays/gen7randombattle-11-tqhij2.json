@@ -1,0 +1,12 @@
+{
+	"id": "gen7randombattle-11-tqhij2",
+	"format": "[Gen 7] Random Battle",
+	"players": [
+		"Bunny Easy",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆0p9o9i8\n|t:|1798070054\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1000\n|player|p2|0p9o9i8|170|1000\n|gen|7\n|tier|[Gen 7] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798070054\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Florges|Florges-Orange, L85, F|100/100\n|switch|p2a: Uxie|Uxie, L82|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798070063\n|move|p2a: Uxie|Yawn|p1a: Florges\n|-start|p1a: Florges|move: Yawn|[of] p2a: Uxie\n|move|p1a: Florges|Moonblast|p2a: Uxie\n|-damage|p2a: Uxie|65/100\n|-unboost|p2a: Uxie|spa|1\n|\n|-heal|p2a: Uxie|72/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798070073\n|move|p2a: Uxie|U-turn|p1a: Florges\n|-resisted|p1a: Florges\n|-damage|p1a: Florges|91/100\n|\n|t:|1798070078\n|switch|p2a: Cherrim|Cherrim, L99, M|100/100|[from] U-turn\n|move|p1a: Florges|Moonblast|p2a: Cherrim\n|-damage|p2a: Cherrim|62/100\n|\n|-heal|p1a: Florges|97/100|[from] item: Leftovers\n|-end|p1a: Florges|move: Yawn|[silent]\n|-status|p1a: Florges|slp\n|upkeep\n|turn|3\n|\n|t:|1798070087\n|move|p2a: Cherrim|Morning Sun|p2a: Cherrim\n|-heal|p2a: Cherrim|100/100\n|cant|p1a: Florges|slp\n|\n|-heal|p1a: Florges|100/100 slp|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798070097\n|move|p2a: Cherrim|Energy Ball|p1a: Florges\n|-damage|p1a: Florges|67/100 slp\n|-damage|p2a: Cherrim|91/100|[from] item: Life Orb\n|cant|p1a: Florges|slp\n|\n|-heal|p1a: Florges|73/100 slp|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1798070104\n|move|p2a: Cherrim|Energy Ball|p1a: Florges\n|-damage|p1a: Florges|39/100 slp\n|-damage|p2a: Cherrim|81/100|[from] item: Life Orb\n|-curestatus|p1a: Florges|slp|[msg]\n|move|p1a: Florges|Moonblast|p2a: Cherrim\n|-damage|p2a: Cherrim|47/100\n|-unboost|p2a: Cherrim|spa|1\n|\n|-heal|p1a: Florges|45/100|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798070105
+}
