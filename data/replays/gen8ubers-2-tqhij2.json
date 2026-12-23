@@ -1,0 +1,12 @@
+{
+	"id": "gen8ubers-2-tqhij2",
+	"format": "[Gen 8] Ubers",
+	"players": [
+		"Bunny Stockfish",
+		"LarvestaSupremacy"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆LarvestaSupremacy\n|t:|1798032787\n|gametype|singles\n|badge|p1|gold|gen8ubers|1-1\n|badge|p2|silver|gen8ubers|2-2\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|LarvestaSupremacy|169|1243\n|gen|8\n|tier|[Gen 8] Ubers\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Rotom-Wash|\n|poke|p1|Necrozma-Dusk-Mane|\n|poke|p1|Lunala|\n|poke|p1|Yveltal|\n|poke|p1|Ferrothorn, M|\n|poke|p1|Landorus-Therian, M|\n|poke|p2|Porygon2|\n|poke|p2|Kyogre|\n|poke|p2|Calyrex-Ice|\n|poke|p2|Dracovish|\n|poke|p2|Hatterene, F|\n|poke|p2|Melmetal|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798032800\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Lunala|Lunala|100/100\n|switch|p2a: Porygon2|Porygon2|100/100\n|turn|1\n|\n|t:|1798032803\n|move|p1a: Lunala|Meteor Beam||[still]\n|-prepare|p1a: Lunala|Meteor Beam\n|-boost|p1a: Lunala|spa|1\n|move|p2a: Porygon2|Trick Room|p2a: Porygon2\n|-fieldstart|move: Trick Room|[of] p2a: Porygon2\n|\n|upkeep\n|turn|2\n|\n|t:|1798032806\n|move|p1a: Lunala|Meteor Beam|p2a: Porygon2|[from] lockedmove\n|-damage|p2a: Porygon2|48/100\n|-damage|p1a: Lunala|91/100|[from] item: Life Orb\n|move|p2a: Porygon2|Teleport|p2a: Porygon2\n|\n|t:|1798032812\n|switch|p2a: Melmetal|Melmetal|100/100|[from] Teleport\n|\n|upkeep\n|turn|3\n|\n|t:|1798032814\n|move|p2a: Melmetal|Double Iron Bash|p1a: Lunala\n|-damage|p1a: Lunala|32/100\n|-damage|p1a: Lunala|0 fnt\n|faint|p1a: Lunala\n|-hitcount|p1: Lunala|2\n|\n|upkeep\n|\n|t:|1798032817\n|switch|p1a: Landorus|Landorus-Therian, M|100/100\n|-ability|p1a: Landorus|Intimidate|boost\n|-unboost|p2a: Melmetal|atk|1\n|turn|4\n|\n|t:|1798032822\n|switch|p2a: Porygon2|Porygon2|48/100\n|move|p1a: Landorus|Stealth Rock|p2a: Porygon2\n|-sidestart|p2: LarvestaSupremacy|move: Stealth Rock\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798032823
+}
