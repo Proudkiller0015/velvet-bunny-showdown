@@ -1,0 +1,12 @@
+{
+	"id": "gen8ubers-9-tqj77a",
+	"format": "[Gen 8] Ubers",
+	"players": [
+		"Bunny Stockfish",
+		"LarvestaSupremacy"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆LarvestaSupremacy\n|t:|1798125463\n|gametype|singles\n|badge|p1|silver|gen8ubers|2-2\n|badge|p2|gold|gen8ubers|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|LarvestaSupremacy|170|1351\n|gen|8\n|tier|[Gen 8] Ubers\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Yveltal|\n|poke|p1|Necrozma-Dusk-Mane|\n|poke|p1|Darmanitan-Galar, M|\n|poke|p1|Calyrex-Shadow|\n|poke|p1|Eternatus|\n|poke|p1|Groudon|\n|poke|p2|Porygon2|\n|poke|p2|Kyogre|\n|poke|p2|Calyrex-Ice|\n|poke|p2|Dracovish|\n|poke|p2|Hatterene, F|\n|poke|p2|Melmetal|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798125478\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Necrozma|Necrozma-Dusk-Mane|100/100\n|switch|p2a: Hatterene|Hatterene, F|100/100\n|turn|1\n|\n|t:|1798125482\n|move|p1a: Necrozma|Sunsteel Strike|p2a: Hatterene\n|-supereffective|p2a: Hatterene\n|-enditem|p2a: Hatterene|Focus Sash\n|-damage|p2a: Hatterene|1/100\n|move|p2a: Hatterene|Trick Room|p2a: Hatterene\n|-fieldstart|move: Trick Room|[of] p2a: Hatterene\n|\n|upkeep\n|turn|2\n|\n|t:|1798125491\n|switch|p2a: Melmetal|Melmetal|100/100\n|move|p1a: Necrozma|Sunsteel Strike|p2a: Melmetal\n|-resisted|p2a: Melmetal\n|-damage|p2a: Melmetal|75/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798125494\n|move|p2a: Melmetal|Earthquake|p1a: Necrozma\n|-supereffective|p1a: Necrozma\n|-damage|p1a: Necrozma|36/100\n|move|p1a: Necrozma|Sunsteel Strike|p2a: Melmetal\n|-resisted|p2a: Melmetal\n|-damage|p2a: Melmetal|49/100\n|\n|upkeep\n|turn|4\n|\n|t:|1798125497\n|switch|p1a: Groudon|Groudon|100/100\n|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Groudon\n|move|p2a: Melmetal|Earthquake|p1a: Groudon\n|-damage|p1a: Groudon|71/100\n|\n|-weather|SunnyDay|[upkeep]\n|-heal|p1a: Groudon|77/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798125497
+}
