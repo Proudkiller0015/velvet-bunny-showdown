@@ -1,0 +1,12 @@
+{
+	"id": "gen9brokencup-10-tqj77a",
+	"format": "[Gen 9] Broken Cup",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1798152330\n|gametype|singles\n|player|p1|GospelBillie|170|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Broken Cup\n|rule|HP Percentage Mod: HP is shown in percentages\n|\n|t:|1798152330\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Azelf|Azelf, L70|100/100\n|switch|p2a: Houndoom|Houndoom-Mega, L69, F|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1798152338\n|move|p2a: Houndoom|Power Whip|p1a: Azelf\n|-damage|p1a: Azelf|74/100\n|move|p1a: Azelf|Nuzzle|p2a: Houndoom\n|-damage|p2a: Houndoom|94/100\n|-status|p2a: Houndoom|par\n|\n|upkeep\n|turn|2\n|\n|t:|1798152340\n|move|p1a: Azelf|Moonlight|p1a: Azelf\n|-heal|p1a: Azelf|100/100\n|move|p2a: Houndoom|Power Whip|p1a: Azelf\n|-damage|p1a: Azelf|75/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798152342\n|move|p1a: Azelf|Moonlight|p1a: Azelf\n|-heal|p1a: Azelf|100/100\n|cant|p2a: Houndoom|par\n|\n|upkeep\n|turn|4\n|\n|t:|1798152343\n|move|p1a: Azelf|Wildbolt Storm|p2a: Houndoom\n|-damage|p2a: Houndoom|63/100 par\n|move|p2a: Houndoom|Tera Blast|p1a: Azelf\n|-damage|p1a: Azelf|61/100\n|\n|upkeep\n|turn|5\n|\n|t:|1798152344\n|move|p1a: Azelf|Wildbolt Storm|p2a: Houndoom\n|-damage|p2a: Houndoom|29/100 par\n|-enditem|p2a: Houndoom|Sitrus Berry|[eat]\n|-heal|p2a: Houndoom|54/100 par|[from] item: Sitrus Berry\n|cant|p2a: Houndoom|par\n|\n|upkeep\n|turn|6\n|\n|t:|1798152346\n|move|p1a: Azelf|Wildbolt Storm|p2a: Houndoom\n|-damage|p2a: Houndoom|26/100 par\n|move|p2a: Houndoom|Tera Blast|p1a: Azelf\n|-damage|p1a: Azelf|21/100\n|\n|upkeep\n|turn|7\n|\n|t:|1798152348\n|move|p1a: Azelf|Wildbolt Storm|p2a: Houndoom\n|-damage|p2a: Houndoom|0 fnt\n|faint|p2a: Houndoom\n|\n|upkeep\n|\n|t:|1798152348\n|switch|p2a: Yveltal|Yveltal, L65|100/100\n|-ability|p2a: Yveltal|Sword of Ruin\n|turn|8\n|\n|t:|1798152351\n|move|p1a: Azelf|G-Max Resonance|p2a: Yveltal\n|-supereffective|p2a: Yveltal\n|-damage|p2a: Yveltal|99/100\n|-sidestart|p1: GospelBillie|move: Aurora Veil\n|move|p2a: Yveltal|Foul Play|p1a: Azelf\n|-supereffective|p1a: Azelf\n|-damage|p1a: Azelf|0 fnt\n|faint|p1a: Azelf\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1798152357
+}
