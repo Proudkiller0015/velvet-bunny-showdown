@@ -1,0 +1,12 @@
+{
+	"id": "gen9babyrandombattle-1-tqko52",
+	"format": "[Gen 9] Baby Random Battle",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1798169819\n|gametype|singles\n|player|p1|GospelBillie|101|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Baby Random Battle\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798169819\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Pawniard|Pawniard, L6, F|100/100\n|switch|p2a: Tadbulb|Tadbulb, L8, F|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **normal**. (PM me to change it.)\n|\n|t:|1798169825\n|move|p2a: Tadbulb|Discharge|p1a: Pawniard\n|-damage|p1a: Pawniard|46/100\n|move|p1a: Pawniard|Swords Dance|p1a: Pawniard\n|-boost|p1a: Pawniard|atk|2\n|\n|upkeep\n|turn|2\n|\n|t:|1798169828\n|move|p1a: Pawniard|Sucker Punch|p2a: Tadbulb\n|-damage|p2a: Tadbulb|52/100\n|-status|p1a: Pawniard|par|[from] ability: Static|[of] p2a: Tadbulb\n|move|p2a: Tadbulb|Muddy Water|p1a: Pawniard\n|-damage|p1a: Pawniard|9/100 par\n|\n|upkeep\n|turn|3\n|\n|t:|1798169830\n|move|p1a: Pawniard|Sucker Punch|p2a: Tadbulb\n|-damage|p2a: Tadbulb|10/100\n|move|p2a: Tadbulb|Discharge|p1a: Pawniard\n|-damage|p1a: Pawniard|0 fnt\n|faint|p1a: Pawniard\n|\n|upkeep\n|\n|t:|1798169835\n|switch|p1a: Drifloon|Drifloon, L7, F|100/100\n|turn|4\n|\n|t:|1798169836\n|move|p1a: Drifloon|Knock Off|p2a: Tadbulb\n|-damage|p2a: Tadbulb|0 fnt\n|-enditem|p2a: Tadbulb|Eviolite|[from] move: Knock Off|[of] p1a: Drifloon\n|faint|p2a: Tadbulb\n|\n|upkeep\n|\n|t:|1798169836\n|switch|p2a: Voltorb|Voltorb-Hisui, L7|100/100\n|turn|5\n|\n|t:|1798169840\n|switch|p1a: Qwilfish|Qwilfish-Hisui, L5, M|100/100\n|-ability|p1a: Qwilfish|Intimidate|boost\n|-unboost|p2a: Voltorb|atk|1\n|-terastallize|p2a: Voltorb|Electric\n|move|p2a: Voltorb|Thunderbolt|p1a: Qwilfish\n|-damage|p1a: Qwilfish|5/100\n|-damage|p2a: Voltorb|93/100|[from] item: Life Orb\n|\n|upkeep\n|turn|6\n|\n|t:|1798169842\n|move|p2a: Voltorb|Thunderbolt|p1a: Qwilfish\n|-damage|p1a: Qwilfish|0 fnt\n|faint|p1a: Qwilfish\n|-damage|p2a: Voltorb|85/100|[from] item: Life Orb\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1798169844
+}
