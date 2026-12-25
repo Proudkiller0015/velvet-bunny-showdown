@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-36-tqko52",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Hard",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆wolfe27\n|t:|1798198920\n|gametype|singles\n|player|p1|Bunny Hard|bunny.png|1317\n|player|p2|wolfe27|1|1279\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Lokix|\n|poke|p1|Pecharunt|\n|poke|p1|Zapdos|\n|poke|p1|Cinderace|\n|poke|p1|Cresselia|\n|poke|p1|Zamazenta-*|\n|poke|p2|Rayquaza-Mega|\n|poke|p2|Umbreon|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|teampreview\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1798198940\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Zapdos|Zapdos|321/321\n|switch|p2a: Umbreon|Umbreon, shiny|394/394\n|turn|1\n|\n|t:|1798198945\n|move|p1a: Zapdos|Hurricane|p2a: Umbreon|[miss]\n|-miss|p1a: Zapdos|p2a: Umbreon\n|move|p2a: Umbreon|Calm Mind|p2a: Umbreon\n|-boost|p2a: Umbreon|spa|1\n|-boost|p2a: Umbreon|spd|1\n|\n|upkeep\n|turn|2\n|\n|t:|1798198950\n|move|p1a: Zapdos|Hurricane|p2a: Umbreon\n|-damage|p2a: Umbreon|306/394\n|move|p2a: Umbreon|Calm Mind|p2a: Umbreon\n|-boost|p2a: Umbreon|spa|1\n|-boost|p2a: Umbreon|spd|1\n|\n|upkeep\n|turn|3\n|\n|t:|1798198955\n|switch|p1a: Lokix|Lokix|283/283\n|move|p2a: Umbreon|Calm Mind|p2a: Umbreon\n|-boost|p2a: Umbreon|spa|1\n|-boost|p2a: Umbreon|spd|1\n|\n|upkeep\n|turn|4\n|\n|t:|1798198961\n|-terastallize|p1a: Lokix|Bug\n|move|p1a: Lokix|First Impression|p2a: Umbreon\n|-supereffective|p2a: Umbreon\n|-damage|p2a: Umbreon|0 fnt\n|faint|p2a: Umbreon\n|\n|upkeep\n|\n|t:|1798198967\n|switch|p2a: Rayquaza|Rayquaza-Mega|414/414\n|-weather|DeltaStream|[from] ability: Delta Stream|[of] p2a: Rayquaza\n|turn|5\n|\n|t:|1798198973\n|switch|p1a: Pecharunt|Pecharunt|380/380\n|move|p2a: Rayquaza|Flamethrower|p1a: Pecharunt\n|-crit|p1a: Pecharunt\n|-damage|p1a: Pecharunt|131/380\n|\n|-weather|DeltaStream|[upkeep]\n|upkeep\n|turn|6\n|\n|t:|1798198979\n|switch|p1a: Cresselia|Cresselia|444/444\n|move|p2a: Rayquaza|Dragon Pulse|p1a: Cresselia\n|-damage|p1a: Cresselia|257/444\n|\n|-weather|DeltaStream|[upkeep]\n|-heal|p1a: Cresselia|284/444|[from] item: Leftovers\n|upkeep\n|turn|7\n",
+	"inputlog": null,
+	"uploadtime": 1798198984
+}
