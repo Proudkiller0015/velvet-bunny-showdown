@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-38-tqko52",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1798199308\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1252\n|player|p2|wolfe27|1|1247\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Garchomp|\n|poke|p1|Raging Bolt|\n|poke|p1|Skarmory|\n|poke|p1|Samurott-Hisui|\n|poke|p1|Gholdengo|\n|poke|p1|Cinderace|\n|poke|p2|Umbreon|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|poke|p2|Mewtwo|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798199316\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Raging Bolt|Raging Bolt|391/391\n|switch|p2a: Torkoal|Torkoal|282/282\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal\n|-activate|p1a: Raging Bolt|ability: Protosynthesis\n|-start|p1a: Raging Bolt|protosynthesisspa\n|turn|1\n|\n|t:|1798199328\n|move|p1a: Raging Bolt|Draco Meteor|p2a: Torkoal\n|debug|Protosynthesis spa boost\n|-damage|p2a: Torkoal|0 fnt\n|-unboost|p1a: Raging Bolt|spa|2\n|faint|p2a: Torkoal\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798199334\n|switch|p2a: Umbreon|Umbreon, shiny|394/394\n|turn|2\n|\n|t:|1798199337\n|-end|p1a: Raging Bolt|Protosynthesis|[silent]\n|switch|p1a: Samurott|Samurott-Hisui|321/321\n|move|p2a: Umbreon|Calm Mind|p2a: Umbreon\n|-boost|p2a: Umbreon|spa|1\n|-boost|p2a: Umbreon|spd|1\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|3\n|\n|t:|1798199343\n|move|p1a: Samurott|Megahorn|p2a: Umbreon\n|-supereffective|p2a: Umbreon\n|-crit|p2a: Umbreon\n|-damage|p2a: Umbreon|112/394\n|move|p2a: Umbreon|Baton Pass|p2a: Umbreon\n|\n|t:|1798199348\n|switch|p2a: Mewtwo|Mewtwo|403/403|[from] Baton Pass\n|-ability|p2a: Mewtwo|Pressure\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1798199358\n|detailschange|p2a: Mewtwo|Mewtwo-Mega-Y\n|-mega|p2a: Mewtwo|Mewtwo|Mewtwonite Y\n|move|p1a: Samurott|Megahorn|p2a: Mewtwo\n|-supereffective|p2a: Mewtwo\n|-damage|p2a: Mewtwo|71/403\n|move|p2a: Mewtwo|Aura Sphere|p1a: Samurott\n|-supereffective|p1a: Samurott\n|-damage|p1a: Samurott|0 fnt\n|faint|p1a: Samurott\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798199358\n|switch|p1a: Raging Bolt|Raging Bolt|391/391\n|-activate|p1a: Raging Bolt|ability: Protosynthesis\n|-start|p1a: Raging Bolt|protosynthesisspa\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798199364
+}
