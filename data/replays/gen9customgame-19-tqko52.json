@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-19-tqko52",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1798194966\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1275\n|player|p2|wolfe27|1|1253\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Hatterene|\n|poke|p1|Iron Moth|\n|poke|p1|Kyurem-Black|\n|poke|p1|Scizor|\n|poke|p1|Ursaluna|\n|poke|p1|Deoxys-Speed|\n|poke|p2|Gouging Fire|\n|poke|p2|Blaziken|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Charizard|\n|poke|p2|Hydrapple|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798194969\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Moth|Iron Moth|301/301\n|switch|p2a: Torkoal|Torkoal|281/281\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal\n|turn|1\n|\n|t:|1798194980\n|move|p1a: Iron Moth|Meteor Beam||[still]\n|-prepare|p1a: Iron Moth|Meteor Beam\n|-boost|p1a: Iron Moth|spa|1\n|move|p2a: Torkoal|Shell Smash|p2a: Torkoal\n|-unboost|p2a: Torkoal|def|1\n|-unboost|p2a: Torkoal|spd|1\n|-boost|p2a: Torkoal|atk|2\n|-boost|p2a: Torkoal|spa|2\n|-boost|p2a: Torkoal|spe|2\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1798194990\n|move|p1a: Iron Moth|Meteor Beam|p2a: Torkoal|[from] lockedmove\n|-supereffective|p2a: Torkoal\n|-damage|p2a: Torkoal|0 fnt\n|faint|p2a: Torkoal\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798194996\n|switch|p2a: Blaziken|Blaziken|302/302\n|-item|p2a: Blaziken|Air Balloon\n|turn|3\n|\n|t:|1798195002\n|move|p1a: Iron Moth|Meteor Beam||[still]\n|-prepare|p1a: Iron Moth|Meteor Beam\n|-boost|p1a: Iron Moth|spa|1\n|move|p2a: Blaziken|Swords Dance|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|2\n|\n|-weather|SunnyDay|[upkeep]\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|4\n|\n|t:|1798195010\n|move|p2a: Blaziken|Protect|p2a: Blaziken\n|-singleturn|p2a: Blaziken|Protect\n|move|p1a: Iron Moth|Meteor Beam|p2a: Blaziken|[from] lockedmove\n|-activate|p2a: Blaziken|move: Protect\n|\n|-weather|SunnyDay|[upkeep]\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|5\n|\n|t:|1798195017\n|move|p2a: Blaziken|Baton Pass|p2a: Blaziken\n|\n|t:|1798195020\n|switch|p2a: Tropius|Tropius|339/339|[from] Baton Pass\n|move|p1a: Iron Moth|Meteor Beam||[still]\n|-prepare|p1a: Iron Moth|Meteor Beam\n|-boost|p1a: Iron Moth|spa|1\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798195024
+}
