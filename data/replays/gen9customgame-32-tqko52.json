@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-32-tqko52",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Hard",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆wolfe27\n|t:|1798197920\n|gametype|singles\n|player|p1|Bunny Hard|bunny.png|1283\n|player|p2|wolfe27|1|1313\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Iron Valiant|\n|poke|p1|Great Tusk|\n|poke|p1|Slowking-Galar|\n|poke|p1|Corviknight|\n|poke|p1|Araquanid-Totem|\n|poke|p1|Kyurem-White|\n|poke|p2|Gouging Fire|\n|poke|p2|Umbreon|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|teampreview\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1798197922\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|454/454\n|switch|p2a: Torkoal|Torkoal|282/282\n|-ability|p1a: Kyurem|Turboblaze\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal\n|turn|1\n|\n|t:|1798197930\n|move|p1a: Kyurem|Earth Power|p2a: Torkoal\n|-supereffective|p2a: Torkoal\n|-damage|p2a: Torkoal|20/282\n|move|p2a: Torkoal|Shell Smash|p2a: Torkoal\n|-unboost|p2a: Torkoal|def|1\n|-unboost|p2a: Torkoal|spd|1\n|-boost|p2a: Torkoal|atk|2\n|-boost|p2a: Torkoal|spa|2\n|-boost|p2a: Torkoal|spe|2\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1798197941\n|move|p1a: Kyurem|Earth Power|p2a: Torkoal\n|-supereffective|p2a: Torkoal\n|-damage|p2a: Torkoal|0 fnt\n|faint|p2a: Torkoal\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798197947\n|switch|p2a: Tropius|Tropius|373/373\n|turn|3\n|\n|t:|1798197953\n|move|p2a: Tropius|Swords Dance|p2a: Tropius\n|-boost|p2a: Tropius|atk|2\n|move|p1a: Kyurem|Fusion Flare|p2a: Tropius\n|debug|Sunny Day fire boost\n|-supereffective|p2a: Tropius\n|-damage|p2a: Tropius|0 fnt\n|faint|p2a: Tropius\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798197961\n|switch|p2a: Umbreon|Umbreon, shiny|394/394\n|turn|4\n|\n|t:|1798197964\n|-terastallize|p1a: Kyurem|Dragon\n|move|p1a: Kyurem|Draco Meteor|p2a: Umbreon\n|-damage|p2a: Umbreon|104/394\n|-unboost|p1a: Kyurem|spa|2\n|move|p2a: Umbreon|Calm Mind|p2a: Umbreon\n|-boost|p2a: Umbreon|spa|1\n|-boost|p2a: Umbreon|spd|1\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798197964
+}
