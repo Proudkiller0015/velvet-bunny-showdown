@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-8-tqko52",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1798191079\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1259\n|player|p2|wolfe27|1|1270\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Tornadus-Therian|\n|poke|p1|Ursaluna|\n|poke|p1|Sinistcha-Masterpiece|\n|poke|p1|Glimmora|\n|poke|p1|Arcanine-Hisui|\n|poke|p1|Kingambit|\n|poke|p2|Gyarados|\n|poke|p2|Gouging Fire|\n|poke|p2|Blaziken|\n|poke|p2|Tyrantrum|\n|poke|p2|Ursaluna|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798191082\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ursaluna|Ursaluna|401/401\n|switch|p2a: Blaziken|Blaziken|360/360\n|-item|p2a: Blaziken|Air Balloon\n|turn|1\n|\n|t:|1798191092\n|move|p2a: Blaziken|Protect|p2a: Blaziken\n|-singleturn|p2a: Blaziken|Protect\n|move|p1a: Ursaluna|Facade|p2a: Blaziken\n|-activate|p2a: Blaziken|move: Protect\n|\n|-status|p1a: Ursaluna|brn|[from] item: Flame Orb\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|2\n|\n|t:|1798191102\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Ursaluna|Facade|p2a: Blaziken\n|-damage|p2a: Blaziken|143/360\n|-enditem|p2a: Blaziken|Air Balloon\n|\n|-damage|p1a: Ursaluna|376/401 brn|[from] brn\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1798191112\n|move|p2a: Blaziken|Protect|p2a: Blaziken\n|-singleturn|p2a: Blaziken|Protect\n|move|p1a: Ursaluna|Facade|p2a: Blaziken\n|-activate|p2a: Blaziken|move: Protect\n|\n|-damage|p1a: Ursaluna|351/401 brn|[from] brn\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|4\n|\n|t:|1798191121\n|move|p2a: Blaziken|Baton Pass|p2a: Blaziken\n|\n|t:|1798191137\n|switch|p2a: Tyrantrum|Tyrantrum|368/368|[from] Baton Pass\n|move|p1a: Ursaluna|Facade|p2a: Tyrantrum\n|-resisted|p2a: Tyrantrum\n|-damage|p2a: Tyrantrum|284/368\n|\n|-damage|p1a: Ursaluna|326/401 brn|[from] brn\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798191144
+}
