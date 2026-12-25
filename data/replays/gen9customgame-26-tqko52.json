@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-26-tqko52",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1798196807\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1240\n|player|p2|wolfe27|1|1288\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Iron Treads|\n|poke|p1|Enamorus|\n|poke|p1|Alomomola|\n|poke|p1|Gholdengo|\n|poke|p1|Dragonite|\n|poke|p1|Kingambit|\n|poke|p2|Gouging Fire|\n|poke|p2|Blaziken|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798196814\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Enamorus|Enamorus|289/289\n|switch|p2a: Torkoal|Torkoal|282/282\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal\n|turn|1\n|\n|t:|1798196822\n|-terastallize|p1a: Enamorus|Ground\n|move|p1a: Enamorus|Earth Power|p2a: Torkoal\n|-supereffective|p2a: Torkoal\n|-damage|p2a: Torkoal|0 fnt\n|faint|p2a: Torkoal\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798196835\n|switch|p2a: Blaziken|Blaziken|302/302\n|-item|p2a: Blaziken|Air Balloon\n|turn|2\n|\n|t:|1798196841\n|switch|p1a: Dragonite|Dragonite|386/386\n|move|p2a: Blaziken|Protect||[still]\n|-fail|p2a: Blaziken\n|\n|-weather|SunnyDay|[upkeep]\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1798196848\n|move|p1a: Dragonite|Extreme Speed|p2a: Blaziken\n|-damage|p2a: Blaziken|208/302\n|-enditem|p2a: Blaziken|Air Balloon\n|move|p2a: Blaziken|Swords Dance|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|2\n|\n|-weather|SunnyDay|[upkeep]\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|4\n|\n|t:|1798196857\n|move|p2a: Blaziken|Protect|p2a: Blaziken\n|-singleturn|p2a: Blaziken|Protect\n|move|p1a: Dragonite|Earthquake|p2a: Blaziken\n|-activate|p2a: Blaziken|move: Protect\n|\n|-weather|SunnyDay|[upkeep]\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798196864
+}
