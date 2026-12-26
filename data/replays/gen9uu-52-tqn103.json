@@ -1,0 +1,12 @@
+{
+	"id": "gen9uu-52-tqn103",
+	"format": "[Gen 9] UU",
+	"players": [
+		"Bunny Stockfish",
+		"lordcornichon"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆lordcornichon\n|t:|1798310185\n|gametype|singles\n|badge|p1|gold|gen9uu|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|lordcornichon|169|1148\n|gen|9\n|tier|[Gen 9] UU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Sleep Moves Clause: Sleep-inducing moves are banned\n|clearpoke\n|poke|p1|Grimmsnarl, M|\n|poke|p1|Serperior, F|\n|poke|p1|Rotom-Wash|\n|poke|p1|Skeledirge, F|\n|poke|p1|Latios, M|\n|poke|p1|Metagross|\n|poke|p2|Sinistcha|\n|poke|p2|Conkeldurr, F|\n|poke|p2|Toxapex, M|\n|poke|p2|Tyranitar, M|\n|poke|p2|Mandibuzz, F|\n|poke|p2|Thundurus-Therian, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798310207\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Rotom|Rotom-Wash|100/100\n|switch|p2a: Thundurus|Thundurus-Therian, M|100/100\n|turn|1\n|\n|t:|1798310211\n|move|p2a: Thundurus|Thunderbolt|p1a: Rotom\n|-damage|p1a: Rotom|57/100\n|move|p1a: Rotom|Hydro Pump|p2a: Thundurus\n|-damage|p2a: Thundurus|50/100\n|-enditem|p2a: Thundurus|Sitrus Berry|[eat]\n|-heal|p2a: Thundurus|75/100|[from] item: Sitrus Berry\n|\n|-heal|p1a: Rotom|63/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798310223\n|move|p2a: Thundurus|Nasty Plot|p2a: Thundurus\n|-boost|p2a: Thundurus|spa|2\n|move|p1a: Rotom|Hydro Pump|p2a: Thundurus\n|-damage|p2a: Thundurus|25/100\n|\n|-heal|p1a: Rotom|70/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798310230\n|switch|p1a: Skeledirge|Skeledirge, F|100/100\n|move|p2a: Thundurus|Thunderbolt|p1a: Skeledirge\n|-damage|p1a: Skeledirge|62/100\n|\n|upkeep\n|turn|4\n|\n|t:|1798310235\n|move|p2a: Thundurus|Thunderbolt|p1a: Skeledirge\n|-damage|p1a: Skeledirge|22/100\n|move|p1a: Skeledirge|Torch Song|p2a: Thundurus\n|-damage|p2a: Thundurus|0 fnt\n|-boost|p1a: Skeledirge|spa|1\n|faint|p2a: Thundurus\n|\n|upkeep\n|\n|t:|1798310243\n|switch|p2a: Conkeldurr|Conkeldurr, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798310246
+}
