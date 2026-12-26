@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-14-tqn103",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1798272467\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1173\n|player|p2|wolfe27|266|1233\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Heatran|\n|poke|p1|Dragapult|\n|poke|p1|Kingambit|\n|poke|p1|Landorus-Therian|\n|poke|p1|Zamazenta-*|\n|poke|p1|Pelipper|\n|poke|p2|Rillaboom|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|poke|p2|Gouging Fire|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798272475\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dragapult|Dragapult|317/317\n|switch|p2a: Torkoal|Torkoal|282/282\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal\n|turn|1\n|\n|t:|1798272482\n|move|p1a: Dragapult|Draco Meteor|p2a: Torkoal|[miss]\n|-miss|p1a: Dragapult|p2a: Torkoal\n|move|p2a: Torkoal|Shell Smash|p2a: Torkoal\n|-unboost|p2a: Torkoal|def|1\n|-unboost|p2a: Torkoal|spd|1\n|-boost|p2a: Torkoal|atk|2\n|-boost|p2a: Torkoal|spa|2\n|-boost|p2a: Torkoal|spe|2\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1798272491\n|move|p1a: Dragapult|Draco Meteor|p2a: Torkoal\n|-damage|p2a: Torkoal|0 fnt\n|-unboost|p1a: Dragapult|spa|2\n|faint|p2a: Torkoal\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798272498\n|switch|p2a: Rillaboom|Rillaboom|341/341\n|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom\n|turn|3\n|\n|t:|1798272505\n|move|p1a: Dragapult|Draco Meteor|p2a: Rillaboom\n|-damage|p2a: Rillaboom|152/341\n|-unboost|p1a: Dragapult|spa|2\n|move|p2a: Rillaboom|Taunt|p1a: Dragapult\n|-start|p1a: Dragapult|move: Taunt\n|\n|-weather|SunnyDay|[upkeep]\n|-heal|p2a: Rillaboom|173/341|[from] Grassy Terrain\n|upkeep\n|turn|4\n|\n|t:|1798272513\n|move|p1a: Dragapult|Draco Meteor|p2a: Rillaboom\n|-damage|p2a: Rillaboom|34/341\n|-unboost|p1a: Dragapult|spa|2\n|move|p2a: Rillaboom|Drum Beating|p1a: Dragapult\n|debug|grassy terrain boost\n|-resisted|p1a: Dragapult\n|-damage|p1a: Dragapult|206/317\n|-unboost|p1a: Dragapult|spe|1\n|\n|-weather|SunnyDay|[upkeep]\n|-heal|p2a: Rillaboom|55/341|[from] Grassy Terrain\n|-heal|p1a: Dragapult|225/317|[from] Grassy Terrain\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798272523
+}
