@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-18-tqn103",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1798273786\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1152\n|player|p2|wolfe27|266|1257\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Iron Treads|\n|poke|p1|Keldeo|\n|poke|p1|Quaquaval|\n|poke|p1|Corviknight|\n|poke|p1|Iron Valiant|\n|poke|p1|Slowking-Galar|\n|poke|p2|Rillaboom|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|poke|p2|Gouging Fire|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798273788\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Valiant|Iron Valiant|289/289\n|switch|p2a: Torkoal|Torkoal|282/282\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal\n|turn|1\n|\n|t:|1798273806\n|move|p1a: Iron Valiant|Focus Blast|p2a: Torkoal\n|-damage|p2a: Torkoal|0 fnt\n|faint|p2a: Torkoal\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798273810\n|switch|p2a: Rillaboom|Rillaboom|341/341\n|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom\n|turn|2\n|\n|t:|1798273814\n|move|p1a: Iron Valiant|Focus Blast|p2a: Rillaboom\n|-damage|p2a: Rillaboom|0 fnt\n|faint|p2a: Rillaboom\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798273819\n|switch|p2a: Gouging Fire|Gouging Fire|414/414\n|-activate|p2a: Gouging Fire|ability: Protosynthesis\n|-start|p2a: Gouging Fire|protosynthesisdef\n|turn|3\n|\n|t:|1798273830\n|move|p1a: Iron Valiant|Focus Blast|p2a: Gouging Fire|[miss]\n|-miss|p1a: Iron Valiant|p2a: Gouging Fire\n|move|p2a: Gouging Fire|Dragon Dance|p2a: Gouging Fire\n|-boost|p2a: Gouging Fire|atk|1\n|-boost|p2a: Gouging Fire|spe|1\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1798273837\n|move|p1a: Iron Valiant|Focus Blast|p2a: Gouging Fire|[miss]\n|-miss|p1a: Iron Valiant|p2a: Gouging Fire\n|move|p2a: Gouging Fire|Dragon Dance|p2a: Gouging Fire\n|-boost|p2a: Gouging Fire|atk|1\n|-boost|p2a: Gouging Fire|spe|1\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798273843
+}
