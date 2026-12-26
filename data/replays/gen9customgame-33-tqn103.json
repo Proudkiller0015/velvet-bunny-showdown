@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-33-tqn103",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1798278060\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1224\n|player|p2|wolfe27|266|1239\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Clodsire|\n|poke|p1|Iron Moth|\n|poke|p1|Walking Wake|\n|poke|p1|Mandibuzz|\n|poke|p1|Blissey|\n|poke|p1|Skarmory|\n|poke|p2|Rillaboom|\n|poke|p2|Umbreon|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|poke|p2|Gouging Fire|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798278063\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Moth|Iron Moth|301/301\n|switch|p2a: Rillaboom|Rillaboom|341/341\n|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom\n|turn|1\n|\n|t:|1798278072\n|move|p2a: Rillaboom|Fake Out|p1a: Iron Moth\n|-damage|p1a: Iron Moth|236/301\n|cant|p1a: Iron Moth|flinch\n|\n|-heal|p1a: Iron Moth|254/301|[from] Grassy Terrain\n|upkeep\n|turn|2\n|\n|t:|1798278078\n|-terastallize|p1a: Iron Moth|Fire\n|move|p1a: Iron Moth|Overheat|p2a: Rillaboom\n|-supereffective|p2a: Rillaboom\n|-damage|p2a: Rillaboom|0 fnt\n|-unboost|p1a: Iron Moth|spa|2\n|faint|p2a: Rillaboom\n|\n|-heal|p1a: Iron Moth|272/301|[from] Grassy Terrain\n|upkeep\n|\n|t:|1798278087\n|switch|p2a: Umbreon|Umbreon, shiny|394/394\n|turn|3\n|\n|t:|1798278092\n|move|p1a: Iron Moth|Overheat|p2a: Umbreon\n|-damage|p2a: Umbreon|204/394\n|-unboost|p1a: Iron Moth|spa|2\n|move|p2a: Umbreon|Yawn|p1a: Iron Moth\n|-start|p1a: Iron Moth|move: Yawn|[of] p2a: Umbreon\n|\n|-heal|p1a: Iron Moth|290/301|[from] Grassy Terrain\n|-heal|p2a: Umbreon|228/394|[from] Grassy Terrain\n|-heal|p2a: Umbreon|252/394|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798278101\n|move|p1a: Iron Moth|Overheat|p2a: Umbreon\n|-damage|p2a: Umbreon|128/394\n|-unboost|p1a: Iron Moth|spa|2\n|move|p2a: Umbreon|Calm Mind|p2a: Umbreon\n|-boost|p2a: Umbreon|spa|1\n|-boost|p2a: Umbreon|spd|1\n|\n|-heal|p1a: Iron Moth|301/301|[from] Grassy Terrain\n|-heal|p2a: Umbreon|152/394|[from] Grassy Terrain\n|-heal|p2a: Umbreon|176/394|[from] item: Leftovers\n|-end|p1a: Iron Moth|move: Yawn|[silent]\n|-status|p1a: Iron Moth|slp\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798278103
+}
