@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-15-tqn103",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1798272938\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1206\n|player|p2|wolfe27|266|1215\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Greninja-*|\n|poke|p1|Landorus-Therian|\n|poke|p1|Cinderace|\n|poke|p1|Ogerpon|\n|poke|p1|Gholdengo|\n|poke|p1|Iron Valiant|\n|poke|p2|Rillaboom|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|poke|p2|Gouging Fire|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798272946\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Greninja|Greninja|285/285\n|switch|p2a: Torkoal|Torkoal|282/282\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal\n|turn|1\n|\n|t:|1798272973\n|move|p1a: Greninja|Water Shuriken|p2a: Torkoal\n|debug|Sunny Day water suppress\n|-supereffective|p2a: Torkoal\n|-damage|p2a: Torkoal|248/282\n|debug|Sunny Day water suppress\n|-supereffective|p2a: Torkoal\n|-damage|p2a: Torkoal|214/282\n|debug|Sunny Day water suppress\n|-supereffective|p2a: Torkoal\n|-crit|p2a: Torkoal\n|-damage|p2a: Torkoal|159/282\n|-hitcount|p2a: Torkoal|3\n|-damage|p1a: Greninja|257/285|[from] item: Life Orb\n|move|p2a: Torkoal|Rapid Spin|p1a: Greninja\n|-damage|p1a: Greninja|211/285\n|-boost|p2a: Torkoal|spe|1\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1798272985\n|move|p1a: Greninja|Hydro Pump|p2a: Torkoal\n|debug|Sunny Day water suppress\n|-supereffective|p2a: Torkoal\n|-damage|p2a: Torkoal|0 fnt\n|faint|p2a: Torkoal\n|-damage|p1a: Greninja|183/285|[from] item: Life Orb\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798272991\n|switch|p2a: Rillaboom|Rillaboom|341/341\n|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom\n|turn|3\n|\n|t:|1798272997\n|move|p2a: Rillaboom|Fake Out|p1a: Greninja\n|-damage|p1a: Greninja|124/285\n|cant|p1a: Greninja|flinch\n|\n|-weather|SunnyDay|[upkeep]\n|-heal|p1a: Greninja|141/285|[from] Grassy Terrain\n|upkeep\n|turn|4\n|\n|t:|1798273003\n|-terastallize|p1a: Greninja|Ghost\n|move|p1a: Greninja|Hydro Pump|p2a: Rillaboom|[miss]\n|-miss|p1a: Greninja|p2a: Rillaboom\n|move|p2a: Rillaboom|Drum Beating|p1a: Greninja\n|debug|grassy terrain boost\n|-damage|p1a: Greninja|0 fnt\n|faint|p1a: Greninja\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798273003\n|switch|p1a: Cinderace|Cinderace|301/301\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798273003
+}
