@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-62-tqn103",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"Malamitch"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Malamitch\n|t:|1798321577\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1245\n|player|p2|Malamitch|265|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798321577\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Polteageist|Polteageist-Antique, L78|100/100\n|switch|p2a: Talonflame|Talonflame, L83, F|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798321593\n|move|p2a: Talonflame|Sky Attack||[still]\n|-prepare|p2a: Talonflame|Sky Attack\n|move|p1a: Polteageist|Shadow Ball|p2a: Talonflame\n|-damage|p2a: Talonflame|57/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798321600\n|move|p2a: Talonflame|Sky Attack|p1a: Polteageist|[from] lockedmove\n|-damage|p1a: Polteageist|28/100\n|cant|p1a: Polteageist|flinch\n|\n|upkeep\n|turn|3\n|\n|t:|1798321607\n|move|p2a: Talonflame|Blaze Kick|p1a: Polteageist\n|-damage|p1a: Polteageist|0 fnt\n|-start|p2a: Talonflame|Disable|Blaze Kick|[from] ability: Cursed Body|[of] p1a: Polteageist\n|faint|p1a: Polteageist\n|\n|upkeep\n|\n|t:|1798321608\n|switch|p1a: Garchomp|Garchomp, L74, M|100/100\n|turn|4\n|\n|t:|1798321616\n|move|p2a: Talonflame|Roost|p2a: Talonflame\n|-heal|p2a: Talonflame|100/100\n|-singleturn|p2a: Talonflame|move: Roost\n|move|p1a: Garchomp|Earthquake|p2a: Talonflame\n|-supereffective|p2a: Talonflame\n|-damage|p2a: Talonflame|3/100\n|\n|upkeep\n|turn|5\n|\n|t:|1798321625\n|move|p2a: Talonflame|Roost|p2a: Talonflame\n|-heal|p2a: Talonflame|53/100\n|-singleturn|p2a: Talonflame|move: Roost\n|move|p1a: Garchomp|Earthquake|p2a: Talonflame\n|-supereffective|p2a: Talonflame\n|-damage|p2a: Talonflame|0 fnt\n|faint|p2a: Talonflame\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1798321626
+}
