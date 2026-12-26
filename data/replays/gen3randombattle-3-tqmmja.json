@@ -1,0 +1,12 @@
+{
+	"id": "gen3randombattle-3-tqmmja",
+	"format": "[Gen 3] Random Battle",
+	"players": [
+		"Bunny Champion",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Champion\n|j|☆0p9o9i8\n|t:|1798249604\n|gametype|singles\n|badge|p1|bronze|gen3randombattle|3-3\n|badge|p2|silver|gen3randombattle|2-2\n|player|p1|Bunny Champion|bunny.png|1302\n|player|p2|0p9o9i8|266|1315\n|gen|3\n|tier|[Gen 3] Random Battle\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Switch Priority Clause Mod: Faster Pokémon switch first\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1798249604\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Castform|Castform, L90, F|100/100\n|switch|p2a: Raikou|Raikou, L74|100/100\n|turn|1\n|c|☆Bunny Champion|Good luck! Playing on **champion**.\n|\n|t:|1798249611\n|move|p2a: Raikou|Thunderbolt|p1a: Castform\n|-damage|p1a: Castform|65/100\n|-status|p1a: Castform|par\n|move|p1a: Castform|Fire Blast|p2a: Raikou\n|-damage|p2a: Raikou|69/100\n|\n|-heal|p2a: Raikou|75/100|[from] item: Leftovers\n|-heal|p1a: Castform|71/100 par|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798249620\n|move|p2a: Raikou|Thunderbolt|p1a: Castform\n|-damage|p1a: Castform|34/100 par\n|cant|p1a: Castform|par\n|\n|-heal|p2a: Raikou|81/100|[from] item: Leftovers\n|-heal|p1a: Castform|40/100 par|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798249627\n|switch|p1a: Breloom|Breloom, L84, M|100/100\n|move|p2a: Raikou|Thunderbolt|p1a: Breloom\n|-resisted|p1a: Breloom\n|-damage|p1a: Breloom|77/100\n|\n|-heal|p2a: Raikou|87/100|[from] item: Leftovers\n|-heal|p1a: Breloom|83/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798249634\n|move|p2a: Raikou|Hidden Power|p1a: Breloom\n|-supereffective|p1a: Breloom\n|-damage|p1a: Breloom|35/100\n|move|p1a: Breloom|Sky Uppercut|p2a: Raikou\n|-damage|p2a: Raikou|30/100\n|\n|-heal|p2a: Raikou|35/100|[from] item: Leftovers\n|-heal|p1a: Breloom|41/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798249637
+}
