@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-26-tqn103",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1798275395\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1222\n|player|p2|wolfe27|266|1230\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Iron Moth|\n|poke|p1|Blissey|\n|poke|p1|Samurott-Hisui|\n|poke|p1|Zapdos|\n|poke|p1|Great Tusk|\n|poke|p1|Iron Valiant|\n|poke|p2|Rillaboom|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|poke|p2|Gouging Fire|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798275398\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Iron Valiant|Iron Valiant|289/289\n|switch|p2a: Torkoal|Torkoal|282/282\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal\n|turn|1\n|\n|t:|1798275430\n|move|p1a: Iron Valiant|Moonblast|p2a: Torkoal\n|-resisted|p2a: Torkoal\n|-damage|p2a: Torkoal|126/282\n|move|p2a: Torkoal|Shell Smash|p2a: Torkoal\n|-unboost|p2a: Torkoal|def|1\n|-unboost|p2a: Torkoal|spd|1\n|-boost|p2a: Torkoal|atk|2\n|-boost|p2a: Torkoal|spa|2\n|-boost|p2a: Torkoal|spe|2\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1798275438\n|move|p1a: Iron Valiant|Moonblast|p2a: Torkoal\n|-resisted|p2a: Torkoal\n|-damage|p2a: Torkoal|0 fnt\n|faint|p2a: Torkoal\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798275450\n|switch|p2a: Rillaboom|Rillaboom|341/341\n|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom\n|turn|3\n|\n|t:|1798275456\n|move|p2a: Rillaboom|Fake Out|p1a: Iron Valiant\n|-damage|p1a: Iron Valiant|236/289\n|cant|p1a: Iron Valiant|flinch\n|\n|-weather|SunnyDay|[upkeep]\n|-heal|p1a: Iron Valiant|254/289|[from] Grassy Terrain\n|upkeep\n|turn|4\n|\n|t:|1798275462\n|move|p1a: Iron Valiant|Moonblast|p2a: Rillaboom\n|-damage|p2a: Rillaboom|23/341\n|move|p2a: Rillaboom|Drum Beating|p1a: Iron Valiant\n|debug|grassy terrain boost\n|-damage|p1a: Iron Valiant|59/289\n|-unboost|p1a: Iron Valiant|spe|1\n|\n|-weather|SunnyDay|[upkeep]\n|-heal|p2a: Rillaboom|44/341|[from] Grassy Terrain\n|-heal|p1a: Iron Valiant|77/289|[from] Grassy Terrain\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798275463
+}
