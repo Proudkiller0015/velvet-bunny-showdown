@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-21-tqn103",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Easy",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆wolfe27\n|t:|1798274315\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1171\n|player|p2|wolfe27|266|1256\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Great Tusk|\n|poke|p1|Enamorus|\n|poke|p1|Alomomola|\n|poke|p1|Hatterene|\n|poke|p1|Darkrai|\n|poke|p1|Torkoal|\n|poke|p2|Rillaboom|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|poke|p2|Gouging Fire|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798274330\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Darkrai|Darkrai|281/281\n|switch|p2a: Torkoal|Torkoal|282/282\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal\n|turn|1\n|\n|t:|1798274341\n|-terastallize|p1a: Darkrai|Dark\n|move|p1a: Darkrai|Dark Pulse|p2a: Torkoal\n|-damage|p2a: Torkoal|0 fnt\n|faint|p2a: Torkoal\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798274347\n|switch|p2a: Rillaboom|Rillaboom|341/341\n|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom\n|turn|2\n|\n|t:|1798274351\n|move|p1a: Darkrai|Focus Blast|p2a: Rillaboom\n|-damage|p2a: Rillaboom|138/341\n|move|p2a: Rillaboom|Drum Beating|p1a: Darkrai\n|debug|grassy terrain boost\n|-damage|p1a: Darkrai|71/281\n|-unboost|p1a: Darkrai|spe|1\n|\n|-weather|SunnyDay|[upkeep]\n|-heal|p2a: Rillaboom|159/341|[from] Grassy Terrain\n|-heal|p1a: Darkrai|88/281|[from] Grassy Terrain\n|upkeep\n|turn|3\n|\n|t:|1798274360\n|move|p2a: Rillaboom|Drain Punch|p1a: Darkrai\n|-supereffective|p1a: Darkrai\n|-damage|p1a: Darkrai|0 fnt\n|-heal|p2a: Rillaboom|203/341|[from] drain|[of] p1a: Darkrai\n|faint|p1a: Darkrai\n|\n|-weather|SunnyDay|[upkeep]\n|-heal|p2a: Rillaboom|224/341|[from] Grassy Terrain\n|upkeep\n|\n|t:|1798274360\n|switch|p1a: Enamorus|Enamorus|289/289\n|turn|4\n|\n|t:|1798274371\n|move|p1a: Enamorus|Moonblast|p2a: Rillaboom\n|-damage|p2a: Rillaboom|0 fnt\n|faint|p2a: Rillaboom\n|\n|-weather|SunnyDay|[upkeep]\n|debug|Pokemon semi-invuln or not grounded; Grassy Terrain skipped\n|upkeep\n|\n|t:|1798274377\n|switch|p2a: Gouging Fire|Gouging Fire|414/414\n|-activate|p2a: Gouging Fire|ability: Protosynthesis\n|-start|p2a: Gouging Fire|protosynthesisdef\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798274383
+}
