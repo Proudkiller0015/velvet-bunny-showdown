@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-1-tqn103",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1798268666\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1318\n|player|p2|wolfe27|266|1119\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Kyurem-Black|\n|poke|p1|Darkrai|\n|poke|p1|Cinderace|\n|poke|p1|Dragapult|\n|poke|p1|Kingambit|\n|poke|p1|Tornadus-Therian|\n|poke|p2|Umbreon|\n|poke|p2|Torkoal|\n|poke|p2|Tropius|\n|poke|p2|Blastoise|\n|poke|p2|Hydrapple|\n|poke|p2|Raging Bolt|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798268677\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Darkrai|Darkrai|281/281\n|switch|p2a: Torkoal|Torkoal|282/282\n|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal\n|turn|1\n|\n|t:|1798268685\n|move|p1a: Darkrai|Dark Pulse|p2a: Torkoal\n|-damage|p2a: Torkoal|96/282\n|cant|p2a: Torkoal|flinch\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|2\n|\n|t:|1798268690\n|move|p1a: Darkrai|Dark Pulse|p2a: Torkoal\n|-damage|p2a: Torkoal|0 fnt\n|faint|p2a: Torkoal\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798268695\n|switch|p2a: Raging Bolt|Raging Bolt, shiny|391/391\n|-activate|p2a: Raging Bolt|ability: Protosynthesis\n|-start|p2a: Raging Bolt|protosynthesisdef\n|turn|3\n|\n|t:|1798268705\n|move|p1a: Darkrai|Dark Pulse|p2a: Raging Bolt\n|-crit|p2a: Raging Bolt\n|-damage|p2a: Raging Bolt|190/391\n|move|p2a: Raging Bolt|Discharge|p1a: Darkrai\n|-damage|p1a: Darkrai|148/281\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1798268713\n|switch|p1a: Kyurem|Kyurem-Black|391/391\n|-ability|p1a: Kyurem|Teravolt\n|move|p2a: Raging Bolt|Discharge|p1a: Kyurem\n|-resisted|p1a: Kyurem\n|-damage|p1a: Kyurem|322/391\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|5\n|\n|t:|1798268721\n|move|p1a: Kyurem|Icicle Spear|p2a: Raging Bolt\n|debug|Protosynthesis def boost\n|-supereffective|p2a: Raging Bolt\n|-damage|p2a: Raging Bolt|122/391\n|debug|Protosynthesis def boost\n|-supereffective|p2a: Raging Bolt\n|-damage|p2a: Raging Bolt|54/391\n|debug|Protosynthesis def boost\n|-supereffective|p2a: Raging Bolt\n|-damage|p2a: Raging Bolt|0 fnt\n|faint|p2a: Raging Bolt\n|-end|p2a: Raging Bolt|Protosynthesis|[silent]\n|-hitcount|p2: Raging Bolt|3\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1798268723
+}
