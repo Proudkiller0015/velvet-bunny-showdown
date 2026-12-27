@@ -494,6 +494,17 @@
    ]
   },
   {
+   "name": "Farigiraf",
+   "id": "farigiraf",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/farigiraf.png",
+   "types": [
+    "Normal",
+    "Psychic"
+   ]
+  },
+  {
    "name": "Ursaluna",
    "id": "ursaluna",
    "price": 80,
@@ -5118,17 +5129,6 @@
    ]
   },
   {
-   "name": "Farigiraf",
-   "id": "farigiraf",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/farigiraf.png",
-   "types": [
-    "Normal",
-    "Psychic"
-   ]
-  },
-  {
    "name": "Jellicent",
    "id": "jellicent",
    "price": 10,
@@ -5961,6 +5961,17 @@
    "types": [
     "Electric",
     "Ice"
+   ]
+  },
+  {
+   "name": "Girafarig",
+   "id": "girafarig",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/girafarig.png",
+   "types": [
+    "Normal",
+    "Psychic"
    ]
   },
   {
@@ -8384,17 +8395,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/stantler.png",
    "types": [
     "Normal"
-   ]
-  },
-  {
-   "name": "Girafarig",
-   "id": "girafarig",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/girafarig.png",
-   "types": [
-    "Normal",
-    "Psychic"
    ]
   },
   {
