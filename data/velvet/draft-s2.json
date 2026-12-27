@@ -717,6 +717,16 @@
    ]
   },
   {
+   "name": "Necrozma",
+   "id": "necrozma",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/necrozma.png",
+   "types": [
+    "Psychic"
+   ]
+  },
+  {
    "name": "Vanilluxe",
    "id": "vanilluxe",
    "price": 65,
@@ -2988,16 +2998,6 @@
    "sprite": "https://velvet-bunny-showdown.onrender.com/sprites/eelektross-mega.png",
    "types": [
     "Electric"
-   ]
-  },
-  {
-   "name": "Necrozma",
-   "id": "necrozma",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/necrozma.png",
-   "types": [
-    "Psychic"
    ]
   },
   {
