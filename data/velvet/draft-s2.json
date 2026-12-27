@@ -1724,6 +1724,17 @@
    ]
   },
   {
+   "name": "Glimmora",
+   "id": "glimmora",
+   "price": 40,
+   "tier": "B",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/glimmora.png",
+   "types": [
+    "Rock",
+    "Poison"
+   ]
+  },
+  {
    "name": "Ceruledge",
    "id": "ceruledge",
    "price": 40,
@@ -2139,17 +2150,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/revavroom.png",
    "types": [
     "Steel",
-    "Poison"
-   ]
-  },
-  {
-   "name": "Glimmora",
-   "id": "glimmora",
-   "price": 30,
-   "tier": "C+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/glimmora.png",
-   "types": [
-    "Rock",
     "Poison"
    ]
   },
