@@ -1271,6 +1271,17 @@
    ]
   },
   {
+   "name": "Muk-Alola",
+   "id": "mukalola",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/muk-alola.png",
+   "types": [
+    "Poison",
+    "Dark"
+   ]
+  },
+  {
    "name": "Sableye",
    "id": "sableye",
    "price": 50,
@@ -2025,16 +2036,6 @@
    ]
   },
   {
-   "name": "Absol-Mega",
-   "id": "absolmega",
-   "price": 30,
-   "tier": "C+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/absol-mega.png",
-   "types": [
-    "Dark"
-   ]
-  },
-  {
    "name": "Ogerpon-Cornerstone",
    "id": "ogerponcornerstone",
    "price": 30,
@@ -2515,17 +2516,6 @@
    ]
   },
   {
-   "name": "Muk-Alola",
-   "id": "mukalola",
-   "price": 30,
-   "tier": "C+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/muk-alola.png",
-   "types": [
-    "Poison",
-    "Dark"
-   ]
-  },
-  {
    "name": "Hariyama",
    "id": "hariyama",
    "price": 30,
@@ -2750,6 +2740,16 @@
    "types": [
     "Flying",
     "Dragon"
+   ]
+  },
+  {
+   "name": "Absol-Mega",
+   "id": "absolmega",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/absol-mega.png",
+   "types": [
+    "Dark"
    ]
   },
   {
