@@ -280,12 +280,34 @@
    ]
   },
   {
+   "name": "Latios",
+   "id": "latios",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/latios.png",
+   "types": [
+    "Dragon",
+    "Psychic"
+   ]
+  },
+  {
    "name": "Espeon",
    "id": "espeon",
    "price": 80,
    "tier": "A+",
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/espeon.png",
    "types": [
+    "Psychic"
+   ]
+  },
+  {
+   "name": "Latias",
+   "id": "latias",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/latias.png",
+   "types": [
+    "Dragon",
     "Psychic"
    ]
   },
@@ -319,6 +341,17 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/charizard-megay.png",
    "types": [
     "Fire",
+    "Flying"
+   ]
+  },
+  {
+   "name": "Zapdos",
+   "id": "zapdos",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zapdos.png",
+   "types": [
+    "Electric",
     "Flying"
    ]
   },
@@ -812,6 +845,17 @@
    ]
   },
   {
+   "name": "Guzzlord",
+   "id": "guzzlord",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/guzzlord.png",
+   "types": [
+    "Dark",
+    "Dragon"
+   ]
+  },
+  {
    "name": "Snorlax",
    "id": "snorlax",
    "price": 65,
@@ -843,23 +887,23 @@
    ]
   },
   {
+   "name": "Hawlucha",
+   "id": "hawlucha",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/hawlucha.png",
+   "types": [
+    "Fighting",
+    "Flying"
+   ]
+  },
+  {
    "name": "Azelf",
    "id": "azelf",
    "price": 50,
    "tier": "B+",
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/azelf.png",
    "types": [
-    "Psychic"
-   ]
-  },
-  {
-   "name": "Latios",
-   "id": "latios",
-   "price": 50,
-   "tier": "B+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/latios.png",
-   "types": [
-    "Dragon",
     "Psychic"
    ]
   },
@@ -925,17 +969,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/togekiss.png",
    "types": [
     "Fairy",
-    "Flying"
-   ]
-  },
-  {
-   "name": "Zapdos",
-   "id": "zapdos",
-   "price": 50,
-   "tier": "B+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zapdos.png",
-   "types": [
-    "Electric",
     "Flying"
    ]
   },
@@ -1176,17 +1209,6 @@
    ]
   },
   {
-   "name": "Guzzlord",
-   "id": "guzzlord",
-   "price": 50,
-   "tier": "B+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/guzzlord.png",
-   "types": [
-    "Dark",
-    "Dragon"
-   ]
-  },
-  {
    "name": "Garganacl",
    "id": "garganacl",
    "price": 50,
@@ -1326,17 +1348,6 @@
    ]
   },
   {
-   "name": "Hawlucha",
-   "id": "hawlucha",
-   "price": 40,
-   "tier": "B",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/hawlucha.png",
-   "types": [
-    "Fighting",
-    "Flying"
-   ]
-  },
-  {
    "name": "Whimsicott",
    "id": "whimsicott",
    "price": 40,
@@ -1378,17 +1389,6 @@
    "types": [
     "Fighting",
     "Flying"
-   ]
-  },
-  {
-   "name": "Latias",
-   "id": "latias",
-   "price": 40,
-   "tier": "B",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/latias.png",
-   "types": [
-    "Dragon",
-    "Psychic"
    ]
   },
   {
