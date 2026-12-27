@@ -150,6 +150,17 @@
    ]
   },
   {
+   "name": "Gallade-Mega",
+   "id": "gallademega",
+   "price": 100,
+   "tier": "S",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gallade-mega.png",
+   "types": [
+    "Psychic",
+    "Fighting"
+   ]
+  },
+  {
    "name": "Kartana",
    "id": "kartana",
    "price": 100,
@@ -618,17 +629,6 @@
    "types": [
     "Ghost",
     "Poison"
-   ]
-  },
-  {
-   "name": "Gallade-Mega",
-   "id": "gallademega",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gallade-mega.png",
-   "types": [
-    "Psychic",
-    "Fighting"
    ]
   },
   {
