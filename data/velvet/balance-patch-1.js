@@ -1850,6 +1850,9 @@ const SMALL = {
 	// The legendary beasts get Recover (the owner, 30 Sep 2026).
 	raikou: ['recover'],
 	entei: ['recover', 'highhorsepower', 'closecombat', 'wildcharge', 'psychicfangs'],
+	// Trick Room on entry, then a slow way out (the owner, 27 Dec 2026).
+	girafarig: ['teleport'],
+	farigiraf: ['teleport'],
 	suicune: ['recover'],
 	unown: ['hypnowhirl'],
 	// Aura Resonance: Lucario's signature, and Mew's and Mewtwo's (the owner, 28 Oct 2026).

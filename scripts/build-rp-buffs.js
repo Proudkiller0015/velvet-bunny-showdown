@@ -63,6 +63,7 @@ const NOTES = { darmanitan: 'Zen Sanctum: turning Zen sets **Trick Room**, turni
 const EXCLUDE = ['learnsets.js', 'cut-moves.json', 'rp-moves.json', 'rp-usage.json', 'random-sets.js', 'za-tiers.json']
 	.map(f => `:(exclude)data/velvet/${f}`);
 const firstSeen = new Map();
+const GRANTS = require(path.join(DATA, 'velvet', 'balance-patch-1.js')).ABILITY_GRANTS;
 /*
  * The history of data/velvet, read once: for each commit, oldest first, the lines it added and
  * removed in each file. A `git log -S` per name says the same and took minutes over a thousand names.
@@ -100,6 +101,18 @@ function tagFor(token, files = ['data/velvet']) {
 	const out = hit ? patchAt(hit.at) : LATEST;
 	firstSeen.set(key, out);
 	return out;
+}
+/** The patch an ability was granted to this Pokemon or its evolutions in (ABILITY_GRANTS), or '' when it is not listed there. */
+function grantTag(id, ability) {
+	const line = [id], seen = new Set();
+	while (line.length) {
+		const at = line.shift();
+		if (seen.has(at)) continue;
+		seen.add(at);
+		if (GRANTS[at] === ability) return tagFor(`${at}: '${ability}'`, ['data/velvet/balance-patch-1.js']);
+		line.push(...(Dex.species.get(at).evos || []).map(e => Dex.species.get(e).id));
+	}
+	return '';
 }
 const tag = label => `\`${label}\``;
 const V_ = f => f.map(x => `data/velvet/${x}`);
@@ -160,8 +173,8 @@ for (const id of allSpecies) {
 	}
 	const had = new Set(Object.values(theirs.abilities || {}));
 	const gained = Object.values(ours.abilities || {}).filter(a => !had.has(a));
-	// One of ours carries its own tag; a vanilla ability handed to it, the grant's.
-	if (gained.length) parts.push('new ability: ' + gained.map(a => `**${a}** ${tag(Dex.abilities.get(a).num < 0 ? tagFor(Dex.abilities.get(a).id) : tagFor(id, GRANT_FILES))}`).join(', '));
+	// One of ours carries its own tag, unless it was handed to this line later; a vanilla ability, the grant's.
+	if (gained.length) parts.push('new ability: ' + gained.map(a => `**${a}** ${tag(Dex.abilities.get(a).num < 0 ? grantTag(id, a) || tagFor(Dex.abilities.get(a).id) : tagFor(id, GRANT_FILES))}`).join(', '));
 	const lost = [...had].filter(a => a && !Object.values(ours.abilities || {}).includes(a));
 	if (lost.length) parts.push(`no longer has ${lost.join(', ')}${t(GRANT_FILES)}`);
 	if ((ours.evoLevel || null) !== (theirs.evoLevel || null) || (ours.evoItem || null) !== (theirs.evoItem || null)) {
