@@ -4089,6 +4089,8 @@
 		emperorspride: { name: "Emperor's Pride", types: { Water: 1.3, Steel: 1.3 } },
 		proudchick: { name: 'Proud Chick', types: { Water: 1.2, Steel: 1.2 } },
 		bulldoggrip: { name: 'Bulldog Grip', flags: { bite: 1.5 } },
+		deadlyvenom: { name: 'Deadly Venom', types: { Poison: 1.5 } },
+		volcaniccore: { name: 'Volcanic Core', types: { Fire: 1.2 } },
 		witchinghour: { name: 'Witching Hour', types: { Ghost: 1.5 } },
 	};
 	// How a move type does against a target's types: 2, 4 (super effective), 1, 0.5, 0...
@@ -4519,6 +4521,8 @@
 		rimecleaver: ['iciclecrash', 'mountaingale', 'icepunch'],
 		anvildrop: ['heavyslam', 'gigatonhammer', 'ironhead'],
 		oxidize: ['sludgewave', 'acid', 'sludgebomb'],
+		viperstrike: ['suckerpunch', 'poisonfang', 'poisonjab'],
+		venomslip: ['acidspray', 'sludgebomb', 'acid'],
 		memorywipe: ['psychic', 'confusion'],
 		soulresonance: ['heartstamp', 'drainingkiss', 'psyshock'],
 		resolutestrike: ['zenheadbutt', 'psychocut'],

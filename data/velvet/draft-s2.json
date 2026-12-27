@@ -3030,6 +3030,16 @@
    ]
   },
   {
+   "name": "Zangoose",
+   "id": "zangoose",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zangoose.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Barbaracle-Mega",
    "id": "barbaraclemega",
    "price": 22,
@@ -3274,6 +3284,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sirfetchd.png",
    "types": [
     "Fighting"
+   ]
+  },
+  {
+   "name": "Seviper",
+   "id": "seviper",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/seviper.png",
+   "types": [
+    "Poison"
    ]
   },
   {
@@ -4810,16 +4830,6 @@
    ]
   },
   {
-   "name": "Zangoose",
-   "id": "zangoose",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zangoose.png",
-   "types": [
-    "Normal"
-   ]
-  },
-  {
    "name": "Venomoth",
    "id": "venomoth",
    "price": 10,
@@ -5210,16 +5220,6 @@
    "types": [
     "Normal",
     "Psychic"
-   ]
-  },
-  {
-   "name": "Seviper",
-   "id": "seviper",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/seviper.png",
-   "types": [
-    "Poison"
    ]
   },
   {
@@ -7161,16 +7161,6 @@
    ]
   },
   {
-   "name": "Poliwhirl",
-   "id": "poliwhirl",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/poliwhirl.png",
-   "types": [
-    "Water"
-   ]
-  },
-  {
    "name": "Golbat",
    "id": "golbat",
    "price": 2,
@@ -7179,6 +7169,16 @@
    "types": [
     "Poison",
     "Flying"
+   ]
+  },
+  {
+   "name": "Poliwhirl",
+   "id": "poliwhirl",
+   "price": 2,
+   "tier": "NFE",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/poliwhirl.png",
+   "types": [
+    "Water"
    ]
   },
   {
@@ -9038,16 +9038,6 @@
    ]
   },
   {
-   "name": "Electrike",
-   "id": "electrike",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/electrike.png",
-   "types": [
-    "Electric"
-   ]
-  },
-  {
    "name": "Skorupi",
    "id": "skorupi",
    "price": 1,
@@ -9056,6 +9046,16 @@
    "types": [
     "Poison",
     "Bug"
+   ]
+  },
+  {
+   "name": "Electrike",
+   "id": "electrike",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/electrike.png",
+   "types": [
+    "Electric"
    ]
   },
   {
@@ -9087,6 +9087,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/remoraid.png",
    "types": [
     "Water"
+   ]
+  },
+  {
+   "name": "Trubbish",
+   "id": "trubbish",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/trubbish.png",
+   "types": [
+    "Poison"
    ]
   },
   {
@@ -9129,16 +9139,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cyndaquil.png",
    "types": [
     "Fire"
-   ]
-  },
-  {
-   "name": "Trubbish",
-   "id": "trubbish",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/trubbish.png",
-   "types": [
-    "Poison"
    ]
   },
   {
@@ -9630,6 +9630,16 @@
    ]
   },
   {
+   "name": "Ekans",
+   "id": "ekans",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ekans.png",
+   "types": [
+    "Poison"
+   ]
+  },
+  {
    "name": "Dwebble",
    "id": "dwebble",
    "price": 1,
@@ -9638,16 +9648,6 @@
    "types": [
     "Bug",
     "Rock"
-   ]
-  },
-  {
-   "name": "Ekans",
-   "id": "ekans",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ekans.png",
-   "types": [
-    "Poison"
    ]
   },
   {
@@ -9820,16 +9820,6 @@
    ]
   },
   {
-   "name": "Nidoran-M",
-   "id": "nidoranm",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/nidoranm.png",
-   "types": [
-    "Poison"
-   ]
-  },
-  {
    "name": "Croagunk",
    "id": "croagunk",
    "price": 1,
@@ -9838,6 +9828,16 @@
    "types": [
     "Poison",
     "Fighting"
+   ]
+  },
+  {
+   "name": "Nidoran-M",
+   "id": "nidoranm",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/nidoranm.png",
+   "types": [
+    "Poison"
    ]
   },
   {
@@ -9925,6 +9925,17 @@
    ]
   },
   {
+   "name": "Weedle",
+   "id": "weedle",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/weedle.png",
+   "types": [
+    "Bug",
+    "Poison"
+   ]
+  },
+  {
    "name": "Swinub",
    "id": "swinub",
    "price": 1,
@@ -10007,17 +10018,6 @@
    "types": [
     "Rock",
     "Water"
-   ]
-  },
-  {
-   "name": "Weedle",
-   "id": "weedle",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/weedle.png",
-   "types": [
-    "Bug",
-    "Poison"
    ]
   },
   {
@@ -10177,6 +10177,17 @@
    ]
   },
   {
+   "name": "Venonat",
+   "id": "venonat",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/venonat.png",
+   "types": [
+    "Bug",
+    "Poison"
+   ]
+  },
+  {
    "name": "Inkay",
    "id": "inkay",
    "price": 1,
@@ -10195,17 +10206,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/oshawott.png",
    "types": [
     "Water"
-   ]
-  },
-  {
-   "name": "Venonat",
-   "id": "venonat",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/venonat.png",
-   "types": [
-    "Bug",
-    "Poison"
    ]
   },
   {
@@ -10547,16 +10547,6 @@
    ]
   },
   {
-   "name": "Cufant",
-   "id": "cufant",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cufant.png",
-   "types": [
-    "Steel"
-   ]
-  },
-  {
    "name": "Gulpin",
    "id": "gulpin",
    "price": 1,
@@ -10564,6 +10554,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gulpin.png",
    "types": [
     "Poison"
+   ]
+  },
+  {
+   "name": "Cufant",
+   "id": "cufant",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cufant.png",
+   "types": [
+    "Steel"
    ]
   },
   {
@@ -10578,16 +10578,6 @@
    ]
   },
   {
-   "name": "Goomy",
-   "id": "goomy",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/goomy.png",
-   "types": [
-    "Dragon"
-   ]
-  },
-  {
    "name": "Bellsprout",
    "id": "bellsprout",
    "price": 1,
@@ -10596,6 +10586,16 @@
    "types": [
     "Grass",
     "Poison"
+   ]
+  },
+  {
+   "name": "Goomy",
+   "id": "goomy",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/goomy.png",
+   "types": [
+    "Dragon"
    ]
   },
   {
@@ -11100,6 +11100,17 @@
    ]
   },
   {
+   "name": "Oddish",
+   "id": "oddish",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/oddish.png",
+   "types": [
+    "Grass",
+    "Poison"
+   ]
+  },
+  {
    "name": "Klink",
    "id": "klink",
    "price": 1,
@@ -11110,6 +11121,17 @@
    ]
   },
   {
+   "name": "Spinarak",
+   "id": "spinarak",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/spinarak.png",
+   "types": [
+    "Bug",
+    "Poison"
+   ]
+  },
+  {
    "name": "Slakoth",
    "id": "slakoth",
    "price": 1,
@@ -11117,17 +11139,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/slakoth.png",
    "types": [
     "Normal"
-   ]
-  },
-  {
-   "name": "Oddish",
-   "id": "oddish",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/oddish.png",
-   "types": [
-    "Grass",
-    "Poison"
    ]
   },
   {
@@ -11148,17 +11159,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/nosepass.png",
    "types": [
     "Rock"
-   ]
-  },
-  {
-   "name": "Spinarak",
-   "id": "spinarak",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/spinarak.png",
-   "types": [
-    "Bug",
-    "Poison"
    ]
   },
   {
@@ -11371,6 +11371,16 @@
    ]
   },
   {
+   "name": "Grimer",
+   "id": "grimer",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/grimer.png",
+   "types": [
+    "Poison"
+   ]
+  },
+  {
    "name": "Grimer-Alola",
    "id": "grimeralola",
    "price": 1,
@@ -11400,16 +11410,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/makuhita.png",
    "types": [
     "Fighting"
-   ]
-  },
-  {
-   "name": "Grimer",
-   "id": "grimer",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/grimer.png",
-   "types": [
-    "Poison"
    ]
   },
   {

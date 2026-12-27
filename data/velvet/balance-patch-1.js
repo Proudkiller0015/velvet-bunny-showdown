@@ -205,6 +205,34 @@ exports.MOVES = {
 		shortDesc: "Sets Trick Room (or ends it), then the user switches out.",
 		desc: "For 5 turns, the Pokemon on the field move in reverse speed order within their priority bracket, as Trick Room does; if Trick Room is already active, it ends instead. Then the user switches out.",
 	},
+	/* Venom Slip (the owner, 27 Dec 2026): the special Poison pivot, for the Poison types nobody drafts. */
+	venomslip: {
+		num: -68, gen: 9, name: "Venom Slip", type: "Poison", category: "Special",
+		basePower: 60, accuracy: 100, pp: 20, priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		selfSwitch: true,
+		secondary: null, target: "normal", contestType: "Clever", velvetShared: true,
+		flavor: "The user spits venom in the target's face and slips away before it can see again.",
+		shortDesc: "User switches out after damaging the target.",
+		desc: "If this move is successful and the user has not fainted, the user switches out even if it is trapped and is replaced immediately by a selected party member. The user does not switch out if there are no unfainted party members.",
+	},
+	/* Viper Strike (the owner, 27 Dec 2026): Seviper's own. A poisoned target is the one it goes for. */
+	viperstrike: {
+		num: -69, gen: 9, name: "Viper Strike", type: "Poison", category: "Physical",
+		basePower: 60, accuracy: 100, pp: 10, priority: 1,
+		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
+		onModifyMove(move, pokemon) {
+			if (pokemon.getStat('spa', false, true) > pokemon.getStat('atk', false, true)) move.category = 'Special';
+		},
+		onBasePower(basePower, pokemon, target) {
+			if (target.status === 'psn' || target.status === 'tox') return this.chainModify(2);
+		},
+		secondary: { chance: 50, status: 'psn' },
+		target: "normal", contestType: "Tough",
+		flavor: "Seviper lashes out before its prey can blink, and strikes twice as hard where the venom already runs.",
+		shortDesc: "+1 priority. Uses the higher attack stat. 2x on a poisoned target. 50% to poison.",
+		desc: "Usually goes first. This move is physical, or special if the user's Special Attack is higher than its Attack, including stat stage changes. Power doubles if the target is already poisoned. Has a 50% chance to poison the target.",
+	},
 	hivefrenzy: {
 		num: -10, gen: 9, name: "Hive Frenzy", type: "Bug", category: "Physical",
 		basePower: 80, accuracy: 100, pp: 15, priority: 0,
@@ -1750,6 +1778,39 @@ exports.ABILITIES = {
 		desc: "When an attack would knock this Pokemon out, it survives with 1 HP instead, and the attacker is cursed (it loses 1/4 of its maximum HP at the end of each turn until it switches out), as if by Curse. Works at any HP. After it triggers it cannot trigger again, even across switches, until any other Pokemon on either side faints. Mold Breaker and similar abilities ignore it.",
 	},
 	/*
+	 * Deadly Venom - Seviper's (the owner, 27 Dec 2026): Intimidate, and Poison moves at 1.5x.
+	 * The Attack drop is passed as Intimidate, as Bulldog Grip's is.
+	 */
+	deadlyvenom: {
+		name: "Deadly Venom",
+		onStart(pokemon) {
+			let activated = false;
+			const intimidate = this.dex.abilities.get('intimidate');
+			for (const target of pokemon.adjacentFoes()) {
+				if (!activated) {
+					this.add('-ability', pokemon, 'Deadly Venom', 'boost');
+					activated = true;
+				}
+				if (target.volatiles['substitute']) {
+					this.add('-immune', target);
+				} else {
+					this.boost({ atk: -1 }, target, pokemon, intimidate, true);
+				}
+			}
+		},
+		onBasePowerPriority: 19,
+		onBasePower(basePower, attacker, defender, move) {
+			if (move.type === 'Poison') return this.chainModify(1.5);
+		},
+		flags: {},
+		rating: 4.5,
+		num: -257,
+		gen: 9,
+		flavor: "One look freezes its prey. One drop finishes it.",
+		shortDesc: "Intimidate: lowers foes' Attack on entry. Poison moves have 1.5x power.",
+		desc: "On switch-in, lowers the Attack of adjacent foes by 1 stage exactly as Intimidate does, and counts as Intimidate for anything that blocks or reacts to it. This Pokemon's Poison-type moves have 1.5x power.",
+	},
+	/*
 	 * Bulldog Grip - Granbull's (29 Sep 2026): Intimidate and Strong Jaw together.
 	 * The Attack drop is passed as Intimidate, so whatever blocks or answers
 	 * Intimidate (Inner Focus, Guard Dog, Defiant, Adrenaline Orb) still does.
@@ -1851,6 +1912,10 @@ const SMALL = {
 	raikou: ['recover'],
 	entei: ['recover', 'highhorsepower', 'closecombat', 'wildcharge', 'psychicfangs'],
 	// Trick Room on entry, then a slow way out (the owner, 27 Dec 2026).
+	// The rivals (the owner, 27 Dec 2026): Seviper's own priority move, and the coverage each one lacked.
+	// Seviper is mixed (100/100), so it gets both sides.
+	seviper: ['viperstrike', 'superpower', 'playrough', 'earthpower', 'icebeam'],
+	zangoose: ['earthquake', 'playrough', 'stoneedge'],
 	girafarig: ['teleport'],
 	farigiraf: ['teleport'],
 	suicune: ['recover'],
@@ -1922,7 +1987,7 @@ const ABILITY_GRANTS = {
 	banette: 'Prankster',
 	// The owner (8 Dec 2026): "Give the truant mon of gen 3 comatose": Slaking can sleep through its slacking instead of loafing.
 	slaking: 'Comatose',
-	seviper: 'Intimidate',
+	seviper: 'Deadly Venom', // Intimidate and 1.5x Poison moves in one; it replaced plain Intimidate (the owner, 27 Dec 2026)
 	stonjourner: 'Sturdy',
 	// For the funny (the owner): the illusion fox that really becomes you. Not the Hisuian ones.
 	zoroark: 'Imposter',
@@ -2164,6 +2229,10 @@ const TM_DISTRIBUTION = {
 	// Poison special and mixed attackers. Not Gengar or Glimmora (a Steel answer
 	// on top of what they already threaten), Amoonguss, Venusaur, or the Poison
 	// legends and Ultra Beasts.
+	// Venom Slip (the owner, 27 Dec 2026): the Poison types below C+ in the Season 2 draft, unless
+	// something in their line is C+ or higher. Roserade and Beedrill are the owner's exceptions.
+	venomslip: ['crobat', 'dustox', 'venomoth', 'garbodor', 'tentacruel', 'skuntank', 'ariados', 'drapion', 'seviper', 'salazzle',
+		'overqwil', 'munkidori', 'qwilfish', 'vileplume', 'swalot', 'muk', 'arbok', 'toxicroak', 'victreebel', 'roserade', 'beedrill'],
 	oxidize: ['nidoking', 'nidoqueen', 'muk', 'mukalola', 'weezing', 'weezinggalar', 'tentacruel', 'dragalge', 'salazzle', 'toxapex',
 		'vileplume', 'victreebel', 'roserade', 'venomoth', 'swalot', 'toxtricity', 'toxtricitylowkey', 'garbodor', 'skuntank', 'dustox',
 		'seviper', 'toedscruel'],
@@ -2636,7 +2705,7 @@ exports.buildBuffs = (Pokedex) => {
 	}
 
 	// Pre-evolutions: the new move (not the coverage) and the ability.
-	const SIGNATURES = ['continentalheave', 'aurorasquall', 'memorywipe', 'soulresonance', 'resolutestrike', 'gleamstalk', 'greatsagestrike', 'pyrestrike', 'eldertimber', 'tectonicshell', 'imperialtorrent', 'royaldecree', 'soultoll', 'thornedbouquet', 'bulldogmaul', 'uilasurge', 'manapierce', 'nahelerush', 'ohuwave', 'grandfeast', 'devour', 'endlesshunger'];
+	const SIGNATURES = ['viperstrike', 'continentalheave', 'aurorasquall', 'memorywipe', 'soulresonance', 'resolutestrike', 'gleamstalk', 'greatsagestrike', 'pyrestrike', 'eldertimber', 'tectonicshell', 'imperialtorrent', 'royaldecree', 'soultoll', 'thornedbouquet', 'bulldogmaul', 'uilasurge', 'manapierce', 'nahelerush', 'ohuwave', 'grandfeast', 'devour', 'endlesshunger'];
 	const newMove = m => exports.MOVES[m] && !SIGNATURES.includes(m);
 	for (const id of Object.keys(out)) {
 		let species = Pokedex[id];
@@ -2645,7 +2714,8 @@ exports.buildBuffs = (Pokedex) => {
 			const pre = String(species.prevo).toLowerCase().replace(/[^a-z0-9]+/g, '');
 			if (seen.has(pre) || !Pokedex[pre]) break;
 			seen.add(pre);
-			add(pre, out[id].moves.filter(newMove), out[id].abilities.slice());
+			// Venom Slip stays with Poison types: through Wurmple it would reach Beautifly.
+			add(pre, out[id].moves.filter(m => newMove(m) && (m !== 'venomslip' || Pokedex[pre].types.includes('Poison'))), out[id].abilities.slice());
 			species = Pokedex[pre];
 		}
 	}

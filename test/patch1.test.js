@@ -278,6 +278,82 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 	check(hp === b.p1.active[0].hp, 'turn setup ran');
 }
 
+// Venom Slip: the special Poison pivot, for the Poison types below C+ in the draft, Roserade and Beedrill.
+{
+	const m = Dex.moves.get('venomslip');
+	check(m.basePower === 60 && m.accuracy === 100 && m.category === 'Special' && m.type === 'Poison' && m.selfSwitch, 'Venom Slip: Poison, special, 60 power, switches out');
+	const go = species => {
+		const b = battle([{ species: 'Crobat', ability: 'Inner Focus', moves: ['venomslip'] }, { species: 'Muk', ability: 'Stench', moves: ['splash'] }], [{ species, ability: 'Healer', moves: ['splash'] }]);
+		b.makeChoices('move 1', 'move 1');
+		return b;
+	};
+	const hit = go('Blissey');
+	check(hit.p2.active[0].hp < hit.p2.active[0].maxhp && hit.requestState === 'switch', 'Venom Slip: deals damage, then asks for the switch');
+	hit.makeChoices('switch 2', '');
+	check(hit.p1.active[0].species.id === 'muk', 'Venom Slip: the replacement comes in');
+	const steel = go('Steelix');
+	check(steel.p2.active[0].hp === steel.p2.active[0].maxhp && steel.p1.active[0].species.id === 'crobat' && steel.requestState !== 'switch', 'Venom Slip: a Steel type blocks it, no switch');
+	check(['crobat', 'zubat', 'dustox', 'venomoth', 'garbodor', 'tentacruel', 'skuntank', 'ariados', 'drapion', 'seviper', 'salazzle', 'overqwil', 'munkidori', 'qwilfish', 'vileplume', 'oddish', 'swalot', 'muk', 'arbok', 'toxicroak', 'victreebel', 'roserade', 'roselia', 'beedrill', 'weedle'].every(s => learns(s, 'venomslip')), 'Venom Slip: the low Poison types, Roserade and Beedrill, with their Poison pre-evolutions');
+	check(['toxapex', 'gengar', 'gastly', 'nidoking', 'venusaur', 'weezing', 'weezinggalar', 'koffing', 'mukalola', 'slowbrogalar', 'dragalge', 'scolipede', 'amoonguss', 'wurmple', 'cascoon', 'beautifly', 'pecharunt'].every(s => !learns(s, 'venomslip')), 'Venom Slip: nobody at C+ or higher, or in their lines');
+}
+
+// Viper Strike: Seviper's priority move, off its better attack stat, double on a poisoned target.
+{
+	const m = Dex.moves.get('viperstrike');
+	check(m.basePower === 60 && m.priority === 1 && m.type === 'Poison' && m.secondary.chance === 50 && m.secondary.status === 'psn', 'Viper Strike: Poison, 60 power, +1 priority, 50% to poison');
+	// The least of many tries, so rolls and crits don't matter.
+	const hit = (evs, foe, status) => {
+		let least = Infinity, first = true;
+		for (let k = 0; k < 40; k++) {
+			const b = battle([{ species: 'Seviper', ability: 'Shed Skin', moves: ['viperstrike'], evs }], [{ species: foe, ability: 'Pressure', moves: ['tackle'] }]);
+			const p = b.p2.active[0];
+			if (status) p.setStatus(status);
+			b.makeChoices('move 1', 'move 1');
+			first = first && b.log.findIndex(l => l.startsWith('|move|p1a')) < b.log.findIndex(l => l.startsWith('|move|p2a'));
+			least = Math.min(least, p.maxhp - p.hp - (p.status ? Math.floor(p.maxhp / (p.status === 'tox' ? 16 : 8)) : 0));
+		}
+		return { least, first };
+	};
+	const plain = hit({ atk: 252 }, 'Deoxys-Speed'), poisoned = hit({ atk: 252 }, 'Deoxys-Speed', 'psn');
+	check(plain.first, 'Viper Strike: goes before a faster Pokemon');
+	check(poisoned.least > plain.least * 1.85 && poisoned.least < plain.least * 2.15, `Viper Strike: 2x on a poisoned target (${plain.least} -> ${poisoned.least})`);
+	const intoBlissey = hit({ atk: 252 }, 'Blissey').least, special = hit({ spa: 252 }, 'Blissey').least;
+	check(special < intoBlissey / 2, `Viper Strike: special when Sp. Atk is higher (Blissey takes ${intoBlissey} physical, ${special} special)`);
+	check(learns('seviper', 'viperstrike') && Dex.species.all().filter(s => s.exists && s.num > 0 && learns(s.id, 'viperstrike')).every(s => ['seviper', 'samantha'].includes(s.id) || s.isNonstandard === 'Custom'), 'Viper Strike: Seviper only');
+}
+
+// Deadly Venom: Intimidate and 1.5x Poison moves in one. Volcanic Core: no hazards, 1.2x Fire moves.
+{
+	const least = (mon, foe, moves = 40) => {
+		let out = Infinity;
+		for (let k = 0; k < moves; k++) {
+			const b = battle([mon], [{ species: foe, ability: 'Pressure', moves: ['splash'] }]);
+			b.makeChoices('move 1', 'move 1');
+			const p = b.p2.active[0];
+			out = Math.min(out, p.maxhp - p.hp - (p.status === 'psn' ? Math.floor(p.maxhp / 8) : p.status === 'brn' ? Math.floor(p.maxhp / 16) : 0));
+		}
+		return out;
+	};
+	const sev = (ability, move) => least({ species: 'Seviper', ability, moves: [move] }, 'Snorlax');
+	const a = sev('Shed Skin', 'poisonjab'), c = sev('Deadly Venom', 'poisonjab');
+	check(c > a * 1.4 && c < a * 1.6 && sev('Shed Skin', 'crunch') === sev('Deadly Venom', 'crunch'), `Deadly Venom: 1.5x on Poison moves only (${a} -> ${c})`);
+	const sa = sev('Shed Skin', 'sludgewave'), sc = sev('Deadly Venom', 'sludgewave');
+	check(sc > sa * 1.4 && sc < sa * 1.6, `Deadly Venom: special Poison moves too (${sa} -> ${sc})`);
+	const drop = (species, ability) => battle([{ species: 'Seviper', ability: 'Deadly Venom', moves: ['splash'] }], [{ species, ability, moves: ['splash'] }]).p2.active[0].boosts;
+	check(drop('Snorlax', 'Pressure').atk === -1, 'Deadly Venom: lowers Attack on entry');
+	check(drop('Lucario', 'Inner Focus').atk === 0, 'Deadly Venom: Inner Focus blocks it, as it blocks Intimidate');
+	check(Object.values(Dex.species.get('seviper').abilities).includes('Deadly Venom') && !Object.values(Dex.species.get('seviper').abilities).includes('Intimidate'), 'Seviper has Deadly Venom in place of Intimidate');
+	check(['superpower', 'playrough', 'earthpower', 'icebeam'].every(m => learns('seviper', m)) && ['earthquake', 'playrough', 'stoneedge'].every(m => learns('zangoose', m)), 'Seviper and Zangoose have their coverage');
+	const ent = ability => least({ species: 'Entei', ability, moves: ['flamecharge'] }, 'Snorlax');
+	const p = ent('Pressure'), v = ent('Volcanic Core');
+	check(v > p * 1.1 && v < p * 1.3, `Volcanic Core: 1.2x on Fire moves (${p} -> ${v})`);
+	const b = battle([{ species: 'Blissey', ability: 'Healer', moves: ['splash'] }, { species: 'Entei', ability: 'Volcanic Core', moves: ['splash'] }], [{ species: 'Blissey', ability: 'Healer', moves: ['splash'] }]);
+	for (const h of ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb', 'gmaxsteelsurge']) b.p1.addSideCondition(h, b.p2.active[0]);
+	b.makeChoices('switch 2', 'move 1');
+	const e = b.p1.active[0];
+	check(e.species.id === 'entei' && e.hp === e.maxhp && !e.status && !e.boosts.spe, 'Volcanic Core: no entry hazard touches it');
+}
+
 // Fiery Sting: 75 power Fire, 30% to burn, 1.5x on whoever has just switched in; and Beedrill's Ice Spinner.
 {
 	const m = Dex.moves.get('fierysting');
