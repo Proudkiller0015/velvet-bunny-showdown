@@ -3010,6 +3010,17 @@
    ]
   },
   {
+   "name": "Girafarig",
+   "id": "girafarig",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/girafarig.png",
+   "types": [
+    "Normal",
+    "Psychic"
+   ]
+  },
+  {
    "name": "Mamoswine",
    "id": "mamoswine",
    "price": 22,
@@ -5961,17 +5972,6 @@
    "types": [
     "Electric",
     "Ice"
-   ]
-  },
-  {
-   "name": "Girafarig",
-   "id": "girafarig",
-   "price": 5,
-   "tier": "F",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/girafarig.png",
-   "types": [
-    "Normal",
-    "Psychic"
    ]
   },
   {
