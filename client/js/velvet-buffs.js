@@ -2283,6 +2283,15 @@ window.VelvetBuffs = {
 				"auraresonance"
 			]
 		},
+		"gallademega": {
+			"moves": [],
+			"abilities": [
+				"Sharpness"
+			],
+			"slots": {
+				"0": "Sharpness"
+			}
+		},
 		"ariados": {
 			"moves": [
 				"hivefrenzy",

@@ -209,12 +209,18 @@ const OBSTAGOON = {
 	obstagoon: { moves: ['extremespeed'] },
 };
 
+/** Mega Gallade keeps the Sharpness its base form has, in place of Inner Focus (the owner, 27 Dec 2026). */
+const GALLADE = {
+	gallademega: { abilities: ['Sharpness'], sole: true },
+};
+
 exports.Buffs = {
 	...MONKEYS,
 	...PAN,
 	...CHANDELURE,
 	...NUZLEAF,
 	...OBSTAGOON,
+	...GALLADE,
 };
 
 /*
