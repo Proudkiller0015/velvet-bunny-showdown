@@ -280,6 +280,17 @@
    ]
   },
   {
+   "name": "Greninja",
+   "id": "greninja",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/greninja.png",
+   "types": [
+    "Water",
+    "Dark"
+   ]
+  },
+  {
    "name": "Ogerpon-Wellspring",
    "id": "ogerponwellspring",
    "price": 80,
@@ -564,17 +575,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/meowscarada.png",
    "types": [
     "Grass",
-    "Dark"
-   ]
-  },
-  {
-   "name": "Greninja",
-   "id": "greninja",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/greninja.png",
-   "types": [
-    "Water",
     "Dark"
    ]
   },

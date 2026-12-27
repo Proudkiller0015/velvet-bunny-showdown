@@ -51,6 +51,7 @@ window.VelvetDraft = {
 			"ids": [
 				"absolmegaz",
 				"jolteon",
+				"greninja",
 				"ogerponwellspring",
 				"latios",
 				"espeon",
@@ -84,7 +85,6 @@ window.VelvetDraft = {
 				"lopunnymega",
 				"talonflame",
 				"meowscarada",
-				"greninja",
 				"tornadustherian",
 				"froslassmega",
 				"dugtrio",
