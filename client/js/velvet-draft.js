@@ -42,6 +42,7 @@ window.VelvetDraft = {
 				"greattusk",
 				"samurotthisui",
 				"chandelure",
+				"ragingbolt",
 				"gothitelle"
 			]
 		},
@@ -63,7 +64,6 @@ window.VelvetDraft = {
 				"gliscor",
 				"pecharunt",
 				"articuno",
-				"ragingbolt",
 				"florges",
 				"luxray",
 				"flareon",
