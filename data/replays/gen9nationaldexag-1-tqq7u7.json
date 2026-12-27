@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-1-tqq7u7",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798412459\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|Quinjets|170|1495\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Corviknight, M|\n|poke|p1|Hatterene, F|\n|poke|p1|Cresselia, F|\n|poke|p1|Ting-Lu|\n|poke|p1|Clefable, M|\n|poke|p1|Toxapex, M|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, M|\n|poke|p2|Gliscor, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798412481\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Clefable|Clefable, M|100/100\n|switch|p2a: Softpaws|Meowscarada, F|100/100\n|turn|1\n|\n|t:|1798412494\n|move|p2a: Softpaws|Knock Off|p1a: Clefable\n|-start|p2a: Softpaws|typechange|Dark|[from] ability: Protean\n|-resisted|p1a: Clefable\n|-damage|p1a: Clefable|82/100\n|-enditem|p1a: Clefable|Leftovers|[from] move: Knock Off|[of] p2a: Softpaws\n|move|p1a: Clefable|Moonblast|p2a: Softpaws\n|-supereffective|p2a: Softpaws\n|-damage|p2a: Softpaws|2/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798412526\n|switch|p2a: Chomper|Mawile, F|100/100\n|-ability|p2a: Chomper|Intimidate|boost\n|-unboost|p1a: Clefable|atk|1\n|move|p1a: Clefable|Moonblast|p2a: Chomper\n|-resisted|p2a: Chomper\n|-damage|p2a: Chomper|72/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798412533\n|switch|p1a: Ting-Lu|Ting-Lu|100/100\n|-ability|p1a: Ting-Lu|Vessel of Ruin\n|detailschange|p2a: Chomper|Mawile-Mega, F\n|-mega|p2a: Chomper|Mawile|Mawilite\n|move|p2a: Chomper|Swords Dance|p2a: Chomper\n|-boost|p2a: Chomper|atk|2\n|\n|upkeep\n|turn|4\n|\n|t:|1798412537\n|switch|p1a: Toxapex|Toxapex, M|100/100\n|move|p2a: Chomper|Play Rough|p1a: Toxapex|[miss]\n|-miss|p2a: Chomper|p1a: Toxapex\n|\n|upkeep\n|turn|5\n|\n|t:|1798412544\n|switch|p1a: Corviknight|Corviknight, M|100/100\n|-ability|p1a: Corviknight|Unnerve\n|move|p2a: Chomper|Play Rough|p1a: Corviknight\n|-resisted|p1a: Corviknight\n|-crit|p1a: Corviknight\n|-damage|p1a: Corviknight|25/100\n|\n|-heal|p1a: Corviknight|31/100|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798412552
+}
