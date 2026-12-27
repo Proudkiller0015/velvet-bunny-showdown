@@ -1337,17 +1337,6 @@
    ]
   },
   {
-   "name": "Hawlucha-Mega",
-   "id": "hawluchamega",
-   "price": 40,
-   "tier": "B",
-   "sprite": "https://play.pokemonshowdown.com/sprites/gen5/hawlucha-mega.png",
-   "types": [
-    "Fighting",
-    "Flying"
-   ]
-  },
-  {
    "name": "Whimsicott",
    "id": "whimsicott",
    "price": 40,
@@ -1798,6 +1787,17 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/pidgeot-mega.png",
    "types": [
     "Normal",
+    "Flying"
+   ]
+  },
+  {
+   "name": "Hawlucha-Mega",
+   "id": "hawluchamega",
+   "price": 30,
+   "tier": "C+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/gen5/hawlucha-mega.png",
+   "types": [
+    "Fighting",
     "Flying"
    ]
   },
