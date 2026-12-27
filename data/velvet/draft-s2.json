@@ -981,6 +981,16 @@
    ]
   },
   {
+   "name": "Raikou",
+   "id": "raikou",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/raikou.png",
+   "types": [
+    "Electric"
+   ]
+  },
+  {
    "name": "Ogerpon",
    "id": "ogerpon",
    "price": 50,
@@ -1053,6 +1063,16 @@
    "types": [
     "Fairy",
     "Flying"
+   ]
+  },
+  {
+   "name": "Entei",
+   "id": "entei",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/entei.png",
+   "types": [
+    "Fire"
    ]
   },
   {
@@ -2797,16 +2817,6 @@
    ]
   },
   {
-   "name": "Entei",
-   "id": "entei",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/entei.png",
-   "types": [
-    "Fire"
-   ]
-  },
-  {
    "name": "Falinks-Mega",
    "id": "falinksmega",
    "price": 22,
@@ -3449,16 +3459,6 @@
    "types": [
     "Water",
     "Psychic"
-   ]
-  },
-  {
-   "name": "Raikou",
-   "id": "raikou",
-   "price": 15,
-   "tier": "D",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/raikou.png",
-   "types": [
-    "Electric"
    ]
   },
   {
