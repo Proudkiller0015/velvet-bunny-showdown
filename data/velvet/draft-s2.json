@@ -1,6 +1,17 @@
 {
  "pokemon": [
   {
+   "name": "Dragapult",
+   "id": "dragapult",
+   "price": 120,
+   "tier": "S+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dragapult.png",
+   "types": [
+    "Dragon",
+    "Ghost"
+   ]
+  },
+  {
    "name": "Iron Valiant",
    "id": "ironvaliant",
    "price": 120,
@@ -93,17 +104,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zeraora.png",
    "types": [
     "Electric"
-   ]
-  },
-  {
-   "name": "Dragapult",
-   "id": "dragapult",
-   "price": 100,
-   "tier": "S",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dragapult.png",
-   "types": [
-    "Dragon",
-    "Ghost"
    ]
   },
   {
@@ -459,6 +459,17 @@
    ]
   },
   {
+   "name": "Meowscarada",
+   "id": "meowscarada",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/meowscarada.png",
+   "types": [
+    "Grass",
+    "Dark"
+   ]
+  },
+  {
    "name": "Greninja",
    "id": "greninja",
    "price": 65,
@@ -467,6 +478,16 @@
    "types": [
     "Water",
     "Dark"
+   ]
+  },
+  {
+   "name": "Tornadus-Therian",
+   "id": "tornadustherian",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/tornadus-therian.png",
+   "types": [
+    "Flying"
    ]
   },
   {
@@ -500,6 +521,17 @@
    "types": [
     "Ghost",
     "Poison"
+   ]
+  },
+  {
+   "name": "Gallade-Mega",
+   "id": "gallademega",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gallade-mega.png",
+   "types": [
+    "Psychic",
+    "Fighting"
    ]
   },
   {
@@ -717,27 +749,6 @@
    ]
   },
   {
-   "name": "Meowscarada",
-   "id": "meowscarada",
-   "price": 50,
-   "tier": "B+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/meowscarada.png",
-   "types": [
-    "Grass",
-    "Dark"
-   ]
-  },
-  {
-   "name": "Tornadus-Therian",
-   "id": "tornadustherian",
-   "price": 50,
-   "tier": "B+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/tornadus-therian.png",
-   "types": [
-    "Flying"
-   ]
-  },
-  {
    "name": "Froslass-Mega",
    "id": "froslassmega",
    "price": 50,
@@ -777,17 +788,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ogerpon.png",
    "types": [
     "Grass"
-   ]
-  },
-  {
-   "name": "Gallade-Mega",
-   "id": "gallademega",
-   "price": 50,
-   "tier": "B+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gallade-mega.png",
-   "types": [
-    "Psychic",
-    "Fighting"
    ]
   },
   {
