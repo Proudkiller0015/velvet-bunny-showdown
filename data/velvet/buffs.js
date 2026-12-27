@@ -210,8 +210,10 @@ const OBSTAGOON = {
 };
 
 /** Mega Gallade keeps the Sharpness its base form has, in place of Inner Focus (the owner, 27 Dec 2026). */
-const GALLADE = {
+const MEGA_ABILITIES = {
 	gallademega: { abilities: ['Sharpness'], sole: true },
+	// Sheer Force instead of Sand Force (the owner, 27 Dec 2026).
+	steelixmega: { abilities: ['Sheer Force'], sole: true },
 };
 
 exports.Buffs = {
@@ -220,7 +222,7 @@ exports.Buffs = {
 	...CHANDELURE,
 	...NUZLEAF,
 	...OBSTAGOON,
-	...GALLADE,
+	...MEGA_ABILITIES,
 };
 
 /*

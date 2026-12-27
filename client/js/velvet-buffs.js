@@ -2292,6 +2292,15 @@ window.VelvetBuffs = {
 				"0": "Sharpness"
 			}
 		},
+		"steelixmega": {
+			"moves": [],
+			"abilities": [
+				"Sheer Force"
+			],
+			"slots": {
+				"0": "Sheer Force"
+			}
+		},
 		"ariados": {
 			"moves": [
 				"hivefrenzy",
