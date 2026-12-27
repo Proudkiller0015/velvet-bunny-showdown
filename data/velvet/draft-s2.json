@@ -367,6 +367,17 @@
    ]
   },
   {
+   "name": "Pecharunt",
+   "id": "pecharunt",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/pecharunt.png",
+   "types": [
+    "Poison",
+    "Ghost"
+   ]
+  },
+  {
    "name": "Articuno",
    "id": "articuno",
    "price": 80,
@@ -1089,17 +1100,6 @@
    ]
   },
   {
-   "name": "Pecharunt",
-   "id": "pecharunt",
-   "price": 50,
-   "tier": "B+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/pecharunt.png",
-   "types": [
-    "Poison",
-    "Ghost"
-   ]
-  },
-  {
    "name": "Rotom-Heat",
    "id": "rotomheat",
    "price": 50,
@@ -1691,6 +1691,16 @@
    "types": [
     "Fire",
     "Ghost"
+   ]
+  },
+  {
+   "name": "Rillaboom",
+   "id": "rillaboom",
+   "price": 40,
+   "tier": "B",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/rillaboom.png",
+   "types": [
+    "Grass"
    ]
   },
   {
@@ -2924,16 +2934,6 @@
    "types": [
     "Bug",
     "Rock"
-   ]
-  },
-  {
-   "name": "Rillaboom",
-   "id": "rillaboom",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/rillaboom.png",
-   "types": [
-    "Grass"
    ]
   },
   {
