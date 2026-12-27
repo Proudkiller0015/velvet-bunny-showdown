@@ -1,0 +1,12 @@
+{
+	"id": "gen5randombattle-6-tqpgt7",
+	"format": "[Gen 5] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1798393421\n|gametype|singles\n|badge|p1|gold|gen5randombattle|1-1\n|badge|p2|silver|gen5randombattle|2-2\n|player|p1|Bunny Normal|bunny.png|1226\n|player|p2|0p9o9i8|102|1162\n|gen|5\n|tier|[Gen 5] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798393421\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Rhydon|Rhydon, L82, F|100/100\n|switch|p2a: Stantler|Stantler, L90, F|100/100\n|-ability|p2a: Stantler|Intimidate|boost\n|-unboost|p1a: Rhydon|atk|1\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798393430\n|move|p2a: Stantler|Earthquake|p1a: Rhydon\n|-supereffective|p1a: Rhydon\n|-damage|p1a: Rhydon|61/100\n|move|p1a: Rhydon|Stone Edge|p2a: Stantler\n|-crit|p2a: Stantler\n|-damage|p2a: Stantler|0 fnt\n|faint|p2a: Stantler\n|\n|upkeep\n|\n|t:|1798393443\n|switch|p2a: Empoleon|Empoleon, L80, M|100/100\n|turn|2\n|\n|t:|1798393446\n|move|p2a: Empoleon|Scald|p1a: Rhydon\n|-supereffective|p1a: Rhydon\n|-damage|p1a: Rhydon|0 fnt\n|faint|p1a: Rhydon\n|\n|upkeep\n|\n|t:|1798393446\n|switch|p1a: Absol|Absol, L87, F|100/100\n|turn|3\n|\n|t:|1798393453\n|move|p1a: Absol|Superpower|p2a: Empoleon\n|-supereffective|p2a: Empoleon\n|-damage|p2a: Empoleon|0 fnt\n|-unboost|p1a: Absol|atk|1\n|-unboost|p1a: Absol|def|1\n|faint|p2a: Empoleon\n|-damage|p1a: Absol|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1798393467\n|switch|p2a: Persian|Persian, L91, M|100/100\n|turn|4\n|\n|t:|1798393472\n|move|p1a: Absol|Sucker Punch|p2a: Persian\n|-crit|p2a: Persian\n|-damage|p2a: Persian|0 fnt\n|faint|p2a: Persian\n|-damage|p1a: Absol|81/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1798393478\n|switch|p2a: Quagsire|Quagsire, L87, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798393489
+}
