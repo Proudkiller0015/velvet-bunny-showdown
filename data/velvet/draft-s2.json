@@ -129,6 +129,16 @@
    ]
   },
   {
+   "name": "Cinderace",
+   "id": "cinderace",
+   "price": 100,
+   "tier": "S",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cinderace.png",
+   "types": [
+    "Fire"
+   ]
+  },
+  {
    "name": "Diancie-Mega",
    "id": "dianciemega",
    "price": 100,
@@ -170,6 +180,17 @@
    "types": [
     "Dragon",
     "Ground"
+   ]
+  },
+  {
+   "name": "Roserade",
+   "id": "roserade",
+   "price": 100,
+   "tier": "S",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/roserade.png",
+   "types": [
+    "Grass",
+    "Poison"
    ]
   },
   {
@@ -248,13 +269,13 @@
    ]
   },
   {
-   "name": "Cinderace",
-   "id": "cinderace",
+   "name": "Jolteon",
+   "id": "jolteon",
    "price": 80,
    "tier": "A+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cinderace.png",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/jolteon.png",
    "types": [
-    "Fire"
+    "Electric"
    ]
   },
   {
@@ -266,6 +287,16 @@
    "types": [
     "Grass",
     "Water"
+   ]
+  },
+  {
+   "name": "Espeon",
+   "id": "espeon",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/espeon.png",
+   "types": [
+    "Psychic"
    ]
   },
   {
@@ -313,6 +344,17 @@
    ]
   },
   {
+   "name": "Luxray",
+   "id": "luxray",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/luxray.png",
+   "types": [
+    "Electric",
+    "Dark"
+   ]
+  },
+  {
    "name": "Flareon",
    "id": "flareon",
    "price": 80,
@@ -330,6 +372,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/umbreon.png",
    "types": [
     "Dark"
+   ]
+  },
+  {
+   "name": "Vaporeon",
+   "id": "vaporeon",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/vaporeon.png",
+   "types": [
+    "Water"
    ]
   },
   {
@@ -451,16 +503,6 @@
    ]
   },
   {
-   "name": "Espeon",
-   "id": "espeon",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/espeon.png",
-   "types": [
-    "Psychic"
-   ]
-  },
-  {
    "name": "Iron Jugulis",
    "id": "ironjugulis",
    "price": 65,
@@ -469,17 +511,6 @@
    "types": [
     "Dark",
     "Flying"
-   ]
-  },
-  {
-   "name": "Roserade",
-   "id": "roserade",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/roserade.png",
-   "types": [
-    "Grass",
-    "Poison"
    ]
   },
   {
@@ -576,17 +607,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/tyranitar-mega.png",
    "types": [
     "Rock",
-    "Dark"
-   ]
-  },
-  {
-   "name": "Luxray",
-   "id": "luxray",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/luxray.png",
-   "types": [
-    "Electric",
     "Dark"
    ]
   },
@@ -975,16 +995,6 @@
    "types": [
     "Steel",
     "Psychic"
-   ]
-  },
-  {
-   "name": "Vaporeon",
-   "id": "vaporeon",
-   "price": 50,
-   "tier": "B+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/vaporeon.png",
-   "types": [
-    "Water"
    ]
   },
   {
@@ -3290,16 +3300,6 @@
    "types": [
     "Rock",
     "Flying"
-   ]
-  },
-  {
-   "name": "Jolteon",
-   "id": "jolteon",
-   "price": 15,
-   "tier": "D",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/jolteon.png",
-   "types": [
-    "Electric"
    ]
   },
   {
