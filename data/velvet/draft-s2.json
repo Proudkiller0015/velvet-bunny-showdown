@@ -1472,16 +1472,6 @@
    ]
   },
   {
-   "name": "Palafin",
-   "id": "palafin",
-   "price": 40,
-   "tier": "B",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/palafin.png",
-   "types": [
-    "Water"
-   ]
-  },
-  {
    "name": "Obstagoon",
    "id": "obstagoon",
    "price": 40,
@@ -11955,6 +11945,11 @@
   {
    "name": "Volcarona",
    "id": "volcarona",
+   "why": "Banned by the league"
+  },
+  {
+   "name": "Palafin",
+   "id": "palafin",
    "why": "Banned by the league"
   },
   {

@@ -26,7 +26,7 @@ ok(!check({ species: 'Lucario', item: 'Life Orb', ability: 'Justified', moves: [
 ok(/not in the Season 2/.test(String(check({ species: 'Arceus', item: 'Leftovers', ability: 'Multitype', moves: ['Judgment'] }))), 'Arceus is not in the pool');
 // Season 2's new bans (the owner, 27 Dec 2026), each by its pool id, and the Hourglass.
 for (const name of ['Slaking', 'Glaceon', 'Leafeon', 'Tapu Koko', 'Tapu Lele', 'Tapu Bulu', 'Tapu Fini', 'Urshifu', 'Urshifu-Rapid-Strike', 'Gouging Fire',
-	'Roaring Moon', 'Melmetal', 'Zygarde', 'Dragonite', 'Kingambit', 'Gholdengo', 'Landorus', 'Sneasler', 'Darmanitan-Galar', 'Nuzleaf', 'Annihilape', 'Spectrier', 'Espathra', 'Wobbuffet', 'Kyurem', 'Volcarona']) {
+	'Roaring Moon', 'Melmetal', 'Zygarde', 'Dragonite', 'Kingambit', 'Gholdengo', 'Landorus', 'Sneasler', 'Darmanitan-Galar', 'Nuzleaf', 'Annihilape', 'Spectrier', 'Espathra', 'Wobbuffet', 'Kyurem', 'Volcarona', 'Palafin']) {
 	const s = Dex.forFormat(format).species.get(name);
 	ok(/banned in the draft/.test(String(check({ species: name, item: 'Leftovers', ability: s.abilities[0], moves: ['Protect'] }))), `${name} banned`);
 }

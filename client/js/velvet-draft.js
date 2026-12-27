@@ -180,7 +180,6 @@ window.VelvetDraft = {
 				"victini",
 				"jirachi",
 				"manaphy",
-				"palafin",
 				"obstagoon",
 				"garchompmega",
 				"arcaninehisui",
