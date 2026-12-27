@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-10-tqoqd8",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798374182\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1340\n|player|p2|Quinjets|266|1470\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Necrozma-Dusk-Mane|\n|poke|p1|Palossand, M|\n|poke|p1|Blissey, F|\n|poke|p1|Ho-Oh|\n|poke|p1|Chesnaught, F|\n|poke|p1|Toxapex, M|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798374193\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ho-Oh|Ho-Oh|100/100\n|switch|p2a: Softpaws|Meowscarada, F|100/100\n|turn|1\n|\n|t:|1798374217\n|move|p2a: Softpaws|U-turn|p1a: Ho-Oh\n|-start|p2a: Softpaws|typechange|Bug|[from] ability: Protean\n|-resisted|p1a: Ho-Oh\n|-damage|p1a: Ho-Oh|93/100\n|\n|t:|1798374230\n|switch|p2a: Patrick|Slowking, F|100/100|[from] U-turn\n|move|p1a: Ho-Oh|Sacred Fire|p2a: Patrick\n|-resisted|p2a: Patrick\n|-damage|p2a: Patrick|78/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798374232\n|move|p1a: Ho-Oh|Sacred Fire|p2a: Patrick\n|-resisted|p2a: Patrick\n|-damage|p2a: Patrick|57/100\n|move|p2a: Patrick|Thunder Wave|p1a: Ho-Oh\n|-status|p1a: Ho-Oh|par\n|\n|upkeep\n|turn|3\n|\n|t:|1798374250\n|move|p1a: Ho-Oh|Sacred Fire|p2a: Patrick\n|-resisted|p2a: Patrick\n|-damage|p2a: Patrick|37/100\n|-status|p2a: Patrick|brn\n|-prepare|p2a: Patrick|Chilly Reception|[premajor]\n|move|p2a: Patrick|Chilly Reception|p2a: Patrick\n|-weather|Snowscape\n|\n|t:|1798374267\n|switch|p2a: Mumble|Iron Bundle|100/100|[from] Chilly Reception\n|-item|p2a: Mumble|Air Balloon\n|\n|-weather|Snowscape|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1798374279\n|switch|p1a: Necrozma|Necrozma-Dusk-Mane|100/100\n|move|p2a: Mumble|Hydro Pump|p1a: Necrozma\n|-damage|p1a: Necrozma|58/100\n|\n|-weather|Snowscape|[upkeep]\n|upkeep\n|turn|5\n|\n|t:|1798374288\n|switch|p1a: Blissey|Blissey, F|100/100\n|move|p2a: Mumble|Flip Turn|p1a: Blissey\n|-damage|p1a: Blissey|72/100\n",
+	"inputlog": null,
+	"uploadtime": 1798374293
+}
