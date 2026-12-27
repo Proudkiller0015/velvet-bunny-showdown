@@ -3375,6 +3375,7 @@ window.VelvetBuffs = {
 		"entei": {
 			"moves": [
 				"recover",
+				"highhorsepower",
 				"rockclimb",
 				"fierysting"
 			],

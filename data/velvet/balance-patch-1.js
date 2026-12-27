@@ -1828,7 +1828,7 @@ const SMALL = {
 	whimsicott: ['spore'],
 	// The legendary beasts get Recover (the owner, 30 Sep 2026).
 	raikou: ['recover'],
-	entei: ['recover'],
+	entei: ['recover', 'highhorsepower'],
 	suicune: ['recover'],
 	unown: ['hypnowhirl'],
 	// Aura Resonance: Lucario's signature, and Mew's and Mewtwo's (the owner, 28 Oct 2026).
