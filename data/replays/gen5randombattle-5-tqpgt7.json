@@ -1,0 +1,12 @@
+{
+	"id": "gen5randombattle-5-tqpgt7",
+	"format": "[Gen 5] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1798393223\n|gametype|singles\n|badge|p1|gold|gen5randombattle|1-1\n|badge|p2|silver|gen5randombattle|2-2\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|0p9o9i8|102|1184\n|gen|5\n|tier|[Gen 5] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798393224\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Lopunny|Lopunny, L88, F|100/100\n|switch|p2a: Zangoose|Zangoose, L84, F|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798393235\n|move|p1a: Lopunny|Jump Kick|p2a: Zangoose\n|-supereffective|p2a: Zangoose\n|-crit|p2a: Zangoose\n|-damage|p2a: Zangoose|0 fnt\n|faint|p2a: Zangoose\n|\n|upkeep\n|\n|t:|1798393250\n|switch|p2a: Starmie|Starmie, L79|100/100\n|turn|2\n|\n|t:|1798393254\n|switch|p1a: Crawdaunt|Crawdaunt, L86, F|100/100\n|move|p2a: Starmie|Thunder Wave|p1a: Crawdaunt\n|-status|p1a: Crawdaunt|par\n|\n|upkeep\n|turn|3\n|\n|t:|1798393269\n|switch|p2a: Crawdaunt|Crawdaunt, L86, M|100/100\n|cant|p1a: Crawdaunt|par\n|\n|upkeep\n|turn|4\n|\n|t:|1798393281\n|move|p2a: Crawdaunt|Superpower|p1a: Crawdaunt\n|-supereffective|p1a: Crawdaunt\n|-damage|p1a: Crawdaunt|0 fnt\n|-unboost|p2a: Crawdaunt|atk|1\n|-unboost|p2a: Crawdaunt|def|1\n|faint|p1a: Crawdaunt\n|-damage|p2a: Crawdaunt|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1798393283\n|switch|p1a: Yanmega|Yanmega, L79, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798393289
+}
