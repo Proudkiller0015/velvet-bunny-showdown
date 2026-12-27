@@ -599,6 +599,16 @@
    ]
   },
   {
+   "name": "Dugtrio",
+   "id": "dugtrio",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dugtrio.png",
+   "types": [
+    "Ground"
+   ]
+  },
+  {
    "name": "Thundurus",
    "id": "thundurus",
    "price": 65,
@@ -3687,6 +3697,16 @@
    ]
   },
   {
+   "name": "Diglett",
+   "id": "diglett",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/diglett.png",
+   "types": [
+    "Ground"
+   ]
+  },
+  {
    "name": "Oricorio-Pom-Pom",
    "id": "oricoriopompom",
    "price": 15,
@@ -4265,6 +4285,16 @@
    ]
   },
   {
+   "name": "Trapinch",
+   "id": "trapinch",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/trapinch.png",
+   "types": [
+    "Ground"
+   ]
+  },
+  {
    "name": "Ninjask",
    "id": "ninjask",
    "price": 10,
@@ -4304,16 +4334,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/boltund.png",
    "types": [
     "Electric"
-   ]
-  },
-  {
-   "name": "Dugtrio",
-   "id": "dugtrio",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dugtrio.png",
-   "types": [
-    "Ground"
    ]
   },
   {
@@ -8244,16 +8264,6 @@
    ]
   },
   {
-   "name": "Diglett",
-   "id": "diglett",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/diglett.png",
-   "types": [
-    "Ground"
-   ]
-  },
-  {
    "name": "Wiglett",
    "id": "wiglett",
    "price": 1,
@@ -11747,16 +11757,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/roggenrola.png",
    "types": [
     "Rock"
-   ]
-  },
-  {
-   "name": "Trapinch",
-   "id": "trapinch",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/trapinch.png",
-   "types": [
-    "Ground"
    ]
   },
   {

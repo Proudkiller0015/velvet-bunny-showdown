@@ -1796,8 +1796,8 @@ exports.Formats = [
 		// picks are done, copy data/velvet into a new folder and freeze it the same way.
 		mod: 'gen9',
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Z-Move Clause', ...RP_RULES, ...RP_GEMS],
-		// Shadow Tag is legal from Season 2 (the owner, 27 Dec 2026); the pool bans Wobbuffet and prices the rest.
-		banlist: ['Arena Trap', 'Moody', 'Power Construct', "King's Rock", 'Quick Claw', 'Razor Fang', 'Warped Hourglass', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail'],
+		// Shadow Tag and Arena Trap are legal from Season 2 (the owner, 27 Dec 2026); the pool bans Wobbuffet and prices the rest.
+		banlist: ['Moody', 'Power Construct', "King's Rock", 'Quick Claw', 'Razor Fang', 'Warped Hourglass', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail'],
 		checkCanLearn: levelFreeMoves,
 		onValidateSet(set) {
 			const pool = draftPool();

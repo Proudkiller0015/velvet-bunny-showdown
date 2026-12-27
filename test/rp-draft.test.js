@@ -37,6 +37,7 @@ ok(/Warped Hourglass/.test(String(check({ species: 'Dusknoir', item: 'Warped Hou
 ok(!check({ species: 'Dusknoir', item: 'Leftovers', ability: 'Pressure', moves: ['Trick Room', 'Twilight Exit'] }), 'Trick Room and Twilight Exit stay legal');
 ok(!check({ species: 'Landorus-Therian', item: 'Leftovers', ability: 'Intimidate', moves: ['Earthquake'] }), 'Landorus-Therian is fine');
 ok(!check({ species: 'Gothitelle', item: 'Leftovers', ability: 'Shadow Tag', moves: ['Psychic'] }), 'Shadow Tag is legal');
+for (const name of ['Dugtrio', 'Diglett', 'Trapinch']) ok(!check({ species: name, item: 'Leftovers', ability: 'Arena Trap', moves: ['Earthquake'] }), `Arena Trap ${name} is legal`);
 ok(!check({ species: 'Chandelure', item: 'Chandelurite', ability: 'Shadow Tag', moves: ['Shadow Ball'] }), 'Mega Chandelure is legal');
 ok(format.mod === 'gen9rp', 'plays on live RP data, not the Season 1 freeze');
 ok(!check({ species: 'Leavanny', item: 'Leftovers', ability: 'Swarm', moves: ['Fiery Sting'] }), 'a move added after the freeze is legal');

@@ -87,6 +87,7 @@ window.VelvetDraft = {
 				"greninja",
 				"tornadustherian",
 				"froslassmega",
+				"dugtrio",
 				"thundurus",
 				"ironmoth",
 				"gengar",
@@ -405,6 +406,7 @@ window.VelvetDraft = {
 				"xatu",
 				"drapion",
 				"typhlosionhisui",
+				"diglett",
 				"oricoriopompom",
 				"oricoriosensu",
 				"meloetta",
@@ -458,7 +460,8 @@ window.VelvetDraft = {
 				"cursola",
 				"glastrier",
 				"slowbrogalar",
-				"litwick"
+				"litwick",
+				"trapinch"
 			]
 		},
 		{
@@ -469,7 +472,6 @@ window.VelvetDraft = {
 				"accelgor",
 				"kilowattrel",
 				"boltund",
-				"dugtrio",
 				"wugtrio",
 				"minior",
 				"salazzle",
@@ -862,7 +864,6 @@ window.VelvetDraft = {
 				"basculinwhitestriped",
 				"elekid",
 				"yanma",
-				"diglett",
 				"wiglett",
 				"abra",
 				"ponyta",
@@ -1199,7 +1200,6 @@ window.VelvetDraft = {
 				"wooperpaldea",
 				"pineco",
 				"roggenrola",
-				"trapinch",
 				"ferroseed",
 				"gossifleur",
 				"gimmighoul",
