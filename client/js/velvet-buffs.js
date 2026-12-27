@@ -3376,6 +3376,9 @@ window.VelvetBuffs = {
 			"moves": [
 				"recover",
 				"highhorsepower",
+				"closecombat",
+				"wildcharge",
+				"psychicfangs",
 				"rockclimb",
 				"fierysting"
 			],
