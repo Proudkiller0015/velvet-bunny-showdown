@@ -23,6 +23,8 @@ exports.moves = (data) => {
 			condition: {
 				...pursuit.condition,
 				onFoeBeforeSwitchOut(pokemon) {
+					// Shed Shell slips past it (the owner, 27 Dec 2026): Pursuit hits whoever comes in instead.
+					if (pokemon.hasItem('shedshell')) return;
 					const source = this.effectState.source;
 					const willChase = source && source.hp && source.isAdjacent(pokemon) && !(source.volatiles['encore'] && source.volatiles['encore'].move !== 'pursuit') && this.queue.willMove(source);
 					if (willChase) this.add('-activate', pokemon, 'move: Pursuit');

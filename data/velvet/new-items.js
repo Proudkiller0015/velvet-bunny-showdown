@@ -37,6 +37,23 @@ exports.items = (data) => {
 		desc: "If the holder has Beast Boost, this item is used up when it enters the battle, and Beast Boost raises its highest stat by 1 stage right away. Can't be removed from an Ultra Beast. No effect on anything else.",
 		shortDesc: "Beast Boost: used on entry, raises the holder's highest stat by 1 at once.",
 	};
+	/*
+	 * Shed Shell (the owner, 27 Dec 2026): the answer to trappers that nothing but a trade takes away,
+	 * and its holder slips out of Pursuit (data/velvet/classic-mechanics.js and gourgeist.js).
+	 * Knock Off can't remove it but keeps its 1.5x: it asks this same question, naming itself.
+	 */
+	if (data.shedshell) {
+		data.shedshell = {
+			...data.shedshell,
+			onTakeItem(item, pokemon, source, move) {
+				if (move && move.id === 'knockoff') return;
+				const using = move || this.activeMove;
+				return !!using && ['trick', 'switcheroo'].includes(using.id);
+			},
+			shortDesc: "Holder can always switch out, and Pursuit can't catch it. Only Trick/Switcheroo remove it.",
+			desc: "Holder cannot be prevented from choosing to switch out by any effect, and Pursuit does not hit it as it leaves. This item cannot be removed from the holder except by Trick or Switcheroo; Knock Off still gets its extra power against it.",
+		};
+	}
 	// Chilling Orb (the owner): Flame Orb for frostbite. At the end of each turn it
 	// frostbites its holder (Ice types can't be) - Guts, Marvel Scale and Facade users.
 	data.chillingorb = {

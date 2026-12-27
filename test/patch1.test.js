@@ -355,6 +355,31 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 	check(e.species.id === 'entei' && e.hp === e.maxhp && !e.status && !e.boosts.spe, 'Volcanic Core: no entry hazard touches it');
 }
 
+// Shed Shell: only Trick and Switcheroo take it, Knock Off keeps its power, and Pursuit misses the holder.
+{
+	const against = (item, move, foe = 'Weavile') => {
+		const b = battle([{ species: 'Snorlax', ability: 'Thick Fat', item, moves: ['splash'] }, { species: 'Blissey', ability: 'Healer', moves: ['splash'] }], [{ species: foe, ability: 'Pressure', moves: [move] }]);
+		b.makeChoices('move 1', 'move 1');
+		return b.p1.pokemon.find(p => p.species.id === 'snorlax');
+	};
+	check(['knockoff', 'thief', 'covet', 'corrosivegas'].every(m => against('Shed Shell', m).item === 'shedshell') && against('Leftovers', 'knockoff').item === '', 'Shed Shell: Knock Off, Thief, Covet and Corrosive Gas leave it');
+	check(['trick', 'switcheroo'].every(m => against('Shed Shell', m).item === ''), 'Shed Shell: Trick and Switcheroo take it');
+	const most = item => { let hp = Infinity; for (let k = 0; k < 40; k++) { const p = against(item, 'knockoff'); hp = Math.min(hp, p.maxhp - p.hp); } return hp; };
+	const none = most(''), shell = most('Shed Shell'), iron = most('Iron Ball');
+	check(shell > none * 1.35 && Math.abs(shell - iron) <= 2, `Shed Shell: Knock Off keeps its 1.5x (${none} with no item, ${shell} with Shed Shell, ${iron} with Iron Ball)`);
+	const leave = (item, move) => {
+		const b = battle([{ species: 'Steelix', ability: 'Sturdy', item, moves: ['splash'] }, { species: 'Vaporeon', ability: 'Water Absorb', moves: ['splash'] }], [{ species: 'Tyranitar', ability: 'Unnerve', moves: [move] }]);
+		b.makeChoices('switch 2', 'move 1');
+		const out = b.p1.pokemon.find(p => p.species.id === 'steelix'), inn = b.p1.active[0];
+		return { out: out.hp === out.maxhp, inn: inn.species.id === 'vaporeon' && inn.hp < inn.maxhp };
+	};
+	for (const m of ['pursuit', 'phantompursuit']) {
+		const p = leave('Shed Shell', m), q = leave('Leftovers', m);
+		check(p.out && p.inn && !q.out && !q.inn, `Shed Shell: ${m} misses the holder leaving (it still catches one without it)`);
+	}
+	check(!/Pursuit/.test(require('pokemon-showdown').Dex.items.get('shedshell').desc), 'Shed Shell: the official one is unchanged');
+}
+
 // Fiery Sting: 75 power Fire, 30% to burn, 1.5x on whoever has just switched in; and Beedrill's Ice Spinner.
 {
 	const m = Dex.moves.get('fierysting');

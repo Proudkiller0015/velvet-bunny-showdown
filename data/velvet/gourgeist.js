@@ -122,6 +122,7 @@ exports.moves = (data) => {
 		condition: {
 			duration: 1,
 			onFoeBeforeSwitchOut(pokemon) {
+				if (pokemon.hasItem('shedshell')) return; // as it slips past Pursuit
 				const source = this.effectState.source;
 				if (!source.isAdjacent(pokemon) || !source.hp ||
 					(source.volatiles['encore'] && source.volatiles['encore'].move !== 'phantompursuit') ||
