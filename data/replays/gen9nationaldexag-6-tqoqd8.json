@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-6-tqoqd8",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798373025\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1336\n|player|p2|Quinjets|266|1459\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Tyranitar, M|\n|poke|p1|Toxapex, M|\n|poke|p1|Raging Bolt|\n|poke|p1|Dragapult, F|\n|poke|p1|Corviknight, F|\n|poke|p1|Excadrill, M|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798373031\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Raging Bolt|Raging Bolt|100/100\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|turn|1\n|\n|t:|1798373051\n|-end|p1a: Raging Bolt|Protosynthesis|[silent]\n|switch|p1a: Tyranitar|Tyranitar, M|100/100\n|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar\n|move|p2a: Bike|Draco Meteor|p1a: Tyranitar\n|-damage|p1a: Tyranitar|62/100\n|-unboost|p2a: Bike|spa|2\n|\n|-weather|Sandstorm|[upkeep]\n|-damage|p2a: Bike|94/100|[from] Sandstorm\n|upkeep\n|turn|2\n|\n|t:|1798373064\n|switch|p2a: Gargoyle|Gliscor, M|100/100\n|detailschange|p1a: Tyranitar|Tyranitar-Mega, M\n|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite\n|move|p1a: Tyranitar|Stealth Rock|p2a: Gargoyle\n|-sidestart|p2: Quinjets|move: Stealth Rock\n|\n|-weather|Sandstorm|[upkeep]\n|-status|p2a: Gargoyle|tox|[from] item: Toxic Orb\n|upkeep\n|turn|3\n|\n|t:|1798373076\n|move|p2a: Gargoyle|Protect|p2a: Gargoyle\n|-singleturn|p2a: Gargoyle|Protect\n|move|p1a: Tyranitar|Ice Beam|p2a: Gargoyle\n|-activate|p2a: Gargoyle|move: Protect\n|\n|-weather|Sandstorm|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1798373083\n|switch|p2a: Patrick|Slowking, F|100/100\n|move|p1a: Tyranitar|Ice Beam|p2a: Patrick\n|-resisted|p2a: Patrick\n|-damage|p2a: Patrick|95/100\n|-status|p2a: Patrick|frz\n|\n|-weather|Sandstorm|[upkeep]\n|-damage|p2a: Patrick|89/100 frz|[from] Sandstorm\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798373093
+}
