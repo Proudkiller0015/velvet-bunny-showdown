@@ -271,6 +271,10 @@ const SPECIES_STATS = {
 	// stats, before Generation 8 cut each 150 to 140. King's Shield is left as it is now.
 	aegislash: { def: 150, spd: 150 },
 	aegislashblade: { atk: 150, spa: 150 },
+	// The rivals (27 Dec 2026, the owner's call). Zangoose: Speed 90 to 120.
+	// Seviper: Speed 65 to 95. Both: HP 73 to 88.
+	zangoose: { hp: 88, spe: 120 },
+	seviper: { hp: 88, spe: 95 },
 };
 
 /*

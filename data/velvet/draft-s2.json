@@ -2893,6 +2893,16 @@
    ]
   },
   {
+   "name": "Zangoose",
+   "id": "zangoose",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zangoose.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Absol-Mega",
    "id": "absolmega",
    "price": 22,
@@ -3008,6 +3018,16 @@
    ]
   },
   {
+   "name": "Seviper",
+   "id": "seviper",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/seviper.png",
+   "types": [
+    "Poison"
+   ]
+  },
+  {
    "name": "Tinkaton",
    "id": "tinkaton",
    "price": 22,
@@ -3027,16 +3047,6 @@
    "types": [
     "Dark",
     "Flying"
-   ]
-  },
-  {
-   "name": "Zangoose",
-   "id": "zangoose",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zangoose.png",
-   "types": [
-    "Normal"
    ]
   },
   {
@@ -3284,16 +3294,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sirfetchd.png",
    "types": [
     "Fighting"
-   ]
-  },
-  {
-   "name": "Seviper",
-   "id": "seviper",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/seviper.png",
-   "types": [
-    "Poison"
    ]
   },
   {
