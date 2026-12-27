@@ -748,36 +748,6 @@
    ]
   },
   {
-   "name": "Pansear",
-   "id": "pansear",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/pansear.png",
-   "types": [
-    "Fire"
-   ]
-  },
-  {
-   "name": "Panpour",
-   "id": "panpour",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/panpour.png",
-   "types": [
-    "Water"
-   ]
-  },
-  {
-   "name": "Pansage",
-   "id": "pansage",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/pansage.png",
-   "types": [
-    "Grass"
-   ]
-  },
-  {
    "name": "Tyranitar",
    "id": "tyranitar",
    "price": 65,
@@ -821,17 +791,6 @@
    ]
   },
   {
-   "name": "Sableye",
-   "id": "sableye",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sableye.png",
-   "types": [
-    "Dark",
-    "Ghost"
-   ]
-  },
-  {
    "name": "Hippowdon",
    "id": "hippowdon",
    "price": 65,
@@ -839,16 +798,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/hippowdon.png",
    "types": [
     "Ground"
-   ]
-  },
-  {
-   "name": "Conkeldurr",
-   "id": "conkeldurr",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/conkeldurr.png",
-   "types": [
-    "Fighting"
    ]
   },
   {
@@ -870,16 +819,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/snorlax.png",
    "types": [
     "Normal"
-   ]
-  },
-  {
-   "name": "Gigalith",
-   "id": "gigalith",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gigalith.png",
-   "types": [
-    "Rock"
    ]
   },
   {
@@ -1205,6 +1144,17 @@
    ]
   },
   {
+   "name": "Sableye",
+   "id": "sableye",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sableye.png",
+   "types": [
+    "Dark",
+    "Ghost"
+   ]
+  },
+  {
    "name": "Enamorus-Therian",
    "id": "enamorustherian",
    "price": 50,
@@ -1213,6 +1163,16 @@
    "types": [
     "Fairy",
     "Flying"
+   ]
+  },
+  {
+   "name": "Conkeldurr",
+   "id": "conkeldurr",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/conkeldurr.png",
+   "types": [
+    "Fighting"
    ]
   },
   {
@@ -1800,6 +1760,16 @@
    ]
   },
   {
+   "name": "Gigalith",
+   "id": "gigalith",
+   "price": 40,
+   "tier": "B",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gigalith.png",
+   "types": [
+    "Rock"
+   ]
+  },
+  {
    "name": "Barraskewda",
    "id": "barraskewda",
    "price": 30,
@@ -2271,6 +2241,36 @@
    "types": [
     "Psychic",
     "Steel"
+   ]
+  },
+  {
+   "name": "Pansear",
+   "id": "pansear",
+   "price": 30,
+   "tier": "C+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/pansear.png",
+   "types": [
+    "Fire"
+   ]
+  },
+  {
+   "name": "Panpour",
+   "id": "panpour",
+   "price": 30,
+   "tier": "C+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/panpour.png",
+   "types": [
+    "Water"
+   ]
+  },
+  {
+   "name": "Pansage",
+   "id": "pansage",
+   "price": 30,
+   "tier": "C+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/pansage.png",
+   "types": [
+    "Grass"
    ]
   },
   {

@@ -101,19 +101,13 @@ window.VelvetDraft = {
 				"scizor",
 				"pelipper",
 				"banette",
-				"pansear",
-				"panpour",
-				"pansage",
 				"tyranitar",
 				"grimmsnarl",
 				"blissey",
 				"mawilemega",
-				"sableye",
 				"hippowdon",
-				"conkeldurr",
 				"tinglu",
 				"snorlax",
-				"gigalith",
 				"torkoal"
 			]
 		},
@@ -150,7 +144,9 @@ window.VelvetDraft = {
 				"crawdaunt",
 				"aggronmega",
 				"tangrowth",
+				"sableye",
 				"enamorustherian",
+				"conkeldurr",
 				"guzzlord",
 				"garganacl",
 				"toxapex",
@@ -210,7 +206,8 @@ window.VelvetDraft = {
 				"ampharosmega",
 				"dhelmise",
 				"mudsdale",
-				"slowking"
+				"slowking",
+				"gigalith"
 			]
 		},
 		{
@@ -261,6 +258,9 @@ window.VelvetDraft = {
 				"sinistcha",
 				"skeledirge",
 				"chimechomega",
+				"pansear",
+				"panpour",
+				"pansage",
 				"scolipedemega",
 				"celesteela",
 				"weezinggalar",
