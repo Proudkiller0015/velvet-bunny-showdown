@@ -362,8 +362,8 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 		b.makeChoices('move 1', 'move 1');
 		return b.p1.pokemon.find(p => p.species.id === 'snorlax');
 	};
-	check(['knockoff', 'thief', 'covet', 'corrosivegas'].every(m => against('Shed Shell', m).item === 'shedshell') && against('Leftovers', 'knockoff').item === '', 'Shed Shell: Knock Off, Thief, Covet and Corrosive Gas leave it');
-	check(['trick', 'switcheroo'].every(m => against('Shed Shell', m).item === ''), 'Shed Shell: Trick and Switcheroo take it');
+	check(['knockoff', 'thief', 'covet'].every(m => against('Shed Shell', m).item === 'shedshell') && against('Leftovers', 'knockoff').item === '', 'Shed Shell: Knock Off, Thief and Covet leave it');
+	check(['trick', 'switcheroo', 'corrosivegas'].every(m => against('Shed Shell', m).item === ''), 'Shed Shell: Trick, Switcheroo and Corrosive Gas take it');
 	const most = item => { let hp = Infinity; for (let k = 0; k < 40; k++) { const p = against(item, 'knockoff'); hp = Math.min(hp, p.maxhp - p.hp); } return hp; };
 	const none = most(''), shell = most('Shed Shell'), iron = most('Iron Ball');
 	check(shell > none * 1.35 && Math.abs(shell - iron) <= 2, `Shed Shell: Knock Off keeps its 1.5x (${none} with no item, ${shell} with Shed Shell, ${iron} with Iron Ball)`);
@@ -377,6 +377,16 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 		const p = leave('Shed Shell', m), q = leave('Leftovers', m);
 		check(p.out && p.inn && !q.out && !q.inn, `Shed Shell: ${m} misses the holder leaving (it still catches one without it)`);
 	}
+	const thrown = foe => {
+		const b = battle([{ species: 'Snorlax', ability: 'Thick Fat', item: 'Shed Shell', moves: ['fling'] }, { species: 'Blissey', ability: 'Healer', moves: ['splash'] }], [{ species: foe, ability: 'Pressure', moves: ['splash'] }, { species: 'Blissey', ability: 'Healer', moves: ['splash'] }]);
+		b.makeChoices('move 1', 'move 1');
+		const t = b.p2.active[0], stuck = !!t.trapped, hurt = t.hp < t.maxhp, gone = b.p1.active[0].item === '';
+		b.makeChoices('switch 2', 'move 1');
+		return { stuck, hurt, gone, free: !b.p2.active[0].trapped };
+	};
+	const fl = thrown('Steelix'), gh = thrown('Dusknoir');
+	check(fl.stuck && fl.hurt && fl.gone && fl.free, 'Shed Shell: Fling throws it and traps the target, until the thrower leaves');
+	check(!gh.stuck && gh.gone, 'Shed Shell: a Ghost type is not trapped by it');
 	check(!/Pursuit/.test(require('pokemon-showdown').Dex.items.get('shedshell').desc), 'Shed Shell: the official one is unchanged');
 }
 

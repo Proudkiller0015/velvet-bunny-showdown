@@ -38,7 +38,7 @@ exports.items = (data) => {
 		shortDesc: "Beast Boost: used on entry, raises the holder's highest stat by 1 at once.",
 	};
 	/*
-	 * Shed Shell (the owner, 27 Dec 2026): the answer to trappers that nothing but a trade takes away,
+	 * Shed Shell (the owner, 27 Dec 2026): the answer to trappers that only a trade or Corrosive Gas takes away,
 	 * and its holder slips out of Pursuit (data/velvet/classic-mechanics.js and gourgeist.js).
 	 * Knock Off can't remove it but keeps its 1.5x: it asks this same question, naming itself.
 	 */
@@ -46,12 +46,19 @@ exports.items = (data) => {
 		data.shedshell = {
 			...data.shedshell,
 			onTakeItem(item, pokemon, source, move) {
-				if (move && move.id === 'knockoff') return;
+				if (move && ['knockoff', 'fling'].includes(move.id)) return;
 				const using = move || this.activeMove;
-				return !!using && ['trick', 'switcheroo'].includes(using.id);
+				return !!using && ['trick', 'switcheroo', 'corrosivegas'].includes(using.id);
 			},
-			shortDesc: "Holder can always switch out, and Pursuit can't catch it. Only Trick/Switcheroo remove it.",
-			desc: "Holder cannot be prevented from choosing to switch out by any effect, and Pursuit does not hit it as it leaves. This item cannot be removed from the holder except by Trick or Switcheroo; Knock Off still gets its extra power against it.",
+			// Thrown, it closes on the target instead (the owner): trapped while the thrower stays in.
+			fling: {
+				...data.shedshell.fling,
+				effect(target, source, move) {
+					if (source && source.isActive) target.addVolatile('trapped', source, move, 'trapper');
+				},
+			},
+			shortDesc: "Holder can always switch out, and Pursuit can't catch it. Only Trick/Switcheroo/Corrosive Gas remove it.",
+			desc: "Holder cannot be prevented from choosing to switch out by any effect, and Pursuit does not hit it as it leaves. This item cannot be removed from the holder except by Trick, Switcheroo or Corrosive Gas; Knock Off still gets its extra power against it. If thrown with Fling, the target can't switch out while the user stays in.",
 		};
 	}
 	// Chilling Orb (the owner): Flame Orb for frostbite. At the end of each turn it
