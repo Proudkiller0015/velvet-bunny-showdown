@@ -30,7 +30,7 @@ for (const name of ['Slaking', 'Glaceon', 'Leafeon', 'Tapu Koko', 'Tapu Lele', '
 	const s = Dex.forFormat(format).species.get(name);
 	ok(/banned in the draft/.test(String(check({ species: name, item: 'Leftovers', ability: s.abilities[0], moves: ['Protect'] }))), `${name} banned`);
 }
-for (const name of ['Dragonite-Mega', 'Golisopod-Mega', 'Kangaskhan-Mega', 'Heatran-Mega', 'Raichu-Mega-Y']) {
+for (const name of ['Dragonite-Mega', 'Golisopod-Mega', 'Kangaskhan-Mega', 'Heatran-Mega', 'Raichu-Mega-Y', 'Zeraora-Mega']) {
 	const mega = Dex.forFormat(format).species.get(name), base = Dex.forFormat(format).species.get(mega.baseSpecies);
 	ok(/banned in the draft/.test(String(check({ species: base.name, item: mega.requiredItem, ability: base.abilities[0], moves: ['Protect'] }))), `${name} banned`);
 }

@@ -1,6 +1,16 @@
 {
  "pokemon": [
   {
+   "name": "Zeraora",
+   "id": "zeraora",
+   "price": 120,
+   "tier": "S+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zeraora.png",
+   "types": [
+    "Electric"
+   ]
+  },
+  {
    "name": "Dragapult",
    "id": "dragapult",
    "price": 120,
@@ -82,26 +92,6 @@
    "price": 100,
    "tier": "S",
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/regieleki.png",
-   "types": [
-    "Electric"
-   ]
-  },
-  {
-   "name": "Zeraora-Mega",
-   "id": "zeraoramega",
-   "price": 100,
-   "tier": "S",
-   "sprite": "https://velvet-bunny-showdown.onrender.com/sprites/zeraora-mega.png",
-   "types": [
-    "Electric"
-   ]
-  },
-  {
-   "name": "Zeraora",
-   "id": "zeraora",
-   "price": 100,
-   "tier": "S",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zeraora.png",
    "types": [
     "Electric"
    ]
@@ -11832,6 +11822,11 @@
   }
  ],
  "bans": [
+  {
+   "name": "Zeraora-Mega",
+   "id": "zeraoramega",
+   "why": "Banned by the league"
+  },
   {
    "name": "Lucario-Mega-Z",
    "id": "lucariomegaz",

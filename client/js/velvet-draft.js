@@ -13,6 +13,7 @@ window.VelvetDraft = {
 			"tier": "S+",
 			"price": 120,
 			"ids": [
+				"zeraora",
 				"dragapult",
 				"ironvaliant",
 				"latiosmega",
@@ -27,8 +28,6 @@ window.VelvetDraft = {
 			"price": 100,
 			"ids": [
 				"regieleki",
-				"zeraoramega",
-				"zeraora",
 				"greninjamega",
 				"delphoxmega",
 				"cinderace",
