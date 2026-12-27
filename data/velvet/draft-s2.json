@@ -1358,6 +1358,16 @@
    ]
   },
   {
+   "name": "Beheeyem",
+   "id": "beheeyem",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/beheeyem.png",
+   "types": [
+    "Psychic"
+   ]
+  },
+  {
    "name": "Garganacl",
    "id": "garganacl",
    "price": 50,
@@ -5377,16 +5387,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/grapploct.png",
    "types": [
     "Fighting"
-   ]
-  },
-  {
-   "name": "Beheeyem",
-   "id": "beheeyem",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/beheeyem.png",
-   "types": [
-    "Psychic"
    ]
   },
   {

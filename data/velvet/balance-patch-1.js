@@ -1878,6 +1878,7 @@ const UNAWARE = ['snorlax', 'florges', 'goodra', 'goodrahisui', 'registeel', 'br
 const ABILITY_GRANTS = {
 	orbeetle: 'Twisted Dimensions',
 	farigiraf: 'Twisted Dimensions', // and Girafarig (the owner, 27 Dec 2026)
+	beheeyem: 'Twisted Dimensions', // and Elgyem (the owner, 27 Dec 2026)
 	darmanitan: 'Zen Sanctum',
 	plusle: 'Motor Drive',
 	minun: 'Motor Drive',
