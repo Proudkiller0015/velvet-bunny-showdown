@@ -2883,16 +2883,6 @@
    ]
   },
   {
-   "name": "Inteleon",
-   "id": "inteleon",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/inteleon.png",
-   "types": [
-    "Water"
-   ]
-  },
-  {
    "name": "Zangoose",
    "id": "zangoose",
    "price": 22,
@@ -2900,6 +2890,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zangoose.png",
    "types": [
     "Normal"
+   ]
+  },
+  {
+   "name": "Inteleon",
+   "id": "inteleon",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/inteleon.png",
+   "types": [
+    "Water"
    ]
   },
   {
@@ -2997,6 +2997,16 @@
    ]
   },
   {
+   "name": "Seviper",
+   "id": "seviper",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/seviper.png",
+   "types": [
+    "Poison"
+   ]
+  },
+  {
    "name": "Uxie",
    "id": "uxie",
    "price": 22,
@@ -3015,16 +3025,6 @@
    "types": [
     "Psychic",
     "Flying"
-   ]
-  },
-  {
-   "name": "Seviper",
-   "id": "seviper",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/seviper.png",
-   "types": [
-    "Poison"
    ]
   },
   {

@@ -339,7 +339,7 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 	check(c > a * 1.4 && c < a * 1.6 && sev('Shed Skin', 'crunch') === sev('Deadly Venom', 'crunch'), `Deadly Venom: 1.5x on Poison moves only (${a} -> ${c})`);
 	const sa = sev('Shed Skin', 'sludgewave'), sc = sev('Deadly Venom', 'sludgewave');
 	check(sc > sa * 1.4 && sc < sa * 1.6, `Deadly Venom: special Poison moves too (${sa} -> ${sc})`);
-	check(JSON.stringify([Dex.species.get('zangoose'), Dex.species.get('seviper')].map(s => Object.values(s.baseStats))) === '[[88,115,60,60,60,120],[88,100,60,100,60,95]]', 'Zangoose 88/115/60/60/60/120, Seviper 88/100/60/100/60/95');
+	check(JSON.stringify([Dex.species.get('zangoose'), Dex.species.get('seviper')].map(s => Object.values(s.baseStats))) === '[[88,115,60,60,60,123],[88,100,60,100,60,98]]', 'Zangoose 88/115/60/60/60/123, Seviper 88/100/60/100/60/98');
 	const drop = (species, ability) => battle([{ species: 'Seviper', ability: 'Deadly Venom', moves: ['splash'] }], [{ species, ability, moves: ['splash'] }]).p2.active[0].boosts;
 	check(drop('Snorlax', 'Pressure').atk === -1, 'Deadly Venom: lowers Attack on entry');
 	check(drop('Lucario', 'Inner Focus').atk === 0, 'Deadly Venom: Inner Focus blocks it, as it blocks Intimidate');
