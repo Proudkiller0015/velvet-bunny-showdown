@@ -2872,6 +2872,16 @@
    ]
   },
   {
+   "name": "Zangoose",
+   "id": "zangoose",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zangoose.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Noivern",
    "id": "noivern",
    "price": 22,
@@ -2880,16 +2890,6 @@
    "types": [
     "Flying",
     "Dragon"
-   ]
-  },
-  {
-   "name": "Zangoose",
-   "id": "zangoose",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/zangoose.png",
-   "types": [
-    "Normal"
    ]
   },
   {
@@ -3497,6 +3497,16 @@
    "price": 22,
    "tier": "C",
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/reuniclus.png",
+   "types": [
+    "Psychic"
+   ]
+  },
+  {
+   "name": "Elgyem",
+   "id": "elgyem",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/elgyem.png",
    "types": [
     "Psychic"
    ]
@@ -11056,16 +11066,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/turtwig.png",
    "types": [
     "Grass"
-   ]
-  },
-  {
-   "name": "Elgyem",
-   "id": "elgyem",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/elgyem.png",
-   "types": [
-    "Psychic"
    ]
   },
   {
