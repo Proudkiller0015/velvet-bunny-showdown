@@ -4,7 +4,7 @@
  * [Gen 9] RP Draft: the Season 2 pool only, singles, no Baton Pass.
  */
 
-const { Dex, TeamValidator } = require('pokemon-showdown');
+const { Dex, TeamValidator, Battle, Teams } = require('pokemon-showdown');
 
 let pass = 0, fail = 0;
 const ok = (cond, what) => { if (cond) pass++; else { fail++; console.log('FAIL', what); } };
@@ -45,5 +45,20 @@ ok(/Baton Pass/.test(String(check({ species: 'Scolipede', item: 'Focus Sash', ab
 ok(!check({ species: 'Scolipede', item: 'Focus Sash', ability: 'Speed Boost', moves: ['Megahorn', 'Swords Dance'] }), 'Scolipede is fine without it');
 ok(!check({ species: 'Pansage', item: 'Eviolite', ability: 'Gluttony', moves: ['Seed Bomb'] }), 'Pansage legal');
 
+// Battle Bond comes with Greninja and is gen 9's: +1 Attack, Sp. Atk and Speed once, no Ash-Greninja (the owner, 27 Dec 2026).
+{
+	const bond = { species: 'Greninja-Bond', item: 'Life Orb', ability: 'Battle Bond', moves: ['Dark Pulse'], evs: { spa: 252, spe: 252 }, level: 100 };
+	ok(!check(bond), 'Battle Bond Greninja is legal');
+	const ash = { ...bond, name: '', species: 'Greninja-Ash' };
+	new TeamValidator(format).validateSet(ash, {});
+	ok(ash.species !== 'Greninja-Ash', 'nobody starts as Ash-Greninja');
+	const karp = { species: 'Magikarp', item: '', ability: 'Swift Swim', moves: ['Splash'], level: 5 };
+	const battle = new Battle({ formatid: 'gen9rpdraft', seed: [1, 2, 3, 4], p1: { name: 'A', team: Teams.pack([bond]) }, p2: { name: 'B', team: Teams.pack([karp, { ...karp, species: 'Blissey', ability: 'Natural Cure', level: 100 }]) } });
+	battle.makeChoices('team 1', 'team 12');
+	battle.makeChoices('move 1', 'move 1');
+	const g = battle.p1.active[0];
+	ok(g.boosts.atk === 1 && g.boosts.spa === 1 && g.boosts.spe === 1, 'a KO gives +1 Attack, Sp. Atk and Speed');
+	ok(g.species.id === 'greninjabond', 'and it stays Greninja');
+}
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -1769,6 +1769,7 @@
 		if (!row) return out;
 		var more = (row.cosmeticFormes || []).slice();
 		if (DRAFT_ONE_PICK.indexOf(id) >= 0) more = more.concat(row.otherFormes || []);
+		if (id === 'greninja') more.push('Greninja-Bond'); // Battle Bond comes with it
 		for (var i = 0; i < more.length; i++) {
 			var fid = window.toID(more[i]);
 			if (dex[fid] && !dex[fid].battleOnly && out.indexOf(fid) < 0) out.push(fid);

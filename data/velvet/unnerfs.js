@@ -116,6 +116,13 @@ function unnerfBattleBond(ability) {
 		if (source.bondTriggered) return;
 		if (effect?.effectType !== 'Move') return;
 		if (source.species.id === 'greninjabond' && source.hp && !source.transformed && source.side.foePokemonLeft()) {
+			// The draft plays gen 9's Battle Bond: +1 Attack, Sp. Atk and Speed once, no Ash-Greninja (the owner, 27 Dec 2026).
+			if (this.format.id === 'gen9rpdraft') {
+				this.boost({ atk: 1, spa: 1, spe: 1 }, source, source, this.effect);
+				this.add('-activate', source, 'ability: Battle Bond');
+				source.bondTriggered = true;
+				return;
+			}
 			this.add('-activate', source, 'ability: Battle Bond');
 			source.formeChange('Greninja-Ash', this.effect, true);
 			source.formeRegression = true;
