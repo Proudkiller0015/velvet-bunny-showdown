@@ -3419,6 +3419,17 @@
    ]
   },
   {
+   "name": "Dottler",
+   "id": "dottler",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dottler.png",
+   "types": [
+    "Bug",
+    "Psychic"
+   ]
+  },
+  {
    "name": "Avalugg",
    "id": "avalugg",
    "price": 22,
@@ -8115,17 +8126,6 @@
    "tier": "NFE",
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/duosion.png",
    "types": [
-    "Psychic"
-   ]
-  },
-  {
-   "name": "Dottler",
-   "id": "dottler",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dottler.png",
-   "types": [
-    "Bug",
     "Psychic"
    ]
   },
