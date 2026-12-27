@@ -1726,7 +1726,7 @@ function dexterous(entry) {
 	const condition = { ...entry.condition };
 	const own = condition.onSwitchIn;
 	condition.onSwitchIn = function (pokemon) {
-		if (pokemon.hasAbility('dexterity')) return;
+		if (pokemon.hasAbility(['dexterity', 'volcaniccore'])) return;
 		return own.apply(this, arguments);
 	};
 	return { ...entry, condition };

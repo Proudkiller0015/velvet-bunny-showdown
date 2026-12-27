@@ -969,6 +969,27 @@ function psychicHitsDark(move) {
 
 exports.ABILITIES = {
 	/*
+	 * Volcanic Core - Entei's Awakened ability (the owner, 27 Dec 2026): no entry hazard touches it,
+	 * and its Fire moves hit 1.2x. Toxic Spikes and Sticky Web are skipped in data/velvet/touhou.js,
+	 * beside Dexterity.
+	 */
+	volcaniccore: {
+		name: "Volcanic Core",
+		num: -256,
+		gen: 9,
+		rating: 4,
+		onDamage(damage, target, source, effect) {
+			if (effect && ['stealthrock', 'spikes', 'gmaxsteelsurge'].includes(effect.id)) return false;
+		},
+		onBasePowerPriority: 19,
+		onBasePower(basePower, attacker, defender, move) {
+			if (move.type === 'Fire') return this.chainModify([4915, 4096]);
+		},
+		flags: {},
+		shortDesc: "Unaffected by entry hazards. Fire moves have 1.2x power.",
+		desc: "This Pokemon is unaffected by entry hazards: Stealth Rock, Spikes, G-Max Steelsurge, Toxic Spikes and Sticky Web. Its Fire-type moves have their power multiplied by 1.2.",
+	},
+	/*
 	 * Twisted Dimensions - Orbeetle's Awakened ability (the owner, 28 Oct 2026): on switching in it
 	 * sets Trick Room. It never turns an active Trick Room off.
 	 */
@@ -1879,6 +1900,7 @@ const ABILITY_GRANTS = {
 	orbeetle: 'Twisted Dimensions',
 	farigiraf: 'Twisted Dimensions', // and Girafarig (the owner, 27 Dec 2026)
 	beheeyem: 'Twisted Dimensions', // and Elgyem (the owner, 27 Dec 2026)
+	entei: 'Volcanic Core', // the owner, 27 Dec 2026
 	darmanitan: 'Zen Sanctum',
 	plusle: 'Motor Drive',
 	minun: 'Motor Drive',
