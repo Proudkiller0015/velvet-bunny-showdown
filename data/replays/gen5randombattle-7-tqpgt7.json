@@ -1,0 +1,12 @@
+{
+	"id": "gen5randombattle-7-tqpgt7",
+	"format": "[Gen 5] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1798393577\n|gametype|singles\n|badge|p1|gold|gen5randombattle|1-1\n|badge|p2|silver|gen5randombattle|2-2\n|player|p1|Bunny Normal|bunny.png|1239\n|player|p2|0p9o9i8|102|1145\n|gen|5\n|tier|[Gen 5] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798393577\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Gorebyss|Gorebyss, L82, M|100/100\n|switch|p2a: Genesect|Genesect, L72|100/100\n|-ability|p2a: Genesect|Download|boost\n|-boost|p2a: Genesect|spa|1\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798393586\n|move|p2a: Genesect|Thunderbolt|p1a: Gorebyss\n|-supereffective|p1a: Gorebyss\n|-damage|p1a: Gorebyss|8/100\n|move|p1a: Gorebyss|Hydro Pump|p2a: Genesect\n|-crit|p2a: Genesect\n|-damage|p2a: Genesect|0 fnt\n|faint|p2a: Genesect\n|\n|upkeep\n|\n|t:|1798393602\n|switch|p2a: Beedrill|Beedrill, L97, F|100/100\n|turn|2\n|\n|t:|1798393622\n|switch|p1a: Dusclops|Dusclops, L85, M|100/100\n|-ability|p1a: Dusclops|Pressure\n|move|p2a: Beedrill|Poison Jab|p1a: Dusclops\n|-resisted|p1a: Dusclops\n|-damage|p1a: Dusclops|89/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798393630\n|move|p2a: Beedrill|Toxic Spikes|p1a: Dusclops\n|-sidestart|p1: Bunny Normal|move: Toxic Spikes\n|move|p1a: Dusclops|Seismic Toss|p2a: Beedrill\n|-damage|p2a: Beedrill|70/100\n|\n|-heal|p2a: Beedrill|76/100|[from] item: Black Sludge\n|upkeep\n|turn|4\n|\n|t:|1798393636\n|move|p2a: Beedrill|U-turn|p1a: Dusclops\n|-resisted|p1a: Dusclops\n|-damage|p1a: Dusclops|79/100\n|\n|t:|1798393645\n|switch|p2a: Aggron|Aggron, L87, M|100/100|[from] U-turn\n|move|p1a: Dusclops|Seismic Toss|p2a: Aggron\n|-damage|p2a: Aggron|68/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798393649
+}
