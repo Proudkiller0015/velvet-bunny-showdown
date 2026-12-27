@@ -494,16 +494,6 @@
    ]
   },
   {
-   "name": "Hippowdon",
-   "id": "hippowdon",
-   "price": 80,
-   "tier": "A+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/hippowdon.png",
-   "types": [
-    "Ground"
-   ]
-  },
-  {
    "name": "Snorlax",
    "id": "snorlax",
    "price": 80,
@@ -914,6 +904,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/tangrowth.png",
    "types": [
     "Grass"
+   ]
+  },
+  {
+   "name": "Hippowdon",
+   "id": "hippowdon",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/hippowdon.png",
+   "types": [
+    "Ground"
    ]
   },
   {

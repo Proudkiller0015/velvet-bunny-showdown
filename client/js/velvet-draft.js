@@ -71,7 +71,6 @@ window.VelvetDraft = {
 				"sylveon",
 				"ursaluna",
 				"ironhands",
-				"hippowdon",
 				"snorlax"
 			]
 		},
@@ -117,6 +116,7 @@ window.VelvetDraft = {
 				"blissey",
 				"mawilemega",
 				"tangrowth",
+				"hippowdon",
 				"tinglu",
 				"guzzlord",
 				"slowkinggalar",
