@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-42-tpxwya",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆quinjets\n|t:|1797141828\n|gametype|singles\n|badge|p1|silver|gen9nationaldexag|2-2\n|badge|p2|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Stockfish|bunny.png|1342\n|player|p2|quinjets|169|1341\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Samurott-Hisui, M|\n|poke|p1|Clefable, M|\n|poke|p1|Ditto|\n|poke|p1|Comfey, M|\n|poke|p1|Corviknight, M|\n|poke|p1|Lokix, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797141856\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Lokix|Lokix, F|100/100\n|switch|p2a: Meowscarada|Meowscarada, F|100/100\n|turn|1\n|\n|t:|1797141862\n|-terastallize|p1a: Lokix|Bug\n|move|p1a: Lokix|First Impression|p2a: Meowscarada\n|-supereffective|p2a: Meowscarada\n|-damage|p2a: Meowscarada|0 fnt\n|faint|p2a: Meowscarada\n|\n|upkeep\n|\n|t:|1797142055\n|switch|p2a: Miraidon|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|2\n|\n|t:|1797142065\n|switch|p1a: Clefable|Clefable, M|100/100\n|-terastallize|p2a: Miraidon|Electric\n|move|p2a: Miraidon|Electro Drift|p1a: Clefable\n|-damage|p1a: Clefable|0 fnt\n|-damage|p2a: Miraidon|84/100|[from] item: Rocky Helmet|[of] p1a: Clefable\n|faint|p1a: Clefable\n|\n|upkeep\n|\n|t:|1797142066\n|switch|p1a: Ditto|Ditto|100/100\n|-transform|p1a: Ditto|p2a: Miraidon|[from] ability: Imposter\n|-activate|p1a: Ditto|ability: Hadron Engine\n|-start|p1a: Ditto|typechange|Electric/Dragon|[silent]\n|turn|3\n|\n|t:|1797142079\n|move|p2a: Miraidon|Draco Meteor|p1a: Ditto\n|-supereffective|p1a: Ditto\n|-damage|p1a: Ditto|0 fnt\n|-unboost|p2a: Miraidon|spa|2\n|faint|p1a: Ditto\n|\n|upkeep\n|\n|t:|1797142079\n|switch|p1a: Comfey|Comfey, M|100/100\n|turn|4\n|\n|t:|1797142095\n|move|p2a: Miraidon|Electro Drift|p1a: Comfey\n|-damage|p1a: Comfey|26/100\n|move|p1a: Comfey|Alluring Voice|p2a: Miraidon\n|-damage|p2a: Miraidon|43/100\n|-damage|p1a: Comfey|16/100|[from] item: Life Orb\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797142096
+}

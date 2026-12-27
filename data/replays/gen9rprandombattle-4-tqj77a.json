@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-4-tqj77a",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"free514"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆free514\n|t:|1798106769\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1239\n|player|p2|free514|266|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798106770\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Cryogonal|Cryogonal, L89|287/287\n|switch|p2a: Persian|Persian, L92, M|269/269\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|-message|free514 forfeited.\n|\n|win|Bunny Easy\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,130f235873cb53c587f836c48970f29d\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Easy\",\"avatar\":\"bunny.png\",\"rating\":1239,\"seed\":\"sodium,8efccdadb31abde8f2333c72a54fb2cf\"}\n>player p2 {\"name\":\"free514\",\"avatar\":\"266\",\"rating\":1000,\"seed\":\"sodium,6df96d3abc9d9603277b4c51289f59bc\"}\n>chat ☆Bunny Easy|Good luck! Playing on **easy**.\n>forcelose p2",
+	"uploadtime": 1798106812
+}

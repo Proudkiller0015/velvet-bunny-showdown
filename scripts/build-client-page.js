@@ -117,6 +117,8 @@ function build(upstream) {
 <script src="js/velvet-buffs.js"></script>
 <script src="js/velvet-draft.js"></script>
 <script src="js/velvet-data.js"></script>
+<script src="js/lib/omggif.js"></script>
+<script src="js/velvet-avatar-test.js"></script>
 <script src="js/velvet-matchmaking.js"></script>
 <script src="js/velvet-roster.js"></script>`);
 

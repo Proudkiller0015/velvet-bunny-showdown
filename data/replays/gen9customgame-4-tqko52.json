@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-4-tqko52",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1798190039\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1264\n|player|p2|wolfe27|1|1265\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Slowking-Galar|\n|poke|p1|Samurott-Hisui|\n|poke|p1|Dragonite|\n|poke|p1|Sinistcha-Masterpiece|\n|poke|p1|Corviknight|\n|poke|p1|Kingambit|\n|poke|p2|Gyarados|\n|poke|p2|Gouging Fire|\n|poke|p2|Blaziken|\n|poke|p2|Tyrantrum|\n|poke|p2|Ursaluna|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798190047\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dragonite|Dragonite|323/323\n|switch|p2a: Blaziken|Blaziken|360/360\n|-item|p2a: Blaziken|Air Balloon\n|turn|1\n|\n|t:|1798190053\n|move|p2a: Blaziken|Protect|p2a: Blaziken\n|-singleturn|p2a: Blaziken|Protect\n|move|p1a: Dragonite|Outrage|p2a: Blaziken\n|-activate|p2a: Blaziken|move: Protect\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|2\n|\n|t:|1798190061\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Dragonite|Outrage|p2a: Blaziken\n|-damage|p2a: Blaziken|116/360\n|-enditem|p2a: Blaziken|Air Balloon\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1798190076\n|move|p2a: Blaziken|Protect|p2a: Blaziken\n|-singleturn|p2a: Blaziken|Protect\n|move|p1a: Dragonite|Outrage|p2a: Blaziken|[from] lockedmove\n|-activate|p2a: Blaziken|move: Protect\n|-start|p1a: Dragonite|confusion|[fatigue]\n|\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|4\n|\n|t:|1798190085\n|move|p2a: Blaziken|Baton Pass|p2a: Blaziken\n|\n|t:|1798190097\n|switch|p2a: Charizard|Charizard|297/297|[from] Baton Pass\n|-activate|p1a: Dragonite|confusion\n|move|p1a: Dragonite|Outrage|p2a: Charizard\n|-damage|p2a: Charizard|41/297\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798190104
+}

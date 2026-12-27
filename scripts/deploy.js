@@ -185,7 +185,22 @@ A deploy would end them. Wait, or pass --force.`);
 	const mark = before.headers['last-modified'] || '';
 	console.log(`[deploy] currently serving a build from ${mark || 'an unknown time'}`);
 
-	const res = await get(readHook(), 'POST');
+	/*
+	 * Name the commit. A bare hook deploys the newest commit Render has heard of, and from 11 Dec to
+	 * 20 Dec 2026 that was stuck on 32a7b857 (every commit since carries [skip render]), so each deploy
+	 * rebuilt 11 Dec's code while reporting success. ?ref= makes it build what is on main right now.
+	 */
+	let hookUrl = readHook();
+	try {
+		const head = require('child_process').execFileSync('git', ['ls-remote', 'origin', 'refs/heads/main'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }).split(/\s/)[0];
+		if (/^[0-9a-f]{40}$/.test(head)) {
+			hookUrl += (hookUrl.includes('?') ? '&' : '?') + 'ref=' + head;
+			console.log(`[deploy] deploying main at ${head.slice(0, 9)}`);
+		}
+	} catch (e) {
+		console.log(`[deploy] could not read main's commit (${e.message.split('\n')[0]}); Render picks one itself`);
+	}
+	const res = await get(hookUrl, 'POST');
 	if (res.status >= 300) throw new Error(`Render refused the deploy hook: ${res.status} ${res.body.slice(0, 200)}`);
 	let id = '';
 	try { id = JSON.parse(res.body).deploy?.id || ''; } catch (e) { /* not JSON; the status is what matters */ }

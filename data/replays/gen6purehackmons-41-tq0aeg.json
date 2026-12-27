@@ -1,0 +1,12 @@
+{
+	"id": "gen6purehackmons-41-tq0aeg",
+	"format": "[Gen 6] Pure Hackmons",
+	"players": [
+		"Bunny Normal",
+		"varito010"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆varito010\n|t:|1797235586\n|gametype|singles\n|badge|p2|silver|gen6purehackmons|2-2\n|player|p1|Bunny Normal|bunny.png|1000\n|player|p2|varito010|101|1000\n|gen|6\n|tier|[Gen 6] Pure Hackmons\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Yveltal|item\n|poke|p1|Genesect-*|item\n|poke|p1|Giratina|item\n|poke|p1|Blissey|item\n|poke|p1|Meloetta|item\n|poke|p1|Slaking|item\n|poke|p2|Rotom-Mow|item\n|poke|p2|Arcanine, M|item\n|poke|p2|Registeel|item\n|poke|p2|Mandibuzz, F|item\n|poke|p2|Pangoro, M|item\n|poke|p2|Octillery, F|item\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797235591\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Slaking|Slaking|100/100\n|switch|p2a: Gitana|Mandibuzz, F|100/100\n|turn|1\n|\n|t:|1797235593\n|move|p1a: Slaking|Extreme Speed|p2a: Gitana\n|-damage|p2a: Gitana|0 fnt\n|faint|p2a: Gitana\n|-damage|p1a: Slaking|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1797235598\n|switch|p2a: Gallega|Octillery, F|100/100\n|turn|2\n|\n|t:|1797235603\n|move|p1a: Slaking|Extreme Speed|p2a: Gallega\n|-damage|p2a: Gallega|0 fnt\n|faint|p2a: Gallega\n|-damage|p1a: Slaking|81/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1797235612\n|switch|p2a: Abascal|Registeel|100/100\n|turn|3\n|\n|t:|1797235614\n|move|p2a: Abascal|King's Shield|p2a: Abascal\n|-singleturn|p2a: Abascal|Protect\n|move|p1a: Slaking|Hammer Arm|p2a: Abascal\n|-activate|p2a: Abascal|move: Protect\n|-unboost|p1a: Slaking|atk|2\n|\n|upkeep\n|turn|4\n|\n|t:|1797235624\n|move|p1a: Slaking|Extreme Speed|p2a: Abascal\n|-resisted|p2a: Abascal\n|-damage|p2a: Abascal|73/100\n|-damage|p1a: Slaking|71/100|[from] item: Life Orb\n|move|p2a: Abascal|Leech Seed|p1a: Slaking\n|-start|p1a: Slaking|move: Leech Seed\n|\n|-damage|p1a: Slaking|58/100|[from] Leech Seed|[of] p2a: Abascal\n|-heal|p2a: Abascal|91/100|[silent]\n|upkeep\n|turn|5\n|\n|t:|1797235631\n|move|p2a: Abascal|King's Shield|p2a: Abascal\n|-singleturn|p2a: Abascal|Protect\n|move|p1a: Slaking|Hammer Arm|p2a: Abascal\n|-activate|p2a: Abascal|move: Protect\n|-unboost|p1a: Slaking|atk|2\n|\n|-damage|p1a: Slaking|46/100|[from] Leech Seed|[of] p2a: Abascal\n|-heal|p2a: Abascal|100/100|[silent]\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797235640
+}

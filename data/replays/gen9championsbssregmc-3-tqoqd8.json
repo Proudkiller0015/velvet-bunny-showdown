@@ -1,0 +1,12 @@
+{
+	"id": "gen9championsbssregmc-3-tqoqd8",
+	"format": "[Gen 9 Champions] BSS Reg M-C",
+	"players": [
+		"Bunny Champion",
+		"Piscean Pianist"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Champion\n|j|☆Piscean Pianist\n|t:|1798371180\n|gametype|singles\n|badge|p2|gold|gen9championsbssregmc|1-1\n|player|p1|Bunny Champion|bunny.png|1302\n|player|p2|Piscean Pianist|iris-gen5bw2|1528\n|gen|9\n|tier|[Gen 9 Champions] BSS Reg M-C\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|Item Clause: Limit 1 of each item\n|clearpoke\n|poke|p1|Gliscor, L50, F|\n|poke|p1|Ninetales-Alola, L50, F|\n|poke|p1|Annihilape, L50, F|\n|poke|p1|Toxapex, L50, M|\n|poke|p1|Grimmsnarl, L50, M|\n|poke|p1|Gholdengo, L50|\n|poke|p2|Lucario, L50, M|\n|poke|p2|Dragonite, L50, F|\n|poke|p2|Zoroark-Hisui, L50, F|\n|poke|p2|Milotic, L50, M|\n|poke|p2|Torterra, L50, F|\n|poke|p2|Glaceon, L50, F|\n|teampreview|3\n|c|☆Bunny Champion|Good luck! Playing on **champion**.\n|\n|t:|1798371187\n|teamsize|p1|3\n|teamsize|p2|3\n|start\n|switch|p1a: Gliscor|Gliscor, L50, F|100/100\n|switch|p2a: Lucario|Lucario, L50, M|100/100\n|turn|1\n|\n|t:|1798371203\n|switch|p2a: Dragonite|Dragonite, L50, F|100/100\n|move|p1a: Gliscor|Earthquake|p2a: Dragonite\n|-immune|p2a: Dragonite\n|\n|upkeep\n|turn|2\n|\n|t:|1798371209\n|move|p1a: Gliscor|Stealth Rock|p2a: Dragonite\n|-sidestart|p2: Piscean Pianist|move: Stealth Rock\n|move|p2a: Dragonite|Dragon Dance|p2a: Dragonite\n|-boost|p2a: Dragonite|atk|1\n|-boost|p2a: Dragonite|spe|1\n|\n|upkeep\n|turn|3\n|\n|t:|1798371216\n|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100\n|move|p2a: Dragonite|Dragon Claw|p1a: Ninetales\n|-immune|p1a: Ninetales\n|\n|upkeep\n|turn|4\n|\n|t:|1798371222\n|move|p2a: Dragonite|Fire Punch|p1a: Ninetales\n|-supereffective|p1a: Ninetales|1\n|-damage|p1a: Ninetales|0 fnt\n|faint|p1a: Ninetales\n|\n|upkeep\n|\n|t:|1798371222\n|switch|p1a: Annihilape|Annihilape, L50, F|100/100\n|turn|5\n|\n|t:|1798371229\n|move|p2a: Dragonite|Dragon Claw|p1a: Annihilape\n|-damage|p1a: Annihilape|12/100\n|move|p1a: Annihilape|Shadow Claw|p2a: Dragonite\n|-damage|p2a: Dragonite|79/100\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798371233
+}

@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-4-tqa4w2",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797665745\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1363\n|player|p2|Quinjets|169|1426\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Comfey, M|\n|poke|p1|Skarmory, F|\n|poke|p1|Glimmora, F|\n|poke|p1|Darkrai|\n|poke|p1|Corviknight, M|\n|poke|p1|Skeledirge, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797665756\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Glimmora|Glimmora, F|100/100\n|switch|p2a: Miraidon|Miraidon, shiny|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|1\n|\n|t:|1797665762\n|-terastallize|p2a: Miraidon|Electric\n|move|p2a: Miraidon|Electro Drift|p1a: Glimmora\n|-damage|p1a: Glimmora|0 fnt\n|faint|p1a: Glimmora\n|\n|upkeep\n|\n|t:|1797665763\n|switch|p1a: Comfey|Comfey, M|100/100\n|turn|2\n|\n|t:|1797665770\n|move|p2a: Miraidon|Electro Drift|p1a: Comfey\n|-damage|p1a: Comfey|0 fnt\n|faint|p1a: Comfey\n|\n|upkeep\n|\n|t:|1797665771\n|switch|p1a: Darkrai|Darkrai|100/100\n|turn|3\n|\n|t:|1797665777\n|move|p2a: Miraidon|Electro Drift|p1a: Darkrai\n|-damage|p1a: Darkrai|0 fnt\n|faint|p1a: Darkrai\n|\n|upkeep\n|\n|t:|1797665777\n|switch|p1a: Skeledirge|Skeledirge, F|100/100\n|turn|4\n|\n|t:|1797665784\n|move|p2a: Miraidon|Electro Drift|p1a: Skeledirge\n|-damage|p1a: Skeledirge|0 fnt\n|faint|p1a: Skeledirge\n|\n|upkeep\n|\n|t:|1797665785\n|switch|p1a: Corviknight|Corviknight, M|100/100\n|-ability|p1a: Corviknight|Unnerve\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797665795
+}

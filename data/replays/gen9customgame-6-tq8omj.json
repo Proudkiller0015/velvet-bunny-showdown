@@ -1,0 +1,12 @@
+{
+	"id": "gen9customgame-6-tq8omj",
+	"format": "[Gen 9] Custom Game",
+	"players": [
+		"Bunny Normal",
+		"wolfe27"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆wolfe27\n|t:|1797595689\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1311\n|player|p2|wolfe27|169|1204\n|gen|9\n|tier|[Gen 9] Custom Game\n|rated|\n|clearpoke\n|poke|p1|Pelipper|\n|poke|p1|Glimmora|\n|poke|p1|Gholdengo|\n|poke|p1|Zamazenta-*|\n|poke|p1|Overqwil|\n|poke|p1|Kyurem-Black|\n|poke|p2|Gyarados|\n|poke|p2|Gouging Fire|\n|poke|p2|Blaziken|\n|poke|p2|Tyrantrum|\n|poke|p2|Ursaluna|\n|poke|p2|Charizard|\n|teampreview\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1797595692\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Pelipper|Pelipper|323/323\n|switch|p2a: Blaziken|Blaziken|323/323\n|-item|p2a: Blaziken|Air Balloon\n|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper\n|turn|1\n|\n|t:|1797595700\n|move|p2a: Blaziken|Protect|p2a: Blaziken\n|-singleturn|p2a: Blaziken|Protect\n|move|p1a: Pelipper|Hurricane|p2a: Blaziken\n|-activate|p2a: Blaziken|move: Protect\n|\n|-weather|RainDance|[upkeep]\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|2\n|\n|t:|1797595709\n|move|p2a: Blaziken|Bulk Up|p2a: Blaziken\n|-boost|p2a: Blaziken|atk|1\n|-boost|p2a: Blaziken|def|1\n|move|p1a: Pelipper|Hurricane|p2a: Blaziken\n|-supereffective|p2a: Blaziken\n|-damage|p2a: Blaziken|59/323\n|-enditem|p2a: Blaziken|Air Balloon\n|\n|-weather|RainDance|[upkeep]\n|-ability|p2a: Blaziken|Speed Boost|boost\n|-boost|p2a: Blaziken|spe|1\n|upkeep\n|turn|3\n|\n|t:|1797595719\n|move|p2a: Blaziken|Baton Pass|p2a: Blaziken\n|\n|t:|1797595726\n|switch|p2a: Tyrantrum|Tyrantrum|368/368|[from] Baton Pass\n|move|p1a: Pelipper|Hurricane|p2a: Tyrantrum\n|-resisted|p2a: Tyrantrum\n|-damage|p2a: Tyrantrum|312/368\n|-start|p2a: Tyrantrum|confusion\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|4\n|\n|t:|1797595735\n|switch|p1a: Gholdengo|Gholdengo|315/315\n|-activate|p2a: Tyrantrum|confusion\n|-damage|p2a: Tyrantrum|278/368|[from] confusion\n|\n|-weather|RainDance|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797595739
+}

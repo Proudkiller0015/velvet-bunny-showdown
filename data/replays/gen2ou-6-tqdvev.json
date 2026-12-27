@@ -1,0 +1,12 @@
+{
+	"id": "gen2ou-6-tqdvev",
+	"format": "[Gen 2] OU",
+	"players": [
+		"Bunny Stockfish",
+		"gogo0829"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆gogo0829\n|t:|1797839846\n|gametype|singles\n|badge|p1|gold|gen2ou|1-1\n|player|p1|Bunny Stockfish|bunny.png|1344\n|player|p2|gogo0829|1|1225\n|gen|2\n|tier|[Gen 2] OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1797839846\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Machamp|Machamp, M|100/100\n|switch|p2a: Snorlax|Snorlax, M|100/100\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797839856\n|switch|p2a: Gengar|Gengar, M|100/100\n|move|p1a: Machamp|Cross Chop|p2a: Gengar\n|-immune|p2a: Gengar\n|\n|upkeep\n|turn|2\n|\n|t:|1797839864\n|switch|p1a: Suicune|Suicune|100/100\n|move|p2a: Gengar|Mean Look|p1a: Suicune\n|-activate|p1a: Suicune|trapped\n|\n|upkeep\n|turn|3\n|\n|t:|1797839877\n|move|p2a: Gengar|Perish Song|p2a: Gengar\n|-start|p1a: Suicune|perish3|[silent]\n|-start|p2a: Gengar|perish3|[silent]\n|-fieldactivate|move: Perish Song\n|move|p1a: Suicune|Surf|p2a: Gengar\n|-damage|p2a: Gengar|65/100\n|\n|-start|p2a: Gengar|perish3\n|-start|p1a: Suicune|perish3\n|-heal|p2a: Gengar|71/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797839886\n|move|p2a: Gengar|Confuse Ray|p1a: Suicune\n|-start|p1a: Suicune|confusion\n|-activate|p1a: Suicune|confusion\n|move|p1a: Suicune|Surf|p2a: Gengar\n|-damage|p2a: Gengar|34/100\n|\n|-start|p2a: Gengar|perish2\n|-start|p1a: Suicune|perish2\n|-heal|p2a: Gengar|40/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797839896
+}

@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-4-tqbxw1",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"nintenjuice"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆nintenjuice\n|t:|1797746795\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1225\n|player|p2|nintenjuice|265|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797746796\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Chansey|Chansey, L85, F|564/564\n|switch|p2a: Phione|Phione, L91|293/293\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|-message|nintenjuice forfeited.\n|l|☆nintenjuice\n|player|p2|\n|\n|win|Bunny Easy\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,53a2f0f3e86655ee933a08ccc9c18a4c\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Easy\",\"avatar\":\"bunny.png\",\"rating\":1225,\"seed\":\"sodium,a447d238dd3daf8cfd3328b5d9f6314b\"}\n>player p2 {\"name\":\"nintenjuice\",\"avatar\":\"265\",\"rating\":1000,\"seed\":\"sodium,bff2e77a93900fd043e99da4c2688a5a\"}\n>chat ☆Bunny Easy|Good luck! Playing on **easy**.\n>forcelose p2",
+	"uploadtime": 1797746813
+}

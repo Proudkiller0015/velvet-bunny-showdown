@@ -355,6 +355,8 @@ const BOT_DIFFICULTIES = [...new Set(BOT_QUEUES.map(queue => queue.difficulty))]
 
 const BOT_IDS = botAccountIds(BOT_BASE, BOT_QUEUES);
 const BOT_RUNG = botDifficulties(BOT_BASE, BOT_QUEUES);
+// Last avatar test battle per user (/avatartestbattle), so the button cannot be spammed.
+const avatarTestAt = new Map();
 
 /* The top three of a ladder wear it: in the ladder tab, on /rank and beside their name. */
 const MEDALS = ['🥇 ', '🥈 ', '🥉 '];
@@ -572,6 +574,44 @@ exports.commands = {
 		if (user.id !== toID(RP_BOT) || !isRpBot(user)) return;
 		rpBusy(toID(target));
 	},
+	/**
+	 * The avatar test station's "See in-game" (client/js/velvet-avatar-test.js): a Random Battle
+	 * against the house bot, which forfeits as soon as it starts, so the player sees the avatar
+	 * they are trying (shown only on their own screen) in a real battle. Unrated, hidden, kept
+	 * out of the lobby, the logs room and the battle log.
+	 */
+	avatartestbattle(target, room, user) {
+		if (!user.named) throw new Chat.ErrorMessage('Choose a name first.');
+		const bot = Users.get(toID(BOT_BASE));
+		if (!bot || !bot.connected) throw new Chat.ErrorMessage('The bot is not online right now. Try again in a minute.');
+		if (user === bot) return;
+		const last = avatarTestAt.get(user.id) || 0;
+		if (Date.now() - last < 10000) throw new Chat.ErrorMessage('Wait a few seconds before opening another test battle.');
+		avatarTestAt.set(user.id, Date.now());
+		const battleRoom = Rooms.createBattle({
+			format: 'gen9randombattle',
+			players: [{ user, hidden: true }, { user: bot, hidden: true }],
+			rated: 0,
+			velvetAvatarTest: true,
+		});
+		if (!battleRoom) throw new Chat.ErrorMessage('The server would not open a battle just now (it may be restarting).');
+		battleRoom.velvetAvatarTest = true;
+		// forfeit() does nothing until the battle has started, which is a moment after the room opens.
+		const until = Date.now() + 15000;
+		const tryForfeit = () => {
+			const battle = battleRoom.battle;
+			if (!battle || battle.ended) return;
+			if (battle.started && battle.forfeit(bot, ' forfeited (avatar test).')) return;
+			if (Date.now() < until) setTimeout(tryForfeit, 250);
+		};
+		setTimeout(tryForfeit, 250);
+	},
+	// Our client opens the station itself and never sends this; it answers players on the psim.us mirror.
+	avatartest() {
+		this.sendReplyBox('The avatar test station is part of our own client: open <a href="/">this server\'s page</a>, then Options &rarr; <b>Test a custom avatar</b> (or type /avatartest there).');
+	},
+	avatartesthelp: ['/avatartest - Opens the avatar test station: try a picture as your avatar, seen only by you, in menus and in a test battle.'],
+	avatartestbattlehelp: ['/avatartestbattle - Opens a quick battle against the bot, which forfeits at once, to see your test avatar in a battle. The avatar test station (/avatartest) has the button.'],
 	tutorialhelp: ['/tutorial - A practice wild battle: a Lv. 5 Pikachu with 1 Potion and 1 Pokéball against a Lv. 5 Rattata. Nothing is recorded.'],
 
 	useitemhelp: ["/useitem [item], [pokemon] - In any RP battle, use an item from your character's bag instead of attacking: Potions, status heals, Revives (on a benched Pokémon), Ethers, X items... The item panel's buttons do this for you. NPCs have 5 of each; RP Custom Game is unlimited."],
@@ -1273,6 +1313,52 @@ function exemptBots(botIds) {
 }
 
 /**
+ * Names without proof while Showdown's login server is down (src/login-watch.js).
+ *
+ * The relay hands the client a token signed by this process; it is accepted as
+ * an unproven name, user type '1', for that name on that connection only. Who
+ * came in that way is remembered by id until they log in properly, and the rank
+ * pass in the startup hook gives them nothing: a borrowed staff name is just a
+ * name. The bot's names are never handed out this way.
+ */
+const noLoginIds = new Set();
+function acceptNamesWithoutLoginServer(botIds) {
+	const watch = require('../../../src/login-watch');
+	const proto = Users && Users.User && Users.User.prototype;
+	if (!proto || typeof proto.validateToken !== 'function' || proto.velvetNoLogin) return;
+	proto.velvetNoLogin = true;
+	const refused = new Set([...botIds, toID(RP_BOT)]);
+	const original = proto.validateToken;
+	proto.validateToken = function (token, name, userid, connection) {
+		if (watch.isFallbackToken(token)) {
+			if (refused.has(userid)) {
+				this.send(`|nametaken|${name}|That name belongs to the server's bot.`);
+				return Promise.resolve(null);
+			}
+			if (!watch.check(token, userid)) {
+				this.send(`|nametaken|${name}|Your authentication token was invalid.`);
+				return Promise.resolve(null);
+			}
+			noLoginIds.add(userid);
+			return Promise.resolve('1');
+		}
+		return Promise.resolve(original.call(this, token, name, userid, connection)).then(type => {
+			// A real login (or the bot's own way in) clears an earlier borrowed name.
+			if (type) noLoginIds.delete(userid);
+			return type;
+		});
+	};
+	watch.onChange(down => {
+		const lobby = Rooms.get('lobby');
+		if (!lobby) return;
+		lobby.add(down
+			? `|html|<div class="broadcast-red"><b>Showdown's login server is down.</b> You can still pick any name and play, but names are not checked until it is back, and nobody gets a rank meanwhile.</div>`
+			: `|html|<div class="broadcast-green"><b>Showdown's login server is back.</b> Names are checked again; log in again to get your account back.</div>`).update();
+	});
+	console.log('[config] if the login server goes down, names are taken without proof (no ranks)');
+}
+
+/**
  * Keep replays here instead of asking Smogon to host them.
  *
  * A battle room uploads by calling the login server with `addreplay`. That is
@@ -1551,9 +1637,11 @@ function rpBattlesToRoleplay() {
 	G.onCreateBattleRoom = function (players, room, options) {
 		const format = String((room && room.battle && room.battle.format) || (options && options.format) || '');
 		const hidden = isHidden(room);
-		if (!hidden && !/^gen\d+rp/.test(format)) return original.call(this, players, room, options);
+		const avatarTest = !!(options && options.velvetAvatarTest);
+		if (!hidden && !avatarTest && !/^gen\d+rp/.test(format)) return original.call(this, players, room, options);
 		const saved = Config.reportbattles;
-		Config.reportbattles = hidden ? ['logs'] : ['roleplay', 'logs'];
+		// Avatar test battles (/avatartestbattle) are reported nowhere: they end before anyone could watch.
+		Config.reportbattles = avatarTest ? [] : hidden ? ['logs'] : ['roleplay', 'logs'];
 		try {
 			return original.call(this, players, room, options);
 		} finally {
@@ -1950,6 +2038,8 @@ function battleLog() {
 
 	const original = battleProto.logBattle;
 	battleProto.logBattle = function (p1score, ...rest) {
+		// Avatar test battles (/avatartestbattle) are not games: nothing to keep.
+		if (this.room && this.room.velvetAvatarTest) return original.call(this, p1score, ...rest);
 		try {
 			const players = this.players.map(player => player.name);
 			const result = p1score === 1 ? `${players[0]} won` :
@@ -2775,6 +2865,7 @@ exports.startuphook = function () {
 	fixMatchmaking(BOT_IDS);
 	summonBots(BOT_IDS);
 	exemptBots(BOT_IDS);
+	acceptNamesWithoutLoginServer(BOT_IDS);
 	botLadderPlateaus();
 	hostReplays();
 	friendsInProcess();
@@ -2840,6 +2931,15 @@ exports.startuphook = function () {
 			// exception and always come from the config - a server that can be
 			// permanently demoted out of its own ownership by one mistyped command is
 			// a server nobody can get back into.
+			// A name taken while the login server was down proves nothing: no rank.
+			if (noLoginIds.has(user.id)) {
+				if (user.tempGroup !== Users.Auth.defaultSymbol()) {
+					user.setGroup(Users.Auth.defaultSymbol());
+					try { user.updateIdentity(); user.update(); } catch (e) { /* on their way out */ }
+				}
+				lastApplied.set(user.id, user.tempGroup);
+				continue;
+			}
 			const declared = owners.includes(user.id) ? '&'
 				: admins.includes(user.id) ? '~'
 				: mods.includes(user.id) ? '@'

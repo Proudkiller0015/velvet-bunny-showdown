@@ -1,0 +1,12 @@
+{
+	"id": "gen9monotyperandombattle-13-tq8omj",
+	"format": "[Gen 9] Monotype Random Battle",
+	"players": [
+		"Bunny Easy",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆0p9o9i8\n|t:|1797601786\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1000\n|player|p2|0p9o9i8|1|1000\n|gen|9\n|tier|[Gen 9] Monotype Random Battle\n|rated|\n|rule|Same Type Clause: Pokémon in a team must share a type\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1797601786\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Cinderace|Cinderace, L77, F|100/100\n|switch|p2a: Sneasler|Sneasler, L74, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1797601839\n|move|p1a: Cinderace|High Jump Kick|p2a: Sneasler\n|-start|p1a: Cinderace|typechange|Fighting|[from] ability: Libero\n|-resisted|p2a: Sneasler\n|-damage|p2a: Sneasler|43/100\n|move|p2a: Sneasler|Dire Claw|p1a: Cinderace\n|-damage|p1a: Cinderace|61/100\n|\n|upkeep\n|turn|2\n|\n|t:|1797601850\n|move|p1a: Cinderace|High Jump Kick|p2a: Sneasler\n|-resisted|p2a: Sneasler\n|-damage|p2a: Sneasler|0 fnt\n|faint|p2a: Sneasler\n|\n|upkeep\n|\n|t:|1797601873\n|switch|p2a: Iron Valiant|Iron Valiant, L78|100/100\n|turn|3\n|\n|t:|1797601880\n|move|p1a: Cinderace|High Jump Kick|p2a: Iron Valiant|[miss]\n|-miss|p1a: Cinderace|p2a: Iron Valiant\n|-damage|p1a: Cinderace|11/100|[from] highjumpkick\n|move|p2a: Iron Valiant|Moonblast|p1a: Cinderace\n|-supereffective|p1a: Cinderace\n|-damage|p1a: Cinderace|0 fnt\n|faint|p1a: Cinderace\n|-damage|p2a: Iron Valiant|91/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1797601880\n|switch|p1a: Typhlosion|Typhlosion, L84, F|100/100\n|turn|4\n|\n|t:|1797601896\n|-terastallize|p1a: Typhlosion|Fire\n|move|p2a: Iron Valiant|Calm Mind|p2a: Iron Valiant\n|-boost|p2a: Iron Valiant|spa|1\n|-boost|p2a: Iron Valiant|spd|1\n|move|p1a: Typhlosion|Eruption|p2a: Iron Valiant\n|-damage|p2a: Iron Valiant|0 fnt\n|faint|p2a: Iron Valiant\n|-end|p2a: Iron Valiant|Quark Drive|[silent]\n|\n|upkeep\n|\n|t:|1797601942\n|switch|p2a: Falinks|Falinks, L84|100/100\n|turn|5\n|\n|t:|1797601952\n|move|p1a: Typhlosion|Eruption|p2a: Falinks\n|-damage|p2a: Falinks|0 fnt\n|faint|p2a: Falinks\n|\n|upkeep\n|\n|t:|1797601957\n|switch|p2a: Pawmot|Pawmot, L80, F|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1797601960
+}

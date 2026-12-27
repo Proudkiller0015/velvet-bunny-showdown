@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-32-tq8ay5",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1797591632\n|gametype|singles\n|badge|p1|gold|gen9nationaldexag|1-1\n|badge|p2|bronze|gen9nationaldexag|3-3\n|player|p1|Bunny Stockfish|bunny.png|1438\n|player|p2|Quinjets|1|1357\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Corviknight, F|\n|poke|p1|Skeledirge, F|\n|poke|p1|Iron Moth|\n|poke|p1|Landorus-Therian, M|\n|poke|p1|Toxapex, M|\n|poke|p1|Cresselia, F|\n|poke|p2|Miraidon|\n|poke|p2|Iron Bundle|\n|poke|p2|Mawile, M|\n|poke|p2|Gliscor, F|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1797591646\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Landorus|Landorus-Therian, M|100/100\n|switch|p2a: Miraidon|Miraidon, shiny|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|-ability|p1a: Landorus|Intimidate|boost\n|-unboost|p2a: Miraidon|atk|1\n|turn|1\n|\n|t:|1797591657\n|switch|p2a: Iron Bundle|Iron Bundle, shiny|100/100\n|-item|p2a: Iron Bundle|Air Balloon\n|-activate|p2a: Iron Bundle|ability: Quark Drive\n|-start|p2a: Iron Bundle|quarkdrivespe\n|move|p1a: Landorus|Earthquake|p2a: Iron Bundle\n|-immune|p2a: Iron Bundle\n|\n|upkeep\n|turn|2\n|\n|t:|1797591666\n|switch|p1a: Cresselia|Cresselia, F|100/100\n|move|p2a: Iron Bundle|Freeze-Dry|p1a: Cresselia\n|-damage|p1a: Cresselia|77/100\n|\n|-heal|p1a: Cresselia|83/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1797591683\n|-end|p2a: Iron Bundle|Quark Drive|[silent]\n|switch|p2a: Mawile|Mawile, M, shiny|100/100\n|-ability|p2a: Mawile|Intimidate|boost\n|-unboost|p1a: Cresselia|atk|1\n|move|p1a: Cresselia|Thunderbolt|p2a: Mawile\n|-crit|p2a: Mawile\n|-damage|p2a: Mawile|38/100\n|\n|-heal|p1a: Cresselia|89/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1797591692\n|detailschange|p2a: Mawile|Mawile-Mega, M, shiny\n|-mega|p2a: Mawile|Mawile|Mawilite\n|move|p2a: Mawile|Sucker Punch|p1a: Cresselia\n|-supereffective|p1a: Cresselia\n|-damage|p1a: Cresselia|27/100\n|move|p1a: Cresselia|Thunderbolt|p2a: Mawile\n|-damage|p2a: Mawile|9/100\n|\n|-heal|p1a: Cresselia|33/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1797591695
+}

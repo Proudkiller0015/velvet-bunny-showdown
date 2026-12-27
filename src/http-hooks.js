@@ -43,6 +43,7 @@ const https = require('https');
 let replayStore = null;
 
 const UPSTREAM_HOST = 'play.pokemonshowdown.com';
+const { serveMirror } = require('./ps-mirror');
 // Showdown's own id. What comes back is bound to our challstr either way, and
 // the id inside the assertion is not checked unless `legalhosts` says to.
 const UPSTREAM_PATH = '/~~showdown/action.php';
@@ -55,6 +56,56 @@ function isLoginRequest(url) {
 	if (!url) return false;
 	const path = url.split('?')[0];
 	return /^\/~~[A-Za-z0-9_-]*\/action\.php$/.test(path) || path === '/action.php';
+}
+
+const loginWatch = require('./login-watch');
+const toId = text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+/** The fields of a login request, from the query and a form body. */
+function loginFields(url, body) {
+	const fields = {};
+	const add = text => {
+		for (const [key, value] of new URLSearchParams(text || '')) fields[key] = value;
+	};
+	if (url.includes('?')) add(url.slice(url.indexOf('?') + 1));
+	add(body.toString('utf8'));
+	return fields;
+}
+
+/**
+ * The assertion this server makes up while Showdown's login server is down
+ * (src/login-watch.js): any name, no proof, no rank. Only for `getassertion`.
+ */
+function answerWithoutLoginServer(res, fields, log) {
+	const userid = toId(fields.userid);
+	if (!userid) return false;
+	log(`login server down: ${userid} takes the name without proof`);
+	res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+	res.end(loginWatch.assertionFor(userid, fields.challstr));
+	return true;
+}
+
+/**
+ * The page's first question to the login server ("who is this?", `upkeep`), answered here while it is down. The
+ * client shows "Loading..." in place of "Choose name" until this is answered, so without it nobody could pick a
+ * name except by typing /nick. A name the browser remembers (Showdown's `showdown_username` cookie) is handed back
+ * with one of our assertions, so a returning player is named again as usual; otherwise the button appears.
+ */
+function answerUpkeepWithoutLoginServer(req, res, fields, log) {
+	const match = /(?:^|;\s*)showdown_username=([^;]*)/.exec(req.headers.cookie || '');
+	let name = '';
+	try {
+		name = match ? decodeURIComponent(match[1]).replace(/[|,;]+/g, '').trim().slice(0, 18) : '';
+	} catch {}
+	const userid = toId(name);
+	const answer = { loggedin: false, username: userid ? name : '' };
+	if (userid) {
+		answer.assertion = loginWatch.assertionFor(userid, fields.challstr);
+		log(`login server down: ${userid} named again from their browser, without proof`);
+	}
+	res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+	res.end(']' + JSON.stringify(answer));
+	return true;
 }
 
 /** Send one request on to Showdown and hand their answer straight back. */
@@ -73,6 +124,12 @@ function relay(req, res, log) {
 	req.on('end', () => {
 		const body = Buffer.concat(chunks);
 		const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+		const fields = loginFields(req.url, body);
+		const naming = fields.act === 'getassertion';
+		// Their login server is down: hand out a name ourselves rather than an error.
+		if (naming && loginWatch.isDown() && answerWithoutLoginServer(res, fields, log)) return;
+		const upkeep = fields.act === 'upkeep';
+		if (upkeep && loginWatch.isDown() && answerUpkeepWithoutLoginServer(req, res, fields, log)) return;
 		const headers = {
 			'Content-Type': req.headers['content-type'] || 'application/x-www-form-urlencoded',
 			'Content-Length': body.length,
@@ -89,7 +146,20 @@ function relay(req, res, log) {
 			path: UPSTREAM_PATH + query,
 			method: req.method === 'GET' ? 'GET' : 'POST',
 			headers,
+			timeout: 15 * 1000,
 		}, upstreamRes => {
+			const code = upstreamRes.statusCode || 502;
+			loginWatch.noteResult(code < 500, String(code));
+			// The login server just failed to name someone: name them now instead
+			// of waiting for the watcher to notice (it needs two misses in a row).
+			if (naming && code >= 500 && !res.headersSent) {
+				upstreamRes.resume();
+				if (answerWithoutLoginServer(res, fields, log)) return;
+			}
+			if (upkeep && code >= 500 && !res.headersSent) {
+				upstreamRes.resume();
+				if (answerUpkeepWithoutLoginServer(req, res, fields, log)) return;
+			}
 			const out = { ...upstreamRes.headers };
 			// The cookie comes back scoped to their domain, which a browser on ours
 			// would drop. Without the scope it belongs to whatever host served it,
@@ -103,8 +173,12 @@ function relay(req, res, log) {
 			res.writeHead(upstreamRes.statusCode || 502, out);
 			upstreamRes.pipe(res);
 		});
+		upstream.on('timeout', () => upstream.destroy(new Error('timeout')));
 		upstream.on('error', e => {
 			log(`login server unreachable: ${e.message}`);
+			loginWatch.noteResult(false, e.message);
+			if (naming && !res.headersSent && answerWithoutLoginServer(res, fields, log)) return;
+			if (upkeep && !res.headersSent && answerUpkeepWithoutLoginServer(req, res, fields, log)) return;
 			if (!res.headersSent) res.writeHead(502, { 'Content-Type': 'text/plain' });
 			res.end('');
 		});
@@ -159,7 +233,8 @@ function calcRedirect(url) {
  */
 function dataRedirect(url) {
 	if (!url.startsWith('/data/')) return null;
-	return 'https://' + UPSTREAM_HOST + url;
+	// Through our mirror of their files (src/ps-mirror.js), so it still loads while their server is down.
+	return '/pscdn' + url;
 }
 
 /**
@@ -477,6 +552,8 @@ function serveHealth(url, res) {
 		},
 		node: process.version,
 		pid: process.pid,
+		// Showdown's login server, and whether names are being taken without it.
+		loginServer: loginWatch.status(),
 	};
 	res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
 	res.end(JSON.stringify(body, null, 1));
@@ -510,6 +587,8 @@ function hookServer(server, log) {
 	server.velvetHttpHooks = true;
 	// Hold new battles while a deploy is pending (src/deploy-hold.js).
 	try { require('./deploy-hold').start(); } catch (e) { log && log(`deploy hold not started: ${e.message}`); }
+	// Watch Showdown's login server, so names still work while it is down.
+	loginWatch.start((down, why) => log && log(down ? `login server DOWN (${why}): names are taken without proof` : `login server back (${why})`));
 	const emit = server.emit;
 	server.emit = function (event, ...args) {
 		if (event === 'request' && args[0] && args[0].url) {
@@ -524,6 +603,7 @@ function hookServer(server, log) {
 				res.end();
 				return true;
 			}
+			if (serveMirror(req, res)) return true;
 			if (serveLadderStatus(req.url, res)) return true;
 			if (serveHealth(req.url, res)) return true;
 			if (serveReplay(req.url, res, log)) return true;
