@@ -278,6 +278,28 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 	check(hp === b.p1.active[0].hp, 'turn setup ran');
 }
 
+// Fiery Sting: 75 power Fire, 30% to burn, 1.5x on whoever has just switched in; and Beedrill's Ice Spinner.
+{
+	const m = Dex.moves.get('fierysting');
+	check(m.basePower === 75 && m.accuracy === 100 && m.category === 'Physical' && m.type === 'Fire' && m.secondary.chance === 30 && m.secondary.status === 'brn', 'Fiery Sting: Fire, physical, 75 power, 30% burn');
+	// The least damage of many tries, so rolls and crits don't matter: staying in, then switching in.
+	const hit = switching => {
+		let least = Infinity;
+		for (let k = 0; k < 40; k++) {
+			const b = battle([{ species: 'Beedrill', ability: 'Swarm', moves: ['fierysting'] }], [{ species: 'Blissey', ability: 'Healer', moves: ['splash'] }, { species: 'Blissey', ability: 'Healer', moves: ['splash'] }]);
+			b.makeChoices('move 1', switching ? 'switch 2' : 'move 1');
+			const p = b.p2.active[0]; const burn = p.status === 'brn' ? Math.floor(p.maxhp / 16) : 0;
+			least = Math.min(least, p.maxhp - p.hp - burn);
+		}
+		return least;
+	};
+	const stay = hit(false), come = hit(true);
+	check(come > stay * 1.4 && come < stay * 1.6, `Fiery Sting: 1.5x on a switch (${stay} -> ${come})`);
+	check(['beedrill', 'weedle', 'scizor', 'scyther', 'lokix', 'drapion', 'skorupi', 'gliscor', 'nidoking', 'rapidash', 'ponyta', 'arcanine', 'mew'].every(s => learns(s, 'fierysting')), 'Fiery Sting: physical Bugs, stingers, some Fire types, their pre-evolutions and Mew');
+	check(['volcarona', 'butterfree', 'blaziken', 'cinderace', 'ceruledge', 'genesect', 'pheromosa'].every(s => !learns(s, 'fierysting')), 'Fiery Sting: not the special Bugs, nor the top physical Fire types');
+	check(learns('beedrill', 'icespinner') && !learns('weedle', 'icespinner'), 'Beedrill learns Ice Spinner');
+}
+
 // Rime Cleaver: 100 power, 100% accurate physical Ice.
 {
 	const m = Dex.moves.get('rimecleaver');

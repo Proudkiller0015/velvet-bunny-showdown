@@ -324,6 +324,24 @@ exports.MOVES = {
 		shortDesc: "100% accurate. 20% chance to lower the target's Defense by 1.",
 		desc: "Never misses unless evasion or accuracy drops say otherwise. The user brings its full stony weight down on the target. Has a 20% chance to lower the target's Defense by 1 stage.",
 	},
+	/*
+	 * Fiery Sting (the owner, 27 Dec 2026): a burning stinger that hits harder on a Pokemon
+	 * that has just come in. The same test as Stakeout: activeTurns is 0 until the target's
+	 * first turn on the field is over.
+	 */
+	fierysting: {
+		num: -322, gen: 9, name: "Fiery Sting", type: "Fire", category: "Physical",
+		basePower: 75, accuracy: 100, pp: 15, priority: 0,
+		onBasePower(basePower, source, target) {
+			if (target && !target.activeTurns) return this.chainModify(1.5);
+		},
+		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
+		secondary: { chance: 30, status: 'brn' },
+		target: "normal", contestType: "Cool", velvetShared: true,
+		flavor: "The user drives in a white-hot stinger. Whoever has just arrived has no time to brace.",
+		shortDesc: "30% chance to burn. 1.5x power if the target switched in this turn.",
+		desc: "The user stabs the target with a white-hot stinger. Power is multiplied by 1.5 if the target switched in this turn. Has a 30% chance to burn the target.",
+	},
 	hypnowhirl: {
 		num: -18, gen: 9, name: "Hypno Whirl", type: "Psychic", category: "Special",
 		basePower: 90, accuracy: 100, pp: 15, priority: 0,
@@ -2046,6 +2064,12 @@ const TM_DISTRIBUTION = {
 	twilightexit: ['banette', 'gengar', 'sableye', 'spiritomb', 'dusknoir', 'mismagius', 'houndstone', 'mightyena', 'liepard', 'thievul', 'cacturne', 'skuntank', 'mandibuzz', 'crawdaunt', 'scrafty', 'pangoro', 'malamar', 'mabosstiff', 'honchkrow', 'grimmsnarl', 'persianalola', 'raticatealola', 'hoopa', 'luxray'],
 	// Stinging, swarming and pincered bugs. Not Scolipede: Speed Boost plus a 50% Attack raise is a sweeper it doesn't need to be.
 	hivefrenzy: ['beedrill', 'ariados', 'ledian', 'volbeat', 'vespiquen', 'parasect', 'scyther', 'scizor', 'kleavor', 'pinsir', 'heracross', 'drapion', 'gligar', 'gliscor', 'escavalier', 'durant', 'leavanny', 'lokix', 'spidops', 'kricketune', 'mothim', 'ribombee', 'golisopod', 'yanmega', 'ninjask', 'crustle'],
+	// Fiery Sting (the owner, 27 Dec 2026): the physical Bugs, anything else with a stinger, spine or
+	// horn, and some physical Fire types. Not the Uber ones (Genesect, Pheromosa), nor Blaziken,
+	// Cinderace and Ceruledge, whose reliable Fire attacks are what their tiers are balanced on.
+	fierysting: ['beedrill', 'parasect', 'pinsir', 'ledian', 'ariados', 'forretress', 'scizor', 'heracross', 'ninjask', 'volbeat', 'armaldo', 'kricketune', 'mothim', 'vespiquen', 'leavanny', 'scolipede', 'crustle', 'escavalier', 'durant', 'araquanid', 'golisopod', 'buzzwole', 'centiskorch', 'kleavor', 'spidops', 'lokix', 'slitherwing',
+		'drapion', 'gligar', 'gliscor', 'qwilfish', 'qwilfishhisui', 'overqwil', 'nidoking', 'nidoqueen',
+		'rapidash', 'arcanine', 'arcaninehisui', 'flareon', 'entei', 'infernape', 'emboar', 'darmanitan', 'heatmor', 'talonflame', 'incineroar', 'marowakalola', 'taurospaldeablaze', 'scovillain'],
 	// Cocoons, moths and silk-spinners. Not Volcarona: reliable recovery beside Quiver Dance pushes an OU sweeper too far.
 	chrysalisveil: ['butterfree', 'beautifly', 'dustox', 'venomoth', 'masquerain', 'mothim', 'vivillon', 'frosmoth', 'ribombee', 'leavanny', 'illumise', 'volbeat', 'wormadam', 'wormadamsandy', 'wormadamtrash', 'shuckle', 'rabsca', 'forretress'],
 	// Scrappy, stubborn Normal-types. Not Diggersby (Huge Power), Maushold (Technician multi-hits), Ursaluna or Kangaskhan.
@@ -2171,6 +2195,7 @@ const NEWER_MOVES = {
 		'buneary'
 	],
 	'icespinner': [
+		'beedrill',
 		'froslass',
 		'snorunt',
 		'glalie',

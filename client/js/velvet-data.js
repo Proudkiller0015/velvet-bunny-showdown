@@ -4558,6 +4558,45 @@
 				},
 			};
 		}
+		// Fiery Sting (the owner, 27 Dec 2026): Twineedle's flying needle with a stinger of its own
+		// (client/fx/fierysting.png, pointing right). It is turned to fly from one side to the other.
+		if (!anims.fierysting && window.BattleOtherAnims) {
+			var sting = { url: '/fx/fierysting.png', w: 150, h: 46 };
+			new Image().src = sting.url;
+			anims.fierysting = {
+				velvetFrom: 'twineedle+own art',
+				anim: function (scene, sprites) {
+					var attacker = sprites[0], defender = sprites[1];
+					var turn = { transform: 'rotate(' + (attacker.isFrontSprite ? 150 : -30) + 'deg)' };
+					var from = function (time, scale, opacity) {
+						return { x: attacker.x, y: attacker.y + 10, z: attacker.behind(-10), scale: scale, opacity: opacity, time: time };
+					};
+					var to = function (time, scale, opacity) {
+						return { x: defender.x, y: defender.y, z: defender.z, scale: scale, opacity: opacity, time: time };
+					};
+					scene.backgroundEffect('#2a0800', 1100, 0.45);
+					// it heats up in front of the user...
+					scene.showEffect('fireball', from(0, 0.2, 0.7), { scale: 1.6, opacity: 0, time: 380 }, 'decel');
+					scene.showEffect(sting, from(60, 0.3, 0), { scale: 1, opacity: 1, time: 380 }, 'decel', 'fade', turn);
+					attacker.anim({ z: attacker.behind(18), time: 330 }, 'decel');
+					attacker.anim({ z: attacker.behind(-34), time: 130 }, 'accel');
+					attacker.anim({ time: 320 }, 'swing');
+					// ...flies, with two fading trails behind it...
+					scene.showEffect(sting, from(440, 0.9, 0.35), to(660, 0.9, 0.2), 'accel', 'fade', turn);
+					scene.showEffect(sting, from(410, 0.95, 0.5), to(625, 0.95, 0.35), 'accel', 'fade', turn);
+					scene.showEffect(sting, from(380, 1, 1), to(590, 1.15, 1), 'accel', 'fade', turn);
+					// ...and bursts.
+					scene.showEffect('fireball', to(590, 0.4, 1), { scale: 3.4, opacity: 0, time: 900 }, 'decel');
+					[[-55, 30, 640], [50, 45, 680], [38, -34, 720], [-42, -28, 700]].forEach(function (p) {
+						scene.showEffect('fireball', to(p[2] - 40, 0.3, 0.9), { x: defender.x + p[0], y: defender.y + p[1], scale: 1.1, opacity: 0, time: p[2] + 300 }, 'decel');
+					});
+					defender.delay(590);
+					defender.anim({ z: defender.behind(28), time: 90 }, 'swing');
+					defender.anim({ time: 300 }, 'swing');
+					scene.wait(900);
+				},
+			};
+		}
 		if (!anims.continentalheave && anims.gigaimpact) {
 			anims.continentalheave = {
 				velvetFrom: 'gigaimpact+earthquake',
