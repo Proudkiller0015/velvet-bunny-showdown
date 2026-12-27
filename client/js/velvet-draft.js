@@ -43,7 +43,8 @@ window.VelvetDraft = {
 				"samurotthisui",
 				"chandelure",
 				"ragingbolt",
-				"gothitelle"
+				"gothitelle",
+				"blissey"
 			]
 		},
 		{
@@ -51,6 +52,8 @@ window.VelvetDraft = {
 			"price": 80,
 			"ids": [
 				"absolmegaz",
+				"alakazammega",
+				"lopunnymega",
 				"jolteon",
 				"greninja",
 				"ogerponwellspring",
@@ -73,6 +76,7 @@ window.VelvetDraft = {
 				"farigiraf",
 				"ursaluna",
 				"ironhands",
+				"chansey",
 				"toxapex",
 				"snorlax"
 			]
@@ -82,8 +86,6 @@ window.VelvetDraft = {
 			"price": 65,
 			"ids": [
 				"garchompmegaz",
-				"alakazammega",
-				"lopunnymega",
 				"talonflame",
 				"meowscarada",
 				"tornadustherian",
@@ -114,7 +116,6 @@ window.VelvetDraft = {
 				"clefable",
 				"goodrahisui",
 				"grimmsnarl",
-				"blissey",
 				"mawilemega",
 				"tangrowth",
 				"hippowdon",
@@ -807,7 +808,6 @@ window.VelvetDraft = {
 				"pupitar",
 				"piloswine",
 				"brionne",
-				"chansey",
 				"shelgon",
 				"marshtomp",
 				"prinplup",

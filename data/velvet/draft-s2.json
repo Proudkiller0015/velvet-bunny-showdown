@@ -270,6 +270,16 @@
    ]
   },
   {
+   "name": "Blissey",
+   "id": "blissey",
+   "price": 100,
+   "tier": "S",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/blissey.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Absol-Mega-Z",
    "id": "absolmegaz",
    "price": 80,
@@ -278,6 +288,27 @@
    "types": [
     "Dark",
     "Ghost"
+   ]
+  },
+  {
+   "name": "Alakazam-Mega",
+   "id": "alakazammega",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/alakazam-mega.png",
+   "types": [
+    "Psychic"
+   ]
+  },
+  {
+   "name": "Lopunny-Mega",
+   "id": "lopunnymega",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/lopunny-mega.png",
+   "types": [
+    "Normal",
+    "Fighting"
    ]
   },
   {
@@ -516,6 +547,16 @@
    ]
   },
   {
+   "name": "Chansey",
+   "id": "chansey",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/chansey.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Toxapex",
    "id": "toxapex",
    "price": 80,
@@ -544,27 +585,6 @@
    "sprite": "https://velvet-bunny-showdown.onrender.com/sprites/garchomp-megaz.png",
    "types": [
     "Dragon"
-   ]
-  },
-  {
-   "name": "Alakazam-Mega",
-   "id": "alakazammega",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/alakazam-mega.png",
-   "types": [
-    "Psychic"
-   ]
-  },
-  {
-   "name": "Lopunny-Mega",
-   "id": "lopunnymega",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/lopunny-mega.png",
-   "types": [
-    "Normal",
-    "Fighting"
    ]
   },
   {
@@ -885,16 +905,6 @@
    "types": [
     "Dark",
     "Fairy"
-   ]
-  },
-  {
-   "name": "Blissey",
-   "id": "blissey",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/blissey.png",
-   "types": [
-    "Normal"
    ]
   },
   {
@@ -7725,16 +7735,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/brionne.png",
    "types": [
     "Water"
-   ]
-  },
-  {
-   "name": "Chansey",
-   "id": "chansey",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/chansey.png",
-   "types": [
-    "Normal"
    ]
   },
   {
