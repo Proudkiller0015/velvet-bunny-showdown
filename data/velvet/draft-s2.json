@@ -291,6 +291,17 @@
    ]
   },
   {
+   "name": "Whimsicott",
+   "id": "whimsicott",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/whimsicott.png",
+   "types": [
+    "Grass",
+    "Fairy"
+   ]
+  },
+  {
    "name": "Ogerpon-Wellspring",
    "id": "ogerponwellspring",
    "price": 80,
@@ -746,16 +757,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/necrozma.png",
    "types": [
     "Psychic"
-   ]
-  },
-  {
-   "name": "Vanilluxe",
-   "id": "vanilluxe",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/vanilluxe.png",
-   "types": [
-    "Ice"
    ]
   },
   {
@@ -1473,17 +1474,6 @@
    ]
   },
   {
-   "name": "Whimsicott",
-   "id": "whimsicott",
-   "price": 40,
-   "tier": "B",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/whimsicott.png",
-   "types": [
-    "Grass",
-    "Fairy"
-   ]
-  },
-  {
    "name": "Serperior",
    "id": "serperior",
    "price": 40,
@@ -1849,6 +1839,16 @@
    "types": [
     "Dark",
     "Flying"
+   ]
+  },
+  {
+   "name": "Vanilluxe",
+   "id": "vanilluxe",
+   "price": 40,
+   "tier": "B",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/vanilluxe.png",
+   "types": [
+    "Ice"
    ]
   },
   {
@@ -5042,6 +5042,17 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/seaking.png",
    "types": [
     "Water"
+   ]
+  },
+  {
+   "name": "Cottonee",
+   "id": "cottonee",
+   "price": 10,
+   "tier": "E",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cottonee.png",
+   "types": [
+    "Grass",
+    "Fairy"
    ]
   },
   {
@@ -8973,17 +8984,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/finneon.png",
    "types": [
     "Water"
-   ]
-  },
-  {
-   "name": "Cottonee",
-   "id": "cottonee",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cottonee.png",
-   "types": [
-    "Grass",
-    "Fairy"
    ]
   },
   {
