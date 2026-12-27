@@ -1,6 +1,6 @@
 'use strict';
 /**
- * The Season 1 draft plays on RP data frozen when its auction opened (24 Oct 2026):
+ * The Season 1 draft played on RP data frozen when its auction opened (24 Oct 2026):
  * data/velvet-draft-s1, through the gen9draftrp mod. The owner's rule is that the
  * draft's rules stay until the season ends, so nothing in that copy may change.
  *
@@ -26,9 +26,10 @@ for (const file of fs.readdirSync(dir).sort()) { hash.update(file); hash.update(
 check('data/velvet-draft-s1 is unchanged since the auction opened', hash.digest('hex'), FROZEN);
 
 const format = Dex.formats.get('gen9rpdraft');
-check('[Gen 9] RP Draft plays on the frozen mod', format.mod, 'gen9draftrp');
-const dex = Dex.forFormat(format);
-check('which carries the RP data (Luxray is Electric/Dark)', dex.species.get('luxray').types.join('/'), 'Electric/Dark');
+// Unfrozen since 27 Dec 2026: Season 1 is over, and Season 2 plays on live RP data until its own freeze.
+check('[Gen 9] RP Draft plays on live RP data between seasons', format.mod, 'gen9rp');
+const dex = Dex.mod('gen9draftrp');
+check('Season 1\'s frozen copy still loads (Luxray is Electric/Dark)', dex.species.get('luxray').types.join('/'), 'Electric/Dark');
 
 console.log(`=== ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

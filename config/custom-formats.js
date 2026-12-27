@@ -546,16 +546,16 @@ function encounters() {
 	throw new Error('src/encounters.js not found');
 }
 
-/** The draft pool the RP Draft format allows, loaded once (data/velvet/draft-s1.json). */
+/** The draft pool the RP Draft format allows, loaded once (data/velvet/draft-s2.json). */
 let draftPoolCache = null;
 function draftPool() {
 	if (draftPoolCache) return draftPoolCache;
 	const path = require('path');
 	let data = null;
-	for (const up of ['../../../../data/velvet/draft-s1.json', '../data/velvet/draft-s1.json']) {
+	for (const up of ['../../../../data/velvet/draft-s2.json', '../data/velvet/draft-s2.json']) {
 		try { data = require(path.join(__dirname, up)); break; } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
 	}
-	if (!data) throw new Error('data/velvet/draft-s1.json not found');
+	if (!data) throw new Error('data/velvet/draft-s2.json not found');
 	draftPoolCache = {
 		ids: new Set(data.pokemon.map(p => p.id)),
 		banned: new Map(data.bans.map(b => [b.id, b.why])),
@@ -1778,7 +1778,7 @@ exports.Formats = [
 	 * The Kagura Draft League's own format (the owner, 12 Oct 2026).
 	 *
 	 * Its own thing, listed with the RP formats only for convenience. What is
-	 * legal is the Season 1 draft pool and nothing else (data/velvet/draft-s1.json,
+	 * legal is the Season 2 draft pool and nothing else (data/velvet/draft-s2.json,
 	 * written by the draft sheet's generator), so it does not move with the RP
 	 * tier table: the pool is frozen for the season. A Mega is legal only as its
 	 * own pool entry, holding its stone.
@@ -1791,12 +1791,14 @@ exports.Formats = [
 	 */
 	{
 		name: "[Gen 9] RP Draft",
-		desc: "Kagura Draft League: the Season 1 draft pool only. No Z-Moves or Tera; Baton Pass only dry passes (nothing carried over).",
-		// Becomes gen9draftrp below: RP's data as it was when the auction opened, frozen for the
-		// season (the owner, 24 Oct 2026: "rules stay until the end"). See data/velvet-draft-s1/FROZEN.md.
-		mod: 'gen9draft',
+		desc: "Kagura Draft League: the Season 2 draft pool only. No Z-Moves or Tera; Baton Pass only dry passes (nothing carried over).",
+		// Unfrozen (the owner, 27 Dec 2026: Season 1 is over): RP's own live data, as every RP format.
+		// Season 1 played on a frozen copy, mod 'gen9draft' (data/velvet-draft-s1/FROZEN.md); once Season 2's
+		// picks are done, copy data/velvet into a new folder and freeze it the same way.
+		mod: 'gen9',
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Z-Move Clause', ...RP_RULES, ...RP_GEMS],
-		banlist: ['Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', "King's Rock", 'Quick Claw', 'Razor Fang', 'Assist', 'Last Respects', 'Shed Tail'],
+		// Shadow Tag is legal from Season 2 (the owner, 27 Dec 2026); the pool bans Wobbuffet and prices the rest.
+		banlist: ['Arena Trap', 'Moody', 'Power Construct', "King's Rock", 'Quick Claw', 'Razor Fang', 'Warped Hourglass', 'Assist', 'Last Respects', 'Shed Tail'],
 		checkCanLearn: levelFreeMoves,
 		onValidateSet(set) {
 			const pool = draftPool();
@@ -1814,7 +1816,7 @@ exports.Formats = [
 			const asBase = (base.cosmeticFormes || []).includes(entry.name) || ['silvally', 'gourgeist', 'pumpkaboo'].includes(base.id);
 			const id = pool.ids.has(entry.id) ? entry.id : asBase ? base.id : entry.id;
 			if (pool.banned.has(id)) return [`${entry.name} is banned in the draft (${pool.banned.get(id)}).`];
-			if (!pool.ids.has(id)) return [`${entry.name} is not in the Season 1 draft pool.`];
+			if (!pool.ids.has(id)) return [`${entry.name} is not in the Season 2 draft pool.`];
 		},
 		// Baton Pass only ever dry passes here: a plain switch that carries nothing over.
 		// The switch reads what to copy from the move's id, so the flag is made a plain one after the move.

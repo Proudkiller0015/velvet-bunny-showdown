@@ -482,9 +482,9 @@ Dex.species.getLearnsetData(Dex.species.get('delibird'));
 	const entry = bySpecies.delibird || (bySpecies.delibird = { moves: [], abilities: [] });
 	for (const id of christmas.ADDED_MOVES) if (!entry.moves.includes(id)) entry.moves.push(id);
 }
-// Moves given after the Season 1 draft froze its data: RP's, not the draft's, so the
-// builder leaves them out while RP Draft is picked (cats' Hustle Up, 27 Oct 2026).
-const draftDex = require(path.join(PACKAGE, 'dist', 'sim', 'dex.js')).Dex.mod('gen9draftrp');
+// Moves given after a draft season froze its data: RP's, not the draft's, so the builder
+// leaves them out (none while the draft plays on live data, as from 27 Dec 2026).
+const draftDex = require(path.join(PACKAGE, 'dist', 'sim', 'dex.js')).Dex.forFormat('gen9rpdraft');
 const draftLearnsets = draftDex.data.Learnsets;
 for (const [id, entry] of Object.entries(bySpecies)) {
 	// A form also learns what its base form does (Gourgeist's sizes), as the validator counts it.

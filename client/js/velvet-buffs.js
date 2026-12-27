@@ -29,10 +29,7 @@ window.VelvetBuffs = {
 				"wavecharge",
 				"ironhead"
 			],
-			"abilities": [],
-			"late": [
-				"ironhead"
-			]
+			"abilities": []
 		},
 		"psyduck": {
 			"moves": [
@@ -40,10 +37,7 @@ window.VelvetBuffs = {
 				"undertow",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"golduck": {
 			"moves": [
@@ -89,10 +83,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"oxidize"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas"
-			]
+			"abilities": []
 		},
 		"tentacruel": {
 			"moves": [
@@ -101,7 +92,12 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"oxidize"
 			],
-			"abilities": []
+			"abilities": [],
+			"late": [
+				"undertow",
+				"chillingmist",
+				"oxidize"
+			]
 		},
 		"slowpoke": {
 			"moves": [
@@ -133,10 +129,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"dewgong": {
 			"moves": [
@@ -241,19 +234,7 @@ window.VelvetBuffs = {
 				"zenheadbutt",
 				"penance"
 			],
-			"abilities": [],
-			"late": [
-				"ancientpower",
-				"aquajet",
-				"bulkup",
-				"chargebeam",
-				"chillingwater",
-				"icespinner",
-				"liquidation",
-				"safeguard",
-				"selfdestruct",
-				"zenheadbutt"
-			]
+			"abilities": []
 		},
 		"taurospaldeaaqua": {
 			"moves": [
@@ -265,10 +246,7 @@ window.VelvetBuffs = {
 				"uproar",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"magikarp": {
 			"moves": [
@@ -281,10 +259,7 @@ window.VelvetBuffs = {
 				"wavecharge",
 				"dragonrush"
 			],
-			"abilities": [],
-			"late": [
-				"dragonrush"
-			]
+			"abilities": []
 		},
 		"lapras": {
 			"moves": [
@@ -325,12 +300,6 @@ window.VelvetBuffs = {
 				"H": "Hydration"
 			},
 			"late": [
-				"playrough",
-				"recover",
-				"teleport",
-				"healingwish",
-				"knockoff",
-				"focusblast",
 				"auraresonance"
 			]
 		},
@@ -380,11 +349,7 @@ window.VelvetBuffs = {
 				"brutalswing",
 				"mudshot"
 			],
-			"abilities": [],
-			"late": [
-				"brutalswing",
-				"mudshot"
-			]
+			"abilities": []
 		},
 		"chinchou": {
 			"moves": [
@@ -434,10 +399,7 @@ window.VelvetBuffs = {
 				"velvetpress",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"quagsire": {
 			"moves": [
@@ -474,10 +436,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"undertow"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"corsola": {
 			"moves": [
@@ -486,10 +445,7 @@ window.VelvetBuffs = {
 				"flipturn",
 				"hustleup"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"remoraid": {
 			"moves": [
@@ -497,10 +453,7 @@ window.VelvetBuffs = {
 				"hustleup",
 				"undertow"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"octillery": {
 			"moves": [
@@ -510,7 +463,8 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"hustleup"
+				"hustleup",
+				"undertow"
 			]
 		},
 		"mantine": {
@@ -566,12 +520,7 @@ window.VelvetBuffs = {
 				"sludgebomb",
 				"wavecrash"
 			],
-			"abilities": [],
-			"late": [
-				"aquaring",
-				"sludgebomb",
-				"wavecrash"
-			]
+			"abilities": []
 		},
 		"lotad": {
 			"moves": [
@@ -631,10 +580,7 @@ window.VelvetBuffs = {
 				"chillingwater",
 				"punishment"
 			],
-			"abilities": [],
-			"late": [
-				"chillingwater"
-			]
+			"abilities": []
 		},
 		"wailmer": {
 			"moves": [
@@ -643,10 +589,7 @@ window.VelvetBuffs = {
 				"undertow",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"wailord": {
 			"moves": [
@@ -761,10 +704,7 @@ window.VelvetBuffs = {
 				"rimecleaver",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"sealeo": {
 			"moves": [
@@ -860,10 +800,7 @@ window.VelvetBuffs = {
 				"0": "Torrent",
 				"1": "Proud Chick",
 				"H": "Competitive"
-			},
-			"late": [
-				"auraresonance"
-			]
+			}
 		},
 		"prinplup": {
 			"moves": [
@@ -934,10 +871,7 @@ window.VelvetBuffs = {
 				"wavecharge",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"floatzel": {
 			"moves": [
@@ -1057,10 +991,7 @@ window.VelvetBuffs = {
 				"wavecharge",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"dewott": {
 			"moves": [
@@ -1135,10 +1066,7 @@ window.VelvetBuffs = {
 				"0": "Gluttony",
 				"1": "Tidal Surge",
 				"H": "Torrent"
-			},
-			"late": [
-				"auraresonance"
-			]
+			}
 		},
 		"simipour": {
 			"moves": [
@@ -1184,9 +1112,6 @@ window.VelvetBuffs = {
 				"H": "Torrent"
 			},
 			"late": [
-				"belch",
-				"flipturn",
-				"stuffcheeks",
 				"auraresonance"
 			]
 		},
@@ -1335,11 +1260,7 @@ window.VelvetBuffs = {
 				"flipturn",
 				"skittersmack"
 			],
-			"abilities": [],
-			"late": [
-				"flipturn",
-				"skittersmack"
-			]
+			"abilities": []
 		},
 		"greninjabond": {
 			"moves": [
@@ -1370,14 +1291,7 @@ window.VelvetBuffs = {
 				"waterfall",
 				"craghammer"
 			],
-			"abilities": [],
-			"late": [
-				"aquacutter",
-				"chillingwater",
-				"closecombat",
-				"doublehit",
-				"waterfall"
-			]
+			"abilities": []
 		},
 		"skrelp": {
 			"moves": [
@@ -1416,10 +1330,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"brionne": {
 			"moves": [
@@ -1487,20 +1398,14 @@ window.VelvetBuffs = {
 				"wavecharge",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"araquanid": {
 			"moves": [
 				"wavecharge",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"wimpod": {
 			"moves": [
@@ -1508,10 +1413,7 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"golisopod": {
 			"moves": [
@@ -1529,17 +1431,7 @@ window.VelvetBuffs = {
 				"shoreup",
 				"rapidspin"
 			],
-			"abilities": [],
-			"late": [
-				"agility",
-				"chillingwater",
-				"doublehit",
-				"gunkshot",
-				"nightslash",
-				"pounce",
-				"uturn",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"pyukumuku": {
 			"moves": [
@@ -1577,10 +1469,7 @@ window.VelvetBuffs = {
 				"wavecharge",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"drizzile": {
 			"moves": [
@@ -1718,10 +1607,7 @@ window.VelvetBuffs = {
 				"wavecharge",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"palafin": {
 			"moves": [
@@ -1754,20 +1640,14 @@ window.VelvetBuffs = {
 				"punishment",
 				"velvetpress"
 			],
-			"abilities": [],
-			"late": [
-				"irontail"
-			]
+			"abilities": []
 		},
 		"tatsugiri": {
 			"moves": [
 				"wavecharge",
 				"tripleaxel"
 			],
-			"abilities": [],
-			"late": [
-				"tripleaxel"
-			]
+			"abilities": []
 		},
 		"tatsugiridroopy": {
 			"moves": [
@@ -1823,14 +1703,7 @@ window.VelvetBuffs = {
 				"waterfall",
 				"voltaiclance"
 			],
-			"abilities": [],
-			"late": [
-				"muddywater",
-				"poisonfang",
-				"psychicfangs",
-				"risingvoltage",
-				"waterfall"
-			]
+			"abilities": []
 		},
 		"pincurchin": {
 			"moves": [
@@ -1882,10 +1755,7 @@ window.VelvetBuffs = {
 				"1": "Snow Cloak",
 				"H": "Sheer Force",
 				"V0": "Unaware"
-			},
-			"late": [
-				"auraresonance"
-			]
+			}
 		},
 		"cetitan": {
 			"moves": [
@@ -1916,10 +1786,7 @@ window.VelvetBuffs = {
 				"rimecleaver",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"arceus": {
 			"moves": [
@@ -2105,8 +1972,7 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"fierysting",
-				"anvildrop"
+				"hardpress"
 			]
 		},
 		"mew": {
@@ -2136,12 +2002,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"tremorshot"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance",
-				"fierysting",
-				"anvildrop"
-			]
+			"abilities": []
 		},
 		"simisage": {
 			"moves": [
@@ -2187,9 +2048,6 @@ window.VelvetBuffs = {
 				"H": "Overgrow"
 			},
 			"late": [
-				"belch",
-				"solarblade",
-				"stuffcheeks",
 				"auraresonance"
 			]
 		},
@@ -2235,9 +2093,6 @@ window.VelvetBuffs = {
 				"H": "Blaze"
 			},
 			"late": [
-				"blazekick",
-				"scorchingsands",
-				"stuffcheeks",
 				"auraresonance"
 			]
 		},
@@ -2282,10 +2137,7 @@ window.VelvetBuffs = {
 				"0": "Gluttony",
 				"1": "Verdant Surge",
 				"H": "Overgrow"
-			},
-			"late": [
-				"auraresonance"
-			]
+			}
 		},
 		"pansear": {
 			"moves": [
@@ -2326,10 +2178,7 @@ window.VelvetBuffs = {
 				"0": "Gluttony",
 				"1": "Solar Surge",
 				"H": "Blaze"
-			},
-			"late": [
-				"auraresonance"
-			]
+			}
 		},
 		"litwick": {
 			"moves": [
@@ -2406,10 +2255,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"linoonegalar": {
 			"moves": [
@@ -2446,11 +2292,7 @@ window.VelvetBuffs = {
 				"silktrap",
 				"firstimpression"
 			],
-			"abilities": [],
-			"late": [
-				"assurance",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"beedrill": {
 			"moves": [
@@ -2469,20 +2311,7 @@ window.VelvetBuffs = {
 				"skittersmack",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"icespinner",
-				"bugbuzz",
-				"crosspoison",
-				"doublehit",
-				"dualwingbeat",
-				"lunge",
-				"pollenpuff",
-				"pounce",
-				"screech",
-				"skittersmack",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"ledian": {
 			"moves": [
@@ -2492,10 +2321,7 @@ window.VelvetBuffs = {
 				"cosmicpower",
 				"meteormash"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"mothim": {
 			"moves": [
@@ -2506,10 +2332,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"chrysalisveil"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"volbeat": {
 			"moves": [
@@ -2521,11 +2344,7 @@ window.VelvetBuffs = {
 				"chrysalisveil",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"spidops": {
 			"moves": [
@@ -2533,10 +2352,7 @@ window.VelvetBuffs = {
 				"swordsdance",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"vespiquen": {
 			"moves": [
@@ -2547,11 +2363,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"hustleup"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"parasect": {
 			"moves": [
@@ -2561,10 +2373,7 @@ window.VelvetBuffs = {
 				"rockslide",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"butterfree": {
 			"moves": [
@@ -2603,10 +2412,7 @@ window.VelvetBuffs = {
 				"chrysalisveil",
 				"whirlwind"
 			],
-			"abilities": [],
-			"late": [
-				"whirlwind"
-			]
+			"abilities": []
 		},
 		"wormadam": {
 			"moves": [
@@ -2662,10 +2468,7 @@ window.VelvetBuffs = {
 				"energyball",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"rabsca": {
 			"moves": [
@@ -2746,10 +2549,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"doubleedge",
-				"endure",
-				"mudshot",
-				"trailblaze",
 				"auraresonance"
 			]
 		},
@@ -2816,11 +2615,7 @@ window.VelvetBuffs = {
 				"fakeout",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"fakeout",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"delcatty": {
 			"moves": [
@@ -2854,11 +2649,7 @@ window.VelvetBuffs = {
 				"lunge",
 				"seedbomb"
 			],
-			"abilities": [],
-			"late": [
-				"lunge",
-				"seedbomb"
-			]
+			"abilities": []
 		},
 		"granbull": {
 			"moves": [
@@ -2926,12 +2717,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"bite",
-				"firefang",
-				"icefang",
-				"psychicfangs",
-				"thunderfang",
-				"trailblaze",
 				"auraresonance"
 			]
 		},
@@ -2948,10 +2733,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"doubleteam",
-				"firstimpression",
-				"roar",
-				"trailblaze",
 				"auraresonance"
 			]
 		},
@@ -2995,11 +2776,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"charm",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"banette": {
 			"moves": [
@@ -3033,12 +2810,7 @@ window.VelvetBuffs = {
 				"1": "Frisk",
 				"H": "Cursed Body",
 				"V0": "Prankster"
-			},
-			"late": [
-				"shadowpunch",
-				"slash",
-				"zenheadbutt"
-			]
+			}
 		},
 		"seviper": {
 			"moves": [
@@ -3055,12 +2827,7 @@ window.VelvetBuffs = {
 				"0": "Shed Skin",
 				"1": "Intimidate",
 				"H": "Infiltrator"
-			},
-			"late": [
-				"powerwhip",
-				"scaleshot",
-				"auraresonance"
-			]
+			}
 		},
 		"arbok": {
 			"moves": [
@@ -3083,13 +2850,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"nightslash",
-				"safeguard",
-				"shadowpunch",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"absol": {
 			"moves": [
@@ -3103,14 +2864,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"confuseray",
-				"phantomforce",
-				"shadowsneak",
-				"trailblaze",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"pachirisu": {
 			"moves": [
@@ -3118,10 +2872,7 @@ window.VelvetBuffs = {
 				"voltaiclance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"plusle": {
 			"moves": [
@@ -3159,11 +2910,7 @@ window.VelvetBuffs = {
 				"voltaiclance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"pounce",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"dedenne": {
 			"moves": [
@@ -3174,10 +2921,7 @@ window.VelvetBuffs = {
 				"voltaiclance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"togedemaru": {
 			"moves": [
@@ -3185,10 +2929,7 @@ window.VelvetBuffs = {
 				"voltaiclance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"manectric": {
 			"moves": [
@@ -3202,9 +2943,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"pounce",
-				"supercellslam",
-				"trailblaze",
 				"auraresonance"
 			]
 		},
@@ -3392,14 +3130,7 @@ window.VelvetBuffs = {
 				"selfdestruct",
 				"penance"
 			],
-			"abilities": [],
-			"late": [
-				"boomburst",
-				"flashcannon",
-				"metalsound",
-				"screech",
-				"selfdestruct"
-			]
+			"abilities": []
 		},
 		"grumpig": {
 			"moves": [
@@ -3410,7 +3141,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"hypnosis",
 				"auraresonance"
 			]
 		},
@@ -3425,8 +3155,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"wish",
-				"hustleup",
 				"auraresonance"
 			]
 		},
@@ -3438,7 +3166,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"hustleup",
 				"auraresonance"
 			]
 		},
@@ -3496,10 +3223,7 @@ window.VelvetBuffs = {
 				"wish",
 				"penance"
 			],
-			"abilities": [],
-			"late": [
-				"wish"
-			]
+			"abilities": []
 		},
 		"indeedeef": {
 			"moves": [
@@ -3507,11 +3231,7 @@ window.VelvetBuffs = {
 				"sing",
 				"wish"
 			],
-			"abilities": [],
-			"late": [
-				"sing",
-				"wish"
-			]
+			"abilities": []
 		},
 		"hitmonlee": {
 			"moves": [
@@ -3557,10 +3277,7 @@ window.VelvetBuffs = {
 				"machpunch",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"sawk": {
 			"moves": [
@@ -3571,10 +3288,7 @@ window.VelvetBuffs = {
 				"upperhand",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"hariyama": {
 			"moves": [
@@ -3604,11 +3318,7 @@ window.VelvetBuffs = {
 				"doublehit",
 				"seedbomb"
 			],
-			"abilities": [],
-			"late": [
-				"doublehit",
-				"seedbomb"
-			]
+			"abilities": []
 		},
 		"cottonee": {
 			"moves": [
@@ -3650,10 +3360,7 @@ window.VelvetBuffs = {
 				"rockclimb",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"unown": {
 			"moves": [
@@ -3666,10 +3373,7 @@ window.VelvetBuffs = {
 				"auraresonance",
 				"shufflejab"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"mewtwo": {
 			"moves": [
@@ -3677,10 +3381,7 @@ window.VelvetBuffs = {
 				"rockclimb",
 				"hypnowhirl"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"medicham": {
 			"moves": [
@@ -3690,42 +3391,27 @@ window.VelvetBuffs = {
 				"coaching",
 				"shufflejab"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance",
-				"agility",
-				"blazekick",
-				"coaching"
-			]
+			"abilities": []
 		},
 		"marshadow": {
 			"moves": [
 				"auraresonance",
 				"shufflejab"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"magearna": {
 			"moves": [
 				"auraresonance",
 				"penance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"magearnaoriginal": {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"ironvaliant": {
 			"moves": [
@@ -3734,10 +3420,7 @@ window.VelvetBuffs = {
 				"velvetpress",
 				"velvetguard"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"darmanitan": {
 			"moves": [
@@ -3754,17 +3437,7 @@ window.VelvetBuffs = {
 				"0": "Sheer Force",
 				"1": "Zen Sanctum",
 				"H": "Zen Mode"
-			},
-			"late": [
-				"auraresonance",
-				"trickroom",
-				"temperflare",
-				"fierysting",
-				"hustleup"
-			],
-			"lateAbilities": [
-				"zensanctum"
-			]
+			}
 		},
 		"delibird": {
 			"moves": [
@@ -3795,33 +3468,7 @@ window.VelvetBuffs = {
 				"calmmind",
 				"bellydrum"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance",
-				"electricterrain",
-				"encore",
-				"flipturn",
-				"hydropump",
-				"playrough",
-				"powdersnow",
-				"taunt",
-				"uturn",
-				"whirlpool",
-				"presentsurge",
-				"liquidation",
-				"aquajet",
-				"hurricane",
-				"roost",
-				"knockoff",
-				"iciclecrash",
-				"chillyreception",
-				"trick",
-				"switcheroo",
-				"surf",
-				"focusblast",
-				"calmmind",
-				"bellydrum"
-			]
+			"abilities": []
 		},
 		"flabebe": {
 			"moves": [
@@ -3879,7 +3526,6 @@ window.VelvetBuffs = {
 				"H": "Symbiosis"
 			},
 			"late": [
-				"grassyglide",
 				"solarnectar",
 				"penance",
 				"velvetpress",
@@ -3913,11 +3559,7 @@ window.VelvetBuffs = {
 				"trailblaze",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"trailblaze",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"spinda": {
 			"moves": [
@@ -3926,20 +3568,14 @@ window.VelvetBuffs = {
 				"slackoff",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"kricketune": {
 			"moves": [
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"sunflora": {
 			"moves": [
@@ -3961,10 +3597,7 @@ window.VelvetBuffs = {
 				"1": "Frisk",
 				"H": "Telepathy",
 				"V0": "Twisted Dimensions"
-			},
-			"lateAbilities": [
-				"twisteddimensions"
-			]
+			}
 		},
 		"stunfiskgalar": {
 			"moves": [
@@ -3993,9 +3626,6 @@ window.VelvetBuffs = {
 			},
 			"late": [
 				"auraresonance"
-			],
-			"lateAbilities": [
-				"comatose"
 			]
 		},
 		"zoroark": {
@@ -4027,10 +3657,7 @@ window.VelvetBuffs = {
 			"slots": {
 				"0": "Illusion",
 				"1": "Imposter"
-			},
-			"late": [
-				"auraresonance"
-			]
+			}
 		},
 		"snorlax": {
 			"moves": [
@@ -4062,10 +3689,7 @@ window.VelvetBuffs = {
 				"1": "Hydration",
 				"H": "Gooey",
 				"V0": "Unaware"
-			},
-			"late": [
-				"gigadrain"
-			]
+			}
 		},
 		"goodrahisui": {
 			"moves": [
@@ -4081,10 +3705,7 @@ window.VelvetBuffs = {
 				"1": "Shell Armor",
 				"H": "Gooey",
 				"V0": "Unaware"
-			},
-			"late": [
-				"ancientpower"
-			]
+			}
 		},
 		"registeel": {
 			"moves": [
@@ -4099,10 +3720,7 @@ window.VelvetBuffs = {
 				"0": "Clear Body",
 				"1": "Unaware",
 				"H": "Light Metal"
-			},
-			"late": [
-				"metalburst"
-			]
+			}
 		},
 		"bronzong": {
 			"moves": [
@@ -4221,10 +3839,7 @@ window.VelvetBuffs = {
 				"1": "Ice Body",
 				"H": "Sturdy",
 				"V0": "Unaware"
-			},
-			"late": [
-				"ancientpower"
-			]
+			}
 		},
 		"steelix": {
 			"moves": [
@@ -4239,7 +3854,10 @@ window.VelvetBuffs = {
 				"1": "Sturdy",
 				"H": "Sheer Force",
 				"V0": "Unaware"
-			}
+			},
+			"late": [
+				"hardpress"
+			]
 		},
 		"carbink": {
 			"moves": [
@@ -4285,10 +3903,7 @@ window.VelvetBuffs = {
 				"0": "Effect Spore",
 				"1": "Unaware",
 				"H": "Regenerator"
-			},
-			"late": [
-				"corrosivegas"
-			]
+			}
 		},
 		"cresselia": {
 			"moves": [
@@ -4372,10 +3987,7 @@ window.VelvetBuffs = {
 				"solarnectar",
 				"oxidize"
 			],
-			"abilities": [],
-			"late": [
-				"toxicspikes"
-			]
+			"abilities": []
 		},
 		"exeggutor": {
 			"moves": [
@@ -4421,7 +4033,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"megahorn",
 				"auraresonance"
 			]
 		},
@@ -4432,10 +4043,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"chrysalisveil"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"appletun": {
 			"moves": [
@@ -4450,10 +4058,7 @@ window.VelvetBuffs = {
 				"earthquake",
 				"hustleup"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"abomasnow": {
 			"moves": [
@@ -4461,10 +4066,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"rimecleaver"
 			],
-			"abilities": [],
-			"late": [
-				"icehammer"
-			]
+			"abilities": []
 		},
 		"sceptile": {
 			"moves": [
@@ -4473,10 +4075,7 @@ window.VelvetBuffs = {
 				"dragonrush",
 				"solarnectar"
 			],
-			"abilities": [],
-			"late": [
-				"dragonrush"
-			]
+			"abilities": []
 		},
 		"meganium": {
 			"moves": [
@@ -4486,12 +4085,7 @@ window.VelvetBuffs = {
 				"pollenpuff",
 				"solarnectar"
 			],
-			"abilities": [],
-			"late": [
-				"dazzlinggleam",
-				"leafblade",
-				"pollenpuff"
-			]
+			"abilities": []
 		},
 		"arboliva": {
 			"moves": [
@@ -4512,15 +4106,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"solarnectar"
 			],
-			"abilities": [],
-			"late": [
-				"doublehit",
-				"firespin",
-				"flareblitz",
-				"swagger",
-				"thunderfang",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"cradily": {
 			"moves": [
@@ -4557,11 +4143,7 @@ window.VelvetBuffs = {
 				"1": "Poison Point",
 				"H": "Technician",
 				"V0": "Masquerade"
-			},
-			"late": [
-				"charm",
-				"trailblaze"
-			]
+			}
 		},
 		"trevenant": {
 			"moves": [
@@ -4569,10 +4151,7 @@ window.VelvetBuffs = {
 				"shadowpunch",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"shadowpunch"
-			]
+			"abilities": []
 		},
 		"gourgeist": {
 			"moves": [
@@ -4605,11 +4184,7 @@ window.VelvetBuffs = {
 				"1": "Frisk",
 				"H": "Insomnia",
 				"V0": "Harvest Lantern"
-			},
-			"late": [
-				"hypnosis",
-				"selfdestruct"
-			]
+			}
 		},
 		"vileplume": {
 			"moves": [
@@ -4634,8 +4209,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"growth",
-				"steelroller",
 				"auraresonance"
 			]
 		},
@@ -4676,17 +4249,18 @@ window.VelvetBuffs = {
 				"solarnectar",
 				"oxidize"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas"
-			]
+			"abilities": []
 		},
 		"gloom": {
 			"moves": [
 				"solarnectar",
 				"oxidize"
 			],
-			"abilities": []
+			"abilities": [],
+			"late": [
+				"solarnectar",
+				"oxidize"
+			]
 		},
 		"croagunk": {
 			"moves": [
@@ -4695,54 +4269,47 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"salandit": {
 			"moves": [
 				"corrosivegas",
 				"oxidize"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas"
-			]
+			"abilities": []
 		},
 		"grimer": {
 			"moves": [
 				"corrosivegas",
 				"oxidize"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas"
-			]
+			"abilities": []
 		},
 		"muk": {
 			"moves": [
 				"oxidize"
 			],
-			"abilities": []
+			"abilities": [],
+			"late": [
+				"oxidize"
+			]
 		},
 		"grimeralola": {
 			"moves": [
 				"corrosivegas",
 				"oxidize"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas"
-			]
+			"abilities": []
 		},
 		"mukalola": {
 			"moves": [
 				"punishment",
 				"oxidize"
 			],
-			"abilities": []
+			"abilities": [],
+			"late": [
+				"oxidize"
+			]
 		},
 		"gulpin": {
 			"moves": [
@@ -4750,10 +4317,7 @@ window.VelvetBuffs = {
 				"slackoff",
 				"oxidize"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas"
-			]
+			"abilities": []
 		},
 		"swalot": {
 			"moves": [
@@ -4762,7 +4326,7 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"skittersmack"
+				"oxidize"
 			]
 		},
 		"drifloon": {
@@ -4770,25 +4334,22 @@ window.VelvetBuffs = {
 				"corrosivegas",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas"
-			]
+			"abilities": []
 		},
 		"drifblim": {
 			"moves": [
 				"chillingmist"
 			],
-			"abilities": []
+			"abilities": [],
+			"late": [
+				"chillingmist"
+			]
 		},
 		"varoom": {
 			"moves": [
 				"corrosivegas"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas"
-			]
+			"abilities": []
 		},
 		"revavroom": {
 			"moves": [],
@@ -4800,11 +4361,7 @@ window.VelvetBuffs = {
 				"slackoff",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"foongus": {
 			"moves": [
@@ -4819,10 +4376,7 @@ window.VelvetBuffs = {
 				"0": "Effect Spore",
 				"1": "Unaware",
 				"H": "Regenerator"
-			},
-			"late": [
-				"corrosivegas"
-			]
+			}
 		},
 		"toxel": {
 			"moves": [
@@ -4830,11 +4384,7 @@ window.VelvetBuffs = {
 				"oxidize",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"toxtricity": {
 			"moves": [
@@ -4844,7 +4394,7 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"zapcannon",
+				"oxidize",
 				"auraresonance"
 			]
 		},
@@ -4856,7 +4406,7 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"paraboliccharge",
+				"oxidize",
 				"auraresonance"
 			]
 		},
@@ -4865,26 +4415,23 @@ window.VelvetBuffs = {
 				"corrosivegas",
 				"velvetpress"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas"
-			]
+			"abilities": []
 		},
 		"glimmora": {
 			"moves": [
 				"velvetpress"
 			],
-			"abilities": []
+			"abilities": [],
+			"late": [
+				"velvetpress"
+			]
 		},
 		"pecharunt": {
 			"moves": [
 				"corrosivegas",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"corrosivegas"
-			]
+			"abilities": []
 		},
 		"froslass": {
 			"moves": [
@@ -4892,11 +4439,7 @@ window.VelvetBuffs = {
 				"phantomforce",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"nastyplot",
-				"phantomforce"
-			]
+			"abilities": []
 		},
 		"smoochum": {
 			"moves": [
@@ -4908,10 +4451,7 @@ window.VelvetBuffs = {
 				"penance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"mrrime": {
 			"moves": [
@@ -4928,12 +4468,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"chillingwater",
-				"frostbreath",
-				"haze",
-				"icespinner",
-				"sheercold",
-				"snowscape",
 				"auraresonance"
 			]
 		},
@@ -4956,10 +4490,7 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"lopunny": {
 			"moves": [
@@ -4977,13 +4508,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"cottonguard",
-				"drainingkiss",
-				"dynamicpunch",
-				"machpunch",
-				"pounce",
-				"swordsdance",
-				"trailblaze",
 				"auraresonance"
 			]
 		},
@@ -4994,10 +4518,7 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"snorunt": {
 			"moves": [
@@ -5074,10 +4595,7 @@ window.VelvetBuffs = {
 				"0": "Clear Body",
 				"1": "Permafrost Core",
 				"H": "Ice Body"
-			},
-			"late": [
-				"mirrorcoat"
-			]
+			}
 		},
 		"beartic": {
 			"moves": [
@@ -5097,10 +4615,7 @@ window.VelvetBuffs = {
 				"rimecleaver",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"vanillite": {
 			"moves": [
@@ -5126,8 +4641,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"chillingwater",
-				"icespinner",
 				"chillingmist"
 			]
 		},
@@ -5144,10 +4657,7 @@ window.VelvetBuffs = {
 				"rimecleaver",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"piloswine": {
 			"moves": [
@@ -5197,7 +4707,6 @@ window.VelvetBuffs = {
 				"H": "Ice Body"
 			},
 			"late": [
-				"playrough",
 				"auraresonance"
 			]
 		},
@@ -5226,10 +4735,7 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"mienshao": {
 			"moves": [
@@ -5248,21 +4754,14 @@ window.VelvetBuffs = {
 				"auraresonance",
 				"shufflejab"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"growlithe": {
 			"moves": [
 				"fierysting",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"arcanine": {
 			"moves": [
@@ -5280,10 +4779,7 @@ window.VelvetBuffs = {
 				"carrionfeast",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"houndoom": {
 			"moves": [
@@ -5293,7 +4789,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"scorchingsands",
 				"carrionfeast",
 				"auraresonance"
 			]
@@ -5302,10 +4797,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"magmar": {
 			"moves": [
@@ -5341,26 +4833,14 @@ window.VelvetBuffs = {
 				"0": "Hustle",
 				"1": "Zen Sanctum",
 				"H": "Inner Focus"
-			},
-			"late": [
-				"hustleup",
-				"auraresonance",
-				"fierysting"
-			],
-			"lateAbilities": [
-				"zensanctum"
-			]
+			}
 		},
 		"tepig": {
 			"moves": [
 				"fierysting",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"pignite": {
 			"moves": [
@@ -5385,11 +4865,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"slackoff",
-				"focusenergy",
-				"scorchingsands",
-				"solarblade",
-				"stormthrow",
 				"fierysting",
 				"auraresonance"
 			]
@@ -5400,12 +4875,7 @@ window.VelvetBuffs = {
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"hustleup",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"torracat": {
 			"moves": [
@@ -5440,10 +4910,7 @@ window.VelvetBuffs = {
 				"tremorshot",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"camerupt": {
 			"moves": [
@@ -5453,7 +4920,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"burningjealousy",
 				"tremorshot",
 				"auraresonance"
 			]
@@ -5481,8 +4947,6 @@ window.VelvetBuffs = {
 				"H": "Guts"
 			},
 			"late": [
-				"playrough",
-				"fierysting",
 				"auraresonance"
 			]
 		},
@@ -5492,11 +4956,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"rapidash": {
 			"moves": [
@@ -5529,19 +4989,13 @@ window.VelvetBuffs = {
 				"solarnectar",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"skiddo": {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"shroomish": {
 			"moves": [
@@ -5566,10 +5020,7 @@ window.VelvetBuffs = {
 				"twilightexit",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"turtwig": {
 			"moves": [
@@ -5602,10 +5053,7 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"joltik": {
 			"moves": [],
@@ -5620,10 +5068,7 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"ninjask": {
 			"moves": [
@@ -5631,10 +5076,7 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"yanmega": {
 			"moves": [
@@ -5648,11 +5090,7 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"circlethrow",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"pinsir": {
 			"moves": [
@@ -5665,15 +5103,7 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"aerialace",
-				"circlethrow",
-				"detect",
-				"hardpress",
-				"lunge",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"durant": {
 			"moves": [
@@ -5682,11 +5112,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"hustleup"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"escavalier": {
 			"moves": [
@@ -5694,10 +5120,7 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"accelgor": {
 			"moves": [
@@ -5712,10 +5135,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"craghammer"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"crustle": {
 			"moves": [
@@ -5735,7 +5155,10 @@ window.VelvetBuffs = {
 				"hardpress",
 				"craghammer"
 			],
-			"abilities": []
+			"abilities": [],
+			"late": [
+				"hardpress"
+			]
 		},
 		"lairon": {
 			"moves": [
@@ -5768,7 +5191,10 @@ window.VelvetBuffs = {
 				"1": "Sturdy",
 				"H": "Weak Armor",
 				"V0": "Unaware"
-			}
+			},
+			"late": [
+				"hardpress"
+			]
 		},
 		"shieldon": {
 			"moves": [
@@ -5783,7 +5209,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"steelroller",
 				"craghammer"
 			]
 		},
@@ -5792,7 +5217,10 @@ window.VelvetBuffs = {
 				"hardpress",
 				"craghammer"
 			],
-			"abilities": []
+			"abilities": [],
+			"late": [
+				"hardpress"
+			]
 		},
 		"probopass": {
 			"moves": [
@@ -5817,13 +5245,19 @@ window.VelvetBuffs = {
 				"1": "Heatproof",
 				"H": "Heavy Metal",
 				"V0": "Unaware"
-			}
+			},
+			"late": [
+				"hardpress"
+			]
 		},
 		"klink": {
 			"moves": [
 				"hardpress"
 			],
-			"abilities": []
+			"abilities": [],
+			"late": [
+				"hardpress"
+			]
 		},
 		"klang": {
 			"moves": [],
@@ -5840,7 +5274,7 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"auraresonance"
+				"hardpress"
 			]
 		},
 		"copperajah": {
@@ -5866,10 +5300,7 @@ window.VelvetBuffs = {
 				"penance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"claydol": {
 			"moves": [
@@ -5921,7 +5352,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"charm",
 				"auraresonance"
 			]
 		},
@@ -5961,7 +5391,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"airslash",
 				"penance",
 				"velvetpress",
 				"velvetguard"
@@ -5999,10 +5428,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"uturn"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"gardevoir": {
 			"moves": [
@@ -6025,10 +5451,7 @@ window.VelvetBuffs = {
 				"velvetpress",
 				"velvetguard"
 			],
-			"abilities": [],
-			"late": [
-				"hypnosis"
-			]
+			"abilities": []
 		},
 		"slurpuff": {
 			"moves": [
@@ -6079,11 +5502,7 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"airslash",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"infernape": {
 			"moves": [
@@ -6113,7 +5532,6 @@ window.VelvetBuffs = {
 				"H": "Iron Fist"
 			},
 			"late": [
-				"fierysting",
 				"auraresonance"
 			]
 		},
@@ -6138,10 +5556,7 @@ window.VelvetBuffs = {
 				"undertow",
 				"oxidize"
 			],
-			"abilities": [],
-			"late": [
-				"poisonjab"
-			]
+			"abilities": []
 		},
 		"noivern": {
 			"moves": [],
@@ -6181,11 +5596,7 @@ window.VelvetBuffs = {
 				"chillingwater",
 				"snowscape"
 			],
-			"abilities": [],
-			"late": [
-				"chillingwater",
-				"snowscape"
-			]
+			"abilities": []
 		},
 		"weavile": {
 			"moves": [
@@ -6240,10 +5651,7 @@ window.VelvetBuffs = {
 				"psychup",
 				"chillingwater"
 			],
-			"abilities": [],
-			"late": [
-				"chillingwater"
-			]
+			"abilities": []
 		},
 		"cofagrigus": {
 			"moves": [
@@ -6254,13 +5662,7 @@ window.VelvetBuffs = {
 				"shadowpunch",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"confuseray",
-				"gigadrain",
-				"selfdestruct",
-				"shadowpunch"
-			]
+			"abilities": []
 		},
 		"drampa": {
 			"moves": [
@@ -6271,14 +5673,7 @@ window.VelvetBuffs = {
 				"triattack",
 				"whirlwind"
 			],
-			"abilities": [],
-			"late": [
-				"bodyslam",
-				"dragoncheer",
-				"earthpower",
-				"triattack",
-				"whirlwind"
-			]
+			"abilities": []
 		},
 		"annihilape": {
 			"moves": [
@@ -6289,9 +5684,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"psychup",
-				"stormthrow",
-				"torment",
 				"auraresonance"
 			]
 		},
@@ -6301,10 +5693,7 @@ window.VelvetBuffs = {
 				"hustleup",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"umbreon": {
 			"moves": [
@@ -6329,7 +5718,6 @@ window.VelvetBuffs = {
 				"H": "Inner Focus"
 			},
 			"late": [
-				"playrough",
 				"auraresonance"
 			]
 		},
@@ -6353,7 +5741,6 @@ window.VelvetBuffs = {
 				"H": "Quick Feet"
 			},
 			"late": [
-				"playrough",
 				"auraresonance"
 			]
 		},
@@ -6378,8 +5765,6 @@ window.VelvetBuffs = {
 				"H": "Magic Bounce"
 			},
 			"late": [
-				"playrough",
-				"safeguard",
 				"auraresonance"
 			]
 		},
@@ -6404,11 +5789,6 @@ window.VelvetBuffs = {
 				"H": "Chlorophyll"
 			},
 			"late": [
-				"playrough",
-				"recover",
-				"teleport",
-				"healingwish",
-				"focusblast",
 				"auraresonance"
 			]
 		},
@@ -6422,16 +5802,7 @@ window.VelvetBuffs = {
 				"trailblaze",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"acidspray",
-				"doublehit",
-				"gunkshot",
-				"leechlife",
-				"pounce",
-				"trailblaze",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"sirfetchd": {
 			"moves": [
@@ -6443,9 +5814,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"aerialace",
-				"featherdance",
-				"slash",
 				"auraresonance"
 			]
 		},
@@ -6464,10 +5832,7 @@ window.VelvetBuffs = {
 				"trailblaze",
 				"trick"
 			],
-			"abilities": [],
-			"late": [
-				"hyperbeam"
-			]
+			"abilities": []
 		},
 		"garbodor": {
 			"moves": [
@@ -6476,12 +5841,7 @@ window.VelvetBuffs = {
 				"poisonjab",
 				"oxidize"
 			],
-			"abilities": [],
-			"late": [
-				"ancientpower",
-				"mudshot",
-				"poisonjab"
-			]
+			"abilities": []
 		},
 		"kleavor": {
 			"moves": [
@@ -6491,7 +5851,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"ancientpower",
 				"hivefrenzy",
 				"fierysting"
 			]
@@ -6505,14 +5864,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"punishment"
 			],
-			"abilities": [],
-			"late": [
-				"assurance",
-				"pinmissile",
-				"powerwhip",
-				"hivefrenzy",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"zoroarkhisui": {
 			"moves": [
@@ -6542,11 +5894,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"bite",
-				"bulkup",
-				"spikes",
-				"thunderwave",
-				"hustleup",
 				"auraresonance"
 			]
 		},
@@ -6557,13 +5904,7 @@ window.VelvetBuffs = {
 				"bulkup",
 				"focusblast"
 			],
-			"abilities": [],
-			"late": [
-				"blazekick",
-				"brickbreak",
-				"bulkup",
-				"focusblast"
-			]
+			"abilities": []
 		},
 		"talonflame": {
 			"moves": [
@@ -6572,13 +5913,7 @@ window.VelvetBuffs = {
 				"whirlwind",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"blazekick",
-				"skyattack",
-				"whirlwind",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"machamp": {
 			"moves": [
@@ -6590,9 +5925,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"brutalswing",
-				"drainpunch",
-				"stormthrow",
 				"auraresonance"
 			]
 		},
@@ -6609,10 +5941,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"brutalswing",
-				"comeuppance",
-				"detect",
-				"headlongrush",
 				"auraresonance"
 			]
 		},
@@ -6627,7 +5955,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"fierysting",
 				"auraresonance"
 			]
 		},
@@ -6639,7 +5966,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"burnup",
 				"auraresonance"
 			]
 		},
@@ -6652,8 +5978,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"burnup",
-				"hyperbeam",
 				"auraresonance"
 			]
 		},
@@ -6666,8 +5990,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"burnup",
-				"gigaimpact",
 				"auraresonance"
 			]
 		},
@@ -6678,12 +6000,7 @@ window.VelvetBuffs = {
 				"snowscape",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"chillingwater",
-				"icespinner",
-				"snowscape"
-			]
+			"abilities": []
 		},
 		"grapploct": {
 			"moves": [
@@ -6695,9 +6012,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"chillingwater",
-				"machpunch",
-				"stormthrow",
 				"auraresonance"
 			]
 		},
@@ -6708,13 +6022,7 @@ window.VelvetBuffs = {
 				"selfdestruct",
 				"voltswitch"
 			],
-			"abilities": [],
-			"late": [
-				"confuseray",
-				"metalsound",
-				"selfdestruct",
-				"voltswitch"
-			]
+			"abilities": []
 		},
 		"runerigus": {
 			"moves": [
@@ -6725,14 +6033,7 @@ window.VelvetBuffs = {
 				"shadowpunch",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"confuseray",
-				"gigadrain",
-				"psyshock",
-				"selfdestruct",
-				"shadowpunch"
-			]
+			"abilities": []
 		},
 		"furfrou": {
 			"moves": [
@@ -6748,18 +6049,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"crunch",
-				"doubleedge",
-				"endure",
-				"firefang",
-				"icefang",
-				"psychicfangs",
-				"thunderfang",
-				"trailblaze",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"raichu": {
 			"moves": [
@@ -6771,10 +6061,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"dazzlinggleam",
-				"drainpunch",
-				"sparkscamper",
-				"voltaiclance",
 				"auraresonance"
 			]
 		},
@@ -6788,10 +6074,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"dazzlinggleam",
-				"sparkscamper",
-				"penance",
-				"voltaiclance",
 				"auraresonance"
 			]
 		},
@@ -6802,12 +6084,7 @@ window.VelvetBuffs = {
 				"zenheadbutt",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"doublehit",
-				"poltergeist",
-				"zenheadbutt"
-			]
+			"abilities": []
 		},
 		"malamar": {
 			"moves": [
@@ -6819,31 +6096,20 @@ window.VelvetBuffs = {
 				"punishment",
 				"hypnowhirl"
 			],
-			"abilities": [],
-			"late": [
-				"doublehit",
-				"poisonjab",
-				"zenheadbutt"
-			]
+			"abilities": []
 		},
 		"tyrantrum": {
 			"moves": [
 				"dragoncheer",
 				"craghammer"
 			],
-			"abilities": [],
-			"late": [
-				"dragoncheer"
-			]
+			"abilities": []
 		},
 		"pidgeot": {
 			"moves": [
 				"dualwingbeat"
 			],
-			"abilities": [],
-			"late": [
-				"dualwingbeat"
-			]
+			"abilities": []
 		},
 		"scrafty": {
 			"moves": [
@@ -6856,7 +6122,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"dynamicpunch",
 				"auraresonance"
 			]
 		},
@@ -6866,10 +6131,7 @@ window.VelvetBuffs = {
 				"punishment",
 				"velvetpress"
 			],
-			"abilities": [],
-			"late": [
-				"dynamicpunch"
-			]
+			"abilities": []
 		},
 		"corviknight": {
 			"moves": [
@@ -6877,10 +6139,7 @@ window.VelvetBuffs = {
 				"punishment",
 				"velvetpress"
 			],
-			"abilities": [],
-			"late": [
-				"featherdance"
-			]
+			"abilities": []
 		},
 		"kecleon": {
 			"moves": [
@@ -6889,13 +6148,7 @@ window.VelvetBuffs = {
 				"scaleshot",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"firstimpression",
-				"powerwhip",
-				"scaleshot",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"krookodile": {
 			"moves": [
@@ -6907,8 +6160,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"fissure",
-				"ironhead",
 				"auraresonance"
 			]
 		},
@@ -6920,8 +6171,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"fissure",
-				"trailblaze",
 				"auraresonance"
 			]
 		},
@@ -6935,7 +6184,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"focusenergy",
 				"auraresonance"
 			]
 		},
@@ -6943,10 +6191,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"frostbreath"
 			],
-			"abilities": [],
-			"late": [
-				"frostbreath"
-			]
+			"abilities": []
 		},
 		"klefki": {
 			"moves": [
@@ -6955,10 +6200,7 @@ window.VelvetBuffs = {
 				"velvetpress",
 				"velvetguard"
 			],
-			"abilities": [],
-			"late": [
-				"futuresight"
-			]
+			"abilities": []
 		},
 		"golurk": {
 			"moves": [
@@ -6966,29 +6208,19 @@ window.VelvetBuffs = {
 				"ironhead",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"headlongrush",
-				"ironhead"
-			]
+			"abilities": []
 		},
 		"terrakion": {
 			"moves": [
 				"headsmash"
 			],
-			"abilities": [],
-			"late": [
-				"headsmash"
-			]
+			"abilities": []
 		},
 		"virizion": {
 			"moves": [
 				"hornleech"
 			],
-			"abilities": [],
-			"late": [
-				"hornleech"
-			]
+			"abilities": []
 		},
 		"crabominable": {
 			"moves": [
@@ -6998,11 +6230,7 @@ window.VelvetBuffs = {
 				"rimecleaver",
 				"shufflejab"
 			],
-			"abilities": [],
-			"late": [
-				"iciclespear",
-				"machpunch"
-			]
+			"abilities": []
 		},
 		"taurospaldeacombat": {
 			"moves": [
@@ -7013,10 +6241,7 @@ window.VelvetBuffs = {
 				"uproar",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"taurospaldeablaze": {
 			"moves": [
@@ -7028,11 +6253,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"excadrill": {
 			"moves": [
@@ -7041,7 +6262,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"megahorn",
 				"auraresonance"
 			]
 		},
@@ -7054,7 +6274,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"mysticalfire",
 				"auraresonance"
 			]
 		},
@@ -7063,10 +6282,7 @@ window.VelvetBuffs = {
 				"meteorbeam",
 				"craghammer"
 			],
-			"abilities": [],
-			"late": [
-				"meteorbeam"
-			]
+			"abilities": []
 		},
 		"heliolisk": {
 			"moves": [
@@ -7075,13 +6291,7 @@ window.VelvetBuffs = {
 				"shedtail",
 				"trailblaze"
 			],
-			"abilities": [],
-			"late": [
-				"morningsun",
-				"pounce",
-				"shedtail",
-				"trailblaze"
-			]
+			"abilities": []
 		},
 		"mimikyu": {
 			"moves": [
@@ -7091,10 +6301,7 @@ window.VelvetBuffs = {
 				"velvetpress",
 				"velvetguard"
 			],
-			"abilities": [],
-			"late": [
-				"nightslash"
-			]
+			"abilities": []
 		},
 		"ampharos": {
 			"moves": [
@@ -7107,8 +6314,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"paraboliccharge",
-				"risingvoltage",
 				"auraresonance"
 			]
 		},
@@ -7120,11 +6325,7 @@ window.VelvetBuffs = {
 				"tremorshot",
 				"oxidize"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"nidoking": {
 			"moves": [
@@ -7137,8 +6338,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"fierysting",
-				"hustleup",
 				"auraresonance"
 			]
 		},
@@ -7148,10 +6347,7 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"primeape": {
 			"moves": [
@@ -7161,6 +6357,7 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
+				"shufflejab",
 				"auraresonance"
 			]
 		},
@@ -7170,10 +6367,7 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"machoke": {
 			"moves": [
@@ -7183,6 +6377,7 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
+				"shufflejab",
 				"auraresonance"
 			]
 		},
@@ -7193,10 +6388,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"electabuzz": {
 			"moves": [
@@ -7217,6 +6409,7 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
+				"voltaiclance",
 				"auraresonance"
 			]
 		},
@@ -7261,9 +6454,6 @@ window.VelvetBuffs = {
 			},
 			"late": [
 				"auraresonance"
-			],
-			"lateAbilities": [
-				"comatose"
 			]
 		},
 		"exploud": {
@@ -7290,10 +6480,7 @@ window.VelvetBuffs = {
 				"1": "Guts",
 				"H": "Sheer Force",
 				"V0": "Unaware"
-			},
-			"late": [
-				"auraresonance"
-			]
+			}
 		},
 		"groudon": {
 			"moves": [
@@ -7317,11 +6504,7 @@ window.VelvetBuffs = {
 				"0": "Blaze",
 				"1": "Kindling Crown",
 				"H": "Iron Fist"
-			},
-			"late": [
-				"fierysting",
-				"auraresonance"
-			]
+			}
 		},
 		"monferno": {
 			"moves": [
@@ -7340,6 +6523,7 @@ window.VelvetBuffs = {
 			},
 			"late": [
 				"fierysting",
+				"shufflejab",
 				"auraresonance"
 			]
 		},
@@ -7358,10 +6542,7 @@ window.VelvetBuffs = {
 				"carrionfeast",
 				"punishment"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"giratina": {
 			"moves": [
@@ -7389,10 +6570,7 @@ window.VelvetBuffs = {
 				"safeguard",
 				"slackoff"
 			],
-			"abilities": [],
-			"late": [
-				"safeguard"
-			]
+			"abilities": []
 		},
 		"regidrago": {
 			"moves": [
@@ -7400,10 +6578,7 @@ window.VelvetBuffs = {
 				"slackoff",
 				"velvetpress"
 			],
-			"abilities": [],
-			"late": [
-				"safeguard"
-			]
+			"abilities": []
 		},
 		"pyroar": {
 			"moves": [
@@ -7413,8 +6588,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"scorchingsands",
-				"hustleup",
 				"auraresonance"
 			]
 		},
@@ -7427,20 +6600,13 @@ window.VelvetBuffs = {
 				"velvetpress",
 				"velvetguard"
 			],
-			"abilities": [],
-			"late": [
-				"screech",
-				"woodhammer"
-			]
+			"abilities": []
 		},
 		"metagross": {
 			"moves": [
 				"shadowpunch"
 			],
-			"abilities": [],
-			"late": [
-				"shadowpunch"
-			]
+			"abilities": []
 		},
 		"gholdengo": {
 			"moves": [
@@ -7448,30 +6614,20 @@ window.VelvetBuffs = {
 				"surf",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"shadowpunch",
-				"surf"
-			]
+			"abilities": []
 		},
 		"salamence": {
 			"moves": [
 				"slash"
 			],
-			"abilities": [],
-			"late": [
-				"slash"
-			]
+			"abilities": []
 		},
 		"venusaur": {
 			"moves": [
 				"sludgewave",
 				"solarnectar"
 			],
-			"abilities": [],
-			"late": [
-				"sludgewave"
-			]
+			"abilities": []
 		},
 		"forretress": {
 			"moves": [
@@ -7479,11 +6635,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"chrysalisveil"
 			],
-			"abilities": [],
-			"late": [
-				"steelroller",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"houndstone": {
 			"moves": [
@@ -7496,8 +6648,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"swagger",
-				"zenheadbutt",
 				"auraresonance"
 			]
 		},
@@ -7505,10 +6655,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"toxicspikes"
 			],
-			"abilities": [],
-			"late": [
-				"toxicspikes"
-			]
+			"abilities": []
 		},
 		"grafaiai": {
 			"moves": [
@@ -7517,7 +6664,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"toxicspikes",
 				"auraresonance"
 			]
 		},
@@ -7526,10 +6672,7 @@ window.VelvetBuffs = {
 				"whirlwind",
 				"velvetpress"
 			],
-			"abilities": [],
-			"late": [
-				"whirlwind"
-			]
+			"abilities": []
 		},
 		"latios": {
 			"moves": [
@@ -7537,10 +6680,7 @@ window.VelvetBuffs = {
 				"penance",
 				"velvetpress"
 			],
-			"abilities": [],
-			"late": [
-				"wish"
-			]
+			"abilities": []
 		},
 		"gengar": {
 			"moves": [
@@ -7635,7 +6775,6 @@ window.VelvetBuffs = {
 				"V0": "Prankster"
 			},
 			"late": [
-				"hustleup",
 				"auraresonance"
 			]
 		},
@@ -7655,10 +6794,7 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"lokix": {
 			"moves": [
@@ -7666,10 +6802,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"punishment"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"ribombee": {
 			"moves": [
@@ -7687,47 +6820,32 @@ window.VelvetBuffs = {
 				"fierysting",
 				"craghammer"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"buzzwole": {
 			"moves": [
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"centiskorch": {
 			"moves": [
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"slitherwing": {
 			"moves": [
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"qwilfishhisui": {
 			"moves": [
 				"fierysting",
 				"undertow"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"overqwil": {
 			"moves": [
@@ -7737,7 +6855,8 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"fierysting"
+				"fierysting",
+				"undertow"
 			]
 		},
 		"heatmor": {
@@ -7745,11 +6864,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"marowakalola": {
 			"moves": [
@@ -7758,7 +6873,8 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"fierysting"
+				"fierysting",
+				"chillingmist"
 			]
 		},
 		"venomoth": {
@@ -7813,20 +6929,14 @@ window.VelvetBuffs = {
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"miltank": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"greedent": {
 			"moves": [
@@ -7855,10 +6965,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"unfezant": {
 			"moves": [
@@ -7881,10 +6988,7 @@ window.VelvetBuffs = {
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"meowscarada": {
 			"moves": [
@@ -7894,7 +6998,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"hustleup",
 				"auraresonance"
 			]
 		},
@@ -7903,10 +7006,7 @@ window.VelvetBuffs = {
 				"hustleup",
 				"voltaiclance"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"nidoranf": {
 			"moves": [
@@ -7916,12 +7016,7 @@ window.VelvetBuffs = {
 				"oxidize",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup",
-				"fierysting",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"nidorina": {
 			"moves": [
@@ -7933,7 +7028,9 @@ window.VelvetBuffs = {
 			"abilities": [],
 			"late": [
 				"hustleup",
-				"fierysting"
+				"fierysting",
+				"tremorshot",
+				"oxidize"
 			]
 		},
 		"nidoranm": {
@@ -7944,12 +7041,7 @@ window.VelvetBuffs = {
 				"oxidize",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup",
-				"fierysting",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"nidorino": {
 			"moves": [
@@ -7963,6 +7055,8 @@ window.VelvetBuffs = {
 			"late": [
 				"hustleup",
 				"fierysting",
+				"tremorshot",
+				"oxidize",
 				"auraresonance"
 			]
 		},
@@ -7973,10 +7067,7 @@ window.VelvetBuffs = {
 				"velvetpress",
 				"velvetguard"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"togetic": {
 			"moves": [
@@ -7987,7 +7078,10 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"hustleup"
+				"hustleup",
+				"penance",
+				"velvetpress",
+				"velvetguard"
 			]
 		},
 		"combee": {
@@ -7996,49 +7090,33 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup",
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"lilliganthisui": {
 			"moves": [
 				"hustleup"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"darumakagalar": {
 			"moves": [
 				"hustleup"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"rufflet": {
 			"moves": [
 				"hustleup",
 				"penance"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"deino": {
 			"moves": [
 				"hustleup",
 				"chillingmist"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"zweilous": {
 			"moves": [
@@ -8047,7 +7125,8 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"hustleup"
+				"hustleup",
+				"chillingmist"
 			]
 		},
 		"dracozolt": {
@@ -8055,28 +7134,19 @@ window.VelvetBuffs = {
 				"hustleup",
 				"voltaiclance"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"cirno": {
 			"moves": [
 				"hustleup"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"darmanitangalar": {
 			"moves": [
 				"hustleup"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"braviary": {
 			"moves": [
@@ -8094,7 +7164,8 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"hustleup"
+				"hustleup",
+				"penance"
 			]
 		},
 		"bisharp": {
@@ -8126,10 +7197,7 @@ window.VelvetBuffs = {
 				"voltaiclance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"pawmot": {
 			"moves": [
@@ -8339,10 +7407,7 @@ window.VelvetBuffs = {
 				"slackoff",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"lickilicky": {
 			"moves": [
@@ -8381,10 +7446,7 @@ window.VelvetBuffs = {
 				"1": "Stamina",
 				"H": "Inner Focus",
 				"V0": "Unaware"
-			},
-			"late": [
-				"auraresonance"
-			]
+			}
 		},
 		"bidoof": {
 			"moves": [
@@ -8392,10 +7454,7 @@ window.VelvetBuffs = {
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"hippopotas": {
 			"moves": [
@@ -8409,10 +7468,7 @@ window.VelvetBuffs = {
 				"0": "Sand Stream",
 				"1": "Unaware",
 				"H": "Sand Force"
-			},
-			"late": [
-				"auraresonance"
-			]
+			}
 		},
 		"munna": {
 			"moves": [
@@ -8421,10 +7477,7 @@ window.VelvetBuffs = {
 				"hypnowhirl",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"wynaut": {
 			"moves": [
@@ -8438,10 +7491,7 @@ window.VelvetBuffs = {
 				"hypnowhirl",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"regirock": {
 			"moves": [
@@ -8605,10 +7655,7 @@ window.VelvetBuffs = {
 				"hypnowhirl",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"necrozma": {
 			"moves": [
@@ -8877,7 +7924,10 @@ window.VelvetBuffs = {
 			"moves": [
 				"oxidize"
 			],
-			"abilities": []
+			"abilities": [],
+			"late": [
+				"oxidize"
+			]
 		},
 		"toxicroak": {
 			"moves": [
@@ -8886,6 +7936,7 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
+				"shufflejab",
 				"auraresonance"
 			]
 		},
@@ -8894,10 +7945,7 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"kommoo": {
 			"moves": [
@@ -8910,30 +7958,21 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"weedle": {
 			"moves": [
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"ledyba": {
 			"moves": [
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"burmy": {
 			"moves": [
@@ -8949,20 +7988,14 @@ window.VelvetBuffs = {
 				"0": "Shed Skin",
 				"1": "Filter",
 				"H": "Overcoat"
-			},
-			"late": [
-				"fierysting"
-			]
+			}
 		},
 		"tarountula": {
 			"moves": [
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"paras": {
 			"moves": [
@@ -8970,10 +8003,7 @@ window.VelvetBuffs = {
 				"solarnectar",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"metapod": {
 			"moves": [
@@ -9057,20 +8087,14 @@ window.VelvetBuffs = {
 				"1": "Keen Eye",
 				"H": "Frisk",
 				"V0": "Scrappy"
-			},
-			"late": [
-				"auraresonance"
-			]
+			}
 		},
 		"rattata": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"rattataalola": {
 			"moves": [
@@ -9079,30 +8103,21 @@ window.VelvetBuffs = {
 				"twilightexit",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"zigzagoon": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"patrat": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"spearow": {
 			"moves": [
@@ -9135,40 +8150,28 @@ window.VelvetBuffs = {
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"glameow": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"skitty": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"yungoos": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"snubbull": {
 			"moves": [
@@ -9179,10 +8182,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"poochyena": {
 			"moves": [
@@ -9191,10 +8191,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"purrloin": {
 			"moves": [
@@ -9204,10 +8201,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"nickit": {
 			"moves": [
@@ -9216,10 +8210,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"meowthalola": {
 			"moves": [
@@ -9228,10 +8219,7 @@ window.VelvetBuffs = {
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"shuppet": {
 			"moves": [
@@ -9256,10 +8244,7 @@ window.VelvetBuffs = {
 				"carrionfeast",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"electrike": {
 			"moves": [
@@ -9267,10 +8252,7 @@ window.VelvetBuffs = {
 				"voltaiclance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"cherubi": {
 			"moves": [
@@ -9336,20 +8318,14 @@ window.VelvetBuffs = {
 				"craghammer",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"diglett": {
 			"moves": [
 				"craghammer",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"chingling": {
 			"moves": [
@@ -9364,10 +8340,7 @@ window.VelvetBuffs = {
 				"penance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"espurr": {
 			"moves": [
@@ -9376,11 +8349,7 @@ window.VelvetBuffs = {
 				"penance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"woobat": {
 			"moves": [
@@ -9388,10 +8357,7 @@ window.VelvetBuffs = {
 				"penance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"mimejr": {
 			"moves": [
@@ -9402,30 +8368,21 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"riolu": {
 			"moves": [
 				"auraresonance",
 				"shufflejab"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"kricketot": {
 			"moves": [
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"sunkern": {
 			"moves": [
@@ -9446,10 +8403,7 @@ window.VelvetBuffs = {
 				"1": "Compound Eyes",
 				"H": "Telepathy",
 				"V0": "Twisted Dimensions"
-			},
-			"lateAbilities": [
-				"twisteddimensions"
-			]
+			}
 		},
 		"blipbug": {
 			"moves": [
@@ -9464,10 +8418,7 @@ window.VelvetBuffs = {
 				"1": "Compound Eyes",
 				"H": "Telepathy",
 				"V0": "Twisted Dimensions"
-			},
-			"lateAbilities": [
-				"twisteddimensions"
-			]
+			}
 		},
 		"slakoth": {
 			"moves": [
@@ -9479,13 +8430,7 @@ window.VelvetBuffs = {
 			"slots": {
 				"0": "Truant",
 				"1": "Comatose"
-			},
-			"late": [
-				"auraresonance"
-			],
-			"lateAbilities": [
-				"comatose"
-			]
+			}
 		},
 		"sliggoo": {
 			"moves": [
@@ -9605,10 +8550,7 @@ window.VelvetBuffs = {
 				"carrionfeast",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"fomantis": {
 			"moves": [
@@ -9622,10 +8564,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"chrysalisveil"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"sewaddle": {
 			"moves": [
@@ -9633,20 +8572,14 @@ window.VelvetBuffs = {
 				"fierysting",
 				"chrysalisveil"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"applin": {
 			"moves": [
 				"solarnectar",
 				"hustleup"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"bayleef": {
 			"moves": [
@@ -9677,10 +8610,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"solarnectar"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"lileep": {
 			"moves": [
@@ -9693,10 +8623,7 @@ window.VelvetBuffs = {
 				"solarnectar",
 				"hustleup"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup"
-			]
+			"abilities": []
 		},
 		"roselia": {
 			"moves": [
@@ -9773,20 +8700,14 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"toedscool": {
 			"moves": [
 				"oxidize",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"eevee": {
 			"moves": [
@@ -9803,21 +8724,14 @@ window.VelvetBuffs = {
 				"focusblast",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"nincada": {
 			"moves": [
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"yanma": {
 			"moves": [
@@ -9830,10 +8744,7 @@ window.VelvetBuffs = {
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"shelmet": {
 			"moves": [],
@@ -9870,10 +8781,7 @@ window.VelvetBuffs = {
 				"hypnowhirl",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"duosion": {
 			"moves": [
@@ -9895,10 +8803,7 @@ window.VelvetBuffs = {
 				"hypnowhirl",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"braixen": {
 			"moves": [
@@ -9917,10 +8822,7 @@ window.VelvetBuffs = {
 				"hypnowhirl",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"cleffa": {
 			"moves": [
@@ -9959,10 +8861,7 @@ window.VelvetBuffs = {
 				"hypnowhirl",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"spritzee": {
 			"moves": [
@@ -10028,20 +8927,14 @@ window.VelvetBuffs = {
 				"hypnowhirl",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"sneasel": {
 			"moves": [
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"yamask": {
 			"moves": [
@@ -10053,29 +8946,20 @@ window.VelvetBuffs = {
 			"moves": [
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"venipede": {
 			"moves": [
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"farfetchdgalar": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"trubbish": {
 			"moves": [
@@ -10088,20 +8972,14 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"meowthgalar": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"staravia": {
 			"moves": [],
@@ -10115,19 +8993,13 @@ window.VelvetBuffs = {
 			"moves": [
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"fletchling": {
 			"moves": [
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"pancham": {
 			"moves": [
@@ -10135,21 +9007,14 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"growlithehisui": {
 			"moves": [
 				"fierysting",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"crocalor": {
 			"moves": [
@@ -10166,10 +9031,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"charcadet": {
 			"moves": [
@@ -10177,10 +9039,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"amaura": {
 			"moves": [
@@ -10193,10 +9052,7 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"porygon": {
 			"moves": [
@@ -10217,10 +9073,7 @@ window.VelvetBuffs = {
 				"penance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"doublade": {
 			"moves": [
@@ -10263,10 +9116,7 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"naclstack": {
 			"moves": [
@@ -10307,19 +9157,13 @@ window.VelvetBuffs = {
 				"carrionfeast",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"bunnelby": {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"maschiff": {
 			"moves": [
@@ -10327,10 +9171,7 @@ window.VelvetBuffs = {
 				"carrionfeast",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"arctibax": {
 			"moves": [],
@@ -10358,10 +9199,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"quilava": {
 			"moves": [
@@ -10378,10 +9216,7 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"helioptile": {
 			"moves": [],
@@ -10404,30 +9239,21 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"elekid": {
 			"moves": [
 				"voltaiclance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"teddiursa": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"loudred": {
 			"moves": [
@@ -10442,10 +9268,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"skorupi": {
 			"moves": [
@@ -10453,21 +9276,14 @@ window.VelvetBuffs = {
 				"fierysting",
 				"carrionfeast"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"litleo": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"tinkatuff": {
 			"moves": [
@@ -10526,10 +9342,7 @@ window.VelvetBuffs = {
 				"fierysting",
 				"chrysalisveil"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"greavard": {
 			"moves": [
@@ -10538,19 +9351,13 @@ window.VelvetBuffs = {
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"shroodle": {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"dragonair": {
 			"moves": [
@@ -10606,10 +9413,7 @@ window.VelvetBuffs = {
 				"oxidize",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"murkrow": {
 			"moves": [
@@ -10644,10 +9448,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"luxio": {
 			"moves": [
@@ -10659,7 +9460,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"hustleup",
 				"auraresonance"
 			]
 		},
@@ -10671,21 +9471,14 @@ window.VelvetBuffs = {
 				"voltaiclance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"nymble": {
 			"moves": [
 				"hivefrenzy",
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"cutiefly": {
 			"moves": [
@@ -10703,19 +9496,13 @@ window.VelvetBuffs = {
 				"fierysting",
 				"craghammer"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"sizzlipede": {
 			"moves": [
 				"fierysting"
 			],
-			"abilities": [],
-			"late": [
-				"fierysting"
-			]
+			"abilities": []
 		},
 		"venonat": {
 			"moves": [
@@ -10739,40 +9526,28 @@ window.VelvetBuffs = {
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"minccino": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"skwovet": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"lechonk": {
 			"moves": [
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"tranquill": {
 			"moves": [
@@ -10791,10 +9566,7 @@ window.VelvetBuffs = {
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"floragato": {
 			"moves": [
@@ -10803,7 +9575,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
-				"hustleup",
 				"auraresonance"
 			]
 		},
@@ -10812,21 +9583,14 @@ window.VelvetBuffs = {
 				"hustleup",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"hustleup",
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"pawniard": {
 			"moves": [
 				"carrionfeast",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"pawmo": {
 			"moves": [
@@ -10847,10 +9611,7 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"blitzle": {
 			"moves": [
@@ -10858,10 +9619,7 @@ window.VelvetBuffs = {
 				"voltaiclance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"voltorb": {
 			"moves": [
@@ -10914,10 +9672,7 @@ window.VelvetBuffs = {
 				"craghammer",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"boldore": {
 			"moves": [
@@ -10948,20 +9703,14 @@ window.VelvetBuffs = {
 				"craghammer",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"rockruffdusk": {
 			"moves": [
 				"craghammer",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"archen": {
 			"moves": [
@@ -10986,20 +9735,14 @@ window.VelvetBuffs = {
 				"shufflejab",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"sandshrewalola": {
 			"moves": [
 				"chillingmist",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"vulpixalola": {
 			"moves": [
@@ -11009,10 +9752,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"sandygast": {
 			"moves": [
@@ -11062,10 +9802,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"koffing": {
 			"moves": [
@@ -11115,10 +9852,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"pupitar": {
 			"moves": [],
@@ -11133,10 +9867,7 @@ window.VelvetBuffs = {
 				"velvetpress",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"wooloo": {
 			"moves": [
@@ -11144,10 +9875,7 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"ferroseed": {
 			"moves": [
@@ -11160,10 +9888,7 @@ window.VelvetBuffs = {
 				"voltaiclance",
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"hakamoo": {
 			"moves": [
@@ -11321,11 +10046,7 @@ window.VelvetBuffs = {
 				"1": "Frisk",
 				"H": "Insomnia",
 				"V0": "Harvest Lantern"
-			},
-			"late": [
-				"hypnosis",
-				"selfdestruct"
-			]
+			}
 		},
 		"gourgeistlarge": {
 			"moves": [
@@ -11344,11 +10065,7 @@ window.VelvetBuffs = {
 				"1": "Frisk",
 				"H": "Insomnia",
 				"V0": "Harvest Lantern"
-			},
-			"late": [
-				"hypnosis",
-				"selfdestruct"
-			]
+			}
 		},
 		"gourgeistsuper": {
 			"moves": [
@@ -11367,11 +10084,7 @@ window.VelvetBuffs = {
 				"1": "Frisk",
 				"H": "Insomnia",
 				"V0": "Harvest Lantern"
-			},
-			"late": [
-				"hypnosis",
-				"selfdestruct"
-			]
+			}
 		},
 		"lugia": {
 			"moves": [
@@ -11481,10 +10194,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"ninetales": {
 			"moves": [
@@ -11499,10 +10209,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"dugtrioalola": {
 			"moves": [
@@ -11526,28 +10233,19 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"sneaselhisui": {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"phanpy": {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"donphan": {
 			"moves": [
@@ -11562,19 +10260,13 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"torchic": {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"combusken": {
 			"moves": [
@@ -11607,10 +10299,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"servine": {
 			"moves": [
@@ -11634,10 +10323,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"bewear": {
 			"moves": [
@@ -11652,10 +10338,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"thwackey": {
 			"moves": [
@@ -11679,10 +10362,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"raboot": {
 			"moves": [
@@ -11706,10 +10386,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"sandaconda": {
 			"moves": [
@@ -11742,10 +10419,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"sneasler": {
 			"moves": [
@@ -11769,10 +10443,7 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"maushold": {
 			"moves": [
@@ -11787,19 +10458,13 @@ window.VelvetBuffs = {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"orthworm": {
 			"moves": [
 				"auraresonance"
 			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
+			"abilities": []
 		},
 		"dudunsparce": {
 			"moves": [
