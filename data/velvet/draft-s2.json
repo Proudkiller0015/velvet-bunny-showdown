@@ -3291,6 +3291,16 @@
    ]
   },
   {
+   "name": "Ditto",
+   "id": "ditto",
+   "price": 22,
+   "tier": "C",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ditto.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Shuppet",
    "id": "shuppet",
    "price": 22,
@@ -6652,16 +6662,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/unown.png",
    "types": [
     "Psychic"
-   ]
-  },
-  {
-   "name": "Ditto",
-   "id": "ditto",
-   "price": 5,
-   "tier": "F",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ditto.png",
-   "types": [
-    "Normal"
    ]
   },
   {
