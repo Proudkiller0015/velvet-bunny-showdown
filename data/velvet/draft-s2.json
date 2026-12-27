@@ -673,6 +673,17 @@
    ]
   },
   {
+   "name": "Orbeetle",
+   "id": "orbeetle",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/orbeetle.png",
+   "types": [
+    "Bug",
+    "Psychic"
+   ]
+  },
+  {
    "name": "Excadrill",
    "id": "excadrill",
    "price": 65,
@@ -2900,17 +2911,6 @@
    "types": [
     "Fighting",
     "Steel"
-   ]
-  },
-  {
-   "name": "Orbeetle",
-   "id": "orbeetle",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/orbeetle.png",
-   "types": [
-    "Bug",
-    "Psychic"
    ]
   },
   {
