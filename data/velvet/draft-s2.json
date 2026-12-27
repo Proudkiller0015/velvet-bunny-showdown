@@ -107,17 +107,6 @@
    ]
   },
   {
-   "name": "Greninja-Mega",
-   "id": "greninjamega",
-   "price": 100,
-   "tier": "S",
-   "sprite": "https://play.pokemonshowdown.com/sprites/gen5/greninja-mega.png",
-   "types": [
-    "Water",
-    "Dark"
-   ]
-  },
-  {
    "name": "Delphox-Mega",
    "id": "delphoxmega",
    "price": 100,
@@ -136,6 +125,17 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cinderace.png",
    "types": [
     "Fire"
+   ]
+  },
+  {
+   "name": "Whimsicott",
+   "id": "whimsicott",
+   "price": 100,
+   "tier": "S",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/whimsicott.png",
+   "types": [
+    "Grass",
+    "Fairy"
    ]
   },
   {
@@ -288,17 +288,6 @@
    "types": [
     "Water",
     "Dark"
-   ]
-  },
-  {
-   "name": "Whimsicott",
-   "id": "whimsicott",
-   "price": 80,
-   "tier": "A+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/whimsicott.png",
-   "types": [
-    "Grass",
-    "Fairy"
    ]
   },
   {
@@ -11833,6 +11822,11 @@
    "why": "Mythical"
   },
   {
+   "name": "Greninja-Mega",
+   "id": "greninjamega",
+   "why": "Banned by the league"
+  },
+  {
    "name": "Zamazenta",
    "id": "zamazenta",
    "why": "Banned by the league"
@@ -11861,11 +11855,6 @@
    "name": "Darkrai",
    "id": "darkrai",
    "why": "Mythical"
-  },
-  {
-   "name": "Greninja-Bond",
-   "id": "greninjabond",
-   "why": "Uber-level in RP"
   },
   {
    "name": "Sneasler",

@@ -1769,7 +1769,7 @@
 		if (!row) return out;
 		var more = (row.cosmeticFormes || []).slice();
 		if (DRAFT_ONE_PICK.indexOf(id) >= 0) more = more.concat(row.otherFormes || []);
-		if (id === 'greninja') more.push('Greninja-Bond'); // Battle Bond comes with it
+		if (id === 'greninja') more.push('Greninja-Bond'); // Battle Bond comes with it; draftRows lists the two as one
 		for (var i = 0; i < more.length; i++) {
 			var fid = window.toID(more[i]);
 			if (dex[fid] && !dex[fid].battleOnly && out.indexOf(fid) < 0) out.push(fid);
@@ -1801,7 +1801,7 @@
 			var t = draft.tiers[i];
 			var ids = [];
 			t.ids.forEach(function (id) {
-				draftCovered(id).forEach(function (c) { if (dex[c] && ids.indexOf(c) < 0) ids.push(c); });
+				draftCovered(id).forEach(function (c) { if (dex[c] && c !== 'greninjabond' && ids.indexOf(c) < 0) ids.push(c); });
 			});
 			if (!ids.length) continue;
 			rows.push(['header', t.tier + (t.tier.length > 2 ? '' : ' Tier') + ' · ₽' + t.price]);

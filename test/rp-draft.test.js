@@ -29,7 +29,7 @@ for (const name of ['Slaking', 'Glaceon', 'Leafeon', 'Tapu Koko', 'Tapu Lele', '
 	const s = Dex.forFormat(format).species.get(name);
 	ok(/banned in the draft/.test(String(check({ species: name, item: 'Leftovers', ability: s.abilities[0], moves: ['Protect'] }))), `${name} banned`);
 }
-for (const name of ['Dragonite-Mega', 'Golisopod-Mega', 'Kangaskhan-Mega', 'Heatran-Mega', 'Raichu-Mega-Y', 'Zeraora-Mega']) {
+for (const name of ['Dragonite-Mega', 'Golisopod-Mega', 'Kangaskhan-Mega', 'Heatran-Mega', 'Raichu-Mega-Y', 'Zeraora-Mega', 'Greninja-Mega']) {
 	const mega = Dex.forFormat(format).species.get(name), base = Dex.forFormat(format).species.get(mega.baseSpecies);
 	ok(/banned in the draft/.test(String(check({ species: base.name, item: mega.requiredItem, ability: base.abilities[0], moves: ['Protect'] }))), `${name} banned`);
 }
@@ -49,6 +49,9 @@ ok(!check({ species: 'Pansage', item: 'Eviolite', ability: 'Gluttony', moves: ['
 {
 	const bond = { species: 'Greninja-Bond', item: 'Life Orb', ability: 'Battle Bond', moves: ['Dark Pulse'], evs: { spa: 252, spe: 252 }, level: 100 };
 	ok(!check(bond), 'Battle Bond Greninja is legal');
+	const plain = { ...bond, name: '', species: 'Greninja' };
+	new TeamValidator(format).validateSet(plain, {});
+	ok(plain.species === 'Greninja-Bond', 'plain Greninja with Battle Bond becomes it by itself');
 	const ash = { ...bond, name: '', species: 'Greninja-Ash' };
 	new TeamValidator(format).validateSet(ash, {});
 	ok(ash.species !== 'Greninja-Ash', 'nobody starts as Ash-Greninja');

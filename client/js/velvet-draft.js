@@ -29,9 +29,9 @@ window.VelvetDraft = {
 			"price": 100,
 			"ids": [
 				"regieleki",
-				"greninjamega",
 				"delphoxmega",
 				"cinderace",
+				"whimsicott",
 				"dianciemega",
 				"gallademega",
 				"kartana",
@@ -52,7 +52,6 @@ window.VelvetDraft = {
 				"absolmegaz",
 				"jolteon",
 				"greninja",
-				"whimsicott",
 				"ogerponwellspring",
 				"latios",
 				"espeon",
