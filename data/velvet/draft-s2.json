@@ -1793,6 +1793,16 @@
    ]
   },
   {
+   "name": "Raichu-Mega-X",
+   "id": "raichumegax",
+   "price": 30,
+   "tier": "C+",
+   "sprite": "https://velvet-bunny-showdown.onrender.com/sprites/raichu-megax.png",
+   "types": [
+    "Electric"
+   ]
+  },
+  {
    "name": "Grafaiai",
    "id": "grafaiai",
    "price": 30,
@@ -2584,16 +2594,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/lycanroc-dusk.png",
    "types": [
     "Rock"
-   ]
-  },
-  {
-   "name": "Raichu-Mega-X",
-   "id": "raichumegax",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://velvet-bunny-showdown.onrender.com/sprites/raichu-megax.png",
-   "types": [
-    "Electric"
    ]
   },
   {
