@@ -63,15 +63,41 @@ const NOTES = { darmanitan: 'Zen Sanctum: turning Zen sets **Trick Room**, turni
 const EXCLUDE = ['learnsets.js', 'cut-moves.json', 'rp-moves.json', 'rp-usage.json', 'random-sets.js', 'za-tiers.json']
 	.map(f => `:(exclude)data/velvet/${f}`);
 const firstSeen = new Map();
+/*
+ * The history of data/velvet, read once: for each commit, oldest first, the lines it added and
+ * removed in each file. A `git log -S` per name says the same and took minutes over a thousand names.
+ */
+const HISTORY = (() => {
+	const out = [];
+	let text;
+	try {
+		text = execFileSync('git', ['-c', 'core.quotepath=off', 'log', '--reverse', '-p', '-U0', '--no-color', '--no-ext-diff', '--format=%x00%aI', '--', 'data/velvet', ...EXCLUDE],
+			{ cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'ignore'] });
+	} catch (e) { return out; }
+	for (const commit of text.split('\0').slice(1)) {
+		const at = Date.parse(commit.slice(0, commit.indexOf('\n')));
+		for (const part of commit.split('\ndiff --git ').slice(1)) {
+			const names = part.slice(0, part.indexOf('\n')).match(/^a\/(.*) b\/(.*)$/);
+			const start = part.indexOf('\n@@');
+			if (!names || start < 0) continue;
+			const added = [], removed = [];
+			for (const line of part.slice(start + 1).split('\n')) {
+				if (line[0] === '+') added.push(line.slice(1));
+				else if (line[0] === '-') removed.push(line.slice(1));
+			}
+			out.push({ at, file: names[2], added: added.join('\n'), removed: removed.join('\n') });
+		}
+	}
+	return out;
+})();
+const count = (text, token) => text.split(token).length - 1;
 function tagFor(token, files = ['data/velvet']) {
 	const key = token + '|' + files.join(',');
 	if (firstSeen.has(key)) return firstSeen.get(key);
-	let out = LATEST;
-	try {
-		const log = execFileSync('git', ['log', '--reverse', '--format=%aI', `-S${token}`, '--', ...files, ...EXCLUDE],
-			{ cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n')[0];
-		if (log) out = patchAt(Date.parse(log));
-	} catch (e) { /* untracked: newest */ }
+	const hit = HISTORY.find(h => files.some(f => h.file === f || h.file.startsWith(f + '/')) &&
+		(h.added.includes(token) || h.removed.includes(token)) && count(h.added, token) !== count(h.removed, token));
+	// Not committed yet: newest.
+	const out = hit ? patchAt(hit.at) : LATEST;
 	firstSeen.set(key, out);
 	return out;
 }
