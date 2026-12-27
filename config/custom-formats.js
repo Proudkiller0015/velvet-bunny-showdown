@@ -1783,22 +1783,21 @@ exports.Formats = [
 	 * tier table: the pool is frozen for the season. A Mega is legal only as its
 	 * own pool entry, holding its stone.
 	 *
-	 * National Dex's clauses, minus its tier bans (the pool does that job) and
-	 * minus its Baton Pass ban: Baton Pass is allowed, but it only ever dry passes -
-	 * a plain switch that carries no boosts, Substitute or other effects over (the
-	 * owner, 12 Oct 2026), so it can't be used to pass by accident either. No Z-Moves, no Terastallization; Gems, Hidden Power and
+	 * National Dex's clauses, minus its tier bans (the pool does that job). Baton
+	 * Pass is banned outright from Season 2 (the owner, 27 Dec 2026); Season 1 let
+	 * it dry pass. No Z-Moves, no Terastallization; Gems, Hidden Power and
 	 * Pursuit stay allowed.
 	 */
 	{
 		name: "[Gen 9] RP Draft",
-		desc: "Kagura Draft League: the Season 2 draft pool only. No Z-Moves or Tera; Baton Pass only dry passes (nothing carried over).",
+		desc: "Kagura Draft League: the Season 2 draft pool only. No Z-Moves, Tera or Baton Pass.",
 		// Unfrozen (the owner, 27 Dec 2026: Season 1 is over): RP's own live data, as every RP format.
 		// Season 1 played on a frozen copy, mod 'gen9draft' (data/velvet-draft-s1/FROZEN.md); once Season 2's
 		// picks are done, copy data/velvet into a new folder and freeze it the same way.
 		mod: 'gen9',
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Z-Move Clause', ...RP_RULES, ...RP_GEMS],
 		// Shadow Tag is legal from Season 2 (the owner, 27 Dec 2026); the pool bans Wobbuffet and prices the rest.
-		banlist: ['Arena Trap', 'Moody', 'Power Construct', "King's Rock", 'Quick Claw', 'Razor Fang', 'Warped Hourglass', 'Assist', 'Last Respects', 'Shed Tail'],
+		banlist: ['Arena Trap', 'Moody', 'Power Construct', "King's Rock", 'Quick Claw', 'Razor Fang', 'Warped Hourglass', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail'],
 		checkCanLearn: levelFreeMoves,
 		onValidateSet(set) {
 			const pool = draftPool();
@@ -1817,11 +1816,6 @@ exports.Formats = [
 			const id = pool.ids.has(entry.id) ? entry.id : asBase ? base.id : entry.id;
 			if (pool.banned.has(id)) return [`${entry.name} is banned in the draft (${pool.banned.get(id)}).`];
 			if (!pool.ids.has(id)) return [`${entry.name} is not in the Season 2 draft pool.`];
-		},
-		// Baton Pass only ever dry passes here: a plain switch that carries nothing over.
-		// The switch reads what to copy from the move's id, so the flag is made a plain one after the move.
-		onAfterMove(source, target, move) {
-			if (move.id === 'batonpass' && source.switchFlag === 'batonpass') source.switchFlag = true;
 		},
 		// Singles. On the ladder too, for practice (the owner): not a mock battle, but a way to try a team's synergy.
 		gameType: 'singles',

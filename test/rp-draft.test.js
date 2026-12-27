@@ -1,11 +1,10 @@
 'use strict';
 
 /*
- * [Gen 9] RP Draft: the Season 2 pool only, singles, and Baton Pass only ever
- * dry passes (a plain switch that carries nothing over).
+ * [Gen 9] RP Draft: the Season 2 pool only, singles, no Baton Pass.
  */
 
-const { Dex, TeamValidator, BattleStream, getPlayerStreams, Teams } = require('pokemon-showdown');
+const { Dex, TeamValidator } = require('pokemon-showdown');
 
 let pass = 0, fail = 0;
 const ok = (cond, what) => { if (cond) pass++; else { fail++; console.log('FAIL', what); } };
@@ -41,43 +40,9 @@ ok(!check({ species: 'Gothitelle', item: 'Leftovers', ability: 'Shadow Tag', mov
 ok(!check({ species: 'Chandelure', item: 'Chandelurite', ability: 'Shadow Tag', moves: ['Shadow Ball'] }), 'Mega Chandelure is legal');
 ok(format.mod === 'gen9rp', 'plays on live RP data, not the Season 1 freeze');
 ok(!check({ species: 'Leavanny', item: 'Leftovers', ability: 'Swarm', moves: ['Fiery Sting'] }), 'a move added after the freeze is legal');
-ok(!check({ species: 'Scolipede', item: 'Focus Sash', ability: 'Speed Boost', moves: ['Baton Pass', 'Swords Dance'] }), 'Baton Pass is legal');
+ok(/Baton Pass/.test(String(check({ species: 'Scolipede', item: 'Focus Sash', ability: 'Speed Boost', moves: ['Baton Pass', 'Swords Dance'] }))), 'Baton Pass banned');
+ok(!check({ species: 'Scolipede', item: 'Focus Sash', ability: 'Speed Boost', moves: ['Megahorn', 'Swords Dance'] }), 'Scolipede is fine without it');
 ok(!check({ species: 'Pansage', item: 'Eviolite', ability: 'Gluttony', moves: ['Seed Bomb'] }), 'Pansage legal');
 
-// After Swords Dance, Baton Pass switches out and the Pokemon coming in gets nothing.
-(async () => {
-  const stream = new BattleStream();
-  const ps = getPlayerStreams(stream);
-  const t1 = Teams.pack([
-    { species: 'Scolipede', item: 'Focus Sash', ability: 'Swarm', moves: ['Swords Dance', 'Baton Pass', 'Megahorn'], evs: { hp: 4 }, level: 100 },
-    { species: 'Garchomp', item: 'Leftovers', ability: 'Rough Skin', moves: ['Earthquake'], level: 100 },
-  ]);
-  const t2 = Teams.pack([{ species: 'Blissey', item: 'Leftovers', ability: 'Natural Cure', moves: ['Soft-Boiled'], level: 100 }]);
-  const reqs = [];
-  (async () => {
-    for await (const chunk of ps.p1) {
-      for (const line of chunk.split('\n')) {
-        if (!line.startsWith('|request|') || line.length < 12) continue;
-        reqs.push(JSON.parse(line.slice(9)));
-      }
-    }
-  })();
-  (async () => { for await (const _ of ps.p2); })();
-  const wait = () => new Promise(r => setTimeout(r, 300));
-  ps.omniscient.write(`>start {"formatid":"gen9rpdraft"}\n>player p1 {"name":"A","team":${JSON.stringify(t1)}}\n>player p2 {"name":"B","team":${JSON.stringify(t2)}}\n>p1 team 12\n>p2 team 1`);
-  await wait();
-  ps.omniscient.write('>p1 move 1\n>p2 move 1');
-  await wait();
-  ok(stream.battle.p1.active[0].boosts.atk === 2, 'Swords Dance raised Attack');
-  const last = reqs[reqs.length - 1];
-  ok(last && last.active && !last.active[0].moves.find(m => m.id === 'batonpass').disabled, 'Baton Pass still selectable while boosted');
-  ps.omniscient.write('>p1 move 2\n>p2 move 1');
-  await wait();
-  ps.omniscient.write('>p1 switch 2');
-  await wait();
-  const garchomp = stream.battle.p1.active[0];
-  ok(garchomp.species.id === 'garchomp', 'Baton Pass switched Garchomp in');
-  ok(garchomp.boosts.atk === 0, 'no boosts passed to Garchomp');
-  console.log(`${pass} passed, ${fail} failed`);
-  process.exit(fail ? 1 : 0);
-})();
+console.log(`${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
