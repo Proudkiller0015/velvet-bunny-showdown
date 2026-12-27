@@ -1586,6 +1586,28 @@
    ]
   },
   {
+   "name": "Lokix",
+   "id": "lokix",
+   "price": 40,
+   "tier": "B",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/lokix.png",
+   "types": [
+    "Bug",
+    "Dark"
+   ]
+  },
+  {
+   "name": "Krookodile",
+   "id": "krookodile",
+   "price": 40,
+   "tier": "B",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/krookodile.png",
+   "types": [
+    "Ground",
+    "Dark"
+   ]
+  },
+  {
    "name": "Arcanine-Hisui",
    "id": "arcaninehisui",
    "price": 40,
@@ -2742,28 +2764,6 @@
    "types": [
     "Fairy",
     "Steel"
-   ]
-  },
-  {
-   "name": "Lokix",
-   "id": "lokix",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/lokix.png",
-   "types": [
-    "Bug",
-    "Dark"
-   ]
-  },
-  {
-   "name": "Krookodile",
-   "id": "krookodile",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/krookodile.png",
-   "types": [
-    "Ground",
-    "Dark"
    ]
   },
   {
