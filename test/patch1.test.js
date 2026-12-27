@@ -344,7 +344,7 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 	check(drop('Snorlax', 'Pressure').atk === -1, 'Deadly Venom: lowers Attack on entry');
 	check(drop('Lucario', 'Inner Focus').atk === 0, 'Deadly Venom: Inner Focus blocks it, as it blocks Intimidate');
 	check(Object.values(Dex.species.get('seviper').abilities).includes('Deadly Venom') && !Object.values(Dex.species.get('seviper').abilities).includes('Intimidate'), 'Seviper has Deadly Venom in place of Intimidate');
-	check(['superpower', 'playrough', 'earthpower', 'icebeam'].every(m => learns('seviper', m)) && ['earthquake', 'playrough', 'stoneedge'].every(m => learns('zangoose', m)), 'Seviper and Zangoose have their coverage');
+	check(['superpower', 'playrough', 'fierysting', 'firelash', 'earthpower', 'icebeam', 'fireblast'].every(m => learns('seviper', m)) && ['earthquake', 'playrough', 'stoneedge'].every(m => learns('zangoose', m)), 'Seviper and Zangoose have their coverage');
 	const ent = ability => least({ species: 'Entei', ability, moves: ['flamecharge'] }, 'Snorlax');
 	const p = ent('Pressure'), v = ent('Volcanic Core');
 	check(v > p * 1.1 && v < p * 1.3, `Volcanic Core: 1.2x on Fire moves (${p} -> ${v})`);

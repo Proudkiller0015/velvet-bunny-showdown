@@ -1914,7 +1914,7 @@ const SMALL = {
 	// Trick Room on entry, then a slow way out (the owner, 27 Dec 2026).
 	// The rivals (the owner, 27 Dec 2026): Seviper's own priority move, and the coverage each one lacked.
 	// Seviper is mixed (100/100), so it gets both sides.
-	seviper: ['viperstrike', 'superpower', 'playrough', 'earthpower', 'icebeam'],
+	seviper: ['viperstrike', 'superpower', 'playrough', 'fierysting', 'firelash', 'earthpower', 'icebeam', 'fireblast'],
 	zangoose: ['earthquake', 'playrough', 'stoneedge'],
 	girafarig: ['teleport'],
 	farigiraf: ['teleport'],
