@@ -3707,6 +3707,16 @@
    ]
   },
   {
+   "name": "Silvally",
+   "id": "silvally",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/silvally.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Diglett",
    "id": "diglett",
    "price": 15,
@@ -4660,16 +4670,6 @@
    "types": [
     "Dark",
     "Fire"
-   ]
-  },
-  {
-   "name": "Silvally",
-   "id": "silvally",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/silvally.png",
-   "types": [
-    "Normal"
    ]
   },
   {
