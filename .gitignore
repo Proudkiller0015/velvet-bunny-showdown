@@ -16,3 +16,6 @@ data/stall-study/
 # Public replays cached by scripts/stall-replays.js (the study doc is what gets committed).
 data/stall-replays/
 tools/moemon/book.xlsx
+
+# The partner pictures to publish elsewhere (scripts/partner-pictures.py).
+partner-pictures/

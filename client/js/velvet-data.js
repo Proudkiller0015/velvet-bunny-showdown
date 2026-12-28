@@ -20,6 +20,8 @@
 	// under /replay/ and find nothing: she rendered as a broken image in every
 	// replay while being perfectly fine in the client.
 	var SPRITES = '/sprites/';
+	/** A picture of ours, or one with an address of its own (the partner Pokemon's, velvet-partner.js). */
+	function spriteUrl(file) { return /^(https?:)?\/\//.test(file) ? file : SPRITES + file; }
 
 	/*
 	 * RP's data, switched on only where RP is played.
@@ -2459,7 +2461,7 @@
 				if (shiny && ours.shiny) set = (animated && ours.shiny.animated) || ours.shiny.still;
 				var art = isFront ? set.front : set.back;
 
-				data.url = SPRITES + art[0];
+				data.url = spriteUrl(art[0]);
 				// A standard 96x96 sheet needs none of the rest: whatever the
 				// client computed for a sprite it could not find is exactly right
 				// for one of these, and overriding it is how a sprite ends up
@@ -2654,7 +2656,7 @@
 				// Greyed out when fainted, exactly as Showdown does it for its own icons -
 				// returning early skipped that, so ours stayed bright after fainting.
 				var fainted = pokemon && typeof pokemon === 'object' && pokemon.fainted ? ';opacity:.3;filter:grayscale(100%) brightness(.5)' : '';
-				return 'background:transparent url(' + SPRITES + ours.icon + ') no-repeat scroll 0px 0px' + fainted;
+				return 'background:transparent url(' + spriteUrl(ours.icon) + ') no-repeat scroll 0px 0px' + fainted;
 			}
 			try {
 				return original.call(this, pokemon, facingLeft);

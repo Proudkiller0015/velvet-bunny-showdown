@@ -1,7 +1,13 @@
 """
-The partner Pokemon's sprites, from the partner server's files to client/sprites/partner/.
+The partner Pokemon's pictures, from the partner server's files to partner-pictures/.
 
-    python scripts/partner-sprites.py <folder with custom/, custom-back/ and icons/>
+    python scripts/partner-pictures.py <folder with custom/, custom-back/ and icons/>
+
+partner-pictures/ is a folder to publish as it is (not committed: see PICTURES in
+client/js/velvet-partner.js, the one setting that says where the client gets them), with an index.json
+of what is in it. The games in HERE are also copied to client/sprites/partner/, which this server
+serves itself while that setting is empty. art/partner/pictures.json is the same index, committed, so
+scripts/build-partner.js needs no pictures.
 
 The files are the ones art/partner/source.json names under "sprites", downloaded from the partner
 server's /sprites/ folder. Writes <id>.png, <id>-back.png and <id>-icon.png (and -f ones for a female
@@ -13,16 +19,22 @@ that is drawn differently):
 """
 import json
 import os
+import shutil
 import sys
 
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]
-OUT = os.path.join(ROOT, 'client', 'sprites', 'partner')
-os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'partner-pictures')
+CLIENT = os.path.join(ROOT, 'client', 'sprites', 'partner')
+HERE = ['rejuvenationreborn']
+for folder in (OUT, CLIENT):
+    os.makedirs(folder, exist_ok=True)
 with open(os.path.join(ROOT, 'art', 'partner', 'source.json'), encoding='utf8') as f:
     names = json.load(f)['sprites']
+with open(os.path.join(ROOT, 'data', 'velvet', 'partner-data.json'), encoding='utf8') as f:
+    games = {id: s['game'] for id, s in json.load(f)['species'].items()}
 
 
 def load(folder, name):
@@ -50,7 +62,7 @@ def icon(im):
     return out
 
 
-sizes = {}
+index = {}
 for key, files in names.items():
     pics = {
         '': sheet(load('custom', files['custom'])),
@@ -64,7 +76,14 @@ for key, files in names.items():
             print(key, 'is drawn like the male')
             continue
     for suffix, im in pics.items():
-        im.save(os.path.join(OUT, key + suffix + '.png'), optimize=True)
-        if suffix != '-icon' and im.size != (96, 96):
-            sizes[key + suffix] = im.size
-print(len(os.listdir(OUT)), 'files; not 96x96:', sizes)
+        name = key + suffix + '.png'
+        im.save(os.path.join(OUT, name), optimize=True)
+        if games[key[:-2] if key.endswith('-f') else key] in HERE:
+            shutil.copyfile(os.path.join(OUT, name), os.path.join(CLIENT, name))
+    # What each has: the size of its front and of its back (and an icon, always 40x30).
+    index[key] = [list(pics[''].size), list(pics['-back'].size)]
+rows = ',\n'.join('\t%s: %s' % (json.dumps(key), json.dumps(sizes)) for key, sizes in index.items())
+for file in (os.path.join(OUT, 'index.json'), os.path.join(ROOT, 'art', 'partner', 'pictures.json')):
+    with open(file, 'w', encoding='utf8', newline='\n') as f:
+        f.write('{\n' + rows + '\n}\n')
+print(len(index), 'Pokemon,', len(os.listdir(OUT)) - 1, 'pictures; not 96x96:', {k: v for k, v in index.items() if v != [[96, 96], [96, 96]]})

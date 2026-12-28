@@ -103,6 +103,36 @@ const power = (b, id) => {
 	step('data: 67 species; stats, types, abilities, learnsets and moves are the source\'s');
 }
 
+// ---- What the client is given is the same (scripts/build-partner.js was run after the last change).
+{
+	const fs = require('fs');
+	const path = require('path');
+	const client = path.join(__dirname, '..', 'client');
+	const head = {};
+	new Function('window', fs.readFileSync(path.join(client, 'js', 'velvet-partner-data.js'), 'utf8'))(head);
+	const { formats, games } = head.VelvetPartner;
+	same(formats, Object.fromEntries([['', ''], ...Object.keys(partner.GAMES).map(g => [g, g])].map(([g, v]) => [partner.formatId(g), v])), 'the client knows the formats');
+	same(Object.keys(games), Object.keys(partner.GAMES), 'and the games');
+	const pictures = !/PICTURES = window\.VELVET_PARTNER_PICTURES \|\| ''/.test(fs.readFileSync(path.join(client, 'js', 'velvet-partner.js'), 'utf8'));
+	const sent = {};
+	for (const game of Object.keys(games)) {
+		const data = JSON.parse(fs.readFileSync(path.join(client, 'partner', `${game}.json`), 'utf8'));
+		const learnsets = JSON.parse(fs.readFileSync(path.join(client, 'partner', `${game}-learnsets.json`), 'utf8'));
+		for (const [id, s] of Object.entries(data.species)) {
+			sent[id] = true;
+			const mine = dex.species.get(id);
+			same([s.name, s.types, s.baseStats, s.abilities, s.game], [mine.name, mine.types, mine.baseStats, mine.abilities, game], `the client's ${id}`);
+			if (!s.battleOnly) same(learnsets[id].split(/[ |]/).filter(Boolean).sort(), Object.keys(dex.species.getLearnsetData(id).learnset).sort(), `the client's learnset of ${id}`);
+			// While this server serves them itself.
+			if (!pictures) for (const [file] of data.art[id]) ok(fs.existsSync(path.join(client, 'sprites', 'partner', file)), `${file} is here`);
+		}
+		for (const [id, m] of Object.entries(data.moves)) same([m.type, m.basePower, m.desc], [dex.moves.get(id).type, dex.moves.get(id).basePower, dex.moves.get(id).desc], `the client's ${id}`);
+		for (const id of games[game].move) ok(data.moves[id] && data.anims[id], `${id} is there and animated`);
+	}
+	same(Object.keys(sent).sort(), [...IDS].sort(), 'the client is given all of them');
+	step('the client: the same Pokemon, learnsets and moves');
+}
+
 // ---- Its game's format takes them and nothing else; Everything takes the official ones too.
 for (const id of [GAME, FORMAT]) {
 	const validator = TeamValidator.get(id);

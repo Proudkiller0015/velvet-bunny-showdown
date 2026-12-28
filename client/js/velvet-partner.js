@@ -2,32 +2,237 @@
  * The partner server's Pokemon, for the client (the Partner section's formats, data/velvet/partner.js).
  *
  * They are only ever offered in those formats, each under the fan game it is from: a game's own format
- * has that game's and nothing else, Partner: Everything has all of them and the official ones. The client keeps one dex for every format, so their rows
- * go into it (a battle and a replay have to draw them), and every other format's builder search leaves
- * them out: not listed, not "Illegal", not found by typing.
+ * has that game's and nothing else, Partner: Everything has all of them and the official ones. The
+ * client keeps one dex for every format, so once they are loaded every other format's builder search
+ * leaves them out: not listed, not "Illegal", not found by typing.
+ *
+ * Nothing of theirs is downloaded until somebody uses one of those formats. velvet-partner-data.js only
+ * names the formats and the games; each game's Pokemon are a file of their own (partner/<game>.json,
+ * and its learnsets, which only the builder reads), fetched the first time a Partner team is opened, a
+ * Partner search made, or a Partner battle or replay drawn.
  *
  * Loaded after velvet-partner-data.js and before velvet-data.js, which draws them from the same table
- * as this server's other Pokemon (ART) and puts the search rows below in with its own.
+ * as this server's other Pokemon (ART).
  */
 (function () {
 	'use strict';
+	/**
+	 * Where the pictures are: the one setting. Empty is this server's own sprites/partner/. With an
+	 * address ("https://somebody.github.io/partner-pictures/") every partner picture comes from there,
+	 * from the folder scripts/partner-pictures.py writes.
+	 */
+	var PICTURES = window.VELVET_PARTNER_PICTURES || '';
+
 	var P = window.VelvetPartner;
 	if (!P) return;
 
 	// What the formats are to the client: National Dex with nothing taken out.
 	var AS = 'gen9nationaldexag';
+	var DATA = '/partner/';
+	/** The format of the replay this page is, if it is one ("/replay/gen9partnereverything-12"). */
+	var REPLAY = (/^\/replay\/([a-z0-9]+)-/.exec(window.location.pathname) || [])[1];
 
+	var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 	var toSet = function (list) { var out = {}; for (var i = 0; i < list.length; i++) out[list[i]] = 1; return out; };
-	// Never listed, even here: the Megas and the Zombie forms, which are turned into, not picked.
+	P.species = {}; P.moves = {}; P.abilities = {}; P.items = {};
+	P.isFormat = function (format) { return has(P.formats, window.toID(format || '')); };
+
+	// Never listed, even here: the Megas and the other formes that are turned into, not picked.
 	var picked = [], formes = [];
-	for (var id in P.species) (P.species[id].battleOnly ? formes : picked).push(id);
-	picked.sort();
-	var OURS = { pokemon: toSet(picked.concat(formes)), move: toSet(Object.keys(P.moves)), ability: toSet(Object.keys(P.abilities)), item: toSet(Object.keys(P.items)) };
-	/** What a Partner format leaves out: what only RP has, and in a game's own format the other games' things. */
+	var OURS = { pokemon: {}, move: {}, ability: {}, item: {} };
+	var foreign = null;
 	var hidden = {};
+
+	/**
+	 * Each part of the client arrives in its own time (and a replay has no builder at all): `piece` runs
+	 * as soon as what it needs is there, which it says by not returning false.
+	 */
+	function whenReady(piece) {
+		if (piece() !== false) return;
+		var tries = 0;
+		// A replay starts its battle as soon as it has the engine: look more often there.
+		var timer = setInterval(function () { if (piece() !== false || ++tries > 1200) clearInterval(timer); }, REPLAY ? 20 : 250);
+	}
+
+	// ---- Loading.
+
+	var loaded = {};      // file -> true, or the promise of one on its way
+	function url(file) { return DATA + file + '.json?' + P.version; }
+	function files(game, learnsets) {
+		var out = ['foreign'];
+		for (var g in P.games) if (!game || g === game) { out.push(g); if (learnsets) out.push(g + '-learnsets'); }
+		return out;
+	}
+	function take(file, data) {
+		if (loaded[file] === true) return;
+		loaded[file] = true;
+		if (file === 'foreign') { foreign = data; hidden = {}; return; }
+		if (/-learnsets$/.test(file)) takeLearnsets(data);
+		else takeGame(file, data);
+	}
+	/**
+	 * A game's Pokemon, now ('' is every game's). It waits for them: what asked is about to draw one, and
+	 * neither the builder nor a battle can be told to wait. Usually they are here already (`soon`).
+	 */
+	P.need = function (game, learnsets) {
+		files(game, learnsets).forEach(function (file) {
+			if (loaded[file] === true) return;
+			try {
+				var xhr = new XMLHttpRequest();
+				xhr.open('GET', url(file), false);
+				xhr.send();
+				if (xhr.status === 200) take(file, JSON.parse(xhr.responseText));
+				else console.error('partner: ' + file + ' answered ' + xhr.status);
+			} catch (e) { console.error('partner: could not load ' + file, e); }
+		});
+	};
+	/** The same without waiting, for what will be wanted in a moment; `then` runs if anything arrived. */
+	function soon(game, learnsets, then) {
+		var coming = files(game, learnsets).filter(function (file) { return loaded[file] !== true; }).map(function (file) {
+			return loaded[file] || (loaded[file] = fetch(url(file)).then(function (res) {
+				if (!res.ok) throw new Error(file + ' answered ' + res.status);
+				return res.json();
+			}).then(function (data) { take(file, data); }).catch(function (e) {
+				if (loaded[file] !== true) loaded[file] = null;
+				console.error('partner:', e);
+			}));
+		});
+		if (coming.length && then) Promise.all(coming).then(then);
+	}
+	P.gameOf = function (format) { return P.formats[window.toID(format || '')]; };
+
+	/** Rows into one of the client's tables. A lookup made too early left a "does not exist" there. */
+	function rows(table, ours) {
+		if (!table) return false;
+		for (var id in ours) if (!table[id] || table[id].exists === false) table[id] = ours[id];
+	}
+	function takeGame(game, data) {
+		var id;
+		[['species', 'pokemon'], ['moves', 'move'], ['abilities', 'ability'], ['items', 'item']].forEach(function (t) {
+			for (var id in data[t[0]]) { P[t[0]][id] = data[t[0]][id]; OURS[t[1]][id] = 1; }
+		});
+		for (id in data.species) (data.species[id].battleOnly ? formes : picked).push(id);
+		picked.sort();
+		hidden = {};
+		addArt(data);
+		whenReady(function () { return rows(window.BattlePokedex, data.species); });
+		whenReady(function () { return rows(window.BattleMovedex, data.moves); });
+		whenReady(function () { return rows(window.BattleAbilities, data.abilities); });
+		whenReady(function () { return rows(window.BattleItems, data.items); });
+		whenReady(function () { return addText(data); });
+		whenReady(function () { return addAnims(data.anims); });
+		whenReady(function () { return addSearch(data.search, data.aliases); });
+	}
+	// "a b|c" is moves a and b, and c as an egg move. The builder's letters: '9' is what National Dex
+	// asks for, 'a' the region-born mark, 'e' an egg move.
+	function takeLearnsets(data) {
+		var table = window.BattleTeambuilderTable && window.BattleTeambuilderTable.learnsets;
+		if (!table) return;   // not in a battle or a replay
+		for (var id in data) {
+			var parts = data[id].split('|'), learnset = {};
+			parts[0].split(' ').forEach(function (m) { if (m) learnset[m] = '9a'; });
+			(parts[1] || '').split(' ').forEach(function (m) { if (m) learnset[m] = '9ae'; });
+			table[id] = learnset;
+		}
+	}
+
+	// ---- Pictures.
+
+	var ART = null;
+	/** velvet-data.js hands its table of pictures over when it has made it. */
+	P.addArt = function (table) { ART = table; drawn.splice(0).forEach(addArt); };
+	var drawn = [];
+	/** In the shape velvet-data.js's ART has. A female drawn differently is `female`. */
+	function addArt(data) {
+		if (!ART) { drawn.push(data); return; }
+		var at = PICTURES || 'partner/';
+		var one = function (key, cry) {
+			var front = data.art[key][0], back = data.art[key][1];
+			var file = function (a) { return [at + a[0], a[1], a[2]].concat(a[3] ? [true] : []); };
+			return {
+				standard: true,
+				still: { front: file(front), back: file(back) },
+				icon: at + key + '-icon.png',
+				cryurl: cry,
+				builder: 'background-image:url(' + (PICTURES ? '' : '#SPRITES#') + at + front[0] + ');background-repeat:no-repeat;' +
+					(front[3] ? 'background-size:104px auto;background-position:6px 12px;' : 'background-position:10px 5px;image-rendering:pixelated;'),
+			};
+		};
+		for (var id in data.species) {
+			var cry = 'audio/cries/' + data.species[id].baseSpecies.toLowerCase().replace(/[^a-z0-9]/g, '') + '.mp3';
+			ART[id] = one(id, cry);
+			if (data.art[id + '-f']) ART[id].female = one(id + '-f', cry);
+		}
+	}
+
+	// ---- Text and animations.
+
+	function addText(data) {
+		var en = window.BattleText && window.BattleText.en;
+		if (!en || !en.Moves || !en.Abilities || !en.Items) return false;
+		[['Moves', data.moves], ['Abilities', data.abilities], ['Items', data.items]].forEach(function (t) {
+			for (var id in t[1]) {
+				var entry = en[t[0]][id] || (en[t[0]][id] = {});
+				entry.name = t[1][id].name;
+				entry.desc = t[1][id].desc;
+				entry.shortDesc = t[1][id].shortDesc;
+				var lines = data.text && data.text[id];
+				for (var line in lines || {}) entry[line] = lines[line];
+			}
+		});
+	}
+	/** A move of theirs is animated as an official one like it. */
+	function addAnims(anims) {
+		var table = window.BattleMoveAnims;
+		if (!table || !table.tackle) return false;
+		for (var id in anims || {}) if (!table[id] && table[anims[id]] && table[anims[id]].anim) table[id] = { anim: table[anims[id]].anim };
+	}
+
+	// ---- The teambuilder's search.
+
+	/**
+	 * Names into the index typing searches: a sorted list in which an alias row ("aevian") holds the
+	 * place of the row it stands for, so every place is worked out again after the new rows are in.
+	 */
+	function addSearch(search, aliases) {
+		var index = window.BattleSearchIndex, offsets = window.BattleSearchIndexOffset;
+		if (!index) return false;
+		var all = index.map(function (row, i) { return { row: row, offset: offsets ? offsets[i] : '' }; });
+		var byId = {};
+		all.forEach(function (entry) {
+			if (entry.row.length > 2 && typeof entry.row[2] === 'number') entry.to = all[entry.row[2]];
+			else byId[entry.row[1] + ':' + entry.row[0]] = entry;
+		});
+		var fresh = [];
+		search.forEach(function (row) {
+			var key = row[1] + ':' + row[0];
+			if (byId[key]) return;
+			fresh.push(byId[key] = { row: [row[0], row[1]], offset: row[2] });
+		});
+		aliases.forEach(function (row) {
+			var to = byId[row[1] + ':' + row[2]];
+			if (to) fresh.push({ row: [row[0], row[1], 0, row[3]], offset: '', to: to });
+		});
+		// New rows first among equals: a name of its own before a word of another's.
+		all = fresh.concat(all);
+		all.forEach(function (entry, i) { entry.was = i; });
+		all.sort(function (a, b) { return a.row[0] < b.row[0] ? -1 : a.row[0] > b.row[0] ? 1 : a.was - b.was; });
+		all.forEach(function (entry, i) { entry.at = i; });
+		index.length = 0;
+		if (offsets) offsets.length = 0;
+		all.forEach(function (entry) {
+			if (entry.to) entry.row[2] = entry.to.at;
+			index.push(entry.row);
+			if (offsets) offsets.push(entry.offset);
+		});
+	}
+
+	/** What a Partner format leaves out: what only RP has, and in a game's own format all that is not the game's. */
 	function hiddenIn(game) {
 		if (hidden[game]) return hidden[game];
-		var out = { pokemon: toSet(P.foreign.pokemon.concat(formes)), move: toSet(P.foreign.move), ability: toSet(P.foreign.ability), item: toSet(P.foreign.item) };
+		var none = { pokemon: [], move: [], ability: [], item: [] };
+		var from = foreign || none;
+		var out = { pokemon: toSet(from.pokemon.concat(formes)), move: toSet(from.move), ability: toSet(from.ability), item: toSet(from.item) };
 		if (game) {
 			out.only = toSet(picked.filter(function (id) { return P.species[id].game === game; }));
 			['move', 'ability', 'item'].forEach(function (type) {
@@ -39,52 +244,25 @@
 	}
 	/** The Pokemon of a Partner format, each game's under its name. */
 	function listed(game) {
-		var rows = [];
+		var out = [];
 		for (var g in P.games) {
 			if (game && g !== game) continue;
-			rows.push(['header', P.games[g].name]);
-			picked.forEach(function (id) { if (P.species[id].game === g) rows.push(['pokemon', id]); });
+			out.push(['header', P.games[g].name]);
+			picked.forEach(function (id) { if (P.species[id].game === g) out.push(['pokemon', id]); });
 		}
-		return rows;
+		return out;
 	}
 
-	/** The pictures, in the shape velvet-data.js's ART has. A female drawn differently is `female`. */
-	P.addArt = function (ART) {
-		var one = function (key, cry) {
-			var front = P.art[key][0], back = P.art[key][1];
-			var file = function (a) { return ['partner/' + a[0], a[1], a[2]].concat(a[3] ? [true] : []); };
-			return {
-				standard: true,
-				still: { front: file(front), back: file(back) },
-				icon: 'partner/' + key + '-icon.png',
-				cryurl: cry,
-				builder: 'background-image:url(#SPRITES#partner/' + front[0] + ');background-repeat:no-repeat;' +
-					(front[3] ? 'background-size:104px auto;background-position:6px 12px;' : 'background-position:10px 5px;image-rendering:pixelated;'),
-			};
-		};
-		for (var id in P.species) {
-			var cry = 'audio/cries/' + P.species[id].baseSpecies.toLowerCase().replace(/[^a-z0-9]/g, '') + '.mp3';
-			ART[id] = one(id, cry);
-			if (P.art[id + '-f']) ART[id].female = one(id + '-f', cry);
-		}
-	};
-
-	// velvet-data.js puts VelvetBuffs' search rows and aliases into the builder's index.
-	if (window.VelvetBuffs) {
-		window.VelvetBuffs.search = (window.VelvetBuffs.search || []).concat(P.search);
-		window.VelvetBuffs.searchAliases = (window.VelvetBuffs.searchAliases || []).concat(P.aliases);
-	}
-
-	/** Without the rows `hidden` names, nor a heading left with nothing under it. */
-	function strip(rows, hidden) {
-		if (!rows) return rows;
+	/** Without the rows `hide` names, nor a heading left with nothing under it. */
+	function strip(list, hide) {
+		if (!list) return list;
 		var kept = [];
-		for (var i = 0; i < rows.length; i++) {
-			var type = rows[i][0], id = rows[i][1];
-			if (hidden[type] && hidden[type][id] || type === 'pokemon' && hidden.only && !hidden.only[id]) continue;
-			kept.push(rows[i]);
+		for (var i = 0; i < list.length; i++) {
+			var type = list[i][0], id = list[i][1];
+			if (hide[type] && hide[type][id] || type === 'pokemon' && hide.only && !hide.only[id]) continue;
+			kept.push(list[i]);
 		}
-		if (kept.length === rows.length) return rows;
+		if (kept.length === list.length) return list;
 		return kept.filter(function (row, at) { return row[0] !== 'header' || (kept[at + 1] && kept[at + 1][0] !== 'header'); });
 	}
 
@@ -97,8 +275,9 @@
 		var getTypedSearch = search.prototype.getTypedSearch;
 		search.prototype.getTypedSearch = function (searchType, format, speciesOrSet) {
 			var id = window.toID(format || '');
-			var here = Object.prototype.hasOwnProperty.call(P.formats, id);
+			var here = has(P.formats, id);
 			var game = here ? P.formats[id] : '';
+			if (here) P.need(game, true);
 			var typed = getTypedSearch.call(this, searchType, here ? AS : format, speciesOrSet);
 			if (!typed) return typed;
 			typed.velvetHidden = here ? hiddenIn(game) : OURS;
@@ -110,18 +289,18 @@
 			typed.velvetGame = game;
 			var getBaseResults = typed.getBaseResults;
 			typed.getBaseResults = function () {
-				var rows = getBaseResults.apply(this, arguments);
+				var list = getBaseResults.apply(this, arguments);
 				if (searchType === 'pokemon') {
-					rows = game ? listed(game) : listed(game).concat(rows || []);
+					list = game ? listed(game) : listed(game).concat(list || []);
 				}
 				if (searchType === 'item') {
 					var species = window.toID(this.species || '');
 					var own = [], other = [];
-					for (var id in P.items) (window.toID(P.items[id].itemUser[0]) === species ? own : other).push(['item', id]);
-					rows = (rows || []).concat(other);
-					if (own.length) rows = [['header', 'Specific to ' + P.species[species].name]].concat(own, rows);
+					for (var id in P.items) ((P.items[id].itemUser || []).some(function (name) { return window.toID(name) === species; }) ? own : other).push(['item', id]);
+					list = (list || []).concat(other);
+					if (own.length) list = [['header', 'Specific to ' + P.species[species].name]].concat(own, list);
 				}
-				return strip(rows, this.velvetHidden);
+				return strip(list, this.velvetHidden);
 			};
 			if (searchType === 'pokemon') {
 				var getTier = typed.getTier;
@@ -133,73 +312,71 @@
 		// Typed searches go through the whole index, not through the list above.
 		var textSearch = search.prototype.textSearch;
 		search.prototype.textSearch = function (query) {
-			var rows = textSearch.apply(this, arguments);
+			var list = textSearch.apply(this, arguments);
 			var typed = this.typedSearch;
-			if (!typed || !typed.velvetHidden) return rows;
-			rows = strip(rows, typed.velvetHidden);
+			if (!typed || !typed.velvetHidden) return list;
+			list = strip(list, typed.velvetHidden);
 			// A game's name lists its Pokemon ("rejuv", "reborn").
 			var word = window.toID(query);
 			if (typed.velvetGame !== undefined && typed.searchType === 'pokemon' && word.length > 3) {
 				for (var g in P.games) {
 					if (typed.velvetGame && g !== typed.velvetGame) continue;
 					if (!P.games[g].name.split(/[^A-Za-z0-9]+/).some(function (w) { return !w.toLowerCase().indexOf(word); })) continue;
-					rows = listed(g).concat(rows.filter(function (row) { return row[0] !== 'html' && !(row[0] === 'pokemon' && P.species[row[1]] && P.species[row[1]].game === g); }));
+					list = listed(g).concat(list.filter(function (row) { return row[0] !== 'html' && !(row[0] === 'pokemon' && P.species[row[1]] && P.species[row[1]].game === g); }));
 				}
 			}
-			return this.results = rows;
+			return this.results = list;
 		};
 		return true;
 	}
 
-	var TEXT = {
-		Moves: {
-			arenitewall: { start: '  A wall of sand rose around {TEAM}!', end: "  {TEAM}'s wall of sand crumbled!" },
-		},
-		Abilities: {
-			resuscitation: { activate: '  {POKEMON} came back in its Zombie Form!' },
-		},
-	};
-	var LIKE = {
-		irritation: ['bugbuzz'], poisonsweep: ['poisonjab', 'lowsweep'], slashandburn: ['leafblade'], stackingshot: ['machpunch'], magmadrift: ['lavaplume', 'heatwave'],
-		arenitewall: ['shoreup', 'reflect'], quicksilverspear: ['smartstrike', 'ironhead'], deluge: ['liquidation', 'waterfall'], wakeupshock: ['thunderpunch', 'spark'],
-		mudbarrage: ['mudshot', 'mudslap'], hexingslash: ['shadowclaw'], mirrorbeam: ['flashcannon'], etherealtempest: ['hurricane', 'airslash'],
-		vileassault: ['gunkshot', 'poisonjab'], injection: ['gigadrain', 'flashcannon'], radiantclaw: ['playrough', 'dragonclaw'], solarflare: ['flareblitz', 'fireblast'],
-		hoarfrostmoon: ['moonblast', 'icebeam'], cauterize: ['mysticalfire', 'flamethrower'],
-	};
+	// ---- Who asks for them.
 
-	function rows(table, ours) {
-		if (!table) return false;
-		for (var id in ours) if (!table[id]) table[id] = ours[id];
+	/** The builder: an open Partner team needs them now, one in the list (its icons) as soon as they come. */
+	function installBuilder() {
+		var room = window.TeambuilderRoom;
+		if (!room || !room.prototype || !room.prototype.update) return false;
+		var update = room.prototype.update;
+		room.prototype.update = function () {
+			if (this.curTeam && P.isFormat(this.curTeam.format)) P.need(P.gameOf(this.curTeam.format), true);
+			return update.apply(this, arguments);
+		};
+		// Before the team is unpacked: its moves are named then.
+		var edit = room.prototype.edit;
+		room.prototype.edit = function (i) {
+			var team = (window.Storage.teams || [])[+(i && i.currentTarget ? window.$(i.currentTarget).data('value') : i)];
+			if (team && P.isFormat(team.format)) P.need(P.gameOf(team.format), true);
+			return edit.apply(this, arguments);
+		};
 		return true;
 	}
-	function installText() {
-		var en = window.BattleText && window.BattleText.en;
-		if (!en || !en.Moves || !en.Abilities || !en.Items) return false;
-		[['Moves', P.moves], ['Abilities', P.abilities], ['Items', P.items]].forEach(function (t) {
-			for (var id in t[1]) {
-				var entry = en[t[0]][id] || (en[t[0]][id] = {});
-				entry.name = t[1][id].name;
-				entry.desc = t[1][id].desc;
-				entry.shortDesc = t[1][id].shortDesc;
-				var lines = TEXT[t[0]] && TEXT[t[0]][id];
-				for (var line in lines || {}) entry[line] = lines[line];
-			}
-		});
-		return true;
-	}
-	function installAnims() {
-		var anims = window.BattleMoveAnims;
-		if (!anims || !anims.tackle) return false;
-		for (var id in LIKE) {
-			for (var i = 0; i < LIKE[id].length && !anims[id]; i++) if (anims[LIKE[id][i]] && anims[LIKE[id][i]].anim) anims[id] = { anim: anims[LIKE[id][i]].anim };
+	/** Somebody with a Partner team gets their data with the page, and its icons once it is here. */
+	function installTeams() {
+		var store = window.Storage;
+		if (!store || !store.whenTeamsLoaded || !store.whenTeamsLoaded.isLoaded) return false;
+		var theirs = (store.teams || []).filter(function (team) { return team && P.isFormat(team.format); });
+		var games = {};
+		theirs.forEach(function (team) { games[P.gameOf(team.format)] = 1; });
+		for (var game in games) {
+			soon(game, false, function () {
+				(store.teams || []).forEach(function (team) { if (team && P.isFormat(team.format)) team.iconCache = ''; });
+				var rooms = window.app && window.app.rooms || {};
+				if (rooms.teambuilder && !rooms.teambuilder.curTeam) rooms.teambuilder.update();
+				if (rooms[''] && rooms[''].updateFormats) rooms[''].updateFormats();
+			});
 		}
 		return true;
 	}
-
-	// The client takes "0 fnt" as final and would draw the Zombie Form with an empty HP bar.
-	function installRevival() {
+	/** A battle, live or a replay: its format is named before the first Pokemon is. */
+	function installBattle() {
 		var proto = window.Battle && window.Battle.prototype;
-		if (!proto || !proto.runMinor) return false;
+		if (!proto || !proto.runMajor || !proto.runMinor) return false;
+		var runMajor = proto.runMajor;
+		proto.runMajor = function (args) {
+			if (args[0] === 'tier' && P.isFormat(args[1])) P.need(P.gameOf(args[1]));
+			return runMajor.apply(this, arguments);
+		};
+		// The client takes "0 fnt" as final and would draw the Zombie Form with an empty HP bar.
 		var runMinor = proto.runMinor;
 		proto.runMinor = function (args) {
 			if (args[0] === '-activate' && args[2] === 'ability: Resuscitation') {
@@ -211,21 +388,9 @@
 		return true;
 	}
 
-	// Each table arrives in its own time (and a replay has no builder at all): every piece goes in as
-	// soon as what it adds to is there.
-	var left = [
-		function () { return rows(window.BattlePokedex, P.species); },
-		function () { return rows(window.BattleMovedex, P.moves); },
-		function () { return rows(window.BattleAbilities, P.abilities); },
-		function () { return rows(window.BattleItems, P.items); },
-		function () { return rows(window.BattleTeambuilderTable && window.BattleTeambuilderTable.learnsets, P.learnsets); },
-		installText, installSearch, installAnims, installRevival,
-	];
-	var tries = 0;
-	function attempt() {
-		left = left.filter(function (piece) { return !piece(); });
-		if (!left.length || ++tries > 1200) clearInterval(timer);
-	}
-	var timer = setInterval(attempt, 250);
-	attempt();
+	whenReady(installSearch);
+	whenReady(installBuilder);
+	whenReady(installTeams);
+	whenReady(installBattle);
+	if (REPLAY && P.isFormat(REPLAY)) P.need(P.gameOf(REPLAY));
 })();
