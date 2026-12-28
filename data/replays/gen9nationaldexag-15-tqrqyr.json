@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-15-tqrqyr",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798499910\n|gametype|singles\n|badge|p1|silver|gen9nationaldexag|2-2\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1425\n|player|p2|Quinjets|1|1438\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Weavile, M|\n|poke|p1|Dragapult, M|\n|poke|p1|Grimmsnarl, M|\n|poke|p1|Torkoal, M|\n|poke|p1|Cresselia, F|\n|poke|p1|Skeledirge, M|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, M|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, M|\n|poke|p2|Gliscor, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798499916\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dragapult|Dragapult, M|100/100\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|turn|1\n|\n|t:|1798499921\n|-terastallize|p2a: Bike|Electric\n|move|p1a: Dragapult|Draco Meteor|p2a: Bike\n|-damage|p2a: Bike|37/100\n|-unboost|p1a: Dragapult|spa|2\n|-damage|p1a: Dragapult|91/100|[from] item: Life Orb\n|move|p2a: Bike|Draco Meteor|p1a: Dragapult\n|-supereffective|p1a: Dragapult\n|-damage|p1a: Dragapult|0 fnt\n|-unboost|p2a: Bike|spa|2\n|faint|p1a: Dragapult\n|\n|upkeep\n|\n|t:|1798499921\n|switch|p1a: Cresselia|Cresselia, F|100/100\n|turn|2\n|\n|t:|1798499948\n|move|p2a: Bike|Electro Drift|p1a: Cresselia\n|-damage|p1a: Cresselia|52/100\n|move|p1a: Cresselia|Psyshock|p2a: Bike\n|-damage|p2a: Bike|3/100\n|\n|-heal|p1a: Cresselia|58/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798500100\n|switch|p2a: Patrick|Slowking, M|100/100\n|move|p1a: Cresselia|Thunderbolt|p2a: Patrick\n|-supereffective|p2a: Patrick\n|-damage|p2a: Patrick|73/100\n|\n|-heal|p1a: Cresselia|64/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798500102\n|move|p1a: Cresselia|Moonlight|p1a: Cresselia\n|-heal|p1a: Cresselia|100/100\n|move|p2a: Patrick|Thunder Wave|p1a: Cresselia\n|-status|p1a: Cresselia|par\n|\n|upkeep\n|turn|5\n|\n|t:|1798500113\n|move|p1a: Cresselia|Calm Mind|p1a: Cresselia\n|-boost|p1a: Cresselia|spa|1\n|-boost|p1a: Cresselia|spd|1\n|-prepare|p2a: Patrick|Chilly Reception|[premajor]\n|move|p2a: Patrick|Chilly Reception|p2a: Patrick\n|-weather|Snowscape\n",
+	"inputlog": null,
+	"uploadtime": 1798500116
+}
