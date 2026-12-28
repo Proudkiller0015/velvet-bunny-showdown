@@ -1,0 +1,12 @@
+{
+	"id": "gen5randombattle-6-tqrd8u",
+	"format": "[Gen 5] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1798481334\n|gametype|singles\n|badge|p1|gold|gen5randombattle|1-1\n|badge|p2|silver|gen5randombattle|2-2\n|player|p1|Bunny Normal|bunny.png|1240\n|player|p2|0p9o9i8|102|1182\n|gen|5\n|tier|[Gen 5] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798481334\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Leafeon|Leafeon, L88, M|100/100\n|switch|p2a: Swellow|Swellow, L79, M|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798481342\n|move|p2a: Swellow|Brave Bird|p1a: Leafeon\n|-supereffective|p1a: Leafeon\n|-damage|p1a: Leafeon|49/100\n|-damage|p2a: Swellow|81/100|[from] Recoil\n|move|p1a: Leafeon|Double-Edge|p2a: Swellow\n|-damage|p2a: Swellow|0 fnt\n|faint|p2a: Swellow\n|-damage|p1a: Leafeon|26/100|[from] Recoil\n|-damage|p1a: Leafeon|16/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1798481360\n|switch|p2a: Zapdos|Zapdos, L77|100/100\n|-ability|p2a: Zapdos|Pressure\n|turn|2\n|\n|t:|1798481368\n|move|p1a: Leafeon|Double-Edge|p2a: Zapdos\n|-damage|p2a: Zapdos|43/100\n|-damage|p1a: Leafeon|0 fnt|[from] Recoil\n|faint|p1a: Leafeon\n|move|p2a: Zapdos|Heat Wave|p1: Leafeon|[notarget]\n|-fail|p2a: Zapdos\n|\n|-heal|p2a: Zapdos|49/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1798481368\n|switch|p1a: Raichu|Raichu, L87, F|100/100\n|turn|3\n|\n|t:|1798481380\n|move|p1a: Raichu|Hidden Power|p2a: Zapdos\n|-supereffective|p2a: Zapdos\n|-damage|p2a: Zapdos|0 fnt\n|faint|p2a: Zapdos\n|\n|upkeep\n|\n|t:|1798481387\n|switch|p2a: Flygon|Flygon, L81, M|100/100\n|turn|4\n|\n|t:|1798481391\n|move|p1a: Raichu|Hidden Power|p2a: Flygon\n|-supereffective|p2a: Flygon\n|-damage|p2a: Flygon|0 fnt\n|faint|p2a: Flygon\n|\n|upkeep\n|\n|t:|1798481399\n|switch|p2a: Palkia|Palkia, L71|100/100\n|-ability|p2a: Palkia|Pressure\n|turn|5\n|\n|t:|1798481406\n|move|p1a: Raichu|Hidden Power|p2a: Palkia\n|-damage|p2a: Palkia|71/100\n|move|p2a: Palkia|Draco Meteor|p1a: Raichu\n|-damage|p1a: Raichu|0 fnt\n|-unboost|p2a: Palkia|spa|2\n|faint|p1a: Raichu\n|\n|upkeep\n|\n|t:|1798481406\n|switch|p1a: Altaria|Altaria, L87, F|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798481414
+}
