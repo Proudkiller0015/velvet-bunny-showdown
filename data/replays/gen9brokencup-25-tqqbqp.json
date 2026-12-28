@@ -1,0 +1,12 @@
+{
+	"id": "gen9brokencup-25-tqqbqp",
+	"format": "[Gen 9] Broken Cup",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1798437211\n|gametype|singles\n|player|p1|GospelBillie|266|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Broken Cup\n|rule|HP Percentage Mod: HP is shown in percentages\n|\n|t:|1798437211\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Great Tusk|Great Tusk, L70|100/100\n|switch|p2a: Exeggutor|Exeggutor-Alola, L73, F|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798437216\n|move|p1a: Great Tusk|Sticky Web|p2a: Exeggutor\n|-sidestart|p2: Velvet Bunny|move: Sticky Web\n|move|p2a: Exeggutor|Head Charge|p1a: Great Tusk\n|-damage|p1a: Great Tusk|80/100\n|-damage|p2a: Exeggutor|95/100|[from] Recoil\n|\n|upkeep\n|turn|2\n|\n|t:|1798437218\n|move|p1a: Great Tusk|Torch Song|p2a: Exeggutor\n|-damage|p2a: Exeggutor|84/100\n|-boost|p1a: Great Tusk|spa|1\n|move|p2a: Exeggutor|Head Charge|p1a: Great Tusk\n|-damage|p1a: Great Tusk|60/100\n|-damage|p2a: Exeggutor|78/100|[from] Recoil\n|\n|upkeep\n|turn|3\n|\n|t:|1798437220\n|switch|p2a: Regice|Regice, L68|100/100\n|-activate|p2a: Regice|move: Sticky Web\n|-unboost|p2a: Regice|spe|1\n|move|p1a: Great Tusk|Torch Song|p2a: Regice\n|-supereffective|p2a: Regice\n|-damage|p2a: Regice|71/100\n|-boost|p1a: Great Tusk|spa|1\n|\n|upkeep\n|turn|4\n|\n|t:|1798437223\n|move|p1a: Great Tusk|Torch Song|p2a: Regice\n|-supereffective|p2a: Regice\n|-damage|p2a: Regice|33/100\n|-boost|p1a: Great Tusk|spa|1\n|move|p2a: Regice|Sticky Web|p1a: Great Tusk\n|-sidestart|p1: GospelBillie|move: Sticky Web\n|\n|upkeep\n|turn|5\n|\n|t:|1798437225\n|move|p1a: Great Tusk|Torch Song|p2a: Regice\n|-supereffective|p2a: Regice\n|-damage|p2a: Regice|0 fnt\n|-boost|p1a: Great Tusk|spa|1\n|faint|p2a: Regice\n|\n|upkeep\n|\n|t:|1798437225\n|switch|p2a: Munkidori|Munkidori, L71, M|100/100\n|-activate|p2a: Munkidori|move: Sticky Web\n|-unboost|p2a: Munkidori|spe|1\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798437228
+}
