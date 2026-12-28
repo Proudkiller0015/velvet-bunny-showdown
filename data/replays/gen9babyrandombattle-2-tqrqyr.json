@@ -1,0 +1,12 @@
+{
+	"id": "gen9babyrandombattle-2-tqrqyr",
+	"format": "[Gen 9] Baby Random Battle",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1798486526\n|gametype|singles\n|player|p1|GospelBillie|266|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Baby Random Battle\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798486526\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Koffing|Koffing, L7, M|100/100\n|switch|p2a: Nymble|Nymble, L7, M|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798486532\n|switch|p2a: Rolycoly|Rolycoly, L8, F|100/100\n|move|p1a: Koffing|Will-O-Wisp|p2a: Rolycoly\n|-start|p2a: Rolycoly|ability: Flash Fire\n|\n|upkeep\n|turn|2\n|\n|t:|1798486542\n|switch|p1a: Pichu|Pichu, L8, F|100/100\n|move|p2a: Rolycoly|Power Gem|p1a: Pichu\n|-damage|p1a: Pichu|64/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798486543\n|move|p1a: Pichu|Surf|p2a: Rolycoly\n|-supereffective|p2a: Rolycoly\n|-damage|p2a: Rolycoly|54/100\n|move|p2a: Rolycoly|Power Gem|p1a: Pichu\n|-damage|p1a: Pichu|28/100\n|\n|upkeep\n|turn|4\n|\n|t:|1798486545\n|-terastallize|p2a: Rolycoly|Ghost\n|move|p1a: Pichu|Surf|p2a: Rolycoly\n|-damage|p2a: Rolycoly|31/100\n|move|p2a: Rolycoly|Temper Flare|p1a: Pichu\n|-damage|p1a: Pichu|0 fnt\n|faint|p1a: Pichu\n|\n|upkeep\n|\n|t:|1798486549\n|switch|p1a: Gimmighoul|Gimmighoul, L7|100/100\n|turn|5\n|\n|t:|1798486550\n|-end|p2a: Rolycoly|ability: Flash Fire|[silent]\n|switch|p2a: Rockruff|Rockruff, L7, M|100/100\n|move|p1a: Gimmighoul|Shadow Ball|p2a: Rockruff\n|-damage|p2a: Rockruff|62/100\n|-unboost|p2a: Rockruff|spd|1\n|\n|upkeep\n|turn|6\n|\n|t:|1798486554\n|switch|p2a: Eevee|Eevee, L7, F|100/100\n|move|p1a: Gimmighoul|Shadow Ball|p2a: Eevee\n|-immune|p2a: Eevee\n|\n|upkeep\n|turn|7\n",
+	"inputlog": null,
+	"uploadtime": 1798486555
+}
