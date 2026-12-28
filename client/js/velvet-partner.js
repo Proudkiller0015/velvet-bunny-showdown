@@ -296,9 +296,18 @@
 				if (searchType === 'item') {
 					var species = window.toID(this.species || '');
 					var own = [], other = [];
-					for (var id in P.items) ((P.items[id].itemUser || []).some(function (name) { return window.toID(name) === species; }) ? own : other).push(['item', id]);
+					// Other Pokemon's Crests do nothing here: they are found by typing.
+					for (var id in P.items) {
+						if ((P.items[id].itemUser || []).some(function (name) { return window.toID(name) === species; })) own.push(['item', id]);
+						else if (!/crest$/.test(id)) other.push(['item', id]);
+					}
 					list = (list || []).concat(other);
-					if (own.length) list = [['header', 'Specific to ' + P.species[species].name]].concat(own, list);
+					if (own.length) {
+						// Under the heading the official stones have, if it has one.
+						var headed = list[0] && list[0][0] === 'header' && /^Specific to /.test(list[0][1]);
+						var heading = headed ? list[0] : ['header', 'Specific to ' + this.dex.species.get(species).name];
+						list = [heading].concat(own, headed ? list.slice(1) : list);
+					}
 				}
 				return strip(list, this.velvetHidden);
 			};

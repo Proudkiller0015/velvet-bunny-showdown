@@ -49,6 +49,8 @@ const EVERYTHING = 'Everything';
 const clone = v => JSON.parse(JSON.stringify(v));
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
+/** The Crests, a game's held items (partner-crests.js), read as late. */
+const crests = () => require('./partner-crests.js');
 const ids = () => Object.keys(data().species);
 // Battle-only formes: the Zombie forms and the two Megas. Never picked, only turned into.
 const formes = () => ids().filter(id => data().species[id].battleOnly);
@@ -480,12 +482,14 @@ const ITEMS = {
 	glimmoranitea: { num: 3902, name: 'Glimmoranite-A', of: 'Glimmora-Aevian', icon: 'glimmoranite' },
 };
 
+/** One handler of an official entry, wrapped, in this mod's table. */
+const change = (table, id, key, wrap) => {
+	if (!table[id] || typeof table[id][key] !== 'function') throw new Error(`partner: ${id} has no ${key} to change`);
+	table[id] = { ...table[id], [key]: wrap(table[id][key]) };
+};
+
 /** Aurora Veil's fate for Arenite Wall: the moves and the ability that take screens down, or move them. */
 function wallBreakers(moves, abilities) {
-	const change = (table, id, key, wrap) => {
-		if (!table[id] || typeof table[id][key] !== 'function') throw new Error(`partner: ${id} has no ${key} to add Arenite Wall to`);
-		table[id] = { ...table[id], [key]: wrap(table[id][key]) };
-	};
 	for (const id of ['brickbreak', 'psychicfangs', 'ragingbull']) {
 		change(moves, id, 'onTryHit', own => function (pokemon, ...rest) {
 			pokemon.side.removeSideCondition('arenitewall');
@@ -581,10 +585,13 @@ exports.apply = (dex) => {
 		},
 	};
 	wallBreakers(Moves, Abilities);
+
+	adopt(Items, crests().items('rejuvenationreborn', Items.upgrade.spritenum), 'the item');
+	crests().patch(dex.dataCache, change);
 };
 
-/** The mod's `pokemon`: the two Idols float. */
-exports.POKEMON = {
+/** The mod's `pokemon`: the two Idols float; and what the Crests need. */
+const POKEMON = {
 	isGrounded(negateImmunity) {
 		const grounded = Object.getPrototypeOf(this).isGrounded.call(this, negateImmunity);
 		if (!grounded) return grounded;
@@ -601,7 +608,7 @@ exports.POKEMON = {
  * forme use its base species' stone, and a Gyarados-Aevian holding a Gyaradosite came out as the
  * Water/Dark Mega Gyarados.
  */
-exports.ACTIONS = {
+const ACTIONS = {
 	canMegaEvo(pokemon) {
 		const id = pokemon.baseSpecies.id;
 		if (!data().species[id]) return Object.getPrototypeOf(this).canMegaEvo.call(this, pokemon);
@@ -609,6 +616,12 @@ exports.ACTIONS = {
 		return (stone && stone[pokemon.baseSpecies.name]) || null;
 	},
 };
+
+const late = (name, get) => Object.defineProperty(exports, name, { get, enumerable: true });
+late('POKEMON', () => ({ ...crests().POKEMON, ...POKEMON }));
+late('ACTIONS', () => ({ ...crests().ACTIONS, ...ACTIONS }));
+/** The mod's own versions of the battle's functions. */
+late('BATTLE', () => crests().BATTLE);
 
 exports.MOD = { id: 'gen9partner', gen: 9, inherit: 'gen9' };
 exports.GAMES = GAMES;
@@ -647,8 +660,8 @@ exports.formats = () => {
 		{ ...common, name: `[Gen 9] Partner: ${EVERYTHING}`, desc: 'National Dex plus every custom Pok&eacute;mon of the Partner section, of every fan game. Unranked.' },
 	];
 };
-Object.defineProperty(exports, 'SPECIES', { get: pickable });
-Object.defineProperty(exports, 'FORMES', { get: formes });
+late('SPECIES', pickable);
+late('FORMES', formes);
 exports.MOVE_IDS = Object.keys(MOVES);
 exports.ABILITY_IDS = Object.keys(ABILITIES);
-exports.ITEM_IDS = Object.keys(ITEMS);
+late('ITEM_IDS', () => [...Object.keys(ITEMS), ...Object.keys(crests().CRESTS).map(id => `${id}crest`)]);

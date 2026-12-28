@@ -167,6 +167,7 @@ if (fs.existsSync(dataSrc)) {
 		"	init() { require('../../velvet/partner.js').apply(this); },",
 		"	pokemon: require('../../velvet/partner.js').POKEMON,",
 		"	actions: require('../../velvet/partner.js').ACTIONS,",
+		"	...require('../../velvet/partner.js').BATTLE,",
 		'};',
 		'',
 	].join('\n'));

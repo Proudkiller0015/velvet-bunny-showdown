@@ -111,6 +111,7 @@ for (const [key, table] of [['move', 'moves'], ['ability', 'abilities']]) for (c
 const TEXT = {
 	arenitewall: { start: '  A wall of sand rose around {TEAM}!', end: "  {TEAM}'s wall of sand crumbled!" },
 	resuscitation: { activate: '  {POKEMON} came back in its Zombie Form!' },
+	...Object.fromEntries(partner.ITEM_IDS.filter(id => id.endsWith('crest')).map(id => [id, { activate: "  {POKEMON}'s Crest lit up!" }])),
 };
 // The official move each of theirs is animated as.
 const LIKE = {
