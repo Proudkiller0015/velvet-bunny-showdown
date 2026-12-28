@@ -1,0 +1,12 @@
+{
+	"id": "gen9randombattle-2-tqqbqp",
+	"format": "[Gen 9] Random Battle",
+	"players": [
+		"Bunny Stockfish",
+		"SlowThinkingBot"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆SlowThinkingBot\n|t:|1798417632\n|gametype|singles\n|badge|p1|gold|gen9randombattle|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|SlowThinkingBot|170|1174\n|gen|9\n|tier|[Gen 9] Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798417632\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Regigigas|Regigigas, L84|100/100\n|switch|p2a: Poliwrath|Poliwrath, L88, M|100/100\n|-start|p1a: Regigigas|ability: Slow Start\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798417650\n|-terastallize|p1a: Regigigas|Ghost\n|move|p2a: Poliwrath|Close Combat|p1a: Regigigas\n|-immune|p1a: Regigigas\n|move|p1a: Regigigas|Body Slam|p2a: Poliwrath\n|-damage|p2a: Poliwrath|78/100\n|-status|p2a: Poliwrath|par\n|\n|upkeep\n|turn|2\n|\n|t:|1798417656\n|move|p1a: Regigigas|Body Slam|p2a: Poliwrath\n|-damage|p2a: Poliwrath|57/100 par\n|move|p2a: Poliwrath|Knock Off|p1a: Regigigas\n|-supereffective|p1a: Regigigas\n|-damage|p1a: Regigigas|47/100\n|-enditem|p1a: Regigigas|Leftovers|[from] move: Knock Off|[of] p2a: Poliwrath\n|-damage|p2a: Poliwrath|47/100 par|[from] item: Life Orb\n|\n|upkeep\n|turn|3\n|\n|t:|1798417673\n|move|p1a: Regigigas|Body Slam|p2a: Poliwrath\n|-damage|p2a: Poliwrath|28/100 par\n|cant|p2a: Poliwrath|par\n|\n|upkeep\n|turn|4\n|\n|t:|1798417678\n|move|p1a: Regigigas|Body Slam|p2a: Poliwrath\n|-damage|p2a: Poliwrath|8/100 par\n|move|p2a: Poliwrath|Knock Off|p1a: Regigigas\n|-supereffective|p1a: Regigigas\n|-damage|p1a: Regigigas|11/100\n|-damage|p2a: Poliwrath|0 fnt|[from] item: Life Orb\n|faint|p2a: Poliwrath\n|\n|upkeep\n|\n|t:|1798417681\n|switch|p2a: Greninja|Greninja, L80, M|100/100\n|turn|5\n|\n|t:|1798417686\n|switch|p1a: Luxray|Luxray, L88, F|100/100\n|-ability|p1a: Luxray|Intimidate|boost\n|-unboost|p2a: Greninja|atk|1\n|move|p2a: Greninja|Dark Pulse|p1a: Luxray\n|-damage|p1a: Luxray|73/100\n|-damage|p2a: Greninja|91/100|[from] item: Life Orb\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798417687
+}
