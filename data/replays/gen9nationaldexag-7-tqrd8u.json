@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-7-tqrd8u",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798482905\n|gametype|singles\n|badge|p1|silver|gen9nationaldexag|2-2\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1410\n|player|p2|Quinjets|102|1453\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Comfey, M|\n|poke|p1|Hatterene, F|\n|poke|p1|Ting-Lu|\n|poke|p1|Iron Treads|\n|poke|p1|Skarmory, F|\n|poke|p1|Toxapex, M|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, M|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798482924\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Hatterene|Hatterene, F|100/100\n|switch|p2a: Gargoyle|Gliscor, M|100/100\n|turn|1\n|\n|t:|1798482927\n|switch|p1a: Ting-Lu|Ting-Lu|100/100\n|-ability|p1a: Ting-Lu|Vessel of Ruin\n|move|p2a: Gargoyle|Earthquake|p1a: Ting-Lu\n|-damage|p1a: Ting-Lu|85/100\n|-enditem|p1a: Ting-Lu|Red Card|[of] p2a: Gargoyle\n|drag|p2a: Patrick|Slowking, F|100/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798482937\n|switch|p1a: Hatterene|Hatterene, F|100/100\n|switch|p2a: Mumble|Iron Bundle|100/100\n|-item|p2a: Mumble|Air Balloon\n|\n|upkeep\n|turn|3\n|\n|t:|1798482941\n|move|p2a: Mumble|Flip Turn|p1a: Hatterene\n|-damage|p1a: Hatterene|83/100\n|\n|t:|1798482945\n|-end|p2a: Mumble|Quark Drive|[silent]\n|switch|p2a: Patrick|Slowking, F|100/100|[from] Flip Turn\n|move|p1a: Hatterene|Shadow Ball|p2a: Patrick\n|-supereffective|p2a: Patrick\n|-damage|p2a: Patrick|70/100\n|-unboost|p2a: Patrick|spd|1\n|\n|upkeep\n|turn|4\n|\n|t:|1798482969\n|switch|p2a: Softpaws|Meowscarada, F|100/100\n|move|p1a: Hatterene|Shadow Ball|p2a: Softpaws\n|-resisted|p2a: Softpaws\n|-damage|p2a: Softpaws|78/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798482974
+}
