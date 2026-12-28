@@ -1,0 +1,12 @@
+{
+	"id": "gen9randombattle-6-tqq8cm",
+	"format": "[Gen 9] Random Battle",
+	"players": [
+		"Bunny Stockfish",
+		"SlowThinkingBot"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆SlowThinkingBot\n|t:|1798416125\n|gametype|singles\n|badge|p1|gold|gen9randombattle|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|SlowThinkingBot|2|1069\n|gen|9\n|tier|[Gen 9] Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798416125\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Orthworm|Orthworm, L88, M|100/100\n|switch|p2a: Bruxish|Bruxish, L85, F|100/100\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798416156\n|move|p2a: Bruxish|Wave Crash|p1a: Orthworm\n|-damage|p1a: Orthworm|53/100\n|-damage|p2a: Bruxish|84/100|[from] Recoil\n|move|p1a: Orthworm|Spikes|p2a: Bruxish\n|-sidestart|p2: SlowThinkingBot|Spikes\n|\n|-heal|p1a: Orthworm|59/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798416174\n|switch|p1a: Serperior|Serperior, L79, F|100/100\n|move|p2a: Bruxish|Wave Crash|p1a: Serperior\n|-resisted|p1a: Serperior\n|-damage|p1a: Serperior|56/100\n|-damage|p2a: Bruxish|70/100|[from] Recoil\n|\n|upkeep\n|turn|3\n|\n|t:|1798416184\n|switch|p2a: Vikavolt|Vikavolt, L83, F|100/100\n|-terastallize|p1a: Serperior|Grass\n|move|p1a: Serperior|Leaf Storm|p2a: Vikavolt\n|-resisted|p2a: Vikavolt\n|-damage|p2a: Vikavolt|63/100\n|-boost|p1a: Serperior|spa|2\n|-damage|p1a: Serperior|46/100|[from] item: Life Orb\n|\n|upkeep\n|turn|4\n|\n|t:|1798416192\n|switch|p2a: Dialga|Dialga-Origin, L73|100/100\n|-damage|p2a: Dialga|88/100|[from] Spikes\n|-ability|p2a: Dialga|Pressure\n|move|p1a: Serperior|Leaf Storm|p2a: Dialga\n|-resisted|p2a: Dialga\n|-damage|p2a: Dialga|61/100\n|-boost|p1a: Serperior|spa|2\n|-damage|p1a: Serperior|37/100|[from] item: Life Orb\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798416195
+}
