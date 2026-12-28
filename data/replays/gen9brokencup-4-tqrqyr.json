@@ -1,0 +1,12 @@
+{
+	"id": "gen9brokencup-4-tqrqyr",
+	"format": "[Gen 9] Broken Cup",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1798491428\n|gametype|singles\n|player|p1|GospelBillie|265|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Broken Cup\n|rule|HP Percentage Mod: HP is shown in percentages\n|\n|t:|1798491428\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Exeggutor|Exeggutor-Alola, L73, M|100/100\n|switch|p2a: Iron Moth|Iron Moth, L70|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p2a: Iron Moth\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798491436\n|move|p2a: Iron Moth|Moonblast|p1a: Exeggutor\n|-supereffective|p1a: Exeggutor\n|-damage|p1a: Exeggutor|9/100\n|move|p1a: Exeggutor|Thunder|p2a: Iron Moth\n|-damage|p2a: Iron Moth|48/100\n|-status|p2a: Iron Moth|par\n|-enditem|p2a: Iron Moth|Sitrus Berry|[eat]\n|-heal|p2a: Iron Moth|73/100 par|[from] item: Sitrus Berry\n|\n|upkeep\n|turn|2\n|\n|t:|1798491455\n|switch|p1a: Suicune|Suicune, L69|100/100\n|-transform|p1a: Suicune|p2a: Iron Moth|[from] ability: Imposter\n|move|p2a: Iron Moth|Moonblast|p1a: Suicune\n|-resisted|p1a: Suicune\n|-damage|p1a: Suicune|92/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798491462\n|switch|p2a: Reshiram|Reshiram, L65|100/100\n|move|p1a: Suicune|Grav Apple|p2a: Reshiram\n|-resisted|p2a: Reshiram\n|-damage|p2a: Reshiram|97/100\n|-unboost|p2a: Reshiram|def|1\n|\n|upkeep\n|turn|4\n|\n|t:|1798491466\n|move|p1a: Suicune|Moonblast|p2a: Reshiram\n|-damage|p2a: Reshiram|72/100\n|-unboost|p2a: Reshiram|spa|1\n|move|p2a: Reshiram|Drum Beating|p1a: Suicune\n|-resisted|p1a: Suicune\n|-damage|p1a: Suicune|83/100\n|-unboost|p1a: Suicune|spe|1\n|\n|upkeep\n|turn|5\n|\n|t:|1798491467\n|move|p2a: Reshiram|Thousand Arrows|p1a: Suicune\n|-supereffective|p1a: Suicune\n|-damage|p1a: Suicune|0 fnt\n|faint|p1a: Suicune\n|\n|-fieldend|move: Electric Terrain\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1798491476
+}
