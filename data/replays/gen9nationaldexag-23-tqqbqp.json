@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-23-tqqbqp",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798434942\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|Quinjets|101|1527\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Ceruledge, F|\n|poke|p1|Skarmory, F|\n|poke|p1|Weavile, F|\n|poke|p1|Dragapult, M|\n|poke|p1|Glimmora, F|\n|poke|p1|Landorus-Therian, M|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, M|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, M|\n|poke|p2|Gliscor, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798434950\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Landorus|Landorus-Therian, M|100/100\n|switch|p2a: Softpaws|Meowscarada, F|100/100\n|-ability|p1a: Landorus|Intimidate|boost\n|-unboost|p2a: Softpaws|atk|1\n|turn|1\n|\n|t:|1798434954\n|move|p2a: Softpaws|Triple Axel|p1a: Landorus\n|-start|p2a: Softpaws|typechange|Ice|[from] ability: Protean\n|-supereffective|p1a: Landorus\n|-damage|p1a: Landorus|69/100\n|-damage|p2a: Softpaws|84/100|[from] item: Rocky Helmet|[of] p1a: Landorus\n|-hitcount|p1a: Landorus|1\n|move|p1a: Landorus|U-turn|p2a: Softpaws\n|-damage|p2a: Softpaws|42/100\n|\n|t:|1798434955\n|switch|p1a: Ceruledge|Ceruledge, F|100/100|[from] U-turn\n|\n|upkeep\n|turn|2\n|\n|t:|1798434970\n|switch|p2a: Gargoyle|Gliscor, F|100/100\n|move|p1a: Ceruledge|Bitter Blade|p2a: Gargoyle\n|-damage|p2a: Gargoyle|73/100\n|\n|-status|p2a: Gargoyle|tox|[from] item: Toxic Orb\n|upkeep\n|turn|3\n|\n|t:|1798434972\n|switch|p1a: Skarmory|Skarmory, F|100/100\n|move|p2a: Gargoyle|Stealth Rock|p1a: Skarmory\n|-sidestart|p1: Bunny Stockfish|move: Stealth Rock\n|\n|-heal|p2a: Gargoyle|85/100 tox|[from] ability: Poison Heal\n|upkeep\n|turn|4\n|\n|t:|1798434987\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|move|p1a: Skarmory|Iron Defense|p1a: Skarmory\n|-boost|p1a: Skarmory|def|2\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798434988
+}
