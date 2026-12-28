@@ -1,0 +1,12 @@
+{
+	"id": "gen9randombattle-9-tqq8cm",
+	"format": "[Gen 9] Random Battle",
+	"players": [
+		"Bunny Stockfish",
+		"SlowThinkingBot"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆SlowThinkingBot\n|t:|1798416400\n|gametype|singles\n|badge|p1|gold|gen9randombattle|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|SlowThinkingBot|2|1132\n|gen|9\n|tier|[Gen 9] Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798416400\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Manaphy|Manaphy, L78|100/100\n|switch|p2a: Lycanroc|Lycanroc-Midnight, L89, F|100/100\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798416442\n|switch|p2a: Ogerpon|Ogerpon-Wellspring, L76, F|100/100\n|move|p1a: Manaphy|Tail Glow|p1a: Manaphy\n|-boost|p1a: Manaphy|spa|3\n|\n|upkeep\n|turn|2\n|\n|t:|1798416448\n|-terastallize|p1a: Manaphy|Grass\n|move|p2a: Ogerpon|Wood Hammer|p1a: Manaphy\n|-resisted|p1a: Manaphy\n|-damage|p1a: Manaphy|76/100\n|-damage|p2a: Ogerpon|91/100|[from] Recoil\n|move|p1a: Manaphy|Energy Ball|p2a: Ogerpon\n|-damage|p2a: Ogerpon|0 fnt\n|faint|p2a: Ogerpon\n|\n|-heal|p1a: Manaphy|82/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1798416456\n|switch|p2a: Frosmoth|Frosmoth, L82, F|100/100\n|turn|3\n|\n|t:|1798416462\n|move|p1a: Manaphy|Hydro Pump|p2a: Frosmoth\n|-damage|p2a: Frosmoth|49/100\n|move|p2a: Frosmoth|Quiver Dance|p2a: Frosmoth\n|-boost|p2a: Frosmoth|spa|1\n|-boost|p2a: Frosmoth|spd|1\n|-boost|p2a: Frosmoth|spe|1\n|\n|-heal|p1a: Manaphy|88/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798416469\n|move|p2a: Frosmoth|Ice Beam|p1a: Manaphy\n|-supereffective|p1a: Manaphy\n|-damage|p1a: Manaphy|0 fnt\n|faint|p1a: Manaphy\n|\n|upkeep\n|\n|t:|1798416469\n|switch|p1a: Entei|Entei, L78|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798416475
+}
