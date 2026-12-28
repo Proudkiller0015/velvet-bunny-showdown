@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-29-tqqbqp",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798439440\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1385\n|player|p2|Quinjets|101|1478\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Necrozma-Dusk-Mane|\n|poke|p1|Hydreigon, F|\n|poke|p1|Skeledirge, M|\n|poke|p1|Ho-Oh|\n|poke|p1|Quagsire, F|\n|poke|p1|Chansey, F|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, M|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798439500\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Necrozma|Necrozma-Dusk-Mane|100/100\n|switch|p2a: Gargoyle|Gliscor, F|100/100\n|turn|1\n|\n|t:|1798439503\n|move|p2a: Gargoyle|Stealth Rock|p1a: Necrozma\n|-sidestart|p1: Bunny Stockfish|move: Stealth Rock\n|move|p1a: Necrozma|Stealth Rock|p2a: Gargoyle\n|-sidestart|p2: Quinjets|move: Stealth Rock\n|\n|-status|p2a: Gargoyle|tox|[from] item: Toxic Orb\n|upkeep\n|turn|2\n|\n|t:|1798439510\n|move|p2a: Gargoyle|Earthquake|p1a: Necrozma\n|-supereffective|p1a: Necrozma\n|-damage|p1a: Necrozma|76/100\n|move|p1a: Necrozma|Future Sight|p2a: Gargoyle\n|-start|p1a: Necrozma|move: Future Sight\n|\n|upkeep\n|turn|3\n|\n|t:|1798439514\n|switch|p1a: Hydreigon|Hydreigon, F|100/100\n|-damage|p1a: Hydreigon|88/100|[from] Stealth Rock\n|move|p2a: Gargoyle|Earthquake|p1a: Hydreigon\n|-immune|p1a: Hydreigon|[from] ability: Levitate\n|\n|-heal|p1a: Hydreigon|94/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798439522\n|switch|p2a: Patrick|Slowking, F|100/100\n|move|p1a: Hydreigon|Defog|p2a: Patrick\n|-unboost|p2a: Patrick|evasion|1\n|-sideend|p2: Quinjets|Stealth Rock|[from] move: Defog|[of] p1a: Hydreigon\n|-sideend|p1: Bunny Stockfish|Stealth Rock|[from] move: Defog|[of] p1a: Hydreigon\n|\n|-end|p2a: Patrick|move: Future Sight\n|-resisted|p2a: Patrick\n|-damage|p2a: Patrick|87/100\n|-heal|p1a: Hydreigon|100/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798439529
+}
