@@ -332,4 +332,4 @@ config/              Showdown config, copied into the package before boot
 
 - Partner formats: Aevian forms from Pokémon Rejuvenation (Jan and the
   Rejuvenation team); data and sprites from the Dawn / Chromatic server, used
-  with the MTDL league's permission. Florges-Reborn is from Pokémon Reborn.
+  with that team's permission. Florges-Reborn is from Pokémon Reborn.
