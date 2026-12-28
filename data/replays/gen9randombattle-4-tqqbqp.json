@@ -1,0 +1,12 @@
+{
+	"id": "gen9randombattle-4-tqqbqp",
+	"format": "[Gen 9] Random Battle",
+	"players": [
+		"Bunny Stockfish",
+		"SlowThinkingBot"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆SlowThinkingBot\n|t:|1798417908\n|gametype|singles\n|badge|p1|gold|gen9randombattle|1-1\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|SlowThinkingBot|170|1234\n|gen|9\n|tier|[Gen 9] Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798417909\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Hitmontop|Hitmontop, L88, M|100/100\n|switch|p2a: Galvantula|Galvantula, L82, M|100/100\n|-ability|p1a: Hitmontop|Intimidate|boost\n|-unboost|p2a: Galvantula|atk|1\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798417921\n|move|p2a: Galvantula|Thunder|p1a: Hitmontop\n|-damage|p1a: Hitmontop|76/100\n|move|p1a: Hitmontop|Stone Edge|p2a: Galvantula|[miss]\n|-miss|p1a: Hitmontop|p2a: Galvantula\n|\n|upkeep\n|turn|2\n|\n|t:|1798417933\n|move|p2a: Galvantula|Thunder|p1a: Hitmontop\n|-damage|p1a: Hitmontop|52/100\n|move|p1a: Hitmontop|Stone Edge|p2a: Galvantula\n|-supereffective|p2a: Galvantula\n|-damage|p2a: Galvantula|23/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798417938\n|move|p1a: Hitmontop|Sucker Punch||[still]\n|-fail|p1a: Hitmontop\n|move|p2a: Galvantula|Sticky Web|p1a: Hitmontop\n|-sidestart|p1: Bunny Stockfish|move: Sticky Web\n|\n|upkeep\n|turn|4\n|\n|t:|1798417943\n|switch|p2a: Eternatus|Eternatus, L69|100/100\n|-ability|p2a: Eternatus|Pressure\n|move|p1a: Hitmontop|Close Combat|p2a: Eternatus\n|-resisted|p2a: Eternatus\n|-damage|p2a: Eternatus|74/100\n|-unboost|p1a: Hitmontop|def|1\n|-unboost|p1a: Hitmontop|spd|1\n|-damage|p1a: Hitmontop|36/100|[from] item: Rocky Helmet|[of] p2a: Eternatus\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798417947
+}
