@@ -14,7 +14,7 @@
  * from everything else by the same means: this is not part of data/velvet/index.js and so not of the RP
  * layer. It is a mod, gen9partner (scripts/setup-config.js writes it), that lays these over Showdown's
  * own ninth generation, and only the formats of the Partner section play on it (config/custom-formats.js
- * takes them from `formats` below): one for each fan game, with that game's Pokemon and no other's, and
+ * takes them from `formats` below): one for each fan game, with that game's Pokemon and nothing else, and
  * [Gen 9] Partner: Everything. No other format's dex has ever heard of them, so none can accept, generate or roll one: there is
  * no ban list to forget.
  *
@@ -614,8 +614,9 @@ exports.MOD = { id: 'gen9partner', gen: 9, inherit: 'gen9' };
 exports.GAMES = GAMES;
 exports.formatId = game => toID(`gen9partner${game ? GAMES[game].name : EVERYTHING}`);
 /**
- * The section's formats, for config/custom-formats.js. National Dex's own rules without its ban list:
- * every Pokemon National Dex has, and the partner ones, none of them ranked. Challenges and tournaments
+ * The section's formats, for config/custom-formats.js. National Dex's own rules without its ban list.
+ * A game's own format takes that game's Pokemon alone, not even the official ones (the owner, 28 Dec
+ * 2026); Everything takes every partner Pokemon and all that National Dex has. Challenges and tournaments
  * only: `ladder: false` keeps everyTierLadderable (showdown-config.js) from opening them to the ladder.
  */
 exports.formats = () => {
@@ -632,15 +633,14 @@ exports.formats = () => {
 		...Object.keys(GAMES).map(game => ({
 			...common,
 			name: `[Gen 9] Partner: ${GAMES[game].name}`,
-			desc: `National Dex plus the custom Pok&eacute;mon of ${game === 'misc' ? 'no fan game in particular' : GAMES[game].name}, and no other game's. Unranked.`,
-			game,
+			desc: `Only the custom Pok&eacute;mon of ${game === 'misc' ? 'no fan game in particular' : GAMES[game].name}. Unranked.`,
+			partnerGame: game, // read by the bot's team builder too
 			onValidateSet(set) {
 				const problems = [];
 				const species = this.dex.species.get(set.species);
 				const item = this.dex.items.get(set.item);
-				for (const thing of [species, item]) {
-					if (thing.game && thing.game !== game) problems.push(`${thing.name} is from ${GAMES[thing.game].name}, not ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
-				}
+				if (species.exists && species.game !== game) problems.push(`${species.name} is not from ${GAMES[game].name}: only that game's Pokémon are legal here. Partner: ${EVERYTHING} takes them all.`);
+				if (item.game && item.game !== game) problems.push(`${item.name} is not from ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
 				return problems;
 			},
 		})),

@@ -2,7 +2,7 @@
  * The partner server's Pokemon, for the client (the Partner section's formats, data/velvet/partner.js).
  *
  * They are only ever offered in those formats, each under the fan game it is from: a game's own format
- * has that game's, Partner: Everything has all of them. The client keeps one dex for every format, so their rows
+ * has that game's and nothing else, Partner: Everything has all of them and the official ones. The client keeps one dex for every format, so their rows
  * go into it (a battle and a replay have to draw them), and every other format's builder search leaves
  * them out: not listed, not "Illegal", not found by typing.
  *
@@ -29,7 +29,7 @@
 		if (hidden[game]) return hidden[game];
 		var out = { pokemon: toSet(P.foreign.pokemon.concat(formes)), move: toSet(P.foreign.move), ability: toSet(P.foreign.ability), item: toSet(P.foreign.item) };
 		if (game) {
-			picked.forEach(function (id) { if (P.species[id].game !== game) out.pokemon[id] = 1; });
+			out.only = toSet(picked.filter(function (id) { return P.species[id].game === game; }));
 			['move', 'ability', 'item'].forEach(function (type) {
 				var own = toSet(P.games[game][type]);
 				for (var id in OURS[type]) if (!own[id]) out[type][id] = 1;
@@ -79,7 +79,11 @@
 	function strip(rows, hidden) {
 		if (!rows) return rows;
 		var kept = [];
-		for (var i = 0; i < rows.length; i++) if (!(hidden[rows[i][0]] && hidden[rows[i][0]][rows[i][1]])) kept.push(rows[i]);
+		for (var i = 0; i < rows.length; i++) {
+			var type = rows[i][0], id = rows[i][1];
+			if (hidden[type] && hidden[type][id] || type === 'pokemon' && hidden.only && !hidden.only[id]) continue;
+			kept.push(rows[i]);
+		}
 		if (kept.length === rows.length) return rows;
 		return kept.filter(function (row, at) { return row[0] !== 'header' || (kept[at + 1] && kept[at + 1][0] !== 'header'); });
 	}
@@ -108,7 +112,7 @@
 			typed.getBaseResults = function () {
 				var rows = getBaseResults.apply(this, arguments);
 				if (searchType === 'pokemon') {
-					rows = listed(game).concat(rows || []);
+					rows = game ? listed(game) : listed(game).concat(rows || []);
 				}
 				if (searchType === 'item') {
 					var species = window.toID(this.species || '');

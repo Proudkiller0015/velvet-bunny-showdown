@@ -342,6 +342,8 @@ class TeamBuilder {
 			// them to their own tier: Collab to RP Collab, Touhou to RP Touhou.
 			if (species.tier === 'Collab' && !/rpcollab$/.test(format.id)) continue;
 			if (species.tier === 'Touhou' && !/rptouhou$/.test(format.id)) continue;
+			// A fan game's own format (data/velvet/partner.js) takes that game's Pokemon and no others.
+			if (format.partnerGame && species.game !== format.partnerGame) continue;
 			if (!dex.species.getMovePool(species.id).size) continue;
 			pool.push(species);
 		}
@@ -1719,9 +1721,12 @@ class TeamBuilder {
 	 * pairs against the teambuilding checklist instead of drawing six sets and
 	 * hoping they fit together. Measured against the owner's team it takes 40%
 	 * of games where the draw takes 28%.
+	 *
+	 * A fan game's own format in the Partner section is the same case: none of its Pokemon
+	 * has an analysis anywhere.
 	 */
 	assembles(ctx, constraints) {
-		return /^gen\d+rp/.test(ctx.id) && this.drafts(ctx, constraints) && !this.smogon.get(ctx.id) &&
+		return (/^gen\d+rp/.test(ctx.id) || !!ctx.format.partnerGame) && this.drafts(ctx, constraints) && !this.smogon.get(ctx.id) &&
 			!constraints.noEVs && !constraints.mustEvolve;
 	}
 

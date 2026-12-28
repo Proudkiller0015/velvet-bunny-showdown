@@ -10,11 +10,10 @@
 
 const IDENT = /^(p[12])([a-c]?): (.*)$/;
 
-// The RP dex, so our own species and abilities are in it.
-let DEX = null;
+// The AI's dex, so our own species and abilities are in it.
+const aiDex = require('./ai-dex');
 function dex() {
-	if (!DEX) { try { DEX = require('./rp-dex')(); } catch (e) { DEX = false; } }
-	return DEX || null;
+	try { return aiDex(); } catch (e) { return null; }
 }
 const toId = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 

@@ -26,6 +26,7 @@ const { Generations } = require('@pkmn/data');
 const { Dex: PkmnDex } = require('@pkmn/dex');
 const playbook = require('./playbook');
 const calc = require('@smogon/calc');
+const aiDex = require('./ai-dex');
 const { TurnSearch, DEFAULT_WEIGHTS } = require('./search');
 const { loadBrain } = require('./brain');
 const { presetsFor } = require('./presets');
@@ -33,12 +34,10 @@ const { presetsFor } = require('./presets');
 const GENS = new Generations(PkmnDex);
 // Moves whose damage the calculator cannot give from two Pokemon alone (they answer a hit, or always KO).
 const NO_CALC_POWER = new Set(['Counter', 'Mirror Coat', 'Metal Burst', 'Comeuppance', 'Bide', 'Fissure', 'Guillotine', 'Horn Drill', 'Sheer Cold', 'Beat Up', 'Present', 'Fling', 'Spit Up', 'Final Gambit']);
-let velvetDex = null;
 /** This server's own data for a move, for what the calculator has never heard of. */
 function velvetMove(name) {
 	try {
-		if (!velvetDex) velvetDex = require('./rp-dex')();
-		const m = velvetDex.moves.get(name);
+		const m = aiDex().moves.get(name);
 		return m && m.exists ? m : null;
 	} catch (e) { return null; }
 }
@@ -365,7 +364,7 @@ function changedSpecies() {
 	CHANGED_SPECIES = {};
 	try {
 		const path = require('path');
-		const Dex = require('./rp-dex')();
+		const Dex = aiDex();
 		const dir = path.join(path.dirname(require.resolve('pokemon-showdown')), '..', 'data', 'velvet', 'unnerfs.js');
 		for (const id of require(dir).CHANGED.species || []) {
 			const s = Dex.species.get(id);
@@ -644,7 +643,7 @@ class BattleAI {
 		 */
 		if (!found) {
 			try {
-				const Dex = require('./rp-dex')();
+				const Dex = aiDex();
 				const real = Dex.species.get(key);
 				if (real && real.exists && real.baseStats) {
 					found = {
@@ -760,7 +759,7 @@ class BattleAI {
 		const sets = [];
 		try {
 			const RS = require('./role-sets');
-			const dex = require('./rp-dex')();
+			const dex = aiDex();
 			let seed = 1;
 			for (const ch of key) seed = (seed * 31 + ch.charCodeAt(0)) % 2147483647;
 			const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -953,7 +952,7 @@ class BattleAI {
 		if (!this._fear.has(key)) {
 			let found = [];
 			try {
-				const dex = require('./rp-dex')();
+				const dex = aiDex();
 				const RS = require('./role-sets');
 				const sheet = dex.species.get(species);
 				if (sheet && sheet.exists) {
@@ -996,7 +995,7 @@ class BattleAI {
 		 * Absorb and Regenerator) - an unrevealed Vaporeon is an absorber either way.
 		 */
 		try {
-			const rp = require('./rp-dex')().species.get(name);
+			const rp = aiDex().species.get(name);
 			if (rp && rp.exists) abilities = [...new Set([...abilities, ...Object.values(rp.abilities || {}).filter(a => a)])];
 		} catch (e) { /* no simulator data: the calculator's list is all there is */ }
 
@@ -1110,6 +1109,7 @@ class BattleAI {
 	 */
 	setFormat(format) {
 		this.format = format || '';
+		if (aiDex.isPartner(format)) aiDex.learnPartner();
 		this.presets = format ? presetsFor(format) : null;
 		this.presetDamaging = new Map();
 		this._guess = null;
@@ -1415,7 +1415,7 @@ class BattleAI {
 				const t = traits(preset.map(idOf));
 				kit = { setup: +t.setup, hazards: +t.hazards, pivot: +t.pivot, knock: +t.knock, status: +t.status, sweeperOnly: false };
 			} else {
-				const sets = RS.roleSets(require('./rp-dex')(), key);
+				const sets = RS.roleSets(aiDex(), key);
 				if (sets.length) {
 					const each = sets.map(s => traits((s.movepool || []).map(idOf)));
 					const share = k => each.filter(t => t[k]).length / each.length;
@@ -1858,7 +1858,7 @@ class BattleAI {
 		const key = mons.map(p => `${p.details}|${p.item}`).join(';');
 		if (this._styleKey === key) return this._style;
 		const TL = require('./team-logic');
-		const Dex = require('./rp-dex')();
+		const Dex = aiDex();
 		const idOf = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 		let walls = 0, setup = 0;
 		const wallSet = new Set();
@@ -2685,7 +2685,8 @@ class BattleAI {
 	 */
 	weatherRoles(request) {
 		const WP = require('./weather-plan');
-		const maps = WP.abilityMaps(velvetDex || (velvetDex = require('./rp-dex')()));
+		const velvetDex = aiDex();
+		const maps = WP.abilityMaps(velvetDex);
 		const idOf = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 		return request.side.pokemon.map((p, i) => {
 			let ability = idOf(p.baseAbility || p.ability);
@@ -3052,7 +3053,7 @@ class BattleAI {
 		if (!this.hiddenCache.has(species)) {
 			let found = [];
 			try {
-				const Dex = require('./rp-dex')();
+				const Dex = aiDex();
 				const RS = require('./role-sets');
 				const names = new Set();
 				for (const set of RS.roleSets(Dex, species)) for (const n of set.movepool) names.add(n);

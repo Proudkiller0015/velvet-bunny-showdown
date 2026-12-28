@@ -49,17 +49,28 @@ function patchPkmnData() {
 	} catch (e) {
 		return;   // no server data here (a stripped-down test): nothing to copy
 	}
-	const Pkmn = require('@pkmn/dex').Dex;
-	const moves = Pkmn.data.Moves;
-	const abilities = Pkmn.data.Abilities;
-	const species = Pkmn.data.Species;
-
 	let changedMoves = [];
 	try {
 		changedMoves = (require('pokemon-showdown/dist/data/velvet/unnerfs.js').CHANGED || {}).moves || [];
 	} catch (e) { /* the package was not set up with our data */ }
 
-	for (const move of Showdown.moves.all()) {
+	copyIn(Showdown.moves.all(), Showdown.abilities.all(), Showdown.species.all(), changedMoves);
+}
+
+/** The same for the Partner section's, when one of its battles first comes up (src/ai-dex.js). */
+function patchPartnerData(partner) {
+	const { MOVE_IDS, ABILITY_IDS, SPECIES, FORMES } = require('pokemon-showdown/dist/data/velvet/partner.js');
+	copyIn(MOVE_IDS.map(id => partner.moves.get(id)), ABILITY_IDS.map(id => partner.abilities.get(id)),
+		[...SPECIES, ...FORMES].map(id => partner.species.get(id)), []);
+}
+
+function copyIn(newMoves, newAbilities, newSpecies, changedMoves) {
+	const Pkmn = require('@pkmn/dex').Dex;
+	const moves = Pkmn.data.Moves;
+	const abilities = Pkmn.data.Abilities;
+	const species = Pkmn.data.Species;
+
+	for (const move of newMoves) {
 		if (!move.exists) continue;
 		const ours = move.num < 0;
 		if (!ours && moves[move.id] && !changedMoves.includes(move.id)) continue;
@@ -68,7 +79,7 @@ function patchPkmnData() {
 		moves[move.id] = Object.assign({}, moves[move.id] || {}, row);
 		delete moves[move.id].isNonstandard;
 	}
-	for (const ability of Showdown.abilities.all()) {
+	for (const ability of newAbilities) {
 		if (!ability.exists || abilities[ability.id]) continue;
 		abilities[ability.id] = { num: ability.num, name: ability.name, rating: ability.rating || 0, shortDesc: ability.shortDesc, gen: 9 };
 	}
@@ -78,7 +89,7 @@ function patchPkmnData() {
 	 * changes belong to the RP formats and the AI plays official ones too; a form
 	 * that exists nowhere else is ours by definition.
 	 */
-	for (const mon of Showdown.species.all()) {
+	for (const mon of newSpecies) {
 		if (!mon.exists || species[mon.id]) continue;
 		const row = { gen: 9 };
 		for (const field of SPECIES_FIELDS) if (mon[field] !== undefined) row[field] = mon[field];
@@ -100,4 +111,4 @@ function patchPkmnData() {
 	}
 }
 
-module.exports = { patchPkmnData };
+module.exports = { patchPkmnData, patchPartnerData };

@@ -103,7 +103,7 @@ const power = (b, id) => {
 	step('data: 67 species; stats, types, abilities, learnsets and moves are the source\'s');
 }
 
-// ---- Its game's format takes them, and so does Everything.
+// ---- Its game's format takes them and nothing else; Everything takes the official ones too.
 for (const id of [GAME, FORMAT]) {
 	const validator = TeamValidator.get(id);
 	for (const id of partner.SPECIES) {
@@ -113,11 +113,14 @@ for (const id of [GAME, FORMAT]) {
 		ok(!problems, `${s.name} is legal: ${problems}`);
 	}
 	const team = [mon('Gyarados-Aevian', ['Magma Drift', 'Dragon Dance']), mon('Parasect-Aevian', ['Stacking Shot']), mon('Bronzong-Aevian', ['Mirror Beam']),
-		mon('Golisopod-Aevian', ['Earthquake'], { item: 'Golisopite-A' }), mon('Pikachu', ['Thunderbolt'], { ability: 'Static' }), mon('Tapu Lele', ['Moonblast'])];
+		mon('Golisopod-Aevian', ['Earthquake'], { item: 'Golisopite-A' })];
+	const officials = [mon('Pikachu', ['Thunderbolt'], { ability: 'Static' }), mon('Tapu Lele', ['Moonblast'])];
+	if (id === FORMAT) team.push(...officials);
 	for (const set of team) set.evs.hp = 4;
 	const problems = validator.validateTeam(team);
-	ok(!problems, `a team of them with official Pokemon: ${problems}`);
+	ok(!problems, `a team of them: ${problems}`);
 	const refused = (set, what) => ok(validator.validateTeam([{ ...set, evs: { ...set.evs, hp: 4 } }]), what);
+	if (id === GAME) for (const set of officials) refused(set, `${set.species}, an official one`);
 	refused(mon('Golisopod-Aevian-Mega', ['Earthquake']), 'a Mega without its stone');
 	refused(mon('Gastrodon-Aevian-East', ['Surf'], { ability: 'Sticky Hold' }), "not the official form's ability");
 	refused(mon('Makuro', ['Protect'], { ability: 'Pressure' }), 'an RP Pokemon');
@@ -141,10 +144,31 @@ for (const id of [GAME, FORMAT]) {
 	const as = game => ({ dex: { species: { get: name => ({ ...dex.species.get(name), game }) }, items: { get: name => dex.items.get(name) } } });
 	const set = { species: 'Gyarados-Aevian', item: '' };
 	same(rule.call({ dex }, set), [], 'its own are fine');
-	same(rule.call(as(undefined), { species: 'Gyarados', item: 'Golisopite-A' }), [], 'official ones and its own stones too');
-	same(rule.call(as('misc'), set), ['Gyarados-Aevian is from Misc, not Rejuvenation / Reborn. Partner: Everything takes them all.'], "another game's is not");
+	const why = name => [`${name} is not from Rejuvenation / Reborn: only that game's Pokémon are legal here. Partner: Everything takes them all.`];
+	same(rule.call({ dex }, { species: 'Golisopod-Aevian', item: 'Golisopite-A' }), [], 'its own stones too');
+	same(rule.call({ dex }, { species: 'Gyarados', item: '' }), why('Gyarados'), 'an official one is not');
+	same(rule.call({ dex }, { species: 'Gyarados', item: '' }, section[1]), [], 'but is in Everything');
+	same(rule.call(as('misc'), set), why('Gyarados-Aevian'), "another game's is not");
 	same(rule.call(as('misc'), set, section[1]), [], 'but is in Everything');
 	delete partner.GAMES.misc;
+}
+
+// ---- The server's player brings a team of the game's own Pokemon to the game's own format.
+{
+	const { TeamBuilder } = require('../src/teambuilder');
+	const builder = new TeamBuilder();
+	const seen = new Set();
+	for (let i = 0; i < 12; i++) {
+		const team = Teams.unpack(builder.build(GAME, (i + 1) * 2654435761 >>> 0));
+		const problems = TeamValidator.get(GAME).validateTeam(team);
+		ok(team.length === 6 && !problems, `bot team ${i + 1} is six and legal: ${problems}`);
+		for (const set of team) {
+			ok(partner.SPECIES.includes(Dex.toID(set.species)), `${set.species} is from the game`);
+			seen.add(set.species);
+		}
+	}
+	ok(seen.size >= 15, `and not the same ones every time (${seen.size})`);
+	step(`the bot's teams: 12, all legal, ${seen.size} different Pokemon`);
 }
 
 // ---- Every other format refuses them. (--quick leaves this and the generated teams out.)
@@ -515,6 +539,45 @@ step(`moves: all ${partner.MOVE_IDS.length}`);
 		turns += (log.match(/^\|turn\|/gm) || []).length;
 	}
 	step(`20 battles to the end, ${turns} turns, ${played.size} of the ${partner.SPECIES.length} in them`);
+
+	// The server's player against itself in the game's own format: it knows the Pokemon it brings.
+	const { BattleAI } = require('../src/ai');
+	const { BattleState } = require('../src/battle');
+	const { TeamBuilder } = require('../src/teambuilder');
+	const aiDex = require('../src/ai-dex');
+	ok(!aiDex().species.get('gyaradosaevian').exists, 'the AI reads none of it before a Partner battle');
+	const builder = new TeamBuilder();
+	let aiTurns = 0;
+	let own = 0;
+	for (let i = 0; i < 2; i++) {
+		const streams = getPlayerStreams(new BattleStream());
+		const ai = { p1: new BattleAI({ difficulty: 'champion' }), p2: new BattleAI({ difficulty: 'champion' }) };
+		for (const player of Object.values(ai)) player.setFormat('[Gen 9] Partner: Rejuvenation / Reborn');
+		const teams = [0, 1].map(k => builder.build(GAME, (10 * i + k + 3) * 2654435761 >>> 0));
+		void streams.omniscient.write(`>start ${JSON.stringify({ formatid: GAME, seed: [i, 4, 4, 4] })}\n>player p1 ${JSON.stringify({ name: 'A', team: teams[0] })}\n>player p2 ${JSON.stringify({ name: 'B', team: teams[1] })}`);
+		await Promise.all(['p1', 'p2'].map(async who => {
+			const state = new BattleState('x');
+			state.myPlayer = who;
+			for await (const chunk of streams[who]) {
+				for (const line of chunk.split('\n')) {
+					if (!line.startsWith('|')) continue;
+					const parts = line.slice(1).split('|');
+					if (parts[0] === 'request' && parts[1]) {
+						const choice = ai[who].decide(JSON.parse(parts.slice(1).join('|')), state);
+						if (choice) void streams[who].write(choice);
+					}
+					assert.ok(parts[0] !== 'error' || /nothing to choose/i.test(line), `the AI's choice was refused: ${line}`);
+					if (who === 'p1' && parts[0] === 'turn') aiTurns++;
+					if (who === 'p1' && parts[0] === 'move' && partner.MOVE_IDS.includes(Dex.toID(parts[2]))) own++;
+					state.line(parts);
+				}
+			}
+		}));
+		n++;
+	}
+	ok(aiDex().species.get('gyaradosaevian').exists && !aiDex().species.get('nosuchmon').exists, 'and knows them after one');
+	ok(own > 0, 'and uses their moves');
+	step(`2 battles of the server's player against itself, ${aiTurns} turns, ${own} of their own moves used`);
 	console.log(`partner: ${n} checks passed`);
 	process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
