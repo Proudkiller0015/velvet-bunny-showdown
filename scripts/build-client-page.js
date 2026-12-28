@@ -116,6 +116,8 @@ function build(upstream) {
 	html = html.replace(teambuilderTables, match => `${match}\n<script src="js/velvet-signatures.js"></script>
 <script src="js/velvet-buffs.js"></script>
 <script src="js/velvet-draft.js"></script>
+<script src="js/velvet-partner-data.js"></script>
+<script src="js/velvet-partner.js"></script>
 <script src="js/velvet-data.js"></script>
 <script src="js/lib/omggif.js"></script>
 <script src="js/velvet-avatar-test.js"></script>
@@ -175,7 +177,7 @@ function build(upstream) {
 	console.log(`wrote ${OUT} (${Math.round(html.length / 1024)}KB)`);
 
 	// A page that has lost one of our own scripts is worse than no page.
-	for (const needed of ['js/velvet-signatures.js', 'js/velvet-buffs.js', 'js/velvet-draft.js', 'js/velvet-calc-data.js', 'style/velvet.css', 'config/config.js', 'js/velvet-storage.js', 'js/velvet-data.js', '/showdex/main.js', 'manifest.json']) {
+	for (const needed of ['js/velvet-signatures.js', 'js/velvet-buffs.js', 'js/velvet-draft.js', 'js/velvet-calc-data.js', 'style/velvet.css', 'config/config.js', 'js/velvet-storage.js', 'js/velvet-partner-data.js', 'js/velvet-partner.js', 'js/velvet-data.js', '/showdex/main.js', 'manifest.json']) {
 		if (!html.includes(needed)) throw new Error(`${needed} is missing from the built page`);
 	}
 	for (const banned of ['googletagmanager', 'hb.vntsm.com', 'window.__VM']) {

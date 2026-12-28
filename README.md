@@ -327,3 +327,9 @@ config/              Showdown config, copied into the package before boot
   kept the root serving the wrong client.
 - Not affiliated with Nintendo, Game Freak, The Pokémon Company or Smogon.
   Pokémon Showdown is AGPLv3; this project is MIT and depends on it.
+
+## Credits
+
+- Partner formats: Aevian forms from Pokémon Rejuvenation (Jan and the
+  Rejuvenation team); data and sprites from the Dawn / Chromatic server, used
+  with the MTDL league's permission. Florges-Reborn is from Pokémon Reborn.

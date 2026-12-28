@@ -1959,6 +1959,21 @@ exports.Formats = [
 	rpTier('OU', '[Gen 2] OU', { gen: 2 }),
 	rpTier('Ubers', '[Gen 1] Ubers', { gen: 1 }),
 	rpTier('OU', '[Gen 1] OU', { gen: 1 }),
+
+	/*
+	 * The partner server's Pokemon (data/velvet/partner.js), away from RP (the owner, 28 Dec 2026).
+	 *
+	 * Not RP formats: the section doesn't start with "RP", so they get neither RP's data nor its
+	 * gimmicks. They play on a mod of their own, gen9partner, which is Showdown's ninth generation plus
+	 * those Pokemon, and nothing else on the server knows them.
+	 *
+	 * One for each fan game and one with everything, written by partner.js from its list of games.
+	 */
+	{
+		section: "Partner",
+		column: 1,
+	},
+	...require('../data/velvet/partner.js').formats(),
 ];
 
 /*

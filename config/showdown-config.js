@@ -1575,9 +1575,9 @@ function goodbye() {
  * built by Showdown's own code, in the shape it expects.
  */
 function rpSectionFirst() {
-	// Both of them, in this order: the current generation first, the older ones
-	// under it, and everything Showdown ships below that.
-	const SECTIONS = ['RP', 'RP Past Gens'];
+	// In this order: the current generation first, the older ones under it, then the
+	// partner server's formats, and everything Showdown ships below that.
+	const SECTIONS = ['RP', 'RP Past Gens', 'Partner'];
 
 	const formats = Dex.formats.all();
 	const ours = [];
@@ -1658,6 +1658,8 @@ function everyTierLadderable() {
 		if (format.section) section = format.section;
 		if (!format.name || RP_SECTIONS.includes(section)) continue;
 		if (format.searchShow || !format.challengeShow) continue;
+		// Unranked for good: the Partner section (config/custom-formats.js).
+		if (format.ladder === false) continue;
 		if ((format.playerCount || 2) !== 2 || /multi|freeforall/i.test(format.gameType || '')) continue;
 		format.searchShow = true;
 		opened++;

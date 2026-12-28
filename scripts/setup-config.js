@@ -154,6 +154,22 @@ if (fs.existsSync(dataSrc)) {
 			'',
 		].join('\n'));
 	}
+	// The partner server's Pokemon: a dex of their own over Gen 9, that only the Partner
+	// section plays on (data/velvet/partner.js).
+	const { MOD: partner } = require(path.join(dataSrc, 'partner.js'));
+	fs.mkdirSync(path.join(dataDest, 'mods', partner.id), { recursive: true });
+	fs.writeFileSync(path.join(dataDest, 'mods', partner.id, 'scripts.js'), [
+		"'use strict';",
+		`// Written by scripts/setup-config.js: the partner Pokemon over Gen ${partner.gen}. See data/velvet/partner.js.`,
+		'exports.Scripts = {',
+		`	gen: ${partner.gen},`,
+		`	inherit: '${partner.inherit}',`,
+		"	init() { require('../../velvet/partner.js').apply(this); },",
+		"	pokemon: require('../../velvet/partner.js').POKEMON,",
+		"	actions: require('../../velvet/partner.js').ACTIONS,",
+		'};',
+		'',
+	].join('\n'));
 	// The draft's data, frozen when its auction opened (data/velvet-draft-s1/FROZEN.md):
 	// the same RP layer, worked out from the frozen copy, as a mod of its own.
 	const frozenSrc = path.join(__dirname, '..', 'data', 'velvet-draft-s1');
@@ -183,7 +199,7 @@ if (fs.existsSync(dataSrc)) {
 	const rbDir = path.join(dataDest, 'random-battles', 'gen9rp');
 	fs.mkdirSync(rbDir, { recursive: true });
 	fs.writeFileSync(path.join(rbDir, 'teams.js'), "'use strict';\n// Written by scripts/setup-config.js.\nmodule.exports = require('../gen9/teams');\n");
-	console.log(`custom data -> RP mods ${MODS.map(m => m.id).join(', ')}`);
+	console.log(`custom data -> RP mods ${MODS.map(m => m.id).join(', ')}; ${partner.id}`);
 }
 
 /*

@@ -331,6 +331,8 @@
 			shinyBuilder: builder(file + '-shiny.png'),
 		};
 	});
+	// The partner Pokemon ([Gen 9] Partner): client/js/velvet-partner.js.
+	if (window.VelvetPartner && window.VelvetPartner.addArt) window.VelvetPartner.addArt(ART);
 	Object.keys(MEGA_SPRITES).forEach(function (id) {
 		var file = MEGA_SPRITES[id];
 		ART[id] = {
@@ -472,7 +474,9 @@
 				name.speciesForme || name.species || name.name || '';
 		}
 		if (typeof name !== 'string' || !name) return null;
-		return ART[window.toID(name)] || null;
+		var art = ART[window.toID(name)] || null;
+		// A female drawn differently (the partner Pokemon, velvet-partner.js).
+		return art && art.female && pokemon && pokemon.gender === 'F' ? art.female : art;
 	}
 
 	var SPECIES = {
@@ -2469,7 +2473,7 @@
 				// Whatever it is drawn from, it is one file - there is no sprite sheet
 				// for the client to index into and no cry to play.
 				data.isBackSprite = !isFront;
-				data.cryurl = '';
+				data.cryurl = ours.cryurl || '';
 				if (ours.cry) {
 					// The client would fetch a cry from Showdown's host; hand it ours, already loaded.
 					data.cryurl = ours.cry;

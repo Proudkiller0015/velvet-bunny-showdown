@@ -1,0 +1,520 @@
+'use strict';
+/**
+ * The partner server's Pokemon (data/velvet/partner.js): 67 of them, as their source gives them, legal in
+ * the Partner section's formats and in nothing else, with every ability and move of theirs working.
+ *
+ *   node test/partner.test.js
+ */
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const { Dex, Battle, BattleStream, getPlayerStreams, Teams, TeamValidator, PRNG } = require('pokemon-showdown');
+const { RandomPlayerAI } = require('pokemon-showdown/dist/sim/tools/random-player-ai');
+
+const FORMAT = 'gen9partnereverything';
+const GAME = 'gen9partnerrejuvenationreborn';
+const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
+const source = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'art', 'partner', 'source.json'), 'utf8'));
+const dex = Dex.forFormat(FORMAT);
+const IDS = Object.keys(source.pokedex);
+
+let n = 0;
+const ok = (cond, what) => { assert.ok(cond, what); n++; };
+const same = (a, b, what) => { assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), what); n++; };
+const step = what => console.log(`  ${what}`);
+
+const mon = (species, moves, extra = {}) => ({
+	name: '', species, item: '', ability: dex.species.get(species).abilities[0], moves, nature: 'Serious', level: 100,
+	evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 }, ...extra,
+});
+const wall = (moves = ['Splash'], extra = {}) => mon('Blissey', moves, { ability: 'Healer', evs: { hp: 252, def: 252, spd: 0, atk: 0, spa: 0, spe: 0 }, nature: 'Bold', ...extra });
+const battle = (mine, theirs, { doubles = false, seed = [1, 2, 3, 4] } = {}) => {
+	const format = doubles ? Object.assign(Object.create(Dex.formats.get(FORMAT)), { gameType: 'doubles' }) : Dex.formats.get(FORMAT);
+	const b = new Battle({ format, formatid: format.id, seed });
+	b.setPlayer('p1', { team: mine });
+	b.setPlayer('p2', { team: theirs });
+	b.choose('p1', 'team 123456'.slice(0, 5 + mine.length));
+	b.choose('p2', 'team 123456'.slice(0, 5 + theirs.length));
+	return b;
+};
+const turn = (b, p1, p2) => {
+	const from = b.log.length;
+	assert.ok(b.choose('p1', p1), `p1 ${p1}: ${b.p1.choice.error}`);
+	assert.ok(b.choose('p2', p2), `p2 ${p2}: ${b.p2.choice.error}`);
+	return b.log.slice(from).join('\n');
+};
+/** Every value an event handed on in a battle, as [move or effect id, before, after]. */
+const watch = (b, event) => {
+	const seen = [];
+	const run = b.runEvent.bind(b);
+	b.runEvent = function (name, target, src, effect, relay, ...rest) {
+		const out = run(name, target, src, effect, relay, ...rest);
+		if (name === event) seen.push([effect && effect.id, relay, out]);
+		return out;
+	};
+	return seen;
+};
+/** The base power a move's own callback gives, p1's active Pokemon against p2's. */
+const power = (b, id) => {
+	const move = b.dex.getActiveMove(id);
+	return move.basePowerCallback.call(b, b.p1.active[0], b.p2.active[0], move);
+};
+
+// ---- The data is the source's.
+{
+	ok(IDS.length === 67, `67 in the source (${IDS.length})`);
+	same([...partner.SPECIES, ...partner.FORMES].sort(), [...IDS].sort(), 'and the same 67 here');
+	for (const id of IDS) {
+		const from = source.pokedex[id];
+		const s = dex.species.get(id);
+		ok(s.exists && s.name === from.name && s.game === 'rejuvenationreborn' && s.tier === 'Rejuvenation / Reborn' && s.natDexTier === s.tier && !s.isNonstandard, `${from.name} exists, under its game`);
+		same(s.types, from.types, `${id}: types`);
+		same(s.baseStats, from.baseStats, `${id}: stats`);
+		same(s.abilities, from.abilities, `${id}: abilities`);
+		same([s.heightm, s.weightkg, s.eggGroups], [from.heightm, from.weightkg, from.eggGroups], `${id}: size and egg groups`);
+		for (const a of Object.values(s.abilities)) ok(dex.abilities.get(a).exists && !dex.abilities.get(a).isNonstandard, `${id}: ${a} exists`);
+		const learnset = source.learnsets[id] || (id === 'unfezantaevianf' ? source.learnsets.unfezantaevian : null);
+		if (s.battleOnly) {
+			ok(!learnset && partner.FORMES.includes(id), `${id}: battle-only, no learnset of its own`);
+		} else {
+			same(dex.species.getLearnsetData(id).learnset, learnset, `${id}: learnset`);
+			for (const m of Object.keys(learnset)) ok(dex.moves.get(m).exists, `${id}: ${m} exists`);
+		}
+		ok(dex.species.get(s.baseSpecies).otherFormes.includes(s.name), `${s.baseSpecies} lists ${s.name}`);
+	}
+	for (const id of partner.MOVE_IDS) {
+		const from = source.moves[id];
+		const m = dex.moves.get(id);
+		// Theirs has another move's row under this name; the manual's is the one Florges-Reborn learns.
+		const row = id === 'cauterize' ? { type: 'Fire', category: 'Special', basePower: 90, accuracy: 100, pp: 15, priority: 0, target: 'normal' } : from;
+		for (const key of ['type', 'category', 'basePower', 'accuracy', 'pp', 'priority', 'target']) ok(m[key] === row[key], `${id}: ${key} ${m[key]} is ${row[key]}`);
+		if (id === 'cauterize') continue;
+		same(m.flags, from.flags, `${id}: flags`);
+		for (const key of ['drain', 'recoil', 'multihit', 'critRatio']) if (from[key]) same(m[key], from[key], `${id}: ${key}`);
+		if (from.secondary) same(m.secondary, from.secondary, `${id}: secondary`);
+	}
+	for (const id of partner.ABILITY_IDS) ok(dex.abilities.get(id).name === source.abilities[id].name && dex.abilities.get(id).shortDesc, `${id}: name and text`);
+	for (const [table, ids] of [['Moves', partner.MOVE_IDS], ['Abilities', partner.ABILITY_IDS], ['Items', partner.ITEM_IDS]]) {
+		const taken = new Set();
+		for (const d of [Dex.mod('gen9rp'), dex]) for (const [id, row] of Object.entries(d.data[table])) if (!ids.includes(id)) taken.add(row.num);
+		for (const id of ids) ok(!taken.has(dex.data[table][id].num), `${id}: its number is nobody else's`);
+	}
+	step('data: 67 species; stats, types, abilities, learnsets and moves are the source\'s');
+}
+
+// ---- Its game's format takes them, and so does Everything.
+for (const id of [GAME, FORMAT]) {
+	const validator = TeamValidator.get(id);
+	for (const id of partner.SPECIES) {
+		const s = dex.species.get(id);
+		const moves = [...dex.species.getMovePool(id, true)].filter(m => !['doubleteam', 'minimize', 'fissure'].includes(m)).slice(0, 4);
+		const problems = validator.validateTeam([mon(s.name, moves, { evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, gender: s.gender, ability: s.id === 'budewaevian' ? 'Technician' : s.abilities[0] })]);
+		ok(!problems, `${s.name} is legal: ${problems}`);
+	}
+	const team = [mon('Gyarados-Aevian', ['Magma Drift', 'Dragon Dance']), mon('Parasect-Aevian', ['Stacking Shot']), mon('Bronzong-Aevian', ['Mirror Beam']),
+		mon('Golisopod-Aevian', ['Earthquake'], { item: 'Golisopite-A' }), mon('Pikachu', ['Thunderbolt'], { ability: 'Static' }), mon('Tapu Lele', ['Moonblast'])];
+	for (const set of team) set.evs.hp = 4;
+	const problems = validator.validateTeam(team);
+	ok(!problems, `a team of them with official Pokemon: ${problems}`);
+	const refused = (set, what) => ok(validator.validateTeam([{ ...set, evs: { ...set.evs, hp: 4 } }]), what);
+	refused(mon('Golisopod-Aevian-Mega', ['Earthquake']), 'a Mega without its stone');
+	refused(mon('Gastrodon-Aevian-East', ['Surf'], { ability: 'Sticky Hold' }), "not the official form's ability");
+	refused(mon('Makuro', ['Protect'], { ability: 'Pressure' }), 'an RP Pokemon');
+	refused(mon('Reimu Hakurei', ['Protect'], { ability: 'Pressure' }), 'a Touhou Pokemon');
+	// The learnset is their own, not the official form's.
+	const official = Object.keys(Dex.species.getLearnsetData('gastrodon').learnset).find(m => !dex.species.getMovePool('gastrodonaevianeast', true).has(m));
+	refused(mon('Gastrodon-Aevian-East', [official]), `not the official form's moves (${official})`);
+	step(`${id}: all ${partner.SPECIES.length} that can be picked are legal, wrong sets are not`);
+}
+
+// ---- One format for each game with a Pokemon, and Everything, in a section of their own.
+{
+	const section = Dex.formats.all().filter(f => f.section === 'Partner');
+	same(section.map(f => f.name), ['[Gen 9] Partner: Rejuvenation / Reborn', '[Gen 9] Partner: Everything'], 'the formats');
+	same(section.map(f => f.id), [GAME, FORMAT], 'their ids');
+	for (const format of section) ok(!format.rated && !format.searchShow && format.challengeShow && format.ladder === false, `${format.name}: challenge only, unrated`);
+	// A game's format refuses another's Pokemon and stones: Gyarados-Aevian as if it were a Misc one.
+	for (const game of Object.keys(partner.GAMES)) ok(partner.SPECIES.some(id => dex.species.get(id).game === game), `${game} has a Pokemon`);
+	partner.GAMES.misc = { name: 'Misc' };
+	const rule = function (set, at = section[0]) { return at.onValidateSet.call({ ...this, format: at }, set, at, {}, {}) || []; };
+	const as = game => ({ dex: { species: { get: name => ({ ...dex.species.get(name), game }) }, items: { get: name => dex.items.get(name) } } });
+	const set = { species: 'Gyarados-Aevian', item: '' };
+	same(rule.call({ dex }, set), [], 'its own are fine');
+	same(rule.call(as(undefined), { species: 'Gyarados', item: 'Golisopite-A' }), [], 'official ones and its own stones too');
+	same(rule.call(as('misc'), set), ['Gyarados-Aevian is from Misc, not Rejuvenation / Reborn. Partner: Everything takes them all.'], "another game's is not");
+	same(rule.call(as('misc'), set, section[1]), [], 'but is in Everything');
+	delete partner.GAMES.misc;
+}
+
+// ---- Every other format refuses them. (--quick leaves this and the generated teams out.)
+const quick = process.argv.includes('--quick');
+if (!quick) {
+	let count = 0;
+	let customs = 0;
+	for (const other of Dex.formats.all()) {
+		if (other.effectType !== 'Format' || other.section === 'Partner') continue;
+		const known = Dex.forFormat(other);
+		for (const id of IDS) assert.ok(!known.species.get(source.pokedex[id].name).exists, `${other.name} has never heard of ${id}`);
+		n++;
+		if (other.team) continue; // no team of yours: the generated ones are below
+		const v = TeamValidator.get(other);
+		for (const id of IDS) {
+			const set = { ...mon(source.pokedex[id].name, ['protect']), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } };
+			const problems = v.validateSet(set, {});
+			assert.ok(problems && problems.length, `${other.name} refuses ${id}`);
+		}
+		n++;
+		if (/customgame/.test(other.id)) customs++;
+		count++;
+	}
+	for (const [table, ids] of [['Moves', partner.MOVE_IDS], ['Abilities', partner.ABILITY_IDS], ['Items', partner.ITEM_IDS]]) {
+		for (const d of [Dex, Dex.mod('gen9rp')]) for (const id of ids) ok(!d.data[table][id], `${id} is not in ${d.currentMod}`);
+	}
+	step(`refused by the other ${count} formats that take a team (${customs} Custom Games among them)`);
+}
+if (!quick) {
+	const all = new Set(IDS);
+	let teams = 0;
+	for (const id of ['gen9randombattle', 'gen9rprandombattle']) {
+		const format = Dex.formats.get(id);
+		ok(format.exists && format.team, `${id} generates its teams`);
+		const generator = Teams.getGenerator(format, [5, 6, 7, 8]);
+		for (let i = 0; i < 1000; i++) {
+			for (const set of generator.getTeam()) assert.ok(!all.has(Dex.toID(set.species || set.name)), `${id} generated ${set.species}`);
+			teams++;
+		}
+		n++;
+	}
+	step(`none in ${teams} generated teams`);
+}
+
+// ---- Abilities.
+{
+	// Resuscitation: a knockout, then the Zombie form at full HP, statused no more, boosts kept, and it still moves.
+	const b = battle([mon('Parasect-Aevian', ['Swords Dance', 'Protect', 'Scratch']), mon('Chansey', ['Splash'])],
+		[mon('Garchomp', ['Toxic', 'Fire Blast', 'Splash', 'Dragon Claw'], { ability: 'Sand Veil', nature: 'Naive', evs: { hp: 0, atk: 252, def: 0, spa: 252, spd: 0, spe: 252 } })]);
+	const me = b.p1.pokemon[0];
+	me.setBoost({ atk: 2 });
+	me.setStatus('psn');
+	me.sethp(1);
+	const log = turn(b, 'move 3', 'move 4');
+	ok(/\|-damage\|p1a: Parasect\|0 fnt/.test(log) && /ability: Resuscitation/.test(log), `knocked out\n${log}`);
+	ok(/\|detailschange\|p1a: Parasect\|Parasect-Aevian-Z/.test(log) && !/\|faint\|p1a/.test(log), 'it turns instead of fainting');
+	ok(me.species.id === 'parasectaevianz' && !me.fainted && b.p1.pokemonLeft === 2, 'the Zombie form, still counted');
+	ok(me.maxhp === 221 && me.hp === me.maxhp, `at full HP (${me.hp}/${me.maxhp})`);
+	ok(!me.status && me.boosts.atk === 2, 'status cured, boosts kept');
+	ok(/\|move\|p1a: Parasect\|Scratch/.test(log), 'and it still moved');
+	// Switch out and back: still a zombie. The second faint is real.
+	turn(b, 'switch 2', 'move 3');
+	turn(b, 'switch 2', 'move 3');
+	ok(b.p1.active[0].species.id === 'parasectaevianz', 'still the Zombie form after a switch');
+	me.sethp(1);
+	const second = turn(b, 'move 3', 'move 4');
+	ok(/\|faint\|p1a: Parasect/.test(second) && me.fainted, 'the second time it faints');
+}
+{
+	// By any means: poison at the end of the turn, and its last Pokemon.
+	const b = battle([mon('Paras-Aevian', ['Splash'])], [mon('Salamence', ['Splash'], { ability: 'Moxie' })]);
+	const me = b.p1.pokemon[0];
+	me.setStatus('psn');
+	// A Poison type cannot be: written in.
+	me.status = 'psn';
+	me.statusState = b.initEffectState({ id: 'psn', target: me });
+	me.sethp(1);
+	turn(b, 'move 1', 'move 1');
+	ok(me.species.id === 'parasaevianz' && !b.ended && me.hp === me.maxhp, 'poison: revived, and the battle goes on');
+	// Nobody's Moxie is paid, and a second hit does not touch the Zombie form.
+	const c = battle([mon('Paras-Aevian', ['Splash'])], [mon('Salamence', ['Splash', 'Dual Wingbeat'], { ability: 'Moxie' })]);
+	const it = c.p1.pokemon[0];
+	it.sethp(1);
+	const log = turn(c, 'move 1', 'move 2');
+	ok(it.species.id === 'parasaevianz' && c.p2.active[0].boosts.atk === 0, 'Moxie gets nothing for a faint that never happened');
+	ok(log.includes('|-hitcount|p1a: Paras|1') && it.hp === it.maxhp, 'the second hit does not touch the Zombie form');
+	it.sethp(1);
+	turn(c, 'move 1', 'move 2');
+	ok(c.ended, 'the real faint ends it');
+}
+{
+	const b = battle([mon('Bronzong-Aevian', ['Mirror Beam', 'Reflect Type', 'Splash'])],
+		[mon('Gyarados', ['Splash', 'Surf'], { ability: 'Intimidate' }), mon('Dragapult', ['Splash', 'Dragon Claw'], { ability: 'Infiltrator' }), mon('Breloom', ['Splash'], { ability: 'Technician' })]);
+	const me = b.p1.active[0];
+	ok(b.log.some(l => l === '|-start|p1a: Bronzong|typechange|Steel/Water/Flying|[from] ability: Reflector'), 'Reflector says what it took');
+	same(me.getTypes(), ['Steel', 'Water', 'Flying'], "Steel and the foe's types");
+	const surf = b.dex.getActiveMove('surf');
+	ok(me.runEffectiveness(surf) === -1, `Water into Steel/Water/Flying: resisted (${me.runEffectiveness(surf)})`);
+	ok(!me.runImmunity('Ground'), 'and its immunities come with it');
+	// Mirror Beam: Water, Flying or Steel into Breloom - Flying is four times effective.
+	turn(b, 'move 3', 'switch 3');
+	ok(/\|-supereffective\|p2a: Breloom/.test(turn(b, 'move 1', 'move 1')), 'Mirror Beam picks Flying into Breloom');
+	const alive = b.p2.pokemon.find(p => p.species.id === 'dragapult');
+	// Breloom may have fainted to it: Dragapult comes in either way.
+	const slot = `switch ${b.p2.pokemon.indexOf(alive) + 1}`;
+	if (b.requestState === 'switch') b.choose('p2', slot); else turn(b, 'move 3', slot);
+	ok(/typechange/.test(turn(b, 'move 2', 'move 1')), 'Reflect Type');
+	same(me.getTypes(), ['Steel', 'Dragon', 'Ghost'], 'Reflect Type sets Reflector off again, on the new target');
+	const claw = b.dex.getActiveMove('dragonclaw');
+	ok(me.runEffectiveness(claw) === -2, `Dragon into Steel/Dragon/Ghost: resisted by Steel and by the mirror (${me.runEffectiveness(claw)})`);
+	ok(me.runEffectiveness(b.dex.getActiveMove('shadowball')) === -1, 'Ghost, mirrored: resisted');
+	ok(/\|-supereffective\|p2a: Dragapult/.test(turn(b, 'move 1', 'move 1')), 'Mirror Beam picks a mirrored type into Dragapult');
+	const plain = battle([mon('Magearna', ['Mirror Beam'])], [wall()]);
+	const m = plain.dex.getActiveMove('mirrorbeam');
+	plain.singleEvent('ModifyType', m, null, plain.p1.active[0], plain.p2.active[0], m, m);
+	ok(m.type === 'Steel', 'Mirror Beam is Steel without Reflector');
+}
+{
+	const b = battle([mon('Kommo-o-Aevian', ['Dragon Claw', 'Poison Jab'], { ability: 'Inexorable' })], [wall()]);
+	const seen = watch(b, 'BasePower');
+	const foe = b.p2.active[0];
+	turn(b, 'move 1', 'move 1');
+	turn(b, 'move 2', 'move 1');
+	foe.setBoost({ spe: 6 });
+	turn(b, 'move 1', 'move 1');
+	same(seen.map(s => s[2]), [b.modify(80, 1.3), 80, 80], 'Inexorable: 1.3x to Dragon, and only when it moves first');
+}
+{
+	// Memory Leak and Sworn Duty need an ally.
+	const b = battle([mon('Glimmora-Aevian', ['Autotomize', 'Splash']), mon('Chansey', ['Decorate', 'Splash']), mon('Sneasler-Aevian', ['Splash'], { ability: 'Sworn Duty' })],
+		[wall(), mon('Chansey', ['Splash'])], { doubles: true });
+	turn(b, 'move 1, move 2', 'move 1, move 1');
+	ok(b.p1.active[0].boosts.spe === 2 && b.p1.active[1].boosts.spe === 2, 'Memory Leak shares Autotomize');
+	turn(b, 'move 2, move 1 -1', 'move 1, move 1');
+	ok(b.p1.active[0].boosts.atk === 2 && b.p1.active[1].boosts.atk === 0, "but not what the ally's Decorate gave it");
+	const glimmora = b.p1.active[0];
+	glimmora.sethp(10);
+	turn(b, 'move 2, switch 3', 'move 1, move 1');
+	ok(glimmora.hp === 10 + Math.floor(glimmora.maxhp / 4), `Sworn Duty heals the ally a quarter (${glimmora.hp}/${glimmora.maxhp})`);
+	const single = battle([mon('Glimmora-Aevian', ['Autotomize'])], [wall()]);
+	turn(single, 'move 1', 'move 1');
+	ok(single.p1.active[0].boosts.spe === 2, 'Memory Leak: nothing odd in singles');
+}
+{
+	// Megas, by their own stones; Defragment reads the foe's better attacking stat.
+	const b = battle([mon('Glimmora-Aevian', ['Injection', 'Splash'], { item: 'Glimmoranite-A' })], [mon('Garchomp', ['Splash'], { ability: 'Rough Skin' })]);
+	const log = turn(b, 'move 2 mega', 'move 1');
+	const me = b.p1.active[0];
+	ok(/\|-mega\|p1a: Glimmora\|Glimmora\|Glimmoranite-A/.test(log) && me.species.id === 'glimmoraaevianmega' && me.ability === 'defragment', 'Glimmora-Aevian Mega Evolves with the Glimmoranite-A');
+	ok(me.boosts.def === 1 && me.boosts.spd === 0, 'Defragment: Defense against a physical foe');
+	const gengar = () => [mon('Gengar', ['Splash'], { ability: 'Cursed Body' })];
+	const golisopod = battle([mon('Golisopod-Aevian', ['Splash'], { item: 'Golisopite-A' })], gengar());
+	turn(golisopod, 'move 1 mega', 'move 1');
+	ok(golisopod.p1.active[0].species.id === 'golisopodaevianmega' && golisopod.p1.active[0].ability === 'skilllink', 'Golisopod-Aevian Mega Evolves with the Golisopite-A');
+	const spd = battle([mon('Glimmora-Aevian', ['Splash'], { item: 'Glimmoranite-A' })], gengar());
+	turn(spd, 'move 1 mega', 'move 1');
+	ok(spd.p1.active[0].boosts.spd === 1 && spd.p1.active[0].boosts.def === 0, 'Defragment: Sp. Def against a special one');
+	for (const [species, item] of [['Gyarados-Aevian', 'Gyaradosite'], ['Ampharos-Aevian', 'Ampharosite'], ['Glalie-Aevian', 'Glalitite'], ['Golisopod', 'Golisopite-A']]) {
+		const c = battle([mon(species, ['Splash'], { item })], [wall()]);
+		ok(!c.p1.active[0].canMegaEvo, `${species} does not Mega Evolve with the ${item}`);
+	}
+	const usual = battle([mon('Gyarados', ['Splash'], { item: 'Gyaradosite' })], [wall()]);
+	ok(usual.p1.active[0].canMegaEvo === 'Gyarados-Mega', 'the official ones still do with theirs');
+}
+{
+	for (const [species, own, stat, weather, type, other] of [['Solrock-Fusion', 'Solar Idol', 'atk', 'Sunny Day', 'Fire', 'spa'], ['Lunatone-Fusion', 'Lunar Idol', 'spa', 'Hail', 'Ice', 'atk']]) {
+		const b = battle([mon(species, ['Splash'])], [mon('Garchomp', ['Earthquake', weather, 'Splash'], { ability: 'Rough Skin' })]);
+		const me = b.p1.active[0];
+		const foe = b.p2.active[0];
+		const log = turn(b, 'move 1', 'move 1');
+		ok(/\|-immune\|p1a/.test(log) && me.hp === me.maxhp, `${own}: immune to Ground`);
+		const calc = (s, t) => b.runEvent(`Modify${s === 'atk' ? 'Atk' : 'SpA'}`, me, foe, Object.assign(b.dex.getActiveMove('tackle'), { type: t }), me.storedStats[s]) / me.storedStats[s];
+		const near = (x, y) => Math.abs(x - y) < 0.01;
+		ok(calc(stat, 'Normal') === 1, 'nothing without its weather');
+		ok(near(calc(stat, type), 1.5) && near(calc(other, type), 1.5), `${own}: ${type} 1.5x`);
+		turn(b, 'move 1', 'move 2');
+		ok(near(calc(stat, 'Normal'), 1.5) && calc(other, 'Normal') === 1, `${own}: 1.5x ${stat} in its weather, and only that stat`);
+		ok(near(calc(stat, type), 2.25), 'both together');
+		b.field.addPseudoWeather('gravity', me);
+		ok(me.isGrounded() === true, 'Gravity brings it down');
+	}
+	const breaker = battle([mon('Solrock-Fusion', ['Splash'])], [mon('Excadrill', ['Earthquake'], { ability: 'Mold Breaker' })]);
+	ok(/\|-supereffective\|p1a/.test(turn(breaker, 'move 1', 'move 1')), 'Mold Breaker goes through, as through Levitate');
+}
+{
+	const b = battle([mon('Florges-Reborn', ['Splash', 'Cauterize']), mon('Chansey', ['Soft-Boiled', 'Splash'])], [wall(), mon('Chansey', ['Splash'])], { doubles: true });
+	const [florges, ally] = b.p1.active;
+	ally.sethp(1);
+	turn(b, 'move 1, move 1', 'move 1, move 1');
+	const want = Math.min(ally.maxhp - 1, b.modify(ally.maxhp / 2, 1.2));
+	ok(Math.abs(ally.hp - 1 - want) <= 2, `Invigorate: the ally's Soft-Boiled heals 1.2x (${ally.hp - 1}, half is ${ally.maxhp / 2})`);
+	ally.sethp(1);
+	turn(b, 'move 2 -2, move 2', 'move 1, move 1');
+	ok(Math.abs(ally.hp - 1 - want) <= 2, `Cauterize heals an ally by half, here 1.2x (${ally.hp - 1})`);
+	const foe = b.p2.active[0];
+	turn(b, 'move 2 1, move 2', 'move 1, move 1');
+	ok(foe.hp < foe.maxhp && florges.hp === florges.maxhp, 'and hits a foe');
+}
+step(`abilities: all ${partner.ABILITY_IDS.length}`);
+
+// ---- Moves.
+{
+	const b = battle([mon('Breloom-Aevian', ['Irritation', 'Wake-Up Shock', 'Stacking Shot', 'Splash'], { ability: 'Tough Claws' })], [mon('Cresselia', ['Splash'])]);
+	const foe = b.p2.active[0];
+	ok(power(b, 'irritation') === 60 && power(b, 'wakeupshock') === 80, 'plain power');
+	foe.setStatus('tox');
+	ok(power(b, 'irritation') === 120, 'Irritation doubles on a status');
+	foe.cureStatus();
+	foe.setStatus('slp');
+	foe.statusState.time = 5;
+	ok(power(b, 'wakeupshock') === 160, 'Wake-Up Shock doubles on a sleeper');
+	ok(/\|-curestatus\|p2a: Cresselia\|slp/.test(turn(b, 'move 2', 'move 1')) && !foe.status, 'and wakes it');
+	const seen = watch(b, 'BasePower');
+	for (let i = 0; i < 4; i++) {
+		foe.sethp(foe.maxhp);
+		turn(b, 'move 3', 'move 1');
+	}
+	foe.sethp(foe.maxhp);
+	turn(b, 'move 4', 'move 1');
+	turn(b, 'move 3', 'move 1');
+	same(seen.map(s => s[1]), [40, 80, 160, 160, 40], 'Stacking Shot: 40, 80, 160, 160, and 40 after a turn without it');
+}
+{
+	const b = battle([mon('Milotic-Aevian', ['Deluge'], { ability: 'Merciless' })], [wall(['Tackle', 'Splash'])]);
+	const seen = watch(b, 'BasePower');
+	const log = turn(b, 'move 1', 'move 1');
+	turn(b, 'move 1', 'move 2');
+	const deluge = seen.filter(s => s[0] === 'deluge').map(s => s[1]);
+	ok(log.indexOf('|move|p2a: Blissey|Tackle') < log.indexOf('|move|p1a: Milotic|Deluge'), 'Deluge goes last');
+	same(deluge, [120, 60], 'and doubles only if the target hit first');
+}
+{
+	// Arenite Wall: only in a sandstorm, half of what is super effective, gone to Brick Break.
+	const b = battle([mon('Palossand-Aevian-Rocky', ['Arenite Wall', 'Splash'])], [mon('Hippowdon', ['Crunch', 'Brick Break', 'Splash', 'Sandstorm'], { ability: 'Sand Force' })]);
+	const me = b.p1.active[0];
+	const foe = b.p2.active[0];
+	ok(/\|-fail\|p1a/.test(turn(b, 'move 1', 'move 3')) && !b.p1.sideConditions['arenitewall'], 'Arenite Wall fails with no sandstorm');
+	turn(b, 'move 2', 'move 4');
+	const factor = (moveid, crit) => {
+		const move = b.dex.getActiveMove(moveid);
+		const data = me.getMoveHitData(move);
+		data.typeMod = me.runEffectiveness(move);
+		data.crit = !!crit;
+		return b.runEvent('ModifyDamage', foe, me, move, 200);
+	};
+	const before = [factor('crunch'), factor('tackle')];
+	ok(/\|-sidestart\|p1: [^|]*\|move: Arenite Wall/.test(turn(b, 'move 1', 'move 3')), 'up in a sandstorm');
+	same([factor('crunch'), factor('crunch', true), factor('tackle')], [before[0] / 2, before[0] / 2, before[1]], 'halves super effective hits, critical ones too, and nothing else');
+	ok(b.p1.sideConditions['arenitewall'].duration === 4, 'five turns');
+	// Brick Break cannot hit a Ghost: a normal type takes its place behind the wall.
+	b.actions.useMove('defog', foe, { target: me });
+	ok(!b.p1.sideConditions['arenitewall'] && !b.p2.sideConditions['arenitewall'], 'Defog takes it down');
+	b.p1.addSideCondition('arenitewall', me);
+	ok(b.p1.sideConditions['arenitewall'].duration === 5, 'five turns');
+	b.actions.useMove('courtchange', foe, { target: me });
+	ok(!b.p1.sideConditions['arenitewall'] && b.p2.sideConditions['arenitewall'].target === b.p2, 'Court Change hands it over');
+	b.singleEvent('Start', b.dex.abilities.get('screencleaner'), {}, foe);
+	ok(!b.p2.sideConditions['arenitewall'], 'Screen Cleaner sweeps it');
+	me.setItem('lightclay');
+	b.p1.addSideCondition('arenitewall', me);
+	ok(b.p1.sideConditions['arenitewall'].duration === 8, 'eight with Light Clay');
+	for (const [name, moveid] of [['Brick Break', 'brickbreak'], ['Psychic Fangs', 'psychicfangs'], ['Raging Bull', 'ragingbull']]) {
+		const c = battle([mon('Snorlax', ['Splash'], { ability: 'Gluttony' })], [mon('Mew', [name], { ability: 'Synchronize' })]);
+		c.p1.addSideCondition('arenitewall', c.p1.active[0]);
+		c.p1.active[0].setItem('');
+		if (moveid === 'ragingbull') c.actions.useMove(moveid, c.p2.active[0], { target: c.p1.active[0] }); else turn(c, 'move 1', 'move 1');
+		ok(!c.p1.sideConditions['arenitewall'], `${name} breaks it`);
+	}
+}
+{
+	// Vile Assault catches a foe on its way out, at its own power.
+	const b = battle([mon('Kommo-o-Aevian', ['Vile Assault'])], [wall(), mon('Chansey', ['Splash'])]);
+	const seen = watch(b, 'BasePower');
+	const log = turn(b, 'move 1', 'switch 2');
+	ok(log.includes('Vile Assault|p2a: Blissey') && log.indexOf('Vile Assault') < log.indexOf('|switch|p2a: Chansey'), 'Vile Assault hits before the switch');
+	ok((log.match(/\|move\|p1a/g) || []).length === 1 && seen[0][1] === 90, 'once, at 90');
+	ok((turn(b, 'move 1', 'move 1').match(/\|move\|p1a/g) || []).length === 1, 'and once when nobody leaves');
+	// A Parasect-Aevian caught leaving turns, then leaves.
+	const c = battle([mon('Kommo-o-Aevian', ['Vile Assault'])], [mon('Parasect-Aevian', ['Splash']), mon('Chansey', ['Splash'])]);
+	const it = c.p2.pokemon[0];
+	it.sethp(1);
+	turn(c, 'move 1', 'switch 2');
+	ok(it.species.id === 'parasectaevianz' && !it.fainted && it.hp > 0 && c.p2.active[0].species.id === 'chansey', 'caught leaving, Resuscitation works and the switch goes on');
+}
+{
+	const b = battle([mon('Lapras-Aevian', ['Magma Drift'], { ability: 'Solid Rock' })], [mon('Garchomp', ['Dive'], { ability: 'Rough Skin' })]);
+	const seen = watch(b, 'ModifyDamage');
+	const log = turn(b, 'move 1', 'move 1');
+	ok(!/\|-miss/.test(log) && seen.some(s => Math.abs(s[2] / s[1] - 2) < 0.05), `Magma Drift reaches a target under water, twice as hard\n${log}`);
+}
+{
+	// Every one of them used in a battle: it runs, says its name, and what it always does happens.
+	const always = {
+		quicksilverspear: b => b.p2.active[0].boosts.spe === -1,
+		hexingslash: b => b.log.some(l => l.startsWith('|-heal|p1a') && l.includes('[from] drain')),
+		injection: b => b.log.some(l => l.startsWith('|-heal|p1a') && l.includes('[from] drain')),
+		radiantclaw: b => b.log.some(l => l.startsWith('|-damage|p1a') && l.includes('[from] Recoil')),
+		mudbarrage: b => b.log.some(l => /^\|-hitcount\|p2a: Mew\|[2-5]/.test(l)),
+	};
+	const chance = {
+		poisonsweep: b => b.p2.active[0].boosts.spe === -1, slashandburn: b => b.p2.active[0].status === 'brn', hexingslash: b => b.p2.active[0].status === 'psn',
+		etherealtempest: b => b.p2.active[0].status === 'par', solarflare: b => b.p1.active[0].boosts.atk === 1, hoarfrostmoon: b => b.p1.active[0].boosts.spa === 1,
+	};
+	for (const id of partner.MOVE_IDS) {
+		const move = dex.moves.get(id);
+		let hit = false;
+		let rare = !chance[id];
+		for (let i = 1; i < 150 && !(hit && rare); i++) {
+			const b = battle([mon('Ampharos-Aevian', [move.name], { ability: 'Filter' })], [mon('Mew', ['Splash'], { ability: 'Own Tempo', evs: { hp: 252, atk: 0, def: 252, spa: 0, spd: 252, spe: 0 } })], { seed: [i, 2, 3, 4] });
+			b.p1.active[0].sethp(100);
+			const log = turn(b, 'move 1', 'move 1');
+			ok(log.includes(`|move|p1a: Ampharos|${move.name}|`), `${move.name} is used`);
+			if (move.category === 'Status') { hit = true; continue; }
+			if (/\|-miss\|/.test(log)) continue;
+			hit = true;
+			ok(b.p2.active[0].hp < b.p2.active[0].maxhp, `${move.name} does damage`);
+			if (always[id]) ok(always[id](b), `${move.name}: its effect\n${log}`);
+			if (chance[id] && chance[id](b)) rare = true;
+		}
+		ok(hit && rare, `${move.name}: hits, and its secondary effect turns up`);
+	}
+}
+step(`moves: all ${partner.MOVE_IDS.length}`);
+
+// ---- Whole battles, played at random.
+(async () => {
+	const prng = new PRNG([9, 28, 12, 26]);
+	const barred = ['doubleteam', 'minimize', 'fissure'];
+	const team = () => {
+		const left = [...partner.SPECIES];
+		const out = [];
+		const seen = new Set();
+		while (out.length < 6) {
+			const s = dex.species.get(left.splice(prng.random(left.length), 1)[0]);
+			if (seen.has(s.num)) continue;
+			seen.add(s.num);
+			const pool = [...dex.species.getMovePool(s.id, true)].filter(m => !barred.includes(m));
+			// Their own moves first: they are what is on trial.
+			const own = pool.filter(m => partner.MOVE_IDS.includes(m));
+			const moves = new Set();
+			while (moves.size < Math.min(4, pool.length)) moves.add(moves.size < 2 && own.length > moves.size ? own[prng.random(own.length)] : pool[prng.random(pool.length)]);
+			const abilities = Object.values(s.abilities).filter(a => a !== 'Sand Veil');
+			const item = { golisopodaevian: 'Golisopite-A', glimmoraaevian: 'Glimmoranite-A' }[s.id] || 'Leftovers';
+			out.push(mon(s.name, [...moves], { ability: abilities[prng.random(abilities.length)], item, gender: s.gender, evs: { hp: 252, atk: 0, def: 0, spa: 0, spd: 4, spe: 252 } }));
+		}
+		return out;
+	};
+	const played = new Set();
+	let turns = 0;
+	for (let i = 0; i < 20; i++) {
+		const teams = [team(), team()];
+		for (const t of teams) {
+			const problems = TeamValidator.get(FORMAT).validateTeam(t.map(s => ({ ...s, evs: { ...s.evs } })));
+			ok(!problems, `a random team of them is legal: ${problems}`);
+			for (const s of t) played.add(s.species);
+		}
+		const streams = getPlayerStreams(new BattleStream());
+		const players = [new RandomPlayerAI(streams.p1, { seed: [i, 1, 1, 1], mega: 0.9 }), new RandomPlayerAI(streams.p2, { seed: [i, 2, 2, 2], mega: 0.9 })];
+		for (const p of players) void p.start();
+		void streams.omniscient.write(`>start ${JSON.stringify({ formatid: FORMAT, seed: [i, 3, 3, 3] })}\n>player p1 ${JSON.stringify({ name: 'A', team: Teams.pack(teams[0]) })}\n>player p2 ${JSON.stringify({ name: 'B', team: Teams.pack(teams[1]) })}`);
+		let log = '';
+		for await (const chunk of streams.omniscient) {
+			log += `${chunk}\n`;
+			if (/^\|(win\||tie$)/m.test(chunk)) break;
+		}
+		ok(/^\|(win\||tie$)/m.test(log), `battle ${i + 1} finished`);
+		assert.ok(!/\|bigerror|undefined|NaN|\[object/i.test(log), `battle ${i + 1}: a clean log\n${(log.match(/.*(\|bigerror|undefined|NaN|\[object).*/i) || [])[0]}`);
+		turns += (log.match(/^\|turn\|/gm) || []).length;
+	}
+	step(`20 battles to the end, ${turns} turns, ${played.size} of the ${partner.SPECIES.length} in them`);
+	console.log(`partner: ${n} checks passed`);
+	process.exit(0);
+})().catch(e => { console.error(e); process.exit(1); });
