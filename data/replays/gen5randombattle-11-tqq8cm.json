@@ -1,0 +1,12 @@
+{
+	"id": "gen5randombattle-11-tqq8cm",
+	"format": "[Gen 5] Random Battle",
+	"players": [
+		"Bunny Easy",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆0p9o9i8\n|t:|1798416605\n|gametype|singles\n|badge|p1|bronze|gen5randombattle|3-3\n|badge|p2|silver|gen5randombattle|2-2\n|player|p1|Bunny Easy|bunny.png|1003\n|player|p2|0p9o9i8|266|1119\n|gen|5\n|tier|[Gen 5] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798416605\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Cradily|Cradily, L88, M|100/100\n|switch|p2a: Haxorus|Haxorus, L75, M|100/100\n|-ability|p2a: Haxorus|Mold Breaker\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798416630\n|move|p2a: Haxorus|Dragon Dance|p2a: Haxorus\n|-boost|p2a: Haxorus|atk|1\n|-boost|p2a: Haxorus|spe|1\n|move|p1a: Cradily|Stone Edge|p2a: Haxorus\n|-damage|p2a: Haxorus|50/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798416654\n|move|p2a: Haxorus|Outrage|p1a: Cradily\n|-crit|p1a: Cradily\n|-damage|p1a: Cradily|0 fnt\n|faint|p1a: Cradily\n|\n|upkeep\n|\n|t:|1798416654\n|switch|p1a: Girafarig|Girafarig, L93, M|100/100\n|turn|3\n|\n|t:|1798416661\n|move|p2a: Haxorus|Outrage|p1a: Girafarig|[from] lockedmove\n|-damage|p1a: Girafarig|8/100\n|-start|p2a: Haxorus|confusion|[fatigue]\n|-enditem|p2a: Haxorus|Lum Berry|[eat]\n|-end|p2a: Haxorus|confusion\n|move|p1a: Girafarig|Hyper Voice|p2a: Haxorus\n|-crit|p2a: Haxorus\n|-damage|p2a: Haxorus|0 fnt\n|faint|p2a: Haxorus\n|-damage|p1a: Girafarig|0 fnt|[from] item: Life Orb\n|faint|p1a: Girafarig\n|\n|upkeep\n|\n|t:|1798416677\n|switch|p1a: Gengar|Gengar, L78, F|100/100\n|switch|p2a: Ferrothorn|Ferrothorn, L70, M|100/100\n|turn|4\n|\n|t:|1798416682\n|move|p1a: Gengar|Shadow Ball|p2a: Ferrothorn\n|-resisted|p2a: Ferrothorn\n|-damage|p2a: Ferrothorn|75/100\n|-damage|p1a: Gengar|91/100|[from] item: Life Orb\n|move|p2a: Ferrothorn|Spikes|p1a: Gengar\n|-sidestart|p1: Bunny Easy|Spikes\n|\n|-heal|p2a: Ferrothorn|81/100|[from] item: Leftovers\n|upkeep\n|turn|5\n|\n|t:|1798416693\n|move|p1a: Gengar|Focus Blast|p2a: Ferrothorn|[miss]\n|-miss|p1a: Gengar|p2a: Ferrothorn\n|move|p2a: Ferrothorn|Thunder Wave|p1a: Gengar\n|-status|p1a: Gengar|par\n|\n|-heal|p2a: Ferrothorn|87/100|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798416695
+}
