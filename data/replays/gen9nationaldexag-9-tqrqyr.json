@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-9-tqrqyr",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798498166\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1390\n|player|p2|Quinjets|1|1472\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Glimmora, M|\n|poke|p1|Gholdengo|\n|poke|p1|Kyurem-Black|\n|poke|p1|Samurott-Hisui, M|\n|poke|p1|Skarmory, F|\n|poke|p1|Cresselia, F|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, M|\n|poke|p2|Gliscor, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798498210\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Glimmora|Glimmora, M|100/100\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|turn|1\n|\n|t:|1798498212\n|-terastallize|p2a: Bike|Electric\n|move|p2a: Bike|Electro Drift|p1a: Glimmora\n|-damage|p1a: Glimmora|0 fnt\n|faint|p1a: Glimmora\n|\n|upkeep\n|\n|t:|1798498213\n|switch|p1a: Cresselia|Cresselia, F|100/100\n|turn|2\n|\n|t:|1798498220\n|move|p2a: Bike|Electro Drift|p1a: Cresselia\n|-damage|p1a: Cresselia|9/100\n|move|p1a: Cresselia|Psyshock|p2a: Bike\n|-damage|p2a: Bike|68/100\n|\n|-heal|p1a: Cresselia|15/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798498223\n|move|p2a: Bike|Electro Drift|p1a: Cresselia\n|-damage|p1a: Cresselia|0 fnt\n|faint|p1a: Cresselia\n|\n|upkeep\n|\n|t:|1798498224\n|switch|p1a: Gholdengo|Gholdengo|100/100\n|turn|4\n|\n|t:|1798498227\n|move|p1a: Gholdengo|Shadow Ball|p2a: Bike\n|-damage|p2a: Bike|30/100\n|move|p2a: Bike|Electro Drift|p1a: Gholdengo\n|-damage|p1a: Gholdengo|0 fnt\n|faint|p1a: Gholdengo\n|\n|upkeep\n|\n|t:|1798498227\n|switch|p1a: Kyurem|Kyurem-Black|100/100\n|-ability|p1a: Kyurem|Teravolt\n|turn|5\n|\n|t:|1798498234\n|move|p2a: Bike|Draco Meteor|p1a: Kyurem\n|-supereffective|p1a: Kyurem\n|-damage|p1a: Kyurem|0 fnt\n|-unboost|p2a: Bike|spa|2\n|faint|p1a: Kyurem\n|\n|-fieldend|move: Electric Terrain\n|upkeep\n|\n|t:|1798498234\n|switch|p1a: Samurott|Samurott-Hisui, M|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798498236
+}
