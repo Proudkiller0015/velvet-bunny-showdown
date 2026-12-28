@@ -1,0 +1,12 @@
+{
+	"id": "gen5randombattle-3-tqrqyr",
+	"format": "[Gen 5] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1798488093\n|gametype|singles\n|badge|p1|gold|gen5randombattle|1-1\n|badge|p2|silver|gen5randombattle|2-2\n|player|p1|Bunny Normal|bunny.png|1221\n|player|p2|0p9o9i8|169|1213\n|gen|5\n|tier|[Gen 5] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798488093\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Rhyperior|Rhyperior, L81, M|100/100\n|switch|p2a: Mothim|Mothim, L91, M|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798488133\n|move|p2a: Mothim|Bug Buzz|p1a: Rhyperior\n|-damage|p1a: Rhyperior|33/100\n|-damage|p2a: Mothim|91/100|[from] item: Life Orb\n|move|p1a: Rhyperior|Stone Edge|p2a: Mothim\n|-supereffective|p2a: Mothim\n|-damage|p2a: Mothim|0 fnt\n|faint|p2a: Mothim\n|\n|-heal|p1a: Rhyperior|39/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1798488171\n|switch|p2a: Archeops|Archeops, L75, M|100/100\n|turn|2\n|\n|t:|1798488182\n|move|p2a: Archeops|Earthquake|p1a: Rhyperior\n|-supereffective|p1a: Rhyperior\n|-damage|p1a: Rhyperior|12/100\n|move|p1a: Rhyperior|Stone Edge|p2a: Archeops|[miss]\n|-miss|p1a: Rhyperior|p2a: Archeops\n|\n|-heal|p1a: Rhyperior|18/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798488187\n|move|p2a: Archeops|Earthquake|p1a: Rhyperior\n|-supereffective|p1a: Rhyperior\n|-damage|p1a: Rhyperior|0 fnt\n|faint|p1a: Rhyperior\n|\n|upkeep\n|\n|t:|1798488187\n|switch|p1a: Sunflora|Sunflora, F|100/100\n|turn|4\n|\n|t:|1798488192\n|move|p2a: Archeops|Acrobatics|p1a: Sunflora\n|-enditem|p2a: Archeops|Flying Gem|[from] gem\n|-supereffective|p1a: Sunflora\n|-damage|p1a: Sunflora|0 fnt\n|faint|p1a: Sunflora\n|\n|upkeep\n|\n|t:|1798488192\n|switch|p1a: Mesprit|Mesprit, L83|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798488195
+}
