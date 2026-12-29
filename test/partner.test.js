@@ -246,7 +246,8 @@ for (const [game, id] of [...Object.keys(partner.GAMES).map(g => [g, partner.for
 	same([section[0].id, everything.id, section.at(-1).id], [GAME, FORMAT, partner.FIELDS_FORMAT], 'their ids');
 	for (const format of section) ok(!format.rated && !format.searchShow && format.challengeShow && format.ladder === false, `${format.name}: challenge only, unrated`);
 	// A game's format refuses another's Pokemon and stones: Gyarados-Aevian as if it were a Misc one.
-	for (const game of Object.keys(partner.GAMES)) ok(partner.SPECIES.some(id => dex.species.get(id).game === game), `${game} has a Pokemon`);
+	for (const game of Object.keys(partner.GAMES)) ok(!partner.speciesOf(game).length === !!partner.GAMES[game].megasOnly, `${game}: megasOnly if it has no Pokemon of its own, and only then`);
+	for (const game of Object.keys(partner.GAMES)) ok([...partner.SPECIES, ...partner.MEGAS].some(id => dex.species.get(id).game === game), `${game} has a Pokemon`);
 	const { misc } = partner.GAMES;
 	partner.GAMES.misc = { name: 'Misc' };
 	const rule = function (set, at = section[0]) { return at.onValidateSet.call({ ...this, format: at }, set, at, {}, {}) || []; };
@@ -274,11 +275,12 @@ for (const [game, id] of [...Object.keys(partner.GAMES).map(g => [g, partner.for
 			const problems = TeamValidator.get(id).validateTeam(team);
 			ok(team.length === (partner.GAMES[game].size || 6) && !problems, `${id}: bot team ${i + 1} is full and legal: ${problems}`);
 			for (const set of team) {
-				ok(partner.speciesOf(game).includes(Dex.toID(set.species)), `${set.species} is from ${id}`);
+				// (Of a game of Megas alone: an official one that has a Mega there.)
+				ok(partner.draw(game).includes(Dex.toID(set.species)), `${set.species} is from ${id}`);
 				seen.add(set.species);
 			}
 		}
-		ok(seen.size >= Math.min(15, partner.speciesOf(game).length), `${id}: and not the same ones every time (${seen.size})`);
+		ok(seen.size >= Math.min(15, partner.draw(game).length), `${id}: and not the same ones every time (${seen.size})`);
 		step(`the bot's teams in ${id}: 12, all legal, ${seen.size} different Pokemon`);
 	}
 }

@@ -364,6 +364,7 @@ config/              Showdown config, copied into the package before boot
 - Partner: Daybreak: Pokémon Daybreak by Mizzy and its team. The sprites the Dawn / Chromatic server does not
   have are from the [Pokémon Daybreak Wiki](https://pokemon-daybreak.fandom.com) (CC BY-SA), which also says
   what its moves do.
+- Partner: Espionage: data and pictures from what the Dawn / Chromatic server has public, with its owner's OK.
 - Partner: Misc: made by the Dawn / Chromatic server for formats of its own. Meta Knight is Nintendo's and
   HAL Laboratory's (Masahiro Sakurai). Greendon's sprite is Dawn's, Yellogre's is Pokémon Showdown's Kyogre
   in yellow, and Calyrex-Snail and Meta Knight-Brawl have none of their own.

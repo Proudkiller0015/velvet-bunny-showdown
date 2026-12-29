@@ -32,6 +32,8 @@ const types = require('./partner-types.js');
  * is its own (`game`). A game is listed once it has a Pokemon; "misc" is for those of no game.
  * `size`: how many are in a team where the game has not even six.
  * `short` is the label beside a Pokemon's name in the teambuilder, which has room for about six letters.
+ * `megasOnly`: a game with no Pokemon of its own, only Megas of official ones. In its format those play, with
+ * their stone, another item or none.
  */
 const GAMES = {
 	rejuvenationreborn: { name: 'Rejuvenation / Reborn', short: 'Rejuv' },
@@ -45,6 +47,7 @@ const GAMES = {
 	radicalred: { name: 'Radical Red', short: 'RadR' },
 	blazingemerald: { name: 'Blazing Emerald', short: 'Blaz' },
 	daybreak: { name: 'Daybreak', short: 'Dayb' },
+	espionage: { name: 'Espionage', short: 'Espio', megasOnly: true },
 	misc: { name: 'Misc', short: 'Misc', size: 4 },
 };
 const EVERYTHING = 'Everything';
@@ -266,7 +269,7 @@ exports.formats = () => {
 		...Object.keys(GAMES).map(game => ({
 			...common,
 			name: `[Gen 9] Partner: ${GAMES[game].name}`,
-			desc: `Only the custom Pok&eacute;mon of ${game === 'misc' ? 'no fan game in particular' : GAMES[game].name}. Unranked.`,
+			desc: GAMES[game].megasOnly ? `The official Pok&eacute;mon that have a Mega in ${GAMES[game].name}, with its stone or without. Unranked.` : `Only the custom Pok&eacute;mon of ${game === 'misc' ? 'no fan game in particular' : GAMES[game].name}. Unranked.`,
 			ruleset: [...common.ruleset, ...(GAMES[game].size ? [`Max Team Size = ${GAMES[game].size}`] : [])],
 			partnerGame: game, // read by the bot's team builder too
 			onValidateSet(set) {
@@ -275,7 +278,12 @@ exports.formats = () => {
 				const item = this.dex.items.get(set.item);
 				// An official Pokemon plays here as what it Mega Evolves or reverts into with an item of this game's.
 				const into = exports.has(game, item) && (item.isPrimalOrb ? item.itemUser.includes(species.baseSpecies) : megaOf(item, species));
-				if (species.exists && species.game !== game && !into) problems.push(`${species.name} is not from ${GAMES[game].name}: only that game's Pokémon are legal here. Partner: ${EVERYTHING} takes them all.`);
+				if (GAMES[game].megasOnly && species.exists) {
+					// One of these with any item; of the Mega Stones, its own of this game.
+					const own = species.game === game ? this.dex.species.get(species.battleOnly) : species;
+					if (!exports.playsIn(game, own, this.dex)) problems.push(`${species.name} is not from ${GAMES[game].name}: only the official Pokémon that have a Mega there are legal here, with their stone, another item or none. Partner: ${EVERYTHING} takes them all.`);
+					else if (item.megaStone && (!item.game || exports.has(game, item)) && !megaOf(item, own)) problems.push(`${own.name} can't hold ${item.name} here: the only Mega Stone it can have is its own from ${GAMES[game].name}.`);
+				} else if (species.exists && species.game !== game && !into) problems.push(`${species.name} is not from ${GAMES[game].name}: only that game's Pokémon are legal here. Partner: ${EVERYTHING} takes them all.`);
 				if (item.game && !exports.has(game, item)) problems.push(`${item.name} is not from ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
 				// Sketch learns any move there is: here none that is another fan game's, unless one that is learned as well.
 				for (const name of species.game === game ? set.moves || [] : []) {
@@ -313,13 +321,17 @@ late('MEGAS', () => each('megas'));
 /** What official Pokemon say of them: [id, { otherFormes, evos }]. */
 late('LINKS', () => Object.keys(GAMES).flatMap(id => Object.entries(list()[id].links)));
 exports.speciesOf = id => list()[id].species;
+/** The stones of a game of Megas alone, by the official Pokemon they are for: { charizard: 'Charizardite Z' }. */
+exports.stonesOf = id => (id && GAMES[id].megasOnly ? Object.fromEntries(Object.values(code(id).STONES).map(({ of, name }) => [toID(of), name])) : null);
+/** Whether an official Pokemon plays in the format of such a game: it Mega Evolves with one of its stones. */
+exports.playsIn = (id, species, dex) => !species.game && Object.keys(code(id).STONES).some(stone => megaOf(dex.items.get(stone), species));
 /**
  * What the bot's team builder chooses from (src/teambuilder.js): a game's Pokemon, or for Everything the
  * official ones and up to 200 of theirs, other ones the next time (`turn`). All of them at once would
  * cost its process some 20 MB, and the box has 512 (measured 28 Dec 2026).
  */
 exports.draw = (id, turn = 0) => {
-	if (id) return exports.speciesOf(id);
+	if (id) return Object.keys(exports.stonesOf(id) || {}).concat(exports.speciesOf(id));
 	const theirs = each('species');
 	const step = Math.ceil(theirs.length / 200);
 	const official = require('../../sim/dex').Dex.mod(exports.MOD.inherit).species.all().map(s => s.id);

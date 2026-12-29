@@ -317,22 +317,27 @@
 		var from = foreign || none;
 		var out = { pokemon: toSet(from.pokemon.concat(formes)), move: toSet(from.move), ability: toSet(from.ability), item: toSet(from.item), type: {} };
 		if (game) {
-			out.only = toSet(picked.filter(function (id) { return P.species[id].game === game; }));
+			// (`takes`: the official Pokemon a game of Megas alone lets play. Of the Mega Stones, only its own.)
+			out.only = toSet(picked.filter(function (id) { return P.species[id].game === game; }).concat(P.games[game].takes || []));
+			if (P.games[game].megasOnly) for (var stone in window.BattleItems) if (window.BattleItems[stone].megaStone) out.item[stone] = 1;
 			['move', 'ability', 'item'].forEach(function (type) {
 				var own = toSet(P.games[game][type]);
-				for (var id in OURS[type]) if (!own[id]) out[type][id] = 1;
+				for (var id in OURS[type]) if (own[id]) delete out[type][id]; else out[type][id] = 1;
 			});
 			for (var type in OURS.type) if (!P.games[game].type || P.games[game].type.indexOf(type) < 0) out.type[type] = 1;
 		}
 		return hidden[game] = out;
 	}
 	/** The Pokemon of a Partner format, each game's under its name. */
-	function listed(game) {
+	function listed(game, bases) {
 		var out = [];
 		for (var g in P.games) {
 			if (game && g !== game) continue;
 			out.push(['header', P.games[g].name]);
 			picked.forEach(function (id) { if (P.species[id].game === g) out.push(['pokemon', id]); });
+			if (!bases || !P.games[g].bases) continue;
+			out.push(['header', 'With their stone or any other item']);
+			P.games[g].bases.forEach(function (id) { out.push(['pokemon', id]); });
 		}
 		return out;
 	}
@@ -375,7 +380,7 @@
 			typed.getBaseResults = function () {
 				var list = getBaseResults.apply(this, arguments);
 				if (searchType === 'pokemon') {
-					list = game ? listed(game) : listed(game).concat(list || []);
+					list = game ? listed(game, true) : listed(game).concat(list || []);
 				}
 				if (searchType === 'item') {
 					var species = window.toID(this.species || '');
@@ -397,7 +402,7 @@
 			};
 			if (searchType === 'pokemon') {
 				var getTier = typed.getTier;
-				typed.getTier = function (species) { return species && OURS.pokemon[species.id] ? P.games[P.species[species.id].game].short : getTier.apply(this, arguments); };
+				typed.getTier = function (species) { return species && OURS.pokemon[species.id] ? P.games[P.species[species.id].game].short : game && P.games[game].bases ? P.games[game].short : getTier.apply(this, arguments); };
 			}
 			return typed;
 		};
@@ -415,7 +420,7 @@
 				for (var g in P.games) {
 					if (typed.velvetGame && g !== typed.velvetGame) continue;
 					if (!P.games[g].name.split(/[^A-Za-z0-9]+/).some(function (w) { return !w.toLowerCase().indexOf(word); })) continue;
-					list = listed(g).concat(list.filter(function (row) { return row[0] !== 'html' && !(row[0] === 'pokemon' && P.species[row[1]] && P.species[row[1]].game === g); }));
+					list = listed(g, !!typed.velvetGame).concat(list.filter(function (row) { return row[0] !== 'html' && !(row[0] === 'pokemon' && P.species[row[1]] && P.species[row[1]].game === g); }));
 				}
 			}
 			return this.results = list;

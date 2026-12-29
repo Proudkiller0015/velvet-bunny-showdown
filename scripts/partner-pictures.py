@@ -34,7 +34,7 @@ SRC = sys.argv[1]
 ONLY = sys.argv[2:]
 OUT = os.path.join(ROOT, 'partner-pictures')
 CLIENT = os.path.join(ROOT, 'client', 'sprites', 'partner')
-HERE = ['rejuvenationreborn', 'infinity', 'digimon', 'uranium', 'insurgence', 'untamed', 'vega', 'xenoverse', 'radicalred', 'blazingemerald', 'daybreak', 'misc']
+HERE = ['rejuvenationreborn', 'infinity', 'digimon', 'uranium', 'insurgence', 'untamed', 'vega', 'xenoverse', 'radicalred', 'blazingemerald', 'daybreak', 'espionage', 'misc']
 CRIES = os.path.join(ROOT, 'client', 'audio', 'cries', 'partner')
 for folder in (OUT, CLIENT, CRIES):
     os.makedirs(folder, exist_ok=True)

@@ -328,13 +328,15 @@ class TeamBuilder {
 
 		const format = Dex.formats.get(key);
 		if (!format.exists) throw new Error(`Unknown format: ${formatId}`);
+		const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
+		// A fan game of Megas alone (Partner: Espionage): the stone each of its official Pokemon can hold.
+		const stones = partner.isFormat(key) ? partner.stonesOf(format.partnerGame) : null;
 		const validator = new TeamValidator(format);
 		const dex = validator.dex;
 		const ruleTable = validator.ruleTable;
 
 		const pool = [];
 		// The Partner section's formats: a fan game's own Pokemon, or the official ones and some of theirs.
-		const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 		const draw = partner.isFormat(key) && partner.draw(format.partnerGame, this.partnerDraws = (this.partnerDraws || 0) + 1);
 		for (const species of draw ? draw.map(id => dex.species.get(id)) : dex.species.all()) {
 			if (species.battleOnly || species.isNonstandard === 'Custom') continue;
@@ -364,7 +366,7 @@ class TeamBuilder {
 			size: Math.max(ruleTable.minTeamSize || 1, Math.min(ruleTable.maxTeamSize || 6, 6)),
 			level: ruleTable.adjustLevel || ruleTable.defaultLevel || ruleTable.maxLevel || 100,
 			gameType: format.gameType || 'singles',
-			pool, items,
+			pool, items, stones,
 		};
 		this.formats.set(key, ctx);
 		this.evict();
@@ -957,6 +959,7 @@ class TeamBuilder {
 	}
 
 	megaStoneFor(ctx, species) {
+		if (ctx.stones) return ctx.stones[species.id] || null;
 		if (!this.megaStonesWork(ctx)) return null;
 		const base = species.baseSpecies || species.name;
 		const forme = (species.otherFormes || []).find(name => name.includes('-Mega'));
@@ -1811,6 +1814,22 @@ class TeamBuilder {
 			if (!weather.half) draw(weather.users, 1);
 			if (!setterCount || fixed.length - setterCount < (weather.half ? 1 : 2)) return null;
 		}
+		// In a format of Megas alone one or two come for their stone, the stronger the Mega the likelier.
+		const holders = new Set();
+		if (ctx.stones && !weather) {
+			const left = ctx.pool.filter(s => ctx.stones[s.id]);
+			for (let n = rng() < 0.5 ? 1 : 2; n > 0 && left.length; n--) {
+				const weigh = s => Math.pow(this.megaWorth(ctx.dex, ctx.stones, s.name), 6);
+				let r = rng() * left.reduce((sum, s) => sum + weigh(s), 0), k = 0;
+				while (k < left.length - 1 && (r -= weigh(left[k])) > 0) k++;
+				const [got] = left.splice(k, 1);
+				for (let j = left.length - 1; j >= 0; j--) if (left[j].baseSpecies === got.baseSpecies) left.splice(j, 1);
+				holders.add(got.name);
+				const c = { species: got.name, level: ctx.level, strength: this.megaWorth(ctx.dex, ctx.stones, got.name) };
+				candidates.push(c);
+				fixed.push(c);
+			}
+		}
 		const boosted = weather ? [...WeatherPlan.WEATHERS[weather.name].types, ...WeatherPlan.TEMPLATES[weather.name].partners] : [];
 		for (const species of this.candidates(ctx, constraints, rng)) {
 			if (candidates.length >= 18) break;
@@ -1920,6 +1939,7 @@ class TeamBuilder {
 		}
 		const spare = ctx.items.filter(name => !built.some(s => toID(s.item) === toID(name)));
 		for (const set of built) if (!set.item && spare.length) set.item = spare.shift();
+		for (const set of built) if (holders.has(set.species)) set.item = ctx.stones[toID(set.species)];
 		return built.map(set => ({
 			name: set.species, species: set.species,
 			item: set.item || '', ability: set.ability, moves: set.moves.slice(),
@@ -2303,7 +2323,24 @@ class TeamBuilder {
 		const id = Dex.formats.get(formatId).id;
 		if (/rpcollab$/.test(id)) return this.withGuest(formatId, packed, seed, 'collab.js');
 		if (/rptouhou$/.test(id)) return this.withGuest(formatId, packed, seed, 'touhou.js');
+		const { stones } = this.context(formatId);
+		if (stones) {
+			// Its Megas are what the format is for: a weather team, or a drafted one, may have come without.
+			const team = Teams.unpack(packed);
+			const { dex, validator } = this.context(formatId);
+			if (!team.some(set => dex.items.get(set.item).megaStone)) {
+				const trial = team.map(set => ({ ...set }));
+				trial.sort((a, b) => this.megaWorth(dex, stones, b.species) - this.megaWorth(dex, stones, a.species))[0].item = stones[toID(trial[0].species)];
+				const given = team.map(set => trial.find(other => other.species === set.species));
+				if (!validator.validateTeam(given.map(set => ({ ...set })))) return Teams.pack(given);
+			}
+		}
 		return packed;
+	}
+
+	/** The stat total of the Mega a Pokemon is with its stone in a format of Megas alone. */
+	megaWorth(dex, stones, name) {
+		return dex.species.get(Object.values(dex.items.get(stones[toID(name)]).megaStone)[0]).bst;
 	}
 
 	/**

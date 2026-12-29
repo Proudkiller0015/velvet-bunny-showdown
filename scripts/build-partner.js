@@ -68,6 +68,11 @@ for (const game of Object.keys(partner.GAMES)) {
 		item: partner.ITEM_IDS.filter(id => partner.has(game, dex.items.get(id))),
 	};
 	const types = new Set([...members.flatMap(id => species[id].types), ...games[game].move.map(id => moves[id].type)]);
+	// The official Pokemon a game of Megas alone takes: those its list shows, and all of them with their other formes.
+	if (partner.GAMES[game].megasOnly) {
+		games[game].bases = Object.keys(partner.stonesOf(game));
+		games[game].takes = dex.species.all().filter(s => s.num > 0 && !s.isMega && partner.playsIn(game, s, dex)).map(s => s.id);
+	}
 	const own = Object.keys(partner.TYPES).filter(name => types.has(name)).map(Dex.toID);
 	if (own.length) games[game].type = own;
 }
