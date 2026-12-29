@@ -143,7 +143,7 @@ function build(id) {
 		for (const now of dex[table].all()) {
 			const was = plain[table].get(now.id);
 			if (/^Hidden Power ./.test(now.name)) { // (the types say it with the move itself; the lists show each one's power)
-				if (now.basePower !== was.basePower) out[table][now.id] = { basePower: now.basePower };
+				if (now.basePower !== was.basePower) out[table][now.id] = { ...out[table][now.id], basePower: now.basePower };
 				continue;
 			}
 			const legal = there(now) && !ruleTable.isBanned(`${type}:${now.id}`);
@@ -154,7 +154,7 @@ function build(id) {
 				// (Where it isn't as in the section, that too.)
 				const there = known(table, now.id);
 				const text = there.exists && now.shortDesc !== there.shortDesc ? { shortDesc: now.shortDesc, desc: now.desc } : {};
-				out[table][now.id] = { gen: dex.gen, isNonstandard: null, ...(there.exists ? differ(now, there, fields) : {}), ...text };
+				out[table][now.id] = { gen: dex.gen, isNonstandard: null, ...(there.exists ? differ(now, there, fields) : {}), ...(dex.gen < 4 && now.category ? { category: now.category } : {}), ...text };
 				come.push(now.id);
 				continue;
 			}

@@ -43,6 +43,15 @@ if (!source.includes('VelvetShowdex.genOf')) {
 	console.log('  the generation of a format: done');
 }
 
+// The PP a move may have lost where nobody says who has Pressure (to the third generation: from 1 to 2). Showdex keeps
+// the battle's own list of the two and freezes it, and the battle stops at the next use of the move.
+if (!source.includes('Array.isArray(i)?i.slice():i||0')) {
+	const place = 't.replace("*","")),i||0]';
+	if (source.split(place).length !== 2) throw new Error('the PP of a move: not found, or more than once');
+	source = source.replace(place, () => place.replace('i||0', 'Array.isArray(i)?i.slice():i||0'));
+	console.log('  the PP of a move: done');
+}
+
 if (source.includes(MARK)) {
 	console.log('already patched; nothing else to do');
 } else {

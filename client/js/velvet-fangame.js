@@ -78,6 +78,16 @@
 				var names = dex.types.names(), called = type.charAt(0).toUpperCase() + type.slice(1);
 				if (names.length && names.indexOf(called) < 0) names.push(called);
 			}
+			// The client says physical or special by the type before the fourth generation; Vega has it by the move.
+			if (dex.gen < 4) {
+				var move = dex.moves.get;
+				dex.moves.get = function () {
+					var out = move.apply(this, arguments);
+					var row = data.moves[out.id.replace(/^(hiddenpower).+/, '$1')];
+					if (row && row.category) out.category = row.category;
+					return out;
+				};
+			}
 			// What a move does here is told in the game's words, after the number that is new.
 			var get = dex.text.get;
 			dex.text = Object.assign({}, dex.text, { get: function (effect) {
