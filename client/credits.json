@@ -16,7 +16,7 @@
 			"by": "Pokémon Infinity by Atomic Reactor and the Pokémon Infinity team",
 			"site": [["Pokémon Infinity Wiki", "https://p-infinity.fandom.com/wiki/Pokemon_Infinity_Wiki"]],
 			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
-			"code": "The mechanics are ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
+			"code": "The mechanics, and the changes and movepools of [Gen 6] Infinity OU, are ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
 			"music": ["infinity"]
 		},
 		{
@@ -34,7 +34,7 @@
 			"by": "Pokémon Uranium by ~JV~, Involuntary-Twitch and the Uranium team",
 			"site": [["Pokémon Uranium", "https://pokemonuranium.co"]],
 			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks and the real back sprites from the [Pokémon Uranium Wiki](https://pokemon-uranium.fandom.com) (CC BY-SA).",
-			"code": "Abilities, moves and weathers are ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
+			"code": "Abilities, moves and weathers, and the changes, movepools and tiers of [Gen 6] Uranium OU, are ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
 			"music": ["uranium"]
 		},
 		{
@@ -43,7 +43,7 @@
 			"by": "Pokémon Insurgence by thesuzerain and the Insurgence team",
 			"site": [["Pokémon Insurgence", "https://p-insurgence.com"]],
 			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the pictures it lacks from the [Insurgence wiki](https://wiki.p-insurgence.com).",
-			"code": "Ours, with parts of the mechanics ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
+			"code": "Ours, with parts of the mechanics, and the changes, movepools and tiers of [Gen 6] Insurgence OU, ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
 			"music": ["insurgence"]
 		},
 		{
@@ -89,7 +89,7 @@
 			"by": "Pokémon Blazing Emerald by Struedelmuffin",
 			"site": [["Pokémon Blazing Emerald", "https://www.pokecommunity.com/threads/pok%C3%A9mon-blazing-emerald-version.412655/"]],
 			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks from [tpp-progress](https://github.com/thatswhatyouget/tpp-progress) (MIT License).",
-			"code": "Ours.",
+			"code": "Ours. What [Gen 6] Blazing Emerald OU changes is from the game's public spreadsheet by TheWiserLemon and its Fandom wiki.",
 			"music": ["blazingemerald"],
 			"plays": "official Ruby, Sapphire, Omega Ruby and Alpha Sapphire themes"
 		},
@@ -137,10 +137,20 @@
 			"name": "Fields",
 			"by": "The Fields of the Chromatic League on the Dawn server; the idea and many of the effects are from Pokémon Reborn and Pokémon Rejuvenation",
 			"site": [["Pokémon Reborn", "https://www.rebornevo.com/pr/download/"], ["Pokémon Rejuvenation", "https://www.rebornevo.com/rejuvdown/"]],
-			"pictures": "Backdrops from Pokémon Showdown.",
+			"pictures": "The pictures of the fields, of Uranium's, Insurgence's, Xenoverse's and Blazing Emerald's weathers and of Livewire (an electric spike \"by the folks who make Rejuvenation\") are from [Dawn's public client](https://github.com/Volco/Server-Client) (AGPL-3.0) and from the Pokémon Reborn and Pokémon Rejuvenation teams.",
 			"code": "Ours, written from the public Field Manual.",
 			"music": [],
 			"plays": "Rejuvenation's and Reborn's music"
+		},
+		{
+			"id": "rulesets",
+			"name": "Rebalanced, Rebalanced Classic, GPT",
+			"by": "Rulesets with changed official Pokémon by the Dawn / Chromatic server's community",
+			"site": [["Dawn / Chromatic server", "https://play.dawn-ps.com"]],
+			"pictures": "Stats, tiers and movepools from what the server has public, with its owner's OK; Rebalanced's from its public list of changes too.",
+			"code": "Ours; New Moon in GPT is Pokémon Insurgence's.",
+			"music": [],
+			"plays": "Pokémon Showdown's music"
 		}
 	]
 }
