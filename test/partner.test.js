@@ -96,7 +96,7 @@ const power = (b, id) => {
 			for (const m of Object.keys(mine)) ok(dex.moves.get(m).exists, `${id}: ${m} exists`);
 		}
 		if (s.baseSpecies !== s.name) ok(dex.species.get(s.baseSpecies).otherFormes.includes(s.name) && dex.species.get(s.baseSpecies).num === s.num, `${s.baseSpecies} lists ${s.name}`);
-		else ok(s.num < 0 && from.num < 0, `${id} is a Pokemon of its own, with a number to match`);
+		else ok(s.num < 0, `${id} is a Pokemon of its own, with a number to match`);
 		if (s.prevo) ok(dex.species.get(s.prevo).evos.includes(s.name), `${s.prevo} evolves into ${s.name}`);
 	}
 	const rows = key => Object.assign({}, ...Object.values(sources).map(s => s[key]));
@@ -272,7 +272,7 @@ for (const [game, id] of [...Object.keys(partner.GAMES).map(g => [g, partner.for
 		for (let i = 0; i < 12; i++) {
 			const team = Teams.unpack(builder.build(id, (i + 1) * 2654435761 >>> 0));
 			const problems = TeamValidator.get(id).validateTeam(team);
-			ok(team.length === 6 && !problems, `${id}: bot team ${i + 1} is six and legal: ${problems}`);
+			ok(team.length === (partner.GAMES[game].size || 6) && !problems, `${id}: bot team ${i + 1} is full and legal: ${problems}`);
 			for (const set of team) {
 				ok(partner.speciesOf(game).includes(Dex.toID(set.species)), `${set.species} is from ${id}`);
 				seen.add(set.species);

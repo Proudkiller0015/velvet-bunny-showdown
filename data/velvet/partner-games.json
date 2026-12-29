@@ -63,5 +63,11 @@
 		"formes": [],
 		"links": {"butterfree":{"otherFormes":["Butterfree-Pink"]},"metapod":{"evos":["Butterfree-Pink"]},"venonat":{"otherFormes":["Venonat-Hoenn"]},"tentacool":{"otherFormes":["Tentacool-Hoenn"]},"tentacruel":{"otherFormes":["Tentacruel-Hoenn"]},"dodrio":{"otherFormes":["Dodrio-Hoenn"]},"doduo":{"evos":["Dodrio-Hoenn"]},"seel":{"otherFormes":["Seel-Hoenn"]},"dewgong":{"otherFormes":["Dewgong-Hoenn"]},"onix":{"otherFormes":["Onix-Hoenn"]},"tangela":{"otherFormes":["Tangela-Hoenn"]},"pinsir":{"otherFormes":["Pinsir-Hoenn"]},"chinchou":{"otherFormes":["Chinchou-Hoenn"]},"lanturn":{"otherFormes":["Lanturn-Hoenn"]},"dunsparce":{"otherFormes":["Dunsparce-Hoenn"]},"qwilfish":{"otherFormes":["Qwilfish-Hoenn"]},"shuckle":{"otherFormes":["Shuckle-Hoenn"]},"teddiursa":{"otherFormes":["Teddiursa-Hoenn"]},"ursaring":{"otherFormes":["Ursaring-Hoenn"]},"skarmory":{"otherFormes":["Skarmory-Hoenn"]},"tangrowth":{"otherFormes":["Tangrowth-Hoenn"]},"maractus":{"otherFormes":["Maractus-Hoenn"]},"solosis":{"otherFormes":["Solosis-Hoenn"]},"duosion":{"otherFormes":["Duosion-Hoenn"]},"reuniclus":{"otherFormes":["Reuniclus-Hoenn"]},"emolga":{"otherFormes":["Emolga-Hoenn"]},"tynamo":{"otherFormes":["Tynamo-Hoenn"]},"eelektrik":{"otherFormes":["Eelektrik-Hoenn"]},"eelektross":{"otherFormes":["Eelektross-Hoenn"]},"pawniard":{"otherFormes":["Pawniard-Hoenn"]},"bisharp":{"otherFormes":["Bisharp-Hoenn"]},"goomy":{"otherFormes":["Goomy-Hoenn"]},"mareanie":{"otherFormes":["Mareanie-Hoenn"]},"toxapex":{"otherFormes":["Toxapex-Hoenn"]},"dreepy":{"otherFormes":["Dreepy-Hoenn"]},"drakloak":{"otherFormes":["Drakloak-Hoenn"]},"dragapult":{"otherFormes":["Dragapult-Hoenn"]},"farfetchd":{"evos":["Mallar’ki"]},"kakuna":{"evos":["Drilladin"]},"zangoose":{"evos":["Zangaro"]},"seviper":{"evos":["Silviper"]},"remoraid":{"evos":["Slingray"]},"eevee":{"evos":["Oreon"]},"mewtwo":{"otherFormes":["Mewtwo-Armor"]},"lugia":{"otherFormes":["Lugia-Shadow"]},"regigigas":{"otherFormes":["Regigigas-Hoenn"]},"spheal":{"otherFormes":["Spheal-Event"]}},
 		"megas": []
+	},
+	"misc": {
+		"species": ["greendon","yellogre","metaknightbrawl","calyrexsnail"],
+		"formes": [],
+		"links": {"calyrex":{"otherFormes":["Calyrex-Snail"]}},
+		"megas": []
 	}
 }

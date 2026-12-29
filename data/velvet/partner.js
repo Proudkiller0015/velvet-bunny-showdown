@@ -29,7 +29,8 @@ const types = require('./partner-types.js');
 
 /**
  * The fan games, in the order the formats and the teambuilder's headings come in. A Pokemon says which
- * is its own (`game`). A game is listed once it has a Pokemon; "misc" will be for those of no game.
+ * is its own (`game`). A game is listed once it has a Pokemon; "misc" is for those of no game.
+ * `size`: how many are in a team where the game has not even six.
  * `short` is the label beside a Pokemon's name in the teambuilder, which has room for about six letters.
  */
 const GAMES = {
@@ -43,6 +44,7 @@ const GAMES = {
 	xenoverse: { name: 'Xenoverse', short: 'Xeno' },
 	radicalred: { name: 'Radical Red', short: 'RadR' },
 	blazingemerald: { name: 'Blazing Emerald', short: 'Blaz' },
+	misc: { name: 'Misc', short: 'Misc', size: 4 },
 };
 const EVERYTHING = 'Everything';
 const FIELDS = 'Fields';
@@ -264,6 +266,7 @@ exports.formats = () => {
 			...common,
 			name: `[Gen 9] Partner: ${GAMES[game].name}`,
 			desc: `Only the custom Pok&eacute;mon of ${game === 'misc' ? 'no fan game in particular' : GAMES[game].name}. Unranked.`,
+			ruleset: [...common.ruleset, ...(GAMES[game].size ? [`Max Team Size = ${GAMES[game].size}`] : [])],
 			partnerGame: game, // read by the bot's team builder too
 			onValidateSet(set) {
 				const problems = evasive(this.dex, set);

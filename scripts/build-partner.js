@@ -231,6 +231,8 @@ const LIKE = {
 	shinebomb: 'electroball', smogscreen: 'smog', sonicsand: 'mudshot', soulbreak: 'nightshade', spintail: 'tailslap',
 	stardust: 'swift', starfreeze: 'iciclecrash', tonedeaf: 'hypervoice', toxinspray: 'sludgewave', vengeance: 'payback',
 	wavesplash: 'liquidation', wildgrowth: 'powerwhip',
+	// Misc.
+	curseoftheovergrownshrine: 'frenzyplant', greendonstrike: 'uturn', shuttleloop: 'behemothblade', yellogreblast: 'thunderbolt',
 	// Xenoverse.
 	acidrain: 'raindance', astrallance: 'flashcannon', babble: 'echoedvoice', benevolence: 'healpulse', bluenote: 'sing', boomburstx: 'boomburst',
 	cheering: 'helpinghand', creamwhip: 'icepunch', darkeningbolt: 'darkpulse', discofever: 'supersonic', dragonendurance: 'reflect', dragonpledge: 'dragonpulse',

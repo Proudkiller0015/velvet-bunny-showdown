@@ -392,6 +392,7 @@ const CALC_ABILITY = {
 	"Maid's Trick": 'Sharpness',
 	// Partner: Xenoverse.
 	'Jungle Spirit': 'Adaptability', 'Voice Tuning': 'Adaptability', 'Dragon Armor': 'Adaptability',
+	'As One (Wo-Chien)': 'Tablets of Ruin', // Partner: Misc
 };
 /** What Partner: Xenoverse's moves and abilities do that the calculator cannot know (data/velvet/partner-xenoverse.js). */
 const XENOVERSE = /^(Equalize|Scalate|Synthesizer|Cream Shield|Mystic Wind|Solar Prominence|Water Stream)$/;

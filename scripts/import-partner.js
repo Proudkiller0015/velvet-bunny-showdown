@@ -77,9 +77,11 @@ const FIX = {
 	// Vega. It evolves from either of two there; the first stands.
 	planite: { prevo: 'Lunatone' },
 	bidoofxenoversal: { baseSpecies: 'Bidoof' },
+	yellogre: { color: 'Yellow' }, // "Yellogre"
 };
 // The number of a Pokemon whose own is another's.
 const NUMS = {
+	yellogre: -7776, greendon: -7777, metaknightbrawl: -7778, // 7776 to 7778 there
 	actan: -6361,
 	// Pokemon Infinity's second lot, numbered from where the first one was still going.
 	skulkraken: -7539, viledoom: -7540, mortossum: -7541, shroomage: -7542, girafaraf: -7543, giragira: -7544, orcabyss: -7545, joltalope: -7546, mewthree: -7547,

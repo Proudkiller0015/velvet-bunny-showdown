@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "383f3043",
+	"version": "b3fbaf6c",
 	"formats": {
 		"gen9partnereverything": "",
 		"gen9partnerfields": "",
@@ -17,7 +17,8 @@ window.VelvetPartner = {
 		"gen9partnervega": "vega",
 		"gen9partnerxenoverse": "xenoverse",
 		"gen9partnerradicalred": "radicalred",
-		"gen9partnerblazingemerald": "blazingemerald"
+		"gen9partnerblazingemerald": "blazingemerald",
+		"gen9partnermisc": "misc"
 	},
 	"fields": "gen9partnerfields",
 	"games": {
@@ -845,6 +846,21 @@ window.VelvetPartner = {
 			"type": [
 				"neutral"
 			]
+		},
+		"misc": {
+			"name": "Misc",
+			"short": "Misc",
+			"size": 4,
+			"move": [
+				"curseoftheovergrownshrine",
+				"greendonstrike",
+				"shuttleloop",
+				"yellogreblast"
+			],
+			"ability": [
+				"asonewochien"
+			],
+			"item": []
 		}
 	}
 };
