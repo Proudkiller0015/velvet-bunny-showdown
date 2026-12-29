@@ -10,8 +10,7 @@
  *   node scripts/import-partner.js && npm run setup && node scripts/build-partner.js
  *
  * Reads art/partner/<game>.json, one for each of GAMES in data/velvet/partner.js: the Pokemon of the
- * partner server (Dawn / Chromatic) this one did not have, copied out of what that server has public, with
- * its owner's OK, as plain data. Writes data/velvet/partner-<game>.json, and partner-games.json, the list of
+ * partner server (Dawn / Chromatic) this one did not have, copied out of what that server has public, as plain data. Writes data/velvet/partner-<game>.json, and partner-games.json, the list of
  * who is where. Moves, abilities and items are code and are written by hand in partner-<game>.js; only
  * the species and the learnsets come from here.
  *

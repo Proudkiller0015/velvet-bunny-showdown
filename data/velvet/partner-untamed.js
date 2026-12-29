@@ -6,7 +6,7 @@
  *
  * Credit: Project Untamed (the Project Untamed team). How an ability or move behaves is as Dawn's texts say
  * and, where those are silent, as the game does it; the code is ours. Data and sprites from the Dawn /
- * Chromatic server, from what it has public, with its owner's OK.
+ * Chromatic server, from what it has public.
  *
  * Dawn's numbers stand where the game has others (in brackets, the game's):
  *   Crystal Jaw    special and 1.3x (special only).          Micro Strike  1.2x (1.3x).

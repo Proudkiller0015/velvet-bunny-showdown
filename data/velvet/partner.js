@@ -2,7 +2,7 @@
 /**
  * Partner: the partner server's Pokemon, by the fan game they come from, in a dex of their own.
  *
- * Credit: data and sprites from the Dawn / Chromatic server, from what it has public, with its owner's OK. Each
+ * Credit: data and sprites from the Dawn / Chromatic server, from what it has public. Each
  * fan game's own credit is in its file (partner-<game>.js).
  *
  * A game is a data file, partner-<game>.json (species and learnsets, plain data, written by

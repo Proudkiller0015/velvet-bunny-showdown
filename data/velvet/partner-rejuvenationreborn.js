@@ -7,7 +7,7 @@
  * ours. The Crests are in partner-crests.js.
  *
  * Credit: Aevian forms and Crests from Pokémon Rejuvenation (Jan and the Rejuvenation team); data and
- * sprites from the Dawn / Chromatic server, from what it has public, with its owner's OK. Florges-Reborn is
+ * sprites from the Dawn / Chromatic server, from what it has public. Florges-Reborn is
  * from Pokémon Reborn (Amethyst and the Reborn team).
  *
  * What the descriptions left open, and the reading used here (test/partner.test.js holds each):

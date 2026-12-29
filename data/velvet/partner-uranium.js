@@ -5,7 +5,7 @@
  * itself is in partner-types.js.
  *
  * Credit: Pokémon Uranium by ~JV~, Involuntary-Twitch and the Uranium team; stats, learnsets and sprites
- * from what the Dawn / Chromatic server has public, with its owner's OK, and the sprites it lacks from the
+ * from what the Dawn / Chromatic server has public, and the sprites it lacks from the
  * Pokémon Uranium Wiki. Mechanics ported from Pokéathlon's Showdown server (MIT; partner-licenses.txt).
  *
  * Where the partner server's text differs from Pokéathlon's code, its text holds, and where neither says,

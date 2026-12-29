@@ -336,10 +336,12 @@ This is a free, private, non-profit fan server for a small friend group. Nothing
 makers.
 
 Who made what in the Fangames formats, game by game (the game, its Pokémon and pictures, the code and its licence, and
-every battle track with its composer), is on the page **https://velvet-bunny-showdown.onrender.com/credits**. Its text is
-[client/credits.json](client/credits.json): a new game or ruleset gets its entry there, not here. The music is in
+the battle music), is in [docs/credits.json](docs/credits.json): a new game or ruleset gets its entry there, not here.
+Is something here yours, and you want it changed, credited differently or taken out? Open an
+[issue](https://github.com/Proudkiller0015/velvet-bunny-showdown/issues) or write to **sam0015** on Discord, and it will
+be removed or replaced. The music is in
 [velvet-bunny-music](https://github.com/Proudkiller0015/velvet-bunny-music), whose `index.json` names each track's maker
-and source. Data and sprites are from what the Dawn / Chromatic server has public, with its owner's OK, and code ported
+and source. Data and sprites are from what the Dawn / Chromatic server has public, and code ported
 from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) is under the MIT License:
 `data/velvet/partner-licenses.txt`.
 

@@ -4,7 +4,7 @@
  * section's dex): the original Pokemon of the Spiral Sanctum, their moves, abilities, Megas and items.
  *
  * Credit: the Spiral server's Sanctified project; data and sprites from the Dawn / Chromatic server, from
- * what it has public, with its owner's OK. There is no public source of its mechanics: over there they are
+ * what it has public. There is no public source of its mechanics: over there they are
  * descriptions only, and all the code here is ours.
  *
  * The numbers are Dawn's. Where a text and the numbers disagree the numbers stand, but for Bath Bomb. How

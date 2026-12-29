@@ -1,5 +1,5 @@
 {
-	"_about": "Pokemon of the partner server (Dawn / Chromatic, MTDL league) that this server did not have, as that server's own public client data gives them. Used with its owner's OK. Read by scripts/import-partner.js.",
+	"_about": "Pokemon of the partner server (Dawn / Chromatic, MTDL league) that this server did not have, as that server's own public client data gives them. Read by scripts/import-partner.js.",
 	"pokedex": {
 		"adnokana": {"num": -7098, "name": "Adnokana", "types": ["Poison", "Steel"], "baseStats": {"hp": 60, "atk": 112, "def": 79, "spa": 65, "spd": 89, "spe": 103}, "abilities": {"0": "Intimidate", "1": "Shed Skin"}, "heightm": 8.8, "weightkg": 136.4, "color": "Purple", "prevo": "Arbok", "evoLevel": 36, "eggGroups": ["Field", "Dragon"], "tier": "PU"},
 		"machu": {"num": -7086, "name": "Machu", "types": ["Electric", "Fighting"], "baseStats": {"hp": 85, "atk": 130, "def": 80, "spa": 50, "spd": 40, "spe": 90}, "abilities": {"0": "Static", "1": "Cute Charm"}, "heightm": 1.3, "weightkg": 69.8, "color": "Yellow", "prevo": "Pikachu", "evoType": "useItem", "evoItem": "Thunder Stone", "eggGroups": ["Field", "Fairy"], "tier": "PU"},

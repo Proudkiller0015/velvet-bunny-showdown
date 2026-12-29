@@ -4,7 +4,7 @@
  * section's dex): its Sevii forms, the Megas it has in place of Gigantamax, and Chillet, 40 in all.
  *
  * Credit: Pokémon Radical Red by soupercell, koala4 and their team; stats, learnsets and sprites from what the
- * Dawn / Chromatic server has public, with its owner's OK, and the sprites of thirteen Sevii forms and Chillet
+ * Dawn / Chromatic server has public, and the sprites of thirteen Sevii forms and Chillet
  * from the Radical Red Pokédex (github.com/JwowSquared/Radical-Red-Pokedex). The code is ours: Dawn's texts
  * and the game's own Pokédex say what each does.
  *

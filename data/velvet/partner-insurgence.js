@@ -4,7 +4,7 @@
  * the section's dex): the Delta forms, the armored and primal forms, and the game's own Megas.
  *
  * Credit: Pokémon Insurgence (thesuzerain and the Insurgence team); data and sprites from the Dawn /
- * Chromatic server, from what it has public, with its owner's OK. Parts of the mechanics are ported from
+ * Chromatic server, from what it has public. Parts of the mechanics are ported from
  * Pokéathlon's server (github.com/pokeathlon/pokemon-showdown, data/mods/gen9insurgence), which is
  * under the MIT License:
  *

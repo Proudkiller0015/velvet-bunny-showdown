@@ -4120,7 +4120,7 @@
 					'<optgroup label="Touhou">' + by('ours:touhou/') + '</optgroup>' +
 					'<optgroup label="Showdown">' + by('ps:') + '</optgroup>' +
 					'</select><br /><small style="color:#888">Ladder and challenge battles. On Auto, a fan game\'s format plays that game\'s music.<br />' +
-					'RP encounters keep their own themes. <a href="/credits" target="_blank">Who made the music</a></small></p>';
+					'RP encounters keep their own themes.</small></p>';
 				var $section = jQuery(buf);
 				var $mute = this.$el.find('input[name=muted]').closest('p');
 				if ($mute.length) $section.insertBefore($mute); else this.$el.append($section);

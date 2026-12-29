@@ -5,7 +5,7 @@
  * here is theirs alone.
  *
  * Credit: Digimon are Bandai's (Akiyoshi Hongo, WiZ); Pokémon Infinity (its team) made Pokemon of them. Data,
- * moving sprites and cries from the Dawn / Chromatic server, from what it has public, with its owner's OK; the
+ * moving sprites and cries from the Dawn / Chromatic server, from what it has public; the
  * cries are Let's Go Digimon's (Ashley the Pikachu). Flymon, Okuwamon and Wizardmon have no picture there:
  * theirs are the virtual pets' own, from Wikimon.
  */

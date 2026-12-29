@@ -171,7 +171,7 @@ async function play(format, teams) {
 
 (async () => {
 	const plain = JSON.stringify(['charizard', 'golem', 'volcarona'].map(s => Dex.mod('gen9').species.get(s)));
-	for (id of Object.keys(rules.RULESETS).filter(one => !only || one === only)) {
+	for (id of Object.keys(rules.RULESETS).filter(one => !rules.RULESETS[one].written && (!only || one === only)) /* (a written one has a test of its own) */) {
 		kit.now = id;
 		dex = Dex.mod(rules.modOf(id));
 		[first] = rules.formatIds(id);

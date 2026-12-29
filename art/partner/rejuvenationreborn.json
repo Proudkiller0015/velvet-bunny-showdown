@@ -1,5 +1,5 @@
 {
-	"_about": "Pokemon of the partner server (Dawn / Chromatic, MTDL league) that this server did not have, as that server's own public client data gives them. Used with its owner's OK. Read by scripts/import-partner.js.",
+	"_about": "Pokemon of the partner server (Dawn / Chromatic, MTDL league) that this server did not have, as that server's own public client data gives them. Read by scripts/import-partner.js.",
 	"pokedex": {
 		"parasaevian": {"num": -4011, "name": "Paras-Aevian", "baseSpecies": "Paras", "baseForme": "Aevian", "forme": "Aevian", "types": ["Bug", "Poison"], "baseStats": {"hp": 35, "atk": 70, "def": 55, "spa": 45, "spd": 55, "spe": 25}, "abilities": {"0": "Resuscitation"}, "heightm": 0.4, "weightkg": 4.2, "color": "White", "evos": ["Parasect-Aevian"], "eggGroups": ["Field"], "otherFormes": ["Paras-Aevian", "Paras-Aevian-Zombie"], "formeOrder": ["Paras-Aevian", "Paras-Aevian-Zombie"], "tier": "PU"},
 		"parasaevianz": {"num": -4012, "name": "Paras-Aevian-Z", "baseSpecies": "Paras", "forme": "Aevian-Z", "types": ["Ghost", "Poison"], "baseStats": {"hp": 35, "atk": 100, "def": 25, "spa": 45, "spd": 25, "spe": 75}, "abilities": {"0": "Resuscitation"}, "requiredAbility": "Resuscitation", "battleOnly": "Paras-Aevian", "heightm": 0.4, "weightkg": 4.2, "color": "White", "evos": ["Paras-Aevian-Zombie"], "eggGroups": ["Field"], "tier": "OU"},

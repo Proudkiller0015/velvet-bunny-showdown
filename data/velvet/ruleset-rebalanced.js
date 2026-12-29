@@ -3,7 +3,7 @@
  * Rebalanced: what is changed in more than its numbers (those are in ruleset-rebalanced.json), and what it has that
  * Showdown does not (ruleset.js lays it into the mod gen9rebalanced).
  *
- * Credit: the Dawn / Chromatic server and the makers of SV Rebalanced, with its owner's OK. What everything does
+ * Credit: the Dawn / Chromatic server and the makers of SV Rebalanced. What everything does
  * is in the changelog its forum links; the code is ours. Where the changelog and the server's own numbers are not
  * the same, the numbers win (Snap Trap has 100 power, not 60). Read so:
  *   Frostbite        in place of freeze, wherever that comes from: 1/16 of max HP a turn, and special attacks do half.

@@ -209,11 +209,10 @@ function playRedirect(url) {
  * It is a static page like the client (`client/calc.html`, built by
  * scripts/build-calc-page.js), so it is already served at /calc.html by
  * whatever serves the rest of the folder. `/calc` is what anybody would type,
- * and what fits in a sentence in the lobby. `/credits` (who made the fan games)
- * is one more page of the same kind.
+ * and what fits in a sentence in the lobby.
  */
 function calcRedirect(url) {
-	const page = /^\/(calc|credits)\/?$/.exec(url);
+	const page = /^\/(calc)\/?$/.exec(url);
 	return page && `/${page[1]}.html`;
 }
 

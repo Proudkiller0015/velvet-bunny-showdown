@@ -5,7 +5,7 @@
  * Shimmer Shot and Vitellion, is Infinity's Neutral.
  *
  * Credit: Pokémon Blazing Emerald by Struedelmuffin; stats, learnsets and sprites from what the Dawn / Chromatic
- * server has public, with its owner's OK, and the sprites it lacks from tpp-progress
+ * server has public, and the sprites it lacks from tpp-progress
  * (github.com/thatswhatyouget/tpp-progress, MIT). The code is ours.
  *
  * Dawn's numbers hold. Where it has no text for an effect, the game's own does (its changelog and move lists,

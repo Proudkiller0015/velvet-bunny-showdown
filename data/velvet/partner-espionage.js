@@ -5,7 +5,7 @@
  * partner.js): in its format the 32 official ones play, with their stone, another item or none.
  *
  * Credit: stats, abilities and the pictures of the Gigantamax forms from what the Dawn / Chromatic server has
- * public, with its owner's OK. The code is ours.
+ * public. The code is ours.
  *
  *   Raging Boxer   Dawn names it on Machamp and does not say what it does. It is Elite Redux's ability: punching
  *                  moves hit twice, the second time with half the damage (its Showdown text; a later version of

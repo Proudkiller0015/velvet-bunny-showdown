@@ -355,7 +355,7 @@ const MOVES = {
 kit.now = 'what it is';
 {
 	const format = Dex.formats.get(FORMAT);
-	is([format.exists, format.name, format.section, format.mod, format.rated, !!format.ladder, !!format.searchShow, !!format.challengeShow], [true, '[Gen 9] MTDL Super Staff Bros', 'Partner', 'gen9mtdl', false, false, false, true], 'the format');
+	is([format.exists, format.name, format.section, format.mod, format.rated, !!format.ladder, !!format.searchShow, !!format.challengeShow], [true, '[Gen 9] MTDL Super Staff Bros', 'Partner', 'gen9mtdl', true, false, true, true], 'the format, with a ladder');
 	is(Dex.formats.all().filter(one => one.section === 'Partner').map(one => one.id), [FORMAT], 'the only one of its section');
 	is([dex.species.get('samanthaathome').bst, dex.species.get('samanthaathome').types, dex.species.get('gholdengo').baseStats.spe], [720, ['Dark', 'Fairy'], 111], 'stats');
 	is([dex.species.get('golbat').nfe, dex.species.get('swadloonpartner').nfe], [true, true], 'Eviolite works for both');
@@ -545,7 +545,8 @@ async function game(seed) {
 				if (parts[0] === 'win') winner = parts[1].toLowerCase();
 				if (parts[0] === 'move') used.add(parts[2]);
 				if (parts[0] === 'error') {
-					errors.push(`${who}: ${chose}: ${parts[1]}`);
+					errors.push(`${who}: ${chose}: ${parts.slice(1).join(' ')}`);
+					if (errors.length > 20) { void streams.omniscient.write('>forcetie\n'); continue; } // (default refused as well)
 					void streams[who].write('default');
 				} else if (parts[0] === 'request' && parts[1]) {
 					const request = JSON.parse(parts.slice(1).join('|'));

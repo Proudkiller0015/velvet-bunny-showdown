@@ -5,7 +5,7 @@
  * forms of the Armira region, and seven Megas, 46 in all; every ability of theirs but one is an official one.
  *
  * Credit: Pokémon Daybreak by Mizzy and its team; stats, learnsets and sprites from what the Dawn / Chromatic
- * server has public, with its owner's OK, and the sprites it lacks from the Pokémon Daybreak Wiki. The code is
+ * server has public, and the sprites it lacks from the Pokémon Daybreak Wiki. The code is
  * ours: Dawn's data and the wiki's pages say what each move does.
  *
  *   Bullet Swing, Freezing Water and Turbo Drive have no entry there: they are the wiki's. Freezing Water makes

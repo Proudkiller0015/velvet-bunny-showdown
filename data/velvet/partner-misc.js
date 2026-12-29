@@ -4,7 +4,7 @@
  * lays it into the section's dex). Four that the Dawn / Chromatic server made for formats of its own: Greendon,
  * Yellogre and Meta Knight-Brawl for its Rebalanced, Calyrex-Snail for its GPT.
  *
- * Credit: the Dawn / Chromatic server, with its owner's OK. Meta Knight is Nintendo's and HAL Laboratory's
+ * Credit: the Dawn / Chromatic server. Meta Knight is Nintendo's and HAL Laboratory's
  * (Masahiro Sakurai). There are no texts for any of this, only its numbers; the code and the readings are ours:
  *   As One (Wo-Chien)   Unnerve and the Ability of the Pokemon ridden, as with Glastrier and Spectrier:
  *                       Wo-Chien's Tablets of Ruin.

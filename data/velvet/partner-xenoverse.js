@@ -5,7 +5,7 @@
  * itself is in partner-types.js.
  *
  * Credit: Pokémon Xenoverse by Team WEEDle; data and sprites from what the Dawn / Chromatic server has
- * public, with its owner's OK, and the backs it lacks from the Pokémon Xenoverse Wiki. The code is ours,
+ * public, and the backs it lacks from the Pokémon Xenoverse Wiki. The code is ours,
  * written from the partner server's texts and, where they say nothing, from how the game does it.
  *
  * What the texts left open, and the reading used here (test/partner-xenoverse.test.js holds each):

@@ -4,8 +4,7 @@
  * GPT and Rebalanced Classic. Showdown's own ninth generation, in which hundreds of official Pokemon have other
  * stats, types, abilities and movepools, some moves and abilities work otherwise, and the tiers are their own.
  *
- * Credit: the Dawn / Chromatic server and those who made the rulesets, from what it has public, with its owner's
- * OK. The code is ours.
+ * Credit: the Dawn / Chromatic server and those who made the rulesets, from what it has public. The code is ours.
  *
  * A ruleset is a mod of its own (gen9rebalanced; scripts/setup-config.js writes it) over the ninth generation:
  *   - ruleset-<id>.json, written by scripts/import-ruleset.js: who is in it, its tiers, and what is different,
@@ -151,7 +150,7 @@ const RULESETS = {
 		name: 'MTDL Super Staff Bros', section: 'Partner', written: true, learn: 'all', tiers: ['MTDL'],
 		about: "Random teams of the MTDL server's staff, each with an ability and moves of their own",
 		formats: {
-			'': { cap: 'MTDL', team: 'randomStaff', rules: ['Team Preview', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Endless Battle Clause'], bans: [] },
+			'': { cap: 'MTDL', team: 'randomStaff', ladder: true, rules: ['Team Preview', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Endless Battle Clause'], bans: [] },
 		},
 	},
 };
@@ -401,16 +400,16 @@ exports.stonesOf = format => {
 	return out;
 };
 
-/** A section's formats, for config/custom-formats.js: at the end of Fangames, and Partner. Challenges and tournaments only, unranked. */
+/** A section's formats, for config/custom-formats.js: at the end of Fangames, and Partner. Challenges and tournaments only, unranked, unless it says `ladder`. */
 exports.formats = (section = 'Fangames') => Object.keys(RULESETS).filter(id => (RULESETS[id].section || 'Fangames') === section).flatMap(id => (
 	Object.keys(RULESETS[id].formats).map(format => {
-		const { rules, bans = [], unbans, doubles, custom, team, cap = 'OU' } = spec(id, format);
+		const { rules, bans = [], unbans, doubles, custom, team, ladder, cap = 'OU' } = spec(id, format);
 		const order = tiersOf(id);
 		const under = n => order[order.indexOf(cap) + n];
 		return {
 			name: nameOf(id, format),
 			mod: modOf(id),
-			desc: `${RULESETS[id].about}${order === TIERS ? ', and tiers of its own' : ''}. Unranked.`,
+			desc: `${RULESETS[id].about}${order === TIERS ? ', and tiers of its own' : ''}.${ladder ? '' : ' Unranked.'}`,
 			...(RULESETS[id].written ? code(id).FORMAT : {}),
 			...(team ? { team } : {}),
 			ruleset: rules,
@@ -418,11 +417,9 @@ exports.formats = (section = 'Fangames') => Object.keys(RULESETS).filter(id => (
 			...(unbans ? { unbanlist: unbans } : {}),
 			...(doubles ? { gameType: 'doubles' } : {}),
 			...(custom ? { debug: true, battle: { trunc: Math.trunc } } : {}),
-			ladder: false, // unranked for good, as the rest of the section
-			searchShow: false,
+			...(ladder ? { searchShow: true, rated: true } : { ladder: false, searchShow: false, rated: false }), // unranked for good, but for those with `ladder`
 			challengeShow: true,
 			tournamentShow: !custom,
-			rated: false,
 			fanGame: id, // read by the bot's team builder too (fangame.js answers for these as well)
 			tierWeights: { [cap]: 4, ...(under(1) ? { [under(1)]: 3 } : {}), ...(under(2) ? { [under(2)]: 2 } : {}) }, // how often it draws from which tier
 			...(custom || team ? {} : {

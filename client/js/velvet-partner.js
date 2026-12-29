@@ -779,18 +779,6 @@
 		return true;
 	}
 
-	/** Under the section's name in the list of formats: who made all this. */
-	function installCredits() {
-		var popup = window.FormatPopup && window.FormatPopup.prototype;
-		if (!popup || !popup.renderFormats) return false;
-		var render = popup.renderFormats;
-		popup.renderFormats = function () {
-			return render.apply(this, arguments).replace(/(<strong[^>]*>Fangames<\/strong><\/summary>)/,
-				'$1<li><a href="/credits" target="_blank" style="display:block;padding:2px 6px 4px;font-size:8pt">Who made these: credits</a></li>');
-		};
-		return true;
-	}
-
 	/** The longest of their names ("Venusaur-Swap-Style") reach the types beside them: those are set smaller, to end before. */
 	function installNames() {
 		var rows = window.BattleSearch && window.BattleSearch.prototype;
@@ -818,7 +806,6 @@
 
 	whenReady(installSearch);
 	whenReady(installNames);
-	whenReady(installCredits);
 	whenReady(installPick);
 	whenReady(installStay);
 	whenReady(installBuilder);

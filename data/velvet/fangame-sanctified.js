@@ -4,8 +4,7 @@
  * fangame-sanctified.json: the moves and items only its official Pokemon use, and what it changes in official
  * moves and items.
  *
- * Credit: the Spiral server's Sanctified project, by what the Dawn / Chromatic server has public of it, with its
- * owner's OK. Those are descriptions; the code is ours.
+ * Credit: the Spiral server's Sanctified project, by what the Dawn / Chromatic server has public of it. Those are descriptions; the code is ours.
  *
  *   Windchill           freezes: the status is frz, as in the section.
  *   Lock-on Shock       "switching foes": those that came in this turn.

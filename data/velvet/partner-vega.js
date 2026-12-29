@@ -6,7 +6,7 @@
  *
  * Credit: Pokémon Altair, Sirius and Vega (the Pokémon Vega Team, anonymous), in English by Dr. Akimbo and
  * the others of the translation; data and sprites from the Dawn / Chromatic server, from what it has
- * public, with its owner's OK. The code is ours.
+ * public. The code is ours.
  *
  * Dawn's numbers and texts stand. What they leave open is as the game has it, by its wiki
  * (pokemon-vega.fandom.com):

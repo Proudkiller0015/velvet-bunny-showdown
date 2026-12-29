@@ -3,7 +3,7 @@
  * The fan games' battle music (data/velvet/partner.js MUSIC, client/js/velvet-data.js): every format of the
  * Fangames section finds music, the choice is one for the battle whoever hears it, the player's own pick
  * goes first, what is taken out of the index is played and listed no more, and nothing is fetched for
- * anyone else. The client's own code is run here. Then the credits page's entries.
+ * anyone else. The client's own code is run here. Then the entries of docs/credits.json.
  *
  *   node test/partner-music.test.js
  *
@@ -145,7 +145,7 @@ function page({ index, pick, replay }) {
 		if (partner.GAMES[id]) ok(own.some(from => url.startsWith(`${AT}${from}/`) || url === `audio/${from.replace(/^\w+:/, '')}.mp3`), `${format} plays its game's`);
 		else if (partner.MUSIC[format]) ok(url !== 'showdown', `${format} has music`); // (all games together)
 		else same(url, 'showdown', `${format}: Showdown's`);
-		ok(JSON.parse(read('client/credits.json')).games.some(e => e.id === id || (!partner.GAMES[id] && e.id === 'rulesets')), `${format} is credited`);
+		ok(JSON.parse(read('docs/credits.json')).games.some(e => e.id === id || (!partner.GAMES[id] && e.id === 'rulesets')), `${format} is credited`);
 	}
 
 	// ---- Nobody else: another format asks for nothing and plays Showdown's.
@@ -168,10 +168,10 @@ function page({ index, pick, replay }) {
 	ok((await page({ index: null }).hear('battle-gen9blazingemerald-12')).url.startsWith('audio/'), 'no index: its official themes');
 
 	// ---- The credits: an entry for every game, and every track under one.
-	const credits = JSON.parse(read('client/credits.json')).games;
+	const credits = JSON.parse(read('docs/credits.json')).games;
 	for (const [id, { name }] of Object.entries({ ...partner.GAMES, fields: { name: 'Fields' } })) ok(credits.some(e => e.id === id && e.by), `${name} is credited`);
 	for (const g of index.games) ok(credits.some(e => (e.music || []).includes(g.id)), `${g.name}'s music is listed`);
-	for (const text of [read('client/credits.html'), read('client/credits.json'), read('README.md').slice(read('README.md').indexOf('## Credits'))]) {
+	for (const text of [read('docs/credits.json'), read('README.md').slice(read('README.md').indexOf('## Credits'))]) {
 		ok(!/[\w.+-]+@[\w-]+\.\w/.test(text), 'no e-mail address');
 		ok(!/\bPartner\b/.test(text), 'the section is Fangames');
 	}

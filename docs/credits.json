@@ -1,12 +1,12 @@
 {
-	"note": "One entry per fan game or ruleset, for the page at /credits (client/credits.html). by, pictures and code: [text](https://...) is a link. music: the games of the music's index (Config.velvetMusic + index.json) whose tracks are listed under it; the tracks and their makers come from there. plays: what else is heard in its battles.",
+	"note": "One entry per fan game or ruleset. by, pictures and code: [text](https://...) is a link. music: the games of the music's index (Config.velvetMusic + index.json) whose tracks are listed under it; the tracks and their makers come from there. plays: what else is heard in its battles.",
 	"games": [
 		{
 			"id": "rejuvenationreborn",
 			"name": "Rejuvenation / Reborn",
 			"by": "Pokémon Rejuvenation by Jan and the Rejuvenation team; Pokémon Reborn by Amethyst and the Reborn team",
 			"site": [["Pokémon Rejuvenation", "https://www.rebornevo.com/rejuvdown/"], ["Pokémon Reborn", "https://www.rebornevo.com/pr/download/"]],
-			"pictures": "Aevian forms, Giga formes and Crests are Rejuvenation's, Florges-Reborn is Reborn's; data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
+			"pictures": "Aevian forms, Giga formes and Crests are Rejuvenation's, Florges-Reborn is Reborn's; data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public.",
 			"code": "Ours, written from what the Pokémon, moves and Crests are said to do. [Gen 9] Rejuvenation / Reborn OU goes by the rules and tiers of the [Dawn / Chromatic server](https://play.dawn-ps.com)'s National Dex Fields.",
 			"music": ["rejuvenation", "reborn"]
 		},
@@ -15,7 +15,7 @@
 			"name": "Infinity",
 			"by": "Pokémon Infinity by Atomic Reactor and the Pokémon Infinity team",
 			"site": [["Pokémon Infinity Wiki", "https://p-infinity.fandom.com/wiki/Pokemon_Infinity_Wiki"]],
-			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public.",
 			"code": "The mechanics, and the changes and movepools of [Gen 6] Infinity OU, are ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
 			"music": ["infinity"]
 		},
@@ -33,7 +33,7 @@
 			"name": "Uranium",
 			"by": "Pokémon Uranium by ~JV~, Involuntary-Twitch and the Uranium team",
 			"site": [["Pokémon Uranium", "https://pokemonuranium.co"]],
-			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks and the real back sprites from the [Pokémon Uranium Wiki](https://pokemon-uranium.fandom.com) (CC BY-SA).",
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public; the sprites it lacks and the real back sprites from the [Pokémon Uranium Wiki](https://pokemon-uranium.fandom.com) (CC BY-SA).",
 			"code": "Abilities, moves and weathers, and the changes, movepools and tiers of [Gen 6] Uranium OU, are ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
 			"music": ["uranium"]
 		},
@@ -42,7 +42,7 @@
 			"name": "Insurgence",
 			"by": "Pokémon Insurgence by thesuzerain and the Insurgence team",
 			"site": [["Pokémon Insurgence", "https://p-insurgence.com"]],
-			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the pictures it lacks from the [Insurgence wiki](https://wiki.p-insurgence.com).",
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public; the pictures it lacks from the [Insurgence wiki](https://wiki.p-insurgence.com).",
 			"code": "Ours, with parts of the mechanics, and the changes, movepools and tiers of [Gen 6] Insurgence OU, ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
 			"music": ["insurgence"]
 		},
@@ -51,7 +51,7 @@
 			"name": "Project Untamed",
 			"by": "Project Untamed by the Project Untamed team",
 			"site": [["Project Untamed", "https://github.com/untamed-team/project-untamed"]],
-			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public.",
 			"code": "Ours, written from the game's descriptions and behaviour; [Gen 8] Untamed OU goes by the team's [public files](https://github.com/untamed-team/project-untamed).",
 			"music": ["untamed"]
 		},
@@ -60,7 +60,7 @@
 			"name": "Vega",
 			"by": "Pokémon Altair, Sirius and Vega by the Pokémon Vega Team; in English by Dr. Akimbo and others",
 			"site": [["Pokémon Vega Wiki", "https://pokemon-vega.fandom.com/wiki/Pok%C3%A9mon_Vega_Wiki"]],
-			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; 17 pictures from the Pokémon Vega Wiki, which also says what some moves do.",
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public; 17 pictures from the Pokémon Vega Wiki, which also says what some moves do.",
 			"code": "Ours; [Gen 3] Vega OU goes by that wiki and by public lists of the game's data (Pokémon, moves and movepools), read as data.",
 			"music": ["vega"]
 		},
@@ -78,7 +78,7 @@
 			"name": "Radical Red",
 			"by": "Pokémon Radical Red by soupercell, koala4 and their team",
 			"site": [["Pokémon Radical Red", "https://www.pokecommunity.com/threads/437688/"]],
-			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks from the [Radical Red Pokédex](https://github.com/JwowSquared/Radical-Red-Pokedex).",
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public; the sprites it lacks from the [Radical Red Pokédex](https://github.com/JwowSquared/Radical-Red-Pokedex).",
 			"code": "Ours; [Gen 9] Radical Red OU goes by the numbers and texts of the game's [public Pokédex](https://github.com/JwowSquared/Radical-Red-Pokedex).",
 			"music": [],
 			"plays": "official HeartGold, SoulSilver, Black 2 and White 2 themes, from Pokémon Showdown"
@@ -88,7 +88,7 @@
 			"name": "Blazing Emerald",
 			"by": "Pokémon Blazing Emerald by Struedelmuffin",
 			"site": [["Pokémon Blazing Emerald", "https://www.pokecommunity.com/threads/pok%C3%A9mon-blazing-emerald-version.412655/"]],
-			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks from [tpp-progress](https://github.com/thatswhatyouget/tpp-progress) (MIT License).",
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public; the sprites it lacks from [tpp-progress](https://github.com/thatswhatyouget/tpp-progress) (MIT License).",
 			"code": "Ours. What [Gen 6] Blazing Emerald OU changes is from the game's public spreadsheet by TheWiserLemon and its Fandom wiki.",
 			"music": ["blazingemerald"],
 			"plays": "official Ruby, Sapphire, Omega Ruby and Alpha Sapphire themes"
@@ -98,7 +98,7 @@
 			"name": "Daybreak",
 			"by": "Pokémon Daybreak by Mizzy and its team",
 			"site": [["Pokémon Daybreak", "https://github.com/MizzyPD/Pokemon-Daybreak"]],
-			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks from the [Pokémon Daybreak Wiki](https://pokemon-daybreak.fandom.com) (CC BY-SA), which also says what its moves do.",
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public; the sprites it lacks from the [Pokémon Daybreak Wiki](https://pokemon-daybreak.fandom.com) (CC BY-SA), which also says what its moves do.",
 			"code": "Ours; [Gen 7] Daybreak OU goes by the game's [public data tables](https://github.com/MizzyPD/Pokemon-Daybreak).",
 			"music": ["daybreak"]
 		},
@@ -107,7 +107,7 @@
 			"name": "Espionage",
 			"by": "The makers of the Espionage Megas on the Dawn / Chromatic server",
 			"site": [["Dawn / Chromatic server", "https://play.dawn-ps.com"]],
-			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public.",
 			"code": "Ours; who is in [Gen 9] Espionage OU, and its tiers, are from the [Dawn / Chromatic server](https://play.dawn-ps.com)'s public tables.",
 			"music": [],
 			"plays": "official X, Y, Sun and Moon themes, from Pokémon Showdown"
@@ -117,7 +117,7 @@
 			"name": "Sanctified",
 			"by": "The Pokémon of the Spiral Sanctum, by the Spiral server's Sanctified project",
 			"site": [],
-			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public.",
 			"code": "Ours, written from the project's descriptions; [Gen 9] Sanctified OU goes by the [Dawn / Chromatic server](https://play.dawn-ps.com)'s public tables.",
 			"music": [],
 			"plays": "official themes"
@@ -147,7 +147,7 @@
 			"name": "Rebalanced, Rebalanced Classic, GPT",
 			"by": "Rulesets with changed official Pokémon by the Dawn / Chromatic server's community",
 			"site": [["Dawn / Chromatic server", "https://play.dawn-ps.com"]],
-			"pictures": "Stats, tiers and movepools from what the server has public, with its owner's OK; Rebalanced's from its public list of changes too. [Gen 9] Worlds Collide OU, all games together, has its tiers and rules.",
+			"pictures": "Stats, tiers and movepools from what the server has public; Rebalanced's from its public list of changes too. [Gen 9] Worlds Collide OU, all games together, has its tiers and rules.",
 			"code": "Ours; New Moon in GPT is Pokémon Insurgence's.",
 			"music": [],
 			"plays": "Pokémon Showdown's music"

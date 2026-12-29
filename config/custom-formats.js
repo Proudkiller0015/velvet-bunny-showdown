@@ -1980,7 +1980,7 @@ exports.Formats = [
 
 	/*
 	 * Formats made with or for another server (the owner, 29 Dec 2026). The first is the staff of MTDL as Pokemon
-	 * (data/velvet/ruleset-mtdl.js). A mod each and unranked, as in Fangames.
+	 * (data/velvet/ruleset-mtdl.js). A mod each, as in Fangames, but with a ladder (the owner, 29 Dec).
 	 */
 	{
 		section: "Partner",

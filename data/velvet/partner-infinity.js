@@ -6,8 +6,7 @@
  *
  * Credit: Pokémon Infinity (Atomic Reactor and the Pokémon Infinity team). The mechanics are ported from the
  * gen9infinity mod of Pokéathlon (github.com/pokeathlon/pokemon-showdown, data/mods/gen9infinity), under
- * the MIT License below; data and sprites from the Dawn / Chromatic server, from what it has public, with
- * its owner's OK.
+ * the MIT License below; data and sprites from the Dawn / Chromatic server, from what it has public.
  *
  * Dawn's numbers are used where the two differ. What it leaves out or has wrong is the mod's (DIFFERS;
  * test/partner.test.js compares the rest):
