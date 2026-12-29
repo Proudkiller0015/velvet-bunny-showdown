@@ -25,6 +25,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const types = require('./partner-types.js');
 
 /**
  * The fan games, in the order the formats and the teambuilder's headings come in. A Pokemon says which
@@ -72,7 +73,9 @@ const change = (table, id, key, wrap) => {
  * tables hold the parent's entries by reference, so an entry is replaced, never edited.
  */
 exports.apply = (dex) => {
-	const { Pokedex, FormatsData, Learnsets, Abilities, Moves, Items } = dex.dataCache;
+	const { Pokedex, FormatsData, Learnsets, Abilities, Moves, Items, TypeChart } = dex.dataCache;
+	// "Custom" keeps them out of what picks a type at random (Conversion 2).
+	types.lay(TypeChart, { isNonstandard: 'Custom' });
 	const fresh = (table, id, what) => {
 		if (Object.prototype.hasOwnProperty.call(table, id)) throw new Error(`partner: there is already ${what} ${id}`);
 	};
@@ -159,6 +162,7 @@ late('BATTLE', () => all('BATTLE'));
 
 exports.MOD = { id: 'gen9partner', gen: 9, inherit: 'gen9' };
 exports.GAMES = GAMES;
+exports.TYPES = types.TYPES;
 exports.formatId = game => toID(`gen9partner${game ? GAMES[game].name : EVERYTHING}`);
 /**
  * The section's formats, for config/custom-formats.js. National Dex's own rules without its ban list.

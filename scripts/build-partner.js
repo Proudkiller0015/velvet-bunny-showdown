@@ -36,7 +36,7 @@ for (const id of [...partner.SPECIES, ...partner.FORMES]) {
 	const s = dex.species.get(id);
 	species[id] = {
 		...pick(s, ['num', 'name', 'baseSpecies', 'forme', 'types', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'color', 'eggGroups',
-			'prevo', 'evoType', 'evoCondition', 'evoItem', 'evoLevel', 'requiredItem', 'battleOnly', 'changesFrom']),
+			'prevo', 'evoType', 'evoCondition', 'evoItem', 'evoMove', 'evoLevel', 'requiredItem', 'battleOnly', 'changesFrom']),
 		game: s.game, tier: s.tier, gen: 9,
 	};
 	if (s.evos.length) species[id].evos = s.evos;
@@ -67,6 +67,9 @@ for (const game of Object.keys(partner.GAMES)) {
 		ability: partner.ABILITY_IDS.filter(id => had.has(id)),
 		item: partner.ITEM_IDS.filter(id => dex.items.get(id).game === game),
 	};
+	const types = new Set([...members.flatMap(id => species[id].types), ...games[game].move.map(id => moves[id].type)]);
+	const own = Object.keys(partner.TYPES).filter(name => types.has(name)).map(Dex.toID);
+	if (own.length) games[game].type = own;
 }
 
 // Typing finds them: a row for every name, and one for every later word of it ("aevian", "veil").
@@ -137,7 +140,8 @@ const write = (name, data) => {
 	fs.writeFileSync(path.join(OUT, `${name}.json`), text);
 	written[name] = text;
 };
-write('foreign', foreign);
+for (const name of Object.keys(partner.TYPES)) if (!fs.existsSync(path.join(ROOT, 'client', 'sprites', 'partner', 'types', `${name}.png`))) throw new Error(`no icon for the type ${name}`);
+write('foreign', { ...foreign, types: partner.TYPES });
 for (const [game, { move, ability, item }] of Object.entries(games)) {
 	const members = Object.keys(species).filter(id => species[id].game === game);
 	const mine = new Set([...members.map(id => `pokemon:${id}`), ...move.map(id => `move:${id}`), ...ability.map(id => `ability:${id}`), ...item.map(id => `item:${id}`)]);

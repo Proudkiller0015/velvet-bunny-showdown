@@ -1,0 +1,41 @@
+'use strict';
+/**
+ * The types the fan games have beside the official ones, for the Partner section alone.
+ *
+ * `takes` is how a Pokemon of the type takes each attack, as the partner server's public type chart has
+ * it. What an official type takes from an attack of the new one is not in that chart: `given` is that,
+ * from the game itself. The numbers are Showdown's: 0 neutral, 1 super effective, 2 resisted, 3 immune.
+ * A type or attack left out is neutral.
+ *
+ * To add one: a row here, and its icon (32x14) as client/sprites/partner/types/<Name>.png. The mod
+ * (partner.js), the AI (src/velvet-pkmn.js) and the client (scripts/build-partner.js) read it from here.
+ */
+exports.TYPES = {
+	// Pokemon Uranium: weak to everything and strong against everything, but for itself and Steel.
+	Nuclear: {
+		takes: {
+			fallout: 3, Bug: 1, Dark: 1, Dragon: 1, Electric: 1, Fairy: 1, Fighting: 1, Fire: 1, Flying: 1, Ghost: 1, Grass: 1,
+			Ground: 1, Ice: 1, Normal: 1, Poison: 1, Psychic: 1, Rock: 1, Steel: 1, Water: 1, Nuclear: 2,
+		},
+		given: {
+			Bug: 1, Dark: 1, Dragon: 1, Electric: 1, Fairy: 1, Fighting: 1, Fire: 1, Flying: 1, Ghost: 1, Grass: 1,
+			Ground: 1, Ice: 1, Normal: 1, Poison: 1, Psychic: 1, Rock: 1, Steel: 2, Water: 1,
+		},
+	},
+};
+
+/**
+ * Lay them over a type chart ({ fire: { damageTaken } }), with `more` in their rows. The official rows
+ * are replaced, not edited: a mod's table holds its parent's.
+ */
+exports.lay = (chart, more = {}) => {
+	for (const [name, { takes, given }] of Object.entries(exports.TYPES)) {
+		const id = name.toLowerCase();
+		if (chart[id]) throw new Error(`partner: there is already the type ${name}`);
+		for (const [type, how] of Object.entries(given)) {
+			const row = chart[type.toLowerCase()];
+			chart[type.toLowerCase()] = { ...row, damageTaken: { ...row.damageTaken, [name]: how } };
+		}
+		chart[id] = { ...more, damageTaken: { ...takes } };
+	}
+};

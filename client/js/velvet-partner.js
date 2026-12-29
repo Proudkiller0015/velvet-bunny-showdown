@@ -29,6 +29,7 @@
 	// What the formats are to the client: National Dex with nothing taken out.
 	var AS = 'gen9nationaldexag';
 	var DATA = '/partner/';
+	var TYPE_ICONS = '/sprites/partner/types/';
 	/** The format of the replay this page is, if it is one ("/replay/gen9partnereverything-12"). */
 	var REPLAY = (/^\/replay\/([a-z0-9]+)-/.exec(window.location.pathname) || [])[1];
 
@@ -40,7 +41,7 @@
 	// Never listed, even here: the formes that are turned into, not picked. (A Mega is picked, as in
 	// National Dex: that puts its stone on.)
 	var picked = [], formes = [];
-	var OURS = { pokemon: {}, move: {}, ability: {}, item: {} };
+	var OURS = { pokemon: {}, move: {}, ability: {}, item: {}, type: {} };
 	var foreign = null;
 	var hidden = {};
 
@@ -67,7 +68,7 @@
 	function take(file, data) {
 		if (loaded[file] === true) return;
 		loaded[file] = true;
-		if (file === 'foreign') { foreign = data; hidden = {}; return; }
+		if (file === 'foreign') { foreign = data; hidden = {}; takeTypes(data.types); return; }
 		if (/-learnsets$/.test(file)) takeLearnsets(data);
 		else takeGame(file, data);
 	}
@@ -124,6 +125,39 @@
 		whenReady(function () { return addAnims(data.anims); });
 		whenReady(function () { return addSearch(data.search, data.aliases); });
 	}
+	/**
+	 * The fan games' own types (Nuclear). Whoever asks for one by name gets it, but a list of all types
+	 * does not have it: every other format has the same chart, and nothing Terastallizes into one.
+	 */
+	function takeTypes(types) {
+		whenReady(function () {
+			var chart = window.BattleTypeChart;
+			if (!chart || !window.Dex || !Dex.getTypeIcon) return false;
+			var search = [];
+			for (var name in types) {
+				var id = name.toLowerCase();
+				for (var type in types[name].given) if (chart[type.toLowerCase()]) chart[type.toLowerCase()].damageTaken[name] = types[name].given[type];
+				Object.defineProperty(chart, id, { value: { damageTaken: types[name].takes }, enumerable: false, configurable: true });
+				OURS.type[id] = 1;
+				search.push([id, 'type', '0000000000'.slice(0, id.length)]);
+			}
+			whenReady(function () { return addSearch(search, []); });
+			// Their icons are ours: the other types' come from the official client's folder.
+			var icon = function (src) {
+				var name = (/sprites\/types\/([^\/.]+)\.png/.exec(src) || [])[1];
+				return name && has(types, name) ? TYPE_ICONS + name + '.png' : '';
+			};
+			var getTypeIcon = Dex.getTypeIcon;
+			Dex.getTypeIcon = function () {
+				return getTypeIcon.apply(this, arguments).replace(/src="([^"]+)"/, function (all, src) { return icon(src) ? 'src="' + icon(src) + '"' : all; });
+			};
+			// Some places write the address themselves (the types a battle adds, a move's button).
+			document.addEventListener('error', function (e) {
+				var to = e.target && e.target.tagName === 'IMG' && e.target.src.indexOf(TYPE_ICONS) < 0 && icon(e.target.src);
+				if (to) e.target.src = to;
+			}, true);
+		});
+	}
 	// "a b|c" is moves a and b, and c as an egg move. The builder's letters: '9' is what National Dex
 	// asks for, 'a' the region-born mark, 'e' an egg move.
 	function takeLearnsets(data) {
@@ -160,7 +194,8 @@
 			};
 		};
 		for (var id in data.species) {
-			var cry = 'audio/cries/' + data.species[id].baseSpecies.toLowerCase().replace(/[^a-z0-9]/g, '') + '.mp3';
+			// A fan game's own Pokemon has no cry to play.
+			var cry = data.species[id].num < 0 ? '' : 'audio/cries/' + data.species[id].baseSpecies.toLowerCase().replace(/[^a-z0-9]/g, '') + '.mp3';
 			ART[id] = one(id, cry);
 			if (data.art[id + '-f']) ART[id].female = one(id + '-f', cry);
 		}
@@ -231,15 +266,16 @@
 	/** What a Partner format leaves out: what only RP has, and in a game's own format all that is not the game's. */
 	function hiddenIn(game) {
 		if (hidden[game]) return hidden[game];
-		var none = { pokemon: [], move: [], ability: [], item: [] };
+		var none = { pokemon: [], move: [], ability: [], item: [], type: [] };
 		var from = foreign || none;
-		var out = { pokemon: toSet(from.pokemon.concat(formes)), move: toSet(from.move), ability: toSet(from.ability), item: toSet(from.item) };
+		var out = { pokemon: toSet(from.pokemon.concat(formes)), move: toSet(from.move), ability: toSet(from.ability), item: toSet(from.item), type: {} };
 		if (game) {
 			out.only = toSet(picked.filter(function (id) { return P.species[id].game === game; }));
 			['move', 'ability', 'item'].forEach(function (type) {
 				var own = toSet(P.games[game][type]);
 				for (var id in OURS[type]) if (!own[id]) out[type][id] = 1;
 			});
+			for (var type in OURS.type) if (!P.games[game].type || P.games[game].type.indexOf(type) < 0) out.type[type] = 1;
 		}
 		return hidden[game] = out;
 	}

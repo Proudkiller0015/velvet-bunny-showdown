@@ -2,21 +2,30 @@
 /**
  * The partner server's Pokemon, from its own data to ours.
  *
+ * A new game: its row in GAMES (data/velvet/partner.js), art/partner/<game>.json, its code
+ * (data/velvet/partner-<game>.js), a type it brings (partner-types.js), its name in HERE of
+ * scripts/partner-pictures.py and an animation for each move (LIKE in scripts/build-partner.js). Then run
+ * this, setup, partner-pictures.py, and this line again:
+ *
  *   node scripts/import-partner.js && npm run setup && node scripts/build-partner.js
  *
  * Reads art/partner/<game>.json, one for each of GAMES in data/velvet/partner.js: the Pokemon of the
- * partner server (Dawn / Chromatic, the MTDL league) this one did not have, copied out of that server's
- * client data as plain data. Writes data/velvet/partner-<game>.json, and partner-games.json, the list of
+ * partner server (Dawn / Chromatic) this one did not have, copied out of what that server has public, with
+ * its owner's OK, as plain data. Writes data/velvet/partner-<game>.json, and partner-games.json, the list of
  * who is where. Moves, abilities and items are code and are written by hand in partner-<game>.js; only
  * the species and the learnsets come from here.
  *
  * What changes on the way in:
- *   - Numbers. Theirs run from -4011; a forme here has its base Pokemon's number, as Showdown's own
- *     regional formes do (so Species Clause counts Gyarados and Gyarados-Aevian as one Pokemon).
+ *   - Numbers. A forme of an official Pokemon has that one's number, as Showdown's own regional formes
+ *     do (so Species Clause counts Gyarados and Gyarados-Aevian as one Pokemon). A fan game's own Pokemon
+ *     keeps the partner server's, which is negative, and its formes have the same; where two had one
+ *     number (Actan and Urayne), one gets a free one (NUMS).
  *   - A Mega's base species is the Pokemon (Golisopod), its forme "Aevian-Mega" and what it changes
  *     from `battleOnly`, the way Showdown writes Tatsugiri-Curly-Mega. The same for Unfezant-Aevian-F,
  *     written like Basculegion-F.
  *   - Evolutions that named a Pokemon wrongly ("Paras-Aevian-Zombie", Lampent-Aevian into Chandelure).
+ *   - Learnsets of a fan game's own Pokemon say "6M", "6E" and so on for how a move is learned: here it is
+ *     the ninth generation's, or the validator would look for their fathers and events in the sixth's.
  *   - Unfezant-Aevian-F gets Unfezant-Aevian's learnset, which it read through its base there.
  *   - Tiers: none of theirs. Each gets the fan game it comes from instead (`game`, GAMES in partner.js).
  *     The first 67 are Pokemon Rejuvenation's: its wiki lists every Aevian form, the two dominant fusions of
@@ -36,8 +45,14 @@ const { GAMES } = require(path.join(ROOT, 'data', 'velvet', 'partner.js'));
 const EVOS = {
 	parasaevian: ['Parasect-Aevian'], parasaevianz: [], lampentaevian: ['Chandelure-Aevian'],
 };
+// What an entry says instead, where it names a Pokemon wrongly or one that is not here ({ id: { prevo: null } }).
+const FIX = {};
+// The number of a Pokemon whose own is another's.
+const NUMS = {};
+// Moves spelled wrongly in a learnset.
+const MOVES = {};
 const KEEP = ['types', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'color', 'eggGroups', 'canHatch',
-	'evoType', 'evoCondition', 'evoItem', 'evoLevel', 'requiredItem', 'requiredItems', 'requiredAbility'];
+	'evoType', 'evoCondition', 'evoItem', 'evoMove', 'evoLevel', 'requiredItem', 'requiredItems', 'requiredAbility'];
 // What a Mega Evolves from where its name does not say.
 const MEGA_OF = { urshifursmegar: 'Urshifu-Rapid-Strike' };
 
@@ -49,6 +64,7 @@ function read(source, game) {
 	const species = {};
 	for (const [id, from] of Object.entries(source.pokedex)) {
 		if (toID(from.name) !== id) throw new Error(`${id} is called ${from.name}`);
+		Object.assign(from, FIX[id]);
 		// The official Pokemon it is a forme of: the longest official name its own starts with ("Kommo-o-Aevian").
 		const parts = from.name.split(/-Mega\b/)[0].split('-');
 		let base = null;
@@ -56,15 +72,24 @@ function read(source, game) {
 			const official = Dex.species.get(parts.slice(0, n).join('-'));
 			if (official.exists && official.name === parts.slice(0, n).join('-')) base = official;
 		}
-		if (!base) throw new Error(`${from.name}: no official Pokemon to be a forme of`);
-		const entry = { num: base.num, name: from.name, baseSpecies: base.name, forme: from.name.slice(base.name.length + 1) };
+		// Or one of the fan game's own, which the source names; or it is one ("S51-A" is no forme of S51).
+		for (let of = from; !base && of.baseSpecies && of.baseSpecies !== of.name; of = source.pokedex[toID(of.baseSpecies)]) {
+			const own = source.pokedex[toID(of.baseSpecies)];
+			if (!own || !from.name.startsWith(`${own.name}-`)) throw new Error(`${from.name}: a forme of ${of.baseSpecies}?`);
+			if (!own.baseSpecies || own.baseSpecies === own.name) base = own;
+		}
+		const ours = !base || !Dex.species.get(base.name).exists;
+		const num = ours ? NUMS[toID(base ? base.name : from.name)] || (base || from).num : base.num;
+		const entry = { num, name: from.name };
+		if (base) Object.assign(entry, { baseSpecies: base.name, forme: from.name.slice(base.name.length + 1) });
+		if (ours && from.genderRatio) entry.genderRatio = from.genderRatio;
 		for (const key of KEEP) if (from[key] !== undefined) entry[key] = from[key];
 		if (entry.requiredItems) entry.requiredItem = entry.requiredItems[0];
 		entry.gen = 9;
 		// Names as Showdown has them ("Well-baked Body"), and without a space at the end.
 		entry.abilities = Object.fromEntries(Object.entries(from.abilities).map(([slot, name]) => [slot, Dex.abilities.get(name).exists ? Dex.abilities.get(name).name : name.trim()]));
 		entry.game = game;
-		if (/\bMega\b/.test(entry.forme)) entry.battleOnly = MEGA_OF[id] || from.name.slice(0, from.name.indexOf('-Mega'));
+		if (/\bMega\b/.test(entry.forme || '')) entry.battleOnly = MEGA_OF[id] || from.name.slice(0, from.name.indexOf('-Mega'));
 		if (from.battleOnly) entry.battleOnly = from.battleOnly;
 		if (!entry.battleOnly) {
 			if (from.prevo) entry.prevo = from.prevo;
@@ -72,25 +97,35 @@ function read(source, game) {
 			if (evos && evos.length) entry.evos = evos;
 			if (entry.evoItem && !entry.evoType) entry.evoType = 'useItem';
 		} else {
-			for (const key of ['evoType', 'evoCondition', 'evoItem', 'evoLevel']) delete entry[key];
+			for (const key of ['evoType', 'evoCondition', 'evoItem', 'evoMove', 'evoLevel']) delete entry[key];
 		}
 		species[id] = entry;
 	}
 
-	const learnsets = { ...source.learnsets };
+	const learnsets = Object.fromEntries(Object.entries(source.learnsets).map(([id, learnset]) => [id, species[id].num > 0 ? learnset : ninth(learnset)]));
 	if (species.unfezantaevianf) learnsets.unfezantaevianf = learnsets.unfezantaevian;
 	for (const [id, s] of Object.entries(species)) if (!s.battleOnly && !learnsets[id]) {
-		// One that is an official Pokemon in another form learns what that one does.
-		if (!source.pokedex[id].changesFrom) throw new Error(`${s.name} has no learnset`);
-		s.changesFrom = source.pokedex[id].changesFrom;
+		// One that is a Pokemon in another form learns what that one does.
+		s.changesFrom = source.pokedex[id].changesFrom || (learnsets[toID(s.baseSpecies)] && s.baseSpecies);
+		if (!s.changesFrom) throw new Error(`${s.name} has no learnset`);
 	}
 	return { species, learnsets };
+}
+/** "6L12" as "9L12"; an event's move as a machine's, for the event itself is not in the data. */
+function ninth(learnset) {
+	return Object.fromEntries(Object.entries(learnset).map(([move, from]) => [MOVES[move] || move, [...new Set(from.map(how => (how[1] === 'S' ? '9M' : '9' + how.slice(1))))]]));
 }
 
 // Everything an evolution names has to exist: here, or among the official Pokemon.
 const known = name => everyone[toID(name)] || Dex.species.get(name).exists;
 for (const s of Object.values(everyone)) {
 	for (const name of [s.prevo, s.battleOnly, ...(s.evos || [])]) if (name && !known(name)) throw new Error(`${s.name} names ${name}, which does not exist`);
+}
+// Species Clause goes by the number.
+const numbers = {};
+for (const s of Object.values(everyone)) {
+	const base = s.baseSpecies || s.name;
+	if ((numbers[s.num] ||= base) !== base) throw new Error(`${base} and ${numbers[s.num]} are both number ${s.num}`);
 }
 
 /** { "9M": "tackle growl" }: the moves by the way they are learned, a fifth of the size. unpack() in partner.js reads it. */

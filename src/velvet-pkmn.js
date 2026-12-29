@@ -54,6 +54,12 @@ function patchPkmnData() {
 		changedMoves = (require('pokemon-showdown/dist/data/velvet/unnerfs.js').CHANGED || {}).moves || [];
 	} catch (e) { /* the package was not set up with our data */ }
 
+	/*
+	 * The fan games' types at once, not with the rest of the Partner section: the calculator works out
+	 * how a type fares against every other one the first time it is asked about. Nothing official changes.
+	 */
+	require('pokemon-showdown/dist/data/velvet/partner-types.js').lay(require('@pkmn/dex').Dex.data.Types);
+
 	copyIn(Showdown.moves.all(), Showdown.abilities.all(), Showdown.species.all(), changedMoves);
 }
 

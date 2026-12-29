@@ -77,13 +77,18 @@ const power = (b, id) => {
 		for (const a of Object.values(s.abilities)) ok(dex.abilities.get(a).exists && !dex.abilities.get(a).isNonstandard, `${id}: ${a} exists`);
 		const learnset = source.learnsets[id] || (id === 'unfezantaevianf' ? source.learnsets.unfezantaevian : null);
 		if (s.battleOnly || !learnset) {
-			if (!s.battleOnly) { ok(Dex.species.get(s.changesFrom).exists && dex.species.getMovePool(id, true).size, `${id} learns what ${s.changesFrom} does`); continue; }
+			if (!s.battleOnly) { ok(dex.species.get(s.changesFrom).exists && dex.species.getMovePool(id, true).size, `${id} learns what ${s.changesFrom} does`); continue; }
 			ok(!learnset && partner.FORMES.includes(id), `${id}: battle-only, no learnset of its own`);
 		} else {
-			same(dex.species.getLearnsetData(id).learnset, learnset, `${id}: learnset`);
-			for (const m of Object.keys(learnset)) ok(dex.moves.get(m).exists, `${id}: ${m} exists`);
+			// A fan game's own Pokemon learns the same moves, but as the ninth generation does (import-partner.js).
+			const mine = dex.species.getLearnsetData(id).learnset;
+			if (s.num > 0) same(mine, learnset, `${id}: learnset`);
+			else ok(Object.keys(mine).length >= Object.keys(learnset).length - 1 && Object.values(mine).flat().every(how => /^9[A-RT-Z]/.test(how)), `${id}: learnset`);
+			for (const m of Object.keys(mine)) ok(dex.moves.get(m).exists, `${id}: ${m} exists`);
 		}
-		ok(dex.species.get(s.baseSpecies).otherFormes.includes(s.name), `${s.baseSpecies} lists ${s.name}`);
+		if (s.baseSpecies !== s.name) ok(dex.species.get(s.baseSpecies).otherFormes.includes(s.name) && dex.species.get(s.baseSpecies).num === s.num, `${s.baseSpecies} lists ${s.name}`);
+		else ok(s.num < 0 && from.num < 0, `${id} is a Pokemon of its own, with a number to match`);
+		if (s.prevo) ok(dex.species.get(s.prevo).evos.includes(s.name), `${s.prevo} evolves into ${s.name}`);
 	}
 	const rows = key => Object.assign({}, ...Object.values(sources).map(s => s[key]));
 	const theirMoves = rows('moves');
@@ -104,6 +109,26 @@ const power = (b, id) => {
 		const taken = new Set();
 		for (const d of [Dex.mod('gen9rp'), dex]) for (const [id, row] of Object.entries(d.data[table])) if (!ids.includes(id)) taken.add(row.num);
 		for (const id of ids) ok(!taken.has(dex.data[table][id].num), `${id}: its number is nobody else's`);
+	}
+	// The fan games' own types: in this dex, and in no other.
+	for (const [name, { takes, given }] of Object.entries(partner.TYPES)) {
+		const type = dex.types.get(name);
+		ok(type.exists && type.name === name && !dex.types.names().includes(name), `${name} exists, and is not one to be picked at random`);
+		for (const d of [Dex, Dex.mod('gen9rp'), Dex.forFormat('gen9nationaldex')]) ok(!d.types.get(name).exists && d.types.all().every(t => t.damageTaken[name] === undefined), `no ${name} in ${d.currentMod}`);
+		const how = code => [0, 1, -1, 0][code || 0];
+		for (const official of Dex.types.names()) {
+			ok(dex.getEffectiveness(official, name) === how(takes[official]) && dex.getImmunity(official, name) === (takes[official] !== 3), `${official} against ${name}`);
+			ok(dex.getEffectiveness(name, official) === how(given[official]) && dex.getImmunity(name, official) === (given[official] !== 3), `${name} against ${official}`);
+			for (const other of Dex.types.names()) ok(dex.getEffectiveness(official, other) === Dex.getEffectiveness(official, other), `${official} against ${other}, as ever`);
+		}
+		// The AI's calculator has it too.
+		require('../src/velvet-pkmn').patchPkmnData();
+		const { Generations } = require('@pkmn/data');
+		const types = new Generations(require('@pkmn/dex').Dex).get(9).types;
+		for (const official of Dex.types.names()) {
+			if (official === 'Stellar') continue;
+			ok(types.get(official).effectiveness[name] === [1, 2, 0.5, 0][takes[official] || 0] && types.get(name).effectiveness[official] === [1, 2, 0.5, 0][given[official] || 0], `the calculator: ${official} and ${name}`);
+		}
 	}
 	step(`data: ${IDS.length} species; stats, types, abilities, learnsets and moves are the source's`);
 }
