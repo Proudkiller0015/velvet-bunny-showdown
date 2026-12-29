@@ -1975,6 +1975,8 @@ exports.Formats = [
 		column: 1,
 	},
 	...require('../data/velvet/partner.js').formats(require('../data/velvet/fangame.js').formats()),
+	// Rebalanced, GPT and Rebalanced Classic: rulesets with changed official Pokemon (data/velvet/ruleset.js), a mod each.
+	...require('../data/velvet/ruleset.js').formats(),
 ];
 
 /*

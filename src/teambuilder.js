@@ -332,7 +332,9 @@ class TeamBuilder {
 		if (!format.exists) throw new Error(`Unknown format: ${formatId}`);
 		const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 		// A fan game of Megas alone (Partner: Espionage): the stone each of its official Pokemon can hold.
-		const stones = partner.isFormat(key) ? partner.stonesOf(format.partnerGame) : null;
+		// So have the rulesets with Megas (ruleset.js); the other formats go on as they did.
+		const { rulesetOf, stonesOf } = require('pokemon-showdown/dist/data/velvet/ruleset.js');
+		const stones = partner.isFormat(key) ? partner.stonesOf(format.partnerGame) : rulesetOf(key) ? stonesOf(key) : null;
 		const validator = new TeamValidator(format);
 		const dex = validator.dex;
 		const ruleTable = validator.ruleTable;
@@ -341,7 +343,7 @@ class TeamBuilder {
 		// The Partner section's formats: a fan game's own Pokemon, or the official ones and some of theirs.
 		// In a fan game's own format (Fangames) its own ones, and as many official ones of its upper tiers.
 		const games = format.fanGame ? require('pokemon-showdown/dist/data/velvet/fangame.js') : partner.isFormat(key) ? partner : null;
-		const draw = games && games.draw(format.fanGame || format.partnerGame, this.partnerDraws = (this.partnerDraws || 0) + 1);
+		const draw = games && games.draw(format.fanGame || format.partnerGame, this.partnerDraws = (this.partnerDraws || 0) + 1, key);
 		for (const species of draw ? draw.map(id => dex.species.get(id)) : dex.species.all()) {
 			if (species.battleOnly || species.isNonstandard === 'Custom') continue;
 			if (species.forme && species.forme.startsWith('Mega')) continue;
@@ -1588,7 +1590,8 @@ class TeamBuilder {
 		 * Pokemon four times as likely as an RU one, and the game's own twice as likely as an official one.
 		 */
 		if (ctx.format.fanGame) {
-			const weight = s => ({ OU: 4, UUBL: 3, UU: 2 }[s.tier] || 1);
+			const tiers = ctx.format.tierWeights || { OU: 4, UUBL: 3, UU: 2 };
+			const weight = s => tiers[s.tier] || 1;
 			return pool.map(s => [s, Math.pow(rng(), 1 / (weight(s) * (s.game ? 2 : 1)))]).sort((a, b) => b[1] - a[1]).map(([s]) => s);
 		}
 		const sets = this.smogon.get(ctx.id);
@@ -2341,7 +2344,7 @@ class TeamBuilder {
 			// Its Megas are what the format is for: a weather team, or a drafted one, may have come without.
 			const team = Teams.unpack(packed);
 			const { dex, validator } = this.context(formatId);
-			if (!team.some(set => dex.items.get(set.item).megaStone)) {
+			if (!team.some(set => dex.items.get(set.item).megaStone) && team.some(set => stones[toID(set.species)])) {
 				const trial = team.map(set => ({ ...set }));
 				trial.sort((a, b) => this.megaWorth(dex, stones, b.species) - this.megaWorth(dex, stones, a.species))[0].item = stones[toID(trial[0].species)];
 				const given = team.map(set => trial.find(other => other.species === set.species));
@@ -2353,7 +2356,8 @@ class TeamBuilder {
 
 	/** The stat total of the Mega a Pokemon is with its stone in a format of Megas alone. */
 	megaWorth(dex, stones, name) {
-		return dex.species.get(Object.values(dex.items.get(stones[toID(name)]).megaStone)[0]).bst;
+		const stone = stones[toID(name)];
+		return stone ? dex.species.get(Object.values(dex.items.get(stone).megaStone)[0]).bst : 0;
 	}
 
 	/**

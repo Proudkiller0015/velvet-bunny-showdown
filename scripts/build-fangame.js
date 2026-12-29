@@ -16,6 +16,7 @@ const path = require('path');
 const { Dex, TeamValidator } = require('pokemon-showdown');
 const fangame = require('pokemon-showdown/dist/data/velvet/fangame.js');
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
+const rulesets = require('pokemon-showdown/dist/data/velvet/ruleset.js'); // Rebalanced and GPT: built as the games are
 
 const ROOT = path.join(__dirname, '..');
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -35,24 +36,38 @@ function offsetsFor(name) {
 
 /** What only this format has (fangame-<game>.js), in the shape of a Partner game's file; the section has not got it. */
 function ownOf(id, dex) {
-	const { MOVES = {}, ABILITIES = {}, LIKE = {} } = fangame.own(id);
+	const section = Dex.mod(partner.MOD.id);
+	const fresh = (table, entries = {}) => Object.fromEntries(Object.entries(entries).filter(([what]) => dex[table].get(what).exists && !section[table].get(what).exists));
+	const { LIKE = {}, FIELDS, TEXT, ...code } = rulesets.RULESETS[id] ? rulesets.code(id) : fangame.own(id);
+	const [MOVES, ABILITIES, ITEMS] = [fresh('moves', code.MOVES), fresh('abilities', code.ABILITIES), fresh('items', code.ITEMS && code.ITEMS(Dex.data.Items))];
 	const pick = (from, keys) => Object.fromEntries(keys.filter(k => from[k] !== undefined && from[k] !== '' && from[k] !== null).map(k => [k, from[k]]));
 	const rows = (table, ids, keys) => Object.fromEntries(Object.keys(ids).map(what => [what, pick(dex[table].get(what), keys)]));
 	for (const move of Object.keys(MOVES)) if (!Dex.moves.get(LIKE[move]).exists) throw new Error(`no animation for ${move}`);
 	const moves = rows('moves', MOVES, ['num', 'accuracy', 'basePower', 'category', 'name', 'pp', 'priority', 'flags', 'secondary', 'drain', 'recoil', 'multihit', 'critRatio', 'target', 'type', 'desc', 'shortDesc', 'gen']);
 	const abilities = rows('abilities', ABILITIES, ['num', 'name', 'desc', 'shortDesc', 'rating', 'flags', 'gen']);
-	const search = [[moves, 'move'], [abilities, 'ability']].flatMap(([table, type]) => Object.keys(table).map(what => [what, type, offsetsFor(table[what].name)]));
-	return { species: {}, moves, abilities, items: {}, art: {}, anims: LIKE, search, aliases: [] };
+	const items = rows('items', ITEMS, ['num', 'name', 'spritenum', 'megaStone', 'itemUser', 'desc', 'shortDesc', 'gen']);
+	const search = [[moves, 'move'], [abilities, 'ability'], [items, 'item']].flatMap(([table, type]) => Object.keys(table).map(what => [what, type, offsetsFor(table[what].name)]));
+	// By its second word too: "seed" for Fiery Seed.
+	const aliases = search.flatMap(([what, type]) => {
+		const parts = { move: moves, ability: abilities, item: items }[type][what].name.split(/[ -]/).map(Dex.toID);
+		return parts.slice(1).map((part, i) => [parts.slice(i + 1).join(''), type, what, parts.slice(0, i + 1).join('').length]);
+	});
+	return { species: {}, moves, abilities, items, art: {}, anims: LIKE, search, aliases, ...(FIELDS ? { fields: FIELDS } : {}), ...(TEXT ? { text: TEXT } : {}) };
 }
 
 function build(id) {
-	const { types } = fangame.GAMES[id];
+	const ruleset = rulesets.RULESETS[id];
+	const { types } = ruleset || fangame.GAMES[id];
 	const section = Dex.mod(partner.MOD.id);
 	const dex = Dex.mod(fangame.modOf(id));
 	const plain = Dex.forGen(dex.gen);
-	const { tiers, customs: theirs } = fangame.data(id);
-	const customs = new Set(theirs.split(' '));
-	const { ruleTable } = new TeamValidator(fangame.nameOf(id));
+	const { tiers, customs: theirs } = ruleset ? rulesets.data(id) : fangame.data(id);
+	const customs = new Set(ruleset ? Object.values(tiers).flatMap(ids => ids.split(' ')).filter(mon => dex.species.get(mon).game) : theirs.split(' '));
+	const { ruleTable } = ruleset ? { ruleTable: { isBanned: () => false } } : new TeamValidator(fangame.nameOf(id)); // (a ruleset has several, and its formats say which)
+	/** Whether it is legal: in a National Dex ruleset, what is of the past too. */
+	const natdex = !!ruleset && ruleset.learn === 'all';
+	const there = row => !row.isNonstandard || (natdex && ['Past', 'Unobtainable'].includes(row.isNonstandard));
+	const pool = (from, mon) => new Set(from.species.getMovePool(mon, natdex));
 	const out = { species: {}, moves: {}, abilities: {}, items: {}, learnsets: {}, changes: { pokemon: {}, move: {}, ability: {}, item: {} }, came: {}, gone: {} };
 
 	/** The fields of a row that are not the generation's; all of what is new in it. */
@@ -88,11 +103,11 @@ function build(id) {
 	out.newMoves = {};
 	for (const s of members) {
 		if (s.battleOnly) continue;
-		const now = new Set([...dex.species.getMovePool(s.id)].filter(move => !dex.moves.get(move).isNonstandard && !ruleTable.isBanned(`move:${move}`)));
+		const now = new Set([...pool(dex, s.id)].filter(move => there(dex.moves.get(move)) && !ruleTable.isBanned(`move:${move}`)));
 		out.learnsets[s.id] = [...now].sort().map(code).join('');
 		if (customs.has(s.id)) continue;
-		const before = plain.species.getMovePool(s.id);
-		const [came, went] = [[...now].filter(m => !before.has(m)), [...before].filter(m => !dex.species.getMovePool(s.id).has(m))];
+		const before = pool(plain, s.id);
+		const [came, went] = [[...now].filter(m => !before.has(m)), [...before].filter(m => !pool(dex, s.id).has(m))];
 		if (came.length) out.newMoves[s.id] = came.map(code).join('');
 		if (came.length || went.length) out.changes.pokemon[s.id] = { ...out.changes.pokemon[s.id], moves: [came.length, went.length] };
 	}
@@ -107,7 +122,7 @@ function build(id) {
 		for (const now of dex[table].all()) {
 			if (/^Hidden Power ./.test(now.name)) continue;
 			const was = plain[table].get(now.id);
-			const legal = !now.isNonstandard && !ruleTable.isBanned(`${type}:${now.id}`);
+			const legal = there(now) && !ruleTable.isBanned(`${type}:${now.id}`);
 			const official = Dex[table].get(now.id).exists;
 			if (!official) {
 				if (!legal) continue;
@@ -119,7 +134,7 @@ function build(id) {
 				come.push(now.id);
 				continue;
 			}
-			if (!legal) { if (was.exists && !was.isNonstandard) went.push(now.id); continue; }
+			if (!legal) { if (was.exists && there(was)) went.push(now.id); continue; }
 			const row = differ(now, was, fields);
 			const said = [];
 			// What it does, in the game's words, where that is new.
@@ -128,7 +143,7 @@ function build(id) {
 			const told = now.shortDesc || now.desc;
 			const effect = told && told !== (was.shortDesc || was.desc);
 			if (effect) { row.shortDesc = told; row.desc = now.desc || told; }
-			if (was.isNonstandard || was.gen > dex.gen) { row.gen = Math.min(now.gen, dex.gen); row.isNonstandard = null; come.push(now.id); }
+			if (!there(was) || was.gen > dex.gen) { row.gen = Math.min(now.gen, dex.gen); row.isNonstandard = null; come.push(now.id); }
 			if (Object.keys(row).length) out[table][now.id] = row;
 			if (said.length || effect) out.changes[type][now.id] = [said.join(', ')];
 		}
@@ -141,13 +156,35 @@ function build(id) {
 	out.types = (types || []).map(type => type.toLowerCase());
 	const all = Object.values(out.changes.pokemon);
 	const real = all.filter(change => Object.keys(change).join() !== 'moves').length;
-	console.log(`  ${fangame.nameOf(id)}: ${members.length} Pokemon, ${customs.size} custom; changed: ${real} Pokemon and ${all.length - real} more in their moves alone, ` +
+	console.log(`  ${ruleset ? ruleset.name : fangame.nameOf(id)}: ${members.length} Pokemon, ${customs.size} custom; changed: ${real} Pokemon and ${all.length - real} more in their moves alone, ` +
 		`${Object.keys(out.changes.move).length} moves, ${Object.keys(out.changes.ability).length} abilities, ${Object.keys(out.changes.item).length} items`);
 	return out;
 }
 
+/** A ruleset's formats: `banned` are the tiers nobody of which may play, `out` who else may not. */
+function formatsOf(id) {
+	const { name, from = [], also = [], learn } = rulesets.RULESETS[id];
+	const dex = Dex.mod(rulesets.modOf(id));
+	const { tiers } = rulesets.data(id);
+	return Object.keys(rulesets.RULESETS[id].formats).map(format => {
+		const { ruleTable } = new TeamValidator(rulesets.nameOf(id, format));
+		const { custom, megas } = rulesets.spec(id, format);
+		const not = mon => !custom && (!!rulesets.refused(id, format, dex.species.get(mon)) || ruleTable.isBannedSpecies(dex.species.get(mon)));
+		const banned = Object.keys(tiers).filter(tier => tiers[tier].split(' ').every(not));
+		const out = Object.keys(tiers).filter(tier => !banned.includes(tier)).flatMap(tier => tiers[tier].split(' ').filter(not));
+		return [Dex.toID(rulesets.nameOf(id, format)), {
+			id, name, gen: 9, mod: rulesets.modOf(id), games: [...from, ...also], banned, ...(out.length ? { out: out.join(' ') } : {}),
+			...(learn === 'all' ? { as: 'gen9nationaldex' } : {}), ...(!megas && banned.includes('AG') ? { stones: false } : {}),
+		}];
+	});
+}
+
 /** Each game's file (`write(name, data)`); answers what the page has to know before one is there. */
-exports.build = write => Object.fromEntries(Object.keys(fangame.GAMES).filter(id => fs.existsSync(path.join(ROOT, 'data', 'velvet', `fangame-${id}.json`))).map(id => {
+exports.build = write => Object.fromEntries([...games(write), ...Object.keys(rulesets.RULESETS).flatMap(id => {
+	write(`fangame-${id}`, build(id));
+	return formatsOf(id);
+})]);
+const games = write => (Object.keys(fangame.GAMES).filter(id => fs.existsSync(path.join(ROOT, 'data', 'velvet', `fangame-${id}.json`))).map(id => {
 	const { name, gen, from, level, bans = ['Uber', 'AG'] } = fangame.GAMES[id];
 	write(`fangame-${id}`, build(id));
 	return [fangame.nameOf(id).toLowerCase().replace(/[^a-z0-9]/g, ''), { id, name, gen, mod: fangame.modOf(id), games: from, banned: ['OUBL', ...bans], ...(level ? { level } : {}) }];

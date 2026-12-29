@@ -87,8 +87,7 @@
 	function files(game, learnsets) {
 		var out = ['foreign'];
 		if (/^fangame-/.test(game)) {
-			for (var f in P.fan) if ('fangame-' + P.fan[f].id === game) out = out.concat(P.fan[f].games);
-			return out.concat(game);
+			for (var f in P.fan) if ('fangame-' + P.fan[f].id === game) return out.concat(P.fan[f].games, game);
 		}
 		for (var g in P.games) if (!game || g === game) { out.push(g); if (learnsets) out.push(g + '-learnsets'); }
 		return out;

@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "eec4062f",
+	"version": "eb0e34ca",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -1402,6 +1402,584 @@ window.VelvetPartner = {
 				"Audacity",
 				"Twirlenade"
 			]
+		},
+		"gen9rebalancedou": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL"
+			],
+			"stones": false
+		},
+		"gen9rebalancedubers": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG"
+			],
+			"stones": false
+		},
+		"gen9rebalancedoubl": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber"
+			],
+			"stones": false
+		},
+		"gen9rebalanceduu": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL"
+			],
+			"stones": false
+		},
+		"gen9rebalancedru": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL",
+				"UU",
+				"RUBL"
+			],
+			"stones": false
+		},
+		"gen9rebalancedhu": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL",
+				"UU",
+				"RUBL",
+				"RU",
+				"HUBL"
+			],
+			"stones": false
+		},
+		"gen9rebalancednu": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL",
+				"UU",
+				"RUBL",
+				"RU",
+				"HUBL",
+				"HU",
+				"NUBL"
+			],
+			"stones": false
+		},
+		"gen9rebalancedau": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL",
+				"UU",
+				"RUBL",
+				"RU",
+				"HUBL",
+				"HU",
+				"NUBL",
+				"NU",
+				"AUBL"
+			],
+			"stones": false
+		},
+		"gen9rebalancedpu": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL",
+				"UU",
+				"RUBL",
+				"RU",
+				"HUBL",
+				"HU",
+				"NUBL",
+				"NU",
+				"AUBL",
+				"AU",
+				"PUBL"
+			],
+			"stones": false
+		},
+		"gen9rebalancedzu": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL",
+				"UU",
+				"RUBL",
+				"RU",
+				"HUBL",
+				"HU",
+				"NUBL",
+				"NU",
+				"AUBL",
+				"AU",
+				"PUBL",
+				"PU"
+			],
+			"stones": false
+		},
+		"gen9rebalancedfu": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL",
+				"UU",
+				"RUBL",
+				"RU",
+				"HUBL",
+				"HU",
+				"NUBL",
+				"NU",
+				"AUBL",
+				"AU",
+				"PUBL",
+				"PU",
+				"ZU",
+				"FUBL"
+			],
+			"stones": false
+		},
+		"gen9rebalancedlc": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL",
+				"UU",
+				"RUBL",
+				"RU",
+				"HUBL",
+				"HU",
+				"NUBL",
+				"NU",
+				"AUBL",
+				"AU",
+				"PUBL",
+				"PU",
+				"ZU",
+				"FUBL",
+				"FU",
+				"NFE"
+			],
+			"out": "tangela",
+			"stones": false
+		},
+		"gen9rebalanceddraft": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG"
+			],
+			"stones": false
+		},
+		"gen9rebalancedouwithtera": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL"
+			],
+			"out": "terapagos melmetal terapagosterastal espathra regieleki",
+			"stones": false
+		},
+		"gen9rebalancedmonotype": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL"
+			],
+			"out": "genesect genesectburn genesectchill genesectdouse genesectshock zygarde10",
+			"stones": false
+		},
+		"gen9rebalancedoumegas": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"Uber",
+				"OUBL"
+			],
+			"out": "alakazammega baxcaliburmega blastoisemega chimechomega crabominablemega darkraimega eternatuseternamax froslassmega garchompmega garchompmegaz glimmoramega golurkmega groudonprimal heatranmega kangaskhanmega kyogreprimal lucariomegaz magearnamega meowsticmmega metaknightbrawl mewtwomegax mewtwomegay raichumegax raichumegay rayquazamega salamencemega scovillainmega staraptormega tatsugiricurlymega tatsugiridroopymega tatsugiristretchymega terapagosstellar zeraoramega zygardemega"
+		},
+		"gen9rebalancedubersmegas": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [],
+			"out": "absolmegaz baxcaliburmega chimechomega crabominablemega darkraimega eternatuseternamax froslassmega garchompmegaz glimmoramega golurkmega heatranmega lucariomegaz magearnamega meowsticmmega metaknightbrawl raichumegax raichumegay scovillainmega staraptormega tatsugiricurlymega tatsugiridroopymega tatsugiristretchymega terapagosstellar zeraoramega zygardemega"
+		},
+		"gen9rebalanceduumegas": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL"
+			],
+			"out": "absolmegaz aerodactylmega alakazammega banettemega barbaraclemega baxcaliburmega blastoisemega blazikenmega chandeluremega charizardmegax charizardmegay chesnaughtmega chimechomega clefablemega crabominablemega darkraimega delphoxmega dianciemega dragalgemega dragonitemega drampamega eelektrossmega emboarmega eternatuseternamax excadrillmega falinksmega feraligatrmega froslassmega gallademega garchompmega garchompmegaz gengarmega glimmoramega golisopodmega golurkmega greninjamega groudonprimal hawluchamega heatranmega heracrossmega kangaskhanmega kyogreprimal latiasmega latiosmega lopunnymega lucariomega lucariomegaz magearnamega malamarmega mawilemega medichammega meganiummega meowsticmmega metagrossmega metaknightbrawl mewtwomegax mewtwomegay pyroarmega raichumegax raichumegay rayquazamega sableyemega salamencemega scizormega scolipedemega scovillainmega scraftymega skarmorymega slowbromega staraptormega starmiemega swampertmega tatsugiricurlymega tatsugiridroopymega tatsugiristretchymega terapagosstellar tyranitarmega victreebelmega zeraoramega zygardemega"
+		},
+		"gen9rebalanceddoubles": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": [],
+			"out": "darkraimega dianciemega groudonprimal kyogreprimal magearnamega mewtwomegax mewtwomegay rayquazamega terapagosstellar zeraoramega zygardemega arceus arceuselectric arceusfairy arceusfire arceusflying arceusghost arceusground arceuswater calyrexice calyrexshadow deoxysattack dialga eternatus giratinaorigin groudon hooh koraidon kyogre lunala marshadow mewtwo miraidon necrozmaduskmane palkia xerneas yveltal zaciancrowned zekrom zygardecomplete arceusbug arceusdark arceusdragon arceusfighting arceusgrass arceusice arceuspoison arceuspsychic arceusrock arceussteel dialgaorigin giratina kyuremblack kyuremwhite lugia meloettapirouette necrozmadawnwings palkiaorigin rayquaza reshiram solgaleo zacian zygarde darkrai deoxys fluttermane genesect genesectburn genesectchill genesectdouse genesectshock jirachi keldeo keldeoresolute kyurem magearna magearnaoriginal terapagos urshifu zamazentacrowned melmetal shayminsky terapagosterastal zamazenta annihilape archaludon deoxysspeed pecharunt urshifurapidstrike zeraora espathra greninjabond hoopaunbound manaphy victini zarude zarudedada deoxysdefense volcanion zygarde10 basculegion mew celebi meloetta necrozma diancie phione hoopa shaymin calyrex meltan cosmoem cosmog"
+		},
+		"gen9rebalancedcustomgame": {
+			"id": "rebalanced",
+			"name": "Rebalanced",
+			"gen": 9,
+			"mod": "gen9rebalanced",
+			"games": [
+				"misc"
+			],
+			"banned": []
+		},
+		"gen9gptou": {
+			"id": "gpt",
+			"name": "GPT",
+			"gen": 9,
+			"mod": "gen9gpt",
+			"games": [
+				"misc",
+				"insurgence",
+				"uranium",
+				"untamed"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL"
+			],
+			"as": "gen9nationaldex",
+			"stones": false
+		},
+		"gen9gptubers": {
+			"id": "gpt",
+			"name": "GPT",
+			"gen": 9,
+			"mod": "gen9gpt",
+			"games": [
+				"misc",
+				"insurgence",
+				"uranium",
+				"untamed"
+			],
+			"banned": [
+				"AG"
+			],
+			"as": "gen9nationaldex",
+			"stones": false
+		},
+		"gen9gptoubl": {
+			"id": "gpt",
+			"name": "GPT",
+			"gen": 9,
+			"mod": "gen9gpt",
+			"games": [
+				"misc",
+				"insurgence",
+				"uranium",
+				"untamed"
+			],
+			"banned": [
+				"AG",
+				"Uber"
+			],
+			"as": "gen9nationaldex",
+			"stones": false
+		},
+		"gen9gptuu": {
+			"id": "gpt",
+			"name": "GPT",
+			"gen": 9,
+			"mod": "gen9gpt",
+			"games": [
+				"misc",
+				"insurgence",
+				"uranium",
+				"untamed"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL"
+			],
+			"as": "gen9nationaldex",
+			"stones": false
+		},
+		"gen9gptru": {
+			"id": "gpt",
+			"name": "GPT",
+			"gen": 9,
+			"mod": "gen9gpt",
+			"games": [
+				"misc",
+				"insurgence",
+				"uranium",
+				"untamed"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OUBL",
+				"OU",
+				"UUBL",
+				"UU",
+				"RUBL"
+			],
+			"as": "gen9nationaldex",
+			"stones": false
+		},
+		"gen9gptmonotype": {
+			"id": "gpt",
+			"name": "GPT",
+			"gen": 9,
+			"mod": "gen9gpt",
+			"games": [
+				"misc",
+				"insurgence",
+				"uranium",
+				"untamed"
+			],
+			"banned": [],
+			"out": "baxcaliburmega blazikenmega eternatuseternamax ironbundle magearnamega magearnaoriginalmega mewtwomegax mewtwomegay rayquazamega groudonprimal kyogreprimal arceus arceusfairy arceusghost arceusground arceuswater baxcalibur calyrexshadow chiyu deoxysattack dialgaorigin eternatus giratinaorigin groudon hooh koraidon kyogre miraidon necrozmaduskmane palkiaorigin rayquaza urshifu zacian zaciancrowned zekrom arceusbug arceusdark arceusdragon arceuselectric arceusfighting arceusfire arceusflying arceusgrass arceusice arceuspoison arceuspsychic arceusrock arceussteel blaziken giratina kyuremblack kyuremwhite lunala mewtwo necrozmadawnwings palafin palafinhero shayminsky zamazentacrowned calyrexice dialga lugia magearna magearnaoriginal reshiram solgaleo annihilape palkia deoxys",
+			"as": "gen9nationaldex"
+		},
+		"gen9gptouhecticedition": {
+			"id": "gpt",
+			"name": "GPT",
+			"gen": 9,
+			"mod": "gen9gpt",
+			"games": [
+				"misc",
+				"insurgence",
+				"uranium",
+				"untamed"
+			],
+			"banned": [
+				"Uber"
+			],
+			"out": "aerodactylmega alakazammega banettemega baxcaliburmega blastoisemega blazikenmega bronzong dianciemega drampamega eternatuseternamax fluttermane gallademega garchompmega gardevoirmega gengarmega ironbundle ironthorns kangaskhanmega latiosmega lucariomega magearnamega magearnaoriginalmega mawilemega medichammega metagrossmega mewtwomegax mewtwomegay necrozmaultra pinsirmega rayquazamega salamencemega scovillainmega sharpedomega zygardemega groudonprimal kyogreprimal aerodactyl alakazam arceusbug arceusdark arceusdragon arceuselectric arceusfighting arceusfire arceusflying arceusgrass arceusice arceuspoison arceuspsychic arceusrock arceussteel basculegionf blacephalon blaziken centiskorch darmanitan darmanitanzen dottler dracozolt dudunsparce dudunsparcethreesegment enamorus gengar giratina gougingfire ironmoth kangaskhan kingdra klawf kyuremblack kyuremwhite lucario lunala mamoswine melmetal mewtwo naganadel necrozmadawnwings palafin palafinhero regigigas scovillain shayminsky sneasler spectrier terapagos terapagosterastal urshifurapidstrike zamazentacrowned genesectchill",
+			"as": "gen9nationaldex"
+		},
+		"gen9gptubershecticedition": {
+			"id": "gpt",
+			"name": "GPT",
+			"gen": 9,
+			"mod": "gen9gpt",
+			"games": [
+				"misc",
+				"insurgence",
+				"uranium",
+				"untamed"
+			],
+			"banned": [],
+			"out": "banettemega baxcaliburmega bronzong dianciemega drampamega eternatuseternamax fluttermane gallademega gengarmega ironbundle ironthorns necrozmaultra rayquazamega",
+			"as": "gen9nationaldex"
+		},
+		"gen9rebalancedclassicou": {
+			"id": "rebalancedclassic",
+			"name": "Rebalanced Classic",
+			"gen": 9,
+			"mod": "gen9rebalancedclassic",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber"
+			],
+			"stones": false
+		},
+		"gen9rebalancedclassicubers": {
+			"id": "rebalancedclassic",
+			"name": "Rebalanced Classic",
+			"gen": 9,
+			"mod": "gen9rebalancedclassic",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG"
+			],
+			"stones": false
+		},
+		"gen9rebalancedclassicuu": {
+			"id": "rebalancedclassic",
+			"name": "Rebalanced Classic",
+			"gen": 9,
+			"mod": "gen9rebalancedclassic",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OU",
+				"UUBL"
+			],
+			"stones": false
+		},
+		"gen9rebalancedclassicru": {
+			"id": "rebalancedclassic",
+			"name": "Rebalanced Classic",
+			"gen": 9,
+			"mod": "gen9rebalancedclassic",
+			"games": [
+				"misc"
+			],
+			"banned": [
+				"AG",
+				"Uber",
+				"OU",
+				"UUBL",
+				"UU",
+				"RUBL"
+			],
+			"stones": false
 		}
 	}
 };

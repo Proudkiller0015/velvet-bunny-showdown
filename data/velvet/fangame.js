@@ -204,7 +204,7 @@ exports.loaded = () => Object.keys(GAMES).filter(id => sim().dexes[modOf(id)] &&
  */
 exports.forget = (playing = [], used = () => false) => {
 	const { dexes, ModdedDex } = sim();
-	const gone = exports.loaded().filter(id => !playing.includes(id));
+	const gone = exports.loaded().filter(id => GAMES[id] && !playing.includes(id));
 	for (const id of gone) {
 		dexes[modOf(id)] = new ModdedDex(modOf(id));
 		for (const gen of brought[modOf(id)] || []) {
@@ -250,3 +250,17 @@ exports.formats = () => Object.fromEntries(Object.entries(GAMES).map(([id, { nam
 		if (asked.exists && species.isNonstandard === 'Past' && gen > 1) return [`${asked.name} is not in Pokémon ${name}.`];
 	},
 }]]));
+
+/*
+ * The rulesets with changed official Pokemon (ruleset.js: Rebalanced, GPT) have a mod for their formats as the games have:
+ * whoever asks about a format, for its dex, its memory or a team, asks here for both.
+ */
+const rulesets = require('./ruleset.js');
+{
+	const { gameOf, loaded, forget, draw } = exports;
+	exports.gameOf = format => gameOf(format) || rulesets.rulesetOf(format);
+	exports.modOf = id => (GAMES[id] ? modOf(id) : rulesets.modOf(id));
+	exports.loaded = () => [...loaded(), ...rulesets.loaded()];
+	exports.forget = (playing = [], used) => [...forget(playing.filter(id => GAMES[id]), used), ...rulesets.forget(playing)];
+	exports.draw = (id, turn, format) => (GAMES[id] ? draw(id, turn) : rulesets.draw(format));
+}

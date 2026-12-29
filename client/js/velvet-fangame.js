@@ -10,6 +10,9 @@
  * What a game changed is marked where it is read: the values in the list in colour, with the old ones when
  * the mouse is on them, and a line under the Pokemon in the team, "SpA 90 → 80".
  *
+ * The rulesets with changed official Pokemon (Rebalanced, GPT; data/velvet/ruleset.js) are here in the same
+ * way, over the ninth generation. They have several formats each: what differs from one to the next is in P.fan.
+ *
  * Loaded after velvet-partner.js, whose loading and hooks it goes through.
  */
 (function () {
@@ -107,11 +110,20 @@
 	P.fanSearch = function (typedSearch, searchType, format, ours, foreign) {
 		var dex = P.fanDex(format);
 		var data = GAMES[gameOf(format)];
-		var typed = typedSearch('gen' + data.format.gen + 'ou');
+		var rules = P.fan[toID(format)];
+		var out = toSet(words(rules.out));
+		var stone = function (id) { return rules.stones === false && (!!dex.items.get(id).megaStone || !!dex.items.get(id).isPrimalOrb); };
+		var typed = typedSearch(rules.as || 'gen' + data.format.gen + 'ou');
 		if (!typed) return typed;
 		typed.dex = dex;
 		typed.velvetFormat = toID(format);
 		typed.velvetHidden = hiddenIn(data, ours, foreign);
+		// A format without Megas has no use for their stones.
+		if (rules.stones === false) {
+			var items = Object.assign({}, typed.velvetHidden.item);
+			for (var id in window.BattleItems) if (stone(id)) items[id] = 1;
+			typed.velvetHidden = Object.assign({}, typed.velvetHidden, { item: items });
+		}
 		typed.getTier = function (species) { return data.tierOf[species.id] || data.tierOf[toID(species.baseSpecies)] || 'Illegal'; };
 		var strip = function (rows) { return P.strip(rows, typed.velvetHidden); };
 
@@ -143,8 +155,8 @@
 			if (searchType === 'pokemon') {
 				var rows = [];
 				data.tiers.forEach(function (tier) {
-					if (data.format.banned.indexOf(tier[0]) >= 0) return;
-					var ids = words(tier[1]).filter(function (id) { return !dex.species.get(id).battleOnly; });
+					if (rules.banned.indexOf(tier[0]) >= 0) return;
+					var ids = words(tier[1]).filter(function (id) { return !out[id] && (dex.species.get(id).isMega || !dex.species.get(id).battleOnly); });
 					if (ids.length) rows.push(['header', tier[0]]);
 					ids.forEach(function (id) { rows.push(['pokemon', id]); });
 				});
@@ -157,7 +169,7 @@
 				var species = dex.species.get(this.species || '').name;
 				var own = [], more = [];
 				words(data.came.item).forEach(function (id) {
-					if (there[id]) return;
+					if (there[id] || stone(id)) return;
 					var users = dex.items.get(id).itemUser;
 					if (users && users.indexOf(species) >= 0) own.push(['item', id]); else if (!users) more.push(['item', id]);
 				});
