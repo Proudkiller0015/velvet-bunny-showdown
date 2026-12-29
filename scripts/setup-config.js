@@ -224,6 +224,10 @@ if (fs.existsSync(dataSrc)) {
 	const rbDir = path.join(dataDest, 'random-battles', 'gen9rp');
 	fs.mkdirSync(rbDir, { recursive: true });
 	fs.writeFileSync(path.join(rbDir, 'teams.js'), "'use strict';\n// Written by scripts/setup-config.js.\nmodule.exports = require('../gen9/teams');\n");
+	// [Gen 9] Random Crest plays on the Fangames mod: its generator is ours (data/velvet/partner-random.js).
+	const crestDir = path.join(dataDest, 'random-battles', partner.id);
+	fs.mkdirSync(crestDir, { recursive: true });
+	fs.writeFileSync(path.join(crestDir, 'teams.js'), "'use strict';\n// Written by scripts/setup-config.js.\nmodule.exports = require('../../velvet/partner-random.js');\n");
 	console.log(`custom data -> RP mods ${MODS.map(m => m.id).join(', ')}; ${[partner.id, ...fanMods.map(fangame.modOf), ...Object.keys(RULESETS).map(modOf)].join(', ')}`);
 }
 

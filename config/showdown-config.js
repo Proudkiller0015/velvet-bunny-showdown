@@ -566,13 +566,14 @@ exports.commands = {
 		this.sendReply('A wild Rattata is about to challenge you. Click Accept (no team needed): you battle with a Lv. 5 Pikachu, 1 Potion and 1 Pokéball. Throw it and use the Potion from the Bag under your moves. Nothing counts, so try everything.');
 	},
 	/**
-	 * [Gen 9] Fields: pick the field, from the buttons of team preview (data/velvet/partner-fields.js).
+	 * The Fields formats: pick the field, from the buttons of team preview (data/velvet/partner-fields.js).
 	 * The battle waits for nobody to do it, and nobody else sees the pick before the battle starts.
 	 */
 	setfield(target, room, user) {
 		room = this.requireRoom();
 		const game = room.battle;
-		if (!game || game.format !== require('../dist/data/velvet/partner.js').FIELDS_FORMAT) throw new Chat.ErrorMessage('Only a [Gen 9] Fields battle has a field to pick.');
+		if (!game || !require('../dist/data/velvet/partner.js').FIELDS_FORMATS.includes(game.format)) throw new Chat.ErrorMessage('Only a battle on the Fields has a field to pick.');
+		if (Dex.formats.get(game.format).team) throw new Chat.ErrorMessage('In this format the field is drawn at random.');
 		const player = game.playerTable[user.id];
 		if (!player) throw new Chat.ErrorMessage("You're watching this battle, not in it.");
 		const F = require('../dist/data/velvet/partner-fields.js');
@@ -582,13 +583,13 @@ exports.commands = {
 		void game.stream.write(`>${player.slot} field ${id}`);
 		this.sendReply(id === 'none' ? 'You have no pick now.' : `You picked ${F.FIELDS[id].name}. You can change it until the battle starts.`);
 	},
-	setfieldhelp: ['/setfield [field] - Picks the field of a [Gen 9] Fields battle, during team preview. "none" takes the pick back.'],
+	setfieldhelp: ['/setfield [field] - Picks the field of a battle on the Fields, during team preview. "none" takes the pick back.'],
 
-	/** What a field of [Gen 9] Fields does; in such a battle its own field, elsewhere the list. */
+	/** What a field of the Fields formats does; in such a battle its own field, elsewhere the list. */
 	field(target, room, user) {
 		this.runBroadcast();
 		const F = require('../dist/data/velvet/partner-fields.js');
-		const now = !target && room && room.battle && room.battle.format === require('../dist/data/velvet/partner.js').FIELDS_FORMAT && room.log.log.map(line => /^\|-fieldstart\|move: (.+)$/.exec(line)).filter(Boolean).pop();
+		const now = !target && room && room.battle && require('../dist/data/velvet/partner.js').FIELDS_FORMATS.includes(room.battle.format) && room.log.log.map(line => /^\|-fieldstart\|move: (.+)$/.exec(line)).filter(Boolean).pop();
 		const id = F.find(now ? now[1] : target);
 		if (target && !id) throw new Chat.ErrorMessage(`There is no field called "${target}". Type /field for the list.`);
 		if (id) return this.sendReplyBox(`<strong>${F.FIELDS[id].name}</strong>${F.describe(id)}`);

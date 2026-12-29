@@ -55,7 +55,7 @@ const items = Object.fromEntries(partner.ITEM_IDS.map(id => [id, pick(dex.items.
 
 // Each game's format, and what is only another game's there: its moves and abilities are those its Pokemon have.
 const games = {};
-const formats = { [partner.formatId()]: '', [partner.FIELDS_FORMAT]: '' };
+const formats = { [partner.formatId()]: '', ...Object.fromEntries(partner.FIELDS_FORMATS.map(id => [id, ''])) };
 for (const game of Object.keys(partner.GAMES)) {
 	const members = Object.keys(species).filter(id => species[id].game === game);
 	const learned = new Set(members.flatMap(id => Object.keys(learnsets[id] || {})));
@@ -389,7 +389,7 @@ fs.writeFileSync(path.join(ROOT, 'client', 'js', 'velvet-partner-data.js'), `/**
  * data/velvet/partner.js: do not edit by hand. The Pokemon are in partner/<game>.json, which
  * velvet-partner.js fetches when they are wanted.
  */
-window.VelvetPartner = ${JSON.stringify({ version, formats, was: partner.OLD_IDS, fields: partner.FIELDS_FORMAT, music: partner.MUSIC, games, fan }, null, '\t')};
+window.VelvetPartner = ${JSON.stringify({ version, formats, was: partner.OLD_IDS, fields: partner.FIELDS_FORMATS, music: partner.MUSIC, games, fan }, null, '\t')};
 `);
 console.log(`${Object.keys(species).length} species, ${Object.keys(moves).length} moves, ${Object.keys(abilities).length} abilities, ${Object.keys(items).length} items; foreign: ` +
 	Object.entries(foreign).map(([k, v]) => `${v.length} ${k}`).join(', '));

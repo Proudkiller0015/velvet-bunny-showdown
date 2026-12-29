@@ -109,7 +109,11 @@ window.VELVET_RULESETS = [
 			"gen9sanctified",
 			"gen9misc",
 			"gen9allfangames",
-			"gen9fields"
+			"gen9fields",
+			"gen9fieldsdoubles",
+			"gen9fieldsfreeforall",
+			"gen9randomcrest",
+			"gen9fieldsmixandmega"
 		],
 		"past": true,
 		"parts": [],

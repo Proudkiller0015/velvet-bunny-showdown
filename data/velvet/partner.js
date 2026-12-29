@@ -27,6 +27,7 @@
 const fs = require('fs');
 const path = require('path');
 const types = require('./partner-types.js');
+const mix = require('./partner-mix.js');
 
 /**
  * The fan games, in the order the formats and the teambuilder's headings come in. A Pokemon says which
@@ -70,7 +71,7 @@ const MUSIC = {
 	sanctified: ['ps:spl-elite4', 'ps:bw-subway-trainer', 'ours:events/elite-four-dppt', 'ours:events/champion-cynthia'],
 	misc: ['all'],
 	gen9allfangames: ['all'],
-	gen9fields: ['rejuvenation', 'reborn'],
+	...Object.fromEntries(['gen9fields', 'gen9fieldsdoubles', 'gen9fieldsfreeforall', 'gen9randomcrest', 'gen9fieldsmixandmega'].map(id => [id, ['rejuvenation', 'reborn']])),
 };
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -308,9 +309,11 @@ exports.MUSIC = MUSIC;
 exports.TYPES = types.TYPES;
 const nameOf = game => `[Gen 9] ${game ? GAMES[game].name : EVERYTHING}`;
 exports.formatId = game => toID(nameOf(game));
-/** The format of the Fields (partner-fields.js, which nothing else reads). */
-exports.FIELDS_FORMAT = toID(`[Gen 9] ${FIELDS}`);
-const NAMES = [...Object.keys(GAMES).map(nameOf), nameOf(), `[Gen 9] ${FIELDS}`];
+/** The formats fought on the Fields (partner-fields.js, which nothing else reads), and the first of them. */
+const ON_FIELDS = [FIELDS, `${FIELDS} Doubles`, `${FIELDS} Free-For-All`, 'Random Crest', `${FIELDS} Mix and Mega`].map(name => `[Gen 9] ${name}`);
+exports.FIELDS_FORMATS = ON_FIELDS.map(toID);
+exports.FIELDS_FORMAT = exports.FIELDS_FORMATS[0];
+const NAMES = [...Object.keys(GAMES).map(nameOf), nameOf(), ...ON_FIELDS];
 const IDS = new Set(NAMES.map(toID));
 /** What they were called on 28 Dec 2026, when the section was "Partner": saved replays and teams still say it. */
 exports.OLD_IDS = {
@@ -348,6 +351,15 @@ exports.formats = (above = {}) => {
 		rated: false,
 		onChangeSet: formeByItem,
 	};
+	const fields = {
+		...common,
+		onValidateSet(set) {
+			return evasive(this.dex, set);
+		},
+		onBegin() { require('./partner-fields.js').begin(this); },
+		onBattleStart() { require('./partner-fields.js').start(this); },
+	};
+	const [singles, doubles, freeForAll, randomCrest, mixAndMega] = ON_FIELDS;
 	return [
 		...Object.keys(GAMES).flatMap(game => [...(above[game] || []), {
 			...common,
@@ -386,13 +398,41 @@ exports.formats = (above = {}) => {
 			},
 		},
 		{
-			...common, name: `[Gen 9] ${FIELDS}`,
+			...fields, name: singles,
 			desc: `${EVERYTHING}, fought on one of the Fields, which changes what Pok&eacute;mon, abilities and moves do there. Both players may pick the field during team preview. Unranked.`,
-			onValidateSet(set) {
-				return evasive(this.dex, set);
+		},
+		{
+			...fields, name: doubles, gameType: 'doubles',
+			desc: `[Gen 9] ${FIELDS} with two Pok&eacute;mon on each side. Unranked.`,
+			ruleset: [...common.ruleset, 'Gravity Sleep Clause'],
+		},
+		{
+			...fields, name: freeForAll, gameType: 'freeforall', tournamentShow: false,
+			desc: `[Gen 9] ${FIELDS} for four players, everybody against everybody. Challenge one, then <code>/addplayer</code> the other two. Unranked.`,
+		},
+		{
+			name: randomCrest, mod: common.mod, team: 'random',
+			desc: 'Randomized teams of Pok&eacute;mon that have a Crest, each with its own, on a random field. Unranked.',
+			ruleset: ['Obtainable', 'Species Clause', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Freeze Clause Mod', 'Endless Battle Clause', 'Illusion Level Mod', 'Terastal Clause'],
+			ladder: false, searchShow: false, challengeShow: true, tournamentShow: true, rated: false,
+			onBegin() { require('./partner-fields.js').begin(this, { pick: false }); },
+			onBattleStart: fields.onBattleStart,
+		},
+		{
+			...fields, name: mixAndMega,
+			desc: `[Gen 9] ${FIELDS} where any Pok&eacute;mon can hold any Mega Stone, the fan games' too, or any item that brings a forme, and takes what the forme changes. Unranked.`,
+			ruleset: [...common.ruleset, 'Overflow Stat Mod', 'Sleep Moves Clause'],
+			banlist: mix.BANS,
+			restricted: mix.RESTRICTED,
+			...mix.HANDLERS,
+			onBegin() {
+				require('./partner-fields.js').begin(this);
+				mix.begin(this);
 			},
-			onBegin() { require('./partner-fields.js').begin(this); },
-			onBattleStart() { require('./partner-fields.js').start(this); },
+			onBattleStart() {
+				mix.start(this);
+				require('./partner-fields.js').start(this);
+			},
 		},
 	];
 };

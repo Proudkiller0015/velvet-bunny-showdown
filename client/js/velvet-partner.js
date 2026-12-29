@@ -618,7 +618,7 @@
 		var runMajor = proto.runMajor;
 		proto.runMajor = function (args) {
 			if (args[0] === 'tier' && P.isFormat(args[1])) P.need(P.gameOf(args[1]));
-			if (args[0] === 'tier' && P.idOf(args[1]) === P.fields) fetchNow(['fields']);
+			if (args[0] === 'tier' && P.fields.indexOf(P.idOf(args[1])) >= 0) fetchNow(['fields']);
 			return runMajor.apply(this, arguments);
 		};
 		var changeWeather = proto.changeWeather;
@@ -667,7 +667,7 @@
 			var format = (/^battle-([a-z0-9]+)-/.exec(id) || [])[1];
 			if (!battle || !P.isFormat(format)) continue;
 			P.need(P.gameOf(format));
-			if (format === P.fields) fetchNow(['fields']);
+			if (P.fields.indexOf(format) >= 0) fetchNow(['fields']);
 			if (!battle.stepQueue || !battle.stepQueue.length || !battle.resetToCurrentTurn) continue;
 			battle.resetToCurrentTurn();
 			if (!room.updateControls) continue;
@@ -703,7 +703,7 @@
 		var update = room.updateTeamControls;
 		room.updateTeamControls = function () {
 			update.apply(this, arguments);
-			if (this.id.indexOf('battle-' + P.fields + '-')) return;
+			if (P.fields.indexOf(this.id.split('-')[1]) < 0) return;
 			fetchNow(['fields']);
 			var picked = this.partnerPick || 'none';
 			var options = '<option value="none">Any field</option>';

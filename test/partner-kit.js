@@ -22,7 +22,7 @@ const mon = kit.mon = (species, item = '', moves = ['splash'], extra = {}) => ({
 const PLAIN = kit.PLAIN = { ability: 'No Ability' };
 const wall = kit.wall = (moves = ['splash'], extra = {}) => mon('Blissey', '', moves, { ability: 'No Ability', evs: { hp: 252, atk: 0, def: 252, spa: 0, spd: 0, spe: 0 }, ...extra });
 
-const battle = kit.battle = (mine, theirs, { doubles = false, lucky = false, seed = [1, 2, 3, 4], weather, format: id = FORMAT, preview } = {}) => {
+const battle = kit.battle = (mine, theirs, { doubles = false, lucky = false, seed = [1, 2, 3, 4], weather, format: id = FORMAT, preview, more = [] } = {}) => {
 	const list = team => [team].flat();
 	const format = doubles ? Object.assign(Object.create(Dex.formats.get(id)), { gameType: 'doubles' }) : Dex.formats.get(id);
 	const b = new Battle({ format, formatid: format.id, seed });
@@ -39,19 +39,21 @@ const battle = kit.battle = (mine, theirs, { doubles = false, lucky = false, see
 	};
 	b.setPlayer('p1', { team: list(mine) });
 	b.setPlayer('p2', { team: list(theirs) });
+	// Players 3 and 4, where everybody fights for themselves.
+	more.forEach((team, i) => b.setPlayer(`p${i + 3}`, { team: list(team) }));
 	if (preview) preview(b);
-	b.choose('p1', 'default');
-	b.choose('p2', 'default');
+	for (const side of b.sides) b.choose(side.id, 'default');
 	if (weather) b.field.setWeather(weather, b.p2.active[0]);
 	b.me = b.p1.active[0];
 	b.foe = b.p2.active[0];
 	return b;
 };
-const turn = kit.turn = (b, p1 = 'move 1', p2 = 'move 1') => {
+const turn = kit.turn = (b, p1 = 'move 1', p2 = 'move 1', ...more) => {
 	const from = b.log.length;
 	b.dealt.length = 0;
 	assert.ok(b.choose('p1', p1), `${kit.now}: p1 ${p1}: ${b.p1.choice.error}`);
 	assert.ok(b.choose('p2', p2), `${kit.now}: p2 ${p2}: ${b.p2.choice.error}`);
+	b.sides.slice(2).forEach((side, i) => assert.ok(b.choose(side.id, more[i] || 'default'), `${kit.now}: ${side.id} ${more[i]}: ${side.choice.error}`));
 	return b.log.slice(from).join('\n');
 };
 
