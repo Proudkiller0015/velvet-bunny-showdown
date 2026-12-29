@@ -36,6 +36,8 @@ const GAMES = {
 	// Its trainers go up to level 120, and so do its battles between players.
 	insurgence: { name: 'Insurgence', gen: 6, from: ['insurgence'], types: ['Crystal'], level: 120, rules: ['Standard', 'Max Level = 120', 'Default Level = 120', 'Overflow Stat Mod'] },
 	uranium: { name: 'Uranium', gen: 6, from: ['uranium'], types: ['Nuclear'] },
+	// Its own two moves that raise evasion go the way of Double Team, and Shadow Tag goes as in the generation's OU: Yamask and Cofagrigus, who have no other ability, are Uber for it.
+	blazingemerald: { name: 'Blazing Emerald', gen: 6, from: ['blazingemerald'], types: ['Neutral'], bans: ['Uber', 'AG', 'Shadow Tag', 'Audacity', 'Twirlenade'] },
 };
 const BANS = ['Uber', 'AG'];
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');

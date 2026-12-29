@@ -99,7 +99,7 @@ for (const [game, { gen, from }] of Object.entries(GAMES)) {
 	for (const table of ['moves', 'abilities', 'items']) {
 		out[table] = {};
 		for (const [id, now] of Object.entries(source[table] || {})) {
-			const was = dex[table].get(id);
+			const was = OWN[table][id] ? Dex.mod(partner.MOD.id)[table].get(id) : dex[table].get(id);
 			if (!was.exists) throw new Error(`${game}: no ${id} among the ${table}`);
 			const row = Object.fromEntries(Object.entries(now).filter(([key, value]) => !same(value, was[key])));
 			if (Object.keys(row).length) out[table][id] = row;

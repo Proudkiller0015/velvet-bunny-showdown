@@ -373,6 +373,7 @@ config/              Showdown config, copied into the package before boot
 - Fangames, "[Gen 6] Infinity OU" and the like: each fan game's own format, with what the game changes in official Pokémon: the games' makers as
   above, tiers and rules from what the Dawn / Chromatic server has public. The changes, movepools and (but for
   Infinity) tiers of Infinity, Insurgence and Uranium are from Pokéathlon's Showdown server, MIT:
-  `data/velvet/partner-licenses.txt`.
+  `data/velvet/partner-licenses.txt`; Blazing Emerald's from the game's public spreadsheet by TheWiserLemon and its
+  Fandom wiki.
 - Fangames: Fields: the Fields of the Chromatic League (Dawn), from its public Field Manual; the idea and many of
   the effects are from Pokémon Reborn and Pokémon Rejuvenation. Backdrops: Pokémon Showdown.

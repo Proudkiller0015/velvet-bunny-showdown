@@ -182,6 +182,101 @@ const CASES = {
 		},
 		'the Stick is Barand\'s': () => is([dex.items.get('stick').onModifyCritRatio(1, { baseSpecies: { baseSpecies: 'Barand' } }), dex.items.get('stick').itemUser], [3, ['Barand', 'Barand-Nuclear']], 'two stages'),
 	},
+	blazingemerald: {
+		'its own abilities for a kind of move': () => {
+			const at = (ability, move, foe = 'Snorlax') => use(mon('Mew', [move], { ability }), mon(foe, ['splash'], NONE)).damage;
+			for (const [ability, move, other] of [['Insatiable', 'gigadrain', 'energyball'], ['Laser Focus', 'icebeam', 'thunderbolt'], ['Specialist', 'surf', 'scald']]) {
+				near(at(ability, move) / at('No Ability', move), 1.5, `${ability}: ${move}`);
+				near(at(ability, other) / at('No Ability', other), 1, `${ability}: not ${other}`);
+			}
+			const solar = ability => { const b = battle(mon('Mew', ['solarbeam'], { ability }), mon('Snorlax', ['splash'], NONE)); turn(b); turn(b); return b.dealt[0].damage; };
+			near(solar('Composed') / solar('No Ability'), 1.5, 'Composed: solarbeam');
+			for (const [ability, type] of [['Pixilate', 'Fairy'], ['Refrigerate', 'Ice'], ['Aerilate', 'Flying'], ['Galvanize', 'Electric']]) {
+				near(at(ability, 'swift') / at('No Ability', 'swift'), 1.2, ability);
+				is(use(mon('Mew', ['swift'], { ability }), mon('Snorlax', ['splash'], NONE)).hits[0].type, type, `${ability}: its type`);
+			}
+		},
+		'Lithe': () => {
+			const at = (ability, status) => { const b = battle(mon('Mew', ['splash'], { ability }), mon('Mew')); if (status) b.me.setStatus(status, b.foe); return b.me.getActionSpeed(); };
+			is([at('Lithe') === at('No Ability'), at('Lithe', 'psn') === 2 * at('No Ability'), at('Lithe', 'par') === 2 * at('No Ability')], [true, true, true], 'double, paralysed or not');
+		},
+		'Tenacious, Lucky Star and Foul Shroud': () => {
+			const at = ability => use(mon('Mew', ['strength'], NONE), mon('Snorlax', ['splash'], { ability })).damage;
+			near(at('Tenacious') / at('No Ability'), 0.5, 'double Defense');
+			const b = battle(mon('Mew', ['splash'], { ability: 'Lucky Star' }), mon('Mew', ['splash'], { ability: 'Foul Shroud' }));
+			const sure = () => b.runEvent('ModifyAccuracy', b.foe, b.me, dex.getActiveMove('firepunch'), 70);
+			is(sure(), 91, '1.3 times the accuracy');
+			b.field.setWeather('eclipse', b.me);
+			near(sure() / 91, 0.8, 'and 0.8 against the Shroud in an Eclipse', 0.02);
+		},
+		'Prowler': () => {
+			const at = ability => { const b = battle(mon('Mew', ['mirrormove'], { ability }), mon('Snorlax', ['strength'], NONE)); turn(b); const n = b.dealt.length; turn(b); return b.dealt.slice(n).concat(b.dealt).find(hit => hit.by === 'p1').damage; };
+			near(at('Prowler') / at('No Ability'), 2, 'a copied move twice as strong');
+		},
+		'Sturdy, Rough Skin and Truant': () => {
+			const weak = mon('Shuckle', ['splash'], { ability: 'Sturdy', level: 1 });
+			is(use(mon('Mew', ['strength'], NONE), weak).b.foe.hp, 0, 'Sturdy survives nothing');
+			is(use(mon('Mew', ['strength'], NONE), { ...weak, ability: 'Resolute' }).b.foe.hp, 1, 'Resolute does');
+			const { b } = use(mon('Mew', ['tackle'], NONE), mon('Snorlax', ['splash'], { ability: 'Rough Skin' }));
+			near((b.me.maxhp - b.me.hp) / b.me.maxhp, 1 / 16, 'a sixteenth');
+			const c = battle(mon('Slaking', ['splash']), mon('Mew'));
+			c.me.hp = 50;
+			turn(c);
+			const before = c.me.hp;
+			turn(c);
+			is([before, c.me.hp], [50, 50 + Math.floor(c.me.maxhp / 8)], 'an eighth for loafing');
+		},
+		'Forecast': () => {
+			const seen = new Set();
+			for (let seed = 1; seed <= 30; seed++) {
+				const b = battle(mon('Castform'), mon('Mew'), { seed: [seed, 2, 3, 4] });
+				seen.add(`${b.field.weather} ${b.me.species.name}`);
+			}
+			is([...seen].sort(), ['hail Castform-Snowy', 'raindance Castform-Rainy', 'sunnyday Castform-Sunny'], 'a weather of its own');
+		},
+		'its own moves': () => {
+			const beguile = before => use(mon('Mew', ['beguile'], NONE), mon('Snorlax', ['splash'], NONE), { before }).b.foe.hp;
+			ok(beguile() > 0, 'Beguile hits');
+			is(beguile(b => { b.foe.volatiles.attract = { id: 'attract', source: b.me, target: b.foe }; }), 0, 'and faints an infatuated target');
+			ok(use(mon('Mew', ['starstormbe'], NONE), mon('Snorlax', ['protect'], NONE)).damage > 0, 'Starstorm through Protect');
+			const b = battle(mon('Mew', ['audacity'], NONE), mon('Snorlax', ['splash'], NONE));
+			turn(b);
+			is([b.me.boosts.atk, b.me.boosts.spe, b.me.boosts.evasion], [2, 2, 6], 'Audacity');
+			for (let i = 0; i < 3; i++) if (b.me.hp) turn(b);
+			is(b.me.hp, 0, 'and its price');
+			const { b: c } = use(mon('Mew', ['twirlenade'], NONE), mon('Snorlax', ['splash'], NONE));
+			ok(c.me.boosts.spe === 2 && c.me.boosts.evasion === 1 && c.me.volatiles.confusion, 'Twirlenade');
+			const d = battle(mon('Unown', ['replicate']), mon('Jolteon', ['growl'], NONE));
+			turn(d);
+			is(d.me.moves, ['growl'], 'Replicate');
+			is([dex.moves.get('taiga').critRatio, dex.moves.get('pummel').secondary.self.boosts.atk], [2, 1], 'Taiga and Pummel');
+		},
+		'its changes in official moves': () => {
+			const after = (move, before, foe = 'Snorlax') => use(mon('Mew', [move], NONE), mon(foe, ['splash'], NONE), { before }).b;
+			is(after('flash').foe.boosts.accuracy, -1, 'Flash lowers accuracy');
+			ok(after('flash').foe.hp < after('flash').foe.maxhp, 'and hurts');
+			is(after('rocksmash').foe.boosts.def, -1, 'Rock Smash');
+			ok(!after('gust', b => b.p1.addSideCondition('spikes', b.foe)).p1.sideConditions.spikes, 'Gust blows Spikes away');
+			const wave = after('psywave', b => { b.me.boosts.atk = 2; b.foe.boosts.spd = 3; });
+			is([wave.me.boosts.atk, wave.foe.boosts.spd], [0, 0], 'Psywave resets');
+			is(use(mon('Mew', ['bonerush'], NONE), mon('Snorlax', ['splash'], NONE)).hits.length, 1, 'Bone Rush hits once');
+			is([dex.moves.get('heatwave').secondary.chance, dex.moves.get('triattack').secondaries.length, dex.moves.get('twister').priority], [50, 3, 1], 'Heat Wave, Tri Attack, Twister');
+			is([dex.moves.get('boltblitz').category, dex.moves.get('ragingwaves').category, dex.moves.get('crystalize').type, dex.moves.get('wickedlash').basePower], ['Special', 'Special', 'Rock', 110], 'and those Dawn has otherwise');
+			const b = battle([mon('Mew', ['beatup'], NONE), mon('Mew'), mon('Mew')], mon('Snorlax', ['splash'], NONE));
+			turn(b);
+			is(b.dealt.filter(hit => hit.by === 'p1').length, 3, 'Beat Up, one each');
+			const vow = battle([mon('Mew', ['knightsvow'], NONE), mon('Mew')], mon('Snorlax', ['splash'], NONE));
+			vow.p1.pokemon[1].status = 'brn';
+			turn(vow);
+			is([vow.p1.pokemon[1].status, vow.me.boosts.def], ['', 1], "Knight's Vow for the whole party");
+		},
+		'no evasion, no Shadow Tag, no Megas': () => {
+			ok(refused(mon('Spinda', ['twirlenade'])) && refused(mon('Hitmontop', ['audacity'])), 'the moves');
+			ok(refused(mon('Xatu', ['psychic'], { ability: 'Shadow Tag' })), 'the ability');
+			ok(refused(mon('Charizard', ['flamethrower'], { item: 'Charizardite X' })) && refused(mon('Pidgeot', ['fly'])), 'nobody who is not there');
+			is([dex.species.get('Clefable').baseStats.spa, dex.species.get('Goomy').tier], [100, 'Uber'], 'its stats, and its Goomy');
+		},
+	},
 };
 
 /** What the generation itself asks for, and a later one would not. */
