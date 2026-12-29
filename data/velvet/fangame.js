@@ -39,6 +39,8 @@ const GAMES = {
 	// Its battles between players have critical hits of 1.5 times the damage, not the generation's 2. Regigigas is without its Slow Start by Titan.
 	xenoverse: { name: 'Xenoverse', gen: 5, from: ['xenoverse'], types: ['Sound'], crit: 1.5, bans: ['Uber', 'AG', 'Regigigas + Titan'] },
 	daybreak: { name: 'Daybreak', gen: 7, from: ['daybreak'] },
+	// Nothing there gives evasion, so what is banned for it is not.
+	untamed: { name: 'Untamed', gen: 8, from: ['untamed'], rules: ['Standard NatDex', 'Terastal Clause', 'Z-Move Clause', 'Dynamax Clause'], unbans: ['Sand Veil', 'Snow Cloak', 'Double Team', 'Minimize'] },
 	// Its own two moves that raise evasion go the way of Double Team, and Shadow Tag goes as in the generation's OU: Yamask and Cofagrigus, who have no other ability, are Uber for it.
 	blazingemerald: { name: 'Blazing Emerald', gen: 6, from: ['blazingemerald'], types: ['Neutral'], bans: ['Uber', 'AG', 'Shadow Tag', 'Audacity', 'Twirlenade'] },
 };
@@ -113,6 +115,7 @@ function apply(dex, id) {
 	}
 	adopt(Abilities, own(id).ABILITIES || {}, ability);
 	adopt(Moves, own(id).MOVES || {}, move);
+	adopt(Items, own(id).ITEMS || {}, item => ({ ...item, gen }));
 	// What some of them have from yet another game.
 	for (const [of, what] of Object.entries(it.borrow || {})) {
 		const { ABILITIES = {}, MOVES = {} } = code(of);
@@ -251,6 +254,7 @@ exports.formats = () => Object.fromEntries(Object.entries(GAMES).map(([id, { nam
 	rated: false,
 	fanGame: id, // read by the bot's team builder too
 	onChangeSet: partner.parts.formeByItem,
+	...own(id).FORMAT,
 	...(crit ? { onModifyMove(move) { move.critModifier ||= crit; } } : {}),
 	onValidateSet(set) {
 		const species = this.dex.species.get(set.species);

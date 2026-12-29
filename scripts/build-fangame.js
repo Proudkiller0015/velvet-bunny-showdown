@@ -39,13 +39,13 @@ function ownOf(id, dex) {
 	const section = Dex.mod(partner.MOD.id);
 	const fresh = (table, entries = {}) => Object.fromEntries(Object.entries(entries).filter(([what]) => dex[table].get(what).exists && !section[table].get(what).exists));
 	const { LIKE = {}, FIELDS, TEXT, ...code } = rulesets.RULESETS[id] ? rulesets.code(id) : fangame.own(id);
-	const [MOVES, ABILITIES, ITEMS] = [fresh('moves', code.MOVES), fresh('abilities', code.ABILITIES), fresh('items', code.ITEMS && code.ITEMS(Dex.data.Items))];
+	const [MOVES, ABILITIES, ITEMS] = [fresh('moves', code.MOVES), fresh('abilities', code.ABILITIES), fresh('items', typeof code.ITEMS === 'function' ? code.ITEMS(Dex.data.Items) : code.ITEMS)];
 	const pick = (from, keys) => Object.fromEntries(keys.filter(k => from[k] !== undefined && from[k] !== '' && from[k] !== null).map(k => [k, from[k]]));
 	const rows = (table, ids, keys) => Object.fromEntries(Object.keys(ids).map(what => [what, pick(dex[table].get(what), keys)]));
 	for (const move of Object.keys(MOVES)) if (!Dex.moves.get(LIKE[move]).exists) throw new Error(`no animation for ${move}`);
 	const moves = rows('moves', MOVES, ['num', 'accuracy', 'basePower', 'category', 'name', 'pp', 'priority', 'flags', 'secondary', 'drain', 'recoil', 'multihit', 'critRatio', 'target', 'type', 'desc', 'shortDesc', 'gen']);
 	const abilities = rows('abilities', ABILITIES, ['num', 'name', 'desc', 'shortDesc', 'rating', 'flags', 'gen']);
-	const items = rows('items', ITEMS, ['num', 'name', 'spritenum', 'megaStone', 'itemUser', 'desc', 'shortDesc', 'gen']);
+	const items = rows('items', ITEMS, ['num', 'name', 'spritenum', 'megaStone', 'itemUser', 'fling', 'isBerry', 'naturalGift', 'desc', 'shortDesc', 'gen']);
 	const search = [[moves, 'move'], [abilities, 'ability'], [items, 'item']].flatMap(([table, type]) => Object.keys(table).map(what => [what, type, offsetsFor(table[what].name)]));
 	// By its second word too: "seed" for Fiery Seed.
 	const aliases = search.flatMap(([what, type]) => {
