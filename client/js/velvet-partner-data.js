@@ -4,14 +4,11 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "e876a1ee",
+	"version": "36bfbbb0",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
-		"gen9fieldsdoubles": "",
-		"gen9fieldsfreeforall": "",
-		"gen9randomcrest": "",
-		"gen9fieldsmixandmega": "",
+		"gen9rejuvenationrebornou": "",
 		"gen9rejuvenationreborn": "rejuvenationreborn",
 		"gen9infinity": "infinity",
 		"gen9digimon": "digimon",
@@ -47,10 +44,7 @@ window.VelvetPartner = {
 	},
 	"fields": [
 		"gen9fields",
-		"gen9fieldsdoubles",
-		"gen9fieldsfreeforall",
-		"gen9randomcrest",
-		"gen9fieldsmixandmega"
+		"gen9rejuvenationrebornou"
 	],
 	"music": {
 		"rejuvenationreborn": [
@@ -90,22 +84,6 @@ window.VelvetPartner = {
 			"all"
 		],
 		"gen9fields": [
-			"rejuvenation",
-			"reborn"
-		],
-		"gen9fieldsdoubles": [
-			"rejuvenation",
-			"reborn"
-		],
-		"gen9fieldsfreeforall": [
-			"rejuvenation",
-			"reborn"
-		],
-		"gen9randomcrest": [
-			"rejuvenation",
-			"reborn"
-		],
-		"gen9fieldsmixandmega": [
 			"rejuvenation",
 			"reborn"
 		]
@@ -1595,6 +1573,32 @@ window.VelvetPartner = {
 				"Last Respects",
 				"Shed Tail"
 			]
+		},
+		"gen9rejuvenationrebornou": {
+			"id": "rejuvenationreborn",
+			"name": "Rejuvenation / Reborn",
+			"gen": 9,
+			"mod": "gen9rejuvenationreborn",
+			"games": [
+				"rejuvenationreborn"
+			],
+			"banned": [
+				"OUBL",
+				"Uber",
+				"AG",
+				"Arena Trap",
+				"Moody",
+				"Power Construct",
+				"Shadow Tag",
+				"King's Rock",
+				"Quick Claw",
+				"Razor Fang",
+				"Assist",
+				"Baton Pass",
+				"Last Respects",
+				"Shed Tail"
+			],
+			"as": "gen9nationaldex"
 		},
 		"gen9radicalredou": {
 			"id": "radicalred",

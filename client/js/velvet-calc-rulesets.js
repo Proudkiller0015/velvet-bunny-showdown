@@ -88,6 +88,82 @@ window.VELVET_RULESETS = [
 		]
 	},
 	{
+		"id": "gen9rejuvenationreborn",
+		"name": "Rejuvenation / Reborn OU",
+		"group": "Fangames",
+		"mod": "gen9rejuvenationreborn",
+		"gen": 9,
+		"formats": [
+			"gen9rejuvenationrebornou"
+		],
+		"past": true,
+		"parts": [],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Hadron Engine": ["", "electricterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["snowscape", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword",
+			"Defragment",
+			"Saccharine Nectar"
+		],
+		"weathers": [
+			["hail", "Hail"]
+		],
+		"terrains": [],
+		"places": [
+			["acidicwasteland", "Acidic Wasteland"],
+			["ancientruins", "Ancient Ruins"],
+			["ashenbeach", "Ashen Beach"],
+			["bewitchedwoods", "Bewitched Woods"],
+			["blessedsanctum", "Blessed Sanctum"],
+			["cave", "Cave"],
+			["corrosivemist", "Corrosive Mist"],
+			["desertfield", "Desert Field"],
+			["dragonsden", "Dragon's Den"],
+			["eclipsefield", "Eclipse Field"],
+			["fable", "Fable"],
+			["factoryfield", "Factory Field"],
+			["flowergarden", "Flower Garden"],
+			["forgottenbattlefield", "Forgotten Battlefield"],
+			["glitchfield", "Glitch Field"],
+			["hauntedgraveyard", "Haunted Graveyard"],
+			["inversefield", "Inverse Field"],
+			["junglefield", "Jungle Field"],
+			["rainbowfield", "Rainbow Field"],
+			["ringarena", "Ring Arena"],
+			["skyfield", "Sky Field"],
+			["snowypeaks", "Snowy Peaks"],
+			["starlightarena", "Starlight Arena"],
+			["tempestfield", "Tempest Field"],
+			["thunderingplateau", "Thundering Plateau"],
+			["undercolony", "Undercolony"],
+			["underwater", "Underwater"],
+			["volcanictop", "Volcanic Top"],
+			["waterssurface", "Water's Surface"]
+		],
+		"sides": [
+			["arenitewall", "Arenite Wall"],
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
+	},
+	{
 		"id": "fangames",
 		"name": "All Fangames",
 		"group": "Fangames",

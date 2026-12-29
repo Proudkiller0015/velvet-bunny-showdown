@@ -33,7 +33,8 @@ const OUT = path.join(ROOT, 'client', 'calc');
 const CHECK = process.argv.includes('--check');
 const HERE = path.join(__dirname, 'calc-engine');
 const { RULESETS } = require(path.join(HERE, 'rulesets.js'));
-const { FIELDS_FORMAT } = require(path.join(ROOT, 'data', 'velvet', 'partner.js'));
+require(path.join(ROOT, 'data', 'velvet', 'fangame.js')); // adds its own to the Fields' formats
+const { FIELDS_FORMATS } = require(path.join(ROOT, 'data', 'velvet', 'partner.js'));
 
 const read = file => fs.readFileSync(path.join(DIST, file), 'utf8').replace(/^\/\/# sourceMappingURL=.*$/m, '');
 const data = (file, table) => require(path.join(DIST, 'data', file))[table];
@@ -223,7 +224,7 @@ const rulesets = Object.entries(RULESETS).map(([id, ruleset]) => {
 	}
 	weathers.delete('');
 	terrains.delete('');
-	const places = formats.includes(FIELDS_FORMAT) ? Object.entries(engine.require('./data/velvet/partner-fields.js').FIELDS).map(([place, field]) => [place, field.name]) : [];
+	const places = formats.some(format => FIELDS_FORMATS.includes(format)) ? Object.entries(engine.require('./data/velvet/partner-fields.js').FIELDS).map(([place, field]) => [place, field.name]) : [];
 	// (Hail and Snow are official, but the ninth generation's page has no button for the one, nor an older one's for the other.)
 	const noButton = condition => (condition === 'hail' && dex.gen > 8) || (condition === 'snowscape' && dex.gen < 9 && !dex.moves.get(condition).isNonstandard);
 	const named = list => by([...list].filter(condition => isNew(condition) || noButton(condition)).map(condition => [condition, title(condition)]));

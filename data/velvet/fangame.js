@@ -62,6 +62,12 @@ const GAMES = {
 		name: 'Espionage', gen: 9, from: ['espionage'], all: true,
 		bans: ['Uber', 'AG', 'Arena Trap', 'Moody', 'Sand Veil', 'Shadow Tag', 'Snow Cloak', "King's Rock", 'Razor Fang', 'Baton Pass', 'Last Respects', 'Shed Tail'],
 	},
+	// The National Dex Fields of the Dawn / Chromatic server, with these two games' own alone (`fields`: fought on the Fields).
+	rejuvenationreborn: {
+		name: 'Rejuvenation / Reborn', gen: 9, from: ['rejuvenationreborn'], fields: true, rules: ['Standard NatDex', 'Dynamax Clause', 'Freeze Clause Mod'],
+		bans: ['Uber', 'AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', "King's Rock", 'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail'],
+		unbans: ['Roaring Moon', 'Houndstone', 'Shedinja', 'Blaziken', 'Gholdengo', 'Melmetal', 'Regieleki', 'Walking Wake', 'Dragapult', 'Light of Ruin', 'Booster Energy', 'Sand Veil', 'Snow Cloak'],
+	},
 	// There is no Terastallizing in it.
 	radicalred: { name: 'Radical Red', gen: 9, from: ['radicalred'], rules: ['Standard', 'Terastal Clause'] },
 };
@@ -72,6 +78,8 @@ const words = text => (text || '').split(' ').filter(Boolean);
 const modOf = id => `gen${GAMES[id].gen}${id}`;
 const nameOf = id => GAMES[id].format || `[Gen ${GAMES[id].gen}] ${GAMES[id].name} OU`;
 const FORMATS = Object.fromEntries(Object.keys(GAMES).map(id => [toID(nameOf(id)), id]));
+// Whoever asks about a Fields battle (the command to pick one, the client, the calculators) asks partner.js.
+for (const id of Object.keys(GAMES)) if (GAMES[id].fields && !partner.FIELDS_FORMATS.includes(toID(nameOf(id)))) partner.FIELDS_FORMATS.push(toID(nameOf(id)));
 /** A forme that only plays where it is named: the others come with their Pokemon. */
 const APART = /^(Mega|Primal|Alola|Galar|Hisui|Paldea|Gmax|Totem|Starter|Eternamax)|-(Mega|Gmax|Totem)/;
 /** The server knows the tier above OU as Uber alone. */

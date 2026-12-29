@@ -146,6 +146,25 @@ const CASES = {
 			is([dex.species.get('agumon').baseStats.atk, section.species.get('agumon').baseStats.atk, section.species.get('dorumon').exists, Dex.species.get('dorumon').exists], [60, 75, false, false], "Infinity's Agumon there");
 		},
 	},
+	rejuvenationreborn: {
+		'the Fields': () => {
+			ok(partner.FIELDS_FORMATS.includes(format.id) && !partner.isFormat(format.id), 'one of their formats');
+			const b = battle(mon('Garchomp'), mon('Mew'), { preview: b => is([require('pokemon-showdown/dist/data/velvet/partner-fields.js').pick(b, b.p1, 'Volcanic Top')], [true], 'picked') });
+			const log = b.log.join('\n');
+			ok(/Pick a field/.test(log) && /-fieldstart\|move: Volcanic Top/.test(log) && b.field.pseudoWeather.volcanictop, 'fought on the one that was picked');
+			ok(/-fieldstart\|move: /.test(battle(mon('Garchomp'), mon('Mew')).log.join('\n')), 'and on any without a pick');
+		},
+		'Crests and Megas of these two alone': () => {
+			is(refused(mon('Luxray', ['wildcharge'], { item: 'Luxray Crest' })), null, "Luxray's Crest");
+			is(refused(mon('Charizard', ['flamethrower'], { item: 'Charizardite X' })), null, 'an official Mega Stone');
+			ok(refused(mon('Charizard', ['flamethrower'], { item: 'Charizardite Z' })), 'no other game\'s');
+			ok(refused(mon('Sneasler-Aevian', [[...dex.species.getMovePool('sneasleraevian')][0]])), 'Sneasler-Aevian is Uber');
+		},
+		'who the rules bring back': () => {
+			for (const name of ['Roaring Moon', 'Houndstone', 'Blaziken', 'Gholdengo', 'Dragapult', 'Regieleki']) is(refused(mon(name, ['protect'])), null, name);
+			ok(refused(mon('Houndstone', ['lastrespects'])) && refused(mon('Mewtwo', ['psychic'])) && refused(mon('Kyogre', ['surf'])), 'and who they do not');
+		},
+	},
 	insurgence: {
 		'level 120': () => {
 			is([refused(mon('Garchomp', ['earthquake'], { level: 120 })), !!refused(mon('Garchomp', ['earthquake'], { level: 121 }))], [null, true], 'allowed, and no more');
@@ -768,7 +787,7 @@ function mechanics() {
 	near((c.foe.maxhp - c.foe.hp) / c.foe.maxhp, gen >= 7 ? 1 / 16 : 1 / 8, 'a burn', 0.05);
 	for (const table of ['abilities', 'moves']) is(dex[table].all().filter(row => row.exists && !row.isNonstandard && !row.name).map(row => row.id), [], `${table} without code`);
 	const { p1 } = b;
-	is([!!p1.active[0].canTerastallize, !!p1.canDynamaxNow()], [id === 'espionage', false], 'no Terastallizing (but in Espionage) or Dynamaxing');
+	is([!!p1.active[0].canTerastallize, !!p1.canDynamaxNow()], [['espionage', 'rejuvenationreborn'].includes(id), false], 'no Terastallizing (but in two) or Dynamaxing');
 }
 
 /** Who is in and who is not. */
@@ -847,7 +866,7 @@ function client(data, customs) {
 	const pool = text => (text.match(/../g) || []).map(two => ids[parseInt(two, 36)]);
 	for (const m of Object.keys(file.learnsets).filter((_, i) => i % 40 === 0)) {
 		const { ruleTable } = new TeamValidator(format);
-		is(pool(file.learnsets[m]), [...dex.species.getMovePool(m, fangame.natdex(id))].filter(move => !dex.moves.get(move).isNonstandard && !ruleTable.isBanned(`move:${move}`)).sort(), `the client's movepool of ${m}`);
+		is(pool(file.learnsets[m]), [...dex.species.getMovePool(m, fangame.natdex(id))].filter(move => (!dex.moves.get(move).isNonstandard || fangame.natdex(id)) && !ruleTable.isBanned(`move:${move}`)).sort(), `the client's movepool of ${m}`);
 	}
 }
 

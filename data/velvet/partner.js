@@ -309,7 +309,7 @@ exports.MUSIC = MUSIC;
 exports.TYPES = types.TYPES;
 const nameOf = game => `[Gen 9] ${game ? GAMES[game].name : EVERYTHING}`;
 exports.formatId = game => toID(nameOf(game));
-/** The formats fought on the Fields (partner-fields.js, which nothing else reads), and the first of them. */
+/** The formats fought on the Fields (partner-fields.js, which nothing else reads), and the first of them. (fangame.js adds one.) */
 const ON_FIELDS = [FIELDS, `${FIELDS} Doubles`, `${FIELDS} Free-For-All`, 'Random Crest', `${FIELDS} Mix and Mega`].map(name => `[Gen 9] ${name}`);
 exports.FIELDS_FORMATS = ON_FIELDS.map(toID);
 exports.FIELDS_FORMAT = exports.FIELDS_FORMATS[0];
