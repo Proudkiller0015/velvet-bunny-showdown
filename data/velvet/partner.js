@@ -54,6 +54,24 @@ const GAMES = {
 };
 const EVERYTHING = 'All Fangames';
 const FIELDS = 'Fields';
+/**
+ * Whose battle music plays where, by a game's id or a format's: games of the music's own index
+ * (Config.velvetMusic + index.json), tracks of the sound menu ('ps:' Showdown's, 'ours:' this server's), or
+ * 'all' of the index. A game that isn't here plays the index's game of its own name; none there, or an
+ * empty list: Showdown's music as everywhere. A format of `fan` goes by its own id, then its game's.
+ */
+const MUSIC = {
+	rejuvenationreborn: ['rejuvenation', 'reborn'],
+	digimon: ['digimonworld'],
+	// Those without music of their own: official themes of the games they are made from, or that they play.
+	radicalred: ['ps:hgss-kanto-trainer', 'ps:hgss-johto-trainer', 'ps:bw2-kanto-gym-leader'],
+	blazingemerald: ['blazingemerald', 'ps:oras-trainer', 'ps:oras-rival', 'ours:events/trainer-rse'],
+	espionage: ['ps:xy-trainer', 'ps:xy-rival', 'ps:sm-trainer', 'ps:sm-rival'],
+	sanctified: ['ps:spl-elite4', 'ps:bw-subway-trainer', 'ours:events/elite-four-dppt', 'ours:events/champion-cynthia'],
+	misc: ['all'],
+	gen9allfangames: ['all'],
+	gen9fields: ['rejuvenation', 'reborn'],
+};
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const json = name => JSON.parse(fs.readFileSync(path.join(__dirname, `partner-${name}.json`), 'utf8'));
@@ -286,6 +304,7 @@ function formeByItem(set) {
 
 exports.MOD = { id: 'gen9partner', gen: 9, inherit: 'gen9' };
 exports.GAMES = GAMES;
+exports.MUSIC = MUSIC;
 exports.TYPES = types.TYPES;
 const nameOf = game => `[Gen 9] ${game ? GAMES[game].name : EVERYTHING}`;
 exports.formatId = game => toID(nameOf(game));

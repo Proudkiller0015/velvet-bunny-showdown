@@ -103,4 +103,7 @@ Config.defaultLanguage = 'en';
 // introduction: it picks who the ladder matches you against, which is what the
 // Battle! button then acts on. A second copy on the main menu could only send a
 // direct challenge, which is not how anyone plays the bot any more.
+// Where the fan games' battle music is: a site of its own (github.com/Proudkiller0015/velvet-bunny-music),
+// with its index.json. The one place that says so.
+Config.velvetMusic = 'https://proudkiller0015.github.io/velvet-bunny-music/';
 /*** end Velvet Bunny ***/

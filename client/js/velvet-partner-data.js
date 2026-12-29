@@ -42,6 +42,48 @@ window.VelvetPartner = {
 		"gen9partnerfields": "gen9fields"
 	},
 	"fields": "gen9fields",
+	"music": {
+		"rejuvenationreborn": [
+			"rejuvenation",
+			"reborn"
+		],
+		"digimon": [
+			"digimonworld"
+		],
+		"radicalred": [
+			"ps:hgss-kanto-trainer",
+			"ps:hgss-johto-trainer",
+			"ps:bw2-kanto-gym-leader"
+		],
+		"blazingemerald": [
+			"blazingemerald",
+			"ps:oras-trainer",
+			"ps:oras-rival",
+			"ours:events/trainer-rse"
+		],
+		"espionage": [
+			"ps:xy-trainer",
+			"ps:xy-rival",
+			"ps:sm-trainer",
+			"ps:sm-rival"
+		],
+		"sanctified": [
+			"ps:spl-elite4",
+			"ps:bw-subway-trainer",
+			"ours:events/elite-four-dppt",
+			"ours:events/champion-cynthia"
+		],
+		"misc": [
+			"all"
+		],
+		"gen9allfangames": [
+			"all"
+		],
+		"gen9fields": [
+			"rejuvenation",
+			"reborn"
+		]
+	},
 	"games": {
 		"rejuvenationreborn": {
 			"name": "Rejuvenation / Reborn",

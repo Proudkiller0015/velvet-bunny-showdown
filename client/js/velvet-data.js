@@ -3561,7 +3561,7 @@
 	 * picked a trainer avatar is not mistaken for one.
 	 */
 	/* MUSIC-DATA-START: written by scripts/build-battle-music.js - edit the data files, not this. */
-	var MUSIC_LOOP = {"legends/mew":[0,77000],"legends/raikou":[0,106000],"legends/entei":[0,91000],"legends/suicune":[0,177000],"legends/hooh":[0,112000],"legends/lugia":[0,77000],"legends/weather-trio":[0,94000],"legends/deoxys":[0,159000],"legends/regis":[0,95000],"legends/sinnoh-legendary":[0,63000],"legends/lake-trio":[0,112000],"legends/dialga-palkia":[0,157000],"legends/giratina":[0,223000],"legends/unova-legendary":[0,196000],"legends/reshiram-zekrom":[0,265000],"legends/kyurem":[0,265000],"legends/kyurem-black-white":[0,229000],"legends/mewtwo":[0,176000],"legends/xerneas-yveltal":[0,154000],"legends/solgaleo-lunala":[0,191000],"legends/tapu":[0,171000],"legends/ultra-necrozma":[0,188000],"legends/necrozma":[0,173000],"legends/ultra-beast":[0,163000],"legends/mysterious-being":[0,126000],"legends/zacian-zamazenta":[0,247000],"legends/eternatus":[0,618000],"legends/arceus":[0,179000],"legends/primal":[0,94070],"legends/makuro":[18663,152610],"legends/raishin":[9000,137000],"legends/rayquaza-mega":[9500,115750],"touhou/maidens-capriccio":[13375,164115],"touhou/love-colored-master-spark":[1000,118143],"touhou/apparitions-stalk-the-night":[1500,54466],"touhou/lunate-elf":[2667,88298],"touhou/beloved-tomboyish-girl":[6158,89842],"touhou/shanghai-teahouse":[2678,140690],"touhou/voile-the-magic-library":[2600,110836],"touhou/locked-girl":[28263,116684],"touhou/lunar-clock":[3000,83000],"touhou/septette-for-the-dead-princess":[31138,137897],"touhou/un-owen-was-her":[1000,123012],"touhou/crystallized-silver":[2633,72837],"touhou/diao-ye-zong":[2938,55541],"touhou/doll-judgement":[27497,178669],"touhou/capital-city-of-flowers":[2633,237735],"touhou/phantom-ensemble":[3000,139923],"touhou/hiroari-shoots-a-strange-bird":[2548,107839],"touhou/border-of-life":[17897,144527],"touhou/charming-domination":[1769,141769],"touhou/necrofantasia":[1366,166735],"touhou/broken-moon":[3375,48375],"touhou/wriggling-autumn-moon":[18612,80718],"touhou/deaf-to-all-but-the-song":[1240,142590],"touhou/plain-asia":[1500,102145],"touhou/white-flag-of-usa-shrine":[2644,106628],"touhou/lunatic-eyes":[2139,119305],"touhou/voyage-1969":[5000,162037],"touhou/flight-of-the-bamboo-cutter":[25495,158572],"touhou/reach-for-the-moon":[13508,182752],"touhou/wind-god-girl":[8792,172133],"touhou/poison-body":[3323,114806],"touhou/flower-land":[1000,146500],"touhou/higan-retour":[11839,167838],"touhou/fate-of-sixty-years":[11701,87369],"touhou/romantic-fall":[1500,150518],"touhou/princess-inada":[45172,85663],"touhou/dark-side-of-fate":[2500,166785],"touhou/candid-friend":[10711,147012],"touhou/mysterious-mountain":[9661,83946],"touhou/faith-is-for-the-transient-people":[3977,73795],"touhou/suwa-foughten-field":[23857,156714],"touhou/native-faith":[2463,170024],"touhou/legendary-fish":[72273,165363],"touhou/flawless-clothing-of-the-celestials":[5667,69667],"touhou/the-dark-blowhole":[1000,97750],"touhou/lost-place":[6818,57727],"touhou/green-eyed-jealousy":[3240,110573],"touhou/sake-dish-on-mt-ooe":[8947,111117],"touhou/satori-maiden":[1500,122536],"touhou/corpse-voyage":[3981,102366],"touhou/nuclear-fusion":[1000,167104],"touhou/hartmanns-youkai-girl":[3000,122686],"touhou/clever-commander":[17235,96647],"touhou/beware-the-umbrella":[14841,139321],"touhou/old-man-and-stylish-girl":[6647,106882],"touhou/captain-murasa":[8453,127708],"touhou/tiger-patterned-bishamonten":[29680,210626],"touhou/cosmic-mind":[16714,208258],"touhou/heian-alien":[3000,180572],"touhou/staking-your-life-on-a-prank":[2519,75430],"touhou/youkai-girl-at-the-gate":[1000,83597],"touhou/rigid-paradise":[1400,85400],"touhou/old-yuanxian":[7017,102189],"touhou/great-mausoleum":[1500,116630],"touhou/omiwa-legend":[6628,154753],"touhou/shoutoku-legend":[2472,193527],"touhou/futatsuiwa-from-sado":[12925,144106],"touhou/the-lost-emotion":[2529,253230],"touhou/mermaid-from-the-uncharted-land":[1000,88273],"touhou/dullahan-under-the-willows":[1500,102833],"touhou/lonesome-werewolf":[12663,104756],"touhou/illusionary-joururi":[13000,127000],"touhou/reverse-ideology":[2500,128500],"touhou/little-princess":[1500,232720],"touhou/pristine-beat":[14671,209101],"touhou/last-occultism":[58676,159975],"touhou/the-rabbit-has-landed":[6486,94257],"touhou/september-pumpkin":[1723,105819],"touhou/eternal-spring-dream":[22453,172620],"touhou/reversed-wheel-of-fortune":[2371,169686],"touhou/pierrot-of-the-star-spangled-banner":[2333,215666],"touhou/pure-furies":[1500,276556],"touhou/pandemonic-planet":[6924,219805],"touhou/midsummer-fairys-dream":[1714,122428],"touhou/deep-mountain-encounter":[2404,114684],"touhou/a-pair-of-divine-beasts":[1500,128559],"touhou/magic-straw-hat-jizo":[1694,112676],"touhou/crazy-backup-dancers":[2395,133558],"touhou/secret-god-matara":[1500,176500],"touhou/egoistic-flower":[52724,146517],"touhou/jelly-stone":[1690,130655],"touhou/stone-baby-and-submerged-bovine":[9623,118844],"touhou/seraphic-chicken":[1000,135823],"touhou/tortoise-dragon":[1694,184815],"touhou/joutounin-of-ceramics":[24133,141241],"touhou/electric-heritage":[1500,117864],"touhou/dark-pegasus":[1000,228294],"touhou/memento-of-all-organisms":[23857,256714],"touhou/kitten-of-great-fortune":[1000,94122],"touhou/banditry-technology":[44374,149916],"touhou/smoking-dragon":[1000,126714],"touhou/ore-from-the-age-of-the-gods":[1000,140059],"touhou/long-awaited-oumagatoki":[1000,171182],"touhou/starry-mountain-of-tenma":[1000,142350],"touhou/lunar-rainbow":[1000,161714],"touhou/princess-who-slays-dragon-kings":[1000,153471],"touhou/my-maid-sweet-maid":[2818,97920],"touhou/lunatic-blue":[1000,98297],"events/wild-bw":[0,175869],"events/rare-wild-bw":[0,174845],"events/trainer-rse":[0,175015],"events/gym-leader-dppt":[0,174620],"events/elite-four-dppt":[0,175378],"events/trololo":[0,159710],"events/champion-cynthia":[38500,119500]};
+	var MUSIC_LOOP = {"legends/mew":[0,77000],"legends/raikou":[0,106000],"legends/entei":[0,91000],"legends/suicune":[0,177000],"legends/hooh":[0,112000],"legends/lugia":[0,77000],"legends/weather-trio":[0,94000],"legends/deoxys":[0,159000],"legends/regis":[0,95000],"legends/sinnoh-legendary":[0,63000],"legends/lake-trio":[0,112000],"legends/dialga-palkia":[0,157000],"legends/giratina":[0,223000],"legends/unova-legendary":[0,196000],"legends/reshiram-zekrom":[0,265000],"legends/kyurem":[0,265000],"legends/kyurem-black-white":[0,229000],"legends/mewtwo":[0,176000],"legends/xerneas-yveltal":[0,154000],"legends/solgaleo-lunala":[0,191000],"legends/tapu":[0,171000],"legends/ultra-necrozma":[0,188000],"legends/necrozma":[0,173000],"legends/ultra-beast":[0,163000],"legends/mysterious-being":[0,126000],"legends/zacian-zamazenta":[0,247000],"legends/eternatus":[0,618000],"legends/arceus":[0,179000],"legends/primal":[0,94070],"legends/makuro":[18663,152610],"legends/raishin":[9000,137000],"legends/rayquaza-mega":[9500,115750],"touhou/maidens-capriccio":[13375,164115],"touhou/love-colored-master-spark":[1000,118143],"touhou/apparitions-stalk-the-night":[1500,54466],"touhou/lunate-elf":[2667,88298],"touhou/beloved-tomboyish-girl":[6158,89842],"touhou/shanghai-teahouse":[2678,140690],"touhou/voile-the-magic-library":[2600,110836],"touhou/locked-girl":[28263,116684],"touhou/lunar-clock":[3000,83000],"touhou/septette-for-the-dead-princess":[31138,137897],"touhou/un-owen-was-her":[1000,123012],"touhou/crystallized-silver":[2633,72837],"touhou/diao-ye-zong":[2938,55541],"touhou/doll-judgement":[27497,178669],"touhou/capital-city-of-flowers":[2633,237735],"touhou/phantom-ensemble":[3000,139923],"touhou/hiroari-shoots-a-strange-bird":[2548,107839],"touhou/border-of-life":[17897,144527],"touhou/charming-domination":[1769,141769],"touhou/necrofantasia":[1366,166735],"touhou/broken-moon":[3375,48375],"touhou/wriggling-autumn-moon":[18612,80718],"touhou/deaf-to-all-but-the-song":[1240,142590],"touhou/plain-asia":[1500,102145],"touhou/white-flag-of-usa-shrine":[2644,106628],"touhou/lunatic-eyes":[2139,119305],"touhou/voyage-1969":[5000,162037],"touhou/flight-of-the-bamboo-cutter":[25495,158572],"touhou/reach-for-the-moon":[13508,182752],"touhou/wind-god-girl":[8792,172133],"touhou/poison-body":[3323,114806],"touhou/flower-land":[1000,146500],"touhou/higan-retour":[11839,167838],"touhou/fate-of-sixty-years":[11701,87369],"touhou/romantic-fall":[1500,150518],"touhou/princess-inada":[45172,85663],"touhou/dark-side-of-fate":[2500,166785],"touhou/candid-friend":[10711,147012],"touhou/mysterious-mountain":[9661,83946],"touhou/faith-is-for-the-transient-people":[3977,73795],"touhou/suwa-foughten-field":[23857,156714],"touhou/native-faith":[2463,170024],"touhou/legendary-fish":[72273,165363],"touhou/flawless-clothing-of-the-celestials":[5667,69667],"touhou/the-dark-blowhole":[1000,97750],"touhou/lost-place":[6818,57727],"touhou/green-eyed-jealousy":[3240,110573],"touhou/sake-dish-on-mt-ooe":[8947,111117],"touhou/satori-maiden":[1500,122536],"touhou/corpse-voyage":[3981,102366],"touhou/nuclear-fusion":[1000,167104],"touhou/hartmanns-youkai-girl":[3000,122686],"touhou/clever-commander":[17235,96647],"touhou/beware-the-umbrella":[14841,139321],"touhou/old-man-and-stylish-girl":[6647,106882],"touhou/captain-murasa":[8453,127708],"touhou/tiger-patterned-bishamonten":[29680,210626],"touhou/cosmic-mind":[16714,208258],"touhou/heian-alien":[3000,180572],"touhou/staking-your-life-on-a-prank":[2519,75430],"touhou/youkai-girl-at-the-gate":[1000,83597],"touhou/rigid-paradise":[1400,85400],"touhou/old-yuanxian":[7017,102189],"touhou/great-mausoleum":[1500,116630],"touhou/omiwa-legend":[6628,154753],"touhou/shoutoku-legend":[2472,193527],"touhou/futatsuiwa-from-sado":[12925,144106],"touhou/the-lost-emotion":[2529,253230],"touhou/mermaid-from-the-uncharted-land":[1000,88273],"touhou/dullahan-under-the-willows":[1500,102833],"touhou/lonesome-werewolf":[12663,104756],"touhou/illusionary-joururi":[13000,127000],"touhou/reverse-ideology":[2500,128500],"touhou/little-princess":[1500,232720],"touhou/pristine-beat":[14671,209101],"touhou/last-occultism":[58676,159975],"touhou/the-rabbit-has-landed":[6486,94257],"touhou/september-pumpkin":[1723,105819],"touhou/eternal-spring-dream":[22453,172620],"touhou/reversed-wheel-of-fortune":[2371,169686],"touhou/pierrot-of-the-star-spangled-banner":[2333,215666],"touhou/pure-furies":[1500,276556],"touhou/pandemonic-planet":[6924,219805],"touhou/midsummer-fairys-dream":[1714,122428],"touhou/deep-mountain-encounter":[2404,114684],"touhou/a-pair-of-divine-beasts":[1500,128559],"touhou/magic-straw-hat-jizo":[1694,112676],"touhou/crazy-backup-dancers":[2395,133558],"touhou/secret-god-matara":[1500,176500],"touhou/egoistic-flower":[52724,146517],"touhou/jelly-stone":[1690,130655],"touhou/stone-baby-and-submerged-bovine":[9623,118844],"touhou/seraphic-chicken":[1000,135823],"touhou/tortoise-dragon":[1694,184815],"touhou/joutounin-of-ceramics":[24133,141241],"touhou/electric-heritage":[1500,117864],"touhou/dark-pegasus":[1000,228294],"touhou/memento-of-all-organisms":[23857,256714],"touhou/kitten-of-great-fortune":[1000,94122],"touhou/banditry-technology":[44374,149916],"touhou/smoking-dragon":[1000,126714],"touhou/ore-from-the-age-of-the-gods":[1000,140059],"touhou/long-awaited-oumagatoki":[1000,171182],"touhou/starry-mountain-of-tenma":[1000,142350],"touhou/lunar-rainbow":[1000,161714],"touhou/princess-who-slays-dragon-kings":[1000,153471],"touhou/my-maid-sweet-maid":[2818,97920],"touhou/lunatic-blue":[1000,98297],"events/wild-bw":[0,175869],"events/rare-wild-bw":[0,174845],"events/trainer-rse":[0,175015],"events/gym-leader-dppt":[0,174620],"events/elite-four-dppt":[0,175378],"events/trololo":[0,159710],"events/champion-cynthia":[38500,120120]};
 	var MUSIC_EVENT = {"wild":"events/wild-bw","rarewild":"events/rare-wild-bw","trainer":"events/trainer-rse","gym":"events/gym-leader-dppt","elitefour":"events/elite-four-dppt","troll":"events/trololo","champion":"events/champion-cynthia"};
 	var LEGEND_OF = {"mew":"legends/mew","raikou":"legends/raikou","entei":"legends/entei","suicune":"legends/suicune","hooh":"legends/hooh","lugia":"legends/lugia","groudon":"legends/weather-trio","kyogre":"legends/weather-trio","rayquaza":"legends/weather-trio","deoxys":"legends/deoxys","deoxysattack":"legends/deoxys","deoxysdefense":"legends/deoxys","deoxysspeed":"legends/deoxys","regirock":"legends/regis","regice":"legends/regis","registeel":"legends/regis","rotom":"legends/sinnoh-legendary","heatran":"legends/sinnoh-legendary","darkrai":"legends/sinnoh-legendary","cresselia":"legends/sinnoh-legendary","manaphy":"legends/sinnoh-legendary","phione":"legends/sinnoh-legendary","shaymin":"legends/sinnoh-legendary","shayminsky":"legends/sinnoh-legendary","regigigas":"legends/sinnoh-legendary","uxie":"legends/lake-trio","azelf":"legends/lake-trio","mesprit":"legends/lake-trio","dialga":"legends/dialga-palkia","palkia":"legends/dialga-palkia","dialgaorigin":"legends/dialga-palkia","palkiaorigin":"legends/dialga-palkia","giratina":"legends/giratina","giratinaorigin":"legends/giratina","cobalion":"legends/unova-legendary","virizion":"legends/unova-legendary","terrakion":"legends/unova-legendary","victini":"legends/unova-legendary","keldeo":"legends/unova-legendary","landorus":"legends/unova-legendary","thundurus":"legends/unova-legendary","tornadus":"legends/unova-legendary","landorustherian":"legends/unova-legendary","thundurustherian":"legends/unova-legendary","tornadustherian":"legends/unova-legendary","meloetta":"legends/unova-legendary","genesect":"legends/unova-legendary","reshiram":"legends/reshiram-zekrom","zekrom":"legends/reshiram-zekrom","kyurem":"legends/kyurem","kyuremblack":"legends/kyurem-black-white","kyuremwhite":"legends/kyurem-black-white","mewtwo":"legends/mewtwo","mewtwomegax":"legends/mewtwo","mewtwomegay":"legends/mewtwo","xerneas":"legends/xerneas-yveltal","yveltal":"legends/xerneas-yveltal","zygarde":"legends/xerneas-yveltal","zygarde10":"legends/xerneas-yveltal","zygardecomplete":"legends/xerneas-yveltal","diancie":"legends/xerneas-yveltal","hoopa":"legends/xerneas-yveltal","hoopaunbound":"legends/xerneas-yveltal","volcanion":"legends/xerneas-yveltal","solgaleo":"legends/solgaleo-lunala","lunala":"legends/solgaleo-lunala","cosmog":"legends/solgaleo-lunala","cosmoem":"legends/solgaleo-lunala","tapukoko":"legends/tapu","tapulele":"legends/tapu","tapubulu":"legends/tapu","tapufini":"legends/tapu","necrozmaultra":"legends/ultra-necrozma","necrozma":"legends/necrozma","necrozmaduskmane":"legends/necrozma","necrozmadawnwings":"legends/necrozma","nihilego":"legends/ultra-beast","buzzwole":"legends/ultra-beast","pheromosa":"legends/ultra-beast","xurkitree":"legends/ultra-beast","celesteela":"legends/ultra-beast","kartana":"legends/ultra-beast","guzzlord":"legends/ultra-beast","poipole":"legends/ultra-beast","naganadel":"legends/ultra-beast","stakataka":"legends/ultra-beast","blacephalon":"legends/ultra-beast","calyrex":"legends/mysterious-being","calyrexice":"legends/mysterious-being","calyrexshadow":"legends/mysterious-being","glastrier":"legends/mysterious-being","spectrier":"legends/mysterious-being","regieleki":"legends/mysterious-being","regidrago":"legends/mysterious-being","kubfu":"legends/mysterious-being","urshifu":"legends/mysterious-being","urshifurapidstrike":"legends/mysterious-being","zacian":"legends/zacian-zamazenta","zamazenta":"legends/zacian-zamazenta","zaciancrowned":"legends/zacian-zamazenta","zamazentacrowned":"legends/zacian-zamazenta","eternatus":"legends/eternatus","eternatuseternamax":"legends/eternatus","arceus":"legends/arceus","groudonprimal":"legends/primal","kyogreprimal":"legends/primal","makuro":"legends/makuro","raishin":"legends/raishin","rayquazamega":"legends/rayquaza-mega"};
 	var RARE_WILD = {"absol":1,"absolmega":1,"absolmegaz":1,"aegislash":1,"aegislashblade":1,"arceusbug":1,"arceusdark":1,"arceusdragon":1,"arceuselectric":1,"arceusfairy":1,"arceusfighting":1,"arceusfire":1,"arceusflying":1,"arceusghost":1,"arceusgrass":1,"arceusground":1,"arceusice":1,"arceuspoison":1,"arceuspsychic":1,"arceusrock":1,"arceussteel":1,"arceuswater":1,"arctibax":1,"ariyaiwanaga":1,"articuno":1,"articunogalar":1,"bagon":1,"baxcalibur":1,"baxcaliburmega":1,"bayleef":1,"beldum":1,"blastoise":1,"blastoisegmax":1,"blastoisemega":1,"blaziken":1,"blazikenmega":1,"braixen":1,"brionne":1,"brutebonnet":1,"bulbasaur":1,"celebi":1,"charizard":1,"charizardgmax":1,"charizardmegax":1,"charizardmegay":1,"charmander":1,"charmeleon":1,"chesnaught":1,"chesnaughtmega":1,"chespin":1,"chienpao":1,"chikorita":1,"chimai":1,"chimatatenkyuu":1,"chimchar":1,"chiyu":1,"cinderace":1,"cinderacegmax":1,"combusken":1,"crocalor":1,"croconaw":1,"cyndaquil":1,"darkraimega":1,"dartrix":1,"decidueye":1,"decidueyehisui":1,"deino":1,"delphox":1,"delphoxmega":1,"dewott":1,"dianciemega":1,"doublade":1,"dragapult":1,"dragonair":1,"dragonite":1,"dragonitemega":1,"drakloak":1,"dratini":1,"dreepy":1,"drizzile":1,"eevee":1,"eeveegmax":1,"eeveestarter":1,"eikishiki":1,"emboar":1,"emboarmega":1,"empoleon":1,"enamorus":1,"enamorustherian":1,"espeon":1,"feebas":1,"fennekin":1,"feraligatr":1,"feraligatrmega":1,"fezandipiti":1,"flareon":1,"floragato":1,"fluttermane":1,"frigibax":1,"froakie":1,"frogadier":1,"fuecoco":1,"gabite":1,"garchomp":1,"garchompmega":1,"garchompmegaz":1,"genesectburn":1,"genesectchill":1,"genesectdouse":1,"genesectshock":1,"gholdengo":1,"gible":1,"gimmighoul":1,"gimmighoulroaming":1,"glaceon":1,"goodra":1,"goodrahisui":1,"goomy":1,"gougingfire":1,"greattusk":1,"greninja":1,"greninjaash":1,"greninjabond":1,"greninjamega":1,"grookey":1,"grotle":1,"grovyle":1,"hakamoo":1,"heatranmega":1,"hecatia":1,"hecatiaearth":1,"hecatiamoon":1,"honedge":1,"hydreigon":1,"incineroar":1,"infernape":1,"inteleon":1,"inteleongmax":1,"ironboulder":1,"ironbundle":1,"ironcrown":1,"ironhands":1,"ironjugulis":1,"ironleaves":1,"ironmoth":1,"ironthorns":1,"irontreads":1,"ironvaliant":1,"ivysaur":1,"jangmoo":1,"jirachi":1,"jolteon":1,"junko":1,"kanakoyasaka":1,"keikihaniyasushin":1,"keldeoresolute":1,"kommoo":1,"kommoototem":1,"koraidon":1,"lapras":1,"laprasgmax":1,"larvitar":1,"latias":1,"latiasmega":1,"latios":1,"latiosmega":1,"leafeon":1,"litten":1,"lucario":1,"lucariomega":1,"lucariomegaz":1,"magearna":1,"magearnamega":1,"magearnaoriginal":1,"magearnaoriginalmega":1,"marshadow":1,"marshtomp":1,"meganium":1,"meganiummega":1,"melmetal":1,"melmetalgmax":1,"meloettapirouette":1,"meltan":1,"meowscarada":1,"metagross":1,"metagrossmega":1,"metang":1,"milotic":1,"mimikyu":1,"mimikyubusted":1,"mimikyubustedtotem":1,"mimikyutotem":1,"miraidon":1,"moltres":1,"moltresgalar":1,"monferno":1,"mudkip":1,"munchlax":1,"munkidori":1,"ogerpon":1,"ogerponcornerstone":1,"ogerponcornerstonetera":1,"ogerponhearthflame":1,"ogerponhearthflametera":1,"ogerpontealtera":1,"ogerponwellspring":1,"ogerponwellspringtera":1,"okidogi":1,"okinamatara":1,"okinamataraautumn":1,"okinamataraspring":1,"okinamatarasummer":1,"okinamatarawinter":1,"oshawott":1,"pecharunt":1,"pichu":1,"pichuspikyeared":1,"pignite":1,"pikachu":1,"pikachualola":1,"pikachubelle":1,"pikachucosplay":1,"pikachugmax":1,"pikachuhoenn":1,"pikachukalos":1,"pikachulibre":1,"pikachuoriginal":1,"pikachupartner":1,"pikachuphd":1,"pikachupopstar":1,"pikachurockstar":1,"pikachusinnoh":1,"pikachustarter":1,"pikachuunova":1,"pikachuworld":1,"piplup":1,"popplio":1,"primarina":1,"prinplup":1,"pupitar":1,"quaquaval":1,"quaxly":1,"quaxwell":1,"quilava":1,"quilladin":1,"raboot":1,"ragingbolt":1,"raichu":1,"raichualola":1,"raichumegax":1,"raichumegay":1,"rillaboom":1,"rillaboomgmax":1,"riolu":1,"roaringmoon":1,"rotomfan":1,"rotomfrost":1,"rotomheat":1,"rotommow":1,"rotomwash":1,"rowlet":1,"sagumekishin":1,"salamence":1,"salamencemega":1,"samurott":1,"samurotthisui":1,"sandyshocks":1,"sceptile":1,"sceptilemega":1,"scorbunny":1,"screamtail":1,"serperior":1,"servine":1,"shelgon":1,"silvally":1,"silvallybug":1,"silvallydark":1,"silvallydragon":1,"silvallyelectric":1,"silvallyfairy":1,"silvallyfighting":1,"silvallyfire":1,"silvallyflying":1,"silvallyghost":1,"silvallygrass":1,"silvallyground":1,"silvallyice":1,"silvallypoison":1,"silvallypsychic":1,"silvallyrock":1,"silvallysteel":1,"silvallywater":1,"skeledirge":1,"sliggoo":1,"sliggoohisui":1,"slitherwing":1,"snivy":1,"snorlax":1,"snorlaxgmax":1,"sobble":1,"spiritomb":1,"sprigatito":1,"squirtle":1,"suwakomoriya":1,"swampert":1,"swampertmega":1,"sylveon":1,"tepig":1,"terapagos":1,"terapagosstellar":1,"terapagosterastal":1,"thwackey":1,"tinglu":1,"togekiss":1,"togepi":1,"togetic":1,"torchic":1,"torracat":1,"torterra":1,"totodile":1,"toxel":1,"toxtricity":1,"toxtricitygmax":1,"toxtricitylowkey":1,"toxtricitylowkeygmax":1,"treecko":1,"turtwig":1,"typenull":1,"typhlosion":1,"typhlosionhisui":1,"tyranitar":1,"tyranitarmega":1,"umbreon":1,"urshifugmax":1,"urshifurapidstrikegmax":1,"vaporeon":1,"venusaur":1,"venusaurgmax":1,"venusaurmega":1,"walkingwake":1,"wartortle":1,"watatsukinotoyohime":1,"watatsukinoyorihime":1,"wochien":1,"xerneasneutral":1,"yukariyakumo":1,"zanmunippaku":1,"zapdos":1,"zapdosgalar":1,"zarude":1,"zarudedada":1,"zeraora":1,"zeraoramega":1,"zoroark":1,"zoroarkhisui":1,"zorua":1,"zoruahisui":1,"zweilous":1,"zygardemega":1};
@@ -3794,8 +3794,9 @@
 		if (setBgm) {
 			S.prototype.setBgm = function () {
 				if (this.velvetMusic) return;
-				// The player's own pick, for battles the server named no music for (ladder, challenges).
-				try { if (playChosenMusic(this)) return; } catch (e) { /* Showdown's own, then */ }
+				// The player's own pick, for battles the server named no music for (ladder, challenges),
+				// then the fan game's whose format it is.
+				try { if (playChosenMusic(this) || playFanMusic(this)) return; } catch (e) { /* Showdown's own, then */ }
 				return setBgm.apply(this, arguments);
 			};
 		}
@@ -3807,6 +3808,8 @@
 				return reset.apply(this, arguments);
 			};
 		}
+		// A page opened at a battle (a link, a reload) can have it playing Showdown's music already.
+		applyMusicChoice(true);
 		return true;
 	}
 
@@ -3920,7 +3923,8 @@
 	 * pick; otherwise one track, or a shuffle, plays in every battle the server did not
 	 * name music for - ladder and challenges. RP encounters keep their own themes.
 	 * Saved in this browser. Showdown's own tracks play from Showdown's server, as they
-	 * always have (they are not copied here); ours play from this one.
+	 * always have (they are not copied here); ours play from this one, and the fan games'
+	 * from a site of their own (below).
 	 */
 	var NATIVE_MUSIC = [
 		['dpp-trainer', 'Diamond & Pearl: Trainer', 13440, 96959], ['dpp-rival', 'Diamond & Pearl: Rival', 13888, 66352],
@@ -3950,9 +3954,87 @@
 		if (!/^legends\//.test(file)) return file.replace(/^events\//, '').replace(/-/g, ' ').replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
 		return 'Legendary: ' + file.replace(/^legends\//, '').replace(/-/g, ' ').replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
 	}
+	/*
+	 * The fan games' own battle music (owner, 29 Dec 2026): a battle in one of the Fangames formats
+	 * plays that game's, and the picker lists all of it, each game's under its name with who made it.
+	 * The tracks and their list, index.json, are a site of their own (Config.velvetMusic). The list is
+	 * fetched when such a battle starts, the sound menu opens or a pick needs it, a track when it plays.
+	 * What is taken out of the list is played and listed no more: nothing here names a track.
+	 */
+	var FAN_MUSIC = null;    // the list, once it is here; one without tracks if it can't be had
+	var fanMusicWaits = null;
+	function needFanMusic(then) {
+		if (FAN_MUSIC) return then();
+		if (fanMusicWaits) return void fanMusicWaits.push(then);
+		fanMusicWaits = [then];
+		var here = function (list) {
+			FAN_MUSIC = { games: (list && list.games) || [], tracks: (list && list.tracks) || [] };
+			fanMusicWaits.splice(0).forEach(function (f) { try { f(); } catch (e) { /* the others still get theirs */ } });
+			// None to be had: whoever wants it in a minute asks again.
+			setTimeout(function () { if (!FAN_MUSIC.tracks.length) FAN_MUSIC = fanMusicWaits = null; }, 60000);
+		};
+		var late = setTimeout(here, 8000);
+		fetch(Config.velvetMusic + 'index.json').then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; })
+			.then(function (list) { clearTimeout(late); if (!FAN_MUSIC) here(list); });
+	}
+	// The battle's format and number, the same for both players, whoever watches, and its replay.
+	function battleNumber(battle) {
+		return /^(?:battle-)?([a-z0-9]+)-(\d+)/.exec(battle.id || '') || /^\/replay\/([a-z0-9]+)-(\d+)/.exec(location.pathname);
+	}
+	/*
+	 * One of these for a battle: each track draws a number from its own name and the battle's, the highest
+	 * plays. So a track that comes or goes changes only the battles it plays in, or would.
+	 */
+	function drawTrack(battle, ids) {
+		var best = null, high = -1;
+		ids.forEach(function (id) {
+			var h = 2166136261, text = battle + ' ' + id;
+			for (var i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+			h = Math.imul(h ^ (h >>> 15), 2246822507);
+			h = (h ^ (h >>> 13)) >>> 0;
+			if (h > high) { high = h; best = id; }
+		});
+		return best;
+	}
+	// What a Fangames format plays, as the picker's ids; null for any other format.
+	function fanMusicOf(format, lib) {
+		var from = window.VelvetPartner && VelvetPartner.musicOf && VelvetPartner.musicOf(format);
+		return from && Object.keys(lib).filter(function (id) {
+			return from.indexOf(id) >= 0 || (lib[id].fan && (from.indexOf('all') >= 0 || from.indexOf(lib[id].fan.game) >= 0));
+		});
+	}
+	// Nothing to hear yet: stands in for a scene's music until the list is here.
+	var QUIET = { resume: function () {}, pause: function () {}, stop: function () {}, destroy: function () {} };
+	function waitForFanMusic(scene) {
+		if (!scene.bgm) scene.bgm = QUIET;
+		if (scene.velvetWaits) return true;
+		scene.velvetWaits = true;
+		needFanMusic(function () {
+			scene.velvetWaits = false;
+			if (!scene.battle || scene.velvetMusic) return;   // left, or the server named another
+			scene.bgmNum = -1;
+			scene.rollBgm();
+		});
+		return true;
+	}
+	// [, format, number] of a battle in one of the Fangames formats.
+	function fanBattle(scene) {
+		var battle = scene.battle && battleNumber(scene.battle);
+		return battle && window.VelvetPartner && VelvetPartner.musicOf && VelvetPartner.musicOf(battle[1]) && battle;
+	}
+	// True when the format's own music is now playing (or on its way).
+	function playFanMusic(scene) {
+		var battle = fanBattle(scene);
+		if (!battle) return false;
+		if (!FAN_MUSIC) return waitForFanMusic(scene);
+		var lib = musicLibrary();
+		var id = drawTrack(battle[2], fanMusicOf(battle[1], lib));
+		return id ? loadTrack(scene, id, lib[id]) : false;
+	}
 	// Every track the picker offers: id -> how to load it.
 	function musicLibrary() {
 		var lib = {};
+		(FAN_MUSIC ? FAN_MUSIC.tracks : []).forEach(function (t) { lib['fan:' + t.game + '/' + t.id] = { name: t.title + ' - ' + t.maker, fan: t }; });
 		for (var file in MUSIC_LOOP) lib['ours:' + file] = { name: ourMusicName(file), ours: file };
 		for (var i = 0; i < NATIVE_MUSIC.length; i++) lib['ps:' + NATIVE_MUSIC[i][0]] = { name: NATIVE_MUSIC[i][1], native: NATIVE_MUSIC[i] };
 		return lib;
@@ -3960,7 +4042,17 @@
 	function loadTrack(scene, id, track) {
 		if (scene.bgmNum === 'picked-' + id) return true;
 		scene.bgmNum = 'picked-' + id;
-		if (track.ours) {
+		if (track.fan) {
+			// Our own player in Showdown's cache, as in playEventMusic; it fetches nothing before it plays.
+			var url = Config.velvetMusic + track.fan.game + '/' + track.fan.id + '.mp3';
+			if (BattleSound.soundCache && !BattleSound.soundCache[url]) {
+				var player = document.createElement('audio');
+				player.preload = 'none';
+				player.src = url;
+				BattleSound.soundCache[url] = player;
+			}
+			scene.bgm = BattleSound.loadBgm(url, track.fan.start, track.fan.end, scene.bgm);
+		} else if (track.ours) {
 			var key = 'audio/' + track.ours + '.mp3';
 			if (BattleSound.soundCache && !BattleSound.soundCache[key]) {
 				var audio = document.createElement('audio');
@@ -3979,6 +4071,7 @@
 	function playChosenMusic(scene) {
 		var choice = musicChoice();
 		if (choice === 'auto' || scene.velvetMusic) return false;
+		if (!FAN_MUSIC && /^(fan:|shuffle$)/.test(choice)) return waitForFanMusic(scene);
 		var lib = musicLibrary();
 		if (choice === 'shuffle' || choice === 'shuffle-ours') {
 			if (scene.velvetShuffled && lib[scene.velvetShuffled]) return loadTrack(scene, scene.velvetShuffled, lib[scene.velvetShuffled]);
@@ -3988,13 +4081,14 @@
 		}
 		return lib[choice] ? loadTrack(scene, choice, lib[choice]) : false;
 	}
-	// A new pick takes effect in the battles already open.
-	function applyMusicChoice() {
+	// A new pick takes effect in the battles already open. (late: only those that play something of ours.)
+	function applyMusicChoice(late) {
 		try {
 			var rooms = (window.app && app.rooms) || {};
 			for (var id in rooms) {
 				var scene = rooms[id] && rooms[id].battle && rooms[id].battle.scene;
 				if (!scene || !scene.setBgm || scene.velvetMusic) continue;
+				if (late && (!scene.bgm || (musicChoice() === 'auto' && !fanBattle(scene)))) continue;
 				scene.velvetShuffled = null;
 				scene.bgmNum = -1;
 				if (scene.rollBgm) scene.rollBgm();
@@ -4012,6 +4106,7 @@
 			try {
 				var lib = musicLibrary();
 				var cur = musicChoice();
+				var text = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
 				var opt = function (id, name) { return '<option value="' + id + '"' + (id === cur ? ' selected' : '') + '>' + name + '</option>'; };
 				var by = function (prefix, not) {
 					return Object.keys(lib).filter(function (id) { return id.indexOf(prefix) === 0 && !(not && id.indexOf(not) === 0); })
@@ -4024,10 +4119,23 @@
 					'<optgroup label="Velvet Bunny">' + by('ours:', 'ours:touhou/') + '</optgroup>' +
 					'<optgroup label="Touhou">' + by('ours:touhou/') + '</optgroup>' +
 					'<optgroup label="Showdown">' + by('ps:') + '</optgroup>' +
-					'</select><br /><small style="color:#888">Ladder and challenge battles. RP encounters keep their own themes.</small></p>';
+					'</select><br /><small style="color:#888">Ladder and challenge battles. On Auto, a fan game\'s format plays that game\'s music.<br />' +
+					'RP encounters keep their own themes. <a href="/credits" target="_blank">Who made the music</a></small></p>';
 				var $section = jQuery(buf);
 				var $mute = this.$el.find('input[name=muted]').closest('p');
 				if ($mute.length) $section.insertBefore($mute); else this.$el.append($section);
+				// The fan games' tracks, each game's under its name in the list's order, once they are here.
+				needFanMusic(function () {
+					var $select = $section.find('select');
+					lib = musicLibrary();
+					cur = musicChoice();
+					$select.append(FAN_MUSIC.games.map(function (game) {
+						var rows = FAN_MUSIC.tracks.filter(function (t) { return t.game === game.id; })
+							.map(function (t) { var id = 'fan:' + t.game + '/' + t.id; return opt(id, text(lib[id].name)); }).join('');
+						return rows && '<optgroup label="' + text(game.name).replace(/"/g, '&quot;') + '">' + rows + '</optgroup>';
+					}).join(''));
+					if (lib[cur] && lib[cur].fan) $select.val(cur);
+				});
 				$section.find('select').on('change', function () {
 					try { localStorage.setItem(MUSIC_PREF, this.value); } catch (e) { /* this session only */ }
 					applyMusicChoice();

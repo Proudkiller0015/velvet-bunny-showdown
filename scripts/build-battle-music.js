@@ -93,7 +93,7 @@ function refineMs(file, rate, startMs, roughMs) {
 	const out = require('child_process').spawnSync('ffmpeg', ['-v', 'info', '-ss', String(startMs / 1000), '-t', String(roughMs / 1000 + 25), '-i', file,
 		'-af', `asetnsamples=n=${Math.round(rate / 100)},astats=metadata=1:reset=1,ametadata=mode=print:key=lavfi.astats.Overall.RMS_level`,
 		'-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).stderr;
-	const v = [...out.matchAll(/RMS_level=(-?[d.]+|-inf)/g)].map(m => (m[1] === '-inf' ? -90 : Number(m[1])));
+	const v = [...out.matchAll(/RMS_level=(-?[\d.]+|-inf)/g)].map(m => (m[1] === '-inf' ? -90 : Number(m[1])));
 	const rough = Math.round(roughMs / 10);
 	let best = { s: Infinity, L: rough };
 	for (let L = rough - 50; L <= rough + 50; L++) {
