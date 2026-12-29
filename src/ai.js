@@ -1174,7 +1174,8 @@ class BattleAI {
 			if (wasBird(defender)) defender = unbird(defender);
 			let birdStab = 1;
 			let birdMove = false;
-			if (move.type === 'Bird') {
+			// (And so a move of no type at all: MissingNo.-I's HM05, Partner: Infinity.)
+			if (move.type === 'Bird' || (move.type === '???' && move.name !== 'Struggle')) {
 				birdMove = true;
 				move = new calc.Move(gen, moveName, { overrides: { type: 'Normal' } });
 			}
@@ -1284,6 +1285,10 @@ class BattleAI {
 			// Oxidize (Balance Patch 1) is super effective on Steel: read Steel as Grass for it.
 			if (moveName === 'Oxidize' && defender.types && defender.types.includes('Steel')) {
 				defender = retype(defender, defender.types.map(t => (t === 'Steel' ? 'Grass' : t)));
+			}
+			// Ice Blast (Partner: Infinity) is super effective on Water: read Water as Grass for it.
+			if (moveName === 'Ice Blast' && defender.types && defender.types.includes('Water')) {
+				defender = retype(defender, defender.types.map(t => (t === 'Water' ? 'Grass' : t)));
 			}
 			/*
 			 * A move that refuses to be shrugged off - Witch's Snatch landing on

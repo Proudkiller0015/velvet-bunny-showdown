@@ -368,4 +368,20 @@ const theirs = partner.speciesOf('infinity');
 	// Dig and Grassy Terrain are this mod's own copies.
 	for (const id of ['dig', 'grassyterrain']) ok(Dex.data.Moves[id] !== dex.data.Moves[id], `${id} elsewhere is as it was`);
 }
+
+// ---- The server's player reckons with them (src/ai.js).
+kit.now = 'the AI';
+{
+	const { BattleAI } = require('../src/ai');
+	const ai = new BattleAI({ difficulty: 'champion' });
+	ai.setFormat('[Gen 9] Partner: Infinity');
+	const calc = require('@smogon/calc');
+	const gen = new (require('@pkmn/data').Generations)(require('@pkmn/dex').Dex).get(9);
+	const one = name => new calc.Pokemon(gen, name, { level: 100, nature: 'Serious', ability: 'No Ability', evs: {} });
+	const does = (from, move, to) => ai.damagePct(gen, one(from), one(to), move, new calc.Field()) * one(to).maxHP() / 100;
+	const rolled = (from, move, to) => use(mon(from, '', [move], PLAIN), move, mon(to, '', ['splash'], PLAIN)).damage * 0.925;
+	for (const [from, move, to] of [['Mew', 'Ice Blast', 'Vaporeon'], ['Arkhaos', 'Cosmic Ray', 'Clefable'], ['Oculeus', 'Deja-vu', 'Arkhaos'], ['MissingNo.-I', 'HM05', 'Lukagon'], ['Snosquatch', 'Brain Freeze-Infinity', 'Vareon']]) near(does(from, move, to), rolled(from, move, to), `${from}'s ${move} on ${to}`, 0.05);
+	is(does('Charizard-Egho', 'Flamethrower', 'Arkhaos'), 0, 'no Fire on a Cosmic type');
+}
 kit.done('partner-infinity');
+process.exit();
