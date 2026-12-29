@@ -14,7 +14,8 @@
  * pick at all any field may come up. Nobody is waited for.
  *
  * A field (FIELDS):
- *   name, type    what Camouflage and Mimicry make of a Pokemon
+ *   name, type    what Camouflage and Mimicry make of a Pokemon: a type, some types, or a function that
+ *                 finds one (text.type says which then)
  *   says          the line at the start
  *   text          what the players read: seed, unique, ability, move
  *   seed          what a Prism Scale does for the Pokemon that switches in holding it (it is used up)
@@ -123,6 +124,29 @@ const hasTailwind = pokemon => !!pokemon.side.sideConditions['tailwind'];
 const isPoisoned = pokemon => ['psn', 'tox'].includes(pokemon.status);
 /** Traps as that move does. */
 const trap = (battle, target, source, id) => target.addVolatile('partiallytrapped', source, battle.dex.getActiveMove(id));
+/** Another ability besides its own, until it leaves: the condition the Crests use too. */
+const gains = (pokemon, ability) => pokemon.addVolatile(`ability:${ability}`);
+/** Bewitched Woods. */
+function prankster(pokemon) {
+	if (!pokemon.hasAbility('prankster') && gains(pokemon, 'prankster')) pokemon.battle.add('-message', `${pokemon.name} is up to no good: it has Prankster now!`);
+}
+/** Whose Flower Veil guards a Pokemon that is no Grass type? */
+const veiled = pokemon => !pokemon.hasType('Grass') && pokemon.alliesAndSelf().find(ally => ally.hasAbility('flowerveil'));
+/** Undercolony. */
+const broken = pokemon => pokemon.hasType(['Bug', 'Rock']) && pokemon.hp < pokemon.maxhp / 2;
+function digest(battle, pokemon) {
+	if (pokemon.side.removeSideCondition('stealthrock')) battle.add('-sideend', pokemon.side, 'move: Stealth Rock', `[of] ${pokemon}`);
+}
+/** Ashen Beach. */
+function weigh(pokemon) {
+	if (!this.field.pseudoWeather['gravity']) this.field.addPseudoWeather('gravity', pokemon);
+}
+/** Rainbow Field. */
+const EEVEES = {
+	Vaporeon: 'regenerator', Jolteon: 'electricsurge', Flareon: 'magicguard', Espeon: 'dazzling', Umbreon: 'poisonheal', Leafeon: 'grassysurge', Glaceon: 'tintedlens', Sylveon: 'unaware',
+};
+/** Inverse Field. */
+const OFFICIAL = ['Normal', 'Fighting', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug', 'Ghost', 'Steel', 'Fire', 'Water', 'Grass', 'Electric', 'Psychic', 'Ice', 'Dragon', 'Dark', 'Fairy'];
 /** Takes every hazard off both sides, and the terrain. `screens` too: what Defog does. */
 function sweep(battle, source, screens, foe) {
 	const HAZARDS = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
@@ -1709,6 +1733,350 @@ const FIELDS = {
 		},
 		setup: keepSchools,
 	},
+
+	rainbowfield: {
+		name: 'Rainbow Field', type: '???', says: 'The Field is radiating with the power of Eeveelution.',
+		text: {
+			seed: 'The Pokemon Terastallizes.',
+			unique: ['Vaporeon also has Regenerator, Jolteon Electric Surge, Flareon Magic Guard, Espeon Dazzling, Umbreon Poison Heal, Leafeon Grassy Surge, Glaceon Tinted Lens and Sylveon Unaware.'],
+			move: [
+				'Quick Attack has the type of the Eevee or evolution of Eevee that uses it.',
+				'Celebrate works as Follow Me.',
+				'Aurora Veil does not need snow.',
+				'Aurora Beam, Fire Pledge, Grass Pledge, Hidden Power, Judgment, Mist Ball, Mystical Fire, Prismatic Laser, Relic Song, Sacred Fire, Secret Power, Sparkling Aria, Tri Attack and Water Pledge: 1.3x power.',
+			],
+		},
+		seed(pokemon) { if (!pokemon.terastallized) this.actions.terastallize(pokemon); },
+		nature: 'judgment',
+		secret: { anim: 'Hidden Power', does: 'deal double damage' },
+		power: {
+			aurorabeam: 1.3, firepledge: 1.3, grasspledge: 1.3, hiddenpower: 1.3, judgment: 1.3, mistball: 1.3, mysticalfire: 1.3, prismaticlaser: 1.3,
+			relicsong: 1.3, sacredfire: 1.3, secretpower: 1.3, sparklingaria: 1.3, triattack: 1.3, waterpledge: 1.3,
+		},
+		moves: {
+			celebrate: becomes('followme'),
+			auroraveil(move) { delete move.onTry; },
+		},
+		on: {
+			onSwitchIn(pokemon) {
+				const ability = EEVEES[pokemon.baseSpecies.baseSpecies];
+				if (ability && !pokemon.hasAbility(ability)) gains(pokemon, ability);
+			},
+			onModifyPriority(priority, source, target, move) {
+				if (move?.id === 'celebrate') return priority + 2;
+			},
+			onModifyTypePriority: -1,
+			onModifyType(move, source) {
+				const { baseSpecies } = source.species;
+				if (move.id === 'quickattack' && (EEVEES[baseSpecies] || baseSpecies === 'Eevee')) move.type = source.getTypes()[0];
+			},
+			onBasePower(power, source, target, move) {
+				if (move.id !== 'secretpower' || !move.secondaries?.length) return;
+				if (this.randomChance(move.secondaries[0].chance / 10, 10)) this.chainModify(2);
+			},
+		},
+	},
+
+	inversefield: {
+		name: 'Inverse Field', says: '!trats elttaB',
+		type(battle, pokemon) {
+			const weak = OFFICIAL.filter(type => battle.dex.getImmunity(type, pokemon) && natural(battle, pokemon, type) > 0);
+			return weak.length ? battle.sample(weak) : '';
+		},
+		text: {
+			type: 'a type it is weak to elsewhere, at random',
+			seed: "The Pokemon's next attack is typeless and has 1.5x power, unless it leaves first.",
+			unique: [
+				'The type chart is turned around: weaknesses become resistances, resistances and immunities become weaknesses.',
+				'Normal attacks are neutral on every type.',
+			],
+		},
+		seed(pokemon) { pokemon.addVolatile('fieldtypeless'); },
+		nature: 'trickroom',
+		secret: { anim: 'Tri Attack', does: 'confuse the target', volatileStatus: 'confusion' },
+		conditions: {
+			fieldtypeless: {
+				name: 'Field Typeless',
+				noCopy: true,
+				onStart(pokemon) { this.add('-message', `${pokemon.name}'s next attack will be typeless!`); },
+				onModifyTypePriority: -99,
+				onModifyType(move) { if (move.category !== 'Status') move.type = '???'; },
+				onBasePower(power, source, target, move) { if (move.type === '???') this.chainModify(1.5); },
+				onAfterMove(source, target, move) { if (move.category !== 'Status') source.removeVolatile('fieldtypeless'); },
+			},
+		},
+		on: {
+			onNegateImmunity: false,
+			onEffectivenessPriority: 1,
+			onEffectiveness(typeMod, target, type, move) {
+				if (move.type === 'Normal') return 0;
+				if (move.id === 'freezedry' && type === 'Water') return;
+				if (!this.dex.getImmunity(move, type)) return 1;
+				return 0 - typeMod;
+			},
+		},
+	},
+
+	bewitchedwoods: {
+		name: 'Bewitched Woods', type: ['Fairy', 'Dark', 'Grass'], says: 'Everlasting glow and glamor!',
+		text: {
+			seed: "Uses Trick on a foe: it takes the foe's item.",
+			unique: [
+				'Dark moves have 1.5x power against Fairy types.',
+				'Grass is neutral on Steel types, and Poison on Fairy types.',
+			],
+			ability: [
+				'Leaf Guard: 0.75x damage from super effective attacks.',
+				'Flower Veil guards allies of every type.',
+				'Prankster moves work on Dark types.',
+				'Power of Alchemy: an attack that hits puts Leech Seed on the attacker.',
+			],
+			move: [
+				'Magic Powder also puts the target to sleep.',
+				'After Torment or Embargo, the user has Prankster until it leaves.',
+				'Snatch lasts until it takes a move.',
+				"A Grass type's Leech Seed never misses.",
+				"Punishment takes the target's stat boosts before it hits, as Spectral Thief does.",
+				"Spirit Break removes the target's item.",
+				"Fairy Wind also lowers the target's Attack and Sp. Atk by 1, and the user switches out.",
+			],
+		},
+		seed(pokemon) {
+			const foes = others(pokemon);
+			if (foes.length) this.actions.useMove('trick', pokemon, { target: this.sample(foes) });
+		},
+		nature: 'strengthsap',
+		secret: {
+			anim: 'Seed Bomb', does: 'put the target to sleep, poison it or paralyze it',
+			onHit(target, source) { target.trySetStatus(this.sample(['slp', 'psn', 'par']), source); },
+		},
+		moves: {
+			magicpowder(move) {
+				const { onHit } = move;
+				move.onHit = function (target, source, m) {
+					const changed = onHit.call(this, target, source, m) !== false;
+					return target.trySetStatus('slp', source, m) || changed;
+				};
+			},
+			torment(move) { move.onHit = (target, source) => { prankster(source); }; },
+			embargo(move) { move.onHit = (target, source) => { prankster(source); }; },
+			snatch(move) { move.onHit = pokemon => { if (pokemon.volatiles['snatch']) delete pokemon.volatiles['snatch'].duration; }; },
+			leechseed(move, source) { if (source.hasType('Grass')) move.accuracy = true; },
+			punishment(move) { move.stealsBoosts = true; },
+			fairywind(move) { move.selfSwitch = true; },
+		},
+		after: {
+			spiritbreak(target, source) {
+				const item = target.takeItem(source);
+				if (item) this.add('-enditem', target, item.name, '[from] move: Knock Off', `[of] ${source}`);
+			},
+			fairywind(target, source, move) { this.boost({ atk: -1, spa: -1 }, target, source, move); },
+		},
+		on: {
+			onTryMove(source, target, move) { move.pranksterBoosted = false; },
+			onBasePower(power, source, target, move) {
+				if (move.type === 'Dark' && target.hasType('Fairy')) this.chainModify(1.5);
+			},
+			onEffectiveness(typeMod, target, type, move) {
+				if ((move.type === 'Grass' && type === 'Steel') || (move.type === 'Poison' && type === 'Fairy')) return 0;
+			},
+			onModifyDamage(damage, source, target, move) {
+				if (target.hasAbility('leafguard') && target.getMoveHitData(move).typeMod > 0) this.chainModify(0.75);
+			},
+			onTryBoost(boost, target, source, effect) {
+				if ((source && target === source) || !veiled(target)) return;
+				let kept = false;
+				for (const stat in boost) {
+					if (boost[stat] >= 0) continue;
+					delete boost[stat];
+					kept = true;
+				}
+				if (kept && !effect.secondaries) this.add('-block', target, 'ability: Flower Veil', `[of] ${veiled(target)}`);
+			},
+			onSetStatus(status, target, source, effect) {
+				if (!source || target === source || !effect || effect.id === 'yawn' || !veiled(target)) return;
+				if (effect.name === 'Synchronize' || (effect.effectType === 'Move' && !effect.secondaries)) this.add('-block', target, 'ability: Flower Veil', `[of] ${veiled(target)}`);
+				return null;
+			},
+			onTryAddVolatile(status, target) {
+				if (status.id !== 'yawn' || !veiled(target)) return;
+				this.add('-block', target, 'ability: Flower Veil', `[of] ${veiled(target)}`);
+				return null;
+			},
+			onDamagingHit(damage, target, source) {
+				if (target.hasAbility('powerofalchemy') && !target.isAlly(source) && source.hp && !source.hasType('Grass')) source.addVolatile('leechseed', target);
+			},
+		},
+	},
+
+	undercolony: {
+		name: 'Undercolony', type: ['Bug', 'Rock'], says: 'A home sculpted from the earth',
+		text: {
+			seed: 'Salt Cure on the foes.',
+			unique: [
+				'Broken Carapace: 1.2x Attack and Sp. Atk for Bug and Rock types below 50% HP.',
+				'A Rock type that comes in takes up Stealth Rock, unhurt.',
+			],
+			ability: [
+				'Sturdy restores 25% as it saves the Pokemon.',
+				'Battle Armor and Shell Armor resist Rock.',
+				'Anger Shell raises each stat by one stage more.',
+				'Rock Head also works as Reckless.',
+			],
+			move: [
+				'Rock Blast and Pin Missile hit 3 to 5 times.',
+				'Megahorn: 100% accurate, 1/3 recoil.',
+				"Pounce raises the user's Speed by 1.",
+				'Silver Wind: +10 power for each stat boost of the user.',
+				'Rock Throw is super effective on Ground types.',
+				'Dig takes one turn, and the user switches out.',
+			],
+		},
+		seed(pokemon) { for (const foe of others(pokemon)) foe.addVolatile('saltcure', pokemon); },
+		nature: 'leechlife',
+		secret: { anim: 'Rock Tomb', does: 'put Salt Cure on the target', volatileStatus: 'saltcure' },
+		accuracy: { megahorn: 100 },
+		moves: {
+			rockblast(move) { move.multihit = [3, 5]; }, pinmissile(move) { move.multihit = [3, 5]; },
+			megahorn(move) { move.recoil = [1, 3]; },
+			pounce(move) { move.self = { boosts: { spe: 1 } }; },
+			silverwind(move, source) { move.basePower += 10 * source.positiveBoosts(); },
+			rockthrow(move) { move.onEffectiveness = (typeMod, target, type) => (type === 'Ground' ? 1 : undefined); },
+			dig(move) {
+				oneTurn(move);
+				move.selfSwitch = true;
+			},
+		},
+		on: {
+			onSwitchIn(pokemon) { if (pokemon.hasType('Rock')) digest(this, pokemon); },
+			// Just before Sturdy itself.
+			onDamagePriority: -29,
+			onDamage(damage, target, source, effect) {
+				if (effect?.id === 'stealthrock' && target.hasType('Rock')) {
+					digest(this, target);
+					return false;
+				}
+				if (effect?.effectType === 'Move') this.effectState.saved = damage >= target.hp && target.hp === target.maxhp && target.hasAbility('sturdy') ? target : null;
+			},
+			onDamagingHit(damage, target) {
+				if (this.effectState.saved !== target) return;
+				this.effectState.saved = null;
+				if (target.hp) this.heal(target.maxhp / 4, target, target, this.dex.abilities.get('sturdy'));
+			},
+			onModifyAtkPriority: 5,
+			onModifyAtk(atk, source) { if (broken(source)) this.chainModify(1.2); },
+			onModifySpAPriority: 5,
+			onModifySpA(spa, source) { if (broken(source)) this.chainModify(1.2); },
+			onEffectiveness(typeMod, target, type, move) {
+				if (move.type === 'Rock' && target?.hasAbility(['shellarmor', 'battlearmor']) && type === target.getTypes()[0]) return typeMod - 1;
+			},
+			onChangeBoost(boost, target, source, effect) {
+				if (effect?.id !== 'angershell') return;
+				for (const stat in boost) if (boost[stat] > 0) boost[stat]++;
+			},
+			onBasePower(power, source, target, move) {
+				if ((move.recoil || move.hasCrashDamage) && source.hasAbility('rockhead')) this.chainModify([4915, 4096]);
+			},
+		},
+	},
+
+	ashenbeach: {
+		name: 'Ashen Beach', type: ['Fighting', 'Psychic', 'Ground'], says: 'Ash and sand line the field.',
+		text: {
+			seed: '+1 Attack, Sp. Atk and accuracy, and the Pokemon is trapped as by Sand Tomb.',
+			unique: [
+				'1.5x Speed with a status condition, which is gone after three turns in a row on the field.',
+				'During Gravity, all but Psychic and Fighting types lose 1 Speed at the end of each turn.',
+			],
+			ability: [
+				'Water Compaction is immune to Water. Hydration also works as Water Absorb.',
+				'Sand Veil restores 1/8 of the max HP a turn in a sandstorm, and does nothing else there.',
+				"Telepathy: 1.5x Sp. Atk, but special moves have 0.8x accuracy.",
+				'Inner Focus: 1.3x Attack and Sp. Atk with a status condition.',
+				'Own Tempo and Steadfast set Gravity on entry.',
+			],
+			move: [
+				'Shore Up always restores 66%.',
+				'Scorching Sands restores 50% of the damage dealt.',
+				'Meditate raises Attack by 2, and so does No Retreat. Focus Energy: one stage more.',
+				'Psych Up sets Gravity.',
+				'Aura Sphere, Cross Chop, Drill Run, Muddy Water, Sandsear Storm and Zen Headbutt: 1.3x power during Gravity.',
+				"Strength is Fighting and lowers the target's Defense by 1. If the user's Sp. Atk is higher than its Attack, it is special and lowers Sp. Def.",
+			],
+		},
+		seed(pokemon) {
+			this.boost({ atk: 1, spa: 1, accuracy: 1 }, pokemon, pokemon);
+			trap(this, pokemon, pokemon, 'sandtomb');
+		},
+		nature: 'calmmind',
+		secret: { anim: 'Scorching Sands', does: "lower the target's accuracy", boosts: { accuracy: -1 } },
+		entry: { owntempo: weigh, steadfast: weigh },
+		moves: {
+			shoreup(move) {
+				move.onHit = function (pokemon) {
+					if (this.heal(this.modify(pokemon.maxhp, 0.667))) return true;
+					this.add('-fail', pokemon, 'heal');
+					return this.NOT_FAIL;
+				};
+			},
+			scorchingsands(move) { move.drain = [1, 2]; },
+			meditate(move) { move.boosts = { atk: 2 }; },
+			noretreat(move) { move.boosts = { atk: 2, def: 1, spa: 1, spd: 1, spe: 1 }; },
+			focusenergy(move) { move.onHit = pokemon => { if (pokemon.volatiles['focusenergy']) pokemon.volatiles['focusenergy'].deep = true; }; },
+			psychup(move) {
+				const { onHit } = move;
+				move.onHit = function (target, source, ...rest) {
+					onHit.call(this, target, source, ...rest);
+					weigh.call(this, source);
+				};
+			},
+			strength(move, source) {
+				move.type = 'Fighting';
+				if (special(source)) move.category = 'Special';
+				also({ chance: 100, boosts: { [special(source) ? 'spd' : 'def']: -1 } })(move);
+			},
+		},
+		on: {
+			onSwitchIn(pokemon) { pokemon.m.ashen = 0; },
+			onModifySpe(spe, pokemon) { if (pokemon.status) this.chainModify(1.5); },
+			onModifyCritRatio(ratio, source) { if (source.volatiles['focusenergy']?.deep) return ratio + 1; },
+			onModifyAccuracy(accuracy, target, source, move) {
+				if (typeof accuracy !== 'number') return;
+				if (target.hasAbility('sandveil') && this.field.isWeather('sandstorm')) this.chainModify([5120, 4096]); // what Sand Veil takes
+				if (move.category === 'Special' && source.hasAbility('telepathy')) this.chainModify([3277, 4096]);
+			},
+			onModifyAtkPriority: 5,
+			onModifyAtk(atk, source) { if (source.status && source.hasAbility('innerfocus')) this.chainModify([5325, 4096]); },
+			onModifySpAPriority: 5,
+			onModifySpA(spa, source) {
+				if (source.status && source.hasAbility('innerfocus')) this.chainModify([5325, 4096]);
+				if (source.hasAbility('telepathy')) this.chainModify(1.5);
+			},
+			onBasePower(power, source, target, move) {
+				if (this.field.pseudoWeather['gravity'] && ['aurasphere', 'crosschop', 'drillrun', 'muddywater', 'sandsearstorm', 'zenheadbutt'].includes(move.id)) this.chainModify([5325, 4096]);
+			},
+			onTryHit(target, source, move) {
+				if (target === source || move.type !== 'Water') return;
+				if (target.hasAbility('watercompaction')) {
+					this.add('-immune', target, '[from] ability: Water Compaction');
+					return null;
+				}
+				if (target.hasAbility('hydration')) {
+					if (!this.heal(target.baseMaxhp / 4, target, target, this.dex.abilities.get('hydration'))) this.add('-immune', target, '[from] ability: Hydration');
+					return null;
+				}
+			},
+			onResidualOrder: 27,
+			onResidual(pokemon) {
+				if (pokemon.hasAbility('sandveil') && this.field.isWeather('sandstorm')) this.heal(pokemon.baseMaxhp / 8, pokemon, pokemon);
+				if (this.field.pseudoWeather['gravity'] && !pokemon.hasType(['Psychic', 'Fighting'])) this.boost({ spe: -1 }, pokemon, pokemon);
+				pokemon.m.ashen = pokemon.status ? (pokemon.m.ashen || 0) + 1 : 0;
+				if (pokemon.m.ashen < 3) return;
+				pokemon.m.ashen = 0;
+				pokemon.cureStatus();
+			},
+		},
+	},
 };
 
 /** Ring Arena: more Grit. False when it is at its highest. */
@@ -1794,8 +2162,8 @@ const common = field => ({
 		}
 		if (move.id === 'camouflage') {
 			move.onHit = function (pokemon) {
-				const type = typeOf(this, field);
-				if (pokemon.getTypes().join() === type || !pokemon.setType(type)) return false;
+				const type = typeOf(this, field, pokemon);
+				if (!type || pokemon.getTypes().join() === type || !pokemon.setType(type)) return false;
 				this.add('-start', pokemon, 'typechange', type);
 			};
 		}
@@ -1839,10 +2207,10 @@ function lasts(field, state) {
 /** Swarm and its like above a third of the HP, where the ability itself does nothing. */
 const awake = (field, source, move) => Object.entries(field.active || {}).some(([ability, type]) =>
 	move?.type === type && source.hp > source.maxhp / 3 && source.hasAbility(ability));
-const typeOf = (battle, field) => (Array.isArray(field.type) ? battle.sample(field.type) : field.type);
+const typeOf = (battle, field, pokemon) => (typeof field.type === 'function' ? field.type(battle, pokemon) : battle.sample([field.type].flat()));
 function mimic(field, pokemon) {
-	const type = typeOf(this, field);
-	if (pokemon.getTypes().join() !== type && pokemon.setType(type)) this.add('-start', pokemon, 'typechange', type, '[from] ability: Mimicry');
+	const type = typeOf(this, field, pokemon);
+	if (type && pokemon.getTypes().join() !== type && pokemon.setType(type)) this.add('-start', pokemon, 'typechange', type, '[from] ability: Mimicry');
 }
 
 /** A field as the condition the engine knows. */
@@ -1863,7 +2231,7 @@ function condition(id) {
 /** What players read, as HTML: the same in the battle's chat and in the /field command (config/showdown-config.js). */
 exports.describe = id => {
 	const field = FIELDS[id];
-	const types = [field.type].flat();
+	const types = [field.type].flat().map(type => (type === '???' ? 'typeless' : type));
 	const part = (title, lines) => (lines && lines.length ? `<p style="margin:6px 0 0"><strong>${title}</strong></p><ul style="margin:0;padding-left:18px">${lines.map(line => `<li>${line}</li>`).join('')}</ul>` : '');
 	const { dex } = exports;
 	return (`<p style="margin:0"><strong>Prism Scale</strong> (used up on switching in): ${field.text.seed}</p>` +
@@ -1871,7 +2239,7 @@ exports.describe = id => {
 		part('Also', [
 			`Nature Power becomes ${dex().moves.get(field.nature).name}.`,
 			`Secret Power may ${field.secret.does} (30%).`,
-			`Camouflage and Mimicry make the Pokemon ${types.join(' or ')}${types.length > 1 ? ', at random' : ''}.`,
+			`Camouflage and Mimicry make the Pokemon ${field.text.type || types.join(' or ')}${types.length > 1 ? ', at random' : ''}.`,
 		])).replace(/Pokemon/g, 'Pok&eacute;mon');
 };
 exports.dex = () => require('../../sim/dex').Dex;

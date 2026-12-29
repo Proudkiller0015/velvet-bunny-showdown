@@ -30,7 +30,7 @@ const boosts = (pokemon, want, what) => is(Object.fromEntries(Object.entries(pok
 /** What all fields have: checked from the field's own table, so that the text and the effect agree. */
 function basics(id) {
 	const field = F.FIELDS[id];
-	const types = [field.type].flat();
+	const types = typeof field.type === 'function' ? ['Fighting'] : [field.type].flat();
 	const b = battle(holder({ moves: ['naturepower'] }), wall());
 	ok(b.log.includes(`|-fieldstart|move: ${field.name}`) && b.log.includes(`|-message|${field.says}`), 'announced');
 	ok(turn(b).includes(`|${Dex.moves.get(field.nature).name}|`), 'Nature Power');
@@ -982,6 +982,258 @@ const TESTS = {
 		// Crests: Magcargo's Speed is its Defense, and the water slows that too.
 		b = battle(mon('Magcargo', 'Magcargo Crest', ['splash'], PLAIN), wall());
 		near(b.me.getStat('spe') / kit.battle(mon('Magcargo', 'Magcargo Crest', ['splash'], PLAIN), wall()).me.getStat('spe'), 0.75, 'Magcargo Crest');
+	},
+
+	rainbowfield() {
+		const eevee = (species, extra) => mon(species, '', ['splash'], { ...PLAIN, ...extra });
+		let b = battle(seeded(), wall());
+		is([b.me.terastallized, b.me.item], ['Normal', ''], 'the seed');
+		// The eight.
+		b = battle([eevee('Vaporeon'), holder()], wall());
+		b.me.hp = 1;
+		turn(b, 'switch 2');
+		near(b.p1.pokemon[1].hp, b.p1.pokemon[1].maxhp / 3, 'Vaporeon', 0.05);
+		is(battle(eevee('Jolteon'), wall()).field.terrain, 'electricterrain', 'Jolteon');
+		is(battle(eevee('Leafeon'), wall()).field.terrain, 'grassyterrain', 'Leafeon');
+		b = battle(eevee('Flareon'), wall(['toxic', 'splash']));
+		b.me.setType('Normal');
+		turn(b);
+		ok(b.me.status === 'tox' && !lost(b.me), 'Flareon');
+		ok(!use(holder(), 'extremespeed', eevee('Espeon')).hits.length, 'Espeon');
+		b = battle(eevee('Umbreon'), wall());
+		b.me.hp = 100;
+		b.me.setStatus('psn');
+		turn(b);
+		near(b.me.hp - 100, b.me.maxhp / 8, 'Umbreon', 0.05);
+		times(eevee('Glaceon'), 'icebeam', 2, mon('Blastoise', '', ['splash'], PLAIN));
+		times(holder(), 'tackle', 0.5, eevee('Sylveon'), { before: x => { x.me.boosts.atk = 2; } });
+		ok(!Object.keys(battle(holder(), wall()).me.volatiles).length, 'no other');
+		// Moves.
+		is(['Eevee', 'Jolteon', 'Sylveon', 'Snorlax'].map(name => use(eevee(name), 'quickattack').hits[0].type), ['Normal', 'Electric', 'Fairy', 'Normal'], 'Quick Attack');
+		for (const move of ['aurorabeam', 'firepledge', 'grasspledge', 'hiddenpower', 'judgment', 'mistball', 'mysticalfire', 'prismaticlaser', 'relicsong', 'sacredfire', 'secretpower', 'sparklingaria', 'triattack', 'waterpledge']) times(holder(), move, 1.3);
+		ok(use(holder({ item: 'Light Clay' }), 'auroraveil').b.p1.sideConditions.auroraveil.duration === 7, 'Aurora Veil');
+		times(holder(), 'secretpower', 2.6, wall(), { lucky: true, before: x => { x.randomChance = (a, of) => of === 100 || of === 10; } }, 'Secret Power');
+		ok(use(holder({ ability: 'Sheer Force' }), 'secretpower', wall(), { lucky: false }).damage > 0, 'nothing is left of it for Sheer Force');
+		// Doubles: Celebrate draws the attacks of both, ahead of Quick Attack.
+		b = battle([holder({ moves: ['celebrate'] }), eevee('Eevee')], [wall(['quickattack']), wall(['quickattack'])], { doubles: true });
+		const log = turn(b, 'move 1, move 1', 'move 1 2, move 1 2');
+		ok(log.includes('|-singleturn|p1a: Snorlax|move: Follow Me') && b.dealt.length === 2 && b.dealt.every(hit => hit.to === b.me), 'Celebrate');
+		// Crests: Leafeon's own come on top of Grassy Surge.
+		b = battle(mon('Leafeon', 'Leafeon Crest', ['splash'], PLAIN), wall());
+		ok(b.field.terrain === 'grassyterrain' && b.me.volatiles.leafeoncrest, 'Leafeon Crest');
+	},
+
+	inversefield() {
+		const mod = (move, foe, extra) => { const { hits } = use(holder(), move, mon(foe, '', ['splash'], { ...PLAIN, ...extra })); return hits.length ? hits[0].mod : null; };
+		is(mod('flamethrower', 'Venusaur'), -1, 'a weakness');
+		is(mod('flamethrower', 'Blastoise'), 1, 'a resistance');
+		is(mod('earthquake', 'Pidgeot'), 1, 'an immunity');
+		is(mod('shadowball', 'Snorlax'), 1, 'another');
+		is(mod('psychic', 'Umbreon'), 1, 'and another');
+		is([mod('tackle', 'Gengar'), mod('tackle', 'Registeel'), mod('tackle', 'Golem')], [0, 0, 0], 'Normal');
+		is(mod('earthquake', 'Mismagius', { ability: 'Levitate' }), null, 'Levitate is no type');
+		is(mod('freezedry', 'Blastoise'), 1, 'Freeze-Dry');
+		// The seed: one attack.
+		let b = battle(seeded({ moves: ['splash', 'swift'] }), wall());
+		turn(b);
+		turn(b, 'move 2');
+		const [first] = b.dealt;
+		b.foe.hp = b.foe.maxhp;
+		turn(b, 'move 2');
+		is([first.type, b.dealt[0].type], ['???', 'Normal'], 'the seed');
+		near(first.damage / b.dealt[0].damage, 1, 'loses the STAB and has 1.5x power');
+		ok(!battle(seeded(), wall()).me.item, 'used up');
+		b = battle([seeded({ moves: ['swift'] }), holder()], wall());
+		turn(b, 'switch 2'); turn(b, 'switch 2'); turn(b);
+		is(b.dealt[0].type, 'Normal', 'gone after a switch');
+		ok(secret().foe.volatiles.confusion, 'Secret Power');
+		// Camouflage: what is good against it elsewhere.
+		const weak = new Set();
+		for (let i = 0; i < 40; i++) weak.add(use(mon('Venusaur', '', ['splash'], PLAIN), 'camouflage', wall(), { seed: [i, 3, 5, 7] }).b.me.getTypes().join());
+		is([...weak].sort(), ['Fire', 'Flying', 'Ice', 'Psychic'], 'Camouflage');
+		// Doubles.
+		b = battle([holder({ moves: ['earthquake'] }), mon('Pidgeot', '', ['splash'], PLAIN)], [mon('Pidgeot', '', ['splash'], PLAIN), wall()], { doubles: true });
+		turn(b, 'move 1, move 1', 'move 1, move 1');
+		is(b.dealt.map(hit => hit.mod).sort(), [0, 1, 1], 'Earthquake on all, partner too');
+		// Crests: Torterra's turns the chart around once more.
+		const tree = mon('Torterra', 'Torterra Crest', ['splash'], PLAIN);
+		is(['icebeam', 'surf', 'thunderbolt'].map(move => use(holder(), move, tree).hits[0].mod), [2, 0, -2], 'Torterra Crest');
+	},
+
+	bewitchedwoods() {
+		const held = extra => wall(['splash'], { item: 'Leftovers', ...extra });
+		let b = battle(seeded(), held());
+		is([b.me.item, b.foe.item], ['leftovers', ''], 'the seed');
+		is(battle(seeded(), held({ ability: 'Sticky Hold' })).foe.item, 'leftovers', 'not from Sticky Hold');
+		const fae = mon('Clefable', '', ['splash'], PLAIN);
+		times(holder(), 'crunch', 1.5, fae);
+		times(holder(), 'crunch', 1, wall());
+		is(use(holder(), 'gigadrain', mon('Registeel', '', ['splash'], PLAIN)).hits[0].mod, 0, 'Grass on Steel');
+		is(use(holder(), 'sludgebomb', fae).hits[0].mod, 0, 'Poison on Fairy');
+		is(use(holder(), 'sludgebomb', mon('Hippowdon', '', ['splash'], PLAIN)).hits[0].mod, -1, 'nothing else');
+		// Abilities.
+		times(holder(), 'brickbreak', 0.75, wall(['splash'], { ability: 'Leaf Guard' }));
+		times(holder(), 'tackle', 1, wall(['splash'], { ability: 'Leaf Guard' }));
+		const veil = wall(['splash'], { ability: 'Flower Veil' });
+		ok(!use(holder(), 'growl', veil).b.foe.boosts.atk && !use(holder(), 'toxic', veil).b.foe.status && !use(holder(), 'yawn', veil).b.foe.volatiles.yawn, 'Flower Veil');
+		ok(use(holder(), 'swordsdance', veil).b.me.boosts.atk === 2 && use(holder(), 'growl').b.foe.boosts.atk === -1, 'the others are not spared');
+		is(use(holder({ ability: 'Prankster' }), 'thunderwave', mon('Umbreon', '', ['splash'], PLAIN)).b.foe.status, 'par', 'Prankster on Dark');
+		b = use(holder(), 'tackle', wall(['splash'], { ability: 'Power of Alchemy' })).b;
+		ok(b.me.volatiles.leechseed && lost(b.me) > 0.12, 'Power of Alchemy');
+		// Moves.
+		b = use(holder(), 'magicpowder').b;
+		is([b.foe.getTypes().join(), b.foe.status], ['Psychic', 'slp'], 'Magic Powder');
+		is(use(holder(), 'magicpowder', mon('Alakazam', '', ['splash'], PLAIN)).b.foe.status, 'slp', 'on a Psychic type');
+		for (const move of ['torment', 'embargo']) {
+			b = battle([holder({ moves: [move, 'growl'] }), holder()], mon('Ninjask', '', ['aquajet'], PLAIN));
+			turn(b);
+			ok(b.foe.volatiles[move], move);
+			const log = turn(b, 'move 2');
+			ok(log.indexOf('|move|p1a') < log.indexOf('|move|p2a') || b.me.hasAbility('prankster'), `${move}: Prankster`);
+			turn(b, 'switch 2');
+			ok(!b.p1.pokemon[1].hasAbility('prankster'), 'until it leaves');
+		}
+		b = battle(holder({ moves: ['snatch', 'splash'] }), wall(['splash', 'recover']));
+		turn(b); turn(b, 'move 2');
+		b.me.hp = 1;
+		b.foe.hp = 1;
+		turn(b, 'move 2', 'move 2');
+		ok(b.me.hp > 1 && b.foe.hp === 1 && !b.me.volatiles.snatch, 'Snatch waits');
+		is([accuracyOf('leechseed', mon('Venusaur', '', ['splash'], PLAIN)), accuracyOf('leechseed')], [true, 90], 'Leech Seed');
+		b = use(holder(), 'punishment', wall(), { before: x => { x.foe.boosts.spd = 2; } }).b;
+		boosts(b.me, { spd: 2 }, 'Punishment'); boosts(b.foe, {}, 'takes them');
+		is(use(holder(), 'spiritbreak', held()).b.foe.item, '', 'Spirit Break');
+		b = battle([holder({ moves: ['fairywind'] }), holder()], wall());
+		turn(b);
+		boosts(b.foe, { atk: -1, spa: -1 }, 'Fairy Wind');
+		is(b.requestState, 'switch', 'and out');
+		ok(['slp', 'psn', 'par'].includes(secret().foe.status), 'Secret Power');
+		// Doubles: Flower Veil is for the partner too.
+		b = battle([holder({ moves: ['toxic'] }), holder({ moves: ['growl'] })], [wall(), veil], { doubles: true });
+		turn(b, 'move 1 1, move 1', 'move 1, move 1');
+		ok(!b.foe.status && !b.p2.active.some(p => p.boosts.atk), 'Flower Veil, partner');
+		// Crests: the thief can't have one.
+		b = battle(seeded(), mon('Torterra', 'Torterra Crest', ['splash'], PLAIN));
+		is(b.foe.item, 'torterracrest', 'a Crest stays');
+	},
+
+	undercolony() {
+		let b = battle(seeded(), wall());
+		ok(b.foe.volatiles.saltcure, 'the seed');
+		const low = part => ({ before: x => { x.me.hp = Math.floor(x.me.maxhp * part); } });
+		for (const species of ['Scizor', 'Golem']) {
+			times(mon(species, '', ['splash'], PLAIN), 'nightslash', 1.2, wall(), low(0.45));
+			times(mon(species, '', ['splash'], PLAIN), 'swift', 1.2, wall(), low(0.45), 'Sp. Atk', 0.05);
+			times(mon(species, '', ['splash'], PLAIN), 'nightslash', 1, wall(), low(0.55));
+		}
+		times(holder(), 'tackle', 1, wall(), low(0.45));
+		const rocks = extra => { const x = battle([holder(), extra], wall(['stealthrock', 'splash'])); turn(x); turn(x, 'switch 2', 'move 2'); return [lost(x.p1.active[0]) > 0, !!x.p1.sideConditions.stealthrock]; };
+		is(rocks(mon('Golem', '', ['splash'], PLAIN)), [false, false], 'a Rock type takes up Stealth Rock');
+		is(rocks(mon('Golem', 'Heavy-Duty Boots', ['splash'], PLAIN)), [false, false], 'in boots too');
+		is(rocks(holder()), [true, true], 'no other');
+		// Abilities.
+		b = use(holder(), 'closecombat', mon('Aron', '', ['splash'], { ability: 'Sturdy' })).b;
+		near(b.foe.hp, 1 + b.foe.maxhp / 4, 'Sturdy', 0.05);
+		b = use(holder(), 'tackle', mon('Golem', '', ['splash'], { ability: 'Sturdy' })).b;
+		near(b.foe.maxhp - b.foe.hp, b.dealt[0].damage, 'only as it saves');
+		for (const ability of ['Battle Armor', 'Shell Armor']) times(holder(), 'rockslide', 0.5, wall(['splash'], { ability }));
+		times(holder(), 'tackle', 1, wall(['splash'], { ability: 'Shell Armor' }));
+		b = battle(mon('Klawf', '', ['splash'], { ability: 'Anger Shell' }), mon('Snorlax', '', ['seismictoss'], PLAIN));
+		b.me.hp = Math.floor(b.me.maxhp / 2) + 50;
+		turn(b);
+		boosts(b.me, { atk: 2, spa: 2, spe: 2, def: -1, spd: -1 }, 'Anger Shell');
+		times(holder({ ability: 'Rock Head' }), 'doubleedge', 1.2);
+		times(holder({ ability: 'Rock Head' }), 'tackle', 1);
+		// Moves.
+		for (const move of ['rockblast', 'pinmissile']) {
+			const seen = new Set();
+			for (let i = 0; i < 40; i++) seen.add(use(holder(), move, wall(), { seed: [i, 1, 4, 9] }).hits.length);
+			is([...seen].sort(), [3, 4, 5], move);
+		}
+		is(accuracyOf('megahorn'), 100, 'Megahorn');
+		b = use(holder(), 'megahorn').b;
+		near(b.me.maxhp - b.me.hp, b.dealt[0].damage / 3, 'recoil', 0.05);
+		b = use(holder(), 'pounce').b;
+		is([b.me.boosts.spe, b.foe.boosts.spe], [1, -1], 'Pounce');
+		times(holder(), 'silverwind', 90 / 60, wall(), { before: x => { x.me.boosts.def = 2; x.me.boosts.spd = 1; } });
+		is(use(holder(), 'rockthrow', mon('Hippowdon', '', ['splash'], PLAIN)).hits[0].mod, 1, 'Rock Throw');
+		b = battle([holder({ moves: ['dig'] }), holder()], wall());
+		turn(b);
+		is([b.dealt.length, b.requestState], [1, 'switch'], 'Dig');
+		ok(secret().foe.volatiles.saltcure, 'Secret Power');
+		// Doubles: salt for both.
+		b = battle([seeded(), holder()], [wall(), wall()], { doubles: true });
+		is(b.p2.active.map(p => !!p.volatiles.saltcure), [true, true], 'the seed, both foes');
+		// Crests: Rampardos has Rock Head, so Reckless too.
+		times(mon('Rampardos', 'Rampardos Crest', ['splash'], { ability: 'Mold Breaker' }), 'doubleedge', 1.2);
+	},
+
+	ashenbeach() {
+		let b = battle(seeded(), wall());
+		boosts(b.me, { atk: 1, spa: 1, accuracy: 1 }, 'the seed');
+		is(b.me.volatiles.partiallytrapped?.sourceEffect.id, 'sandtomb', 'and Sand Tomb');
+		b = battle(holder(), wall(['toxic', 'splash']));
+		turn(b);
+		near(b.me.getStat('spe') / b.me.storedStats.spe, 1.5, 'Speed');
+		turn(b, 'move 1', 'move 2');
+		is(b.me.status, 'tox', 'two turns');
+		turn(b, 'move 1', 'move 2');
+		is(b.me.status, '', 'cured after three');
+		b = battle([holder(), holder()], wall(['toxic', 'splash']));
+		turn(b); turn(b, 'move 1', 'move 2'); turn(b, 'switch 2', 'move 2'); turn(b, 'switch 2', 'move 2');
+		is(b.p1.active[0].status, 'tox', 'in a row');
+		const heavy = species => { const x = battle(mon(species, '', ['gravity'], PLAIN), wall()); turn(x); return x.me.boosts.spe; };
+		is(['Snorlax', 'Alakazam', 'Machamp', 'Garchomp'].map(heavy), [-1, 0, 0, -1], 'Gravity');
+		// Abilities.
+		ok(!use(holder(), 'surf', wall(['splash'], { ability: 'Water Compaction' })).hits.length, 'Water Compaction');
+		b = use(holder(), 'surf', wall(['splash'], { ability: 'Hydration' }), { before: x => { x.foe.hp = 100; } }).b;
+		near(b.foe.hp - 100, b.foe.maxhp / 4, 'Hydration');
+		b = battle(holder({ ability: 'Sand Veil' }), wall(), { weather: 'sandstorm' });
+		b.me.hp = 100;
+		turn(b);
+		near(b.me.hp - 100, b.me.maxhp / 8, 'Sand Veil', 0.05);
+		const sandy = battle(holder(), wall(['splash'], { ability: 'Sand Veil' }), { weather: 'sandstorm' });
+		const flash = sandy.dex.getActiveMove('dynamicpunch');
+		is(sandy.runEvent('ModifyAccuracy', sandy.foe, sandy.me, flash, 50), 50, 'and does not dodge');
+		times(holder({ ability: 'Telepathy' }), 'swift', 1.5);
+		b = battle(holder({ ability: 'Telepathy' }), wall());
+		is(['fireblast', 'dynamicpunch'].map(id => b.runEvent('ModifyAccuracy', b.foe, b.me, b.dex.getActiveMove(id), 50)), [40, 50], 'Telepathy misses more');
+		const ill = { before: x => { x.me.setStatus('par'); } };
+		times(holder({ ability: 'Inner Focus' }), 'tackle', 1.3, wall(), ill);
+		times(holder({ ability: 'Inner Focus' }), 'swift', 1.3, wall(), ill);
+		times(holder({ ability: 'Inner Focus' }), 'tackle', 1, wall(), {});
+		for (const ability of ['Own Tempo', 'Steadfast']) ok(battle(holder({ ability }), wall()).field.pseudoWeather.gravity, ability);
+		// Moves.
+		b = use(holder(), 'shoreup', wall(), { before: x => { x.me.hp = 1; } }).b;
+		near(b.me.hp, b.me.maxhp * 0.667, 'Shore Up');
+		b = use(holder(), 'scorchingsands', wall(), { before: x => { x.me.hp = 1; } }).b;
+		near(b.me.hp - 1, b.dealt[0].damage / 2, 'Scorching Sands', 0.05);
+		boosts(use(holder(), 'meditate').b.me, { atk: 2 }, 'Meditate');
+		boosts(use(holder(), 'noretreat').b.me, { atk: 2, def: 1, spa: 1, spd: 1, spe: 1 }, 'No Retreat');
+		b = use(holder(), 'focusenergy').b;
+		is(b.runEvent('ModifyCritRatio', b.me, b.foe, b.dex.getActiveMove('tackle'), 1), 4, 'Focus Energy');
+		b = use(holder(), 'psychup', wall(), { before: x => { x.foe.boosts.def = 1; } }).b;
+		ok(b.me.boosts.def === 1 && b.field.pseudoWeather.gravity, 'Psych Up');
+		for (const move of ['aurasphere', 'crosschop', 'drillrun', 'muddywater', 'sandsearstorm', 'zenheadbutt']) {
+			times(holder(), move, 1.3, wall(), { before: x => { x.field.addPseudoWeather('gravity', x.me); } });
+			times(holder(), move, 1);
+		}
+		const strong = use(mon('Machamp', '', ['splash'], PLAIN), 'strength');
+		is(strong.hits[0].type, 'Fighting', 'Strength');
+		boosts(strong.b.foe, { def: -1 }, 'Strength');
+		const wise = use(mon('Alakazam', '', ['splash'], PLAIN), 'strength');
+		boosts(wise.b.foe, { spd: -1 }, 'Strength, special');
+		is(wise.damage, use(mon('Alakazam', '', ['splash'], PLAIN), 'aurasphere').damage, 'by Sp. Atk, on Sp. Def');
+		boosts(secret().foe, { accuracy: -1 }, 'Secret Power');
+		// Doubles: Gravity for all four.
+		b = battle([holder({ ability: 'Steadfast' }), mon('Machamp', '', ['splash'], PLAIN)], [wall(), mon('Alakazam', '', ['splash'], PLAIN)], { doubles: true });
+		turn(b, 'move 1, move 1', 'move 1, move 1');
+		is(b.getAllActive().map(p => p.boosts.spe), [-1, 0, -1, 0], 'Gravity, all four');
+		// Crests: Zangoose poisons itself, which makes it faster here for three turns.
+		b = battle(mon('Zangoose', 'Zangoose Crest', ['splash'], PLAIN), wall());
+		near(b.me.getStat('spe') / b.me.storedStats.spe, 1.5, 'Zangoose Crest');
+		turn(b); turn(b); turn(b);
+		is(b.me.status, '', 'then it is cured');
 	},
 };
 /** What the accuracy is once everything has had its say: true if it can't miss. */

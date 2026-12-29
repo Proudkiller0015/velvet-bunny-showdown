@@ -296,6 +296,11 @@ const SCENES = {
 	factoryfield: ['city.jpg', 'grayscale(1) contrast(1.1) brightness(.6)', 'repeating-linear-gradient(90deg, rgba(255,170,40,.28) 0 14px, transparent 14px 120px)'],
 	waterssurface: ['orassea.jpg'],
 	underwater: ['deepsea.jpg'],
+	rainbowfield: ['beach.png', '', 'linear-gradient(180deg, rgba(255,60,60,.5), rgba(255,170,40,.5) 18%, rgba(255,240,70,.5) 34%, rgba(80,220,90,.5) 50%, rgba(70,150,255,.5) 68%, rgba(180,80,255,.5) 86%)'],
+	inversefield: ['route.png', 'invert(1)'],
+	bewitchedwoods: ['forest.jpg', 'hue-rotate(150deg) saturate(1.5)'],
+	undercolony: ['earthycave.jpg'],
+	ashenbeach: ['beachshore.png', 'grayscale(.85) contrast(1.1) brightness(.8)'],
 };
 write('fields', Object.fromEntries(Object.entries(PLACES).map(([id, { name }]) => {
 	const [picture, filter, over] = SCENES[id];

@@ -84,5 +84,29 @@
 	"underwater": {
 		"name": "Underwater",
 		"scene": "sprites/gen6bgs/bg-deepsea.jpg"
+	},
+	"rainbowfield": {
+		"name": "Rainbow Field",
+		"scene": "fx/bg-beach.png",
+		"over": "linear-gradient(180deg, rgba(255,60,60,.5), rgba(255,170,40,.5) 18%, rgba(255,240,70,.5) 34%, rgba(80,220,90,.5) 50%, rgba(70,150,255,.5) 68%, rgba(180,80,255,.5) 86%)"
+	},
+	"inversefield": {
+		"name": "Inverse Field",
+		"scene": "fx/bg-route.png",
+		"filter": "invert(1)"
+	},
+	"bewitchedwoods": {
+		"name": "Bewitched Woods",
+		"scene": "sprites/gen6bgs/bg-forest.jpg",
+		"filter": "hue-rotate(150deg) saturate(1.5)"
+	},
+	"undercolony": {
+		"name": "Undercolony",
+		"scene": "sprites/gen6bgs/bg-earthycave.jpg"
+	},
+	"ashenbeach": {
+		"name": "Ashen Beach",
+		"scene": "fx/bg-beachshore.png",
+		"filter": "grayscale(.85) contrast(1.1) brightness(.8)"
 	}
 }
