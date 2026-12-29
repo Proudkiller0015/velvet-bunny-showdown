@@ -1,0 +1,12 @@
+{
+	"id": "gen8untamedou-3-tqsxf9",
+	"format": "[Gen 8] Untamed OU",
+	"players": [
+		"Ptestuntame725",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Ptestuntame725\n|j|☆Velvet Bunny\n|t:|1798538988\n|gametype|singles\n|player|p1|Ptestuntame725|1|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|8\n|tier|[Gen 8] Untamed OU\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|rule|Z-Move Clause: Z-Moves are banned\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Furfrou-Pharaoh-Untamed, M|\n|poke|p1|Dragtaco|\n|poke|p1|Jawster, M|\n|poke|p1|Malharo, F|\n|poke|p1|Cryoger, M|\n|poke|p1|Suchobile, M|\n|poke|p2|Kecleon, M|\n|poke|p2|Beakraft-F, F|\n|poke|p2|Porygon-Z|\n|poke|p2|Regiternal|\n|poke|p2|Elttar, M|\n|poke|p2|Roadraptor, M|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798538992\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Furfrou|Furfrou-Pharaoh-Untamed, M|100/100\n|switch|p2a: Regiternal|Regiternal|100/100\n|-ability|p1a: Furfrou|Mold Breaker\n|turn|1\n|\n|t:|1798538992\n|move|p2a: Regiternal|Moonblast|p1a: Furfrou\n|-damage|p1a: Furfrou|0 fnt\n|faint|p1a: Furfrou\n|\n|upkeep\n|\n|t:|1798538993\n|switch|p1a: Dragtaco|Dragtaco|100/100\n|turn|2\n|\n|t:|1798538994\n|move|p2a: Regiternal|Moonblast|p1a: Dragtaco\n|-supereffective|p1a: Dragtaco\n|-damage|p1a: Dragtaco|0 fnt\n|faint|p1a: Dragtaco\n|\n|upkeep\n|\n|t:|1798538994\n|switch|p1a: Jawster|Jawster, M|100/100\n|turn|3\n|\n|t:|1798538995\n|move|p2a: Regiternal|Moonblast|p1a: Jawster\n|-damage|p1a: Jawster|0 fnt\n|faint|p1a: Jawster\n|\n|upkeep\n|\n|t:|1798538996\n|switch|p1a: Malharo|Malharo, F|100/100\n|turn|4\n|\n|t:|1798538997\n|move|p2a: Regiternal|Moonblast|p1a: Malharo\n|-damage|p1a: Malharo|0 fnt\n|faint|p1a: Malharo\n|\n|upkeep\n|\n|t:|1798539003\n|switch|p1a: Cryoger|Cryoger, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798539005
+}
