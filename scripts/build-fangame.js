@@ -34,11 +34,19 @@ function offsetsFor(name) {
 	return out;
 }
 
-/** What only this format has (fangame-<game>.js), in the shape of a Partner game's file; the section has not got it. */
+/** What the page knows a custom one of a game's or ruleset's from already: the section's games; for Touhoumons RP too, whose Touhou characters they are. */
+const knownTo = id => (table, what) => {
+	const there = Dex.mod(partner.MOD.id)[table].get(what);
+	return there.exists || !(rulesets.RULESETS[id] || {}).official ? there : Dex.mod('gen9rp')[table].get(what);
+};
+
+/** What only this format has (fangame-<game>.js), in the shape of a Partner game's file; the page has not got it. */
 function ownOf(id, dex) {
-	const section = Dex.mod(partner.MOD.id);
-	const fresh = (table, entries = {}) => Object.fromEntries(Object.entries(entries).filter(([what]) => dex[table].get(what).exists && !section[table].get(what).exists));
-	const { LIKE = {}, FIELDS, TEXT, ...code } = rulesets.RULESETS[id] ? rulesets.code(id) : fangame.own(id);
+	const known = knownTo(id);
+	const fresh = (table, entries = {}) => Object.fromEntries(Object.entries(entries).filter(([what]) => dex[table].get(what).exists && !known(table, what).exists));
+	const ruleset = rulesets.RULESETS[id];
+	const { LIKE = {}, ART = {}, FIELDS, TEXT, ...code } = ruleset ? rulesets.code(id) : fangame.own(id);
+	if (ruleset && ruleset.official) Object.assign(code, { MOVES: dex.data.Moves, ABILITIES: dex.data.Abilities, ITEMS: () => dex.data.Items });
 	const [MOVES, ABILITIES, ITEMS] = [fresh('moves', code.MOVES), fresh('abilities', code.ABILITIES), fresh('items', typeof code.ITEMS === 'function' ? code.ITEMS(Dex.data.Items) : code.ITEMS)];
 	const pick = (from, keys) => Object.fromEntries(keys.filter(k => from[k] !== undefined && from[k] !== '' && from[k] !== null).map(k => [k, from[k]]));
 	const rows = (table, ids, keys) => Object.fromEntries(Object.keys(ids).map(what => [what, pick(dex[table].get(what), keys)]));
@@ -46,23 +54,26 @@ function ownOf(id, dex) {
 	const moves = rows('moves', MOVES, ['num', 'accuracy', 'basePower', 'category', 'name', 'pp', 'priority', 'flags', 'secondary', 'drain', 'recoil', 'multihit', 'critRatio', 'target', 'type', 'desc', 'shortDesc', 'gen']);
 	const abilities = rows('abilities', ABILITIES, ['num', 'name', 'desc', 'shortDesc', 'rating', 'flags', 'gen']);
 	const items = rows('items', ITEMS, ['num', 'name', 'spritenum', 'megaStone', 'itemUser', 'fling', 'isBerry', 'naturalGift', 'desc', 'shortDesc', 'gen']);
-	const search = [[moves, 'move'], [abilities, 'ability'], [items, 'item']].flatMap(([table, type]) => Object.keys(table).map(what => [what, type, offsetsFor(table[what].name)]));
+	const species = rows('species', ART, ['num', 'name', 'baseSpecies', 'forme', 'types', 'genderRatio', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'battleOnly', 'gen']);
+	if (ruleset) for (const mon of dex.species.all()) if (mon.exists && !mon.isNonstandard && !known('species', mon.id).exists && !species[mon.id]) throw new Error(`no picture for ${mon.name}`);
+	const search = [[species, 'pokemon'], [moves, 'move'], [abilities, 'ability'], [items, 'item']].flatMap(([table, type]) => Object.keys(table).map(what => [what, type, offsetsFor(table[what].name)]));
 	// By its second word too: "seed" for Fiery Seed.
 	const aliases = search.flatMap(([what, type]) => {
-		const parts = { move: moves, ability: abilities, item: items }[type][what].name.split(/[ -]/).map(Dex.toID);
+		const parts = { pokemon: species, move: moves, ability: abilities, item: items }[type][what].name.split(/[ -]/).map(Dex.toID);
 		return parts.slice(1).map((part, i) => [parts.slice(i + 1).join(''), type, what, parts.slice(0, i + 1).join('').length]);
 	});
-	return { species: {}, moves, abilities, items, art: {}, anims: LIKE, search, aliases, ...(FIELDS ? { fields: FIELDS } : {}), ...(TEXT ? { text: TEXT } : {}) };
+	return { species, moves, abilities, items, art: {}, ...(Object.keys(ART).length ? { artOf: ART } : {}), anims: LIKE, search, aliases, ...(FIELDS ? { fields: FIELDS } : {}), ...(TEXT ? { text: TEXT } : {}) };
 }
 
 function build(id) {
+	const known = knownTo(id);
 	const ruleset = rulesets.RULESETS[id];
 	const { types } = ruleset || fangame.GAMES[id];
-	const section = Dex.mod(partner.MOD.id);
 	const dex = Dex.mod(fangame.modOf(id));
 	const plain = Dex.forGen(dex.gen);
+	const official = !!ruleset && ruleset.official;
 	const { tiers, customs: theirs } = ruleset ? rulesets.data(id) : fangame.data(id);
-	const customs = new Set(ruleset ? Object.values(tiers).flatMap(ids => ids.split(' ')).filter(mon => dex.species.get(mon).game) : theirs.split(' '));
+	const customs = new Set(ruleset ? Object.values(tiers).flatMap(ids => ids.split(' ')).filter(mon => official || dex.species.get(mon).game) : theirs.split(' '));
 	const { ruleTable } = ruleset ? { ruleTable: { isBanned: () => false } } : new TeamValidator(fangame.nameOf(id)); // (a ruleset has several, and its formats say which)
 	/** Whether it is legal: in a National Dex ruleset, what is of the past too. */
 	const natdex = !!ruleset && ruleset.learn === 'all';
@@ -78,7 +89,7 @@ function build(id) {
 	for (const s of members) {
 		const was = plain.species.get(s.id);
 		const FIELDS = ['types', 'baseStats', 'abilities', 'weightkg', 'requiredItem'];
-		if (customs.has(s.id)) { out.species[s.id] = { gen: dex.gen, ...differ(s, section.species.get(s.id), FIELDS) }; continue; }
+		if (customs.has(s.id)) { out.species[s.id] = { gen: dex.gen, ...differ(s, known('species', s.id), official ? [...FIELDS, 'baseSpecies', 'battleOnly'] : FIELDS) }; continue; }
 		const row = differ(s, was, FIELDS);
 		if (was.gen > dex.gen) row.gen = dex.gen;
 		if (Object.keys(row).length) out.species[s.id] = row;
@@ -128,7 +139,7 @@ function build(id) {
 				if (!legal) continue;
 				own[table].add(now.id);
 				// (Where it isn't as in the section, that too.)
-				const there = section[table].get(now.id);
+				const there = known(table, now.id);
 				const text = there.exists && now.shortDesc !== there.shortDesc ? { shortDesc: now.shortDesc, desc: now.desc } : {};
 				out[table][now.id] = { gen: dex.gen, isNonstandard: null, ...(there.exists ? differ(now, there, fields) : {}), ...text };
 				come.push(now.id);

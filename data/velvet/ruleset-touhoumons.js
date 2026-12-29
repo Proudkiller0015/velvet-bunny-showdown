@@ -10,6 +10,8 @@
  * Changed, each because the mod's own text says so:
  *   - snow: the mod asks for the weather "snow", which the engine calls "snowscape", so nothing answered to it:
  *     Netherworld's Spring, Winter Hearth and Okina Matara's Winter forme.
+ *   - Lunatic Torch, the sun in Psychic Terrain: only moves like Solar Beam knew of it, as the sun asks for the
+ *     weather of who is hit. Fire is 1.5x and Water 0.5x now.
  *   - the formes that are turned into in battle are not picked for a team (Keine-Hakutaku and Unzan, much
  *     stronger than who turns into them, and Hecatia's other two bodies).
  */
@@ -30,10 +32,16 @@ const snowy = handler => function (...args) {
 	}
 };
 
-function patch({ Pokedex, Abilities }, change) {
+function patch({ Pokedex, Abilities, Moves }, change) {
+	Moves.drinkup = { ...Moves.drinkup, shortDesc: "Raises the user's Attack and Sp. Def by 1.", desc: "Raises the user's Attack and Special Defense by 1 stage." }; // it has no text there
 	for (const mon in TURNED) Pokedex[mon] = { ...Pokedex[mon], battleOnly: TURNED[mon] };
 	change(Abilities, 'netherworldsspring', 'onResidual', snowy);
 	change(Abilities, 'winterhearth', 'onBasePower', snowy);
+	change(Abilities, 'lunatictorch', 'onWeatherModifyDamage', () => function (damage, attacker, defender, move) {
+		if (!this.field.isTerrain('psychicterrain') || this.field.isWeather(['sunnyday', 'desolateland']) || defender.hasItem('utilityumbrella')) return;
+		if (move.type === 'Fire') return this.chainModify(1.5);
+		if (move.type === 'Water') return this.chainModify(0.5);
+	});
 	change(Abilities, 'fourseasons', 'onWeatherChange', theirs => function (pokemon) {
 		if (pokemon.effectiveWeather() !== 'snowscape') return theirs.call(this, pokemon);
 		if (pokemon.baseSpecies.baseSpecies !== 'Okina Matara' || pokemon.transformed || pokemon.species.id === 'okinamatarawinter') return;
@@ -41,4 +49,10 @@ function patch({ Pokedex, Abilities }, change) {
 	});
 }
 
-module.exports = { patch };
+/** Two are called otherwise in RP, whose pictures these are (client/sprites/touhou). */
+const ART = { hecatiaotherworld: 'hecatia', ichirinandunzan: 'ichirinkumoiunzan' };
+
+/** An official move whose animation it has (the others name theirs themselves). */
+const LIKE = { drinkup: 'bulkup' };
+
+module.exports = { patch, ART, LIKE };

@@ -701,5 +701,52 @@ window.VELVET_RULESETS = [
 			["on:minimize", "Minimize"],
 			["on:tarshot", "Tar Shot"]
 		]
+	},
+	{
+		"id": "gen9touhoumons",
+		"name": "Touhoumons",
+		"group": "Fangames",
+		"mod": "gen9touhoumons",
+		"gen": 9,
+		"formats": [
+			"gen9touhoumons",
+			"gen9touhoumonsdoubles",
+			"gen9touhoumonsrandombattle"
+		],
+		"past": true,
+		"parts": [],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Hadron Engine": ["", "electricterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["snowscape", ""]
+		},
+		"enters": [
+			"Surprise",
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword"
+		],
+		"weathers": [
+			["hail", "Hail"]
+		],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"],
+			["on:wickedenergy", "Wicked Energy"]
+		]
 	}
 ];

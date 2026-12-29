@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "1dcda779",
+	"version": "ea664a7c",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -1428,49 +1428,6 @@ window.VelvetPartner = {
 				"AG"
 			]
 		},
-		"gen5xenoverseou": {
-			"id": "xenoverse",
-			"name": "Xenoverse",
-			"gen": 5,
-			"mod": "gen5xenoverse",
-			"games": [
-				"xenoverse"
-			],
-			"banned": [
-				"OUBL",
-				"Uber",
-				"AG",
-				"Regigigas + Titan"
-			]
-		},
-		"gen7daybreakou": {
-			"id": "daybreak",
-			"name": "Daybreak",
-			"gen": 7,
-			"mod": "gen7daybreak",
-			"games": [
-				"daybreak"
-			],
-			"banned": [
-				"OUBL",
-				"Uber",
-				"AG"
-			]
-		},
-		"gen8untamedou": {
-			"id": "untamed",
-			"name": "Untamed",
-			"gen": 8,
-			"mod": "gen8untamed",
-			"games": [
-				"untamed"
-			],
-			"banned": [
-				"OUBL",
-				"Uber",
-				"AG"
-			]
-		},
 		"gen6blazingemeraldou": {
 			"id": "blazingemerald",
 			"name": "Blazing Emerald",
@@ -2065,6 +2022,33 @@ window.VelvetPartner = {
 				"RUBL"
 			],
 			"stones": false
+		},
+		"gen9touhoumons": {
+			"id": "touhoumons",
+			"name": "Touhoumons",
+			"gen": 9,
+			"mod": "gen9touhoumons",
+			"games": [],
+			"banned": [],
+			"as": "gen9nationaldex"
+		},
+		"gen9touhoumonsdoubles": {
+			"id": "touhoumons",
+			"name": "Touhoumons",
+			"gen": 9,
+			"mod": "gen9touhoumons",
+			"games": [],
+			"banned": [],
+			"as": "gen9nationaldex"
+		},
+		"gen9touhoumonsrandombattle": {
+			"id": "touhoumons",
+			"name": "Touhoumons",
+			"gen": 9,
+			"mod": "gen9touhoumons",
+			"games": [],
+			"banned": [],
+			"as": "gen9nationaldex"
 		}
 	}
 };
