@@ -33,7 +33,8 @@ const snowy = handler => function (...args) {
 };
 
 function patch({ Pokedex, Abilities, Moves }, change) {
-	Moves.drinkup = { ...Moves.drinkup, shortDesc: "Raises the user's Attack and Sp. Def by 1.", desc: "Raises the user's Attack and Special Defense by 1 stage." }; // it has no text there
+	Moves.drinkup = { ...Moves.drinkup, shortDesc: "Raises the user's Attack and Sp. Def by 1.", desc: "Raises the user's Attack and Special Defense by 1 stage." }; // these two have no text there
+	Moves.wickedenergy = { ...Moves.wickedenergy, shortDesc: "Raises the user's Sp. Def by 1; its next Dark move has 2x power.", desc: "Raises the user's Special Defense by 1 stage. The user's next Dark-type attack has its power doubled." };
 	for (const mon in TURNED) Pokedex[mon] = { ...Pokedex[mon], battleOnly: TURNED[mon] };
 	change(Abilities, 'netherworldsspring', 'onResidual', snowy);
 	change(Abilities, 'winterhearth', 'onBasePower', snowy);
