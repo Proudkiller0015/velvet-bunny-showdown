@@ -347,3 +347,5 @@ config/              Showdown config, copied into the package before boot
   and the Insurgence team); data and sprites from what the Dawn / Chromatic server has public, the pictures
   it lacks from the [Insurgence wiki](https://wiki.p-insurgence.com), and parts of the mechanics ported from
   Pokéathlon's Showdown server, MIT.
+- Partner: Project Untamed: the Pokémon of the Mazah region from Project Untamed (the Project Untamed team).
+  The code is ours, written from the game's descriptions and behaviour.

@@ -65,7 +65,7 @@ for (const game of Object.keys(partner.GAMES)) {
 		...partner.GAMES[game],
 		move: partner.MOVE_IDS.filter(id => learned.has(id)),
 		ability: partner.ABILITY_IDS.filter(id => had.has(id)),
-		item: partner.ITEM_IDS.filter(id => dex.items.get(id).game === game),
+		item: partner.ITEM_IDS.filter(id => partner.has(game, dex.items.get(id))),
 	};
 	const types = new Set([...members.flatMap(id => species[id].types), ...games[game].move.map(id => moves[id].type)]);
 	const own = Object.keys(partner.TYPES).filter(name => types.has(name)).map(Dex.toID);
@@ -129,6 +129,11 @@ const TEXT = {
 		start: '  The battlefield got sticky!', end: '  The stickiness disappeared from the battlefield!',
 		activate: '  {POKEMON} is protected by the Sticky Terrain!',
 	},
+	premonition: { activate: '  {POKEMON} was hit again by an attack foreseen!' },
+	trickster: { activate: '  {POKEMON} extends {MOVE} by 2 turns!' },
+	slipperypeel: { activate: '  {POKEMON} left its peel underfoot!' },
+	zealousdance: { start: '  {POKEMON} is fired up by its dance!' },
+	overwrite: { typeChange: "  {POKEMON} overwrote its type: it is now the {TYPE} type!" },
 	resuscitation: { activate: '  {POKEMON} came back in its Zombie Form!' },
 	newmoon: {
 		weatherName: 'New Moon', start: '  The sky darkened: there is a new moon!', end: '  The new moon passed!',
@@ -179,6 +184,13 @@ const LIKE = {
 	medusaray: 'powergem', jetstream: 'tailwind', drakonvoice: 'clangingscales', ancientroar: 'hypervoice', wildfire: 'willowisp', corrode: 'sludgebomb',
 	permafrost: 'haze', livewire: 'electricterrain', crystalrush: 'smartstrike', wormhole: 'psychocut', nanorepair: 'recover', spiritaway: 'skydrop',
 	morph: 'transform', retrograde: 'psychup',
+	// Project Untamed's.
+	slimeshot: 'mudbomb', excite: 'workup', zealousdance: 'fierydance', scouringwinds: 'hurricane', psysonic: 'psychicnoise',
+	psycrush: 'psyshock', sweettooth: 'bite', scatterdust: 'powdersnow', bitingcold: 'icywind', joltkick: 'thunderouskick',
+	forcewave: 'vacuumwave', haunt: 'spiritshackle', chillingwail: 'hypervoice', venomstrike: 'poisonfang', mysticblade: 'sacredsword',
+	forgebreath: 'flashcannon', geodeburst: 'powergem', frostkick: 'tripleaxel', pepperspray: 'incinerate', impactevent: 'explosion',
+	subzerochill: 'haze', crimsonsurge: 'muddywater', titanswrath: 'hyperbeam', sirensong: 'sparklingaria', rebalancing: 'powersplit',
+	frigidmaw: 'icefang', manadrain: 'dragonpulse', steamburst: 'steameruption', quesoblast: 'pinmissile',
 };
 // How a weather or terrain of theirs looks: an official one's picture (or none) in another colour, and the colour of its name.
 const FIELDS = {

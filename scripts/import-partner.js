@@ -3,7 +3,7 @@
  * The partner server's Pokemon, from its own data to ours.
  *
  * A new game: its row in GAMES (data/velvet/partner.js), art/partner/<game>.json, its code
- * (data/velvet/partner-<game>.js), a type it brings (partner-types.js), its name in HERE of
+ * (data/velvet/partner-<game>.js; what another game has already is only named there, in SHARED), a type it brings (partner-types.js), its name in HERE of
  * scripts/partner-pictures.py and an animation for each move (LIKE in scripts/build-partner.js). Then run
  * this, setup, partner-pictures.py, and this line again:
  *
@@ -62,15 +62,29 @@ const FIX = {
 	seadramon: { evos: ['MegaSeadramon'] }, skullgreymon: { evos: ['Machinedramon'] },
 	megakabuterimon: { evoType: 'levelFriendship', evoLevel: undefined },
 	corsoreefnuclear: { prevo: null }, // from Corsola-Nuclear, which is not here
+	// Project Untamed's lines, as the game has them.
+	techuppi: { prevo: null, evos: ['Lupacabra'] }, lupacabra: { prevo: 'Techuppi' }, zhusk: { evos: ['Mayzmen', 'Blazea'] },
+	khatchet: { evos: ['Makwahurt'] }, cafecaracha: { evos: ['Flitjitter'] }, roserademazah: { prevo: 'Roselia-Mazah' },
+	vanilluxemazah: { prevo: 'Vanillish-Mazah' }, dittomazah: { changesFrom: 'Ditto' },
+	// It names what most of them evolve into, and not what those come from.
+	...Object.fromEntries(Object.entries({
+		gastronaut: 'Expursum', quetzillian: 'Quexcell', bathygigas: 'Cettoeko', laguna: 'Pacuna', roadraptor: 'Aveor', noctavispa: 'Chicatta',
+		flitjitter: 'Cafe\u0301caracha', mayzmen: 'Zhusk', blazea: 'Zhusk', yoronaqua: 'Yaquena', papellaude: 'Burmy-Mazah', makwahurt: 'K\u2019Hatchet',
+		hummipummel: 'Humbeat', dupedillo: 'Bowllo', cawmadame: 'Corvoyant', rustache: 'Mingot', gyaradosmazah: 'Magikarp-Mazah', lumiliko: 'Lumipop',
+		specterzal: 'Wrrazal', tartusk: 'Elegoop', geocoprion: 'Charcopal', mudsmache: 'Mudbray-Mazah', crustang: 'Crabrawler-Mazah', beakraft: 'Beakpeep',
+		nanahi: 'Banagnaw', potassopod: 'Banagnaw', peroxotal: 'Amphibark',
+	}).map(([id, prevo]) => [id, { prevo }])),
 };
 // The number of a Pokemon whose own is another's.
 const NUMS = {
 	actan: -6361,
 	// Pokemon Infinity's second lot, numbered from where the first one was still going.
 	skulkraken: -7539, viledoom: -7540, mortossum: -7541, shroomage: -7542, girafaraf: -7543, giragira: -7544, orcabyss: -7545, joltalope: -7546, mewthree: -7547,
+	// Project Untamed's that have another one's, there or in another game (Burbrawl, Elttar, Metunn, Bidoof-Xenoversal).
+	humbeat: -18032, vladikrab: -18033, phytide: -18034, venorayge: -18035,
 };
-// Moves spelled wrongly in a learnset.
-const MOVES = { transfrom: 'transform', vicegrip: 'visegrip' };
+// Moves spelled wrongly in a learnset, or by an old name.
+const MOVES = { transfrom: 'transform', vicegrip: 'visegrip', supernova: 'impactevent' };
 const KEEP = ['types', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'color', 'eggGroups', 'canHatch',
 	'evoType', 'evoCondition', 'evoItem', 'evoMove', 'evoLevel', 'requiredItem', 'requiredItems', 'requiredAbility'];
 // What a Mega Evolves from where its name does not say.
@@ -95,7 +109,7 @@ function read(source, game) {
 		const alone = from.num < 0 && !from.baseSpecies;
 		for (let n = parts.length - (parts.join('-') === from.name ? 1 : 0); n > 0 && !base && !alone; n--) {
 			const official = Dex.species.get(parts.slice(0, n).join('-'));
-			if (official.exists && official.name === parts.slice(0, n).join('-')) base = official;
+			if (official.exists && !official.isCosmeticForme && official.name === parts.slice(0, n).join('-')) base = official;
 		}
 		// "Shadow-Mewtwo" says itself what it is a forme of.
 		const said = !base && Dex.species.get(from.baseSpecies || '');
@@ -130,6 +144,10 @@ function read(source, game) {
 		species[id] = entry;
 	}
 
+	// Furfrou's trims in Project Untamed list the one move they have on top of Furfrou's.
+	for (const [id, learnset] of Object.entries(source.learnsets)) {
+		if (/^furfrou.+untamed$/.test(id)) source.learnsets[id] = { ...Dex.species.getLearnsetData('furfrou').learnset, ...learnset };
+	}
 	const learnsets = Object.fromEntries(Object.entries(source.learnsets).map(([id, learnset]) => [id, species[id].num > 0 && recent(learnset) ? learnset : ninth(learnset)]));
 	if (species.unfezantaevianf) learnsets.unfezantaevianf = learnsets.unfezantaevian;
 	for (const [id, s] of Object.entries(species)) if (!s.battleOnly && !learnsets[id]) {

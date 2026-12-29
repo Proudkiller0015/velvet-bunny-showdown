@@ -4,14 +4,15 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "032121b3",
+	"version": "e6f405d6",
 	"formats": {
 		"gen9partnereverything": "",
 		"gen9partnerrejuvenationreborn": "rejuvenationreborn",
 		"gen9partnerinfinity": "infinity",
 		"gen9partnerdigimon": "digimon",
 		"gen9partneruranium": "uranium",
-		"gen9partnerinsurgence": "insurgence"
+		"gen9partnerinsurgence": "insurgence",
+		"gen9partnerprojectuntamed": "untamed"
 	},
 	"games": {
 		"rejuvenationreborn": {
@@ -488,6 +489,93 @@ window.VelvetPartner = {
 			],
 			"type": [
 				"crystal"
+			]
+		},
+		"untamed": {
+			"name": "Project Untamed",
+			"short": "Untam",
+			"move": [
+				"slimeshot",
+				"excite",
+				"zealousdance",
+				"scouringwinds",
+				"psysonic",
+				"psycrush",
+				"sweettooth",
+				"scatterdust",
+				"bitingcold",
+				"joltkick",
+				"forcewave",
+				"haunt",
+				"chillingwail",
+				"venomstrike",
+				"mysticblade",
+				"forgebreath",
+				"geodeburst",
+				"frostkick",
+				"pepperspray",
+				"impactevent",
+				"subzerochill",
+				"crimsonsurge",
+				"titanswrath",
+				"sirensong",
+				"rebalancing",
+				"frigidmaw",
+				"manadrain",
+				"steamburst",
+				"quesoblast"
+			],
+			"ability": [
+				"amplifier",
+				"artillerist",
+				"seance",
+				"grimtears",
+				"fervor",
+				"momentum",
+				"crystaljaw",
+				"baitedline",
+				"partypopper",
+				"microstrike",
+				"healingsun",
+				"thermocool",
+				"thermoheat",
+				"carpenter",
+				"slipperypeel",
+				"blademaster",
+				"trickster",
+				"warriorspirit",
+				"freezeover",
+				"swarming",
+				"junglefury",
+				"overwrite",
+				"premonition"
+			],
+			"item": [
+				"lagunite",
+				"roadraptorite",
+				"noctavispite",
+				"ledinite",
+				"lupacabrite",
+				"zolupinite",
+				"mroseradite",
+				"trevenantite",
+				"specterzite",
+				"atelanglite",
+				"gohilite",
+				"frizzardite",
+				"zarcoilite",
+				"beakraftite",
+				"beakraftitef",
+				"chixulobyte",
+				"suchobite",
+				"miloticite",
+				"flygoniteu",
+				"magcargoite",
+				"cacturniteu",
+				"frosmothite",
+				"porygonzite",
+				"xatunite",
+				"beheeyemite"
 			]
 		}
 	}

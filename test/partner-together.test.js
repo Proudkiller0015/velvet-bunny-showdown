@@ -8,7 +8,7 @@
 
 const assert = require('assert');
 const kit = require('./partner-kit');
-const { dex, ok, is, near, mon, PLAIN, wall, battle, turn } = kit;
+const { Dex, dex, ok, is, near, mon, PLAIN, wall, battle, turn } = kit;
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 const rejuvenation = require('pokemon-showdown/dist/data/velvet/partner-rejuvenationreborn.js');
 const insurgence = require('pokemon-showdown/dist/data/velvet/partner-insurgence.js');
@@ -45,6 +45,16 @@ kit.now = 'the engine';
 	assert.throws(() => partner.POKEMON, /isGrounded of POKEMON is another game's already/);
 	delete digimon.POKEMON;
 	ok(partner.POKEMON.isGrounded === rejuvenation.POKEMON.isGrounded, 'as it was');
+}
+{
+	// What two games share is one's, and named by the other: its item is legal in both formats.
+	const stone = dex.items.get(Object.keys(insurgence.STONES)[0]);
+	const format = Dex.formats.get(partner.formatId('digimon'));
+	const refused = () => (format.onValidateSet.call({ dex, format }, { species: 'Agumon', item: stone.name, ability: 'Adaptability' }, format) || []).length;
+	is([partner.has('insurgence', stone), partner.has('digimon', stone), refused()], [true, false, 1], 'not shared');
+	digimon.SHARED = { [stone.id]: 'insurgence' };
+	is([partner.has('digimon', stone), partner.has('uranium', stone), refused()], [true, false, 0], 'shared');
+	delete digimon.SHARED;
 }
 console.log('  the engine: one game around another, and never one in place of another');
 

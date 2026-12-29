@@ -38,6 +38,7 @@ const GAMES = {
 	digimon: { name: 'Digimon', short: 'Digi' },
 	uranium: { name: 'Uranium', short: 'Uran' },
 	insurgence: { name: 'Insurgence', short: 'Insur' },
+	untamed: { name: 'Project Untamed', short: 'Untam' },
 };
 const EVERYTHING = 'Everything';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -55,6 +56,9 @@ const each = key => Object.keys(GAMES).flatMap(id => list()[id][key]);
 /** A game's code. */
 const code = id => require(`./partner-${id}.js`);
 const all = key => Object.assign({}, ...Object.keys(GAMES).map(id => code(id)[key]));
+/** What two games have in common is in one's code; the other names it: SHARED = { amplifier: 'insurgence' }. */
+const shared = id => code(id).SHARED || {};
+const itemsOf = id => [...Object.keys(code(id).STONES || {}), ...(code(id).items ? Object.keys(code(id).items({ upgrade: {} })) : [])];
 /**
  * The games' versions of the engine's functions. One in a game's POKEMON, ACTIONS or BATTLE stands in for
  * the engine's, and only one game can have it; one in its `wrap` is given what is there so far, so that
@@ -154,6 +158,9 @@ exports.apply = (dex) => {
 		}));
 		if (items) adopt(Items, items(Items), 'the item');
 	}
+	for (const id of Object.keys(GAMES)) for (const [what, from] of Object.entries(shared(id))) {
+		if (![...Object.keys(code(from).ABILITIES || {}), ...Object.keys(code(from).MOVES || {}), ...itemsOf(from)].includes(what)) throw new Error(`partner: ${from} has no ${what} for ${id} to share`);
+	}
 	for (const id of Object.keys(GAMES)) if (code(id).patch) code(id).patch(dex.dataCache, change);
 	// A name of theirs is not short for an official one here ("Wildfire" for G-Max Wildfire). The other way
 	// round it is: a packed team is read with the official dex, which makes a Wildfire a G-Max Wildfire.
@@ -245,9 +252,9 @@ exports.formats = () => {
 				const species = this.dex.species.get(set.species);
 				const item = this.dex.items.get(set.item);
 				// An official Pokemon plays here as what it Mega Evolves or reverts into with an item of this game's.
-				const into = item.game === game && (item.isPrimalOrb ? item.itemUser.includes(species.baseSpecies) : megaOf(item, species));
+				const into = exports.has(game, item) && (item.isPrimalOrb ? item.itemUser.includes(species.baseSpecies) : megaOf(item, species));
 				if (species.exists && species.game !== game && !into) problems.push(`${species.name} is not from ${GAMES[game].name}: only that game's Pokémon are legal here. Partner: ${EVERYTHING} takes them all.`);
-				if (item.game && item.game !== game) problems.push(`${item.name} is not from ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
+				if (item.game && !exports.has(game, item)) problems.push(`${item.name} is not from ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
 				return problems;
 			},
 		})),
@@ -283,4 +290,6 @@ exports.draw = (id, turn = 0) => {
 };
 late('MOVE_IDS', () => Object.keys(all('MOVES')));
 late('ABILITY_IDS', () => Object.keys(all('ABILITIES')));
-late('ITEM_IDS', () => Object.keys(GAMES).flatMap(id => [...Object.keys(code(id).STONES || {}), ...(code(id).items ? Object.keys(code(id).items({ upgrade: {} })) : [])]));
+late('ITEM_IDS', () => Object.keys(GAMES).flatMap(itemsOf));
+/** Whether an item is one of a game's: its own, or one it shares. */
+exports.has = (game, item) => !!item.game && (item.game === game || shared(game)[item.id] === item.game);

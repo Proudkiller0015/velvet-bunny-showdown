@@ -33,7 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]
 OUT = os.path.join(ROOT, 'partner-pictures')
 CLIENT = os.path.join(ROOT, 'client', 'sprites', 'partner')
-HERE = ['rejuvenationreborn', 'infinity', 'digimon', 'uranium', 'insurgence']
+HERE = ['rejuvenationreborn', 'infinity', 'digimon', 'uranium', 'insurgence', 'untamed']
 CRIES = os.path.join(ROOT, 'client', 'audio', 'cries', 'partner')
 for folder in (OUT, CLIENT, CRIES):
     os.makedirs(folder, exist_ok=True)
@@ -50,6 +50,12 @@ def load(folder, name):
 
 
 def sheet(im):
+    if im.width > 200:  # a drawing, not a sheet (three of Project Untamed's): made as small as one
+        im = im.crop(im.getbbox())
+        im.thumbnail((96, 96), Image.LANCZOS)
+        small = Image.new('RGBA', (96, 96))
+        small.alpha_composite(im, ((96 - im.width) // 2, 96 - im.height))
+        return small
     box = im.getbbox()
     if max(im.size) == 97 and max(box[2:]) == 97:  # the drawing starts a pixel in: that one goes
         x, y = (1 if edge == 97 else 0 for edge in box[2:])
