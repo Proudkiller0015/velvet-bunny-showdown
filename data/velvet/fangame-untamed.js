@@ -147,12 +147,6 @@ const FORMAT = {
 	onModifyMove(move, pokemon, target) {
 		if (target && target !== pokemon && target.boosts && target.boosts.evasion > 0) move.ignoreEvasion = true;
 	},
-	onBasePower(basePower, source, target, move) {
-		if (falls.has(move.id) && this.field.getPseudoWeather('gravity') && !target.hasItem('floatstone')) return this.chainModify([5461, 4096]);
-	},
-	onModifyDamage(damage, source, target, move) {
-		if (this.field.isWeather('hail') && target.hasType('Ice') && target.getMoveHitData(move).typeMod > 0) return this.chainModify(0.75);
-	},
 };
 
 function patch({ Moves, Abilities, Items, Conditions, TypeChart }, change) {
@@ -184,6 +178,14 @@ function patch({ Moves, Abilities, Items, Conditions, TypeChart }, change) {
 	for (const [id, status, word] of [['icefang', 'frb', 'frostbite'], ['firefang', 'brn', 'burn'], ['thunderfang', 'par', 'paralyze']]) {
 		set(Moves, id, { secondaries: undefined, secondary: { chance: 10, status }, ...says(`10% chance to ${word} the target.`) });
 	}
+
+	// In Hail and under Gravity.
+	Conditions.hail = { ...Conditions.hail, onModifyDamage(damage, source, target, move) {
+		if (this.field.isWeather('hail') && target.hasType('Ice') && target.getMoveHitData(move).typeMod > 0) return this.chainModify(0.75);
+	} };
+	inside(Moves, 'gravity', 'onBasePower', () => function (basePower, source, target, move) {
+		if (falls.has(move.id) && !target.hasItem('floatstone')) return this.chainModify([5461, 4096]);
+	});
 
 	// Hazards.
 	inside(Moves, 'stealthrock', 'onSwitchIn', () => function (pokemon) {

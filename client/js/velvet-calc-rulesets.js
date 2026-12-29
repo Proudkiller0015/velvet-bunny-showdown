@@ -349,6 +349,104 @@ window.VELVET_RULESETS = [
 		]
 	},
 	{
+		"id": "gen8untamed",
+		"name": "Untamed OU",
+		"group": "Fangames",
+		"mod": "gen8untamed",
+		"gen": 8,
+		"formats": [
+			"gen8untamedou"
+		],
+		"past": true,
+		"parts": [
+			"gen8"
+		],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["hail", ""],
+			"Hadron Engine": ["", "electricterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword",
+			"Grim Tears"
+		],
+		"weathers": [],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"],
+			["on:zealousdance", "Zealous Dance"]
+		]
+	},
+	{
+		"id": "gen5xenoverse",
+		"name": "Xenoverse OU",
+		"group": "Fangames",
+		"mod": "gen5xenoverse",
+		"gen": 5,
+		"formats": [
+			"gen5xenoverseou"
+		],
+		"parts": [
+			"gen5",
+			"gen6",
+			"gen7",
+			"gen8"
+		],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["hail", ""],
+			"Hadron Engine": ["", "electricterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword",
+			"Holy Guard"
+		],
+		"weathers": [
+			["acidrain", "Acid Rain"]
+		],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["dragonendurance", "Dragon Endurance"],
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["magicwall", "Magic Wall"],
+			["on:minimize", "Minimize"],
+			["on:mudsport", "Mud Sport"],
+			["soundbarrier", "Sound Barrier"],
+			["on:tarshot", "Tar Shot"],
+			["on:watersport", "Water Sport"]
+		]
+	},
+	{
 		"id": "gen6blazingemerald",
 		"name": "Blazing Emerald OU",
 		"group": "Fangames",
@@ -387,6 +485,46 @@ window.VELVET_RULESETS = [
 		"weathers": [
 			["eclipse", "Eclipse"]
 		],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
+	},
+	{
+		"id": "gen7daybreak",
+		"name": "Daybreak OU",
+		"group": "Fangames",
+		"mod": "gen7daybreak",
+		"gen": 7,
+		"formats": [
+			"gen7daybreakou"
+		],
+		"parts": ["gen7", "gen8"],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["hail", ""],
+			"Hadron Engine": ["", "electricterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword"
+		],
+		"weathers": [],
 		"terrains": [],
 		"places": [],
 		"sides": [

@@ -62,7 +62,7 @@ const own = id => (fs.existsSync(path.join(__dirname, `fangame-${id}.js`)) ? req
 
 /** Lay a game over its generation's tables. They hold the parent's entries by reference: replaced, never edited. */
 function apply(dex, id) {
-	const { gen, from } = GAMES[id];
+	const { gen, from, crit } = GAMES[id];
 	const { code, game, list, unpack, change, stoneRow } = partner.parts;
 	const it = data(id);
 	const tables = dex.dataCache;
@@ -157,6 +157,7 @@ function apply(dex, id) {
 	for (const of of from) if (code(of).patch) code(of).patch(tables, change);
 	require('./partner-hazards.js').patch(tables, change);
 	if (own(id).patch) own(id).patch(tables, change);
+	if (crit) for (const what of Object.keys(Moves)) Moves[what] = { critModifier: crit, ...Moves[what] };
 
 	// As in partner.js: a name of theirs is not short for an official one.
 	const { getAlias } = dex;
@@ -240,7 +241,7 @@ exports.draw = (id, turn = 0) => {
 };
 
 /** The formats, by the game above whose own one in the Fangames section each goes (partner.js puts them there). */
-exports.formats = () => Object.fromEntries(Object.entries(GAMES).map(([id, { name, gen, rules, bans, unbans, crit }]) => [id, [{
+exports.formats = () => Object.fromEntries(Object.entries(GAMES).map(([id, { name, gen, rules, bans, unbans }]) => [id, [{
 	name: nameOf(id),
 	mod: modOf(id),
 	desc: `Pok&eacute;mon ${name} as it is played: its custom Pok&eacute;mon and the official ones that are in the game, with the game's changes and tiers. Unranked.`,
@@ -255,7 +256,6 @@ exports.formats = () => Object.fromEntries(Object.entries(GAMES).map(([id, { nam
 	fanGame: id, // read by the bot's team builder too
 	onChangeSet: partner.parts.formeByItem,
 	...own(id).FORMAT,
-	...(crit ? { onModifyMove(move) { move.critModifier ||= crit; } } : {}),
 	onValidateSet(set) {
 		const species = this.dex.species.get(set.species);
 		const asked = sim().species.get(set.species);
