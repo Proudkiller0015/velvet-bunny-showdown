@@ -394,8 +394,9 @@ const CALC_ABILITY = {
 	'Jungle Spirit': 'Adaptability', 'Voice Tuning': 'Adaptability', 'Dragon Armor': 'Adaptability',
 };
 /** What Partner: Xenoverse's moves and abilities do that the calculator cannot know (data/velvet/partner-xenoverse.js). */
-const XENOVERSE = /^(Equalize|Scalate|Synthesizer|Cream Shield|Mystic Wind)$/;
+const XENOVERSE = /^(Equalize|Scalate|Synthesizer|Cream Shield|Mystic Wind|Solar Prominence|Water Stream)$/;
 function xenoverse(move, attacker, defender) {
+	const speed = ({ rawStats, boosts }) => rawStats.spe * (2 + Math.max(0, boosts.spe || 0)) / (2 - Math.min(0, boosts.spe || 0));
 	let scale = 1;
 	// Into the overrides as well: the calculator clones the move again and reads it from there.
 	const change = to => {
@@ -418,6 +419,8 @@ function xenoverse(move, attacker, defender) {
 	if (!/^(Mold Breaker|Teravolt|Turboblaze)$/.test(String(attacker.ability || ''))) {
 		if (defender.ability === 'Synthesizer' && move.type === 'Sound') scale = 0;
 		if (defender.ability === 'Cream Shield') scale *= 1 - 0.7 * defender.curHP() / defender.maxHP();
+		if (defender.ability === 'Solar Prominence') scale *= 0.7;
+		if (defender.ability === 'Water Stream') scale *= Math.min(1, Math.max(0.3, speed(attacker) / speed(defender)));
 	}
 	if (defender.ability === 'Mystic Wind' && defender.types.length === 1 && !defender.types.includes('Fairy')) defender = retype(defender, [...defender.types, 'Fairy']);
 	return { move, defender, scale };

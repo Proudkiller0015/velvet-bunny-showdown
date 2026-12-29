@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "303356ce",
+	"version": "383f3043",
 	"formats": {
 		"gen9partnereverything": "",
 		"gen9partnerfields": "",
@@ -722,9 +722,21 @@ window.VelvetPartner = {
 				"raptor",
 				"scalate",
 				"synthesizer",
-				"voicetuning"
+				"voicetuning",
+				"solarprominence",
+				"waterstream"
 			],
 			"item": [
+				"arcaninite",
+				"bellossomite",
+				"raikite",
+				"entite",
+				"suicunite",
+				"shiftritex",
+				"luxrite",
+				"rampardosite",
+				"weavite",
+				"mienshite",
 				"terrestrialring",
 				"xenoversering"
 			],

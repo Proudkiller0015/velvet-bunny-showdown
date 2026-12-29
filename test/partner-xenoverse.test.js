@@ -11,7 +11,7 @@ const { Dex, TeamValidator, dex, ok, is, near, mon, PLAIN, wall, battle, turn, u
 const { Teams } = require('pokemon-showdown');
 const GAME = 'gen9partnerxenoverse';
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
-const { MOVES, ABILITIES, items } = require('pokemon-showdown/dist/data/velvet/partner-xenoverse.js');
+const { MOVES, ABILITIES, STONES, items } = require('pokemon-showdown/dist/data/velvet/partner-xenoverse.js');
 
 const me = (moves, extra = {}) => mon('Mew', '', moves, { ...PLAIN, ...extra });
 const target = (moves = ['splash'], extra = {}) => mon('Slowbro', '', moves, { ...PLAIN, evs: { hp: 252, atk: 0, def: 252, spa: 0, spd: 252, spe: 0 }, ...extra });
@@ -371,7 +371,27 @@ const AB = {
 		turn(b, 'move 3');
 		ok(b.dealt.length, 'and from no other');
 	},
+	solarprominence() {
+		for (const move of ['aurasphere', 'tackle']) {
+			const damage = (ability, by = 'No Ability') => use(me([], { ability: by }), move, wall(['splash'], { ability })).damage;
+			near(damage('solarprominence') / damage('No Ability'), 0.7, move, 0.02);
+			near(damage('solarprominence', 'Mold Breaker') / damage('No Ability'), 1, 'not against Mold Breaker', 0.01);
+		}
+	},
 	voicetuning: astro('Trishout', 'Voice Tuning'),
+	waterstream() {
+		// `slow` and `fast` are the stages of Speed of the attacker and of the holder, two of the same.
+		const damage = (ability, slow, fast, by = 'No Ability') => {
+			const b = battle(me(['shadowball'], { ability: by }), mon('Mew', '', ['splash'], { ability, evs: { hp: 252, atk: 0, def: 0, spa: 0, spd: 252, spe: 0 } }));
+			b.me.boosts.spe = slow;
+			b.foe.boosts.spe = fast;
+			turn(b);
+			return total(b.dealt);
+		};
+		const plain = damage('No Ability', 0, 0);
+		for (const [slow, fast, share] of [[0, 0, 1], [6, 0, 1], [0, 1, 0.66], [0, 2, 0.5], [0, 4, 0.33], [0, 6, 0.3], [-6, 6, 0.3], [-1, 0, 0.66]]) near(damage('waterstream', slow, fast) / plain, share, `${slow} against ${fast}`, 0.03);
+		near(damage('waterstream', 0, 6, 'Mold Breaker') / plain, 1, 'not against Mold Breaker', 0.01);
+	},
 };
 kit.run(AB, Object.keys(ABILITIES), 'abilities');
 
@@ -402,6 +422,27 @@ kit.run({
 	xenoversering: ring('Xenoversal', { Shyleon: 'Majestic Aura', Trishout: 'Huge Power', Shulong: 'Swift Swim', Sabolt: 'Intimidate' }),
 }, Object.keys(items()), 'items');
 
+// The Mega Stones: the official Pokemon with one plays here, and Mega Evolves.
+kit.run(Object.fromEntries(Object.keys(STONES).map(id => [id, () => {
+	const { name, of, into = `${of}-Mega` } = STONES[id];
+	const mega = dex.species.get(into);
+	const plain = moves => mon(of, name, moves, { gender: dex.species.get(of).gender || '' });
+	is([mega.game, mega.requiredItem, mega.battleOnly], ['xenoverse', name, of], 'its Mega');
+	for (const format of [GAME, kit.FORMAT]) is(validateSet(plain(['protect']), format)[1], null, `legal in ${format}`);
+	ok(validateSet({ ...plain(['protect']), item: 'Leftovers' })[1], 'not without it');
+	ok(validateSet(plain(['protect']), 'gen9nationaldex')[1], 'nor in National Dex');
+	const b = battle([plain(['splash']), me(['splash'])], me(['knockoff']));
+	const log = turn(b, 'move 1 mega');
+	is([b.me.species.name, b.me.getTypes(), b.me.ability, b.me.item], [into, mega.types, Dex.toID(mega.abilities[0]), id], 'Mega Evolves, and keeps its stone');
+	ok(log.includes(`|-mega|p1a: ${of}|${of}|${name}`), 'and says so');
+	for (const stat of ['atk', 'def', 'spa', 'spd', 'spe']) is(b.me.storedStats[stat], mega.baseStats[stat] * 2 + 36, stat);
+	turn(b, 'switch 2');
+	is(b.p1.pokemon.find(p => p.baseSpecies.name === into).species.name, into, 'for good');
+	const other = battle(mon('Mew', name, ['splash'], PLAIN), me(['knockoff']));
+	turn(other);
+	is(other.me.item, '', 'another loses it');
+}])), Object.keys(STONES), 'Mega Stones');
+
 kit.now = 'Bidoof-Xenoversal';
 {
 	const plates = Object.values(dex.data.Items).filter(i => i.onPlate && !i.zMoveType);
@@ -423,7 +464,7 @@ kit.now = 'Bidoof-Xenoversal';
 kit.now = 'legality';
 {
 	const theirs = partner.speciesOf('xenoverse');
-	is([theirs.length, partner.FORMES.filter(id => dex.species.get(id).game === 'xenoverse').sort()], [125, ['chimaoozepooled', 'rapidashxstorm', 'shulongastro', 'shyleonastro', 'trishoutastro']], 'how many');
+	is([theirs.length, partner.FORMES.filter(id => dex.species.get(id).game === 'xenoverse').sort()], [132, ['chimaoozepooled', 'rapidashxstorm', 'shulongastro', 'shyleonastro', 'trishoutastro', ...Object.values(STONES).map(s => Dex.toID(s.into || `${s.of}-Mega`))].sort()], 'how many');
 	for (const id of theirs) {
 		const s = dex.species.get(id);
 		const pool = [...dex.species.getMovePool(id, true)];
@@ -432,7 +473,7 @@ kit.now = 'legality';
 		for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9partnerinfinity']) ok(validateSet(set, format)[1], `${s.name} is not for ${format}`);
 	}
 	for (const name of ['Pikachu', 'Shyleon-Astro', 'Mewtwo']) ok(validateSet(mon(name, '', ['protect']))[1], `${name} is not picked`);
-	for (const id of [...Object.keys(MOVES), ...Object.keys(ABILITIES), ...Object.keys(items())]) for (const d of [Dex, Dex.mod('gen9rp')]) ok(!d.data.Moves[id] && !d.data.Abilities[id] && !d.data.Items[id], `${id} is not in ${d.currentMod}`);
+	for (const id of [...Object.keys(MOVES), ...Object.keys(ABILITIES), ...Object.keys(STONES), ...Object.keys(items())]) for (const d of [Dex, Dex.mod('gen9rp')]) ok(!d.data.Moves[id] && !d.data.Abilities[id] && !d.data.Items[id], `${id} is not in ${d.currentMod}`);
 	for (const id of ['defog', 'rapidspin', 'mortalspin', 'tidyup']) ok(Dex.data.Moves[id] !== dex.data.Moves[id], `${id} elsewhere is as it was`);
 	ok(!Dex.data.Conditions.acidrain && Dex.data.TypeChart.water.damageTaken.acidrain === undefined, 'no Acid Rain elsewhere');
 }
@@ -462,6 +503,8 @@ kit.now = 'the AI';
 	known('Scaleon', 'Scalate', 'Body Slam', 'Honchen', 'No Ability');
 	known('Mew', 'No Ability', 'Aura Sphere', 'Chientilly', 'Cream Shield');
 	known('Mew', 'No Ability', 'Sludge Bomb', 'Reginalous', 'Mystic Wind');
+	known('Mew', 'No Ability', 'Aura Sphere', 'Arcanine-Mega', 'Solar Prominence');
+	known('Swampert', 'No Ability', 'Surf', 'Mienshao-Mega', 'Water Stream');
 	known('Trishout', 'Keen Eye', 'Star Burst', 'Swelephant', 'No Ability');
 	is(ai.damagePct(gen, one('Bandeon'), Object.assign(one('Wystearia'), { ability: 'Synthesizer' }), 'Hyper Voice-X', new calc.Field()), 0, 'no Sound on Synthesizer');
 }

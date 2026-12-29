@@ -1,7 +1,7 @@
 'use strict';
 /**
  * Partner: what the Pokemon of Pokémon Xenoverse use that Showdown does not have (partner.js lays it into the
- * section's dex): 130 of them, the two rings, the Astro forms and the weather Acid Rain. The Sound type
+ * section's dex): 147 of them, ten Mega Stones, the two rings, the Astro forms and the weather Acid Rain. The Sound type
  * itself is in partner-types.js.
  *
  * Credit: Pokémon Xenoverse by Team WEEDle; data and sprites from what the Dawn / Chromatic server has
@@ -14,10 +14,12 @@
  *   The rings      who holds one is in that form before the battle, with the form's Ability (`onChangeSet`
  *                  in partner.js), and it cannot be taken away. The same for Bidoof-Xenoversal's Plates.
  *   Raptor         +1 priority to moves aimed at one foe, not to those that hit all or the user.
+ *   Water Stream   the damage by the share the attacker's Speed is of its own, never under 0.3x: the game's.
  *   Mystic Wind    "gains the Fairy-Type defensively": its weaknesses and the immunity to Dragon as well.
  *                  (The game: half damage from Dragon, Fighting, Dark and Bug, and nothing else.)
  *   Cream Shield   from 0.3x at full HP to 1x at none, by the HP before the hit.
  *   Holy Guard     as Download, by the foes' attacks; Defense if they are even.
+ *   Solar Prominence   0.7x, before Mold Breaker.
  *   Scalate        no text there: the game's Normal-to-Dragon, with the 1.2x that Equalize has.
  *   Acid Rain      a weather of five turns that takes 1/10. (The game: for the whole battle.)
  *   Magic Wall, Sound Barrier, Dragon Endurance   for the whole side, and nothing takes them down.
@@ -256,6 +258,29 @@ const ABILITIES = {
 		},
 	},
 	voicetuning: astro(-1214, 'Voice Tuning', 'Trishout'),
+	solarprominence: {
+		num: -1800,
+		name: 'Solar Prominence',
+		rating: 4,
+		flags: { breakable: 1 },
+		desc: 'This Pokemon takes 30% less damage from attacks.',
+		shortDesc: 'This Pokemon takes 30% less damage from attacks.',
+		onSourceModifyDamage() {
+			return this.chainModify(0.7);
+		},
+	},
+	waterstream: {
+		num: -1801,
+		name: 'Water Stream',
+		rating: 3,
+		flags: { breakable: 1 },
+		desc: "If this Pokemon is faster than its attacker, it takes less damage from the attack: the attacker's Speed divided by its own, and no less than 30% of it.",
+		shortDesc: 'Takes less damage the faster it is than its attacker: down to 30%.',
+		onSourceModifyDamage(damage, source, target) {
+			const share = Math.floor(source.getStat('spe') * 100 / target.getStat('spe'));
+			if (share < 100) return this.chainModify(Math.max(share, 30) / 100);
+		},
+	},
 };
 
 /** Dragon Endurance, Magic Wall and Sound Barrier: half the damage of `types` to a side. */
@@ -709,6 +734,20 @@ const MOVES = {
 /** What is not as Dawn's data has it: these keys of a move, or all of it where there is no entry. */
 const DIFFERS = { babble: true, cheering: true, hotchilipepper: true, papercut: true, stingfreeze: true, xtransform: true };
 
+/** Its own Mega Stones. */
+const STONES = {
+	arcaninite: { num: 4830, name: 'Arcaninite', of: 'Arcanine', icon: 'houndoominite' },
+	bellossomite: { num: 4831, name: 'Bellossomite', of: 'Bellossom', icon: 'sceptilite' },
+	raikite: { num: 4832, name: 'Raikite', of: 'Raikou', icon: 'manectite' },
+	entite: { num: 4833, name: 'Entite', of: 'Entei', icon: 'blazikenite' },
+	suicunite: { num: 4834, name: 'Suicunite', of: 'Suicune', icon: 'swampertite' },
+	shiftritex: { num: 4835, name: 'Shiftrite-X', of: 'Shiftry', into: 'Shiftry-Mega-X', icon: 'pidgeotite' },
+	luxrite: { num: 4836, name: 'Luxrite', of: 'Luxray', icon: 'manectite' },
+	rampardosite: { num: 4837, name: 'Rampardosite', of: 'Rampardos', icon: 'aerodactylite' },
+	weavite: { num: 4838, name: 'Weavite', of: 'Weavile', icon: 'glalitite' },
+	mienshite: { num: 4839, name: 'Mienshite', of: 'Mienshao', icon: 'medichamite' },
+};
+
 /** The two rings. */
 const items = () => {
 	const ring = (num, name, spritenum, forme) => ({
@@ -743,4 +782,4 @@ function patch({ Conditions, TypeChart, Items }, change) {
 	}
 }
 
-module.exports = { ABILITIES, MOVES, DIFFERS, items, patch };
+module.exports = { ABILITIES, MOVES, DIFFERS, STONES, items, patch };
