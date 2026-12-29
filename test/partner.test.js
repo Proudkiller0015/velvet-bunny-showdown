@@ -1,6 +1,6 @@
 'use strict';
 /**
- * The partner server's Pokemon (data/velvet/partner.js): 67 of them, as their source gives them, legal in
+ * The partner server's Pokemon (data/velvet/partner.js), as their source gives them, legal in
  * the Partner section's formats and in nothing else, with every ability and move of theirs working.
  *
  *   node test/partner.test.js
@@ -15,9 +15,10 @@ const { RandomPlayerAI } = require('pokemon-showdown/dist/sim/tools/random-playe
 const FORMAT = 'gen9partnereverything';
 const GAME = 'gen9partnerrejuvenationreborn';
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
-const source = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'art', 'partner', 'rejuvenationreborn.json'), 'utf8'));
+const sources = Object.fromEntries(Object.keys(partner.GAMES).map(game => [game, JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'art', 'partner', `${game}.json`), 'utf8'))]));
+const source = sources.rejuvenationreborn;
 const dex = Dex.forFormat(FORMAT);
-const IDS = Object.keys(source.pokedex);
+const IDS = Object.values(sources).flatMap(s => Object.keys(s.pokedex));
 
 let n = 0;
 const ok = (cond, what) => { assert.ok(cond, what); n++; };
@@ -63,19 +64,20 @@ const power = (b, id) => {
 
 // ---- The data is the source's.
 {
-	ok(IDS.length === 67, `67 in the source (${IDS.length})`);
-	same([...partner.SPECIES, ...partner.FORMES].sort(), [...IDS].sort(), 'and the same 67 here');
-	for (const id of IDS) {
+	same([...partner.SPECIES, ...partner.FORMES].sort(), [...IDS].sort(), 'the same ones as in the sources');
+	for (const [game, source] of Object.entries(sources)) for (const id of Object.keys(source.pokedex)) {
+		const { name } = partner.GAMES[game];
 		const from = source.pokedex[id];
 		const s = dex.species.get(id);
-		ok(s.exists && s.name === from.name && s.game === 'rejuvenationreborn' && s.tier === 'Rejuvenation / Reborn' && s.natDexTier === s.tier && !s.isNonstandard, `${from.name} exists, under its game`);
+		ok(s.exists && s.name === from.name && s.game === game && s.tier === name && s.natDexTier === s.tier && !s.isNonstandard, `${from.name} exists, under its game`);
 		same(s.types, from.types, `${id}: types`);
 		same(s.baseStats, from.baseStats, `${id}: stats`);
-		same(s.abilities, from.abilities, `${id}: abilities`);
+		same(Object.values(s.abilities).map(Dex.toID), Object.values(from.abilities).map(Dex.toID), `${id}: abilities`);
 		same([s.heightm, s.weightkg, s.eggGroups], [from.heightm, from.weightkg, from.eggGroups], `${id}: size and egg groups`);
 		for (const a of Object.values(s.abilities)) ok(dex.abilities.get(a).exists && !dex.abilities.get(a).isNonstandard, `${id}: ${a} exists`);
 		const learnset = source.learnsets[id] || (id === 'unfezantaevianf' ? source.learnsets.unfezantaevian : null);
-		if (s.battleOnly) {
+		if (s.battleOnly || !learnset) {
+			if (!s.battleOnly) { ok(Dex.species.get(s.changesFrom).exists && dex.species.getMovePool(id, true).size, `${id} learns what ${s.changesFrom} does`); continue; }
 			ok(!learnset && partner.FORMES.includes(id), `${id}: battle-only, no learnset of its own`);
 		} else {
 			same(dex.species.getLearnsetData(id).learnset, learnset, `${id}: learnset`);
@@ -83,8 +85,11 @@ const power = (b, id) => {
 		}
 		ok(dex.species.get(s.baseSpecies).otherFormes.includes(s.name), `${s.baseSpecies} lists ${s.name}`);
 	}
+	const rows = key => Object.assign({}, ...Object.values(sources).map(s => s[key]));
+	const theirMoves = rows('moves');
+	const theirAbilities = rows('abilities');
 	for (const id of partner.MOVE_IDS) {
-		const from = source.moves[id];
+		const from = theirMoves[id];
 		const m = dex.moves.get(id);
 		// Theirs has another move's row under this name; the manual's is the one Florges-Reborn learns.
 		const row = id === 'cauterize' ? { type: 'Fire', category: 'Special', basePower: 90, accuracy: 100, pp: 15, priority: 0, target: 'normal' } : from;
@@ -94,13 +99,13 @@ const power = (b, id) => {
 		for (const key of ['drain', 'recoil', 'multihit', 'critRatio']) if (from[key]) same(m[key], from[key], `${id}: ${key}`);
 		if (from.secondary) same(m.secondary, from.secondary, `${id}: secondary`);
 	}
-	for (const id of partner.ABILITY_IDS) ok(dex.abilities.get(id).name === source.abilities[id].name && dex.abilities.get(id).shortDesc, `${id}: name and text`);
+	for (const id of partner.ABILITY_IDS) ok(dex.abilities.get(id).name === theirAbilities[id].name.trim() && dex.abilities.get(id).shortDesc, `${id}: name and text`);
 	for (const [table, ids] of [['Moves', partner.MOVE_IDS], ['Abilities', partner.ABILITY_IDS], ['Items', partner.ITEM_IDS]]) {
 		const taken = new Set();
 		for (const d of [Dex.mod('gen9rp'), dex]) for (const [id, row] of Object.entries(d.data[table])) if (!ids.includes(id)) taken.add(row.num);
 		for (const id of ids) ok(!taken.has(dex.data[table][id].num), `${id}: its number is nobody else's`);
 	}
-	step('data: 67 species; stats, types, abilities, learnsets and moves are the source\'s');
+	step(`data: ${IDS.length} species; stats, types, abilities, learnsets and moves are the source's`);
 }
 
 // ---- What the client is given is the same (scripts/build-partner.js was run after the last change).
@@ -122,7 +127,7 @@ const power = (b, id) => {
 			sent[id] = true;
 			const mine = dex.species.get(id);
 			same([s.name, s.types, s.baseStats, s.abilities, s.game], [mine.name, mine.types, mine.baseStats, mine.abilities, game], `the client's ${id}`);
-			if (!s.battleOnly) same(learnsets[id].split(/[ |]/).filter(Boolean).sort(), Object.keys(dex.species.getLearnsetData(id).learnset).sort(), `the client's learnset of ${id}`);
+			if (dex.species.getLearnsetData(id).learnset) same(learnsets[id].split(/[ |]/).filter(Boolean).sort(), Object.keys(dex.species.getLearnsetData(id).learnset).sort(), `the client's learnset of ${id}`);
 			// While this server serves them itself.
 			if (!pictures) for (const [file] of data.art[id]) ok(fs.existsSync(path.join(client, 'sprites', 'partner', file)), `${file} is here`);
 		}
@@ -139,7 +144,7 @@ for (const id of [GAME, FORMAT]) {
 	for (const id of partner.SPECIES) {
 		const s = dex.species.get(id);
 		const moves = [...dex.species.getMovePool(id, true)].filter(m => !['doubleteam', 'minimize', 'fissure'].includes(m)).slice(0, 4);
-		const problems = validator.validateTeam([mon(s.name, moves, { evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, gender: s.gender, ability: s.id === 'budewaevian' ? 'Technician' : s.abilities[0] })]);
+		const problems = validator.validateTeam([mon(s.name, moves, { item: s.requiredItem || '', evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, gender: s.gender, ability: s.id === 'budewaevian' ? 'Technician' : s.abilities[0] })]);
 		ok(!problems, `${s.name} is legal: ${problems}`);
 	}
 	const team = [mon('Gyarados-Aevian', ['Magma Drift', 'Dragon Dance']), mon('Parasect-Aevian', ['Stacking Shot']), mon('Bronzong-Aevian', ['Mirror Beam']),
@@ -528,20 +533,24 @@ step(`moves: all ${partner.MOVE_IDS.length}`);
 	const prng = new PRNG([9, 28, 12, 26]);
 	const barred = ['doubleteam', 'minimize', 'fissure'];
 	const team = () => {
-		const left = [...partner.SPECIES];
+		const left = [...partner.SPECIES, ...partner.MEGAS];
 		const out = [];
 		const seen = new Set();
 		while (out.length < 6) {
-			const s = dex.species.get(left.splice(prng.random(left.length), 1)[0]);
+			// A Mega as the Pokemon it comes from, with its stone.
+			const drawn = dex.species.get(left.splice(prng.random(left.length), 1)[0]);
+			const s = dex.species.get(drawn.battleOnly || drawn.name);
 			if (seen.has(s.num)) continue;
 			seen.add(s.num);
 			const pool = [...dex.species.getMovePool(s.id, true)].filter(m => !barred.includes(m));
+			// (An official Pokemon's TMs go together; its egg moves might not.)
+			if (!s.game) pool.splice(0, pool.length, ...pool.filter(m => (dex.species.getLearnsetData(dex.toID(s.baseSpecies)).learnset[m] || []).some(from => /^\dM/.test(from))));
 			// Their own moves first: they are what is on trial.
 			const own = pool.filter(m => partner.MOVE_IDS.includes(m));
 			const moves = new Set();
 			while (moves.size < Math.min(4, pool.length)) moves.add(moves.size < 2 && own.length > moves.size ? own[prng.random(own.length)] : pool[prng.random(pool.length)]);
 			const abilities = Object.values(s.abilities).filter(a => a !== 'Sand Veil');
-			const item = { golisopodaevian: 'Golisopite-A', glimmoraaevian: 'Glimmoranite-A' }[s.id] || 'Leftovers';
+			const item = drawn.requiredItem || 'Leftovers';
 			out.push(mon(s.name, [...moves], { ability: abilities[prng.random(abilities.length)], item, gender: s.gender, evs: { hp: 252, atk: 0, def: 0, spa: 0, spd: 4, spe: 252 } }));
 		}
 		return out;
@@ -553,7 +562,7 @@ step(`moves: all ${partner.MOVE_IDS.length}`);
 		for (const t of teams) {
 			const problems = TeamValidator.get(FORMAT).validateTeam(t.map(s => ({ ...s, evs: { ...s.evs } })));
 			ok(!problems, `a random team of them is legal: ${problems}`);
-			for (const s of t) played.add(s.species);
+			for (const s of t) if (dex.species.get(s.species).game) played.add(s.species);
 		}
 		const streams = getPlayerStreams(new BattleStream());
 		const players = [new RandomPlayerAI(streams.p1, { seed: [i, 1, 1, 1], mega: 0.9 }), new RandomPlayerAI(streams.p2, { seed: [i, 2, 2, 2], mega: 0.9 })];

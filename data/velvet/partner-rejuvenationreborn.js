@@ -1,7 +1,8 @@
 'use strict';
 /**
  * Partner: what the Pokemon of Rejuvenation / Reborn use that Showdown does not have (partner.js lays it
- * into the section's dex). The 64 Aevian forms, Solrock-Fusion, Lunatone-Fusion and Florges-Reborn.
+ * into the section's dex). The 64 Aevian forms, Solrock-Fusion, Lunatone-Fusion, Florges-Reborn, the 33
+ * Giga formes (Megas of official Pokemon, "Mega-R") and Silvally-Null.
  * Their abilities, moves and items were descriptions only on the Dawn / Chromatic server, so the code is
  * ours. The Crests are in partner-crests.js.
  *
@@ -18,6 +19,12 @@
  *   Mirror Beam    the most effective of the types Reflector gave and Steel; ties go to the reflected.
  *   Arenite Wall   five turns (eight with Light Clay), any super effective hit, critical hits included
  *                  (the manual). Whatever takes Aurora Veil down takes it down too.
+ *   Coal Furnace   immune to Rock, and only the next Fire attack is stronger, as in Rejuvenation.
+ *   Hotshot        balls, bombs and shots by name ("Shadow Ball", "Mud Shot"), and nothing it uses or
+ *                  that is used on it misses.
+ *   Foam Spray     the Defense of its partner falls too.
+ *   Water Barrage  1/16, 2/16, 3/16 in that order, going on where it was after a switch.
+ *   Silvally-Null  has no type, and its Multi-Attack none either, with an Up-Grade or its Crest.
  *   Cauterize      the manual's move (Florges-Reborn's); the data row of that name is another one.
  */
 
@@ -26,6 +33,8 @@ const CRESTS = require('./partner-crests.js');
 const ZOMBIE = { parasaevian: 'Paras-Aevian-Z', parasectaevian: 'Parasect-Aevian-Z' };
 const SUN = ['sunnyday', 'desolateland'];
 const HAIL = ['hail', 'snowscape'];
+/** Levitate under another name. */
+const FLOATING = ['solaridol', 'lunaridol', 'gravitycontrol'];
 
 /** Solar Idol and Lunar Idol: Levitate (isGrounded, below), a stat in its weather, and 1.5x to its type's moves. */
 function idol(type, stat, weather) {
@@ -194,6 +203,219 @@ const ABILITIES = {
 			return this.chainModify([4915, 4096]);
 		},
 		flags: {},
+	},
+
+	// ---- The Giga formes'.
+	desserttray: {
+		name: 'Dessert Tray', num: -921, rating: 2,
+		desc: 'At the end of each turn, this Pokemon and its ally restore 1/16 of their maximum HP, rounded down.',
+		shortDesc: 'This Pokemon and its ally heal 1/16 of their max HP each turn.',
+		onResidualOrder: 5,
+		onResidualSubOrder: 4,
+		onResidual(pokemon) { for (const ally of pokemon.alliesAndSelf()) this.heal(ally.baseMaxhp / 16, ally, pokemon); },
+		flags: {},
+	},
+	saccharinenectar: {
+		name: 'Saccharine Nectar', num: -922, rating: 2,
+		desc: 'The first time this Pokemon enters the battle or gains this Ability, it lowers the Speed of all adjacent opponents by 1 stage.',
+		shortDesc: 'Once per battle, on switch-in, lowers the Speed of adjacent foes by 1.',
+		onStart(pokemon) {
+			if (pokemon.m.saccharineNectar) return;
+			pokemon.m.saccharineNectar = true;
+			this.add('-ability', pokemon, 'Saccharine Nectar', 'boost');
+			for (const foe of pokemon.adjacentFoes()) this.boost({ spe: -1 }, foe, pokemon);
+		},
+		flags: {},
+	},
+	waterbarrage: {
+		name: 'Water Barrage', num: -923, rating: 4,
+		desc: 'At the end of each turn, opposing Pokemon that are not Water types lose 1/16 of their maximum HP, then 2/16 the next turn, then 3/16, and again from 1/16.',
+		shortDesc: 'Non-Water foes lose 1/16, 2/16, 3/16 of their max HP at the end of turns, in a cycle.',
+		onResidualOrder: 28,
+		onResidualSubOrder: 2,
+		onResidual(pokemon) {
+			if (!pokemon.hp) return;
+			const part = pokemon.m.waterBarrage = (pokemon.m.waterBarrage || 0) % 3 + 1;
+			for (const foe of pokemon.foes()) if (!foe.hasType('Water')) this.damage(foe.baseMaxhp * part / 16, foe, pokemon);
+		},
+		flags: {},
+	},
+	wildflare: {
+		name: 'Wild Flare', num: -924, rating: 4,
+		desc: 'At the end of each turn, opposing Pokemon that are not Fire types lose 1/16 of their maximum HP, or 1/8 if they are burned.',
+		shortDesc: 'Non-Fire foes lose 1/16 of their max HP each turn, 1/8 if burned.',
+		onResidualOrder: 28,
+		onResidualSubOrder: 2,
+		onResidual(pokemon) {
+			if (!pokemon.hp) return;
+			for (const foe of pokemon.foes()) if (!foe.hasType('Fire')) this.damage(foe.baseMaxhp / (foe.status === 'brn' ? 8 : 16), foe, pokemon);
+		},
+		flags: {},
+	},
+	pollenflight: {
+		name: 'Pollenflight', num: -925, rating: 4,
+		desc: 'At the end of each turn, opposing Pokemon that are not Grass types and not affected by Leech Seed lose 1/16 of their maximum HP, and this Pokemon restores as much.',
+		shortDesc: 'Drains 1/16 of the max HP of foes that are not Grass types or seeded each turn.',
+		onResidualOrder: 28,
+		onResidualSubOrder: 2,
+		onResidual(pokemon) {
+			if (!pokemon.hp) return;
+			for (const foe of pokemon.foes()) {
+				if (foe.hasType('Grass') || foe.volatiles['leechseed']) continue;
+				const taken = this.damage(foe.baseMaxhp / 16, foe, pokemon);
+				if (taken) this.heal(taken, pokemon, pokemon);
+			}
+		},
+		flags: {},
+	},
+	hotshot: {
+		name: 'Hotshot', num: -926, rating: 4,
+		desc: "This Pokemon's ball, bomb and shot moves have their power multiplied by 1.3. Every move used by or against this Pokemon will always hit.",
+		shortDesc: "Its ball, bomb and shot moves have 1.3x power. Moves by and against it always hit.",
+		onBasePowerPriority: 19,
+		onBasePower(basePower, attacker, defender, move) {
+			if (/\b(Ball|Bomb|Shot)$/.test(move.name)) return this.chainModify([5325, 4096]);
+		},
+		// No Guard's way.
+		onAnyInvulnerabilityPriority: 1,
+		onAnyInvulnerability(target, source, move) {
+			if (move && (source === this.effectState.target || target === this.effectState.target)) return 0;
+		},
+		onAnyAccuracy(accuracy, target, source, move) {
+			if (move && (source === this.effectState.target || target === this.effectState.target)) return true;
+			return accuracy;
+		},
+		flags: {},
+	},
+	coalfurnace: {
+		name: 'Coal Furnace', num: -927, rating: 3,
+		desc: "This Pokemon is immune to Rock-type moves. After it is hit by one, its next Fire-type attack has its power multiplied by 1.5.",
+		shortDesc: 'Immune to Rock. When hit by a Rock move, its next Fire attack has 1.5x power.',
+		onTryHit(target, source, move) {
+			if (target === source || move.type !== 'Rock') return;
+			if (!target.addVolatile('coalfurnace')) this.add('-immune', target, '[from] ability: Coal Furnace');
+			return null;
+		},
+		onEnd(pokemon) { pokemon.removeVolatile('coalfurnace'); },
+		condition: {
+			noCopy: true,
+			onStart(target) { this.add('-start', target, 'ability: Coal Furnace'); },
+			onBasePowerPriority: 19,
+			onBasePower(basePower, attacker, defender, move) {
+				if (move.type === 'Fire' && attacker.hasAbility('coalfurnace')) return this.chainModify(1.5);
+			},
+			onAfterMove(source, target, move) {
+				if (move.type === 'Fire' && move.category !== 'Status') source.removeVolatile('coalfurnace');
+			},
+			onEnd(target) { this.add('-end', target, 'ability: Coal Furnace', '[silent]'); },
+		},
+		flags: { breakable: 1 },
+	},
+	quakeproof: {
+		name: 'Quakeproof', num: -928, rating: 3,
+		desc: 'This Pokemon and its allies take half damage from Ground-type attacks.',
+		shortDesc: 'This Pokemon and its allies take 1/2 damage from Ground attacks.',
+		onAnyModifyDamage(damage, source, target, move) {
+			if (move.type === 'Ground' && target.isAlly(this.effectState.target)) return this.chainModify(0.5);
+		},
+		flags: { breakable: 1 },
+	},
+	extrafluffymane: {
+		name: 'Extra-Fluffy Mane', num: -929, rating: 4,
+		desc: 'This Pokemon and its allies take 3/4 damage from attacks. A Pokemon making contact with this Pokemon is trapped and hurt as by Bind.',
+		shortDesc: 'It and its allies take 3/4 damage. Pokemon making contact with it are bound.',
+		onAnyModifyDamage(damage, source, target, move) {
+			if (target.isAlly(this.effectState.target)) return this.chainModify(0.75);
+		},
+		onDamagingHit(damage, target, source, move) {
+			if (this.checkMoveMakesContact(move, source, target) && source.hp && target.hp) source.addVolatile('partiallytrapped', target, this.dex.moves.get('bind'));
+		},
+		flags: { breakable: 1 },
+	},
+	souleater: {
+		name: 'Soul Eater', num: -930, rating: 3.5,
+		desc: 'This Pokemon is immune to Ghost-type moves and restores 1/4 of its maximum HP, rounded down, when hit by a Ghost-type move.',
+		shortDesc: 'This Pokemon heals 1/4 of its max HP when hit by Ghost moves; Ghost immunity.',
+		onTryHit(target, source, move) {
+			if (target === source || move.type !== 'Ghost') return;
+			if (!this.heal(target.baseMaxhp / 4)) this.add('-immune', target, '[from] ability: Soul Eater');
+			return null;
+		},
+		flags: { breakable: 1 },
+	},
+	deadeye: {
+		name: 'Deadeye', num: -931, rating: 2.5,
+		desc: "This Pokemon's critical hit ratio is raised by 1 stage, and its critical hits deal 1.5x damage on top of theirs.",
+		shortDesc: 'Critical hit ratio +1, and its critical hits have 1.5x damage.',
+		onModifyCritRatio(critRatio) { return critRatio + 1; },
+		onModifyDamage(damage, source, target, move) {
+			if (target.getMoveHitData(move).crit) return this.chainModify(1.5);
+		},
+		flags: {},
+	},
+	foamspray: {
+		name: 'Foam Spray', num: -932, rating: 2,
+		desc: 'When this Pokemon is hit by an attack, the Defense of all adjacent Pokemon, its ally included, is lowered by 1 stage.',
+		shortDesc: 'When hit by an attack, lowers the Defense of all adjacent Pokemon by 1.',
+		onDamagingHit(damage, target) {
+			let shown = false;
+			for (const other of target.adjacentFoes().concat(target.adjacentAllies())) {
+				if (!shown) this.add('-ability', target, 'Foam Spray');
+				shown = true;
+				this.boost({ def: -1 }, other, target, null, true);
+			}
+		},
+		flags: {},
+	},
+	protectiverime: {
+		name: 'Protective Rime', num: -933, rating: 3,
+		desc: "After this Pokemon uses a sound-based move, Aurora Veil is set on its side for 2 turns, in any weather. Its allies are immune to its sound-based moves.",
+		shortDesc: 'Its sound moves set Aurora Veil for 2 turns and do not affect its allies.',
+		onAllyTryHit(target, source, move) {
+			if (source !== this.effectState.target || target === source || !move.flags['sound'] || move.target === 'self') return;
+			this.add('-immune', target, '[from] ability: Protective Rime', `[of] ${source}`);
+			return null;
+		},
+		onAfterMove(source, target, move) {
+			if (!move.flags['sound'] || source.side.sideConditions['auroraveil'] || !source.side.addSideCondition('auroraveil', source)) return;
+			// This turn's end and the next one's.
+			source.side.sideConditions['auroraveil'].duration = 2;
+		},
+		flags: {},
+	},
+	chifocus: {
+		name: 'Chi Focus', num: -934, rating: 3,
+		desc: "The critical hit ratio of this Pokemon and its allies is raised by 2 stages.",
+		shortDesc: 'Critical hit ratio of this Pokemon and its allies +2.',
+		onAllyModifyCritRatio(critRatio) { return critRatio + 2; },
+		flags: {},
+	},
+	gravitycontrol: {
+		name: 'Gravity Control', num: -935, rating: 3,
+		desc: 'On switch-in, this Pokemon sets Gravity for 5 turns. It is immune to Ground, and Gravity does not bring it down. Ingrain, Smack Down, Thousand Arrows and Iron Ball do.',
+		shortDesc: 'On switch-in, sets Gravity. This Pokemon levitates, even in Gravity.',
+		onStart(pokemon) {
+			if (this.field.pseudoWeather['gravity']) return;
+			this.add('-ability', pokemon, 'Gravity Control');
+			this.field.addPseudoWeather('gravity', pokemon, this.dex.moves.get('gravity'));
+		},
+		flags: { breakable: 1 },
+	},
+	junglebeat: {
+		name: 'Jungle Beat', num: -936, rating: 4,
+		desc: "This Pokemon's Grass-type moves become sound-based. Its sound-based moves have their power multiplied by 1.3. It takes half damage from sound-based moves.",
+		shortDesc: 'Its Grass moves are sound moves. Its sound moves have 1.3x power; takes 1/2 from sound.',
+		onModifyMove(move) {
+			if (move.type === 'Grass') Object.assign(move.flags, { sound: 1, bypasssub: 1 });
+		},
+		onBasePowerPriority: 7,
+		onBasePower(basePower, attacker, defender, move) {
+			if (move.flags['sound']) return this.chainModify([5325, 4096]);
+		},
+		onSourceModifyDamage(damage, source, target, move) {
+			if (move.flags['sound']) return this.chainModify(0.5);
+		},
+		flags: { breakable: 1 },
 	},
 };
 
@@ -437,10 +659,44 @@ const MOVES = {
 };
 // Theirs are not marked for Metronome, except the two that are: it keeps to the official moves.
 
-// The two Mega Stones. Positive numbers: National Dex refuses an item with a negative one.
+// The Mega Stones. Positive numbers: National Dex refuses an item with a negative one.
 const STONES = {
 	golisopitea: { num: 3901, name: 'Golisopite-A', of: 'Golisopod-Aevian', icon: 'golisopite' },
 	glimmoranitea: { num: 3902, name: 'Glimmoranite-A', of: 'Glimmora-Aevian', icon: 'glimmoranite' },
+	// The Giga formes, which are Megas in Rejuvenation.
+	alcremieite: { num: 3980, name: 'Alcremieite', of: 'Alcremie', into: 'Alcremie-Mega-R', icon: 'audinite' },
+	flappleite: { num: 3981, name: 'Flappleite', of: 'Flapple', into: 'Flapple-Mega-R', icon: 'sceptilite' },
+	appletunite: { num: 3982, name: 'Appletunite', of: 'Appletun', into: 'Appletun-Mega-R', icon: 'sceptilite' },
+	butterfreeite: { num: 3983, name: 'Butterfreeite', of: 'Butterfree', into: 'Butterfree-Mega-R', icon: 'pinsirite' },
+	blastoiseiteg: { num: 3984, name: 'Blastoiseite G', of: 'Blastoise', into: 'Blastoise-Mega-R', icon: 'blastoisinite' },
+	centiskorchite: { num: 3985, name: 'Centiskorchite', of: 'Centiskorch', into: 'Centiskorch-Mega-R', icon: 'blazikenite' },
+	charizarditeg: { num: 3986, name: 'Charizardite G', of: 'Charizard', into: 'Charizard-Mega-R', icon: 'charizarditey' },
+	cinderaceite: { num: 3987, name: 'Cinderaceite', of: 'Cinderace', into: 'Cinderace-Mega-R', icon: 'blazikenite' },
+	coalossalite: { num: 3988, name: 'Coalossalite', of: 'Coalossal', into: 'Coalossal-Mega-R', icon: 'aerodactylite' },
+	copperajahite: { num: 3989, name: 'Copperajahite', of: 'Copperajah', into: 'Copperajah-Mega-R', icon: 'aggronite' },
+	corviknightite: { num: 3990, name: 'Corviknightite', of: 'Corviknight', into: 'Corviknight-Mega-R', icon: 'pidgeotite' },
+	drednawite: { num: 3991, name: 'Drednawite', of: 'Drednaw', into: 'Drednaw-Mega-R', icon: 'houndoominite' },
+	duraludonite: { num: 3992, name: 'Duraludonite', of: 'Duraludon', into: 'Duraludon-Mega-R', icon: 'aggronite' },
+	eeveetite: { num: 3993, name: 'Eeveetite', of: 'Eevee', into: 'Eevee-Mega-R', icon: 'lopunnite' },
+	garbodorite: { num: 3994, name: 'Garbodorite', of: 'Garbodor', into: 'Garbodor-Mega-R', icon: 'beedrillite' },
+	gengariteg: { num: 3995, name: 'Gengarite G', of: 'Gengar', into: 'Gengar-Mega-R', icon: 'gengarite' },
+	grimmsnarlite: { num: 3996, name: 'Grimmsnarlite', of: 'Grimmsnarl', into: 'Grimmsnarl-Mega-R', icon: 'houndoominite' },
+	hattereneite: { num: 3997, name: 'Hattereneite', of: 'Hatterene', into: 'Hatterene-Mega-R', icon: 'medichamite' },
+	inteleonite: { num: 3998, name: 'Inteleonite', of: 'Inteleon', into: 'Inteleon-Mega-R', icon: 'swampertite' },
+	kinglerite: { num: 3999, name: 'Kinglerite', of: 'Kingler', into: 'Kingler-Mega-R', icon: 'swampertite' },
+	laprasite: { num: 4000, name: 'Laprasite', of: 'Lapras', into: 'Lapras-Mega-R', icon: 'swampertite' },
+	machampite: { num: 4001, name: 'Machampite', of: 'Machamp', into: 'Machamp-Mega-R', icon: 'galladite' },
+	melmetalite: { num: 4002, name: 'Melmetalite', of: 'Melmetal', into: 'Melmetal-Mega-R', icon: 'aggronite' },
+	meowthite: { num: 4003, name: 'Meowthite', of: 'Meowth', into: 'Meowth-Mega-R', icon: 'lopunnite' },
+	orbeetleite: { num: 4004, name: 'Orbeetleite', of: 'Orbeetle', into: 'Orbeetle-Mega-R', icon: 'pinsirite' },
+	pikachuite: { num: 4005, name: 'Pikachuite', of: 'Pikachu', into: 'Pikachu-Mega-R', icon: 'manectite' },
+	rillaboomite: { num: 4006, name: 'Rillaboomite', of: 'Rillaboom', into: 'Rillaboom-Mega-R', icon: 'sceptilite' },
+	sandacondaite: { num: 4007, name: 'Sandacondaite', of: 'Sandaconda', into: 'Sandaconda-Mega-R', icon: 'cameruptite' },
+	snorlaxite: { num: 4008, name: 'Snorlaxite', of: 'Snorlax', into: 'Snorlax-Mega-R', icon: 'lopunnite' },
+	toxtricityite: { num: 4009, name: 'Toxtricityite', of: 'Toxtricity', into: 'Toxtricity-Mega-R', icon: 'manectite' },
+	urshifuite: { num: 4010, name: 'Urshifuite', of: 'Urshifu', into: 'Urshifu-Mega-R', icon: 'galladite' },
+	urshifurapidstrikeite: { num: 4011, name: 'Urshifurapidstrikeite', of: 'Urshifu-Rapid-Strike', into: 'Urshifu-RS-Mega-R', icon: 'galladite' },
+	venusauriteg: { num: 4012, name: 'Venusaurite G', of: 'Venusaur', into: 'Venusaur-Mega-R', icon: 'venusaurite' },
 };
 
 /** Aurora Veil's fate for Arenite Wall: the moves and the ability that take screens down, or move them. */
@@ -495,18 +751,33 @@ function patch(tables, change) {
 			},
 		},
 	};
+	// Smack Down and Thousand Arrows bring those down that float by an ability of ours, as they do Levitate.
+	const smack = Moves.smackdown.condition;
+	Moves.smackdown = { ...Moves.smackdown, condition: { ...smack, onStart(pokemon) {
+		if (!pokemon.hasAbility(FLOATING) || pokemon.hasItem('ironball') || pokemon.volatiles['ingrain']) return smack.onStart.call(this, pokemon);
+		this.add('-start', pokemon, 'Smack Down');
+	} } };
 	wallBreakers(Moves, Abilities, change);
 	CRESTS.patch(tables, change);
+	// Silvally-Null has no type, whatever it holds.
+	const NULL = 'silvallynull';
+	change(tables.Conditions, 'silvally', 'onType', own => function (types, pokemon) {
+		return pokemon.species.id === NULL && !pokemon.transformed ? ['???'] : own.call(this, types, pokemon);
+	});
+	change(Moves, 'multiattack', 'onModifyType', own => function (move, pokemon) {
+		if (pokemon.species.id === NULL) move.type = '???';
+		else own.call(this, move, pokemon);
+	});
 }
 
-/** The two Idols float. */
+/** The two Idols float, and so does Gravity Control, in any gravity. */
 const POKEMON = {
 	isGrounded(negateImmunity) {
 		const grounded = Object.getPrototypeOf(this).isGrounded.call(this, negateImmunity);
 		if (!grounded) return grounded;
-		if (!this.hasAbility(['solaridol', 'lunaridol']) || this.battle.suppressingAbility(this)) return grounded;
+		if (!this.hasAbility(FLOATING) || this.battle.suppressingAbility(this)) return grounded;
 		// What pulls a Levitate user down pulls these down.
-		if ('gravity' in this.battle.field.pseudoWeather || 'ingrain' in this.volatiles || 'smackdown' in this.volatiles) return grounded;
+		if (('gravity' in this.battle.field.pseudoWeather && !this.hasAbility('gravitycontrol')) || 'ingrain' in this.volatiles || 'smackdown' in this.volatiles) return grounded;
 		if (!this.ignoringItem() && this.item === 'ironball') return grounded;
 		return false;
 	},

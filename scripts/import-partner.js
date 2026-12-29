@@ -37,7 +37,9 @@ const EVOS = {
 	parasaevian: ['Parasect-Aevian'], parasaevianz: [], lampentaevian: ['Chandelure-Aevian'],
 };
 const KEEP = ['types', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'color', 'eggGroups', 'canHatch',
-	'evoType', 'evoCondition', 'evoItem', 'evoLevel', 'requiredItem', 'requiredAbility'];
+	'evoType', 'evoCondition', 'evoItem', 'evoLevel', 'requiredItem', 'requiredItems', 'requiredAbility'];
+// What a Mega Evolves from where its name does not say.
+const MEGA_OF = { urshifursmegar: 'Urshifu-Rapid-Strike' };
 
 const games = {};
 const sources = Object.fromEntries(Object.keys(GAMES).map(game => [game, JSON.parse(fs.readFileSync(path.join(ROOT, 'art', 'partner', `${game}.json`), 'utf8'))]));
@@ -48,18 +50,21 @@ function read(source, game) {
 	for (const [id, from] of Object.entries(source.pokedex)) {
 		if (toID(from.name) !== id) throw new Error(`${id} is called ${from.name}`);
 		// The official Pokemon it is a forme of: the longest official name its own starts with ("Kommo-o-Aevian").
-		const parts = from.name.split('-');
+		const parts = from.name.split(/-Mega\b/)[0].split('-');
 		let base = null;
-		for (let n = parts.length - 1; n > 0 && !base; n--) {
+		for (let n = parts.length - (parts.join('-') === from.name ? 1 : 0); n > 0 && !base; n--) {
 			const official = Dex.species.get(parts.slice(0, n).join('-'));
 			if (official.exists && official.name === parts.slice(0, n).join('-')) base = official;
 		}
 		if (!base) throw new Error(`${from.name}: no official Pokemon to be a forme of`);
 		const entry = { num: base.num, name: from.name, baseSpecies: base.name, forme: from.name.slice(base.name.length + 1) };
 		for (const key of KEEP) if (from[key] !== undefined) entry[key] = from[key];
+		if (entry.requiredItems) entry.requiredItem = entry.requiredItems[0];
 		entry.gen = 9;
+		// Names as Showdown has them ("Well-baked Body"), and without a space at the end.
+		entry.abilities = Object.fromEntries(Object.entries(from.abilities).map(([slot, name]) => [slot, Dex.abilities.get(name).exists ? Dex.abilities.get(name).name : name.trim()]));
 		entry.game = game;
-		if (entry.forme.endsWith('Mega')) entry.battleOnly = from.name.slice(0, -'-Mega'.length);
+		if (/\bMega\b/.test(entry.forme)) entry.battleOnly = MEGA_OF[id] || from.name.slice(0, from.name.indexOf('-Mega'));
 		if (from.battleOnly) entry.battleOnly = from.battleOnly;
 		if (!entry.battleOnly) {
 			if (from.prevo) entry.prevo = from.prevo;
@@ -74,7 +79,11 @@ function read(source, game) {
 
 	const learnsets = { ...source.learnsets };
 	if (species.unfezantaevianf) learnsets.unfezantaevianf = learnsets.unfezantaevian;
-	for (const [id, s] of Object.entries(species)) if (!s.battleOnly && !learnsets[id]) throw new Error(`${s.name} has no learnset`);
+	for (const [id, s] of Object.entries(species)) if (!s.battleOnly && !learnsets[id]) {
+		// One that is an official Pokemon in another form learns what that one does.
+		if (!source.pokedex[id].changesFrom) throw new Error(`${s.name} has no learnset`);
+		s.changesFrom = source.pokedex[id].changesFrom;
+	}
 	return { species, learnsets };
 }
 
@@ -115,8 +124,10 @@ for (const [game, { species, learnsets }] of Object.entries(games)) {
 	}
 	const ids = Object.keys(species);
 	list[game] = { species: ids.filter(id => !species[id].battleOnly), formes: ids.filter(id => species[id].battleOnly), links };
+	list[game].megas = list[game].formes.filter(id => species[id].requiredItem);
+	if (list[game].species.some(id => !learnsets[id])) list[game].learners = list[game].species.filter(id => learnsets[id]);
 	write(game, `{\n\t"species": ${rows(species)},\n\t"learnsets": ${rows(Object.fromEntries(Object.entries(learnsets).filter(([id]) => species[id] && !species[id].battleOnly).map(([id, l]) => [id, pack(l)])))}\n}\n`);
 	console.log(`${GAMES[game].name}: ${ids.length} species, ${Object.keys(learnsets).length} learnsets`);
 }
-write('games', '{\n' + Object.entries(list).map(([game, { species, formes, links }]) =>
-	`\t${JSON.stringify(game)}: {\n\t\t"species": ${JSON.stringify(species)},\n\t\t"formes": ${JSON.stringify(formes)},\n\t\t"links": ${JSON.stringify(links)}\n\t}`).join(',\n') + '\n}\n');
+write('games', '{\n' + Object.entries(list).map(([game, row]) =>
+	`\t${JSON.stringify(game)}: {\n${Object.entries(row).map(([key, value]) => `\t\t"${key}": ${JSON.stringify(value)}`).join(',\n')}\n\t}`).join(',\n') + '\n}\n');

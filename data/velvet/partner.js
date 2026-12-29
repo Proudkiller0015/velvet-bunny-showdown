@@ -88,7 +88,7 @@ exports.apply = (dex) => {
 		}
 	};
 	for (const id of Object.keys(GAMES)) {
-		const { species, formes, links } = list()[id];
+		const { species, formes, learners = species, links } = list()[id];
 		// Unranked: where a tier would stand, the game.
 		const { name } = GAMES[id];
 		const tier = { tier: name, doublesTier: name, natDexTier: name };
@@ -96,7 +96,7 @@ exports.apply = (dex) => {
 			when(Pokedex, mon, 'the Pokemon', () => game(id).species[mon]);
 			FormatsData[mon] = tier;
 		}
-		for (const mon of species) when(Learnsets, mon, 'the learnset', () => unpack(game(id).learnsets[mon]));
+		for (const mon of learners) when(Learnsets, mon, 'the learnset', () => unpack(game(id).learnsets[mon]));
 		// The official Pokemon they are formes of list them, and the ones that evolve into one say so.
 		for (const [mon, { evos = [], otherFormes = [] }] of Object.entries(links)) {
 			const row = Pokedex[mon] = { ...Pokedex[mon] };
@@ -186,7 +186,9 @@ exports.formats = () => {
 				const problems = [];
 				const species = this.dex.species.get(set.species);
 				const item = this.dex.items.get(set.item);
-				if (species.exists && species.game !== game) problems.push(`${species.name} is not from ${GAMES[game].name}: only that game's Pokémon are legal here. Partner: ${EVERYTHING} takes them all.`);
+				// An official Pokemon plays here as what it Mega Evolves into with a stone of this game's.
+				const into = item.game === game && item.megaStone && (item.megaStone[species.name] || item.megaStone[species.baseSpecies]);
+				if (species.exists && species.game !== game && !into) problems.push(`${species.name} is not from ${GAMES[game].name}: only that game's Pokémon are legal here. Partner: ${EVERYTHING} takes them all.`);
 				if (item.game && item.game !== game) problems.push(`${item.name} is not from ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
 				return problems;
 			},
@@ -197,6 +199,8 @@ exports.formats = () => {
 /** Ids: those that can be picked, and the battle-only ones. */
 late('SPECIES', () => each('species'));
 late('FORMES', () => each('formes'));
+/** Those the teambuilder lists: with the Megas, picked as in National Dex, which puts the stone on. */
+late('MEGAS', () => each('megas'));
 /** What official Pokemon say of them: [id, { otherFormes, evos }]. */
 late('LINKS', () => Object.keys(GAMES).flatMap(id => Object.entries(list()[id].links)));
 exports.speciesOf = id => list()[id].species;

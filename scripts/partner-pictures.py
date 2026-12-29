@@ -15,7 +15,7 @@ that is drawn differently):
   - fronts and backs come on a 97x97 sheet with an empty last row and column: 96x96, the standard one.
     Two are bigger (Lapras-Aevian's front, Golisopod-Aevian's back) and stay as they are; the client is
     told their size (scripts/build-partner.js).
-  - icons come cut to the picture: centred on the 40x30 cell every mini icon has.
+  - icons come cut to the picture: centred on the 40x30 cell every mini icon has, or fitted into it.
 """
 import json
 import os
@@ -45,6 +45,9 @@ def load(folder, name):
 
 def sheet(im):
     box = im.getbbox()
+    if max(im.size) == 97 and max(box[2:]) == 97:  # the drawing starts a pixel in: that one goes
+        x, y = (1 if edge == 97 else 0 for edge in box[2:])
+        return im.crop((x, y, x + 96, y + 96))
     if box[2] > 96 or box[3] > 96:
         return im
     out = Image.new('RGBA', (96, 96))
@@ -57,8 +60,10 @@ def sheet(im):
 
 def icon(im):
     im = im.crop(im.getbbox())
-    if im.width > 40 or im.height > 30:
-        raise SystemExit('an icon bigger than its cell')
+    if im.width <= 41 and im.height <= 31:
+        im = im.crop((0, 0, min(im.width, 40), min(im.height, 30)))
+    else:
+        im.thumbnail((40, 30), Image.LANCZOS)
     out = Image.new('RGBA', (40, 30))
     out.alpha_composite(im, ((40 - im.width) // 2, (30 - im.height + 1) // 2))
     return out

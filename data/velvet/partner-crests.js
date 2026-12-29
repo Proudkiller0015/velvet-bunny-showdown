@@ -126,7 +126,7 @@ const seasonOf = pokemon => SEASONS[pokemon.species.forme] || 'Water';
 const SILVALLY = {
 	Normal: 'scrappy', Grass: 'seedsower', Fire: 'turboblaze', Water: 'waterabsorb', Fighting: 'defiant', Flying: 'galewings',
 	Poison: 'regenerator', Electric: 'download', Bug: 'tintedlens', Ground: 'sheerforce', Rock: 'purifyingsalt', Steel: 'heatproof',
-	Ice: 'gorillatactics', Psychic: 'magicbounce', Dark: 'protean', Ghost: 'mummy', Fairy: 'dazzling', Dragon: 'multiscale',
+	Ice: 'gorillatactics', Psychic: 'magicbounce', Dark: 'protean', Ghost: 'mummy', Fairy: 'dazzling', Dragon: 'multiscale', '???': 'beastboost',
 };
 const STABBING = ['hornattack', 'furyattack', 'poisonsting', 'twineedle', 'pinmissile', 'peck', 'drillpeck', 'megahorn', 'poisonjab', 'needlearm',
 	'pluck', 'drillrun', 'hornleech', 'fellstinger', 'smartstrike', 'branchpoke', 'falsesurrender', 'glaciallance'];
@@ -718,8 +718,8 @@ const CRESTS = {
 		},
 	},
 	silvally: {
-		of: ['Silvally', ...Object.keys(SILVALLY).filter(type => type !== 'Normal').map(type => `Silvally-${type}`)],
-		text: 'Held in place of a Memory: Silvally keeps its type and also has an ability for it (Water: Water Absorb, Dragon: Multiscale...). Multi-Attack is of its type, with a 30% chance of Secret Power\'s effect.',
+		of: ['Silvally', ...Object.keys(SILVALLY).filter(type => type !== 'Normal').map(type => `Silvally-${type === '???' ? 'Null' : type}`)],
+		text: 'Held in place of a Memory: Silvally keeps its type and also has an ability for it (Water: Water Absorb, Dragon: Multiscale, Null: Beast Boost...). Multi-Attack is of its type, with a 30% chance of Secret Power\'s effect.',
 		onStart(pokemon) { alsoHas(this, pokemon, SILVALLY[pokemon.species.types[0]]); },
 		onMemory(type, pokemon) { return pokemon.species.types[0]; },
 		onModifyMove(move) {
@@ -973,10 +973,11 @@ function patch({ Abilities, Conditions, Pokedex }, change) {
 		return pokemon.volatiles['silvallycrest'] && !pokemon.transformed ? pokemon.species.types : own.call(this, types, pokemon);
 	});
 	for (const type of Object.keys(SILVALLY)) {
+		if (type === '???') continue; // Silvally-Null says so itself
 		const id = `silvally${type.toLowerCase()}`;
 		if (Pokedex[id]) {
 			const { requiredItem, requiredItems, ...rest } = Pokedex[id];
-			Pokedex[id] = { ...rest, requiredItems: [...(requiredItems || [requiredItem]), 'Silvally Crest'] };
+			Pokedex[id] = { ...rest, requiredItem, requiredItems: [...(requiredItems || [requiredItem]), 'Silvally Crest'] };
 		}
 	}
 }

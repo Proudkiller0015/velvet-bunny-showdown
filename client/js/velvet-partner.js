@@ -37,7 +37,8 @@
 	P.species = {}; P.moves = {}; P.abilities = {}; P.items = {};
 	P.isFormat = function (format) { return has(P.formats, window.toID(format || '')); };
 
-	// Never listed, even here: the Megas and the other formes that are turned into, not picked.
+	// Never listed, even here: the formes that are turned into, not picked. (A Mega is picked, as in
+	// National Dex: that puts its stone on.)
 	var picked = [], formes = [];
 	var OURS = { pokemon: {}, move: {}, ability: {}, item: {} };
 	var foreign = null;
@@ -111,7 +112,7 @@
 		[['species', 'pokemon'], ['moves', 'move'], ['abilities', 'ability'], ['items', 'item']].forEach(function (t) {
 			for (var id in data[t[0]]) { P[t[0]][id] = data[t[0]][id]; OURS[t[1]][id] = 1; }
 		});
-		for (id in data.species) (data.species[id].battleOnly ? formes : picked).push(id);
+		for (id in data.species) (data.species[id].battleOnly && !data.species[id].requiredItem ? formes : picked).push(id);
 		picked.sort();
 		hidden = {};
 		addArt(data);

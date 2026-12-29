@@ -36,13 +36,15 @@ for (const id of [...partner.SPECIES, ...partner.FORMES]) {
 	const s = dex.species.get(id);
 	species[id] = {
 		...pick(s, ['num', 'name', 'baseSpecies', 'forme', 'types', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'color', 'eggGroups',
-			'prevo', 'evoType', 'evoCondition', 'evoItem', 'evoLevel', 'requiredItem', 'battleOnly']),
+			'prevo', 'evoType', 'evoCondition', 'evoItem', 'evoLevel', 'requiredItem', 'battleOnly', 'changesFrom']),
 		game: s.game, tier: s.tier, gen: 9,
 	};
 	if (s.evos.length) species[id].evos = s.evos;
-	if (s.battleOnly) continue;
+	if (!s.battleOnly && s.changesFrom === s.baseSpecies) delete species[id].changesFrom;
+	const own = !s.battleOnly && dex.species.getLearnsetData(id).learnset;
+	if (!own) continue; // it learns what the official Pokemon does
 	// The builder's letters: '9' is what National Dex asks for, 'a' the region-born mark, 'e' an egg move.
-	const learnset = dex.species.getLearnsetData(id).learnset;
+	const learnset = own;
 	const order = Object.keys(learnset).sort((a, b) => ownMoves.has(b) - ownMoves.has(a) || (a < b ? -1 : 1));
 	learnsets[id] = Object.fromEntries(order.map(m => [m, learnset[m].some(from => from.startsWith('9E')) ? '9ae' : '9a']));
 }
@@ -70,7 +72,7 @@ for (const game of Object.keys(partner.GAMES)) {
 // Typing finds them: a row for every name, and one for every later word of it ("aevian", "veil").
 const search = [];
 const aliases = [];
-const shown = new Set(partner.SPECIES);
+const shown = new Set([...partner.SPECIES, ...partner.MEGAS]);
 for (const [type, table] of [['pokemon', species], ['move', moves], ['ability', abilities], ['item', items]]) {
 	for (const [id, row] of Object.entries(table)) {
 		if (type === 'pokemon' && !shown.has(id)) continue;

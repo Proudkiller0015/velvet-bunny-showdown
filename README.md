@@ -330,6 +330,6 @@ config/              Showdown config, copied into the package before boot
 
 ## Credits
 
-- Partner formats: Aevian forms and the Crests from Pokémon Rejuvenation (Jan and the
+- Partner formats: Aevian forms, Giga formes and the Crests from Pokémon Rejuvenation (Jan and the
   Rejuvenation team); data and sprites from the Dawn / Chromatic server, used
   with that team's permission. Florges-Reborn is from Pokémon Reborn.

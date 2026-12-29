@@ -5,59 +5,12 @@
  *   node test/partner-crests.test.js
  */
 
-const assert = require('assert');
-const { Dex, Battle, TeamValidator } = require('pokemon-showdown');
+const kit = require('./partner-kit');
+const { Dex, Battle, TeamValidator, FORMAT, dex, ok, is, near, mon, PLAIN, wall, battle, turn, total } = kit;
 
-const FORMAT = 'gen9partnereverything';
 const GAME = 'gen9partnerrejuvenationreborn';
-const dex = Dex.forFormat(FORMAT);
 const { CRESTS } = require('pokemon-showdown/dist/data/velvet/partner-crests.js');
 
-let n = 0;
-let now = '';
-const ok = (cond, what) => { assert.ok(cond, `${now}: ${what}`); n++; };
-const is = (a, b, what) => { assert.deepStrictEqual(a, b, `${now}: ${what}`); n++; };
-const near = (a, b, what, off = 0.03) => ok(Math.abs(a / b - 1) <= off, `${what} (${a}, expected about ${b})`);
-
-const mon = (species, item = '', moves = ['splash'], extra = {}) => ({
-	name: '', species, item, ability: dex.species.get(species).abilities[0], moves, nature: 'Serious', level: 100,
-	evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 }, ...extra,
-});
-const PLAIN = { ability: 'No Ability' };
-const wall = (moves = ['splash'], extra = {}) => mon('Blissey', '', moves, { ability: 'No Ability', evs: { hp: 252, atk: 0, def: 252, spa: 0, spd: 0, spe: 0 }, ...extra });
-
-/** Every hit lands and rolls the highest damage; nothing is a matter of luck, unless `lucky` makes it happen. */
-const battle = (mine, theirs, { doubles = false, lucky = false, seed = [1, 2, 3, 4], weather } = {}) => {
-	const list = team => [team].flat();
-	const format = doubles ? Object.assign(Object.create(Dex.formats.get(FORMAT)), { gameType: 'doubles' }) : Dex.formats.get(FORMAT);
-	const b = new Battle({ format, formatid: format.id, seed });
-	b.randomizer = damage => damage;
-	b.randomChance = (a, of) => of === 100 || lucky || a >= of;
-	const random = b.random.bind(b);
-	b.random = (from, to) => (from === 100 && !to ? (lucky ? 0 : 99) : random(from, to));
-	b.dealt = [];
-	const getDamage = b.actions.getDamage;
-	b.actions.getDamage = function (source, target, move, ...rest) {
-		const damage = getDamage.call(this, source, target, move, ...rest);
-		if (typeof damage === 'number') b.dealt.push({ by: source.side.id, to: target, id: move.id, type: move.type, damage, crit: target.getMoveHitData(move).crit, mod: target.getMoveHitData(move).typeMod });
-		return damage;
-	};
-	b.setPlayer('p1', { team: list(mine) });
-	b.setPlayer('p2', { team: list(theirs) });
-	b.choose('p1', 'default');
-	b.choose('p2', 'default');
-	if (weather) b.field.setWeather(weather, b.p2.active[0]);
-	b.me = b.p1.active[0];
-	b.foe = b.p2.active[0];
-	return b;
-};
-const turn = (b, p1 = 'move 1', p2 = 'move 1') => {
-	const from = b.log.length;
-	b.dealt.length = 0;
-	assert.ok(b.choose('p1', p1), `${now}: p1 ${p1}: ${b.p1.choice.error}`);
-	assert.ok(b.choose('p2', p2), `${now}: p2 ${p2}: ${b.p2.choice.error}`);
-	return b.log.slice(from).join('\n');
-};
 const crest = species => `${dex.species.get(species).name} Crest`;
 /** The hits of `move`, used by the Pokemon with and without its Crest. */
 const hits = (species, move, { mine = PLAIN, foe = wall(), before, ...options } = {}) => [crest(species), ''].map(item => {
@@ -66,7 +19,6 @@ const hits = (species, move, { mine = PLAIN, foe = wall(), before, ...options } 
 	turn(b);
 	return b.dealt.filter(hit => hit.by === 'p1');
 });
-const total = list => list.reduce((sum, hit) => sum + hit.damage, 0);
 /** How much harder it hits with its Crest. */
 const stronger = (species, move, factor, options) => {
 	const [with_, without] = hits(species, move, options);
@@ -349,7 +301,7 @@ const TESTS = {
 		ok(b.me.volatiles['substitute'], 'a Substitute');
 		is(b.me.hp, b.me.maxhp - Math.floor(b.me.maxhp / 4), 'for a quarter');
 		b.me.removeVolatile('substitute');
-		assert.ok(b.choose('p1', 'move 1') && b.choose('p2', 'move 1'));
+		ok(b.choose('p1', 'move 1') && b.choose('p2', 'move 1'), 'chosen');
 		is(b.requestState, 'switch', 'Mimic is Shed Tail');
 		b.choose('p1', 'switch 2');
 		ok(b.p1.active[0].species.name === 'Pikachu' && b.p1.active[0].volatiles['substitute'], 'and hands on a Substitute');
@@ -742,22 +694,11 @@ const disguise = (species, item = crest(species)) => {
 	near(b.dealt.find(hit => hit.by === 'p1').damage / c.dealt[0].damage, 1.5 * spa(b) / spa(c), 'with STAB on Water', 0.05);
 };
 
-is(Object.keys(TESTS).sort(), Object.keys(CRESTS).sort(), 'every Crest has a test');
-const failed = [];
-for (const key of Object.keys(CRESTS)) {
-	now = key;
-	try {
-		TESTS[key]();
-	} catch (e) {
-		failed.push(`${key}: ${e.message.split('\n').slice(0, 12).join(' ')}${e.name === 'AssertionError' ? '' : ` ${e.stack.split('\n')[1]}`}`);
-	}
-}
-for (const line of failed) console.log(`  FAILED ${line}`);
-console.log(`  ${Object.keys(CRESTS).length - failed.length} of ${Object.keys(CRESTS).length} Crests do what they say`);
+kit.run(TESTS, Object.keys(CRESTS), 'the Crests');
 
 // ---- What they all have in common.
 {
-	now = 'all';
+	kit.now = 'all';
 	for (const key of Object.keys(CRESTS)) {
 		const item = dex.items.get(`${key}crest`);
 		for (const name of item.itemUser) {
@@ -790,7 +731,7 @@ console.log(`  ${Object.keys(CRESTS).length - failed.length} of ${Object.keys(CR
 
 // ---- Whole battles, every holder in some, with random moves of its own.
 {
-	now = 'random battles';
+	kit.now = 'random battles';
 	const { PRNG } = require('pokemon-showdown');
 	const prng = new PRNG([5, 6, 7, 8]);
 	const holders = Object.keys(CRESTS).flatMap(key => dex.items.get(`${key}crest`).itemUser.map(name => [name, dex.items.get(`${key}crest`).name]));
@@ -836,5 +777,4 @@ console.log(`  ${Object.keys(CRESTS).length - failed.length} of ${Object.keys(CR
 	console.log(`  ${count} random battles with nothing but Crests, ${turns} turns`);
 }
 
-console.log(`${failed.length ? 'FAIL' : 'ok'}: ${n} passed`);
-if (failed.length) process.exitCode = 1;
+kit.done('partner-crests');
