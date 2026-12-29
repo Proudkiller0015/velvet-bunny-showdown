@@ -35,6 +35,7 @@ const GAMES = {
 	infinity: { name: 'Infinity', gen: 6, from: ['infinity', 'digimon'], types: ['Cosmic', 'Neutral'] },
 	// Its trainers go up to level 120, and so do its battles between players.
 	insurgence: { name: 'Insurgence', gen: 6, from: ['insurgence'], types: ['Crystal'], level: 120, rules: ['Standard', 'Max Level = 120', 'Default Level = 120', 'Overflow Stat Mod'] },
+	uranium: { name: 'Uranium', gen: 6, from: ['uranium'], types: ['Nuclear'] },
 };
 const BANS = ['Uber', 'AG'];
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
