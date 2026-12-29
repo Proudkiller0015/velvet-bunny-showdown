@@ -121,7 +121,10 @@
 		there.velvet = { place: place };
 		// Showdex has whoever is out on the way out, which only Pursuit would notice.
 		there.attackerSide.isSwitching = there.defenderSide.isSwitching = undefined;
-		[['attackerSide', about.player, about.pokemon], ['defenderSide', about.opponent, about.foe]].forEach(function (one) {
+		[['attackerSide', about.player, about.pokemon, from], ['defenderSide', about.opponent, about.foe, to]].forEach(function (one) {
+			// Its ability is off (Gastro Acid, Abyssal Maw): the panel goes on showing it.
+			var out = (battle && one[1] && battle[one[1].sideid] || {}).active || [];
+			if (out.some(function (mon) { return mon && mon.ident === one[2].ident && mon.ability === '(suppressed)'; })) one[3].ability = '';
 			var conditions = (battle && one[1] && battle[one[1].sideid] || {}).sideConditions || {};
 			var volatiles = one[2].volatiles || {};
 			there[one[0]].velvet = ruleset.sides.map(function (thing) { return thing[0]; }).filter(function (id) {
