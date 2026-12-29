@@ -108,7 +108,7 @@ function seeingPastImmunity(gen, move, defender) {
 
 const HAZARDS = ['Stealth Rock', 'Spikes', 'Toxic Spikes', 'Sticky Web'];
 const RECOVERY = ['Recover', 'Roost', 'Soft-Boiled', 'Slack Off', 'Synthesis', 'Moonlight',
-	'Morning Sun', 'Rest', 'Shore Up', 'Milk Drink', 'Heal Order', 'Strength Sap'];
+	'Morning Sun', 'Rest', 'Shore Up', 'Milk Drink', 'Heal Order', 'Strength Sap', 'Oscillate'];
 const PIVOT = ['U-turn', 'Volt Switch', 'Flip Turn', 'Parting Shot', 'Teleport', 'Baton Pass'];
 // How many times each hazard stacks.
 const HAZARD_LAYERS = { 'Spikes': 3, 'Toxic Spikes': 2 };
@@ -130,7 +130,7 @@ const PHYSICAL_PROBES = {
 	Rock: 'Stone Edge', Ghost: 'Poltergeist', Dragon: 'Outrage', Dark: 'Knock Off',
 	Steel: 'Iron Head', Fairy: 'Play Rough',
 	Nuclear: 'Atomic Punch', // the Partner section's (data/velvet/partner-types.js)
-	Sound: 'Subwoofer',
+	Sound: 'Subwoofer', Clean: 'Fatal Syringe', Elastic: 'Elastic Whip',
 };
 const SPECIAL_PROBES = {
 	Normal: 'Hyper Voice', Fire: 'Flamethrower', Water: 'Surf', Electric: 'Thunderbolt',
@@ -139,7 +139,7 @@ const SPECIAL_PROBES = {
 	Rock: 'Power Gem', Ghost: 'Shadow Ball', Dragon: 'Draco Meteor', Dark: 'Dark Pulse',
 	Steel: 'Flash Cannon', Fairy: 'Moonblast',
 	Nuclear: 'Radioacid',
-	Sound: 'Hyper Voice-X',
+	Sound: 'Hyper Voice-X', Clean: 'Purity Pulse', Elastic: 'Adhesive Wave',
 };
 
 /**
@@ -155,6 +155,7 @@ const ABILITY_IMMUNITY = {
 	// This server's own absorbers (data/velvet/balance-patch-1.js): Vaporeon, Jolteon, Stunfisk.
 	'Liquid Body': 'Water', 'Static Needles': 'Electric', 'Mudflat Ambush': 'Electric',
 	'Synthesizer': 'Sound', // Partner: Xenoverse
+	'Ignition': 'Fire', 'Toxin Absorb': 'Poison', 'Beef Guard': 'Fighting', 'Devouring Luster': 'Bug', // Partner: Sanctified
 };
 
 /** Move targets that must be given an explicit slot number in doubles. */
@@ -171,12 +172,12 @@ const FIXED_DAMAGE = {
 	'Sonic Boom': () => 20,
 	'Endeavor': (a, d, hp) => Math.max(0, hp - (a.originalCurHP || a.maxHP())),
 };
-// The Partner section's moves without a power of their own (partner-vega.js, partner-daybreak.js), and the one the calculator knows that works it out the same way.
-const POWER_LIKE = { 'Gravity Wave': 'Grass Knot', 'Cursed Wrath': 'Flail', 'Bullet Swing': 'Electro Ball' };
+// The Partner section's moves without a power of their own (partner-vega.js, partner-daybreak.js, partner-sanctified.js), and the one the calculator knows that works it out the same way.
+const POWER_LIKE = { 'Gravity Wave': 'Grass Knot', 'Cursed Wrath': 'Flail', 'Bullet Swing': 'Electro Ball', 'Belly Flop': 'Heavy Slam', 'Double Dribble': 'Electro Ball', 'Soba Shot': 'Grass Knot' };
 // Stat drops the move data does not list, because the move does them in its own code.
 const UNLISTED_DROPS = { partingshot: { atk: -1, spa: -1 }, strengthsap: { atk: -1 }, spicyextract: { def: -2 } };
 const PHAZES = new Set(['roar', 'whirlwind', 'dragontail', 'circlethrow', 'royaldecree', 'yawn', 'encore']);
-const PROTECTS = new Set(['protect', 'detect', 'kingsshield', 'spikyshield', 'banefulbunker', 'silktrap', 'burningbulwark', 'obstruct', 'maxguard', 'endure']);
+const PROTECTS = new Set(['protect', 'detect', 'kingsshield', 'spikyshield', 'banefulbunker', 'silktrap', 'burningbulwark', 'obstruct', 'maxguard', 'endure', 'syrupshield', 'motherswarmth']);
 const SCREENS = { reflect: 'Reflect', lightscreen: 'Light Screen', auroraveil: 'Aurora Veil' };
 const NEEDS_TARGET = new Set(['normal', 'any', 'adjacentFoe', 'adjacentAlly', 'adjacentAllyOrSelf']);
 
@@ -393,6 +394,8 @@ const CALC_ABILITY = {
 	// Partner: Xenoverse.
 	'Jungle Spirit': 'Adaptability', 'Voice Tuning': 'Adaptability', 'Dragon Armor': 'Adaptability',
 	'As One (Wo-Chien)': 'Tablets of Ruin', // Partner: Misc
+	// Partner: Sanctified.
+	'Null Space': 'Unaware',
 };
 /** What Partner: Xenoverse's moves and abilities do that the calculator cannot know (data/velvet/partner-xenoverse.js). */
 const XENOVERSE = /^(Equalize|Scalate|Synthesizer|Cream Shield|Mystic Wind|Solar Prominence|Water Stream)$/;
@@ -424,6 +427,75 @@ function xenoverse(move, attacker, defender) {
 		if (defender.ability === 'Water Stream') scale *= Math.min(1, Math.max(0.3, speed(attacker) / speed(defender)));
 	}
 	if (defender.ability === 'Mystic Wind' && defender.types.length === 1 && !defender.types.includes('Fairy')) defender = retype(defender, [...defender.types, 'Fairy']);
+	return { move, defender, scale };
+}
+/** The same for Partner: Sanctified (data/velvet/partner-sanctified.js). What a type's attacks gain from their user's Ability: */
+const SANCTIFIED_POWER = {
+	Germaphobe: ['Clean', 1.5], Phytogenetic: ['Grass', 1.5], Punchify: ['Fighting', 1.5], Electrosphere: ['Electric', 1.2], Hydrosphere: ['Water', 1.2], Pyrosphere: ['Fire', 1.2],
+};
+const SANCTIFIED_HITS = { 'Twin Trunk Wallop': 2, 'Rubber Tongue': 2, 'Fracture Blitz': 2, 'Gatling Gum': 3, 'Polymerization': 0, 'Feather Dust': 0, 'Bursting Salve': 0, 'Spiny Salvo': 0 };
+/** A second type for the effectiveness. */
+const SANCTIFIED_TYPE = { 'Blinding Shadow': 'Ghost', 'Brain Freeze': 'Psychic', 'Tectonic Shock': 'Electric' };
+function sanctified(move, attacker, defender, field) {
+	let scale = 1;
+	const change = to => {
+		move = move.clone();
+		move.overrides = { ...move.overrides, ...to };
+		Object.assign(move, to);
+	};
+	const chart = PkmnDex.forGen(9);
+	const against = (type, one) => [1, 2, 0.5, 0][(chart.types.get(one).damageTaken || {})[type] || 0];
+	const types = defender.teraType ? [defender.teraType] : defender.types;
+	const times = type => types.reduce((all, one) => all * against(type, one), 1);
+	const stat = (mon, id) => mon.rawStats[id] * (mon.boosts[id] < 0 ? 2 / (2 - mon.boosts[id]) : (2 + (mon.boosts[id] || 0)) / 2);
+	const faster = () => stat(attacker, 'spe') >= stat(defender, 'spe');
+	const ability = String(attacker.ability || '');
+	const { name } = move;
+
+	if (name in SANCTIFIED_HITS) scale *= SANCTIFIED_HITS[name] || (ability === 'Skill Link' ? 5 : 3.1);
+	if (name === 'Spiny Salvo' && stat(attacker, 'spa') > stat(attacker, 'atk')) change({ category: 'Special' });
+	if (name === 'Mana Strike' || name === 'ES-Punch') scale *= stat(defender, 'def') / stat(defender, 'spd');
+	if (name === 'Shield Beam') scale *= stat(attacker, 'spd') / stat(attacker, 'spa');
+	if (name === 'Mist Jet') scale *= stat(attacker, 'spe') / stat(attacker, 'atk');
+	if (name === 'Scare' && attacker.curHP() >= attacker.maxHP()) scale *= 2;
+	if (name === 'Toxin Withdrawal' && defender.status) scale *= 2;
+	if (name === 'Aqua Impact' && /^(psn|tox)$/.test(defender.status)) scale *= 2;
+	if (name === 'Rubber Bullet' && !faster()) scale *= 1.5;
+	if (name === 'Rebound Laser') scale *= 1 + Object.values(attacker.boosts).reduce((sum, by) => sum + Math.abs(by || 0), 0) * 2 / 3;
+	if (name === 'Ancient Hunt' && !/^Dracostomp/.test(attacker.name)) scale *= 0.5;
+	if (name === 'Beacon Barrage' && times(move.type) < 1) scale *= 1.33;
+	if (name === 'Lethargic Whap' && times(move.type) < 1) scale *= 2;
+	if (name === 'Volcanic Slide') for (const one of types) scale /= Math.min(1, against(move.type, one)) || 1;
+	if (name === 'Liquifying Burst') for (const one of types) if (one === 'Steel') scale *= 2 / against(move.type, one);
+	// (Ghost on a Normal type is read below as neutral, by the move's ignoreImmunity.)
+	if (SANCTIFIED_TYPE[name]) scale *= types.reduce((all, one) => all * (against(SANCTIFIED_TYPE[name], one) || 1), 1);
+	if (name === 'Anticyclone') {
+		const weather = String(field.weather || '');
+		if (!weather) return { move, defender, scale: 0 };
+		change({ type: /Sun/.test(weather) ? 'Fire' : /Rain/.test(weather) ? 'Water' : /Snow|Hail/.test(weather) ? 'Ice' : weather === 'Sand' ? 'Rock' : 'Normal' });
+	}
+
+	if (ability === 'Sterilize' && move.type === 'Normal' && !move.isZ && !NO_TYPE_CHANGE.has(name)) {
+		change({ type: 'Clean' });
+		scale *= 1.2;
+	}
+	const [type, power] = SANCTIFIED_POWER[ability] || [];
+	if (type && move.type === type) scale *= power;
+	if (ability === 'Dark Arts' && /^(Ghost|Dark)$/.test(move.type)) scale *= 1.25;
+	if (ability === 'Symphony' && move.flags.sound) scale *= 1.3;
+	if (ability === 'Tempest Winds' && move.flags.wind) scale *= 1.2;
+	if ((ability === 'Contraction' && move.category === 'Physical') && (faster() || move.priority > 0)) scale *= 1.5;
+	if (move.category === 'Physical' && ((ability === 'Adept' && move.flags.contact) || (ability === 'Mythic Archer' && !move.flags.contact))) {
+		change({ category: 'Special' });
+		scale *= ability === 'Adept' ? 1.2 : 1.3;
+	}
+
+	const guard = /^(Mold Breaker|Teravolt|Turboblaze)$/.test(ability) || move.ignoreAbility ? '' : String(defender.ability || '');
+	if (/^(Ignition|Toxin Absorb|Beef Guard|Devouring Luster)$/.test(guard) && ABILITY_IMMUNITY[guard] === move.type) scale = 0;
+	if (guard === "Forest's Protection" && times(move.type) >= 4) scale = 0;
+	if (guard === 'Insulation' && /^(Electric|Fire|Ice)$/.test(move.type)) scale *= 0.75;
+	if (guard === 'Exoskeleton') scale *= { Rock: 0.5, Fighting: 1.5 }[move.type] || 1;
+	if (guard === 'Pine Cloak' && move.type === 'Ice') scale *= Math.min(1, 0.5 / (times('Ice') || 1));
 	return { move, defender, scale };
 }
 /*
@@ -1337,6 +1409,11 @@ class BattleAI {
 			}
 			if (/^(Star Burst|Flavor Test)$/.test(move.name) || XENOVERSE.test(attacker.ability || '') || XENOVERSE.test(defender.ability || '')) {
 				const read = xenoverse(move, attacker, defender);
+				({ move, defender } = read);
+				scale *= read.scale;
+			}
+			if (aiDex.isPartner(this.format)) {
+				const read = sanctified(move, attacker, defender, field);
 				({ move, defender } = read);
 				scale *= read.scale;
 			}

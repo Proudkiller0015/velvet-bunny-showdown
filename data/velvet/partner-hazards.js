@@ -12,7 +12,11 @@ const HAZARDS = {
 	velvetscales: 'Velvet Scales', scorchedashes: 'Scorched Ashes', // Xenoverse
 };
 /** With the official ones. */
-const ALL = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'hotcoals', ...Object.keys(HAZARDS)];
+const NAMES = {
+	spikes: 'Spikes', toxicspikes: 'Toxic Spikes', stealthrock: 'Stealth Rock', stickyweb: 'Sticky Web', gmaxsteelsurge: 'G-Max Steelsurge', hotcoals: 'Hot Coals',
+	...HAZARDS,
+};
+const ALL = Object.keys(NAMES);
 /** What Court Change takes across too, as it does Tailwind. */
 const SWAPPED = [...Object.keys(HAZARDS), 'jetstream'];
 
@@ -56,4 +60,4 @@ function patch({ Moves }, change) {
 	});
 }
 
-module.exports = { HAZARDS, ALL, patch };
+module.exports = { HAZARDS, NAMES, ALL, patch };

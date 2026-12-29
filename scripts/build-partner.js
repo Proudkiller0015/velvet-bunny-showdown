@@ -63,7 +63,8 @@ for (const game of Object.keys(partner.GAMES)) {
 	formats[partner.formatId(game)] = game;
 	games[game] = {
 		...partner.GAMES[game],
-		move: partner.MOVE_IDS.filter(id => learned.has(id)),
+		// (One that only an item brings says which game's it is.)
+		move: partner.MOVE_IDS.filter(id => learned.has(id) || dex.moves.get(id).game === game),
 		ability: partner.ABILITY_IDS.filter(id => had.has(id)),
 		item: partner.ITEM_IDS.filter(id => partner.has(game, dex.items.get(id))),
 	};
@@ -175,6 +176,22 @@ const TEXT = {
 	spiritaway: { prepare: '  {POKEMON} spirited {TARGET} away!', end: '  {POKEMON} was brought back!' },
 	regurgitation: { activate: '  The Pok\u00e9mon in its mouth attacks too!' },
 	proteanmaxima: { activate: '  {POKEMON} changes form for its move!' },
+	volcanicterrain: {
+		start: '  A nearby volcano erupted!', end: '  The lava on the battlefield cooled off.', damage: '  {POKEMON} is hurt by the volcanic ground!',
+	},
+	saharashroud: { start: '  A shroud of sand rose around {TEAM}!', end: "  {TEAM}'s Sahara Shroud blew away!", activate: '  The shroud of sand protects {POKEMON}!' },
+	gumspray: { start: '  {POKEMON} is stuck in gum!' },
+	crimsonsap: { start: '  The crimson sap slows {POKEMON} down!' },
+	magnetpulse: { start: "  {POKEMON} can't use Electric-type moves!", end: '  The Magnet Pulse on {POKEMON} wore off.' },
+	fortify: { start: '  {POKEMON} can no longer escape because it used Fortify!' },
+	swarmblind: { start: '  {POKEMON} draws the Bug types!' },
+	cureall: { activate: "  {POKEMON} leaves its party its healing!" },
+	elastic: { activate: "  {POKEMON} got its PP back!" },
+	relentless: { activate: "  {POKEMON} does not have to rest!" },
+	deepbreath: { activate: '  {POKEMON} takes a deep breath!' },
+	frontloadassault: { activate: '  {POKEMON} goes all in!' },
+	lightprojection: { activate: "  {POKEMON}'s projection was broken!" },
+	bagofcaltrops: { activate: '  Caltrops fell out of its bag!' },
 	...Object.fromEntries(partner.ITEM_IDS.filter(id => id.endsWith('crest')).map(id => [id, { activate: "  {POKEMON}'s Crest lit up!" }])),
 };
 // The official move each of theirs is animated as.
@@ -259,6 +276,34 @@ const LIKE = {
 	// Daybreak.
 	taserstrike: 'wildcharge', fairyrush: 'playrough', frostrush: 'iciclecrash', blazingshuriken: 'watershuriken', bulletswing: 'gyroball',
 	freezingwater: 'chillingwater', turbodrive: 'spark',
+	// Sanctified.
+	cauterizesanctified: 'firepunch', cleansingblast: 'waterpulse', manastrike: 'playrough', volcanicterrain: 'sunnyday', contract: 'agility',
+	frictionbomb: 'electroball', igneousburst: 'lavaplume', oscillate: 'recover', stretchout: 'calmmind', twisttakedown: 'takedown',
+	electrotail: 'irontail', glacier: 'iciclecrash', horncharge: 'wildcharge', clearlight: 'flash', elasticwhip: 'powerwhip',
+	mysticforce: 'dragonpulse', psychocrash: 'zenheadbutt', flashfreeze: 'freezedry', snowslide: 'iceshard', adhesivewave: 'sludgewave',
+	anticyclone: 'hurricane', darkmelody: 'snarl', elasticburst: 'bodyslam', kistorm: 'focusblast', purge: 'aurasphere', reboundlaser: 'signalbeam',
+	retinabeam: 'hyperbeam', spincycle: 'aquatail', thinkfast: 'vacuumwave', tsunami: 'muddywater', ultrapurge: 'steameruption', windblast: 'airslash',
+	bristleblast: 'bugbuzz', fierycrash: 'flamecharge', precisionwhap: 'vinewhip', espunch: 'psychocut', landslide: 'circlethrow', mysticfang: 'psychicfangs',
+	plasticfang: 'crunch', twintrunkwallop: 'woodhammer', bellyflop: 'heavyslam', boltbreaker: 'volttackle', jab: 'machpunch', astralfist: 'dragonclaw',
+	blindingshadow: 'moonblast', brightstrike: 'dazzlinggleam', mischiefmagic: 'nastyplot', countershock: 'spark', diffractingbeam: 'chargebeam',
+	sandyclaw: 'crushclaw', diamonddust: 'powergem', jadeblade: 'stoneedge', scare: 'astonish', windscythe: 'aerialace', bonesplinter: 'bonerush',
+	bleachshower: 'hydropump', chemicalsplash: 'acid', fatalsyringe: 'poisonjab', puritypulse: 'waterpulse', quarantine: 'whirlwind',
+	rubberknuckle: 'forcepalm', burningrubber: 'flamewheel', doubledribble: 'electroball', elastackle: 'uturn', plasticpoke: 'pound',
+	rubberbullet: 'sludgebomb', piercingeyes: 'ancientpower', peelout: 'quickattack', polymerization: 'armthrust', ricochetshot: 'triattack',
+	ashestoashes: 'eruption', exfoliate: 'aromatherapy', wipe: 'defog', flamingdesire: 'mysticalfire', blotout: 'liquidation', toxinwithdrawal: 'poisonfang',
+	soapyslide: 'aquajet', featherdust: 'wingattack', holytear: 'sparklingaria', gatlinggum: 'bulletseed', gumspray: 'stringshot', ignitionsand: 'mudshot',
+	rubbertongue: 'lick', saharashroud: 'sandstorm', lancesessence: 'darkpulse', searingslash: 'bitterblade', aquaimpact: 'aquajet', kunaibarrage: 'poisonjab',
+	fractureblitz: 'headsmash', tailsweep: 'tailslap', bathbomb: 'octazooka', firejet: 'flamecharge', eraserswipe: 'forcepalm', shieldbeam: 'flashcannon',
+	suddenshock: 'nuzzle', blossomingblast: 'petaldance', sanctifyingblade: 'sacredsword', collisionburst: 'flareblitz', confettirain: 'swift',
+	liquifyingburst: 'flashcannon', brainfreeze: 'icepunch', dryingcurse: 'shadowball', syrupshield: 'protect', syrupslash: 'bitterblade', mercurybullet: 'gyroball',
+	blastfield: 'thunder', magnetpulse: 'discharge', motherswarmth: 'protect', mythicarrows: 'spiritshackle', interstellarrays: 'photongeyser',
+	regrowth: 'synthesis', tribaltoxins: 'poisonpowder', danceoff: 'playrough', beaconbarrage: 'psybeam', chemicalfreeze: 'sludgewave', lethargicwhap: 'slam',
+	volcanicslide: 'rockslide', stormcloudsmash: 'thunderpunch', debrisburst: 'gunkshot', jetstreamblast: 'aeroblast', tectonicshock: 'earthquake',
+	burstingsalve: 'pinmissile', automatonmight: 'hammerarm', sobashot: 'mudshot', airpurify: 'tailwind', heartbreak: 'drainingkiss',
+	blimpinggumption: 'bodyslam', crimsonsap: 'gigadrain', spinysalvo: 'pinmissile', ancienthunt: 'crunch', crystalclaws: 'crushclaw', fortify: 'irondefense',
+	dirtdrift: 'mudbomb', lusterbreak: 'nightslash', mistjet: 'darkestlariat', burningweb: 'firespin', voltstinger: 'thunderfang', swarmblind: 'bugbuzz',
+	ultraviolet: 'signalbeam', riftbreaker: 'hyperspacehole', cleansingtorque: 'aquastep', rapturenova: 'fleurcannon',
+	luminarflare: 'photongeyser', alltostone: 'stoneedge', churningchainsaw: 'smartstrike', silverbullet: 'flashcannon',
 };
 // How a weather or terrain of theirs looks: an official one's picture (or none) in another colour, and the colour of its name.
 const FIELDS = {
@@ -268,6 +313,7 @@ const FIELDS = {
 	newmoon: ['', '#1b1830', '#b9aee0'],
 	acidrain: ['weather-raindance.jpg', '#A6CF5A', '#33470F'],
 	eclipse: ['weather-sandstorm.png', '#5A4A78', '#E6DCFF'],
+	volcanicterrain: ['weather-mistyterrain.png', '#E2683C', '#5A1A08'],
 };
 // The weathers that no move of theirs has the name of.
 const WEATHERS = { blazingemerald: ['eclipse'] };

@@ -445,7 +445,7 @@ kit.run(Object.fromEntries(Object.keys(STONES).map(id => [id, () => {
 
 kit.now = 'Bidoof-Xenoversal';
 {
-	const plates = Object.values(dex.data.Items).filter(i => i.onPlate && !i.zMoveType);
+	const plates = Object.values(dex.data.Items).filter(i => i.onPlate && !i.zMoveType && !i.game);
 	is(plates.length, 17, 'the plates');
 	for (const { name, onPlate } of plates) {
 		const [set, problems] = validateSet(mon('Bidoof-Xenoversal', name, ['return']));

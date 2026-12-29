@@ -36,6 +36,9 @@ exports.TYPES = {
 		takes: { Dragon: 1, Electric: 1, Fairy: 2, Flying: 2, Water: 2 },
 		given: { Dragon: 2, Electric: 2, Fairy: 1, Flying: 1, Psychic: 2, Water: 1 },
 	},
+	// Sanctified's two. What they do to the official types is said nowhere: neutral, until somebody knows better.
+	Clean: { takes: { Clean: 2, Ground: 2, Poison: 1, Water: 1 }, given: {} },
+	Elastic: { takes: { Elastic: 2, Electric: 2, Fairy: 2, Fighting: 2, Ice: 1, Poison: 2, Psychic: 1 }, given: {} },
 };
 
 /**

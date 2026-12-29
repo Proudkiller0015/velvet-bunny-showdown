@@ -170,6 +170,11 @@ kit.now = 'five games';
 	is([left(swap.p1), left(swap.p2)], [[], all], 'Court Change sends them all over');
 	turn(swap);
 	is([left(swap.p1), left(swap.p2)], [all, []], 'and back');
+	const eater = battle([plain('Cinderace', ['splash']), plain('Blissey', ['splash'], { ability: 'Detritivore' })], plain('Blissey', ['splash']));
+	lay(eater.p1);
+	lay(eater.p2);
+	turn(eater, 'switch 2');
+	is([left(eater.p1), left(eater.p2)], [[], []], "Sanctified's Detritivore eats them on both sides");
 }
 {
 	// Forecast, which Insurgence and Vega both add forms to.
@@ -196,6 +201,10 @@ kit.now = 'five games';
 	is([b.field.weather, inNight, inEclipse], ['eclipse', 'Dark', 'Dark'], 'New Moon, then the Eclipse in its place');
 	near(nightDamage / plainDamage, 2 * 1.35, "New Moon's 1.35x as well", 0.05);
 	near(eclipseDamage / plainDamage, 2, 'none in the Eclipse');
+	const cyclone = battle([plain('Mew', ['veiledsky', 'anticyclone'])], [wall()]);
+	turn(cyclone, 'move 1');
+	turn(cyclone, 'move 2');
+	is(cyclone.dealt[0].type, 'Dark', "Sanctified's Anticyclone in the Eclipse");
 	turn(b, 'move 4');
 	is(b.field.weather, 'acidrain', "and Xenoverse's after it");
 	const school = battle([mon('Wishiwashi', '', ['splash']), mon('Wishiwashi-Sevii', '', ['splash'])], [wall(), wall()], { doubles: true });

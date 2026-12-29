@@ -48,6 +48,7 @@ const GAMES = {
 	blazingemerald: { name: 'Blazing Emerald', short: 'Blaz' },
 	daybreak: { name: 'Daybreak', short: 'Dayb' },
 	espionage: { name: 'Espionage', short: 'Espio', megasOnly: true },
+	sanctified: { name: 'Sanctified', short: 'Sanct' },
 	misc: { name: 'Misc', short: 'Misc', size: 4 },
 };
 const EVERYTHING = 'Everything';

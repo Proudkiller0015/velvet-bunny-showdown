@@ -365,6 +365,8 @@ config/              Showdown config, copied into the package before boot
   have are from the [Pokémon Daybreak Wiki](https://pokemon-daybreak.fandom.com) (CC BY-SA), which also says
   what its moves do.
 - Partner: Espionage: data and pictures from what the Dawn / Chromatic server has public, with its owner's OK.
+- Partner: Sanctified: the Pokémon of the Spiral Sanctum, by the Spiral server's Sanctified project. Data and sprites
+  from what Dawn has public; the code is ours, written from its descriptions.
 - Partner: Misc: made by the Dawn / Chromatic server for formats of its own. Meta Knight is Nintendo's and
   HAL Laboratory's (Masahiro Sakurai). Greendon's sprite is Dawn's, Yellogre's is Pokémon Showdown's Kyogre
   in yellow, and Calyrex-Snail and Meta Knight-Brawl have none of their own.

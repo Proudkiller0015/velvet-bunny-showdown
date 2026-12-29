@@ -79,6 +79,8 @@ const FIX = {
 	bidoofxenoversal: { baseSpecies: 'Bidoof' },
 	yellogre: { color: 'Yellow' }, // "Yellogre"
 	sandridgerarmira: { baseSpecies: 'Sandridger' }, // Daybreak's, on its own there
+	// Sanctified: some lines are written at one end only.
+	squimshi: { evos: ['Gummelid', 'Gummelid-Sanctified'] }, ibroxiz: { evos: ['Wicketox'] },
 };
 // The number of a Pokemon whose own is another's.
 const NUMS = {
@@ -87,6 +89,8 @@ const NUMS = {
 	devileon: -8911, // Dynameon's
 	// Pokemon Infinity's second lot, numbered from where the first one was still going.
 	skulkraken: -7539, viledoom: -7540, mortossum: -7541, shroomage: -7542, girafaraf: -7543, giragira: -7544, orcabyss: -7545, joltalope: -7546, mewthree: -7547,
+	// Sanctified's, that had Syruplat's, Voltigant's and Clenss's.
+	platipyre: -10991, tapuiiwi: -10992, maelorka: -10993, scourchin: -10994,
 	// Project Untamed's that have another one's, there or in another game (Burbrawl, Elttar, Metunn, Bidoof-Xenoversal).
 	humbeat: -18032, vladikrab: -18033, phytide: -18034, venorayge: -18035,
 	// Vega's: Kinegasus has the same number.
