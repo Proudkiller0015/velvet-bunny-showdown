@@ -52,6 +52,19 @@ if (!source.includes('Array.isArray(i)?i.slice():i||0')) {
 	console.log('  the PP of a move: done');
 }
 
+// Digimon Showdown Singles draws its teams as a Random Battle does, and is not called one: 85 EVs and no nature are guessed.
+if (!source.includes('VelvetShowdex.drawn')) {
+	const DRAWN = 'window.VelvetShowdex&&window.VelvetShowdex.drawn(';
+	for (const [what, place, instead] of [
+		['the EVs of a drawn team', '"string"==typeof e&&e.includes("random")?"-randoms":""', `"string"==typeof e&&(e.includes("random")||${DRAWN}e))?"-randoms":""`],
+		['its nature', 'nature=e.legacy?"Hardy":"Adamant"', `nature=e.legacy||${DRAWN}e.format)?"Hardy":"Adamant"`],
+	]) {
+		if (source.split(place).length !== 2) throw new Error(`${what}: not found, or more than once`);
+		source = source.replace(place, () => instead);
+		console.log(`  ${what}: done`);
+	}
+}
+
 if (source.includes(MARK)) {
 	console.log('already patched; nothing else to do');
 } else {

@@ -1463,6 +1463,10 @@ class BattleAI {
 				defender.teraType = undefined;
 				if (!(attacker.types || []).includes('Normal') && birdUser) birdStab = 1.5;
 			}
+			// Weather Ball in sand is physical to the calculator's third generation, by its type; in Vega it stays special.
+			if (gen.num === 3 && move.name === 'Weather Ball' && field.weather === 'Sand' && aiDex.fanGame()) {
+				move = new calc.Move(gen, 'Power Gem', { isCrit: move.isCrit, overrides: { basePower: 100, type: 'Rock', category: 'Special' } });
+			}
 			const result = calc.calculate(gen, attacker, defender, move, field);
 			const dmg = result.damage;
 			const rolls = Array.isArray(dmg) ? dmg.flat().filter(n => typeof n === 'number') : [dmg];

@@ -175,6 +175,8 @@
 			var fan = window.VelvetPartner && window.VelvetPartner.fan || {}, id = toID(format);
 			return Object.prototype.hasOwnProperty.call(fan, id) ? fan[id].gen : 0;
 		},
+		/** Whether a format's teams are drawn by the server: 85 EVs each and no nature, as in a Random Battle. */
+		drawn: function (format) { return toID(format) === 'digimondigimonshowdownsingles'; },
 		/** The client's dex of a format that has its own (js/velvet-fangame.js). */
 		dexOf: function (format) {
 			rowsOf(format);
