@@ -1,0 +1,12 @@
+{
+	"id": "gen6blazingemeraldou-4-tqskm1",
+	"format": "[Gen 6] Blazing Emerald OU",
+	"players": [
+		"Ptestblazin803",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Ptestblazin803\n|j|☆Velvet Bunny\n|t:|1798522412\n|gametype|singles\n|player|p1|Ptestblazin803|1|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|6\n|tier|[Gen 6] Blazing Emerald OU\n|rule|Mega Rayquaza Clause: You cannot mega evolve Rayquaza\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|clearpoke\n|poke|p1|Spheal-Event, M|item\n|poke|p1|Crawb, F|item\n|poke|p1|Oreon, M|item\n|poke|p1|Slingray, F|item\n|poke|p1|Silviper, M|item\n|poke|p1|Zangaro, M|item\n|poke|p2|Dugtrio, F|item\n|poke|p2|Qwilfish, M|item\n|poke|p2|Mew|item\n|poke|p2|Volcarona, M|item\n|poke|p2|Swampert, M|item\n|poke|p2|Breloom, M|item\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798522416\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Spheal|Spheal-Event, M|100/100\n|switch|p2a: Swampert|Swampert, M|100/100\n|turn|1\n|\n|t:|1798522417\n|move|p1a: Spheal|Overcharge|p2a: Swampert\n|-immune|p2a: Swampert\n|move|p2a: Swampert|Earthquake|p1a: Spheal\n|-supereffective|p1a: Spheal\n|-damage|p1a: Spheal|57/100\n|\n|-heal|p1a: Spheal|63/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798522418\n|move|p1a: Spheal|Overcharge|p2a: Swampert\n|-immune|p2a: Swampert\n|move|p2a: Swampert|Earthquake|p1a: Spheal\n|-supereffective|p1a: Spheal\n|-damage|p1a: Spheal|22/100\n|\n|-heal|p1a: Spheal|28/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798522418\n|move|p1a: Spheal|Overcharge|p2a: Swampert\n|-immune|p2a: Swampert\n|move|p2a: Swampert|Earthquake|p1a: Spheal\n|-supereffective|p1a: Spheal\n|-damage|p1a: Spheal|0 fnt\n|faint|p1a: Spheal\n|\n|upkeep\n|\n|t:|1798522419\n|switch|p1a: Crawb|Crawb, F|100/100\n|turn|4\n|\n|t:|1798522420\n|move|p1a: Crawb|Overcharge|p2a: Swampert\n|-immune|p2a: Swampert\n|move|p2a: Swampert|Earthquake|p1a: Crawb\n|-supereffective|p1a: Crawb\n|-damage|p1a: Crawb|59/100\n|\n|-heal|p1a: Crawb|65/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798522421
+}
