@@ -335,3 +335,6 @@ config/              Showdown config, copied into the package before boot
   server has public, with its owner's OK. Florges-Reborn is from Pokémon Reborn.
 - Partner: Infinity: Pokémon from Pokémon Infinity (Atomic Reactor and the Pokémon Infinity team), its
   mechanics ported from Pokéathlon's Showdown (github.com/pokeathlon/pokemon-showdown, MIT).
+- Partner: Digimon: Bandai's Digimon (Akiyoshi Hongo, WiZ), as Pokemon by the Pokémon Infinity team; moving
+  sprites and cries from Dawn's public sprite repository (Let's Go Digimon: Ashley the Pikachu and
+  contributors), Flymon, Okuwamon and Wizardmon from Wikimon.

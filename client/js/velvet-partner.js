@@ -182,19 +182,25 @@
 		if (!ART) { drawn.push(data); return; }
 		var at = PICTURES || 'partner/';
 		var one = function (key, cry) {
-			var front = data.art[key][0], back = data.art[key][1];
+			var front = data.art[key][0], back = data.art[key][1], more = data.art[key][2] || {};
 			var file = function (a) { return [at + a[0], a[1], a[2]].concat(a[3] ? [true] : []); };
+			var moves = function (suffix) { return [at + key + suffix + '-ani.webp', 96, 96]; };
 			return {
 				standard: true,
 				still: { front: file(front), back: file(back) },
+				animated: more.ani ? { front: moves(''), back: moves('-back') } : undefined,
+				cry: more.cry ? 'audio/cries/partner/' + key + '.mp3' : undefined,
 				icon: at + key + '-icon.png',
 				cryurl: cry,
 				builder: 'background-image:url(' + (PICTURES ? '' : '#SPRITES#') + at + front[0] + ');background-repeat:no-repeat;' +
-					(front[3] ? 'background-size:104px auto;background-position:6px 12px;' : 'background-position:10px 5px;image-rendering:pixelated;'),
+					(front[3] ? 'background-size:104px auto;background-position:6px 12px;' :
+						// A Digimon fills its square from edge to edge: smaller, or the box cuts its feet off.
+						more.ani ? 'background-size:64px 64px;background-position:28px 17px;image-rendering:pixelated;' :
+							'background-position:10px 5px;image-rendering:pixelated;'),
 			};
 		};
 		for (var id in data.species) {
-			// A fan game's own Pokemon has no cry to play.
+			// A fan game's own Pokemon has no official cry to play (a Digimon has one of its own: `cry`).
 			var cry = data.species[id].num < 0 ? '' : 'audio/cries/' + data.species[id].baseSpecies.toLowerCase().replace(/[^a-z0-9]/g, '') + '.mp3';
 			ART[id] = one(id, cry);
 			if (data.art[id + '-f']) ART[id].female = one(id + '-f', cry);

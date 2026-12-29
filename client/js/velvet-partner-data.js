@@ -4,11 +4,12 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "0f7e262d",
+	"version": "4a3f2e67",
 	"formats": {
 		"gen9partnereverything": "",
 		"gen9partnerrejuvenationreborn": "rejuvenationreborn",
-		"gen9partnerinfinity": "infinity"
+		"gen9partnerinfinity": "infinity",
+		"gen9partnerdigimon": "digimon"
 	},
 	"games": {
 		"rejuvenationreborn": {
@@ -217,6 +218,67 @@ window.VelvetPartner = {
 				"cosmic",
 				"neutral"
 			]
+		},
+		"digimon": {
+			"name": "Digimon",
+			"short": "Digi",
+			"move": [
+				"dryneedles",
+				"cactussmash",
+				"dracoblitz",
+				"flashflood",
+				"thunderslash",
+				"searingslashinfinity",
+				"faengrush",
+				"ambush",
+				"bonesweep",
+				"pepperbreath",
+				"boombubble",
+				"airslam",
+				"heavensknuckle",
+				"poisonbubbles",
+				"fincutter",
+				"evilwing",
+				"devilsdeed",
+				"pagefault",
+				"cablecrusher",
+				"bugblaster",
+				"virusskater",
+				"webwrecker",
+				"blueblaster",
+				"concertcrush",
+				"darknetwork",
+				"novablast",
+				"iceslash",
+				"lionsword",
+				"deathnail",
+				"darkshot",
+				"mugencannon",
+				"beamshield",
+				"excalibur",
+				"hornbuster",
+				"iceblast",
+				"nuclearpunch",
+				"icewolfclaw",
+				"garurukick",
+				"gigadestroyer",
+				"hyperstinkshot",
+				"yuckytongue",
+				"doublescissorclaw",
+				"omniblast",
+				"terraforce",
+				"supremecannon",
+				"transcendentsword",
+				"infinityarrow",
+				"nailcrusher",
+				"dinokick",
+				"compostbomber",
+				"necromagic",
+				"anvilsmash",
+				"vulcanshammer"
+			],
+			"ability": [],
+			"item": []
 		}
 	}
 };

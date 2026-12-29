@@ -158,7 +158,7 @@ const power = (b, id) => {
 			same([s.name, s.types, s.baseStats, s.abilities, s.game], [mine.name, mine.types, mine.baseStats, mine.abilities, game], `the client's ${id}`);
 			if (dex.species.getLearnsetData(id).learnset) same(learnsets[id].split(/[ |]/).filter(Boolean).sort(), Object.keys(dex.species.getLearnsetData(id).learnset).sort(), `the client's learnset of ${id}`);
 			// While this server serves them itself.
-			if (!pictures) for (const [file] of data.art[id]) ok(fs.existsSync(path.join(client, 'sprites', 'partner', file)), `${file} is here`);
+			if (!pictures) for (const [file] of data.art[id].slice(0, 2)) ok(fs.existsSync(path.join(client, 'sprites', 'partner', file)), `${file} is here`);
 		}
 		for (const [id, m] of Object.entries(data.moves)) same([m.type, m.basePower, m.desc], [dex.moves.get(id).type, dex.moves.get(id).basePower, dex.moves.get(id).desc], `the client's ${id}`);
 		for (const id of games[game].move) ok(data.moves[id] && data.anims[id], `${id} is there and animated`);
@@ -173,7 +173,7 @@ for (const id of [GAME, FORMAT]) {
 	// Each game's in its own format, with the first game's; all of them in Everything.
 	for (const [mine, at] of Object.keys(partner.GAMES).flatMap(game => partner.speciesOf(game).map(mine => [mine, id === FORMAT ? FORMAT : partner.formatId(game)]))) {
 		const s = dex.species.get(mine);
-		const moves = [...dex.species.getMovePool(mine, true)].filter(m => !['doubleteam', 'minimize', 'fissure'].includes(m)).slice(0, 4);
+		const moves = [...dex.species.getMovePool(mine, true)].filter(m => !['doubleteam', 'minimize', 'fissure', 'guillotine', 'horndrill'].includes(m)).slice(0, 4);
 		const problems = TeamValidator.get(at).validateTeam([mon(s.name, moves, { item: s.requiredItem || '', evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, gender: s.gender, ability: s.id === 'budewaevian' ? 'Technician' : s.abilities[0] })]);
 		ok(!problems, `${s.name} is legal: ${problems}`);
 	}
@@ -561,7 +561,7 @@ step(`moves: all ${partner.MOVE_IDS.length}`);
 // ---- Whole battles, played at random.
 (async () => {
 	const prng = new PRNG([9, 28, 12, 26]);
-	const barred = ['doubleteam', 'minimize', 'fissure'];
+	const barred = ['doubleteam', 'minimize', 'fissure', 'guillotine', 'horndrill'];
 	const team = () => {
 		const left = [...partner.SPECIES, ...partner.MEGAS];
 		const out = [];
@@ -572,7 +572,9 @@ step(`moves: all ${partner.MOVE_IDS.length}`);
 			const s = dex.species.get(drawn.battleOnly || drawn.name);
 			if (seen.has(s.num)) continue;
 			seen.add(s.num);
-			const pool = [...dex.species.getMovePool(s.id, true)].filter(m => !barred.includes(m));
+			// What it learns itself: Gorochu's Pokemon before it is Pikachu, whose event moves do not go with others.
+			const learnset = s.game && dex.species.getLearnsetData(s.id).learnset;
+			const pool = (learnset ? Object.keys(learnset) : [...dex.species.getMovePool(s.id, true)]).filter(m => !barred.includes(m));
 			// (An official Pokemon's TMs go together; its egg moves might not.)
 			if (!s.game) pool.splice(0, pool.length, ...pool.filter(m => (dex.species.getLearnsetData(dex.toID(s.baseSpecies)).learnset[m] || []).some(from => /^\dM/.test(from))));
 			// Their own moves first: they are what is on trial.

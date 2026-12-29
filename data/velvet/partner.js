@@ -35,6 +35,7 @@ const types = require('./partner-types.js');
 const GAMES = {
 	rejuvenationreborn: { name: 'Rejuvenation / Reborn', short: 'Rejuv' },
 	infinity: { name: 'Infinity', short: 'Infin' },
+	digimon: { name: 'Digimon', short: 'Digi' },
 };
 const EVERYTHING = 'Everything';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -174,7 +175,8 @@ exports.formatId = game => toID(`gen9partner${game ? GAMES[game].name : EVERYTHI
 exports.formats = () => {
 	const common = {
 		mod: exports.MOD.id,
-		ruleset: ['Standard NatDex', 'Terastal Clause'],
+		// National Dex refuses Light of Ruin by name; here Angemon and MagnaAngemon learn it.
+		ruleset: ['Standard NatDex', 'Terastal Clause', '+Light of Ruin'],
 		ladder: false,
 		searchShow: false,
 		challengeShow: true,

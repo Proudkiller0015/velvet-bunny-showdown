@@ -1,7 +1,7 @@
 """
 The partner Pokemon's pictures, from the partner server's files to partner-pictures/.
 
-    python scripts/partner-pictures.py <folder with custom/, custom-back/ and icons/>
+    python scripts/partner-pictures.py <folder with custom/, custom-back/ and icons/, ani/, ani-back/ and cries/>
 
 partner-pictures/ is a folder to publish as it is (not committed: see PICTURES in
 client/js/velvet-partner.js, the one setting that says where the client gets them), with an index.json
@@ -16,20 +16,26 @@ that is drawn differently):
     Two are bigger (Lapras-Aevian's front, Golisopod-Aevian's back) and stay as they are; the client is
     told their size (scripts/build-partner.js).
   - icons come cut to the picture: centred on the 40x30 cell every mini icon has, or fitted into it.
+  - moving ones ("ani", "ani-back": the Digimon's, 16x16 pixels blown up to 48 or 56) become <id>-ani.webp and
+    <id>-back-ani.webp, 96x96 with every pixel six wide and nothing lost. Without a back of its own it is the
+    front turned round, and without a still the first of its frames is that.
+  - cries ("cry") become client/audio/cries/partner/<id>.mp3, in mono (needs ffmpeg).
 """
 import json
 import os
 import shutil
+import subprocess
 import sys
 
-from PIL import Image
+from PIL import Image, ImageOps, ImageSequence
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]
 OUT = os.path.join(ROOT, 'partner-pictures')
 CLIENT = os.path.join(ROOT, 'client', 'sprites', 'partner')
-HERE = ['rejuvenationreborn', 'infinity']
-for folder in (OUT, CLIENT):
+HERE = ['rejuvenationreborn', 'infinity', 'digimon']
+CRIES = os.path.join(ROOT, 'client', 'audio', 'cries', 'partner')
+for folder in (OUT, CLIENT, CRIES):
     os.makedirs(folder, exist_ok=True)
 with open(os.path.join(ROOT, 'data', 'velvet', 'partner-games.json'), encoding='utf8') as f:
     games = {id: game for game, row in json.load(f).items() for id in row['species'] + row['formes']}
@@ -69,12 +75,28 @@ def icon(im):
     return out
 
 
+def moving(folder, name):
+    """[frame, milliseconds] of an animation, the ones that only repeat the last left out."""
+    out = []
+    for im in ImageSequence.Iterator(Image.open(os.path.join(SRC, folder, name))):
+        frame = im.convert('RGBA').resize((16, 16), Image.NEAREST).resize((96, 96), Image.NEAREST)
+        if out and out[-1][0].tobytes() == frame.tobytes():
+            out[-1][1] += im.info['duration']
+        else:
+            out.append([frame, im.info['duration']])
+    return out
+
+
 index = {}
 for key, files in names.items():
+    ani = {}
+    if 'ani' in files:
+        ani[''] = moving('ani', files['ani'])
+        ani['-back'] = moving('ani-back', files['ani-back']) if 'ani-back' in files else [[ImageOps.mirror(f), ms] for f, ms in ani['']]
     pics = {
-        '': sheet(load('custom', files['custom'])),
-        '-back': sheet(load('custom-back', files['custom-back'])),
-        '-icon': icon(load('icons', files['icons'])),
+        '': sheet(load('custom', files['custom'])) if 'custom' in files else ani[''][0][0],
+        '-back': sheet(load('custom-back', files['custom-back'])) if 'custom-back' in files else ani['-back'][0][0],
+        '-icon': icon(load('icons', files['icons']) if 'icons' in files else ani[''][0][0]),
     }
     if key.endswith('-f'):
         base = names[key[:-2]]
@@ -87,10 +109,19 @@ for key, files in names.items():
         im.save(os.path.join(OUT, name), optimize=True)
         if games[key[:-2] if key.endswith('-f') else key] in HERE:
             shutil.copyfile(os.path.join(OUT, name), os.path.join(CLIENT, name))
-    # What each has: the size of its front and of its back (and an icon, always 40x30).
-    index[key] = [list(pics[''].size), list(pics['-back'].size)]
+    for suffix, frames in ani.items():
+        name = key + suffix + '-ani.webp'
+        frames[0][0].save(os.path.join(OUT, name), save_all=True, append_images=[f for f, _ in frames[1:]],
+                          duration=[ms for _, ms in frames], loop=0, lossless=True, method=4)
+        if games[key] in HERE:
+            shutil.copyfile(os.path.join(OUT, name), os.path.join(CLIENT, name))
+    if 'cry' in files:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(SRC, 'cries', files['cry']), '-map_metadata', '-1',
+                        '-ac', '1', '-b:a', '64k', os.path.join(CRIES, key + '.mp3')], check=True)
+    # What each has: the size of its front and of its back (and an icon, always 40x30), and if it moves and has a cry.
+    index[key] = [list(pics[''].size), list(pics['-back'].size)] + ([{k: 1 for k in ('ani', 'cry') if k in files}] if ani else [])
 rows = ',\n'.join('\t%s: %s' % (json.dumps(key), json.dumps(sizes)) for key, sizes in index.items())
 for file in (os.path.join(OUT, 'index.json'), os.path.join(ROOT, 'art', 'partner', 'pictures.json')):
     with open(file, 'w', encoding='utf8', newline='\n') as f:
         f.write('{\n' + rows + '\n}\n')
-print(len(index), 'Pokemon,', len(os.listdir(OUT)) - 1, 'pictures; not 96x96:', {k: v for k, v in index.items() if v != [[96, 96], [96, 96]]})
+print(len(index), 'Pokemon,', len(os.listdir(OUT)) - 1, 'pictures; not 96x96:', {k: v[:2] for k, v in index.items() if v[:2] != [[96, 96], [96, 96]]})

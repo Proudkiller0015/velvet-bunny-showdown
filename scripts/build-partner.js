@@ -80,7 +80,8 @@ for (const [type, table] of [['pokemon', species], ['move', moves], ['ability', 
 	for (const [id, row] of Object.entries(table)) {
 		if (type === 'pokemon' && !shown.has(id)) continue;
 		search.push([id, type, offsetsFor(row.name)]);
-		const words = row.name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+		// "MetalGreymon" is found by "greymon" too.
+		const words = row.name.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 		let at = 0;
 		words.forEach((word, i) => {
 			if (i) aliases.push([id.slice(at), type, id, at]);
@@ -96,7 +97,7 @@ const picture = (file, [w, h]) => {
 	const scale = Math.max(96 / w, 96 / h);
 	return [file, Math.round(w * scale), Math.round(h * scale), 1];
 };
-const art = Object.fromEntries(Object.entries(pictures).map(([key, [front, back]]) => [key, [picture(`${key}.png`, front), picture(`${key}-back.png`, back)]]));
+const art = Object.fromEntries(Object.entries(pictures).map(([key, [front, back, more]]) => [key, [picture(`${key}.png`, front), picture(`${key}-back.png`, back), ...(more ? [more] : [])]]));
 for (const id of Object.keys(species)) if (!art[id]) throw new Error(`no pictures for ${id}`);
 
 // What the builder's lists hold that this format refuses.

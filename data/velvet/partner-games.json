@@ -11,5 +11,11 @@
 		"formes": [],
 		"links": {"venusaur":{"otherFormes":["Venusaur-Egho"]},"charizard":{"otherFormes":["Charizard-Egho"]},"blastoise":{"otherFormes":["Blastoise-Egho"]},"fearow":{"otherFormes":["Fearow-Egho"]},"magnemite":{"otherFormes":["Magnemite-Egho"]},"magneton":{"otherFormes":["Magneton-Egho"]},"muk":{"otherFormes":["Muk-Egho"]},"chansey":{"otherFormes":["Chansey-Egho"]},"meganium":{"otherFormes":["Meganium-Egho"]},"typhlosion":{"otherFormes":["Typhlosion-Egho"]},"feraligatr":{"otherFormes":["Feraligatr-Egho"]},"noctowl":{"otherFormes":["Noctowl-Egho"]},"azumarill":{"otherFormes":["Azumarill-Egho"]},"blissey":{"otherFormes":["Blissey-Egho"]},"ludicolo":{"otherFormes":["Ludicolo-Egho"]},"altaria":{"otherFormes":["Altaria-Egho"]},"magnezone":{"otherFormes":["Magnezone-Egho"]},"tangrowth":{"otherFormes":["Tangrowth-Egho"]},"garbodor":{"otherFormes":["Garbodor-Egho"]},"pikachu":{"evos":["Gorochu"]},"persian":{"evos":["Faeralynx"]},"marowak":{"evos":["Terathwack"]},"sunflora":{"evos":["Sunflorid"]},"jynx":{"evos":["Sorcerice"]},"kecleon":{"evos":["Kecleodon"]},"girafarig":{"evos":["Girafaraf","Giragira"]},"mightyena":{"evos":["Wereyena"]},"delibird":{"evos":["Jollibird"]},"qwilfish":{"evos":["Kablowfish"]},"porygon2":{"evos":["Porygon-X"]}},
 		"megas": []
+	},
+	"digimon": {
+		"species": ["koromon","botamon","agumon","greymon","metalgreymon","wargreymon","tyrannomon","skullgreymon","betamon","seadramon","numemon","palmon","togemon","shellmon","tsunomon","motimon","gabumon","elecmon","gomamon","monochromon","birdramon","drimogemon","garurumon","unimon","leomon","ogremon","ikkakumon","mojyamon","frigimon","kuwagamon","kabuterimon","flymon","vegiemon","redvegiemon","coelamon","airdramon","angemon","weregarurumon","garudamon","zudomon","megaseadramon","okuwamon","piximon","lillymon","whamon","monzaemon","magnaangemon","saberleomon","metalgarurumon","machinedramon","omnimon","etemon","metaletemon","devimon","bakemon","infermon","diaboromon","wizardmon","megakabuterimon"],
+		"formes": [],
+		"links": {},
+		"megas": []
 	}
 }

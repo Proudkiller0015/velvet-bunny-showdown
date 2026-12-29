@@ -47,7 +47,21 @@ const EVOS = {
 	parasaevian: ['Parasect-Aevian'], parasaevianz: [], lampentaevian: ['Chandelure-Aevian'],
 };
 // What an entry says instead, where it names a Pokemon wrongly or one that is not here ({ id: { prevo: null } }).
-const FIX = {};
+const FIX = {
+	/*
+	 * Digimon. Six evolve from either of two there (the first stands), Kunemon, Tentomon, Crabmon and
+	 * Pagumon are not there at all, and some lines are written at one end only.
+	 */
+	botamon: { evos: ['Koromon', 'Motimon', 'Tsunomon'] }, koromon: { prevo: 'Botamon' }, motimon: { evos: ['Palmon'] },
+	agumon: { evos: ['Greymon', 'Tyrannomon', 'Numemon', 'Monochromon', 'Ogremon'] },
+	palmon: { evos: ['Togemon', 'Shellmon', 'Numemon', 'Vegiemon', 'RedVegiemon'] },
+	monochromon: { prevo: 'Agumon' }, ogremon: { prevo: 'Agumon' }, frigimon: { prevo: 'Gomamon' },
+	drimogemon: { prevo: 'Elecmon' }, mojyamon: { prevo: 'Elecmon' }, unimon: { prevo: 'Elecmon' }, leomon: { prevo: 'Elecmon' },
+	piximon: { prevo: 'Unimon' }, whamon: { prevo: 'Coelamon' }, magnaangemon: { prevo: 'Angemon' }, saberleomon: { prevo: 'Leomon' },
+	togemon: { evos: ['Lillymon'] }, lillymon: { prevo: 'Togemon' }, numemon: { evos: ['Monzaemon'] }, monzaemon: { prevo: 'Numemon' },
+	seadramon: { evos: ['MegaSeadramon'] }, skullgreymon: { evos: ['Machinedramon'] },
+	megakabuterimon: { evoType: 'levelFriendship', evoLevel: undefined },
+};
 // The number of a Pokemon whose own is another's.
 const NUMS = {
 	// Pokemon Infinity's second lot, numbered from where the first one was still going.
