@@ -3,7 +3,9 @@
  * Partner: Fields. The place a battle is fought in changes what is done there.
  *
  * Credit: the Fields are those of the Chromatic League on the Dawn server, from its public Field Manual,
- * and they come from Pokemon Reborn and Pokemon Rejuvenation. The code here is our own.
+ * and they come from Pokemon Reborn and Pokemon Rejuvenation. The code here is our own. Where its sources
+ * disagree, the text a player reads there comes first, then what both of its manuals say, then the games.
+ * (Except Volcanic Top: Blaze is not always active, by their change notes.)
  *
  * Only [Gen 9] Partner: Fields uses this file, and it is read when the first such battle begins: `begin`
  * then puts the fields among that dex's conditions. No other format can start one.
@@ -254,10 +256,7 @@ const FIELDS = {
 		seed(pokemon) { pokemon.addVolatile('silktrap'); },
 		leads: false,
 		nature: 'bugbuzz',
-		secret: {
-			anim: 'Skitter Smack', does: 'trap the target as Infestation does',
-			onHit(target, source) { target.addVolatile('partiallytrapped', source, this.dex.getActiveMove('infestation')); },
-		},
+		secret: { anim: 'Skitter Smack', does: 'put the target to sleep', status: 'slp' },
 		active: { swarm: 'Bug' },
 		moves: {
 			junglehealing(move) {
@@ -382,7 +381,7 @@ const FIELDS = {
 				'Hone Claws raises Attack by 2.',
 				'Moonlight ignores the weather and cures status.',
 				'Thief is super effective on a target without an item.',
-				'Beat Up puts Embargo on the target.',
+				"Beat Up lowers the user's Defense by 1.",
 			],
 		},
 		seed(pokemon) { for (const foe of others(pokemon)) foe.addVolatile('fieldshadow', pokemon); },
@@ -395,7 +394,7 @@ const FIELDS = {
 			},
 		},
 		nature: 'darkpulse',
-		secret: { anim: 'Night Daze', does: 'taunt the target', volatileStatus: 'taunt' },
+		secret: { anim: 'Night Daze', does: 'make the target flinch', volatileStatus: 'flinch' },
 		moves: {
 			morningsun: fails, solarbeam: fails, solarblade: fails,
 			nightslash(move) { move.willCrit = true; },
@@ -409,6 +408,7 @@ const FIELDS = {
 					return this.NOT_FAIL;
 				};
 			},
+			beatup(move) { move.onAfterMoveSecondarySelf = function (source) { this.boost({ def: -1 }, source, source, move); }; },
 		},
 		on: {
 			onSetWeather(target, source, weather) {
@@ -431,9 +431,6 @@ const FIELDS = {
 			onEffectiveness(typeMod, target, type, move) {
 				if (move.id === 'thief' && target && !target.item) return wholly(target, type, Math.max(natural(this, target, 'Dark'), 1));
 			},
-		},
-		after: {
-			beatup(target, source, move) { target.addVolatile('embargo', source, move); },
 		},
 	},
 
@@ -460,10 +457,7 @@ const FIELDS = {
 		},
 		seed(pokemon) { this.boost({ spe: 1 }, pokemon, pokemon); },
 		nature: 'makeitrain',
-		secret: {
-			anim: 'Dragon Breath', does: "restore half of the user's HP",
-			onHit(target, source) { this.heal(source.maxhp / 2, source, source); },
-		},
+		secret: { anim: 'Dragon Breath', does: "lower the target's Sp. Def", boosts: { spd: -1 } },
 		accuracy: { dragonrush: 85 },
 		moves: {
 			coil(move) { move.boosts = { atk: 1, def: 2, accuracy: 1 }; },
@@ -538,7 +532,7 @@ const FIELDS = {
 			],
 		},
 		seed(pokemon) { pokemon.addVolatile('charge'); },
-		nature: 'shockwave',
+		nature: 'thunderbolt',
 		secret: { anim: 'Zap Cannon', does: 'paralyze the target', status: 'par' },
 		entry: { motordrive: { spe: 1 }, lightningrod: { spa: 1 } },
 		power: { supercellslam: 1.3, shockwave: 1.3 },
@@ -791,7 +785,7 @@ const FIELDS = {
 		},
 		seed(pokemon) { this.boost({ spa: 1 }, pokemon, pokemon); },
 		nature: 'eruption',
-		secret: { anim: 'Magma Storm', does: 'trap the target as Magma Storm does', onHit(target, source) { trap(this, target, source, 'magmastorm'); } },
+		secret: { anim: 'Magma Storm', does: 'burn the target', status: 'brn' },
 		entry: { magmaarmor: { def: 1, spd: 1 } },
 		lasts: { sunnyday: [7, 8] },
 		moves: { firespin: also({ chance: 100, status: 'brn' }) },
@@ -842,7 +836,7 @@ const FIELDS = {
 			pokemon.side.addSideCondition('tailwind', pokemon);
 			this.boost({ def: -1, spd: -1 }, pokemon, pokemon);
 		},
-		nature: 'bleakwindstorm',
+		nature: 'skyattack',
 		secret: { anim: 'Feather Dance', does: 'use Defog', uses: 'defog' },
 		entry: {
 			earlybird: { spe: 1 },
@@ -992,7 +986,7 @@ const FIELDS = {
 			move: [
 				'Grassy Glide always has +1 priority.',
 				'Growth raises Attack and Sp. Atk by 2, in any weather. Rototiller raises them by 2.',
-				'Leafage, Leaf Blade, Magical Leaf, Razor Leaf, Horn Leech and Seed Bomb: 1.2x power.',
+				'Leafage, Leaf Blade, Leaf Tornado, Magical Leaf, Razor Leaf, Horn Leech and Seed Bomb: 1.2x power.',
 				'Leaf Tornado traps the target, which loses 1/8 of its max HP a turn for 2 to 5 turns.',
 				'Sweet Scent also removes hazards, screens and terrain, as Defog does.',
 				'Poison Powder, Sleep Powder and Stun Spore: 90% accurate.',
@@ -1000,11 +994,11 @@ const FIELDS = {
 			],
 		},
 		seed(pokemon) { pokemon.addVolatile('ingrain'); },
-		nature: 'petalblizzard',
+		nature: 'energyball',
 		secret: { anim: 'Power Whip', does: 'put the target to sleep', status: 'slp' },
 		active: { overgrow: 'Grass' },
 		entry: { flowergift: bloom },
-		power: Object.fromEntries(['leafage', 'leafblade', 'magicalleaf', 'razorleaf', 'hornleech', 'seedbomb'].map(id => [id, 1.2])),
+		power: Object.fromEntries(['leafage', 'leafblade', 'leaftornado', 'magicalleaf', 'razorleaf', 'hornleech', 'seedbomb'].map(id => [id, 1.2])),
 		accuracy: { poisonpowder: 90, sleeppowder: 90, stunspore: 90 },
 		moves: {
 			growth(move) { move.boosts = { atk: 2, spa: 2 }; },
@@ -1073,7 +1067,7 @@ const FIELDS = {
 		},
 		seed(pokemon) { this.boost({ atk: 1 }, pokemon, pokemon); },
 		nature: 'thousandwaves',
-		secret: { anim: 'Sand Tomb', does: 'trap the target as Sand Tomb does', onHit(target, source) { trap(this, target, source, 'sandtomb'); } },
+		secret: { anim: 'Sand Tomb', does: "lower the target's accuracy", boosts: { accuracy: -1 } },
 		lasts: { sandstorm: [7, 8], sunnyday: [7, 8] },
 		moves: {
 			aquaring: fails, soak: fails, raindance: fails,
@@ -1200,7 +1194,7 @@ const FIELDS = {
 		},
 		seed(pokemon) { pokemon.side.addSideCondition('safeguard', pokemon); },
 		nature: 'judgment',
-		secret: { anim: 'Swift', does: 'use Heal Bell', uses: 'healbell' },
+		secret: { anim: 'Swift', does: "lower the target's Sp. Atk", boosts: { spa: -1 } },
 		entry: {
 			fluffy: { def: 1 }, furcoat: { def: 1 }, runaway: { spe: 1 },
 			slowstart(pokemon) {
@@ -1403,7 +1397,7 @@ const FIELDS = {
 				'Calm Mind raises Sp. Def by 2.',
 				"Miracle Eye and Mind Reader raise the user's higher attacking stat by 2.",
 				'After Psych Up, stat changes of the user are doubled until it leaves.',
-				'Telekinesis also paralyzes the target.',
+				"Telekinesis also lowers the target's Defense and Sp. Def by 1.",
 				"Psycho Cut also suppresses the target's ability.",
 				'Synchronoise works on every type.',
 			],
@@ -1431,7 +1425,7 @@ const FIELDS = {
 					source.addVolatile('ruinsimple');
 				};
 			},
-			telekinesis: move => { move.onHit = (target, source) => { target.trySetStatus('par', source); }; },
+			telekinesis: move => { move.boosts = { def: -1, spd: -1 }; },
 			healblock(move) {
 				move.onHit = (target, source) => { if (seer(source) && target.volatiles['healblock']) target.volatiles['healblock'].duration += 2; };
 			},
@@ -1566,7 +1560,7 @@ const FIELDS = {
 			move: [
 				'Magnet Bomb is special, and sets the steel spikes of G-Max Steelsurge.',
 				"After Lock-On, the user's attack in the next turn has 1.5x power and +1 priority.",
-				'Discharge, Gear Grind, Gyro Ball and Flash Cannon: 1.2x power.',
+				'Discharge, Gear Grind, Gyro Ball and Flash Cannon: 1.1x power.',
 				"Magnet Rise lifts the user's side for 4 turns, whoever is out.",
 				'Gear Up raises Attack and Sp. Atk by 2, of the user too, whatever its ability.',
 				'Metal Sound lowers Sp. Def by 3. Autotomize raises Speed by 3, Shift Gear Speed by 3 and Attack by 2, Charge Beam Sp. Atk by 2.',
@@ -1579,7 +1573,7 @@ const FIELDS = {
 		nature: 'geargrind',
 		secret: { anim: 'Steel Beam', does: "lower the target's Attack", boosts: { atk: -1 } },
 		entry: { heavymetal: { def: 1, spe: -1 }, lightmetal: { spe: 1, def: -1 } },
-		power: { discharge: 1.2, geargrind: 1.2, gyroball: 1.2, flashcannon: 1.2 },
+		power: { discharge: 1.1, geargrind: 1.1, gyroball: 1.1, flashcannon: 1.1 },
 		moves: {
 			magnetbomb(move) { move.category = 'Special'; },
 			lockon(move) {
@@ -1686,7 +1680,7 @@ const FIELDS = {
 		},
 		seed(pokemon) { pokemon.addVolatile('aquaring'); },
 		nature: 'surf',
-		secret: { anim: 'Water Spout', does: 'trap the target as Whirlpool does', onHit(target, source) { trap(this, target, source, 'whirlpool'); } },
+		secret: { anim: 'Water Spout', does: "lower the target's Attack", boosts: { atk: -1 } },
 		entry: { schooling: school, watercompaction: { def: 2 } },
 		lasts: { raindance: [7, 8] },
 		power: { discharge: 1.3, paraboliccharge: 1.3, shockwave: 1.3 },
@@ -1816,7 +1810,7 @@ const FIELDS = {
 		},
 		seed(pokemon) { if (!pokemon.terastallized) this.actions.terastallize(pokemon); },
 		nature: 'judgment',
-		secret: { anim: 'Hidden Power', does: 'deal double damage' },
+		secret: { anim: 'Hidden Power', does: "lower the target's Speed", boosts: { spe: -1 } },
 		power: {
 			aurorabeam: 1.3, firepledge: 1.3, grasspledge: 1.3, hiddenpower: 1.3, judgment: 1.3, mistball: 1.3, mysticalfire: 1.3, prismaticlaser: 1.3,
 			relicsong: 1.3, sacredfire: 1.3, secretpower: 1.3, sparklingaria: 1.3, triattack: 1.3, waterpledge: 1.3,
@@ -1837,10 +1831,6 @@ const FIELDS = {
 			onModifyType(move, source) {
 				const { baseSpecies } = source.species;
 				if (move.id === 'quickattack' && (EEVEES[baseSpecies] || baseSpecies === 'Eevee')) move.type = source.getTypes()[0];
-			},
-			onBasePower(power, source, target, move) {
-				if (move.id !== 'secretpower' || !move.secondaries?.length) return;
-				if (this.randomChance(move.secondaries[0].chance / 10, 10)) this.chainModify(2);
 			},
 		},
 	},
@@ -1980,7 +1970,7 @@ const FIELDS = {
 	undercolony: {
 		name: 'Undercolony', type: ['Bug', 'Rock'], says: 'A home sculpted from the earth',
 		text: {
-			seed: 'Salt Cure on the foes.',
+			seed: 'The Pokemon also has Pressure until it leaves, and its side Wide Guard for the turn.',
 			unique: [
 				'Broken Carapace: 1.2x Attack and Sp. Atk for Bug and Rock types below 50% HP.',
 				'A Rock type that comes in takes up Stealth Rock, unhurt.',
@@ -2000,9 +1990,12 @@ const FIELDS = {
 				'Dig takes one turn, and the user switches out.',
 			],
 		},
-		seed(pokemon) { for (const foe of others(pokemon)) foe.addVolatile('saltcure', pokemon); },
+		seed(pokemon) {
+			gains(pokemon, 'pressure');
+			pokemon.side.addSideCondition('wideguard', pokemon);
+		},
 		nature: 'leechlife',
-		secret: { anim: 'Rock Tomb', does: 'put Salt Cure on the target', volatileStatus: 'saltcure' },
+		secret: { anim: 'Rock Tomb', does: 'confuse the target', volatileStatus: 'confusion' },
 		accuracy: { megahorn: 100 },
 		moves: {
 			rockblast(move) { move.multihit = [3, 5]; }, pinmissile(move) { move.multihit = [3, 5]; },
@@ -2053,7 +2046,7 @@ const FIELDS = {
 		text: {
 			seed: '+1 Attack, Sp. Atk and accuracy, and the Pokemon is trapped as by Sand Tomb.',
 			unique: [
-				'1.5x Speed with a status condition, which is gone after three turns in a row on the field.',
+				'1.5x Speed with a status condition. A Pokemon that has been out for three turns in a row is cured at the end of each turn.',
 				'During Gravity, all but Psychic and Fighting types lose 1 Speed at the end of each turn.',
 			],
 			ability: [
@@ -2105,7 +2098,6 @@ const FIELDS = {
 			},
 		},
 		on: {
-			onSwitchIn(pokemon) { pokemon.m.ashen = 0; },
 			onModifySpe(spe, pokemon) { if (pokemon.status) this.chainModify(1.5); },
 			onModifyCritRatio(ratio, source) { if (source.volatiles['focusenergy']?.deep) return ratio + 1; },
 			onModifyAccuracy(accuracy, target, source, move) {
@@ -2138,10 +2130,8 @@ const FIELDS = {
 			onResidual(pokemon) {
 				if (pokemon.hasAbility('sandveil') && this.field.isWeather('sandstorm')) this.heal(pokemon.baseMaxhp / 8, pokemon, pokemon);
 				if (this.field.pseudoWeather['gravity'] && !pokemon.hasType(['Psychic', 'Fighting'])) this.boost({ spe: -1 }, pokemon, pokemon);
-				pokemon.m.ashen = pokemon.status ? (pokemon.m.ashen || 0) + 1 : 0;
-				if (pokemon.m.ashen < 3) return;
-				pokemon.m.ashen = 0;
-				pokemon.cureStatus();
+				// Turns out there, however long it has had the status. The one it came in on does not count.
+				if (pokemon.activeTurns >= 3) pokemon.cureStatus();
 			},
 		},
 	},
@@ -2165,7 +2155,7 @@ const FIELDS = {
 			move: [
 				'Gunk Shot, Heat Wave, Magma Storm, Sludge Bomb and Temper Flare detonate what they hit.',
 				'Corrosive Gas detonates all foes, those not on the field too.',
-				'Explosion is Poison and Fire, and hits Steel types as with Corrosion.',
+				'Explosion is Fire and Poison, and hits Steel types as with Corrosion.',
 				'Cross Poison and Flame Burst always land a critical hit.',
 				'Blast Burn sets harsh sunlight as it hits, and the user faints.',
 				"Acid Spray, Fire Spin, Incinerate, Inferno, Poison Gas, Shell Side Arm and Smog burn the target's item.",
@@ -2179,10 +2169,9 @@ const FIELDS = {
 		moves: {
 			crosspoison(move) { move.willCrit = true; }, flameburst(move) { move.willCrit = true; },
 			explosion(move, source) {
-				move.type = 'Poison';
-				move.forceSTAB = source.hasType('Fire');
-				move.ignoreImmunity = { Poison: true };
-				move.onEffectiveness = function (typeMod, target, type) { return (type === 'Steel' ? 1 : typeMod) + this.dex.getEffectiveness('Fire', type); };
+				move.type = 'Fire';
+				move.forceSTAB = source.hasType('Poison');
+				move.onEffectiveness = function (typeMod, target, type) { return typeMod + (type === 'Steel' ? 1 : this.dex.getEffectiveness('Poison', type)); };
 			},
 			blastburn(move) {
 				move.onAfterMoveSecondarySelf = function (pokemon) {
@@ -2273,7 +2262,7 @@ const FIELDS = {
 			pokemon.side.addSideCondition('wideguard', pokemon);
 		},
 		nature: 'hurricane',
-		secret: { anim: 'Whirlwind', does: "lower the target's Sp. Def", boosts: { spd: -1 } },
+		secret: { anim: 'Whirlwind', does: 'confuse the target', volatileStatus: 'confusion' },
 		entry: { bigpecks: { def: 1 }, gulpmissile: { def: 1 } },
 		power: { wildcharge: 1.3 },
 		accuracy: { bleakwindstorm: 100, blizzard: 100, hurricane: 100, sandsearstorm: 100, thunder: 100, wildboltstorm: 100 },
@@ -2349,7 +2338,7 @@ const FIELDS = {
 			pokemon.setAbility('mummy', pokemon);
 		},
 		nature: 'spite',
-		secret: { anim: 'Secret Sword', does: 'make the target faint in three turns, as Perish Song', onHit(target) { doom3(this, target); } },
+		secret: { anim: 'Secret Sword', does: 'make the target flinch', volatileStatus: 'flinch' },
 		entry: {
 			pressure(pokemon) {
 				for (const foe of others(pokemon)) foe.addVolatile('taunt', pokemon);
@@ -2437,7 +2426,7 @@ const FIELDS = {
 				'Final Boss: the last Pokemon of a team gets a Healing Wish as it comes in.',
 			],
 			ability: [
-				'Frisk torments the foes and the Pokemon itself on entry, but no Pokemon with Klutz.',
+				'Frisk puts Embargo on the foes on entry, but not on one with Klutz.',
 				'Anger Point, Berserk, Hustle, Mold Breaker and Reckless: 1.5x Attack and Sp. Atk, but the Pokemon is taunted on entry and tormented for good.',
 				'Truant: the Pokemon does not loaf around, and is tormented for good.',
 				'Queenly Majesty: 1.5x damage. Rivalry always raises the power.',
@@ -2479,7 +2468,7 @@ const FIELDS = {
 			}])),
 			truant(pokemon) { pokemon.addVolatile('torment', pokemon); },
 			frisk(pokemon) {
-				for (const each of [...pokemon.foes(), pokemon]) if (!each.hasAbility('klutz')) each.addVolatile('torment', pokemon);
+				for (const foe of pokemon.foes()) if (!foe.hasAbility('klutz')) foe.addVolatile('embargo', pokemon);
 			},
 		},
 		moves: {
@@ -2572,7 +2561,7 @@ const FIELDS = {
 		},
 		seed(pokemon) { if (pokemon.setType('???')) this.add('-start', pokemon, 'typechange', '???'); },
 		nature: 'metronome',
-		secret: { anim: 'Metronome', does: 'use Metronome too', uses: 'metronome' },
+		secret: { anim: 'Metronome', does: "lower the target's Speed", boosts: { spe: -1 } },
 		accuracy: { blizzard: 90 },
 		moves: {
 			roar: fails, whirlwind: fails,

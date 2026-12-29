@@ -231,6 +231,10 @@ const TESTS = {
 		stats('Dusknoir', { atk: 1.5 });
 		has('Dusknoir', 'technician');
 		stronger('Dusknoir', 'shadowsneak', 1.5 * 1.5, { foe: mon('Slowbro', '', ['splash'], PLAIN) });
+		const b = battle(mon('Dusknoir', 'Dusknoir Crest', ['icepunch'], PLAIN), wall());
+		b.me.sethp(100);
+		turn(b);
+		is(b.me.hp, 100 + Math.floor(b.dealt[0].damage / 8), 'heals by an eighth');
 	},
 	electrode() {
 		const plain = battle(mon('Electrode', '', ['splash'], PLAIN), wall()).me.storedStats;
@@ -626,9 +630,12 @@ const TESTS = {
 		near(with_[1].damage, with_[0].damage * 0.3, 'at 0.3x', 0.05);
 	},
 	vespiquen() {
-		stats('Vespiquen', { atk: 1.5, spa: 1.5 });
+		stats('Vespiquen', { def: 1.5, spd: 1.5 });
+		heals('Vespiquen', 16);
+		stronger('Vespiquen', 'xscissor', 1.5);
 		const b = battle(mon('Vespiquen', 'Vespiquen Crest', ['attackorder', 'defendorder', 'splash'], PLAIN), wall());
 		turn(b);
+		is([b.me.getStat('atk'), b.me.getStat('def', true)], [Math.floor(b.me.storedStats.atk * 1.5), b.me.storedStats.def], 'an attack ends the guard it comes in with');
 		ok(b.foe.volatiles['partiallytrapped'], 'Attack Order traps');
 		b.me.sethp(100);
 		turn(b, 'move 2');

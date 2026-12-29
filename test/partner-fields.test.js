@@ -44,6 +44,12 @@ function basics(id) {
 }
 const secret = (foe = wall(), options = {}) => use(holder({ evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }), 'secretpower', foe, { lucky: true, ...options }).b;
 
+/** Secret Power from the faster one: does the target miss its turn? */
+const flinches = () => {
+	const b = secret(mon('Shuckle', '', ['tackle'], { ...PLAIN, evs: { hp: 252, atk: 0, def: 252, spa: 0, spd: 0, spe: 0 } }));
+	return b.log.some(l => l.startsWith('|cant|p2a: Shuckle|flinch'));
+};
+
 const TESTS = {
 	junglefield() {
 		// The seed: not for the leads, but for whoever comes in later.
@@ -117,7 +123,7 @@ const TESTS = {
 		const beam = use(holder(), 'signalbeam');
 		ok(beam.hits.length === 2, 'Signal Beam hits twice');
 		near(beam.hits[0].damage / use(holder(), 'signalbeam', wall(), { field: null }).damage, 50 / 75, 'at 50');
-		ok(!!secret().foe.volatiles.partiallytrapped, 'Secret Power traps');
+		is(secret().foe.status, 'slp', 'Secret Power');
 	},
 
 	eclipsefield() {
@@ -164,8 +170,12 @@ const TESTS = {
 		is(effective('Snorlax'), 1, 'Thief on no item');
 		is(effective('Lucario'), 1, 'even where Dark is weak');
 		is(effective('Snorlax', { item: 'Leftovers' }), 0, 'not on an item');
-		ok(!!use(holder(), 'beatup').b.foe.volatiles.embargo, 'Beat Up');
-		ok(!!secret().foe.volatiles.taunt, 'Secret Power taunts');
+		b = use(holder(), 'beatup').b;
+		boosts(b.me, { def: -1 }, 'Beat Up, once');
+		b = battle([holder({ moves: ['beatup'] }), holder(), holder()], wall());
+		turn(b);
+		is([b.dealt.length, b.me.boosts.def], [3, -1], 'once for all its hits');
+		ok(flinches(), 'Secret Power');
 	},
 
 	dragonsden() {
@@ -215,8 +225,7 @@ const TESTS = {
 		const fairy = use(holder(), 'dragonpulse', mon('Clefable', '', ['splash'], PLAIN)).hits;
 		ok(fairy.length === 1 && fairy[0].mod === 0, 'Dragon Pulse on Fairy');
 		ok(!use(holder(), 'dragonclaw', mon('Clefable', '', ['splash'], PLAIN)).hits.length, 'other Dragon moves');
-		b = secret(wall(), { before: x => { x.me.hp = 1; } });
-		near(b.me.hp, b.me.maxhp / 2 + 1, 'Secret Power heals');
+		boosts(secret().foe, { spd: -1 }, 'Secret Power');
 	},
 	thunderingplateau() {
 		const spark = mon('Jolteon', '', ['thunderbolt'], PLAIN);
@@ -375,8 +384,7 @@ const TESTS = {
 		near(b.dealt[0].damage / cold, 2, 'Temper Flare');
 		turn(b, 'move 2');
 		near(b.dealt[0].damage / cold, 1, 'only the turn after');
-		b = secret();
-		ok(b.foe.volatiles.partiallytrapped?.sourceEffect.id === 'magmastorm', 'Secret Power');
+		is(secret().foe.status, 'brn', 'Secret Power');
 		// Doubles: everybody feels it, once.
 		b = battle([holder({ moves: ['lavaplume'] }), holder()], [wall(), wall()], { doubles: true });
 		const log = turn(b, 'move 1, move 1', 'move 1, move 1');
@@ -533,7 +541,7 @@ const TESTS = {
 		boosts(use(holder(), 'growth').b.me, { atk: 2, spa: 2 }, 'Growth');
 		boosts(use(holder(), 'growth', wall(), { weather: 'sunnyday' }).b.me, { atk: 2, spa: 2 }, 'in the sun');
 		boosts(use(mon('Venusaur', '', ['splash'], PLAIN), 'rototiller').b.me, { atk: 2, spa: 2 }, 'Rototiller');
-		for (const move of ['leafage', 'leafblade', 'magicalleaf', 'razorleaf', 'hornleech', 'seedbomb']) times(holder(), move, 1.2, wall(), { before: x => { x.random = () => 99; } });
+		for (const move of ['leafage', 'leafblade', 'leaftornado', 'magicalleaf', 'razorleaf', 'hornleech', 'seedbomb']) times(holder(), move, 1.2, wall(), { before: x => { x.random = () => 99; } });
 		b = use(holder(), 'leaftornado').b;
 		near(lost(b.foe) - b.dealt[0].damage / b.foe.maxhp, 1 / 8, 'Leaf Tornado', 0.05);
 		ok(b.p2.activeRequest && b.foe.volatiles.partiallytrapped, 'traps');
@@ -587,7 +595,7 @@ const TESTS = {
 		ok(b.dealt[0].mod === 0 && b.foe.volatiles.smackdown, 'Scorching Sands');
 		times(holder(), 'scald', 2, wall(), { weather: 'sunnyday' });
 		times(holder(), 'steameruption', 2, wall(), { weather: 'sunnyday' });
-		ok(secret().foe.volatiles.partiallytrapped?.sourceEffect.id === 'sandtomb', 'Secret Power');
+		boosts(secret().foe, { accuracy: -1 }, 'Secret Power');
 		// Crests: Phione's Aqua Ring is no move, and stays.
 		ok(battle(mon('Phione', 'Phione Crest', ['splash'], PLAIN), wall()).me.volatiles.aquaring, 'Phione Crest');
 	},
@@ -677,8 +685,7 @@ const TESTS = {
 		near(down.hp, down.maxhp / 2, 'at half HP');
 		ok(b.choose('p1', 'switch 3'), 'the next one');
 		is([b.p1.active[0] === next, next.hp, b.requestState], [true, next.maxhp, 'move'], 'is healed');
-		b = secret(wall(), { before: x => x.me.setStatus('brn') });
-		is(b.me.status, '', 'Secret Power uses Heal Bell');
+		boosts(secret().foe, { spa: -1 }, 'Secret Power');
 		// Crests: Castform's and the others have no say here; Silvally's Multi-Attack is stronger too.
 		times(mon('Silvally', 'Silvally Crest', ['splash'], { ability: 'RKS System' }), 'multiattack', 1.2);
 	},
@@ -793,7 +800,9 @@ const TESTS = {
 		b.foe.boosts.def = 1;
 		turn(b); turn(b, 'move 2');
 		boosts(b.me, { def: 1, atk: 4 }, 'Psych Up');
-		is(use(holder(), 'telekinesis').b.foe.status, 'par', 'Telekinesis');
+		b = use(holder(), 'telekinesis').b;
+		boosts(b.foe, { def: -1, spd: -1 }, 'Telekinesis');
+		ok(b.foe.volatiles.telekinesis, 'and what it always does');
 		ok(use(holder(), 'psychocut', wall(['splash'], { ability: 'Natural Cure' })).b.foe.volatiles.gastroacid, 'Psycho Cut');
 		ok(use(holder(), 'synchronoise', mon('Pikachu', '', ['splash'], PLAIN)).damage > 0, 'Synchronoise');
 		ok(secret().foe.volatiles.confusion, 'Secret Power');
@@ -883,7 +892,7 @@ const TESTS = {
 		const log = turn(b, 'move 2');
 		near(b.dealt[0].damage / plain, 1.5, 'Lock-On');
 		ok(log.indexOf('|move|p1a') < log.indexOf('|move|p2a'), 'and first');
-		for (const move of ['discharge', 'geargrind', 'gyroball', 'flashcannon']) times(holder(), move, 1.2);
+		for (const move of ['discharge', 'geargrind', 'gyroball', 'flashcannon']) times(holder(), move, 1.1);
 		boosts(use(holder(), 'gearup').b.me, { atk: 2, spa: 2 }, 'Gear Up');
 		boosts(use(holder(), 'metalsound').b.foe, { spd: -3 }, 'Metal Sound');
 		boosts(use(holder(), 'autotomize').b.me, { spe: 3 }, 'Autotomize');
@@ -946,7 +955,7 @@ const TESTS = {
 		b = use(holder(), 'lifedew', wall(), { before: x => { x.me.hp = 100; } }).b;
 		near(b.me.hp - 100, b.me.maxhp / 3, 'Life Dew');
 		ok(b.field.pseudoWeather.mudsport, 'and Mud Sport');
-		ok(secret().foe.volatiles.partiallytrapped?.sourceEffect.id === 'whirlpool', 'Secret Power');
+		boosts(secret().foe, { atk: -1 }, 'Secret Power');
 		// Crests: Phione's Aqua Ring restores as much.
 		b = battle(mon('Phione', 'Phione Crest', ['splash'], PLAIN), wall());
 		b.me.hp = 100;
@@ -1017,8 +1026,7 @@ const TESTS = {
 		is(['Eevee', 'Jolteon', 'Sylveon', 'Snorlax'].map(name => use(eevee(name), 'quickattack').hits[0].type), ['Normal', 'Electric', 'Fairy', 'Normal'], 'Quick Attack');
 		for (const move of ['aurorabeam', 'firepledge', 'grasspledge', 'hiddenpower', 'judgment', 'mistball', 'mysticalfire', 'prismaticlaser', 'relicsong', 'sacredfire', 'secretpower', 'sparklingaria', 'triattack', 'waterpledge']) times(holder(), move, 1.3);
 		ok(use(holder({ item: 'Light Clay' }), 'auroraveil').b.p1.sideConditions.auroraveil.duration === 7, 'Aurora Veil');
-		times(holder(), 'secretpower', 2.6, wall(), { lucky: true, before: x => { x.randomChance = (a, of) => of === 100 || of === 10; } }, 'Secret Power');
-		ok(use(holder({ ability: 'Sheer Force' }), 'secretpower', wall(), { lucky: false }).damage > 0, 'nothing is left of it for Sheer Force');
+		boosts(secret().foe, { spe: -1 }, 'Secret Power');
 		// Doubles: Celebrate draws the attacks of both, ahead of Quick Attack.
 		b = battle([holder({ moves: ['celebrate'] }), eevee('Eevee')], [wall(['quickattack']), wall(['quickattack'])], { doubles: true });
 		const log = turn(b, 'move 1, move 1', 'move 1 2, move 1 2');
@@ -1124,7 +1132,13 @@ const TESTS = {
 
 	undercolony() {
 		let b = battle(seeded(), wall());
-		ok(b.foe.volatiles.saltcure, 'the seed');
+		ok(b.me.hasAbility('pressure') && b.p1.sideConditions.wideguard && !b.foe.volatiles.saltcure, 'the seed');
+		b = battle(seeded(), wall(['swift', 'tackle']));
+		b.foe.speed = 999;
+		turn(b);
+		is([b.dealt.filter(hit => hit.by === 'p2').length, b.foe.moveSlots[0].pp], [0, b.foe.moveSlots[0].maxpp - 2], 'Wide Guard and Pressure');
+		turn(b);
+		is(b.dealt.filter(hit => hit.by === 'p2').length, 1, 'the guard is for one turn');
 		const low = part => ({ before: x => { x.me.hp = Math.floor(x.me.maxhp * part); } });
 		for (const species of ['Scizor', 'Golem']) {
 			times(mon(species, '', ['splash'], PLAIN), 'nightslash', 1.2, wall(), low(0.45));
@@ -1165,10 +1179,7 @@ const TESTS = {
 		b = battle([holder({ moves: ['dig'] }), holder()], wall());
 		turn(b);
 		is([b.dealt.length, b.requestState], [1, 'switch'], 'Dig');
-		ok(secret().foe.volatiles.saltcure, 'Secret Power');
-		// Doubles: salt for both.
-		b = battle([seeded(), holder()], [wall(), wall()], { doubles: true });
-		is(b.p2.active.map(p => !!p.volatiles.saltcure), [true, true], 'the seed, both foes');
+		ok(secret().foe.volatiles.confusion, 'Secret Power');
 		// Crests: Rampardos has Rock Head, so Reckless too.
 		times(mon('Rampardos', 'Rampardos Crest', ['splash'], { ability: 'Mold Breaker' }), 'doubleedge', 1.2);
 	},
@@ -1181,9 +1192,14 @@ const TESTS = {
 		turn(b);
 		near(b.me.getStat('spe') / b.me.storedStats.spe, 1.5, 'Speed');
 		turn(b, 'move 1', 'move 2');
-		is(b.me.status, 'tox', 'two turns');
+		is(b.me.status, 'tox', 'two turns out there');
 		turn(b, 'move 1', 'move 2');
 		is(b.me.status, '', 'cured after three');
+		turn(b);
+		is(b.me.status, '', 'and no status lasts from then on');
+		b = battle(holder(), wall(['toxic', 'splash']));
+		turn(b, 'move 1', 'move 2'); turn(b, 'move 1', 'move 2'); turn(b);
+		is(b.me.status, '', 'however long it has had it');
 		b = battle([holder(), holder()], wall(['toxic', 'splash']));
 		turn(b); turn(b, 'move 1', 'move 2'); turn(b, 'switch 2', 'move 2'); turn(b, 'switch 2', 'move 2');
 		is(b.p1.active[0].status, 'tox', 'in a row');
@@ -1300,7 +1316,9 @@ const TESTS = {
 		// Moves.
 		ok(use(holder(), 'crosspoison').hits[0].crit && use(holder(), 'flameburst').hits[0].crit, 'critical hits');
 		const boom = foe => use(holder(), 'explosion', foe).hits[0];
-		is([boom(steel).mod, boom(mon('Venusaur', '', ['splash'], PLAIN)).mod, boom(wall()).type], [2, 1, 'Poison'], 'Explosion');
+		is([boom(steel).mod, boom(mon('Venusaur', '', ['splash'], PLAIN)).mod, boom(wall()).type], [2, 1, 'Fire'], 'Explosion');
+		times(mon('Weezing', '', ['splash'], PLAIN), 'explosion', 1.5);
+		times(mon('Torkoal', '', ['splash'], PLAIN), 'explosion', 1.5);
 		b = use(holder(), 'blastburn', [wall(), wall()]).b;
 		is([b.me.fainted, b.field.weather, b.dealt.length], [true, 'sunnyday', 1], 'Blast Burn');
 		ok(!use(holder(), 'blastburn', wall(['protect'])).b.me.fainted, 'not when it does not hit');
@@ -1369,7 +1387,7 @@ const TESTS = {
 		b = battle([holder({ moves: ['raindance'] }), holder()], wall());
 		turn(b);
 		ok(!turn(b, 'switch 2').includes('Weather Ball'), 'not if it has left');
-		boosts(secret().foe, { spd: -1 }, 'Secret Power');
+		ok(secret().foe.volatiles.confusion, 'Secret Power');
 		// Doubles: recoil from the damage to both.
 		b = battle([holder({ moves: ['aircutter'] }), holder()], [wall(), wall()], { doubles: true });
 		turn(b, 'move 1, move 1', 'move 1, move 1');
@@ -1468,7 +1486,7 @@ const TESTS = {
 		is([b.me.status, b.dealt.length], ['frz', 0], "King's Shield");
 		boosts(use(holder(), 'rocktomb', wall(['kingsshield'])).b.me, { spe: -1 }, "King's Shield, boosts");
 		is(use(holder(), 'thunderbolt', wall(['kingsshield'])).b.me.status, '', 'by chance as ever');
-		is(secret().foe.volatiles.perishsong?.duration, 3, 'Secret Power');
+		ok(flinches(), 'Secret Power');
 		// Doubles: Pressure for both, and the heir on the field has its new move at once.
 		b = battle([holder({ ability: 'Pressure' }), ghost(four), holder()], [wall(), wall()], { doubles: true });
 		is(b.p2.active.map(p => !!p.volatiles.taunt), [true, true], 'Pressure, both');
@@ -1498,8 +1516,8 @@ const TESTS = {
 		is([b.p1.pokemon[1].hp, b.p1.pokemon[1].status], [b.p1.pokemon[1].maxhp, ''], 'Final Boss');
 		// Abilities.
 		b = battle(holder({ ability: 'Frisk' }), wall());
-		ok(b.me.volatiles.torment && b.foe.volatiles.torment, 'Frisk');
-		ok(!battle(holder({ ability: 'Frisk' }), wall(['splash'], { ability: 'Klutz' })).foe.volatiles.torment, 'not with Klutz');
+		ok(b.foe.volatiles.embargo && !b.foe.volatiles.torment && !b.me.volatiles.embargo, 'Frisk');
+		ok(!battle(holder({ ability: 'Frisk' }), wall(['splash'], { ability: 'Klutz' })).foe.volatiles.embargo, 'not with Klutz');
 		for (const ability of ['Anger Point', 'Berserk', 'Mold Breaker', 'Reckless', 'Hustle']) {
 			times(holder({ ability }), 'tackle', 1.5, wall(), {}, ability);
 			times(holder({ ability }), 'swift', 1.5, wall(), {}, ability);
@@ -1620,7 +1638,7 @@ const TESTS = {
 			const [, name] = /\|move\|p1a: Snorlax\|(?!Metronome)([^|]+)\|/.exec(log);
 			ok(kit.dex.moves.get(name).basePower >= 70 || name === 'Nature Power', `Metronome: ${name}`);
 		}
-		ok(use(holder(), 'secretpower', wall(), { lucky: true }).log.includes('|move|p1a: Snorlax|Metronome'), 'Secret Power');
+		boosts(secret().foe, { spe: -1 }, 'Secret Power');
 		// Doubles: Surf is special and each target defends with its own better stat.
 		b = battle([mon('Mew', '', ['surf'], PLAIN), holder()], [mon('Alakazam', '', ['splash'], PLAIN), wall()], { doubles: true });
 		turn(b, 'move 1, move 1', 'move 1, move 1');

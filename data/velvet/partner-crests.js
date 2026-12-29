@@ -5,14 +5,14 @@
  *
  * Part of the Partner section only (partner.js lays them into its dex). Over there they were
  * descriptions, so the code is ours. Where the two texts there (the item's and the Crest manual's)
- * disagree or leave something open, their coder's change notes do, and then the game itself
- * (rejuvenation.wiki.gg):
+ * disagree or leave something open, their coder's change notes or a second manual do, and then the game
+ * itself (rejuvenation.wiki.gg):
  *   Plusle, Minun  do not activate Plus and Minus (change notes, 8 Sep 2026).
- *   Dusknoir       no Shell Bell (only the manual has one).
+ *   Dusknoir       has the Shell Bell effect (both manuals; the item's text leaves it out).
  *   Feraligatr     the 50% is for its biting moves; the priority (+2) for its first move on the field.
  *   Ledian         added effects on the first two punches of the four.
  *   Relicanth      Attack, Sp. Atk and Sp. Def, not Defense. The growth starts over when it leaves.
- *   Vespiquen      comes in ready to attack.
+ *   Vespiquen      comes in on guard, and any attack it makes ends that.
  *   Cherrim        Flower Gift's own boosts (Attack, Sp. Def), always on, and 50% more Sp. Atk.
  *   Castform       the stats of its forms are the manual's, and in sand it turns Rock.
  *   Druddigon      takes no damage from the Fire move that heals it.
@@ -348,9 +348,10 @@ const CRESTS = {
 	},
 	dusknoir: {
 		of: ['Dusknoir'],
-		text: 'Attack is 1.5x. Also has Technician.',
+		text: 'Attack is 1.5x. Also has Technician. Heals by 1/8 of the damage it deals.',
 		has: 'technician',
 		...times({ Atk: 1.5 }),
+		...shellBell(8),
 	},
 	electrode: {
 		of: ['Electrode'],
@@ -838,7 +839,8 @@ const CRESTS = {
 	},
 	vespiquen: {
 		of: ['Vespiquen'],
-		text: 'Comes in ready to attack: 1.5x Attack and Sp. Atk, and Attack Order also traps like Infestation. Defend Order and Heal Order put it on guard: 1.5x Defense and Sp. Def, and it heals 1/16 each turn. An attack ends that.',
+		text: 'Comes in on guard: 1.5x Defense and Sp. Def, and it heals 1/16 each turn. Any attack it uses ends that, and gives it 1.5x Attack and Sp. Atk instead, until Defend Order or Heal Order puts it on guard again. Attack Order also traps like Infestation.',
+		onStart() { this.effectState.guard = true; },
 		onModifyMove(move) {
 			const guard = ['defendorder', 'healorder'].includes(move.id) ? true : move.category === 'Status' ? !!this.effectState.guard : false;
 			if (guard === !!this.effectState.guard) return;
