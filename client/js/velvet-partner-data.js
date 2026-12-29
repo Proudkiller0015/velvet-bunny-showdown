@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "75884b67",
+	"version": "0b46e068",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",

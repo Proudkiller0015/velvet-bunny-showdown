@@ -1008,6 +1008,8 @@ async function bot(customs, rest) {
 		is(names[names.indexOf(format.name) + 1], `[Gen 9] ${id === 'worldscollide' ? 'All Fangames' : partner.GAMES[id].name}`, "directly above its game's own format");
 		ok(!/partner/i.test(format.name + format.desc) && fangame.isFormat(`${format.id}@@@!Species Clause`) && aiDex.isPartner(format.id) && !partner.isFormat(format.id), 'a name of its own, custom rules or not');
 		const plainBefore = JSON.stringify(['garchomp', 'pelipper', 'luxray', 'butterfree'].map(s => Dex.forGen(fangame.GAMES[id].gen).species.get(s)));
+		const older = () => Object.keys(Dex.dexes).filter(mod => /^gen[1-8](?!\d)/.test(mod) && Dex.dexes[mod].dataCache);
+		const there = older();
 		dex = Dex.forFormat(format);
 		is([dex.currentMod, dex.gen], [fangame.modOf(id), fangame.GAMES[id].gen], 'its mod and generation');
 		const data = fangame.data(id);
@@ -1023,6 +1025,7 @@ async function bot(customs, rest) {
 		ok(fangame.loaded().includes(id) && aiDex.knowsPartner(), 'in memory');
 		aiDex.forgetPartner(builder);
 		ok(!fangame.loaded().includes(id), 'and let go of');
+		is(older().filter(mod => !there.includes(mod)), [], 'with the older generations it brought');
 		console.log(`  ${format.name}: ${rest.join('; ')}`);
 	}
 	console.log(`fangame: ${kit.n} checks passed`);

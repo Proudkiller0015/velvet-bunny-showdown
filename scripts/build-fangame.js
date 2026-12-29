@@ -147,7 +147,7 @@ function build(id) {
 				continue;
 			}
 			const legal = there(now) && !ruleTable.isBanned(`${type}:${now.id}`);
-			const official = Dex[table].get(now.id).exists;
+			const official = Dex[table].get(now.id).id === now.id && Dex[table].get(now.id).exists; // (Wildfire is no G-Max Wildfire)
 			if (!official) {
 				if (!legal) continue;
 				own[table].add(now.id);

@@ -143,6 +143,7 @@ function page({ index, pick, replay }) {
 		const { url } = await here.hear(`battle-${format}-5`);
 		const own = partner.MUSIC[id] || [id];
 		if (partner.GAMES[id]) ok(own.some(from => url.startsWith(`${AT}${from}/`) || url === `audio/${from.replace(/^\w+:/, '')}.mp3`), `${format} plays its game's`);
+		else if (partner.MUSIC[format]) ok(url !== 'showdown', `${format} has music`); // (all games together)
 		else same(url, 'showdown', `${format}: Showdown's`);
 		ok(JSON.parse(read('client/credits.json')).games.some(e => e.id === id || (!partner.GAMES[id] && e.id === 'rulesets')), `${format} is credited`);
 	}
