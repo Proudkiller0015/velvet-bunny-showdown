@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-3-tqsbc7",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798511127\n|gametype|singles\n|badge|p1|gold|gen9nationaldexag|1-1\n|badge|p2|silver|gen9nationaldexag|2-2\n|player|p1|Bunny Stockfish|bunny.png|1446\n|player|p2|Quinjets|101|1417\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Dragapult, M|\n|poke|p1|Corviknight, F|\n|poke|p1|Darkrai|\n|poke|p1|Toxapex, M|\n|poke|p1|Deoxys-Speed|\n|poke|p1|Gholdengo|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798511138\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dragapult|Dragapult, M|100/100\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|turn|1\n|\n|t:|1798511142\n|-terastallize|p2a: Bike|Electric\n|move|p1a: Dragapult|Dragon Darts|p2a: Bike\n|-damage|p2a: Bike|64/100\n|-anim|p1a: Dragapult|Dragon Darts|p2a: Bike\n|-damage|p2a: Bike|25/100\n|move|p2a: Bike|Draco Meteor|p1a: Dragapult\n|-supereffective|p1a: Dragapult\n|-damage|p1a: Dragapult|0 fnt\n|-unboost|p2a: Bike|spa|2\n|-start|p2a: Bike|Disable|Draco Meteor|[from] ability: Cursed Body|[of] p1a: Dragapult\n|faint|p1a: Dragapult\n|\n|upkeep\n|\n|t:|1798511144\n|switch|p1a: Gholdengo|Gholdengo|100/100\n|-item|p1a: Gholdengo|Air Balloon\n|turn|2\n|\n|t:|1798511160\n|move|p2a: Bike|Electro Drift|p1a: Gholdengo\n|-damage|p1a: Gholdengo|31/100\n|-enditem|p1a: Gholdengo|Air Balloon\n|move|p1a: Gholdengo|Shadow Ball|p2a: Bike\n|-damage|p2a: Bike|0 fnt\n|faint|p2a: Bike\n|\n|upkeep\n|\n|t:|1798511171\n|switch|p2a: Chomper|Mawile, F|100/100\n|-ability|p2a: Chomper|Intimidate|boost\n|-unboost|p1a: Gholdengo|atk|1\n|turn|3\n|\n|t:|1798511172\n|move|p1a: Gholdengo|Recover|p1a: Gholdengo\n|-heal|p1a: Gholdengo|81/100\n|move|p2a: Chomper|Swords Dance|p2a: Chomper\n|-boost|p2a: Chomper|atk|2\n|\n|upkeep\n|turn|4\n|\n|t:|1798511176\n|switch|p1a: Toxapex|Toxapex, M|100/100\n|detailschange|p2a: Chomper|Mawile-Mega, F\n|-mega|p2a: Chomper|Mawile|Mawilite\n|move|p2a: Chomper|Sucker Punch||[still]\n|-fail|p2a: Chomper\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798511181
+}
