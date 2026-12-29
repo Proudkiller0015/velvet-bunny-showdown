@@ -92,7 +92,9 @@ for (const [game, { gen, from }] of Object.entries(GAMES)) {
 		for (const move of now) learned.add(move);
 		const was = plain(id);
 		const came = now.filter(move => !was.includes(move)), went = was.filter(move => !now.includes(move));
-		if (came.length || went.length) out.learnsets[id] = [came.join(' '), went.join(' ')];
+		// Without a difference, a move only an event has would still ask for the event's Pokemon.
+		const event = !SPECIES[id] && Object.values((dex.data.Learnsets[id] || {}).learnset || {}).some(ways => { const then = ways.filter(how => +how[0] <= gen); return then.length && then.every(how => how[1] === 'S'); });
+		if (came.length || went.length || event) out.learnsets[id] = [came.join(' '), went.join(' ')];
 	}
 	for (const id of words(out.customs)) for (const moves of Object.values(LEARNSETS[id] || {})) for (const move of words(moves)) learned.add(move);
 

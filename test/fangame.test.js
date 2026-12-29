@@ -220,6 +220,30 @@ const CASES = {
 			is(refused(mon('Snorlax', ['bodyslam'], { item: 'Assault Vest', ability: 'Thick Fat' })), null, 'its later items');
 		},
 	},
+	daybreak: {
+		'Rock does nothing special to Ice': () => {
+			is([dex.getEffectiveness('Rock', ['Ice']), dex.getEffectiveness('Rock', ['Fire']), dex.getEffectiveness('Fighting', ['Ice'])], [0, 1, 1], 'Rock on Ice');
+			is(Dex.forGen(7).getEffectiveness('Rock', ['Ice']), 1, 'and not in the generation itself');
+		},
+		'its two moves': () => {
+			ok(use(mon('Charizard', ['skystrike'], NONE), mon('Snorlax', ['splash'], NONE)).damage > 0, 'Sky Strike');
+			is([dex.moves.get('Poltervenom').type, refused(mon('Venusaur', ['poltervenom'], { ability: 'Overgrow' })), dex.moves.get('Cut').type], ['Ghost', null, 'Steel'], 'Poltervenom and Cut');
+		},
+		'official ones as the game has them': () => {
+			is([dex.species.get('Vaporeon').baseStats.hp, dex.species.get('Boldore').types, dex.species.get('Volcanion').baseStats.hp], [90, ['Ground', 'Ghost'], 100], 'changed');
+			ok(refused(mon('Gigalith', ['earthquake'], { ability: 'Sand Stream' })), 'Gigalith is only there as the Armiran one');
+			is(refused(mon('Gigalith-Armira', ['earthpower'], { ability: 'Levitate' })), null, 'who is');
+			is(refused(mon('Corviknight', ['bravebird'], { ability: 'Pressure', item: 'Heavy-Duty Boots' })), null, 'a later one, with a later item');
+			ok(refused(mon('Rillaboom', ['woodhammer'], { ability: 'Overgrow' })), 'and not one that is not on its lists');
+		},
+		'Megas, its own and official ones': () => {
+			for (const [name, item, into] of [['Heliolisk', 'Heliolite', 'Heliolisk-Mega'], ['Blastoise', 'Blastoisinite X', 'Blastoise-Mega-X'], ['Blastoise', 'Blastoisinite', 'Blastoise-Mega'], ['Garchomp-Armira', 'Garchompite Armira', 'Garchomp-Armira-Mega']]) {
+				const b = battle(mon(name, ['splash'], { item }), mon('Mew'));
+				turn(b, 'move 1 mega');
+				is(b.me.species.name, into, into);
+			}
+		},
+	},
 	blazingemerald: {
 		'its own abilities for a kind of move': () => {
 			const at = (ability, move, foe = 'Snorlax') => use(mon('Mew', [move], { ability }), mon(foe, ['splash'], NONE)).damage;

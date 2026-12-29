@@ -38,6 +38,7 @@ const GAMES = {
 	uranium: { name: 'Uranium', gen: 6, from: ['uranium'], types: ['Nuclear'] },
 	// Its battles between players have critical hits of 1.5 times the damage, not the generation's 2. Regigigas is without its Slow Start by Titan.
 	xenoverse: { name: 'Xenoverse', gen: 5, from: ['xenoverse'], types: ['Sound'], crit: 1.5, bans: ['Uber', 'AG', 'Regigigas + Titan'] },
+	daybreak: { name: 'Daybreak', gen: 7, from: ['daybreak'] },
 	// Its own two moves that raise evasion go the way of Double Team, and Shadow Tag goes as in the generation's OU: Yamask and Cofagrigus, who have no other ability, are Uber for it.
 	blazingemerald: { name: 'Blazing Emerald', gen: 6, from: ['blazingemerald'], types: ['Neutral'], bans: ['Uber', 'AG', 'Shadow Tag', 'Audacity', 'Twirlenade'] },
 };
@@ -225,8 +226,12 @@ exports.forget = (playing = [], used = () => false) => {
 exports.draw = (id, turn = 0) => {
 	const { customs, tiers } = data(id);
 	const mine = new Set(words(customs));
-	const good = Object.entries(tiers).filter(([tier]) => /^(OU|UUBL|UU|RUBL|RU)$/.test(tier)).flatMap(([, ids]) => words(ids));
-	const [theirs, official] = [good.filter(mon => mine.has(mon) && !/mega/.test(mon)), good.filter(mon => !mine.has(mon) && !/mega/.test(mon))];
+	const of = wanted => Object.entries(tiers).filter(([tier]) => wanted.test(tier)).flatMap(([, ids]) => words(ids)).filter(mon => !/mega/.test(mon));
+	const good = of(/^(OU|UUBL|UU|RUBL|RU)$/);
+	const official = good.filter(mon => !mine.has(mon));
+	let theirs = good.filter(mon => mine.has(mon));
+	// A game whose own are mostly further down brings those of NU as well.
+	if (theirs.length < 10) theirs = [...theirs, ...of(/^(NUBL|NU)$/).filter(mon => mine.has(mon))];
 	const step = Math.max(1, Math.floor(official.length / Math.max(theirs.length, 30)));
 	return [...theirs, ...official.filter((_, i) => i % step === turn % step)];
 };
