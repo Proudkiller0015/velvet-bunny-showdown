@@ -468,7 +468,7 @@ kit.now = 'what it is';
 	const format = Dex.formats.get(FORMAT);
 	is([format.exists, format.name, format.section, format.mod, format.rated, !!format.ladder, !!format.searchShow, !!format.challengeShow], [true, '[Gen 9] MTDL Super Staff Bros', 'Partner', 'gen9mtdl', true, false, true, true], 'the format, with a ladder');
 	is(Dex.formats.all().filter(one => one.section === 'Partner').map(one => one.id), [FORMAT], 'the only one of its section');
-	is([dex.species.get('samanthaathome').bst, dex.species.get('samanthaathome').types, dex.species.get('gholdengo').baseStats.spe], [720, ['Dark', 'Fairy'], 111], 'stats');
+	is([dex.species.get('samanthaathome').bst, dex.species.get('samanthaathome').types, dex.species.get('gholdengo').baseStats.spe], [510, ['Dark', 'Fairy'], 111], 'stats');
 	is([dex.species.get('golbat').nfe, dex.species.get('ferroseed').nfe], [true, true], 'Eviolite works for both');
 	{
 		const b = fight(who('misery'));

@@ -37,7 +37,7 @@ const list = text => (text ? text.split(' / ') : []);
  */
 const CAST = {
 	samantha: {
-		name: 'Samantha at Home', as: 'Samantha at Home', species: 'Grimmsnarl', stats: [120, 120, 120, 120, 120, 120],
+		name: 'Samantha at Home', as: 'Samantha at Home', species: 'Grimmsnarl', stats: [95, 120, 65, 95, 75, 60],
 		ability: 'Queen Wrath at Home', item: 'Leftovers', nature: 'Adamant', evs: [0, 252, 4, 0, 0, 252], tera: 'Dark / Fairy',
 		signature: ['Weighted Swing', 'Queen Beam', "Queen's Blitz", "Queen's Heal"], moves: [],
 		enter: 'Mom, can we get Samantha? We have Samantha at home.', faint: 'You should have bought the real one.',
