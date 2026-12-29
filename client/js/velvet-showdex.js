@@ -74,6 +74,7 @@
 		var off = ability && theirs.ability !== ability;
 		// (Protean with its box empty has changed its type already.)
 		if (off && ability !== 'Protean' && ability !== 'Libero') theirs.ability = ability;
+		if (off) theirs.boostedStat = '';
 		return off;
 	}
 
@@ -125,6 +126,11 @@
 			var volatiles = one[2].volatiles || {};
 			there[one[0]].velvet = ruleset.sides.map(function (thing) { return thing[0]; }).filter(function (id) {
 				return id.indexOf('on:') ? conditions[id] : volatiles[id.slice(3)];
+			});
+			// What an ability of ours left on it, whatever ability it has by now: Samantha behind another's face.
+			var abilities = window.VelvetEngine.dex(ruleset.mod).abilities;
+			Object.keys(volatiles).forEach(function (id) {
+				if (abilities.get(id).condition && !(window.Dex.abilities.get(id).num > 0) && there[one[0]].velvet.indexOf('on:' + id) < 0) there[one[0]].velvet.push('on:' + id);
 			});
 		});
 

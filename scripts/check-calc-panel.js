@@ -160,7 +160,9 @@ async function look(ruleset, page) {
 			tally.of++;
 			let got;
 			try { got = await page.run(`(${ask})(${JSON.stringify(c)}, ${JSON.stringify(battle.now(ruleset, c))}, ${official || !!flags.page})`); } catch (error) { got = { hits: [], error: error.message.split('\n')[0] }; }
-			const fine = !got.error && (want.hits.length === got.hits.length || (want.out && got.hits.length > want.hits.length)) && want.hits.every((rolls, i) => rolls.every((damage, j) => damage === null || damage === got.hits[i][j]));
+			// Of two to five hits the panel takes a middling number, a player says how many: each hit has to be right.
+			const some = Array.isArray(battle.dexOf(ruleset).moves.get(c.move).multihit) && got.hits.length > want.hits.length;
+			const fine = !got.error && (want.hits.length === got.hits.length || ((want.out || some) && got.hits.length > want.hits.length)) && want.hits.every((rolls, i) => rolls.every((damage, j) => damage === null || damage === got.hits[i][j]));
 			if (fine) tally.same++;
 			else if (show-- > 0) console.log(`  ${c.about}:${c.name}: battle ${want.hits.map(h => `${h[0]}-${h[15]}`) || 'nothing'} panel ${got.error || got.hits.map(h => `${h[0]}-${h[15]}`) || 'nothing'} | ${got.words} | ${JSON.stringify(c)}`);
 		}

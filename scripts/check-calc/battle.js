@@ -92,7 +92,7 @@ function play(ruleset, c, roll, reply) {
 		return useMoveInner.call(this, active, pokemon, ...rest);
 	};
 	const say = `move 1${c.tera ? ' terastallize' : ''}${c.doubles && ['normal', 'any', 'adjacentFoe'].includes(b.dex.moves.get(c.move).target) ? ' 1' : ''}${c.doubles ? ', move 1' : ''}`;
-	if (!b.choose('p1', say)) { b.destroy(); return { skip: b.p1.choice.error }; }
+	if (!b.choose('p1', say)) { const skip = b.p1.choice.error; b.destroy(); return { skip }; }
 	b.choose('p2', c.doubles ? `move 1, move 1` : 'default');
 	for (let more = 0; more < 3 && !hits.length && !b.ended && me.hp && foe.hp && b.requestState === 'move'; more++) {
 		// Charging, or on its way.
