@@ -251,6 +251,9 @@ const LIKE = {
 	ripen: 'growth', rubblerush: 'headsmash', shadetrance: 'darkvoid', shimmershot: 'swift', siphon: 'gigadrain', sizzlebeak: 'firefang', snapguard: 'harden', spectralsap: 'spectralthief',
 	stonesurge: 'rockslide', swindle: 'payday', thunderclapbe: 'thunderpunch', toxifume: 'sludgewave', veiledsky: 'darkvoid', virugait: 'poisonjab', vol: 'metronome', weepywail: 'sparklingaria',
 	wickedlash: 'nightslash', wildroar: 'hypervoice',
+	// Daybreak.
+	taserstrike: 'wildcharge', fairyrush: 'playrough', frostrush: 'iciclecrash', blazingshuriken: 'watershuriken', bulletswing: 'gyroball',
+	freezingwater: 'chillingwater', turbodrive: 'spark',
 };
 // How a weather or terrain of theirs looks: an official one's picture (or none) in another colour, and the colour of its name.
 const FIELDS = {

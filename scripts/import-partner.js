@@ -78,11 +78,13 @@ const FIX = {
 	planite: { prevo: 'Lunatone' },
 	bidoofxenoversal: { baseSpecies: 'Bidoof' },
 	yellogre: { color: 'Yellow' }, // "Yellogre"
+	sandridgerarmira: { baseSpecies: 'Sandridger' }, // Daybreak's, on its own there
 };
 // The number of a Pokemon whose own is another's.
 const NUMS = {
 	yellogre: -7776, greendon: -7777, metaknightbrawl: -7778, // 7776 to 7778 there
 	actan: -6361,
+	devileon: -8911, // Dynameon's
 	// Pokemon Infinity's second lot, numbered from where the first one was still going.
 	skulkraken: -7539, viledoom: -7540, mortossum: -7541, shroomage: -7542, girafaraf: -7543, giragira: -7544, orcabyss: -7545, joltalope: -7546, mewthree: -7547,
 	// Project Untamed's that have another one's, there or in another game (Burbrawl, Elttar, Metunn, Bidoof-Xenoversal).
@@ -94,6 +96,7 @@ const NUMS = {
 const MOVES = {
 	transfrom: 'transform', vicegrip: 'visegrip', supernova: 'impactevent',
 	posionleaf: 'poisonleaf', sharpsoot: 'sharpshoot', metalpincher: 'metalpincer', // Vega's
+	relfect: 'reflect', aerialce: 'aerialace', // Daybreak's
 };
 const KEEP = ['types', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'color', 'eggGroups', 'canHatch',
 	'evoType', 'evoCondition', 'evoItem', 'evoMove', 'evoLevel', 'requiredItem', 'requiredItems', 'requiredAbility'];
@@ -119,7 +122,7 @@ function read(source, game) {
 		const alone = from.num < 0 && !from.baseSpecies;
 		for (let n = parts.length - (parts.join('-') === from.name ? 1 : 0); n > 0 && !base && !alone; n--) {
 			const official = Dex.species.get(parts.slice(0, n).join('-'));
-			if (official.exists && !official.isCosmeticForme && official.name === parts.slice(0, n).join('-')) base = official;
+			if (official.exists && !official.isCosmeticForme && official.name === parts.slice(0, n).join('-')) base = Dex.species.get(official.baseSpecies); // (Urshifu-Rapid-Strike's is Urshifu's)
 		}
 		// "Shadow-Mewtwo" says itself what it is a forme of.
 		const said = !base && Dex.species.get(from.baseSpecies || '');

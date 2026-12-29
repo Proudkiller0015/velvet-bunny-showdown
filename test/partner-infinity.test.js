@@ -354,7 +354,7 @@ const theirs = partner.speciesOf('infinity');
 	const missing = dex.species.get('MissingNo.-I');
 	is([missing.baseSpecies, missing.forme, missing.num], ['MissingNo.-I', '', -8915], 'MissingNo.-I is one of its own');
 	ok(!dex.species.getMovePool('missingnoi').has('tm24'), 'without the move that has no PP');
-	ok(!dex.species.get('Obsideon').exists && dex.species.get('Obsideon-I').types[0] === 'Rock', "Obsideon-I, and not another game's Obsideon");
+	ok(dex.species.get('Obsideon-I').types[0] === 'Rock' && dex.species.get('Obsideon').types[0] !== 'Rock', "Obsideon-I, and not Daybreak's Obsideon");
 	is(new Set(theirs.map(id => dex.species.get(id).num)).size, 68, 'a number each');
 	for (const id of theirs) {
 		const s = dex.species.get(id);

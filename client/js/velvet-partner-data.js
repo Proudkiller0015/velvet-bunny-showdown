@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "b3fbaf6c",
+	"version": "231e5d61",
 	"formats": {
 		"gen9partnereverything": "",
 		"gen9partnerfields": "",
@@ -18,6 +18,7 @@ window.VelvetPartner = {
 		"gen9partnerxenoverse": "xenoverse",
 		"gen9partnerradicalred": "radicalred",
 		"gen9partnerblazingemerald": "blazingemerald",
+		"gen9partnerdaybreak": "daybreak",
 		"gen9partnermisc": "misc"
 	},
 	"fields": "gen9partnerfields",
@@ -845,6 +846,31 @@ window.VelvetPartner = {
 			"item": [],
 			"type": [
 				"neutral"
+			]
+		},
+		"daybreak": {
+			"name": "Daybreak",
+			"short": "Dayb",
+			"move": [
+				"taserstrike",
+				"fairyrush",
+				"frostrush",
+				"blazingshuriken",
+				"bulletswing",
+				"freezingwater",
+				"turbodrive"
+			],
+			"ability": [
+				"cryoshell"
+			],
+			"item": [
+				"tyranitaritearmira",
+				"sceptilitearmira",
+				"garchompitearmira",
+				"venusauritex",
+				"blastoisinitex",
+				"heliolite",
+				"laprasitedb"
 			]
 		},
 		"misc": {

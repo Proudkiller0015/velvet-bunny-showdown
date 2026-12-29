@@ -44,6 +44,7 @@ const GAMES = {
 	xenoverse: { name: 'Xenoverse', short: 'Xeno' },
 	radicalred: { name: 'Radical Red', short: 'RadR' },
 	blazingemerald: { name: 'Blazing Emerald', short: 'Blaz' },
+	daybreak: { name: 'Daybreak', short: 'Dayb' },
 	misc: { name: 'Misc', short: 'Misc', size: 4 },
 };
 const EVERYTHING = 'Everything';
@@ -97,9 +98,9 @@ function unpack(packed) {
 	return { learnset };
 }
 
-/** What a Pokemon Mega Evolves into with a game's stone: none of the regional formes of an official one. */
+/** What a Pokemon Mega Evolves into with a game's stone: none of the regional formes of an official one, nor the other Urshifu. */
 const megaOf = (item, species) => (item.game && item.megaStone && !/^(Alola|Galar|Hisui|Paldea)/.test(species.forme) &&
-	(item.megaStone[species.name] || (!species.game && item.megaStone[species.baseSpecies]))) || null;
+	(item.megaStone[species.name] || (!species.game && !/^Rapid-Strike/.test(species.forme) && item.megaStone[species.baseSpecies]))) || null;
 
 /** One handler of an official entry, wrapped, in this mod's table. */
 const change = (table, id, key, wrap) => {

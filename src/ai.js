@@ -171,8 +171,8 @@ const FIXED_DAMAGE = {
 	'Sonic Boom': () => 20,
 	'Endeavor': (a, d, hp) => Math.max(0, hp - (a.originalCurHP || a.maxHP())),
 };
-// The Partner section's moves without a power of their own (partner-vega.js), and the one the calculator knows that works it out the same way.
-const POWER_LIKE = { 'Gravity Wave': 'Grass Knot', 'Cursed Wrath': 'Flail' };
+// The Partner section's moves without a power of their own (partner-vega.js, partner-daybreak.js), and the one the calculator knows that works it out the same way.
+const POWER_LIKE = { 'Gravity Wave': 'Grass Knot', 'Cursed Wrath': 'Flail', 'Bullet Swing': 'Electro Ball' };
 // Stat drops the move data does not list, because the move does them in its own code.
 const UNLISTED_DROPS = { partingshot: { atk: -1, spa: -1 }, strengthsap: { atk: -1 }, spicyextract: { def: -2 } };
 const PHAZES = new Set(['roar', 'whirlwind', 'dragontail', 'circlethrow', 'royaldecree', 'yawn', 'encore']);
