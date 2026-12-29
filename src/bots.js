@@ -81,6 +81,7 @@ const difficultyFor = new Map();
 
 const { ShowdownBot, expireIdleBattles } = require('./bot');
 const aiDex = require('./ai-dex');
+const { tidy } = require('./tidy');
 const bot = new ShowdownBot({ url, difficultyFor });
 bot.connect();
 players.push(bot);
@@ -185,3 +186,15 @@ function check() {
 }
 check();
 setInterval(check, CHECK_MS);
+
+/*
+ * Garbage goes while there is little of it (src/tidy.js): what loading leaves behind, a team's 30 MB once
+ * the team is sent, and in a long battle what the turns add up to. Unasked, the heap grew to 165 MB in a
+ * Partner battle of which 120 were in use, and the process keeps most of what it once had.
+ */
+const { build } = bot.builder;
+bot.builder.build = function (...args) {
+	setImmediate(tidy);
+	return build.apply(this, args);
+};
+setInterval(tidy, 5000);

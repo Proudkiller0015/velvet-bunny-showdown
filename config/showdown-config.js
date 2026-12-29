@@ -2944,6 +2944,8 @@ exports.startuphook = function () {
 	replaySnapshots();
 	botIdle();
 	partnerMemory();
+	// The garbage of loading the dex, and of battles as they come: 25-45 ms each time (src/tidy.js).
+	setInterval(require('../../../src/tidy').tidy, 20000).unref();
 	goodbye();
 
 	setInterval(() => {
