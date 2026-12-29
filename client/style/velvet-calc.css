@@ -38,15 +38,30 @@ table.field .velvet-only .btn {
 	.wrapper {
 		padding: 0 0.5em;
 	}
+	/* (What is only read aloud takes no room.) */
+	span.visually-hidden {
+		max-width: 1px;
+		overflow: hidden;
+		white-space: nowrap;
+	}
 	.genSelection, .notationSelection, .modeSelection {
 		display: inline-block;
 		line-height: 2.1em;
 	}
 	.move-result-group {
 		min-width: 0;
+		flex-wrap: wrap;
+		gap: 0.7em 0;
 	}
-	.result-move-header {
-		margin-right: 0.5em;
+	.move-result-subgroup {
+		width: auto;
+		min-width: 50%;
+		flex: 1 1 22em;
+	}
+	.import-team-text, .import-name-text {
+		min-width: 0;
+		width: 100%;
+		box-sizing: border-box;
 	}
 	.panel {
 		float: none;

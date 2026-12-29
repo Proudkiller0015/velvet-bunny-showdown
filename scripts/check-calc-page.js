@@ -3,7 +3,7 @@
  * The calculator's page itself, in a real browser: its own buttons and menus are set to a fight, and the
  * number on it is held against a real battle of the server's.
  *
- *   node scripts/check-calc-page.js [rp|fangames] [--of=200] [--seed=1] [--port=8263]
+ *   node scripts/check-calc-page.js [rp|fangames] [--of=200] [--name=Technician] [--seed=1] [--port=8263]
  *
  * scripts/check-calc.js asks the calculation about everything; this asks whether the page asks it right.
  */
@@ -54,7 +54,7 @@ function fill(c, own) {
 		set(box.find('.ability'), mon.ability);
 		if (mon.gender === 'M' || mon.gender === 'F') box.find('.gender').val(mon.gender).change();
 		for (const move of moves) set(box.find('.move1 select.move-selector'), move);
-		set(box.find('.status'), mon.status ? STATUS[mon.status] : 'Healthy');
+		if (mon.status) set(box.find('.status'), STATUS[mon.status]);
 		if (mon.hp) box.find('.current-hp').val(Math.max(1, Math.floor(box.find('.max-hp').text() * mon.hp))).change();
 		if (mon.tera && c.tera) { set(box.find('.teraType'), mon.tera); box.find('.teraToggle').prop('checked', true).change(); }
 		for (const id of [...(mon.side || []), ...(mon.volatiles || []).map(id => `on:${id}`)]) {
@@ -81,7 +81,7 @@ async function main() {
 		for (const ruleset of asked.length ? asked : Object.keys(RULESETS)) {
 			const all = make(ruleset, battle.dexOf(ruleset), infoOf(ruleset), { seed: Number(flags.seed) || 1, size: 0.3 });
 			const every = Math.max(1, Math.floor(all.length / (Number(flags.of) || 200)));
-			const some = all.filter((c, i) => i % every === 0);
+			const some = all.filter((c, i) => (flags.name ? c.name === flags.name : i % every === 0));
 			await page.go(`calc.html?ruleset=${ruleset}`);
 			await page.until(`window.VelvetCalc && VelvetCalc.ruleset === ${JSON.stringify(ruleset)}`);
 			await page.wait(500);
