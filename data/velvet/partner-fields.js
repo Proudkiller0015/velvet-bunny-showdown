@@ -99,16 +99,17 @@ function floats(battle, ability) {
 		};
 	}
 }
+const SOLO = ['wishiwashi', 'wishiwashisevii'];
 /** Schooling at any HP: Wishiwashi comes in as a school, and `keepSchools` has it stay one. */
 const isSchool = pokemon => pokemon.hasAbility('schooling') && pokemon.baseSpecies.baseSpecies === 'Wishiwashi' && pokemon.level >= 20 && !pokemon.transformed;
 function school(pokemon) {
-	if (isSchool(pokemon) && pokemon.species.id === 'wishiwashi') pokemon.formeChange('Wishiwashi-School');
+	if (isSchool(pokemon) && SOLO.includes(pokemon.species.id)) pokemon.formeChange(`${pokemon.species.name}-School`);
 }
 function keepSchools() {
 	for (const pokemon of this.getAllPokemon()) {
 		const { formeChange } = pokemon;
 		pokemon.formeChange = function (species, ...rest) {
-			if (toID(species) === 'wishiwashi' && this.isActive && this.hp && isSchool(this)) return false;
+			if (SOLO.includes(toID(species)) && this.isActive && this.hp && isSchool(this)) return false;
 			return formeChange.call(this, species, ...rest);
 		};
 	}

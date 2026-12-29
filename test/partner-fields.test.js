@@ -926,6 +926,11 @@ const TESTS = {
 		b.p1.pokemon[1].hp = 3;
 		turn(b, 'switch 2');
 		is(b.p1.active[0].species.name, 'Wishiwashi-School', 'also as it comes in');
+		b = battle([holder(), mon('Wishiwashi-Sevii', '', ['splash'], { ability: 'Schooling' })], wall());
+		b.p1.pokemon[1].hp = 3;
+		turn(b, 'switch 2');
+		turn(b);
+		is(b.p1.active[0].species.name, 'Wishiwashi-Sevii-School', "Radical Red's into its own school");
 		for (const options of [{}, rain]) {
 			b = battle(holder({ ability: 'Rain Dish' }), wall(), options);
 			b.me.hp = 100;

@@ -233,6 +233,8 @@ const LIKE = {
 	papercut: 'cut', perfectglare: 'glare', primalscream: 'snarl', revup: 'spark', scorchedashes: 'willowisp', soundbarrier: 'safeguard', soundpledge: 'hypervoice',
 	starburst: 'photongeyser', stingfreeze: 'icefang', subwoofer: 'bodypress', sugarrush: 'playrough', thunderstruck: 'volttackle', tidaldragoon: 'dragonpulse',
 	velvetscales: 'spikes', voidstar: 'gigadrain', wilddance: 'thrash', xtransform: 'transform',
+	// Radical Red.
+	darkhole: 'darkvoid', dracobarrage: 'dracometeor',
 };
 // How a weather or terrain of theirs looks: an official one's picture (or none) in another colour, and the colour of its name.
 const FIELDS = {

@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "cdfd7a3c",
+	"version": "8fca5b95",
 	"formats": {
 		"gen9partnereverything": "",
 		"gen9partnerfields": "",
@@ -15,7 +15,8 @@ window.VelvetPartner = {
 		"gen9partnerinsurgence": "insurgence",
 		"gen9partnerprojectuntamed": "untamed",
 		"gen9partnervega": "vega",
-		"gen9partnerxenoverse": "xenoverse"
+		"gen9partnerxenoverse": "xenoverse",
+		"gen9partnerradicalred": "radicalred"
 	},
 	"fields": "gen9partnerfields",
 	"games": {
@@ -728,6 +729,38 @@ window.VelvetPartner = {
 			],
 			"type": [
 				"sound"
+			]
+		},
+		"radicalred": {
+			"name": "Radical Red",
+			"short": "RadR",
+			"move": [
+				"darkhole",
+				"dracobarrage"
+			],
+			"ability": [
+				"oraoraoraora",
+				"parasiticwaste",
+				"selfsufficient"
+			],
+			"item": [
+				"alcremiterr",
+				"appletuniterr",
+				"butterfriterr",
+				"centiskiterr",
+				"centiskitesevii",
+				"coalossiterr",
+				"copperajiterr",
+				"drednawiterr",
+				"flappliterr",
+				"garbodoriterr",
+				"kingleriterr",
+				"laprasiterr",
+				"machampiterr",
+				"orbeetliterr",
+				"sandaconditerr",
+				"snorlaxiterr",
+				"toxtricititerr"
 			]
 		}
 	}

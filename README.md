@@ -355,5 +355,8 @@ config/              Showdown config, copied into the package before boot
 - Partner: Xenoverse: Pokémon Xenoverse by Team WEEDle. The sprites are Dawn's copies, 38 of them from
   the [Pokémon Xenoverse Wiki](https://pokemon-xenoverse.fandom.com) (CC BY-SA). Abilities, moves and
   Acid Rain are written here from Dawn's public descriptions and the game's own data.
+- Partner: Radical Red: Pokémon Radical Red by soupercell, koala4 and their team. The sprites the
+  Dawn / Chromatic server does not have are from the
+  [Radical Red Pokédex](https://github.com/JwowSquared/Radical-Red-Pokedex).
 - Partner: Fields: the Fields of the Chromatic League (Dawn), from its public Field Manual; the idea and many of
   the effects are from Pokémon Reborn and Pokémon Rejuvenation. Backdrops: Pokémon Showdown.

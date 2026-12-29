@@ -1,13 +1,13 @@
 """
 The partner Pokemon's pictures, from the partner server's files to partner-pictures/.
 
-    python scripts/partner-pictures.py <folder with custom/, custom-back/ and icons/, ani/, ani-back/ and cries/>
+    python scripts/partner-pictures.py <folder with custom/, custom-back/ and icons/, ani/, ani-back/ and cries/> [game ...]
 
 partner-pictures/ is a folder to publish as it is (not committed: see PICTURES in
 client/js/velvet-partner.js, the one setting that says where the client gets them), with an index.json
 of what is in it. The games in HERE are also copied to client/sprites/partner/, which this server
 serves itself while that setting is empty. art/partner/pictures.json is the same index, committed, so
-scripts/build-partner.js needs no pictures.
+scripts/build-partner.js needs no pictures. With games named, only theirs are made and the rest of the index stays.
 
 The files are the ones art/partner/<game>.json name under "sprites", downloaded from the partner
 server's /sprites/ folder. Writes <id>.png, <id>-back.png and <id>-icon.png (and -f ones for a female
@@ -31,9 +31,10 @@ from PIL import Image, ImageOps, ImageSequence
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]
+ONLY = sys.argv[2:]
 OUT = os.path.join(ROOT, 'partner-pictures')
 CLIENT = os.path.join(ROOT, 'client', 'sprites', 'partner')
-HERE = ['rejuvenationreborn', 'infinity', 'digimon', 'uranium', 'insurgence', 'untamed', 'vega', 'xenoverse']
+HERE = ['rejuvenationreborn', 'infinity', 'digimon', 'uranium', 'insurgence', 'untamed', 'vega', 'xenoverse', 'radicalred']
 CRIES = os.path.join(ROOT, 'client', 'audio', 'cries', 'partner')
 for folder in (OUT, CLIENT, CRIES):
     os.makedirs(folder, exist_ok=True)
@@ -94,7 +95,12 @@ def moving(folder, name):
 
 
 index = {}
+if ONLY:
+    with open(os.path.join(ROOT, 'art', 'partner', 'pictures.json'), encoding='utf8') as f:
+        index = json.load(f)
 for key, files in names.items():
+    if ONLY and games[key[:-2] if key.endswith('-f') else key] not in ONLY:
+        continue
     ani = {}
     if 'ani' in files:
         ani[''] = moving('ani', files['ani'])

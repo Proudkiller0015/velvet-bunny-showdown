@@ -41,6 +41,7 @@ const GAMES = {
 	untamed: { name: 'Project Untamed', short: 'Untam' },
 	vega: { name: 'Vega', short: 'Vega' },
 	xenoverse: { name: 'Xenoverse', short: 'Xeno' },
+	radicalred: { name: 'Radical Red', short: 'RadR' },
 };
 const EVERYTHING = 'Everything';
 const FIELDS = 'Fields';
