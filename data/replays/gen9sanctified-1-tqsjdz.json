@@ -1,0 +1,12 @@
+{
+	"id": "gen9sanctified-1-tqsjdz",
+	"format": "[Gen 9] Sanctified",
+	"players": [
+		"Ptestsancti539",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Ptestsancti539\n|j|☆Velvet Bunny\n|t:|1798520704\n|gametype|singles\n|player|p1|Ptestsancti539|101|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Sanctified\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|clearpoke\n|poke|p1|Thagromise, F|\n|poke|p1|Helmorgid, F|\n|poke|p1|Navoknoxic, M|\n|poke|p1|Stakroach, F|\n|poke|p1|Somedeus|\n|poke|p1|Fayllow, F|\n|poke|p2|Empoleon-Dawn, F|\n|poke|p2|Latias-Sanctified, F|\n|poke|p2|Torterra-Dawn, F|\n|poke|p2|Weavile-Sanctified, M|\n|poke|p2|Latios-Sanctified, M|\n|poke|p2|Greninja-*, F|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798520709\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Thagromise|Thagromise, F|100/100\n|switch|p2a: Empoleon|Empoleon-Dawn, F|100/100\n|turn|1\n|\n|t:|1798520710\n|move|p2a: Empoleon|Stealth Rock|p1a: Thagromise\n|-sidestart|p1: Ptestsancti539|move: Stealth Rock\n|move|p1a: Thagromise|Double-Edge|p2a: Empoleon\n|-immune|p2a: Empoleon\n|\n|upkeep\n|turn|2\n|\n|t:|1798520712\n|move|p2a: Empoleon|Drying Curse|p1a: Thagromise\n|-damage|p1a: Thagromise|72/100\n|move|p1a: Thagromise|Double-Edge|p2a: Empoleon\n|-immune|p2a: Empoleon\n|\n|-heal|p1a: Thagromise|78/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798520712\n|move|p2a: Empoleon|Drying Curse|p1a: Thagromise\n|-crit|p1a: Thagromise\n|-damage|p1a: Thagromise|40/100\n|move|p1a: Thagromise|Double-Edge|p2a: Empoleon\n|-immune|p2a: Empoleon\n|\n|-heal|p1a: Thagromise|47/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798520713\n|move|p2a: Empoleon|Drying Curse|p1a: Thagromise\n|-damage|p1a: Thagromise|21/100\n|move|p1a: Thagromise|Double-Edge|p2a: Empoleon\n|-immune|p2a: Empoleon\n|\n|-heal|p1a: Thagromise|27/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798520714
+}
