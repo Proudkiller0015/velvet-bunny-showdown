@@ -37,6 +37,7 @@ const GAMES = {
 	infinity: { name: 'Infinity', short: 'Infin' },
 	digimon: { name: 'Digimon', short: 'Digi' },
 	uranium: { name: 'Uranium', short: 'Uran' },
+	insurgence: { name: 'Insurgence', short: 'Insur' },
 };
 const EVERYTHING = 'Everything';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -54,6 +55,26 @@ const each = key => Object.keys(GAMES).flatMap(id => list()[id][key]);
 /** A game's code. */
 const code = id => require(`./partner-${id}.js`);
 const all = key => Object.assign({}, ...Object.keys(GAMES).map(id => code(id)[key]));
+/**
+ * The games' versions of the engine's functions. One in a game's POKEMON, ACTIONS or BATTLE stands in for
+ * the engine's, and only one game can have it; one in its `wrap` is given what is there so far, so that
+ * several games can have their own.
+ */
+const engine = key => {
+	const out = {};
+	for (const id of Object.keys(GAMES)) {
+		for (const [name, own] of Object.entries(code(id)[key] || {})) {
+			if (out[name]) throw new Error(`partner: ${name} of ${key} is another game's already: put ${id}'s in its wrap`);
+			out[name] = own;
+		}
+	}
+	for (const id of Object.keys(GAMES)) {
+		for (const [name, around] of Object.entries((code(id).wrap || {})[key] || {})) {
+			out[name] = around(out[name] || function (...args) { return Object.getPrototypeOf(this)[name].apply(this, args); });
+		}
+	}
+	return out;
+};
 
 /** "9M": "tackle growl" and so on, as Showdown has it. Moves learned the same way share the array. */
 function unpack(packed) {
@@ -64,6 +85,10 @@ function unpack(packed) {
 	}
 	return { learnset };
 }
+
+/** What a Pokemon Mega Evolves into with a game's stone: none of the regional formes of an official one. */
+const megaOf = (item, species) => (item.game && item.megaStone && !/^(Alola|Galar|Hisui|Paldea)/.test(species.forme) &&
+	(item.megaStone[species.name] || (!species.game && item.megaStone[species.baseSpecies]))) || null;
 
 /** One handler of an official entry, wrapped, in this mod's table. */
 const change = (table, id, key, wrap) => {
@@ -130,6 +155,13 @@ exports.apply = (dex) => {
 		if (items) adopt(Items, items(Items), 'the item');
 	}
 	for (const id of Object.keys(GAMES)) if (code(id).patch) code(id).patch(dex.dataCache, change);
+	// A name of theirs is not short for an official one here ("Wildfire" for G-Max Wildfire). The other way
+	// round it is: a packed team is read with the official dex, which makes a Wildfire a G-Max Wildfire.
+	const own = new Set([...Object.keys(all('MOVES')), ...Object.keys(all('ABILITIES')), ...exports.ITEM_IDS, ...exports.SPECIES, ...exports.FORMES]);
+	const { getAlias } = dex;
+	const taken = {};
+	for (const id of own) if (getAlias.call(dex, id)) taken[getAlias.call(dex, id)] = id;
+	dex.getAlias = id => (own.has(id) ? undefined : taken[id] || getAlias.call(dex, id));
 };
 
 /** Whether the section's dex is in memory. */
@@ -151,17 +183,18 @@ exports.forget = () => {
  */
 const ACTIONS = {
 	canMegaEvo(pokemon) {
+		const item = pokemon.getItem();
+		if (item.game && item.megaStone) return megaOf(item, pokemon.baseSpecies);
 		if (!pokemon.baseSpecies.game) return Object.getPrototypeOf(this).canMegaEvo.call(this, pokemon);
-		const stone = pokemon.getItem().megaStone;
-		return (stone && stone[pokemon.baseSpecies.name]) || null;
+		return (item.megaStone && item.megaStone[pokemon.baseSpecies.name]) || null;
 	},
 };
 
 const late = (name, get) => Object.defineProperty(exports, name, { get, enumerable: true });
 /** The mod's own versions of the functions of a Pokemon, of `actions` and of the battle. */
-late('POKEMON', () => all('POKEMON'));
-late('ACTIONS', () => ({ ...all('ACTIONS'), ...ACTIONS }));
-late('BATTLE', () => all('BATTLE'));
+late('POKEMON', () => engine('POKEMON'));
+late('ACTIONS', () => ({ ...engine('ACTIONS'), ...ACTIONS }));
+late('BATTLE', () => engine('BATTLE'));
 
 exports.MOD = { id: 'gen9partner', gen: 9, inherit: 'gen9' };
 exports.GAMES = GAMES;
@@ -195,6 +228,11 @@ exports.formats = () => {
 		challengeShow: true,
 		tournamentShow: true,
 		rated: false,
+		/** `forcedForme` for a Pokemon of a game's own: Showdown's looks at the base species. */
+		onChangeSet(set) {
+			const { ownForme } = this.dex.items.get(set.item);
+			if (ownForme && this.dex.species.get(set.species).name === ownForme.of) set.species = ownForme.into;
+		},
 	};
 	return [
 		...Object.keys(GAMES).map(game => ({
@@ -206,8 +244,8 @@ exports.formats = () => {
 				const problems = evasive(this.dex, set);
 				const species = this.dex.species.get(set.species);
 				const item = this.dex.items.get(set.item);
-				// An official Pokemon plays here as what it Mega Evolves into with a stone of this game's.
-				const into = item.game === game && item.megaStone && (item.megaStone[species.name] || item.megaStone[species.baseSpecies]);
+				// An official Pokemon plays here as what it Mega Evolves or reverts into with an item of this game's.
+				const into = item.game === game && (item.isPrimalOrb ? item.itemUser.includes(species.baseSpecies) : megaOf(item, species));
 				if (species.exists && species.game !== game && !into) problems.push(`${species.name} is not from ${GAMES[game].name}: only that game's Pokémon are legal here. Partner: ${EVERYTHING} takes them all.`);
 				if (item.game && item.game !== game) problems.push(`${item.name} is not from ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
 				return problems;

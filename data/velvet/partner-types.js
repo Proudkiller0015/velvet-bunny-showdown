@@ -29,6 +29,8 @@ exports.TYPES = {
 	},
 	// Pokemon Infinity's ??? type under the name Dawn gives it: neutral to everything, both ways.
 	Neutral: { takes: {}, given: {} },
+	// Pokemon Insurgence: neutral to everything, both ways.
+	Crystal: { takes: {}, given: {} },
 };
 
 /**

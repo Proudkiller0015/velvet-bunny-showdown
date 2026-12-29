@@ -343,3 +343,7 @@ config/              Showdown config, copied into the package before boot
   [Pokémon Uranium Wiki](https://pokemon-uranium.fandom.com) (CC BY-SA). Abilities, moves and weathers
   ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown), MIT:
   `data/velvet/partner-licenses.txt`.
+- Partner: Insurgence: the Delta, armored and primal forms and more Megas of Pokémon Insurgence (thesuzerain
+  and the Insurgence team); data and sprites from what the Dawn / Chromatic server has public, the pictures
+  it lacks from the [Insurgence wiki](https://wiki.p-insurgence.com), and parts of the mechanics ported from
+  Pokéathlon's Showdown server, MIT.

@@ -56,6 +56,20 @@
 		var timer = setInterval(function () { if (piece() !== false || ++tries > 1200) clearInterval(timer); }, REPLAY ? 20 : 250);
 	}
 
+	/** Ours into one of the client's tables. A replay's player loads its data a second time, a new table over it: again, then. */
+	function lay(table, into) {
+		var on = null;
+		var piece = function () {
+			var now = table();
+			if (!now || (now !== on && into(now) === false)) return false;
+			on = now;
+		};
+		whenReady(piece);
+		if (!REPLAY) return;
+		var tries = 0;
+		var timer = setInterval(function () { piece(); if (++tries > 1500) clearInterval(timer); }, 20);
+	}
+
 	// ---- Loading.
 
 	var loaded = {};      // file -> true, or the promise of one on its way
@@ -106,7 +120,9 @@
 	/** Rows into one of the client's tables. A lookup made too early left a "does not exist" there. */
 	function rows(table, ours) {
 		if (!table) return false;
-		for (var id in ours) if (!table[id] || table[id].exists === false) table[id] = ours[id];
+		// Nor is a name of theirs short for an official one any more ("Wildfire" for G-Max Wildfire).
+		for (var id in window.BattleAliases ? ours : {}) delete window.BattleAliases[id];
+		for (id in ours) if (!table[id] || table[id].exists === false) table[id] = ours[id];
 	}
 	function takeGame(game, data) {
 		var id;
@@ -117,12 +133,12 @@
 		picked.sort();
 		hidden = {};
 		addArt(data);
-		whenReady(function () { return rows(window.BattlePokedex, data.species); });
-		whenReady(function () { return rows(window.BattleMovedex, data.moves); });
-		whenReady(function () { return rows(window.BattleAbilities, data.abilities); });
-		whenReady(function () { return rows(window.BattleItems, data.items); });
-		whenReady(function () { return addText(data); });
-		whenReady(function () { return addAnims(data.anims); });
+		lay(function () { return window.BattlePokedex; }, function (table) { return rows(table, data.species); });
+		lay(function () { return window.BattleMovedex; }, function (table) { return rows(table, data.moves); });
+		lay(function () { return window.BattleAbilities; }, function (table) { return rows(table, data.abilities); });
+		lay(function () { return window.BattleItems; }, function (table) { return rows(table, data.items); });
+		lay(function () { return window.BattleText && window.BattleText.en; }, function () { return addText(data); });
+		lay(function () { return window.BattleMoveAnims; }, function () { return addAnims(data.anims); });
 		addFields(data.fields);
 		whenReady(function () { return addSearch(data.search, data.aliases); });
 	}
@@ -210,7 +226,7 @@
 
 	// ---- Text and animations.
 
-	var WEATHERS = {};   // theirs: five turns, and nothing lengthens them
+	var WEATHERS = {};   // those of theirs that last five turns, whatever is held (New Moon has its rock, as official ones do)
 	function addText(data) {
 		var en = window.BattleText && window.BattleText.en;
 		if (!en || !en.Moves || !en.Abilities || !en.Items) return false;
@@ -223,15 +239,15 @@
 				var lines = data.text && data.text[id];
 				for (var line in lines || {}) entry[line] = lines[line];
 				// A weather's name and its "is hurt by" are looked for among the weathers.
-				if (lines && lines.weatherName && en.Default) { en.Default[id] = lines; WEATHERS[id] = 1; }
+				if (lines && lines.weatherName && en.Default) { en.Default[id] = lines; if (!lines.longer) WEATHERS[id] = 1; }
 			}
 		});
 	}
-	/** The background of a weather or terrain of theirs: { id: [an official one's picture, its colour, the text's] }. */
+	/** The background of a weather or terrain of theirs: { id: [an official one's picture or none, its colour, the text's] }. */
 	function addFields(fields) {
 		var css = '';
 		for (var id in fields || {}) {
-			css += '.' + id + 'weather{background:' + fields[id][1] + ' url(' + Dex.resourcePrefix + 'fx/' + fields[id][0] + ') no-repeat scroll left top;' +
+			css += '.' + id + 'weather{background:' + fields[id][1] + (fields[id][0] ? ' url(' + Dex.resourcePrefix + 'fx/' + fields[id][0] + ') no-repeat scroll left top' : '') + ';' +
 				'background-blend-mode:multiply;color:' + fields[id][2] + '}';
 		}
 		if (css) document.head.appendChild(document.createElement('style')).textContent = css;

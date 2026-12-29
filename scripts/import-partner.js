@@ -97,6 +97,9 @@ function read(source, game) {
 			const official = Dex.species.get(parts.slice(0, n).join('-'));
 			if (official.exists && official.name === parts.slice(0, n).join('-')) base = official;
 		}
+		// "Shadow-Mewtwo" says itself what it is a forme of.
+		const said = !base && Dex.species.get(from.baseSpecies || '');
+		if (said && said.exists) base = said;
 		// Or one of the fan game's own, which the source names; or it is one ("S51-A" is no forme of S51).
 		for (let of = from; !base && of.baseSpecies && of.baseSpecies !== of.name; of = source.pokedex[toID(of.baseSpecies)]) {
 			const own = source.pokedex[toID(of.baseSpecies)];
@@ -106,7 +109,7 @@ function read(source, game) {
 		const ours = !base || !Dex.species.get(base.name).exists;
 		const num = ours ? NUMS[toID(base ? base.name : from.name)] || (base || from).num : base.num;
 		const entry = { num, name: from.name };
-		if (base) Object.assign(entry, { baseSpecies: base.name, forme: from.name.slice(base.name.length + 1) });
+		if (base) Object.assign(entry, { baseSpecies: base.name, forme: from.name.startsWith(`${base.name}-`) ? from.name.slice(base.name.length + 1) : from.forme });
 		if (ours && from.genderRatio) entry.genderRatio = from.genderRatio;
 		for (const key of KEEP) if (from[key] !== undefined) entry[key] = from[key];
 		if (entry.requiredItems) entry.requiredItem = entry.requiredItems[0];

@@ -127,6 +127,11 @@ const power = (b, id) => {
 			taken.add(dex.data[table][id].num);
 		}
 	}
+	// A packed team is read with the official dex: a name of theirs that is short for an official one would
+	// be lost there. partner.js puts the one that is right again.
+	const ids = [...IDS, ...partner.MOVE_IDS, ...partner.ABILITY_IDS, ...partner.ITEM_IDS];
+	same(ids.filter(id => Dex.getAlias(id)), ['wildfire'], 'an official name is short for none of them but Wildfire');
+	same(ids.filter(id => dex.getAlias(id)), [], 'and here not for that either');
 	// The fan games' own types: in this dex, and in no other.
 	for (const [name, { takes, given }] of Object.entries(partner.TYPES)) {
 		const type = dex.types.get(name);
@@ -199,6 +204,13 @@ for (const [game, id] of [...Object.keys(partner.GAMES).map(g => [g, partner.for
 		assert.ok(validator.validateTeam([{ ...mon(s.name, ['protect']), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }]).some(p => p.includes(`${s.name} is not from ${partner.GAMES[game].name}`)), `${id} refuses ${s.name}`);
 	}
 	n++;
+	// What the clauses refuse was left out above; that, and nothing else, is what is wrong with it.
+	for (const move of BARRED) {
+		const who = members.map(m => dex.species.get(m)).find(s => (dex.species.getLearnsetData(s.id).learnset || {})[move] && !Object.values(s.abilities).some(a => EVASIVE.includes(a)));
+		if (!who) continue;
+		const why = validator.validateTeam([mon(who.name, [move], { item: who.requiredItem || '', gender: who.gender, evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } })]);
+		ok(why && why.length && why.every(p => /clause|banned/i.test(p) && p.includes(dex.moves.get(move).name)), `${id}: ${who.name}'s ${move} is refused by a clause alone: ${why}`);
+	}
 	if (id !== GAME && id !== FORMAT) continue;
 	const team = [mon('Gyarados-Aevian', ['Magma Drift', 'Dragon Dance']), mon('Parasect-Aevian', ['Stacking Shot']), mon('Bronzong-Aevian', ['Mirror Beam']),
 		mon('Golisopod-Aevian', ['Earthquake'], { item: 'Golisopite-A' })];
@@ -272,14 +284,21 @@ if (!quick) {
 	const NAMES = Object.fromEntries(Object.values(sources).flatMap(s => Object.values(s.pokedex)).map(s => [Dex.toID(s.name), s.name]));
 	let count = 0;
 	let customs = 0;
+	const theirOwn = {}; // another mod's own Pokemon by the name of one of these
 	for (const other of Dex.formats.all()) {
 		if (other.effectType !== 'Format' || other.section === 'Partner') continue;
 		const known = Dex.forFormat(other);
-		for (const id of IDS) assert.ok(!known.species.get(NAMES[id]).exists, `${other.name} has never heard of ${id}`);
+		const unknown = IDS.filter(id => {
+			const row = known.species.get(NAMES[id]);
+			if (!row.exists) return true;
+			assert.ok(!row.game && known.currentMod !== 'gen9partner', `${other.name} has never heard of ${id}`);
+			(theirOwn[known.currentMod] ||= new Set()).add(id);
+			return false;
+		});
 		n++;
 		if (other.team) continue; // no team of yours: the generated ones are below
 		const v = TeamValidator.get(other);
-		for (const id of IDS) {
+		for (const id of unknown) {
 			const set = { ...mon(NAMES[id], ['protect']), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } };
 			const problems = v.validateSet(set, {});
 			assert.ok(problems && problems.length, `${other.name} refuses ${id}`);
@@ -288,6 +307,7 @@ if (!quick) {
 		if (/customgame/.test(other.id)) customs++;
 		count++;
 	}
+	same(Object.fromEntries(Object.entries(theirOwn).map(([mod, ids]) => [mod, [...ids]])), { chatbats: ['typhlosionmega'] }, 'and only ChatBats has one of its own by the same name');
 	for (const [table, ids] of [['Moves', partner.MOVE_IDS], ['Abilities', partner.ABILITY_IDS], ['Items', partner.ITEM_IDS]]) {
 		for (const d of [Dex, Dex.mod('gen9rp')]) for (const id of ids) ok(!d.data[table][id], `${id} is not in ${d.currentMod}`);
 	}
@@ -637,7 +657,9 @@ step(`moves: all ${Object.keys(OWN.MOVES).length}`);
 			if (/^\|(win\||tie$)/m.test(chunk)) break;
 		}
 		ok(/^\|(win\||tie$)/m.test(log), `battle ${i + 1} finished`);
-		assert.ok(!/\|bigerror|undefined|NaN|\[object/i.test(log), `battle ${i + 1}: a clean log\n${(log.match(/.*(\|bigerror|undefined|NaN|\[object).*/i) || [])[0]}`);
+		// (NaN as it is written: Nanorepair is an ability.)
+		const wrong = log.split('\n').find(line => /\|bigerror|undefined|\[object/i.test(line) || /NaN/.test(line));
+		assert.ok(!wrong, `battle ${i + 1}: a clean log\n${wrong}`);
 		turns += (log.match(/^\|turn\|/gm) || []).length;
 	}
 	step(`20 battles to the end, ${turns} turns, ${played.size} of the ${partner.SPECIES.length} in them`);
@@ -649,12 +671,21 @@ step(`moves: all ${Object.keys(OWN.MOVES).length}`);
 	const aiDex = require('../src/ai-dex');
 	ok(!aiDex().species.get('gyaradosaevian').exists, 'the AI reads none of it before a Partner battle');
 	const builder = new TeamBuilder();
+	// What the AI and its calculator say to every official and RP name, and to every name short for one.
+	const { Dex: pkmn } = require('@pkmn/dex');
+	const rp = Dex.mod('gen9rp');
+	const TABLES = [['species', 'Pokedex'], ['moves', 'Moves'], ['abilities', 'Abilities'], ['items', 'Items']];
+	const asked = TABLES.map(([key, table]) => [key, [...new Set([...Object.keys(rp.data[table]), ...Object.keys(rp.data.Aliases || {}), ...(rp.loadAliases ? rp.loadAliases().keys() : [])])]]);
+	const answers = () => Object.fromEntries(asked.flatMap(([key, ids]) => ids.flatMap(id => [[`ai ${key} ${id}`, aiDex()[key].get(id).id], [`calculator ${key} ${id}`, pkmn[key].get(id).id]])));
+	const before = answers();
 	let aiTurns = 0;
 	let own = 0;
-	for (let i = 0; i < 2; i++) {
+	const battles = Object.keys(partner.GAMES).flatMap(game => (game === 'rejuvenationreborn' ? [game, game] : [game]));
+	for (let i = 0; i < battles.length; i++) {
+		const GAME = partner.formatId(battles[i]);
 		const streams = getPlayerStreams(new BattleStream());
 		const ai = { p1: new BattleAI({ difficulty: 'champion' }), p2: new BattleAI({ difficulty: 'champion' }) };
-		for (const player of Object.values(ai)) player.setFormat(`[Gen 9] Partner: ${REJUV}`);
+		for (const player of Object.values(ai)) player.setFormat(Dex.formats.get(GAME).name);
 		const teams = [0, 1].map(k => builder.build(GAME, (10 * i + k + 3) * 2654435761 >>> 0));
 		void streams.omniscient.write(`>start ${JSON.stringify({ formatid: GAME, seed: [i, 4, 4, 4] })}\n>player p1 ${JSON.stringify({ name: 'A', team: teams[0] })}\n>player p2 ${JSON.stringify({ name: 'B', team: teams[1] })}`);
 		await Promise.all(['p1', 'p2'].map(async who => {
@@ -679,7 +710,16 @@ step(`moves: all ${Object.keys(OWN.MOVES).length}`);
 	}
 	ok(aiDex().species.get('gyaradosaevian').exists && !aiDex().species.get('nosuchmon').exists, 'and knows them after one');
 	ok(own > 0, 'and uses their moves');
-	step(`2 battles of the server's player against itself, ${aiTurns} turns, ${own} of their own moves used`);
+	{
+		// Those same names mean the same to it now, but for the ones a fan game has in full.
+		const after = answers();
+		const changed = Object.keys(before).filter(key => before[key] !== after[key]);
+		const theirs = new Set([...partner.MOVE_IDS, ...partner.ABILITY_IDS, ...partner.ITEM_IDS, ...IDS]);
+		assert.ok(changed.every(key => theirs.has(key.split(' ')[2])), `an official name means something else: ${changed}`);
+		ok(Object.keys(before).length > 10000 && changed.every(key => !Object.hasOwn(rp.data.Moves, key.split(' ')[2]) && !Object.hasOwn(rp.data.Pokedex, key.split(' ')[2])), 'none of them official');
+		step(`an RP battle beside it asks as before: ${Object.keys(before).length} names, ${changed.length} changed (${[...new Set(changed.map(key => key.split(' ')[2]))]})`);
+	}
+	step(`${battles.length} battles of the server's player against itself, ${aiTurns} turns, ${own} of their own moves used`);
 
 	// ---- When nobody plays them they are let go of, and the next one to ask finds them again.
 	{

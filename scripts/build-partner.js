@@ -130,6 +130,16 @@ const TEXT = {
 		activate: '  {POKEMON} is protected by the Sticky Terrain!',
 	},
 	resuscitation: { activate: '  {POKEMON} came back in its Zombie Form!' },
+	newmoon: {
+		weatherName: 'New Moon', start: '  The sky darkened: there is a new moon!', end: '  The new moon passed!',
+		upkeep: '  (The sky is pitch-black.)', longer: true, // with a Dark Rock
+	},
+	jetstream: { start: '  A stream of air carries {TEAM}!', end: "  {TEAM}'s Jet Stream died down!" },
+	permafrost: { start: '  Frost covers the ground around {TEAM}!', end: '  The Permafrost around {TEAM} melted away!' },
+	livewire: { start: '  A live wire lies around {TEAM}!', end: '  The Livewire around {TEAM} is gone!' },
+	spiritaway: { prepare: '  {POKEMON} spirited {TARGET} away!', end: '  {POKEMON} was brought back!' },
+	regurgitation: { activate: '  The Pok\u00e9mon in its mouth attacks too!' },
+	proteanmaxima: { activate: '  {POKEMON} changes form for its move!' },
 	...Object.fromEntries(partner.ITEM_IDS.filter(id => id.endsWith('crest')).map(id => [id, { activate: "  {POKEMON}'s Crest lit up!" }])),
 };
 // The official move each of theirs is animated as.
@@ -164,12 +174,18 @@ const LIKE = {
 	causticbreath: 'dragonpulse', coralbreak: 'muddywater', drainlife: 'leechlife', flameimpact: 'firepunch', gemstoneglimmer: 'powergem', getlucky: 'psyshock',
 	goldenfist: 'forcepalm', infernalblade: 'bitterblade', instantcrush: 'extrasensory', laserpulse: 'triattack', metalcruncher: 'behemothbash', metalwhip: 'irontail',
 	skyfall: 'aeroblast', stickyterrain: 'psychicterrain', subduction: 'earthquake', suddenstrike: 'suckerpunch', thunderstorm: 'raindance',
+	// Insurgence.
+	achillesheel: 'lowkick', newmoon: 'darkvoid', darkmatter: 'hyperspacefury', lunarcannon: 'darkpulse', dracojet: 'dragonrush', dragonify: 'dragondance',
+	medusaray: 'powergem', jetstream: 'tailwind', drakonvoice: 'clangingscales', ancientroar: 'hypervoice', wildfire: 'willowisp', corrode: 'sludgebomb',
+	permafrost: 'haze', livewire: 'electricterrain', crystalrush: 'smartstrike', wormhole: 'psychocut', nanorepair: 'recover', spiritaway: 'skydrop',
+	morph: 'transform', retrograde: 'psychup',
 };
-// How a weather or terrain of theirs looks: an official one's picture in another colour, and the colour of its name.
+// How a weather or terrain of theirs looks: an official one's picture (or none) in another colour, and the colour of its name.
 const FIELDS = {
 	fallout: ['weather-sandstorm.png', '#8FE36B', '#1E4A12'],
 	thunderstorm: ['weather-raindance.jpg', '#8F8FB8', '#2A2A55'],
 	stickyterrain: ['weather-mistyterrain.png', '#B98AD6', '#3F1257'],
+	newmoon: ['', '#1b1830', '#b9aee0'],
 };
 for (const id of partner.MOVE_IDS) if (!LIKE[id] || !Dex.moves.get(LIKE[id]).exists) throw new Error(`no animation for ${id}`);
 

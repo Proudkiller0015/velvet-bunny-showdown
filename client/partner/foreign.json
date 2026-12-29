@@ -6,6 +6,7 @@
 	"types": {
 		"Nuclear": {"takes":{"fallout":3,"Bug":1,"Dark":1,"Dragon":1,"Electric":1,"Fairy":1,"Fighting":1,"Fire":1,"Flying":1,"Ghost":1,"Grass":1,"Ground":1,"Ice":1,"Normal":1,"Poison":1,"Psychic":1,"Rock":1,"Steel":1,"Water":1,"Nuclear":2},"given":{"Bug":1,"Dark":1,"Dragon":1,"Electric":1,"Fairy":1,"Fighting":1,"Fire":1,"Flying":1,"Ghost":1,"Grass":1,"Ground":1,"Ice":1,"Normal":1,"Poison":1,"Psychic":1,"Rock":1,"Steel":2,"Water":1}},
 		"Cosmic": {"takes":{"Fire":3,"Normal":2,"Cosmic":0},"given":{"Fairy":1,"Normal":1,"Psychic":2}},
-		"Neutral": {"takes":{},"given":{}}
+		"Neutral": {"takes":{},"given":{}},
+		"Crystal": {"takes":{},"given":{}}
 	}
 }

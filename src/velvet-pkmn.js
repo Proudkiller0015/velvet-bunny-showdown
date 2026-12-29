@@ -71,6 +71,11 @@ function patchPartnerData() {
 	const { MOVE_IDS, ABILITY_IDS, SPECIES, FORMES, LINKS, MOD } = require('pokemon-showdown/dist/data/velvet/partner.js');
 	const partner = () => require('pokemon-showdown').Dex.mod(MOD.id);
 	copyIn(MOVE_IDS.map(id => partner().moves.get(id)), ABILITY_IDS.map(id => partner().abilities.get(id)), [], []);
+	// Their names are not short for official ones.
+	const { data } = require('@pkmn/dex').Dex;
+	const short = [...MOVE_IDS, ...ABILITY_IDS, ...SPECIES, ...FORMES].filter(id => data.Aliases[id]);
+	if (short.length) data.Aliases = { ...data.Aliases };
+	for (const id of short) delete data.Aliases[id];
 	// There are many of them and a battle has twelve: a row is made when somebody reads it.
 	const { Species, FormatsData } = require('@pkmn/dex').Dex.data;
 	const tier = { tier: 'Partner', doublesTier: 'Partner', natDexTier: 'Partner' };

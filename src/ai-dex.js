@@ -17,8 +17,11 @@ function both(mine, theirs, about = []) {
 	const out = Object.create(mine);
 	out.get = name => {
 		const found = mine.get(name);
-		if (found && found.exists) return found;
+		// Unless the name is short for it, and theirs in full: "Wildfire", to RP, is G-Max Wildfire.
+		const id = typeof name === 'string' ? name.toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+		if (found && found.exists && (!id || found.id === id)) return found;
 		const other = theirs.get(name);
+		if (found && found.exists) return other && other.exists && other.id === id ? other : found;
 		return other && other.exists ? other : found;
 	};
 	const has = id => mine.get(id).exists || !theirs.get(id).exists;
