@@ -29,13 +29,15 @@ const types = require('./partner-types.js');
 
 /**
  * `name` and `gen` make the format and the mod. `from`: the Partner section's games whose code it plays with.
- * `types`: theirs that exist in it. `rules`, `bans` and `unbans`: where they are not Dawn's usual ones.
+ * `crit`: what a critical hit does, if not the generation's. `types`: theirs that exist in it. `rules`, `bans` and `unbans`: where they are not Dawn's usual ones.
  */
 const GAMES = {
 	infinity: { name: 'Infinity', gen: 6, from: ['infinity', 'digimon'], types: ['Cosmic', 'Neutral'] },
 	// Its trainers go up to level 120, and so do its battles between players.
 	insurgence: { name: 'Insurgence', gen: 6, from: ['insurgence'], types: ['Crystal'], level: 120, rules: ['Standard', 'Max Level = 120', 'Default Level = 120', 'Overflow Stat Mod'] },
 	uranium: { name: 'Uranium', gen: 6, from: ['uranium'], types: ['Nuclear'] },
+	// Its battles between players have critical hits of 1.5 times the damage, not the generation's 2. Regigigas is without its Slow Start by Titan.
+	xenoverse: { name: 'Xenoverse', gen: 5, from: ['xenoverse'], types: ['Sound'], crit: 1.5, bans: ['Uber', 'AG', 'Regigigas + Titan'] },
 	// Its own two moves that raise evasion go the way of Double Team, and Shadow Tag goes as in the generation's OU: Yamask and Cofagrigus, who have no other ability, are Uber for it.
 	blazingemerald: { name: 'Blazing Emerald', gen: 6, from: ['blazingemerald'], types: ['Neutral'], bans: ['Uber', 'AG', 'Shadow Tag', 'Audacity', 'Twirlenade'] },
 };
@@ -160,7 +162,7 @@ function apply(dex, id) {
 }
 /** Whether an official Pokemon came after a generation, by its number or its forme. */
 const LAST = [0, 151, 251, 386, 493, 649, 721, 809, 905, 1025];
-const late = (s, gen) => (s.gen || LAST.findIndex(n => s.num <= n)) > gen || /^(Alola|Galar|Hisui|Paldea)/.test(s.forme || '');
+const late = (s, gen) => (s.gen || LAST.findIndex(n => s.num <= n)) > gen || /^(Alola|Galar|Hisui|Paldea)/.test(s.forme || '') || (gen < 6 && /^(Mega|Primal)/.test(s.forme || ''));
 
 const sim = () => require('../../sim/dex').Dex;
 /** The generations each game's mod brought into memory that were not there before: { gen6infinity: ['gen6', 'gen7'] }. */
@@ -230,7 +232,7 @@ exports.draw = (id, turn = 0) => {
 };
 
 /** The formats, by the game above whose own one in the Fangames section each goes (partner.js puts them there). */
-exports.formats = () => Object.fromEntries(Object.entries(GAMES).map(([id, { name, gen, rules, bans, unbans }]) => [id, [{
+exports.formats = () => Object.fromEntries(Object.entries(GAMES).map(([id, { name, gen, rules, bans, unbans, crit }]) => [id, [{
 	name: nameOf(id),
 	mod: modOf(id),
 	desc: `Pok&eacute;mon ${name} as it is played: its custom Pok&eacute;mon and the official ones that are in the game, with the game's changes and tiers. Unranked.`,
@@ -244,6 +246,7 @@ exports.formats = () => Object.fromEntries(Object.entries(GAMES).map(([id, { nam
 	rated: false,
 	fanGame: id, // read by the bot's team builder too
 	onChangeSet: partner.parts.formeByItem,
+	...(crit ? { onModifyMove(move) { move.critModifier ||= crit; } } : {}),
 	onValidateSet(set) {
 		const species = this.dex.species.get(set.species);
 		const asked = sim().species.get(set.species);

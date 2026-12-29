@@ -182,6 +182,44 @@ const CASES = {
 		},
 		'the Stick is Barand\'s': () => is([dex.items.get('stick').onModifyCritRatio(1, { baseSpecies: { baseSpecies: 'Barand' } }), dex.items.get('stick').itemUser], [3, ['Barand', 'Barand-Nuclear']], 'two stages'),
 	},
+	xenoverse: {
+		'Fairy and Sound in a fifth generation': () => {
+			const on = (type, against) => (dex.getImmunity(type, against) ? dex.getEffectiveness(type, against) : null);
+			is([on('Fairy', ['Dragon']), on('Dragon', ['Fairy']), on('Steel', ['Fairy']), on('Fairy', ['Steel'])], [1, null, 1, -1], 'Fairy');
+			is([on('Sound', ['Flying']), on('Sound', ['Water']), on('Sound', ['Electric']), on('Electric', ['Sound']), on('Fairy', ['Sound'])], [1, 1, -1, 1, -1], 'Sound');
+			is([dex.species.get('Gardevoir').types, dex.moves.get('Hyper Voice').type, dex.moves.get('Moonlight').type], [['Psychic', 'Fairy'], 'Sound', 'Fairy'], 'who and what is of them');
+			ok(!Dex.forGen(5).types.get('Fairy').exists || Dex.forGen(5).types.get('Fairy').isNonstandard, 'and not in the generation itself');
+		},
+		'Titan and Elepunch by the rock': () => {
+			const gigas = item => use(mon('Regigigas', ['elepunch'], { ability: 'Titan', item }), mon('Snorlax', ['splash'], NONE));
+			for (const [item, type] of [['Heat Rock', 'Fire'], ['Damp Rock', 'Water'], ["King's Rock", 'Rock'], ['Smooth Rock', 'Electric'], ['Icy Rock', 'Ice']]) {
+				const { b, hits } = gigas(item);
+				is([b.me.getTypes(), hits[0].type], [['Normal', type], type], item);
+			}
+			is([gigas('').b.me.getTypes(), gigas('').hits[0].type], [['Normal'], 'Normal'], 'without one');
+			ok(refused(mon('Regigigas', ['elepunch'], { ability: 'Titan' })), 'banned with Titan');
+			is(refused(mon('Regigigas', ['elepunch'], { ability: 'Slow Start' })), null, 'and not with Slow Start');
+		},
+		'Defog clears both sides': () => {
+			const { b } = use(mon('Mew', ['defog'], NONE), mon('Snorlax', ['splash'], NONE), { before: x => { x.p1.addSideCondition('stealthrock', x.foe); x.p1.addSideCondition('velvetscales', x.foe); x.p2.addSideCondition('spikes', x.me); } });
+			is([Object.keys(b.p1.sideConditions), Object.keys(b.p2.sideConditions)], [[], []], 'nothing left');
+		},
+		'weather from an Ability stays': () => {
+			const b = battle(mon('Pelipper', ['splash'], { ability: 'Drizzle' }), mon('Mew'));
+			for (let i = 0; i < 7; i++) turn(b);
+			is(b.field.weather, 'raindance', 'rain');
+		},
+		'Megas, its own and official ones': () => {
+			for (const [name, item, into] of [['Audino', 'Audinite', 'Audino-Mega'], ['Luxray', 'Luxrite', 'Luxray-Mega'], ['Scizor', 'Scizorite', 'Scizor-Mega']]) {
+				const b = battle(mon(name, ['splash'], { item }), mon('Mew'));
+				turn(b, 'move 1 mega');
+				is(b.me.species.name, into, into);
+			}
+			is([dex.species.get('Audino-Mega').types, dex.species.get('Aggron-Mega').abilities[0]], [['Sound', 'Fairy'], 'Technician'], 'as the game has them');
+			ok(refused(mon('Pidgeot', ['fly'], { item: 'Pidgeotite' })), 'none that has no Mega there');
+			is(refused(mon('Snorlax', ['bodyslam'], { item: 'Assault Vest', ability: 'Thick Fat' })), null, 'its later items');
+		},
+	},
 	blazingemerald: {
 		'its own abilities for a kind of move': () => {
 			const at = (ability, move, foe = 'Snorlax') => use(mon('Mew', [move], { ability }), mon(foe, ['splash'], NONE)).damage;
@@ -283,11 +321,11 @@ const CASES = {
 function mechanics() {
 	const { gen } = dex;
 	const effective = (type, on) => (dex.getImmunity(type, on) ? dex.getEffectiveness(type, on) : null);
-	is([effective('Dark', ['Steel']), effective('Ghost', ['Steel'])], gen >= 6 ? [0, 0] : [-1, -1], 'Steel against Dark and Ghost');
+	is([effective('Dark', ['Steel']), effective('Ghost', ['Steel'])], gen >= 6 || id === 'xenoverse' ? [0, 0] : [-1, -1], 'Steel against Dark and Ghost');
 	if (gen >= 6) is([effective('Dragon', ['Fairy']), effective('Fairy', ['Dragon'])], [null, 1], 'Fairy');
 	// A critical hit is 1.5 times the damage since the sixth, and paralysis halves Speed since the seventh.
 	const crit = lucky => use(mon('Mew', ['swift'], NONE), mon('Mew', ['splash'], NONE), { lucky }).damage;
-	near(crit(true) / crit(false), gen >= 6 ? 1.5 : 2, 'a critical hit');
+	near(crit(true) / crit(false), fangame.GAMES[id].crit || (gen >= 6 ? 1.5 : 2), 'a critical hit');
 	const b = battle(mon('Mew', ['splash'], NONE), mon('Mew', ['splash'], NONE));
 	const before = b.me.getStat('spe');
 	b.me.setStatus('par');

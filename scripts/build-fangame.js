@@ -154,6 +154,8 @@ function build(id) {
 	out.tiers = Object.entries(tiers);
 	out.own = ownOf(id, dex);
 	out.types = (types || []).map(type => type.toLowerCase());
+	// Before the sixth generation the client has no Fairy and another Steel.
+	if (dex.gen < 6) out.chart = Object.fromEntries(dex.types.all().filter(type => type.exists && !type.isNonstandard || (types || []).includes(type.name)).filter(type => !same(type.damageTaken, plain.types.get(type.name).damageTaken) || plain.types.get(type.name).isNonstandard).map(type => [type.id, type.damageTaken]));
 	const all = Object.values(out.changes.pokemon);
 	const real = all.filter(change => Object.keys(change).join() !== 'moves').length;
 	console.log(`  ${ruleset ? ruleset.name : fangame.nameOf(id)}: ${members.length} Pokemon, ${customs.size} custom; changed: ${real} Pokemon and ${all.length - real} more in their moves alone, ` +

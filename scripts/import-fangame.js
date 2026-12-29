@@ -107,7 +107,7 @@ for (const [game, { gen, from }] of Object.entries(GAMES)) {
 	}
 
 	// Of a later generation, or another fan game's.
-	const abilities = new Set([...words(out.customs).map(id => SPECIES[id]), ...Object.values(out.species)].flatMap(s => Object.values(s.abilities || {})).map(toID));
+	const abilities = new Set([...words(out.customs).map(id => SPECIES[id]), ...words(out.dex).map(id => out.species[id]?.abilities ? {} : dex.species.get(id)), ...Object.values(out.species)].flatMap(s => Object.values(s.abilities || {})).map(toID));
 	const own = new Set([...from, game]);
 	const borrow = {};
 	const later = { moves: [], abilities: [] };

@@ -72,6 +72,12 @@
 		var dex = window.Dex.mod(mod);
 		if (dex.velvetFan !== id) {
 			dex.velvetFan = id;
+			// Types of an older generation that this game has otherwise: Fairy in a fifth.
+			for (var type in data.chart) {
+				dex.cache.Types[type] = Object.assign({}, window.Dex.types.get(type), { exists: true, isNonstandard: null, damageTaken: data.chart[type] });
+				var names = dex.types.names(), called = type.charAt(0).toUpperCase() + type.slice(1);
+				if (names.length && names.indexOf(called) < 0) names.push(called);
+			}
 			// What a move does here is told in the game's words, after the number that is new.
 			var get = dex.text.get;
 			dex.text = Object.assign({}, dex.text, { get: function (effect) {
