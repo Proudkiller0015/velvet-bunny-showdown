@@ -40,12 +40,14 @@ A rebuild has to be followed by
 node scripts/patch-showdex.js
 ```
 
-It changes `main.js` in three places, marked `/*velvet*/`, and stops if it does not find one of them:
+It changes `main.js` in four places and stops if it does not find one of them:
 
 - where it calculates, it asks `window.VelvetShowdex` (`client/js/velvet-showdex.js`) first, which answers
   for RP and the Fangames and leaves every other format to Showdex
 - the Pokemon of a game's own OU are that game's
 - its panel is drawn again when our files have arrived
+- a set with a Mega Stone: Showdown's data says what a stone does in another way since this version was made,
+  and no set of a generation with Megas arrived any more
 
 RP's tables and the Bird type, which were once put into its calculator by hand, are gone: the server's own
 simulator knows them. How that works: docs/calculators.md. Whether it is right: `scripts/check-calc-panel.js`.

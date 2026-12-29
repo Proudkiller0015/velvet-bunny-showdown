@@ -7,10 +7,11 @@
  * Showdex is one sealed file with its calculator inside. There is no way in from outside, so the file is
  * edited, which is fine: we serve it ourselves and rebuild it deliberately (see client/showdex/README.md).
  *
- * Three places are enough. Where it calculates a matchup it asks window.VelvetShowdex instead
+ * Three places let us in. Where it calculates a matchup it asks window.VelvetShowdex instead
  * (client/js/velvet-showdex.js), which hands an official format's straight back to it. Where it asks for the
  * Pokemon of a format it gets those of a game's own OU. And the hook its
  * panels are drawn by takes part in being drawn again, for when our files arrive after the first numbers.
+ * A fourth mends what today's Showdown data broke in this version: the sets of generations with Megas.
  *
  * Until December 2026 this put RP's tables into the calculator's own. They are taken out here: they knew no
  * effects, and they gave the official formats RP's stats.
@@ -65,6 +66,11 @@ if (source.includes(MARK)) {
 	// getDexForFormat(format): a game's own OU has a dex of its own.
 	once('the dex of a format', /if\("number"==typeof (\w)\)return \1>0\?Dex\.forGen\(\1\):Dex;var (\w)=(\w+)\(\1\);(?=if\(\2\.includes\("letsgo"\)\))/, (all, format, id) =>
 		`${all}var V=window.VelvetShowdex&&window.VelvetShowdex.dexOf(${id});if(V)return V;`);
+
+	// A set with a Mega Stone is the Mega's. The stone was one name once and is { Charizard: "Charizard-Mega-X" }
+	// now, which stopped every set of a generation with Megas from arriving.
+	once('the stone of a set', /(,(\w)=null===\((\w)=\w\.items\.get\((\w)\.item\)\)\|\|void 0===\3\?void 0:\3\.megaStone;)(?=\2&&\4\.speciesForme!==\2&&)/, (all, start, stone, item, set) =>
+		`${start}${stone}=${stone}&&"object"==typeof ${stone}?${stone}[${set}.speciesForme]||(Object.values(${stone}).includes(${set}.speciesForme)?${set}.speciesForme:""):${stone};`);
 
 	// useSmogonMatchup(): `var wd=function(e,r){var t=vv();return n.useCallback(function(n){return ld(e,n,...)},[r,t,e])}`
 	once('drawing again', new RegExp(`(=function\\(\\w,\\w\\)\\{var \\w=\\w+\\(\\))(;return (\\w)\\.useCallback\\(function\\(\\w\\)\\{return ${matchup}\\(.{0,900}?\\)\\},\\[\\w,\\w,\\w)\\]\\)\\}`), (all, start, middle, react) =>

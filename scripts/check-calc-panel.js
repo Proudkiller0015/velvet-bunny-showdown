@@ -5,6 +5,7 @@
  *
  *   PORT=8263 npm start       (a server of your own, beside it)
  *   node scripts/check-calc-panel.js [official|rp|fangames|gen6infinity ...] [--at=127.0.0.1:8263] [--of=300] [--seed=1] [--show=8]
+ *       [--page=/other.html]  another client page, whose panel may calculate as it likes
  *
  * Two guests begin a battle in the ruleset's format, and a browser looks on until its panel has calculated
  * something. From then on that battle is what we say it is: for each fight the panel's own Pokemon, sides
@@ -82,7 +83,7 @@ function ask(c, now, official) {
 		const nothing = { hp: null, atk: null, def: null, spa: null, spd: null, spe: null };
 		return {
 			...like, calcdexId: `${like.calcdexId}${key}`, playerKey: key, source: 'server', speciesForme: seen.species, types: species.types.slice(), dirtyTypes: [], baseStats: { ...species.baseStats }, dirtyBaseStats: nothing, transformedForme: null, transformedBaseStats: null,
-			level: seen.level, gender: seen.gender, ability: seen.ability, dirtyAbility: null, abilityToggled: ['Multiscale', 'Shadow Shield'].includes(seen.ability) ? seen.hp === seen.maxhp : !OFF.includes(seen.ability),
+			level: seen.level, gender: seen.gender, ability: seen.ability, dirtyAbility: null, abilityToggled: ['Multiscale', 'Shadow Shield'].includes(seen.ability) ? seen.hp === seen.maxhp : ['Protosynthesis', 'Quark Drive'].includes(seen.ability) ? seen.volatiles.includes(seen.ability.toLowerCase().replace(' ', '')) : !OFF.includes(seen.ability),
 			item: seen.item || null, dirtyItem: null, nature: asked.nature || 'Serious', evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, ...asked.evs }, ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31, ...asked.ivs },
 			hp: seen.hp, dirtyHp: null, maxhp: seen.maxhp, spreadStats: seen.stats, status: seen.status, dirtyStatus: null, boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, ...seen.boosts }, dirtyBoosts: {}, autoBoostMap: {},
 			volatiles: Object.fromEntries(seen.volatiles.map(id => [id, [id]])), teraType: asked.tera && c.tera ? asked.tera : species.types[0], dirtyTeraType: null, terastallized: !!(asked.tera && c.tera && key === 'p1'),
@@ -135,7 +136,7 @@ async function look(ruleset, page) {
 	if (!await until(() => two[0].room)) throw new Error(`no battle: ${two.flatMap(guest => guest.said).join(' ')}`);
 	const { room } = two[0];
 	try {
-		await page.send('Page.navigate', { url: `http://${AT}/` });
+		await page.send('Page.navigate', { url: `http://${AT}${flags.page || '/'}` });
 		await page.until("!!(window.app && app.rooms['view-hellodex'] && app.rooms.lobby && window.VelvetShowdex)", 90);
 		await page.wait(1500);
 		await page.run(`void (() => { const { calculate } = VelvetShowdex; VelvetShowdex.calculate = function (calc, args, about) {
@@ -147,7 +148,7 @@ async function look(ruleset, page) {
 			await page.wait(4000);
 		}
 		await page.until('!!window.velvetAbout', 60);
-		if (!official) await page.until(`!!(window.VelvetEngine && VELVET_RULESETS.find(r => r.id === ${JSON.stringify(ruleset)}).ready)`, 60);
+		if (!official && !flags.page) await page.until(`!!(window.VelvetEngine && VELVET_RULESETS.find(r => r.id === ${JSON.stringify(ruleset)}).ready)`, 60);
 
 		const all = make(ruleset, battle.dexOf(ruleset), infoOf(ruleset), { seed: Number(flags.seed) || 1, size: 0.3 });
 		const every = Math.max(1, Math.floor(all.length / (Number(flags.of) || 300)));
@@ -158,7 +159,7 @@ async function look(ruleset, page) {
 			if (want.skip) continue;
 			tally.of++;
 			let got;
-			try { got = await page.run(`(${ask})(${JSON.stringify(c)}, ${JSON.stringify(battle.now(ruleset, c))}, ${official})`); } catch (error) { got = { hits: [], error: error.message.split('\n')[0] }; }
+			try { got = await page.run(`(${ask})(${JSON.stringify(c)}, ${JSON.stringify(battle.now(ruleset, c))}, ${official || !!flags.page})`); } catch (error) { got = { hits: [], error: error.message.split('\n')[0] }; }
 			const fine = !got.error && (want.hits.length === got.hits.length || (want.out && got.hits.length > want.hits.length)) && want.hits.every((rolls, i) => rolls.every((damage, j) => damage === null || damage === got.hits[i][j]));
 			if (fine) tally.same++;
 			else if (show-- > 0) console.log(`  ${c.about}:${c.name}: battle ${want.hits.map(h => `${h[0]}-${h[15]}`) || 'nothing'} panel ${got.error || got.hits.map(h => `${h[0]}-${h[15]}`) || 'nothing'} | ${got.words} | ${JSON.stringify(c)}`);

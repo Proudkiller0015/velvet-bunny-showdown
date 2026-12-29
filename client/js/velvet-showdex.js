@@ -97,8 +97,12 @@
 		var overrides = {};
 		if (typeof typed.basePower === 'number') overrides.basePower = typed.basePower;
 		['type', 'category'].forEach(function (key) { if (typed[key]) overrides[key] = typed[key]; });
+		// How often it hits and whether it always lands a critical hit are the format's own as well: Showdex
+		// goes by the official move of that name. Two to five hits it guesses by ability and item, as it shows.
+		var ours = window.VelvetEngine.dex(ruleset.mod).moves.get(move.originalName || move.name);
+		var always = typed.alwaysCriticalHits === undefined ? !!ours.willCrit : typed.alwaysCriticalHits;
 		var asked = {
-			name: move.originalName || move.name, isCrit: move.isCrit, hits: move.hits, timesUsed: move.timesUsed, timesUsedWithMetronome: move.timesUsedWithMetronome,
+			name: move.originalName || move.name, isCrit: !!about.pokemon.criticalHit || always, hits: typed.hits || (Array.isArray(ours.multihit) && move.hits > 1 ? move.hits : undefined), timesUsed: move.timesUsed, timesUsedWithMetronome: move.timesUsedWithMetronome,
 			useZ: move.useZ, useMax: move.useMax, isStellarFirstUse: move.isStellarFirstUse, overrides: overrides,
 		};
 
@@ -133,10 +137,28 @@
 		return result;
 	}
 
+	/**
+	 * The client has one set of tables, with RP's changes in them or without (js/velvet-data.js). The panel gets
+	 * those of the battle it is about, and who else reads them finds them as they were.
+	 */
+	var before = null;
+	function rowsOf(format) {
+		var rp = window.VelvetRp;
+		if (!rp || !/^gen\d+\w/.test(format) || rp.isRpFormat(format) === rp.isOn()) return;
+		if (before === null) {
+			before = rp.isOn();
+			setTimeout(function () { rp.set(before); before = null; }, 0);
+		}
+		rp.set(!rp.isOn(), format);
+	}
+
 	window.VelvetShowdex = {
 		calculate: calculate,
 		/** The client's dex of a format that has its own (js/velvet-fangame.js). */
-		dexOf: function (format) { return window.VelvetPartner && window.VelvetPartner.fanDex ? window.VelvetPartner.fanDex(format) : null; },
+		dexOf: function (format) {
+			rowsOf(format);
+			return window.VelvetPartner && window.VelvetPartner.fanDex ? window.VelvetPartner.fanDex(format) : null;
+		},
 		/** A panel's way to be drawn again: kept until there is something new to draw. */
 		watch: function (render, matchup) {
 			panels.add(render);
