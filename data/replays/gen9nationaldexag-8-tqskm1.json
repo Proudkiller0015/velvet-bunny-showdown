@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-8-tqskm1",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798522780\n|gametype|singles\n|badge|p1|silver|gen9nationaldexag|2-2\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1429\n|player|p2|Quinjets|266|1434\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Dragapult, F|\n|poke|p1|Skarmory, F|\n|poke|p1|Ting-Lu|\n|poke|p1|Deoxys-Speed|\n|poke|p1|Cinderace, F|\n|poke|p1|Kyurem-Black|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798522794\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-Black|100/100\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|-ability|p1a: Kyurem|Teravolt\n|turn|1\n|\n|t:|1798522796\n|move|p2a: Bike|Draco Meteor|p1a: Kyurem\n|-supereffective|p1a: Kyurem\n|-damage|p1a: Kyurem|0 fnt\n|-unboost|p2a: Bike|spa|2\n|faint|p1a: Kyurem\n|\n|upkeep\n|\n|t:|1798522796\n|switch|p1a: Ting-Lu|Ting-Lu|100/100\n|-ability|p1a: Ting-Lu|Vessel of Ruin\n|turn|2\n|\n|t:|1798522803\n|switch|p2a: Mumble|Iron Bundle|100/100\n|-item|p2a: Mumble|Air Balloon\n|-activate|p2a: Mumble|ability: Quark Drive\n|-start|p2a: Mumble|quarkdrivespe\n|move|p1a: Ting-Lu|Earthquake|p2a: Mumble\n|-immune|p2a: Mumble\n|\n|upkeep\n|turn|3\n|\n|t:|1798522808\n|move|p2a: Mumble|Hydro Pump|p1a: Ting-Lu\n|-supereffective|p1a: Ting-Lu\n|-damage|p1a: Ting-Lu|55/100\n|-enditem|p1a: Ting-Lu|Red Card|[of] p2a: Mumble\n|-end|p2a: Mumble|Quark Drive|[silent]\n|drag|p2a: Bike|Miraidon|100/100\n|-activate|p2a: Bike|ability: Hadron Engine\n|move|p1a: Ting-Lu|Ruination|p2a: Bike\n|-damage|p2a: Bike|51/100\n|\n|upkeep\n|turn|4\n|\n|t:|1798522819\n|switch|p2a: Mumble|Iron Bundle|100/100\n|-item|p2a: Mumble|Air Balloon\n|-activate|p2a: Mumble|ability: Quark Drive\n|-start|p2a: Mumble|quarkdrivespe\n|move|p1a: Ting-Lu|Earthquake|p2a: Mumble\n|-immune|p2a: Mumble\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798522821
+}
