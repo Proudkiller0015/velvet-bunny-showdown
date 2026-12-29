@@ -42,6 +42,12 @@ table.field .velvet-only .btn {
 		display: inline-block;
 		line-height: 2.1em;
 	}
+	.move-result-group {
+		min-width: 0;
+	}
+	.result-move-header {
+		margin-right: 0.5em;
+	}
 	.panel {
 		float: none;
 		display: block;

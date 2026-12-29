@@ -55,6 +55,8 @@ exports.open = async ({ port = 8263, width = 1400, height = 1000, phone = false,
 			delete waiting[message.id];
 			return message.error ? failed(new Error(message.error.message)) : done(message.result);
 		}
+		// A question box holds up the whole page until it is answered.
+		if (message.method === 'Page.javascriptDialogOpening') { said.push(`it asked: ${message.params.message}`); send('Page.handleJavaScriptDialog', { accept: true }); }
 		if (message.method === 'Runtime.exceptionThrown') { const d = message.params.exceptionDetails; said.push(`error: ${(d.exception && d.exception.description) || d.text}`); }
 		if (message.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(message.params.type)) said.push(`${message.params.type}: ${message.params.args.map(a => a.value || a.description).join(' ')}`);
 		if (message.method === 'Network.loadingFinished') heard.push(message.params.encodedDataLength);

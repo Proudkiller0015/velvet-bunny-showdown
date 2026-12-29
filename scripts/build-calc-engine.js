@@ -14,7 +14,7 @@
  * asks it) and one file for each ruleset (its mod and the data/velvet files that takes). A page fetches the
  * engine and a ruleset's file when that ruleset is wanted, not before.
  *
- * A new ruleset is a mod on the server and a line in RULESETS below. See docs/calculators.md.
+ * A new ruleset is a mod on the server and a line in calc-engine/rulesets.js. See docs/calculators.md.
  */
 
 const fs = require('fs');
@@ -165,7 +165,8 @@ const rulesets = Object.entries(RULESETS).map(([id, { name, mod, formats }]) => 
 	weathers.delete('');
 	terrains.delete('');
 	const places = Object.keys(RULESETS[id].files).length && RULESETS[id].files.includes('data/velvet/partner-fields.js') ? Object.entries(engine.require('./data/velvet/partner-fields.js').FIELDS).map(([place, field]) => [place, field.name]) : [];
-	const named = list => by([...list].filter(isNew).map(condition => [condition, title(condition)]));
+	// (Hail is official, but the ninth generation's page has no button for it.)
+	const named = list => by([...list].filter(condition => isNew(condition) || condition === 'hail').map(condition => [condition, title(condition)]));
 	return { id, name, mod, formats, brings, enters, weathers: named(weathers), terrains: named(terrains), places: by(places), sides: by(sides) };
 });
 fs.writeFileSync(path.join(ROOT, 'client', 'js', 'velvet-calc-rulesets.js'), `/**

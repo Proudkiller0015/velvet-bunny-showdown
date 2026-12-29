@@ -33,14 +33,18 @@ const WEATHERS = ['sunnyday', 'raindance', 'sandstorm', 'hail', 'snowscape', 'de
 const TERRAINS = ['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain'];
 const { FIELDS } = require(path.join(VELVET, 'partner-fields.js'));
 
-function check(ruleset, calculator) {
+/** What a ruleset's battlefield can be like. */
+function infoOf(ruleset) {
 	const said = window.VELVET_RULESETS.find(r => r.id === ruleset) || { weathers: [], terrains: [], sides: [], places: [] };
 	const ids = list => list.map(([id]) => id);
-	const info = {
-		weathers: [...WEATHERS, ...ids(said.weathers)], newWeathers: ids(said.weathers), terrains: [...TERRAINS, ...ids(said.terrains)], newTerrains: ids(said.terrains),
+	return {
+		weathers: [...new Set([...WEATHERS, ...ids(said.weathers)])], newWeathers: ids(said.weathers), terrains: [...TERRAINS, ...ids(said.terrains)], newTerrains: ids(said.terrains),
 		sides: ids(said.sides), places: ids(said.places), FIELDS,
 	};
-	const all = cases.make(ruleset, server.dexOf(ruleset), info, { seed: Number(option('seed', 1)), size: Number(option('size', 0.25)), only: option('only') && option('only').split(',') })
+}
+
+function check(ruleset, calculator) {
+	const all = cases.make(ruleset, server.dexOf(ruleset), infoOf(ruleset), { seed: Number(option('seed', 1)), size: Number(option('size', 0.25)), only: option('only') && option('only').split(',') })
 		.filter((_, i) => i % parts === part - 1);
 	const tally = {};
 	const wrong = [];
@@ -81,4 +85,4 @@ if (require.main === module) {
 	}
 	if (option('json')) fs.writeFileSync(option('json'), JSON.stringify(results));
 }
-module.exports = { check };
+module.exports = { check, infoOf };

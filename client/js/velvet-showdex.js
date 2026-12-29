@@ -1,0 +1,122 @@
+/**
+ * The calculator panel in a battle (Showdex, client/showdex), with this server's own rules.
+ *
+ * Showdex works out every number in one place. scripts/patch-showdex.js has it ask here instead. In an
+ * official format nothing changes: its own calculation is called and its answer handed back. In one of our
+ * formats (VELVET_RULESETS, js/velvet-calc-rulesets.js) the attack is made by the simulator the server
+ * itself runs, as on the calculator's page: see docs/calculators.md. That is fetched when a battle in such a
+ * format is first calculated, and the panel works its numbers out again once it is there.
+ *
+ * What the panel has no switch for (our weathers and terrains, the Field, a Tar Shot) is read from the battle.
+ */
+(function () {
+	'use strict';
+
+	var RULESETS = window.VELVET_RULESETS || [];
+	var toID = function (text) { return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); };
+	var own = function (list, id) { return list.some(function (thing) { return thing[0] === id; }); };
+	var stamp = (/\?(.*)$/.exec((document.currentScript || {}).src || '') || [])[1];
+
+	/* The files, once each, and who wants to know when they are there. */
+	var files = {};
+	var panels = new Set();
+	function load(file) {
+		return files[file] = files[file] || new Promise(function (done, failed) {
+			var script = document.createElement('script');
+			script.src = '/calc/' + file + (stamp ? '?' + stamp : '');
+			script.onload = done;
+			script.onerror = function () { delete files[file]; failed(new Error(script.src + ' did not load')); };
+			document.head.appendChild(script);
+		});
+	}
+	function fetchRuleset(ruleset) {
+		if (ruleset.fetching) return;
+		ruleset.fetching = true;
+		load('engine.js').then(function () { return load(ruleset.id + '.js'); }).then(function () {
+			ruleset.ready = true;
+			var again = Array.from(panels);
+			panels.clear();
+			again.forEach(function (render) { render(function (n) { return n + 1; }); });
+		}, function (error) {
+			// The next number asked for tries again, but not at once.
+			setTimeout(function () { ruleset.fetching = false; }, 15000);
+			console.error('velvet-showdex:', error);
+		});
+	}
+
+	/** The battle itself, and the format its room is named after. (Showdex takes parts of a format's name off.) */
+	function roomOf(state) {
+		var room = window.app && window.app.rooms && window.app.rooms[state.battleId];
+		var id = (/^battle-([a-z0-9]+)-/.exec(state.battleId || '') || [])[1];
+		return { battle: room && room.battle, format: id || toID(state.format) };
+	}
+
+	/** What the panel says of a Pokemon, as the engine wants it. */
+	function side(theirs, pokemon) {
+		// An ability with a tick box that is off is given to the calculation as another one.
+		var ability = pokemon.dirtyAbility || pokemon.ability;
+		var off = ability && theirs.ability !== ability;
+		if (off) theirs.ability = ability;
+		return off;
+	}
+
+	function calculate(calc, args, about) {
+		var room = roomOf(about.state);
+		var ruleset = RULESETS.find(function (r) { return r.formats.indexOf(room.format) >= 0; });
+		if (!ruleset) return calc.calculate.apply(null, args);
+		var gen = args[0], attacker = args[1], defender = args[2], move = args[3], field = args[4];
+		if (!ruleset.ready) {
+			fetchRuleset(ruleset);
+			return calc.calculate.apply(null, args);
+		}
+
+		var from = attacker.clone(), to = defender.clone();
+		var offs = [];
+		if (side(from, about.pokemon)) offs.push(from.ability);
+		if (side(to, about.foe)) offs.push(to.ability);
+
+		// Only what the player typed: what Showdex works out itself (a type, a power) the engine does too.
+		var typed = (about.pokemon.moveOverrides || {})[about.move] || {};
+		var overrides = {};
+		if (typeof typed.basePower === 'number') overrides.basePower = typed.basePower;
+		['type', 'category'].forEach(function (key) { if (typed[key]) overrides[key] = typed[key]; });
+		var asked = {
+			name: move.originalName || move.name, isCrit: move.isCrit, hits: move.hits, timesUsed: move.timesUsed, timesUsedWithMetronome: move.timesUsedWithMetronome,
+			useZ: move.useZ, useMax: move.useMax, isStellarFirstUse: move.isStellarFirstUse, overrides: overrides,
+		};
+
+		var there = field.clone();
+		var battle = room.battle;
+		var place = '';
+		if (battle) {
+			if (!there.weather && own(ruleset.weathers, battle.weather)) there.weather = battle.weather;
+			(battle.pseudoWeather || []).forEach(function (row) {
+				var id = toID(row[0]);
+				if (!there.terrain && own(ruleset.terrains, id)) there.terrain = id;
+				if (own(ruleset.places, id)) place = id;
+			});
+		}
+		there.velvet = { place: place };
+		[['attackerSide', about.player, about.pokemon], ['defenderSide', about.opponent, about.foe]].forEach(function (one) {
+			var conditions = (battle && one[1] && battle[one[1].sideid] || {}).sideConditions || {};
+			var volatiles = one[2].volatiles || {};
+			there[one[0]].velvet = ruleset.sides.map(function (thing) { return thing[0]; }).filter(function (id) {
+				return id.indexOf('on:') ? conditions[id] : volatiles[id.slice(3)];
+			});
+		});
+
+		var made = window.VelvetEngine.calculate(ruleset.mod, from, to, asked, there, {
+			entry: false, toggled: function (ability) { return offs.indexOf(ability) >= 0; },
+		});
+		if (!made) return calc.calculate.apply(null, args);
+		var result = new calc.Result(gen, from, to, move, there, made.damage, made.desc);
+		result.velvet = made.made;
+		return result;
+	}
+
+	window.VelvetShowdex = {
+		calculate: calculate,
+		/** A panel's way to be drawn again: kept until there is something new to draw. */
+		watch: function (render) { panels.add(render); },
+	};
+})();

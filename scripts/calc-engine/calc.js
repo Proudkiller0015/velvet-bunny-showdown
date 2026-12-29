@@ -113,7 +113,7 @@ exports_.calculate = (mod, attacker, defender, move, field, options = {}) => {
 		const who = of === defender ? 'defender' : 'attacker';
 		if (of && id === toID(of.ability)) desc[`${who}Ability`] = of.ability;
 		else if (of && id === toID(of.item)) desc[`${who}Item`] = of.item;
-		else if (id === question.weather) desc.weather = field.weather;
+		else if (id === question.weather) desc.weather = WEATHERS[field.weather] ? field.weather : note.name;
 		else if (id === question.terrain) desc.terrain = TERRAINS[field.terrain] ? field.terrain : undefined;
 		else if (id === question.place) places.push(note.name);
 		else if (id === 'reflect') desc.isReflect = true;

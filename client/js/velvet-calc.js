@@ -45,7 +45,7 @@
 		// Of Smogon's own inventions the ones the calculator has, and no costumes.
 		const here = (thing, table) => thing.exists && (thing.isNonstandard !== 'CAP' || (Array.isArray(table) ? table.includes(thing.name) : thing.name in table));
 		for (const s of dex.species.all()) {
-			if (!here(s, official.SPECIES) || s.isCosmeticForme || s.forme === 'Gmax' || !s.baseStats.hp) continue;
+			if (!here(s, official.SPECIES) || s.isCosmeticForme || /Gmax$/.test(s.forme) || !s.baseStats.hp) continue;
 			const row = { types: s.types.slice(), bs: {}, weightkg: s.weightkg, abilities: { 0: s.abilities[0] } };
 			for (const stat of Object.keys(SHORT)) row.bs[SHORT[stat]] = s.baseStats[stat];
 			if (s.nfe || s.evos.length) row.nfe = true;
@@ -242,7 +242,7 @@
 		const id = $(this).attr('data-ruleset') || '';
 		wanted = id;
 		if (started) remembered(id);
-		if (started && asked.get('ruleset') !== null && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
+		if (started && asked.get('ruleset') !== null && asked.get('ruleset') !== id && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
 		$('.velvet-only input, .velvet-ruleset').removeClass('velvet-waiting');
 		$('.velvet-only input').prop('checked', false);
 		$('.velvet-place').val('');
@@ -266,7 +266,7 @@
 	});
 
 	/** A Pokemon that brings a weather or a terrain sets it, as the page has it for the official ones. */
-	const WEATHER = { sunnyday: 'sun', raindance: 'rain', sandstorm: 'sand', hail: 'hail', snowscape: 'snow', desolateland: 'harsh-sunshine', primordialsea: 'heavy-rain', deltastream: 'strong-winds' };
+	const WEATHER = { sunnyday: 'sun', raindance: 'rain', sandstorm: 'sand', snowscape: 'snow', desolateland: 'harsh-sunshine', primordialsea: 'heavy-rain', deltastream: 'strong-winds' };
 	const TERRAIN = { electricterrain: 'electric', grassyterrain: 'grassy', mistyterrain: 'misty', psychicterrain: 'psychic' };
 	function bring(ability, weather, terrain) {
 		if (weather) window.weatherAbilitiesSVChampions[ability] = WEATHER[weather] || `${now.id}-${weather}`;

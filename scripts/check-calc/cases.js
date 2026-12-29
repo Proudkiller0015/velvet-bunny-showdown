@@ -31,7 +31,7 @@ exports.make = (ruleset, dex, info, { seed = 1, size = 1, only } = {}) => {
 	const cases = [];
 	const cap = thing => thing.isNonstandard === 'CAP' || thing.isNonstandard === 'Custom';
 	const own = thing => (ruleset === 'fangames' ? thing.game || thing.num < 0 : ruleset === 'rp' ? thing.num < 0 : false);
-	const species = dex.species.all().filter(s => s.exists && !cap(s) && !s.isCosmeticForme && s.forme !== 'Gmax' && s.baseStats.hp > 1 && !/Totem|Starter|^Pikachu-|Eternamax/.test(s.name));
+	const species = dex.species.all().filter(s => s.exists && !cap(s) && !s.isCosmeticForme && !/Gmax$/.test(s.forme) && s.baseStats.hp > 1 && !/Totem|Starter|^Pikachu-|Eternamax/.test(s.name));
 	const attacks = dex.moves.all().filter(m => m.exists && !cap(m) && m.category !== 'Status' && !m.isZ && !m.isMax && !m.realMove && !NO_ONE_ANSWER.includes(m.id) && !m.ohko);
 	const abilities = dex.abilities.all().filter(a => a.exists && !cap(a) && a.id !== 'noability');
 	const items = dex.items.all().filter(i => i.exists && !cap(i));
