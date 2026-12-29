@@ -42,6 +42,7 @@ const GAMES = {
 	vega: { name: 'Vega', short: 'Vega' },
 	xenoverse: { name: 'Xenoverse', short: 'Xeno' },
 	radicalred: { name: 'Radical Red', short: 'RadR' },
+	blazingemerald: { name: 'Blazing Emerald', short: 'Blaz' },
 };
 const EVERYTHING = 'Everything';
 const FIELDS = 'Fields';

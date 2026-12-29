@@ -130,8 +130,14 @@ const power = (b, id) => {
 	// A packed team is read with the official dex: a name of theirs that is short for an official one would
 	// be lost there. partner.js puts the one that is right again.
 	const ids = [...IDS, ...partner.MOVE_IDS, ...partner.ABILITY_IDS, ...partner.ITEM_IDS];
-	same(ids.filter(id => Dex.getAlias(id)), ['wildfire'], 'an official name is short for none of them but Wildfire');
-	same(ids.filter(id => dex.getAlias(id)), [], 'and here not for that either');
+	const short = ['wildfire', 'stonesurge']; // for G-Max Wildfire and G-Max Stonesurge
+	same(ids.filter(id => Dex.getAlias(id)), short, 'an official name is short for none of them but these moves');
+	same(ids.filter(id => dex.getAlias(id)), [], 'and here not for those either');
+	for (const id of short) {
+		const s = partner.SPECIES.map(one => dex.species.get(one)).find(one => (dex.species.getLearnsetData(one.id).learnset || {})[id]);
+		const set = { ...mon(s.name, [dex.moves.get(id).name]), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } };
+		same(TeamValidator.get(partner.formatId(s.game)).validateTeam(Teams.unpack(Teams.pack([set]))), null, `a packed team keeps ${s.name}'s ${id}`);
+	}
 	// The fan games' own types: in this dex, and in no other.
 	for (const [name, { takes, given }] of Object.entries(partner.TYPES)) {
 		const type = dex.types.get(name);

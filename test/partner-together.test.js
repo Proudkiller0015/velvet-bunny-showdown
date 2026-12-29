@@ -183,6 +183,24 @@ kit.now = 'five games';
 	is(forms(3, 4), ['Castform', 'Terubim'], 'Acid Rain is neither one\'s');
 	is(forms(4, 3), ['Castform-Snowy', 'Terubim-Snowy'], 'snow');
 }
+{
+	// Weather Ball, which Insurgence and Blazing Emerald both change; and Schooling, which Radical Red does.
+	const b = battle([plain('Mew', ['weatherball', 'newmoon', 'veiledsky', 'acidrain'])], [wall()]);
+	const ball = () => { b.foe.sethp(b.foe.maxhp); turn(b); return [b.dealt[0].type, b.dealt[0].damage]; };
+	const [plainType, plainDamage] = ball();
+	is(plainType, 'Normal', 'no weather');
+	turn(b, 'move 2');
+	const [inNight, nightDamage] = ball();
+	turn(b, 'move 3');
+	const [inEclipse, eclipseDamage] = ball();
+	is([b.field.weather, inNight, inEclipse], ['eclipse', 'Dark', 'Dark'], 'New Moon, then the Eclipse in its place');
+	near(nightDamage / plainDamage, 2 * 1.35, "New Moon's 1.35x as well", 0.05);
+	near(eclipseDamage / plainDamage, 2, 'none in the Eclipse');
+	turn(b, 'move 4');
+	is(b.field.weather, 'acidrain', "and Xenoverse's after it");
+	const school = battle([mon('Wishiwashi', '', ['splash']), mon('Wishiwashi-Sevii', '', ['splash'])], [wall(), wall()], { doubles: true });
+	is(school.p1.active.map(p => p.species.name), ['Wishiwashi-School', 'Wishiwashi-Sevii-School'], 'each schools up into its own');
+}
 console.log('  one battle: Untamed, Vega and Xenoverse with Insurgence, Infinity and Rejuvenation; Castform beside Terubim');
 
 // ---- In doubles: what lies on a side meets both that come in, and a weather everybody once.

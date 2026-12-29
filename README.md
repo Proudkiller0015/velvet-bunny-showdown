@@ -358,5 +358,7 @@ config/              Showdown config, copied into the package before boot
 - Partner: Radical Red: Pokémon Radical Red by soupercell, koala4 and their team. The sprites the
   Dawn / Chromatic server does not have are from the
   [Radical Red Pokédex](https://github.com/JwowSquared/Radical-Red-Pokedex).
+- Partner: Blazing Emerald: Pokémon Blazing Emerald by Struedelmuffin. The sprites the Dawn / Chromatic
+  server does not have are from [tpp-progress](https://github.com/thatswhatyouget/tpp-progress), MIT.
 - Partner: Fields: the Fields of the Chromatic League (Dawn), from its public Field Manual; the idea and many of
   the effects are from Pokémon Reborn and Pokémon Rejuvenation. Backdrops: Pokémon Showdown.

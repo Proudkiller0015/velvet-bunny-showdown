@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "8fca5b95",
+	"version": "303356ce",
 	"formats": {
 		"gen9partnereverything": "",
 		"gen9partnerfields": "",
@@ -16,7 +16,8 @@ window.VelvetPartner = {
 		"gen9partnerprojectuntamed": "untamed",
 		"gen9partnervega": "vega",
 		"gen9partnerxenoverse": "xenoverse",
-		"gen9partnerradicalred": "radicalred"
+		"gen9partnerradicalred": "radicalred",
+		"gen9partnerblazingemerald": "blazingemerald"
 	},
 	"fields": "gen9partnerfields",
 	"games": {
@@ -761,6 +762,76 @@ window.VelvetPartner = {
 				"sandaconditerr",
 				"snorlaxiterr",
 				"toxtricititerr"
+			]
+		},
+		"blazingemerald": {
+			"name": "Blazing Emerald",
+			"short": "Blaz",
+			"move": [
+				"abyssallure",
+				"blackout",
+				"boltblitz",
+				"bramblebash",
+				"carbonize",
+				"cataclysm",
+				"cheapshot",
+				"cloudburst",
+				"cookiecut",
+				"crystalize",
+				"darkbargain",
+				"dazzledust",
+				"devildarts",
+				"electroburst",
+				"fangbarrage",
+				"frostbitebe",
+				"geosplinter",
+				"grimstinger",
+				"heavypunch",
+				"hivemind",
+				"kindleseed",
+				"knightsvow",
+				"knucklefins",
+				"miresurge",
+				"moonrazer",
+				"overcharge",
+				"psylight",
+				"ragingwaves",
+				"ripen",
+				"rubblerush",
+				"shadetrance",
+				"shimmershot",
+				"siphon",
+				"sizzlebeak",
+				"snapguard",
+				"spectralsap",
+				"stonesurge",
+				"swindle",
+				"thunderclapbe",
+				"toxifume",
+				"veiledsky",
+				"virugait",
+				"vol",
+				"weepywail",
+				"wickedlash",
+				"wildroar"
+			],
+			"ability": [
+				"ambush",
+				"amalgam",
+				"barbednest",
+				"crystalcase",
+				"elusive",
+				"empathy",
+				"fruitrition",
+				"levinskin",
+				"resolute",
+				"siegedrive",
+				"skyscourge",
+				"tactician"
+			],
+			"item": [],
+			"type": [
+				"neutral"
 			]
 		}
 	}

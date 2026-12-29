@@ -153,6 +153,12 @@ const TEXT = {
 	benevolence: { start: "  {POKEMON}'s healing moves are strengthened!", end: "  {POKEMON}'s Benevolence wore off!" },
 	cheering: { activate: '  {SOURCE} is cheering for {POKEMON}!' },
 	...Object.fromEntries(['junglespirit', 'voicetuning', 'dragonarmor'].map(id => [id, { activate: '  {POKEMON} reached its Astro Form!' }])),
+	eclipse: {
+		weatherName: 'Eclipse', start: '  An eclipse darkened the sky!', end: '  The eclipse passed.',
+		upkeep: '  (The eclipse blackens the sky.)', damage: '  {POKEMON} is locked in a nightmare!',
+	},
+	toxifume: { prepare: '  {POKEMON} is thickening its fumes!' },
+	wickedlash: { prepare: '  {POKEMON} drew back its lash!' },
 	resuscitation: { activate: '  {POKEMON} came back in its Zombie Form!' },
 	newmoon: {
 		weatherName: 'New Moon', start: '  The sky darkened: there is a new moon!', end: '  The new moon passed!',
@@ -235,6 +241,14 @@ const LIKE = {
 	velvetscales: 'spikes', voidstar: 'gigadrain', wilddance: 'thrash', xtransform: 'transform',
 	// Radical Red.
 	darkhole: 'darkvoid', dracobarrage: 'dracometeor',
+	// Blazing Emerald.
+	abyssallure: 'hex', blackout: 'shadowforce', boltblitz: 'wildcharge', bramblebash: 'hammerarm', carbonize: 'flashcannon', cataclysm: 'darkpulse', cheapshot: 'suckerpunch',
+	cloudburst: 'hurricane', cookiecut: 'playrough', crystalize: 'icebeam', darkbargain: 'nastyplot', dazzledust: 'dazzlinggleam', devildarts: 'dragondarts', electroburst: 'discharge',
+	fangbarrage: 'poisonfang', frostbitebe: 'icefang', geosplinter: 'kingsshield', grimstinger: 'poisonsting', heavypunch: 'megapunch', hivemind: 'bugbuzz', kindleseed: 'seedflare',
+	knightsvow: 'irondefense', knucklefins: 'crabhammer', miresurge: 'mudbomb', moonrazer: 'moonblast', overcharge: 'volttackle', psylight: 'psybeam', ragingwaves: 'liquidation',
+	ripen: 'growth', rubblerush: 'headsmash', shadetrance: 'darkvoid', shimmershot: 'swift', siphon: 'gigadrain', sizzlebeak: 'firefang', snapguard: 'harden', spectralsap: 'spectralthief',
+	stonesurge: 'rockslide', swindle: 'payday', thunderclapbe: 'thunderpunch', toxifume: 'sludgewave', veiledsky: 'darkvoid', virugait: 'poisonjab', vol: 'metronome', weepywail: 'sparklingaria',
+	wickedlash: 'nightslash', wildroar: 'hypervoice',
 };
 // How a weather or terrain of theirs looks: an official one's picture (or none) in another colour, and the colour of its name.
 const FIELDS = {
@@ -243,7 +257,10 @@ const FIELDS = {
 	stickyterrain: ['weather-mistyterrain.png', '#B98AD6', '#3F1257'],
 	newmoon: ['', '#1b1830', '#b9aee0'],
 	acidrain: ['weather-raindance.jpg', '#A6CF5A', '#33470F'],
+	eclipse: ['weather-sandstorm.png', '#5A4A78', '#E6DCFF'],
 };
+// The weathers that no move of theirs has the name of.
+const WEATHERS = { blazingemerald: ['eclipse'] };
 for (const id of partner.MOVE_IDS) if (!LIKE[id] || !Dex.moves.get(LIKE[id]).exists) throw new Error(`no animation for ${id}`);
 
 // One file for each game, and one for its learnsets: client/partner/.
@@ -265,7 +282,7 @@ for (const [game, { move, ability, item }] of Object.entries(games)) {
 	write(game, {
 		species: only(species, members), moves: only(moves, move), abilities: only(abilities, ability), items: only(items, item),
 		art: Object.fromEntries(Object.entries(art).filter(([key]) => members.includes(key.replace(/-f$/, '')))),
-		anims: only(LIKE, move), fields: only(FIELDS, move), text: only(TEXT, [...move, ...ability, ...item]),
+		anims: only(LIKE, move), fields: only(FIELDS, [...move, ...(WEATHERS[game] || [])]), text: only(TEXT, [...move, ...ability, ...item, ...(WEATHERS[game] || [])]),
 		search: search.filter(row => mine.has(`${row[1]}:${row[0]}`)), aliases: aliases.filter(row => mine.has(`${row[1]}:${row[2]}`)),
 	});
 	const letters = id => {

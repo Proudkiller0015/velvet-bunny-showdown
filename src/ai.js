@@ -164,6 +164,7 @@ const FIXED_DAMAGE = {
 	'Night Shade': a => a.level,
 	'Super Fang': (a, d, hp) => Math.floor(hp / 2),
 	'Half-Life': (a, d, hp) => Math.floor(hp / 2), // the Partner section's
+	'Dazzle Dust': (a, d, hp) => Math.floor(hp / 2), // and this
 	'Ruination': (a, d, hp) => Math.floor(hp / 2),
 	"Nature's Madness": (a, d, hp) => Math.floor(hp / 2),
 	'Dragon Rage': () => 40,

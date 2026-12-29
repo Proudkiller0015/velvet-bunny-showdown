@@ -241,10 +241,14 @@
 				entry.shortDesc = t[1][id].shortDesc;
 				var lines = data.text && data.text[id];
 				for (var line in lines || {}) entry[line] = lines[line];
-				// A weather's name and its "is hurt by" are looked for among the weathers.
-				if (lines && lines.weatherName && en.Default) { en.Default[id] = lines; if (!lines.longer) WEATHERS[id] = 1; }
 			}
 		});
+		// A weather's name and its "is hurt by" are looked for among the weathers. (Not every one is a move's: Eclipse.)
+		for (var id in data.text || {}) {
+			if (!data.text[id].weatherName || !en.Default) continue;
+			en.Default[id] = data.text[id];
+			if (!data.text[id].longer) WEATHERS[id] = 1;
+		}
 	}
 	/** The background of a weather or terrain of theirs: { id: [an official one's picture or none, its colour, the text's] }. */
 	function addFields(fields) {
