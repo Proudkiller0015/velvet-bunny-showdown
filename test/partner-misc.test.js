@@ -11,7 +11,7 @@ const { Dex, TeamValidator, dex, ok, is, near, mon, PLAIN, wall, battle, turn, u
 const { Teams } = require('pokemon-showdown');
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 const { MOVES, ABILITIES } = require('pokemon-showdown/dist/data/velvet/partner-misc.js');
-const GAME = 'gen9partnermisc';
+const GAME = 'gen9misc';
 const IDS = partner.speciesOf('misc');
 
 const me = (moves, extra = {}) => mon('Mew', '', moves, { ...PLAIN, ...extra });
@@ -105,7 +105,7 @@ kit.now = 'who';
 	};
 	const team = IDS.map(set);
 	for (const format of [GAME, kit.FORMAT]) is(legal(team, format), null, `a team of them in ${format}`);
-	for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9partnerxenoverse']) for (const one of team) ok(legal([one], format), `${one.species} is not for ${format}`);
+	for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9xenoverse']) for (const one of team) ok(legal([one], format), `${one.species} is not for ${format}`);
 	for (const name of ['Pikachu', 'Calyrex', 'Groudon']) ok(legal([mon(name, '', ['protect'])], GAME), `${name} is not picked`);
 	is(TeamValidator.get(GAME).ruleTable.maxTeamSize, 4, 'four in a team');
 	is(TeamValidator.get(kit.FORMAT).ruleTable.maxTeamSize, 6, 'six in Everything');
@@ -128,7 +128,7 @@ kit.now = 'the AI';
 {
 	const { BattleAI } = require('../src/ai');
 	const ai = new BattleAI({ difficulty: 'champion' });
-	ai.setFormat('[Gen 9] Partner: Misc');
+	ai.setFormat('[Gen 9] Misc');
 	const calc = require('@smogon/calc');
 	const gen = new (require('@pkmn/data').Generations)(require('@pkmn/dex').Dex).get(9);
 	const one = (name, ability) => new calc.Pokemon(gen, name, { level: 100, nature: 'Serious', ability, evs: {} });

@@ -1,8 +1,8 @@
 /**
- * The partner server's Pokemon, for the client (the Partner section's formats, data/velvet/partner.js).
+ * The partner server's Pokemon, for the client (the Fangames section's formats, data/velvet/partner.js).
  *
  * They are only ever offered in those formats, each under the fan game it is from: a game's own format
- * has that game's and nothing else, Partner: Everything has all of them and the official ones. The
+ * has that game's and nothing else, All Fangames has all of them and the official ones. The
  * client keeps one dex for every format, so once they are loaded every other format's builder search
  * leaves them out: not listed, not "Illegal", not found by typing.
  *
@@ -30,13 +30,18 @@
 	var AS = 'gen9nationaldexag';
 	var DATA = '/partner/';
 	var TYPE_ICONS = '/sprites/partner/types/';
-	/** The format of the replay this page is, if it is one ("/replay/gen9partnereverything-12"). */
+	/** The format of the replay this page is, if it is one ("/replay/gen9allfangames-12"). */
 	var REPLAY = (/^\/replay\/([a-z0-9]+)-/.exec(window.location.pathname) || [])[1];
 
 	var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 	var toSet = function (list) { var out = {}; for (var i = 0; i < list.length; i++) out[list[i]] = 1; return out; };
 	P.species = {}; P.moves = {}; P.abilities = {}; P.items = {};
-	P.isFormat = function (format) { return has(P.formats, window.toID(format || '')); };
+	/** A format's id; an old one ("gen9partnervega", in replays and teams from when the section was "Partner") as it is today. */
+	P.idOf = function (format) {
+		var id = window.toID(format || '');
+		return has(P.was, id) ? P.was[id] : id;
+	};
+	P.isFormat = function (format) { return has(P.formats, P.idOf(format)); };
 
 	// Never listed, even here: the formes that are turned into, not picked. (A Mega is picked, as in
 	// National Dex: that puts its stone on.)
@@ -118,7 +123,7 @@
 		});
 		if (coming.length && then) Promise.all(coming).then(then);
 	}
-	P.gameOf = function (format) { return P.formats[window.toID(format || '')]; };
+	P.gameOf = function (format) { return P.formats[P.idOf(format)]; };
 
 	/** Rows into one of the client's tables. A lookup made too early left a "does not exist" there. */
 	function rows(table, ours) {
@@ -363,7 +368,7 @@
 
 		var getTypedSearch = search.prototype.getTypedSearch;
 		search.prototype.getTypedSearch = function (searchType, format, speciesOrSet) {
-			var id = window.toID(format || '');
+			var id = P.idOf(format);
 			var here = has(P.formats, id);
 			var game = here ? P.formats[id] : '';
 			if (here) P.need(game, true);
@@ -430,12 +435,32 @@
 
 	// ---- Who asks for them.
 
+	/** Teams and stars saved under a format's old id go to the one of today, for good. */
+	function renew() {
+		var store = window.Storage, changed = false;
+		(store.teams || []).forEach(function (team) {
+			if (!team || !has(P.was, team.format)) return;
+			team.format = P.was[team.format];
+			changed = true;
+		});
+		if (changed) store.saveTeams();
+		var stars = store.prefs && store.prefs('starredformats');
+		changed = false;
+		for (var id in stars) {
+			if (!has(P.was, id)) continue;
+			stars[P.was[id]] = stars[id];
+			delete stars[id];
+			changed = true;
+		}
+		if (changed) store.prefs('starredformats', stars);
+	}
 	/** The builder: an open Partner team needs them now, one in the list (its icons) as soon as they come. */
 	function installBuilder() {
 		var room = window.TeambuilderRoom;
 		if (!room || !room.prototype || !room.prototype.update) return false;
 		var update = room.prototype.update;
 		room.prototype.update = function () {
+			renew();
 			if (this.curTeam && P.isFormat(this.curTeam.format)) P.need(P.gameOf(this.curTeam.format), true);
 			return update.apply(this, arguments);
 		};
@@ -452,6 +477,7 @@
 	function installTeams() {
 		var store = window.Storage;
 		if (!store || !store.whenTeamsLoaded || !store.whenTeamsLoaded.isLoaded) return false;
+		renew();
 		var theirs = (store.teams || []).filter(function (team) { return team && P.isFormat(team.format); });
 		var games = {};
 		theirs.forEach(function (team) { games[P.gameOf(team.format)] = 1; });
@@ -497,7 +523,7 @@
 		var runMajor = proto.runMajor;
 		proto.runMajor = function (args) {
 			if (args[0] === 'tier' && P.isFormat(args[1])) P.need(P.gameOf(args[1]));
-			if (args[0] === 'tier' && window.toID(args[1]) === P.fields) fetchNow(['fields']);
+			if (args[0] === 'tier' && P.idOf(args[1]) === P.fields) fetchNow(['fields']);
 			return runMajor.apply(this, arguments);
 		};
 		var changeWeather = proto.changeWeather;

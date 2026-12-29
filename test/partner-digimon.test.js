@@ -13,7 +13,7 @@ const path = require('path');
 const kit = require('./partner-kit');
 const { TeamValidator, dex, ok, is, mon, PLAIN, battle, turn } = kit;
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
-const GAME = 'gen9partnerdigimon';
+const GAME = 'gen9digimon';
 const IDS = partner.speciesOf('digimon');
 const CLIENT = path.join(__dirname, '..', 'client');
 const learned = id => Object.keys(dex.species.getLearnsetData(id).learnset);
@@ -74,7 +74,7 @@ for (const id of IDS) {
 	is(legal(name, kit.FORMAT, four(id)), null, `${id} in Everything`);
 	is(learned(id).filter(m => legal(name, GAME, [m])), learned(id).filter(m => CLAUSES.includes(m)), `${id}: its moves are legal`);
 }
-ok(legal('Agumon', 'gen9partnerinfinity', four('agumon')), "not in Infinity's own format");
+ok(legal('Agumon', 'gen9infinity', four('agumon')), "not in Infinity's own format");
 ok(legal('Garchomp', GAME, ['earthquake']), 'nor an official one in this');
 ok(legal('Agumon', 'gen9nationaldex', four('agumon')) && legal('Agumon', 'gen9rpbattle', four('agumon')), 'and nowhere else');
 

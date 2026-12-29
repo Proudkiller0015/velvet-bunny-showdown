@@ -13,13 +13,14 @@
  * They are kept away from RP on purpose (the owner, 28 Dec 2026: "a partner tier away from rp"), and
  * from everything else by the same means: this is not part of data/velvet/index.js and so not of the RP
  * layer. It is a mod, gen9partner (scripts/setup-config.js writes it), that lays these over Showdown's
- * own ninth generation, and only the formats of the Partner section play on it (config/custom-formats.js
+ * own ninth generation, and only the formats of the Fangames section play on it (config/custom-formats.js
  * takes them from `formats` below): one for each fan game, with that game's Pokemon and nothing else, and
- * [Gen 9] Partner: Everything. No other format's dex has ever heard of them, so none can accept, generate
+ * [Gen 9] All Fangames. To players all of this is "Fangames"; "partner" is only its name in the code (it was the
+ * section's too, for a day). No other format's dex has ever heard of them, so none can accept, generate
  * or roll one: there is no ban list to forget.
  *
  * Memory: the server has 512 MB. At boot only the formats are made. The mod's dex comes with the first
- * use of a Partner format and knows every name, but a game's data file is read when one of its Pokemon is
+ * use of one of these formats and knows every name, but a game's data file is read when one of its Pokemon is
  * asked about, and a learnset is unpacked when it is wanted. `forget` lets go of all of it.
  */
 
@@ -51,7 +52,7 @@ const GAMES = {
 	sanctified: { name: 'Sanctified', short: 'Sanct' },
 	misc: { name: 'Misc', short: 'Misc', size: 4 },
 };
-const EVERYTHING = 'Everything';
+const EVERYTHING = 'All Fangames';
 const FIELDS = 'Fields';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -186,8 +187,19 @@ exports.apply = (dex) => {
 
 /** Whether the section's dex is in memory. */
 exports.loaded = () => !!require('../../sim/dex').Dex.dexes[exports.MOD.id].dataCache;
-/** Whether a format is one of the section's, by name or id. ("Partners in Crime" is Showdown's own.) */
-exports.isFormat = format => /^gen9partner(?!sincrime)/.test(toID(format));
+/** A format's id, without custom rules; one that is still called "[Gen 9] Partner: Vega" (an old replay or team) by its name of today. */
+const idOf = format => {
+	const id = toID(String(format || '').split('@@@')[0]);
+	return Object.prototype.hasOwnProperty.call(exports.OLD_IDS, id) ? exports.OLD_IDS[id] : id;
+};
+/** Whether a format is one of these, by name or id. */
+exports.isFormat = format => IDS.has(idOf(format));
+/** A format's name of today: another one than was asked about only for an old one of these. */
+exports.nameNow = format => {
+	const id = toID(format);
+	const now = Object.prototype.hasOwnProperty.call(exports.OLD_IDS, id) && exports.OLD_IDS[id];
+	return now ? NAMES.find(name => toID(name) === now) : format;
+};
 
 /** Let go of the dex and of all that was read. The next one to ask gets a new one; a battle still on keeps its own. */
 exports.forget = () => {
@@ -219,16 +231,25 @@ late('BATTLE', () => engine('BATTLE'));
 exports.MOD = { id: 'gen9partner', gen: 9, inherit: 'gen9' };
 exports.GAMES = GAMES;
 exports.TYPES = types.TYPES;
-exports.formatId = game => toID(`gen9partner${game ? GAMES[game].name : EVERYTHING}`);
+const nameOf = game => `[Gen 9] ${game ? GAMES[game].name : EVERYTHING}`;
+exports.formatId = game => toID(nameOf(game));
 /** The format of the Fields (partner-fields.js, which nothing else reads). */
-exports.FIELDS_FORMAT = toID(`gen9partner${FIELDS}`);
+exports.FIELDS_FORMAT = toID(`[Gen 9] ${FIELDS}`);
+const NAMES = [...Object.keys(GAMES).map(nameOf), nameOf(), `[Gen 9] ${FIELDS}`];
+const IDS = new Set(NAMES.map(toID));
+/** What they were called on 28 Dec 2026, when the section was "Partner": saved replays and teams still say it. */
+exports.OLD_IDS = {
+	...Object.fromEntries(Object.keys(GAMES).map(game => [toID(`gen9partner${GAMES[game].name}`), exports.formatId(game)])),
+	gen9partnereverything: exports.formatId(), gen9partnerfields: exports.FIELDS_FORMAT,
+};
 /**
  * The section's formats, for config/custom-formats.js. National Dex's own rules without its ban list.
  * A game's own format takes that game's Pokemon alone, not even the official ones (the owner, 28 Dec
- * 2026); Everything takes every partner Pokemon and all that National Dex has. Challenges and tournaments
+ * 2026); All Fangames takes every one of them and all that National Dex has. Challenges and tournaments
  * only: `ladder: false` keeps everyTierLadderable (showdown-config.js) from opening them to the ladder.
+ * `above`: formats that go directly above a game's own, by its id: { infinity: [{ name: '[Gen 6] Infinity OU', ... }] }.
  */
-exports.formats = () => {
+exports.formats = (above = {}) => {
 	/**
 	 * The Evasion Abilities Clause, but for a Pokemon that has no other ability: Uranium's Pufluff would be
 	 * legal nowhere. (The clause's own ban is lifted by `unbanlist`.)
@@ -267,9 +288,9 @@ exports.formats = () => {
 		},
 	};
 	return [
-		...Object.keys(GAMES).map(game => ({
+		...Object.keys(GAMES).flatMap(game => [...(above[game] || []), {
 			...common,
-			name: `[Gen 9] Partner: ${GAMES[game].name}`,
+			name: nameOf(game),
 			desc: GAMES[game].megasOnly ? `The official Pok&eacute;mon that have a Mega in ${GAMES[game].name}, with its stone or without. Unranked.` : `Only the custom Pok&eacute;mon of ${game === 'misc' ? 'no fan game in particular' : GAMES[game].name}. Unranked.`,
 			ruleset: [...common.ruleset, ...(GAMES[game].size ? [`Max Team Size = ${GAMES[game].size}`] : [])],
 			partnerGame: game, // read by the bot's team builder too
@@ -282,30 +303,30 @@ exports.formats = () => {
 				if (GAMES[game].megasOnly && species.exists) {
 					// One of these with any item; of the Mega Stones, its own of this game.
 					const own = species.game === game ? this.dex.species.get(species.battleOnly) : species;
-					if (!exports.playsIn(game, own, this.dex)) problems.push(`${species.name} is not from ${GAMES[game].name}: only the official Pokémon that have a Mega there are legal here, with their stone, another item or none. Partner: ${EVERYTHING} takes them all.`);
+					if (!exports.playsIn(game, own, this.dex)) problems.push(`${species.name} is not from ${GAMES[game].name}: only the official Pokémon that have a Mega there are legal here, with their stone, another item or none. ${EVERYTHING} takes them all.`);
 					else if (item.megaStone && (!item.game || exports.has(game, item)) && !megaOf(item, own)) problems.push(`${own.name} can't hold ${item.name} here: the only Mega Stone it can have is its own from ${GAMES[game].name}.`);
-				} else if (species.exists && species.game !== game && !into) problems.push(`${species.name} is not from ${GAMES[game].name}: only that game's Pokémon are legal here. Partner: ${EVERYTHING} takes them all.`);
-				if (item.game && !exports.has(game, item)) problems.push(`${item.name} is not from ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
+				} else if (species.exists && species.game !== game && !into) problems.push(`${species.name} is not from ${GAMES[game].name}: only that game's Pokémon are legal here. ${EVERYTHING} takes them all.`);
+				if (item.game && !exports.has(game, item)) problems.push(`${item.name} is not from ${GAMES[game].name}. ${EVERYTHING} takes them all.`);
 				// Sketch learns any move there is: here none that is another fan game's, unless one that is learned as well.
 				for (const name of species.game === game ? set.moves || [] : []) {
 					const move = this.dex.moves.get(name);
 					if (!ownerOf(move.id) || ownerOf(move.id) === game || this.dex.species.getFullLearnset(species.id).some(({ learnset }) => learnset && learnset[move.id])) continue;
-					problems.push(`${species.name}'s move ${move.name} is not from ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
+					problems.push(`${species.name}'s move ${move.name} is not from ${GAMES[game].name}. ${EVERYTHING} takes them all.`);
 				}
 				return problems;
 			},
-		})),
+		}]),
 		{
 			...common,
-			name: `[Gen 9] Partner: ${EVERYTHING}`,
-			desc: 'National Dex plus every custom Pok&eacute;mon of the Partner section, of every fan game. Unranked.',
+			name: nameOf(),
+			desc: 'National Dex plus every custom Pok&eacute;mon of every fan game. Unranked.',
 			onValidateSet(set) {
 				return evasive(this.dex, set);
 			},
 		},
 		{
-			...common, name: `[Gen 9] Partner: ${FIELDS}`,
-			desc: `Partner: ${EVERYTHING}, fought on one of the Fields, which changes what Pok&eacute;mon, abilities and moves do there. Both players may pick the field during team preview. Unranked.`,
+			...common, name: `[Gen 9] ${FIELDS}`,
+			desc: `${EVERYTHING}, fought on one of the Fields, which changes what Pok&eacute;mon, abilities and moves do there. Both players may pick the field during team preview. Unranked.`,
 			onValidateSet(set) {
 				return evasive(this.dex, set);
 			},

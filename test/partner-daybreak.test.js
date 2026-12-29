@@ -190,7 +190,7 @@ kit.now = 'the player';
 {
 	const { BattleAI } = require('../src/ai');
 	const ai = new BattleAI({ difficulty: 'champion' });
-	ai.setFormat('[Gen 9] Partner: Daybreak');
+	ai.setFormat('[Gen 9] Daybreak');
 	const calc = require('@smogon/calc');
 	const gen = new (require('@pkmn/data').Generations)(require('@pkmn/dex').Dex).get(9);
 	const one = name => new calc.Pokemon(gen, name, { level: 100, nature: 'Serious', ability: 'No Ability', evs: {} });

@@ -8,7 +8,7 @@
 const kit = require('./partner-kit');
 const { Dex, Battle, TeamValidator, FORMAT, dex, ok, is, near, mon, PLAIN, wall, battle, turn, total } = kit;
 
-const GAME = 'gen9partnerrejuvenationreborn';
+const GAME = 'gen9rejuvenationreborn';
 const { CRESTS } = require('pokemon-showdown/dist/data/velvet/partner-crests.js');
 
 const crest = species => `${dex.species.get(species).name} Crest`;

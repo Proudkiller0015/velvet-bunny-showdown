@@ -30,7 +30,7 @@ console.log(`learnsets: ${arrays.length} moves, ${new Set(arrays).size} arrays, 
 const { TeamBuilder } = require('../src/teambuilder');
 const builder = new TeamBuilder();
 let teams = 0;
-for (const format of ['gen9ou', 'gen9rpou', 'gen9partnereverything', 'gen8ou', 'gen4ou']) {
+for (const format of ['gen9ou', 'gen9rpou', 'gen9allfangames', 'gen8ou', 'gen4ou']) {
 	for (const seed of [7, 99998]) {
 		const problems = TeamValidator.get(format).validateTeam(Teams.unpack(builder.build(format, seed)));
 		assert(!problems, `${format}: ${problems}`);

@@ -8,7 +8,7 @@
 
 const kit = require('./partner-kit');
 const { Dex, TeamValidator, dex, ok, is, near, mon, PLAIN, wall, battle, turn, use, total } = kit;
-const GAME = 'gen9partnerinfinity';
+const GAME = 'gen9infinity';
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 const { MOVES, ABILITIES } = require('pokemon-showdown/dist/data/velvet/partner-infinity.js');
 
@@ -361,7 +361,7 @@ const theirs = partner.speciesOf('infinity');
 		const moves = [...dex.species.getMovePool(id, true)].filter(m => MOVES[m]).slice(0, 4);
 		const set = mon(s.name, '', moves.length ? moves : ['return'], { gender: s.gender });
 		for (const format of [GAME, kit.FORMAT]) is(validateSet(set, format), null, `${s.name} with ${set.moves}`);
-		for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9partnerrejuvenationreborn']) ok(validateSet(set, format), `${s.name} is not for ${format}`);
+		for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9rejuvenationreborn']) ok(validateSet(set, format), `${s.name} is not for ${format}`);
 	}
 	ok(validateSet(mon('Pikachu', '', ['thunderbolt']), GAME), 'nor are the official ones for it');
 	for (const id of [...Object.keys(MOVES), ...Object.keys(ABILITIES)]) for (const d of [Dex, Dex.mod('gen9rp')]) ok(!d.data.Moves[id] && !d.data.Abilities[id], `${id} is not in ${d.currentMod}`);
@@ -374,7 +374,7 @@ kit.now = 'the AI';
 {
 	const { BattleAI } = require('../src/ai');
 	const ai = new BattleAI({ difficulty: 'champion' });
-	ai.setFormat('[Gen 9] Partner: Infinity');
+	ai.setFormat('[Gen 9] Infinity');
 	const calc = require('@smogon/calc');
 	const gen = new (require('@pkmn/data').Generations)(require('@pkmn/dex').Dex).get(9);
 	const one = name => new calc.Pokemon(gen, name, { level: 100, nature: 'Serious', ability: 'No Ability', evs: {} });

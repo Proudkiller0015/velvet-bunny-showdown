@@ -300,11 +300,14 @@ function replayPage(replay) {
 	const title = players.length ? `${players.join(' vs. ')}` : 'Replay';
 	const cdn = 'https://play.pokemonshowdown.com';
 	const stamp = buildStamp();
+	// One of the fan games' formats goes by its name of today, in a replay from before as well.
+	const { nameNow } = require('pokemon-showdown/dist/data/velvet/partner.js');
+	const log = String(replay.log || '').replace(/^\|tier\|(.*)$/m, (line, name) => `|tier|${nameNow(name)}`);
 
 	return `<!DOCTYPE html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width" />
-<title>${title} - ${escape(replay.format)} replay</title>
+<title>${title} - ${escape(nameNow(replay.format))} replay</title>
 <link rel="stylesheet" href="${cdn}/style/font-awesome.css" />
 <link rel="stylesheet" href="${cdn}/style/battle.css" />
 <link rel="stylesheet" href="${cdn}/style/replay.css" />
@@ -330,7 +333,7 @@ function replayPage(replay) {
 <div class="wrapper replay-wrapper">
 <div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
 </div>
-<script type="text/plain" class="battle-log-data">${String(replay.log || '').replace(/<\/script/gi, '<\/script')}</script>
+<script type="text/plain" class="battle-log-data">${log.replace(/<\/script/gi, '<\/script')}</script>
 <script src="/js/replay-embed.js?${stamp}"></script>
 `;
 }

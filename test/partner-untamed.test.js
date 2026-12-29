@@ -8,7 +8,7 @@
 
 const kit = require('./partner-kit');
 const { Dex, TeamValidator, dex, ok, is, near, mon, PLAIN, wall, battle, turn, use, total } = kit;
-const GAME = 'gen9partnerprojectuntamed';
+const GAME = 'gen9projectuntamed';
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 const { MOVES, ABILITIES, STONES, SHARED } = require('pokemon-showdown/dist/data/velvet/partner-untamed.js');
 
@@ -421,7 +421,7 @@ const theirs = partner.speciesOf('untamed');
 			const set = mon(s.name, '', moves.length ? moves : [[...dex.species.getMovePool(id, true)][0]], { gender: s.gender, ability });
 			for (const format of [GAME, kit.FORMAT]) is(validateSet(set, format), null, `${s.name} with ${ability} and ${set.moves}`);
 		}
-		for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9partnerinfinity']) ok(validateSet(mon(s.name, '', ['protect'], { gender: s.gender }), format), `${s.name} is not for ${format}`);
+		for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9infinity']) ok(validateSet(mon(s.name, '', ['protect'], { gender: s.gender }), format), `${s.name} is not for ${format}`);
 		for (const evo of s.evos) is(dex.species.get(evo).prevo, s.name, `${s.name} evolves into ${evo}`);
 	}
 	const { borrowed } = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'art', 'partner', 'untamed.json'), 'utf8'));

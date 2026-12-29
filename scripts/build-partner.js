@@ -394,7 +394,7 @@ fs.writeFileSync(path.join(ROOT, 'client', 'js', 'velvet-partner-data.js'), `/**
  * data/velvet/partner.js: do not edit by hand. The Pokemon are in partner/<game>.json, which
  * velvet-partner.js fetches when they are wanted.
  */
-window.VelvetPartner = ${JSON.stringify({ version, formats, fields: partner.FIELDS_FORMAT, games }, null, '\t')};
+window.VelvetPartner = ${JSON.stringify({ version, formats, was: partner.OLD_IDS, fields: partner.FIELDS_FORMAT, games }, null, '\t')};
 `);
 console.log(`${Object.keys(species).length} species, ${Object.keys(moves).length} moves, ${Object.keys(abilities).length} abilities, ${Object.keys(items).length} items; foreign: ` +
 	Object.entries(foreign).map(([k, v]) => `${v.length} ${k}`).join(', '));

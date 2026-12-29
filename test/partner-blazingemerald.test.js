@@ -8,7 +8,7 @@
 
 const kit = require('./partner-kit');
 const { TeamValidator, dex, ok, is, near, mon, PLAIN, wall, battle, turn, use } = kit;
-const GAME = 'gen9partnerblazingemerald';
+const GAME = 'gen9blazingemerald';
 const { ABILITIES, MOVES } = require('pokemon-showdown/dist/data/velvet/partner-blazingemerald.js');
 
 /** One with this ability, whatever it is. */

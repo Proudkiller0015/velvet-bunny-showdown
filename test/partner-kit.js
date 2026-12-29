@@ -7,7 +7,7 @@
 const assert = require('assert');
 const { Dex, Battle, TeamValidator } = require('pokemon-showdown');
 
-const FORMAT = 'gen9partnereverything';
+const FORMAT = 'gen9allfangames';
 const dex = Dex.forFormat(FORMAT);
 
 const kit = module.exports = { Dex, Battle, TeamValidator, FORMAT, dex, n: 0, now: '' };

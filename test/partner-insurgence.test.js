@@ -9,7 +9,7 @@
 
 const kit = require('./partner-kit');
 const { TeamValidator, dex, ok, is, near, mon, PLAIN, wall, battle, turn, use } = kit;
-const GAME = 'gen9partnerinsurgence';
+const GAME = 'gen9insurgence';
 const { STONES, ABILITIES, MOVES } = require('pokemon-showdown/dist/data/velvet/partner-insurgence.js');
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 
@@ -49,7 +49,7 @@ for (const [id, { of, into = `${of}-Mega`, name }] of Object.entries(STONES)) {
 	}
 	if (!base.game) ok(legal(of, '', GAME), `${of} without it is no Pokemon of Insurgence's`);
 	ok(legal(into, '', kit.FORMAT), `${into} without it is nothing`);
-	ok(legal(of, name, 'gen9nationaldex') && legal(of, name, 'gen9partnerrejuvenationreborn'), 'and nowhere else');
+	ok(legal(of, name, 'gen9nationaldex') && legal(of, name, 'gen9rejuvenationreborn'), 'and nowhere else');
 }
 for (const [species, item] of [['Slowbro-Galar', 'Eevite'], ['Marowak-Alola', 'Marowite'], ['Typhlosion-Hisui', 'Typhlosionite'], ['Eevee', 'Eevite'], ['Venusaur', 'Delta Venusaurite'], ['Venusaur-Delta', 'Venusaurite']]) {
 	const b = battle(mon(species, item), wall());

@@ -333,7 +333,7 @@
 			shinyBuilder: builder(file + '-shiny.png'),
 		};
 	});
-	// The partner Pokemon ([Gen 9] Partner): client/js/velvet-partner.js.
+	// The fan games' Pokemon (the Fangames section): client/js/velvet-partner.js.
 	if (window.VelvetPartner && window.VelvetPartner.addArt) window.VelvetPartner.addArt(ART);
 	Object.keys(MEGA_SPRITES).forEach(function (id) {
 		var file = MEGA_SPRITES[id];

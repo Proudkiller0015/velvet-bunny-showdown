@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const kit = require('./partner-kit');
 const { Dex, TeamValidator, dex, ok, is, near, mon, PLAIN, battle, turn, use, total } = kit;
-const GAME = 'gen9partnervega';
+const GAME = 'gen9vega';
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 const { MOVES, DIFFERS } = require('pokemon-showdown/dist/data/velvet/partner-vega.js');
 
@@ -365,7 +365,7 @@ const validateSet = (set, format) => TeamValidator.get(format).validateSet({ ...
 		const moves = own.filter(m => MOVES[m]).slice(0, 4);
 		const set = mon(s.name, '', moves.length ? moves : own.slice(0, 1), { gender: s.gender, ability: Object.values(s.abilities).find(a => a !== 'Sand Veil') });
 		for (const format of [GAME, kit.FORMAT]) is(validateSet(set, format), null, `${s.name} with ${set.moves}`);
-		for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9partnerinfinity']) ok(validateSet(set, format), `${s.name} is not for ${format}`);
+		for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9infinity']) ok(validateSet(set, format), `${s.name} is not for ${format}`);
 	}
 	is(validateSet(mon('Doodloo', '', ['spore', 'shiftgear', 'psygatling', 'novainferno']), GAME), null, 'Doodloo sketches anything');
 	ok(validateSet(mon('Arbok', '', ['gunkshot']), GAME), 'nor are the official ones for it');
@@ -392,7 +392,7 @@ kit.now = 'the AI';
 	ok(seen.size >= 30, `not the same ones every time (${seen.size})`);
 	const { BattleAI } = require('../src/ai');
 	const ai = new BattleAI({ difficulty: 'champion' });
-	ai.setFormat('[Gen 9] Partner: Vega');
+	ai.setFormat('[Gen 9] Vega');
 	const calc = require('@smogon/calc');
 	const gen = new (require('@pkmn/data').Generations)(require('@pkmn/dex').Dex).get(9);
 	const one = (name, extra = {}) => new calc.Pokemon(gen, name, { level: 100, nature: 'Serious', ability: 'No Ability', evs: {}, ...extra });

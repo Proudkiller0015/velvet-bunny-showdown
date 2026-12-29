@@ -6,7 +6,7 @@
 
 const kit = require('./partner-kit.js');
 const { ok, is, near, mon, wall, PLAIN, Dex, TeamValidator } = kit;
-const FORMAT = 'gen9partnerfields';
+const FORMAT = 'gen9fields';
 const F = require('pokemon-showdown/dist/data/velvet/partner-fields.js');
 
 let here = '';
@@ -1682,7 +1682,7 @@ is(up(played(b => { b.choose('p2', 'field dragonsden'); })), ['dragonsden'], 'wh
 	}
 	is(up(again), ['eclipsefield'], 'played again from its input log');
 	// Nowhere else.
-	for (const format of ['gen9partnereverything', 'gen9nationaldex', 'gen9ou']) {
+	for (const format of ['gen9allfangames', 'gen9nationaldex', 'gen9ou']) {
 		b = new kit.Battle({ formatid: format, seed: [1, 2, 3, 4] });
 		b.setPlayer('p1', { team: [holder()] });
 		b.setPlayer('p2', { team: [wall()] });

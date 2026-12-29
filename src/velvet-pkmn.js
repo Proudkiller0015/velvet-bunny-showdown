@@ -78,7 +78,7 @@ function patchPartnerData() {
 	for (const id of short) delete data.Aliases[id];
 	// There are many of them and a battle has twelve: a row is made when somebody reads it.
 	const { Species, FormatsData } = require('@pkmn/dex').Dex.data;
-	const tier = { tier: 'Partner', doublesTier: 'Partner', natDexTier: 'Partner' };
+	const tier = { tier: 'Fangames', doublesTier: 'Fangames', natDexTier: 'Fangames' };
 	// The base form has to own a forme, as in copyIn.
 	for (const [id, { otherFormes = [] }] of LINKS) {
 		const row = Species[id];

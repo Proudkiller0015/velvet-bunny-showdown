@@ -15,8 +15,8 @@ const path = require('path');
 const { Dex, Battle, BattleStream, getPlayerStreams, Teams, TeamValidator, PRNG } = require('pokemon-showdown');
 const { RandomPlayerAI } = require('pokemon-showdown/dist/sim/tools/random-player-ai');
 
-const FORMAT = 'gen9partnereverything';
-const GAME = 'gen9partnerrejuvenationreborn';
+const FORMAT = 'gen9allfangames';
+const GAME = 'gen9rejuvenationreborn';
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 const sources = Object.fromEntries(Object.keys(partner.GAMES).map(game => [game, JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'art', 'partner', `${game}.json`), 'utf8'))]));
 const source = sources.rejuvenationreborn;
@@ -168,7 +168,8 @@ const power = (b, id) => {
 	const client = path.join(__dirname, '..', 'client');
 	const head = {};
 	new Function('window', fs.readFileSync(path.join(client, 'js', 'velvet-partner-data.js'), 'utf8'))(head);
-	const { formats, games } = head.VelvetPartner;
+	const { formats, games, was } = head.VelvetPartner;
+	same(was, partner.OLD_IDS, 'the client knows the old ids');
 	same(formats, Object.fromEntries([['', ''], ...Object.keys(partner.GAMES).map(g => [g, g])].map(([g, v]) => [partner.formatId(g), v]).concat([[partner.FIELDS_FORMAT, '']])), 'the client knows the formats');
 	same(Object.keys(games), Object.keys(partner.GAMES), 'and the games');
 	const pictures = !/PICTURES = window\.VELVET_PARTNER_PICTURES \|\| ''/.test(fs.readFileSync(path.join(client, 'js', 'velvet-partner.js'), 'utf8'));
@@ -240,10 +241,21 @@ for (const [game, id] of [...Object.keys(partner.GAMES).map(g => [g, partner.for
 
 // ---- One format for each game with a Pokemon, and Everything, in a section of their own.
 {
-	const section = Dex.formats.all().filter(f => f.section === 'Partner');
-	same(section.map(f => f.name), [...Object.values(partner.GAMES).map(g => `[Gen 9] Partner: ${g.name}`), '[Gen 9] Partner: Everything', '[Gen 9] Partner: Fields'], 'the formats');
+	const section = Dex.formats.all().filter(f => f.mod === partner.MOD.id);
+	ok(section.every(f => f.section === 'Fangames'), 'the section');
+	same(section.map(f => f.name), [...Object.values(partner.GAMES).map(g => `[Gen 9] ${g.name}`), '[Gen 9] All Fangames', '[Gen 9] Fields'], 'the formats');
 	const everything = section.at(-2);
 	same([section[0].id, everything.id, section.at(-1).id], [GAME, FORMAT, partner.FIELDS_FORMAT], 'their ids');
+	// They were "[Gen 9] Partner: Vega" for a day: replays and teams of then are read by the name of now.
+	same(Object.values(partner.OLD_IDS).sort(), section.map(f => f.id).sort(), 'an old id for each');
+	for (const [old, id] of Object.entries(partner.OLD_IDS)) {
+		ok(partner.isFormat(old) && Dex.toID(partner.nameNow(old)) === id && partner.nameNow(id) === id && !Dex.formats.get(old).exists, `${old} is ${id} now`);
+	}
+	same([partner.nameNow('[Gen 9] Partner: Vega'), partner.nameNow('[Gen 9] OU')], ['[Gen 9] Vega', '[Gen 9] OU'], 'by name, and no other');
+	ok(partner.isFormat('gen9vega@@@!Species Clause'), 'custom rules or not');
+	ok(!/partner/i.test(JSON.stringify(section.map(f => [f.name, f.section, f.desc]))), 'and no player reads "Partner"');
+	const under = partner.formats({ infinity: [{ name: '[Gen 6] Infinity OU' }] }).map(f => f.name);
+	same(under[under.indexOf('[Gen 9] Infinity') - 1], '[Gen 6] Infinity OU', "a fan game's own OU goes directly above");
 	for (const format of section) ok(!format.rated && !format.searchShow && format.challengeShow && format.ladder === false, `${format.name}: challenge only, unrated`);
 	// A game's format refuses another's Pokemon and stones: Gyarados-Aevian as if it were a Misc one.
 	for (const game of Object.keys(partner.GAMES)) ok(!partner.speciesOf(game).length === !!partner.GAMES[game].megasOnly, `${game}: megasOnly if it has no Pokemon of its own, and only then`);
@@ -254,7 +266,7 @@ for (const [game, id] of [...Object.keys(partner.GAMES).map(g => [g, partner.for
 	const as = game => ({ dex: { species: { get: name => ({ ...dex.species.get(name), game }) }, items: { get: name => dex.items.get(name) }, abilities: { get: name => dex.abilities.get(name) } } });
 	const set = { species: 'Gyarados-Aevian', item: '' };
 	same(rule.call({ dex }, set), [], 'its own are fine');
-	const why = name => [`${name} is not from Rejuvenation / Reborn: only that game's Pokémon are legal here. Partner: Everything takes them all.`];
+	const why = name => [`${name} is not from Rejuvenation / Reborn: only that game's Pokémon are legal here. All Fangames takes them all.`];
 	same(rule.call({ dex }, { species: 'Golisopod-Aevian', item: 'Golisopite-A' }), [], 'its own stones too');
 	same(rule.call({ dex }, { species: 'Gyarados', item: '' }), why('Gyarados'), 'an official one is not');
 	same(rule.call({ dex }, { species: 'Gyarados', item: '' }, everything), [], 'but is in Everything');
@@ -293,7 +305,7 @@ if (!quick) {
 	let customs = 0;
 	const theirOwn = {}; // another mod's own Pokemon by the name of one of these
 	for (const other of Dex.formats.all()) {
-		if (other.effectType !== 'Format' || other.section === 'Partner') continue;
+		if (other.effectType !== 'Format' || other.mod === partner.MOD.id) continue;
 		const known = Dex.forFormat(other);
 		const unknown = IDS.filter(id => {
 			const row = known.species.get(NAMES[id]);
@@ -748,7 +760,7 @@ step(`moves: all ${Object.keys(OWN.MOVES).length}`);
 		same(again.species.getLearnsetData('gyaradosaevian').learnset, dex.species.getLearnsetData('gyaradosaevian').learnset, 'the learnset too');
 		ok(TeamValidator.get(GAME).validateTeam(Teams.unpack(builder.build(GAME, 99))) === null, 'and the bot builds again');
 		fs.readFileSync = readFileSync;
-		ok(partner.isFormat('[Gen 9] Partner: Everything') && !partner.isFormat('gen9partnersincrime') && !partner.isFormat('gen9ou'), 'its formats and no others');
+		ok(partner.isFormat('[Gen 9] All Fangames') && !partner.isFormat('gen9partnersincrime') && !partner.isFormat('gen9ou'), 'its formats and no others');
 		const draws = [0, 1, 2].map(k => partner.draw('', k).filter(id => partner.SPECIES.includes(id)).length);
 		ok(draws.every(k => k > 0 && k <= 200), `the bot looks at up to 200 of them for Everything (${draws})`);
 		step('let go of when nobody plays them, and back when asked for');

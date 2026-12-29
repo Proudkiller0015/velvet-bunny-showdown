@@ -52,12 +52,12 @@ is([legal('Toxtricity-Low-Key', '', GAME), legal('Alcremie-Ruby-Cream', 'Leftove
 for (const [species, item] of [['Muk-Alola'], ['Muk-Alola', 'Mukite'], ['Meowth-Galar'], ['Weezing-Galar'], ['Garchomp'], ['Duraludon'], ['Raichu'], ['Murkeon']]) {
 	ok(why(species, item).includes(`${species} is not from Espionage`), `${species}: ${why(species, item)}`);
 }
-is(why('Duraludon'), 'Duraludon is not from Espionage: only the official Pokémon that have a Mega there are legal here, with their stone, another item or none. Partner: Everything takes them all.', 'and says what is');
+is(why('Duraludon'), 'Duraludon is not from Espionage: only the official Pokémon that have a Mega there are legal here, with their stone, another item or none. All Fangames takes them all.', 'and says what is');
 for (const [species, item] of [['Urshifu-Rapid-Strike', 'Urshifite S'], ['Urshifu', 'Urshifite R'], ['Charizard', 'Charizardite X'], ['Pikachu', 'Mukite']]) {
 	is(why(species, item), `${species} can't hold ${item} here: the only Mega Stone it can have is its own from Espionage.`, 'of the stones, its own');
 	is(legal(species, item, kit.FORMAT), null, 'which Everything does not mind');
 }
-is(why('Butterfree', 'Butterfreeite'), 'Butterfreeite is not from Espionage. Partner: Everything takes them all.', "nor another game's");
+is(why('Butterfree', 'Butterfreeite'), 'Butterfreeite is not from Espionage. All Fangames takes them all.', "nor another game's");
 ok(why('Charizard-Mega-X', 'Charizardite X').includes('its own from Espionage'), 'nor by the name of the Mega');
 is([evolves('Charizard', 'Charizardite X'), evolves('Gengar', 'Gengarite'), evolves('Venusaur', 'Venusaurite')], ['Charizard-Mega-X', 'Gengar-Mega', 'Venusaur-Mega'], 'the official stones do what they did');
 is([evolves('Machamp', 'Machampite'), evolves('Machamp', 'Machampite Espionage')], ['Machamp-Mega-R', 'Machamp-Mega'], "nor is it Rejuvenation's stone");

@@ -1,6 +1,6 @@
 'use strict';
 /**
- * The fan games in one battle ([Gen 9] Partner: Everything): the engine's functions that more than one of
+ * The fan games in one battle ([Gen 9] All Fangames): the engine's functions that more than one of
  * them changes (`engine` in data/velvet/partner.js), and their hazards, weathers and terrain in doubles.
  *
  *   node test/partner-together.test.js

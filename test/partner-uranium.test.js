@@ -8,7 +8,7 @@
 
 const kit = require('./partner-kit');
 const { TeamValidator, dex, ok, is, near, mon, PLAIN, wall, battle, turn, use } = kit;
-const GAME = 'gen9partneruranium';
+const GAME = 'gen9uranium';
 const { STONES, ABILITIES, MOVES } = require('pokemon-showdown/dist/data/velvet/partner-uranium.js');
 
 /** One with this ability, whatever it is. */
@@ -445,9 +445,9 @@ kit.run(MOVE_TESTS, Object.keys(MOVES), 'the moves');
 	const team = (name, move, format = GAME) => TeamValidator.get(format).validateTeam([{ ...mon(name, '', [move]), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }]);
 	for (const name of ['Ratsy', 'Raffiti']) {
 		is(['spore', 'gammaray', 'sketch'].map(move => team(name, move)), [null, null, null], `${name}: official ones, and the game's own`);
-		is(team(name, 'magmadrift'), [`${name}'s move Magma Drift is not from Uranium. Partner: Everything takes them all.`], `${name}: none of Rejuvenation's`);
+		is(team(name, 'magmadrift'), [`${name}'s move Magma Drift is not from Uranium. All Fangames takes them all.`], `${name}: none of Rejuvenation's`);
 		is(team(name, 'magmadrift', kit.FORMAT), null, `${name}: but in Everything`);
 	}
-	is(TeamValidator.get('gen9partnerdigimon').validateTeam([{ ...mon('Agumon', '', ['pepperbreath']), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }]), null, 'the Digimon learn theirs, whose code is Infinity\'s');
+	is(TeamValidator.get('gen9digimon').validateTeam([{ ...mon('Agumon', '', ['pepperbreath']), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }]), null, 'the Digimon learn theirs, whose code is Infinity\'s');
 }
 kit.done('partner-uranium');

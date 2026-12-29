@@ -1967,10 +1967,11 @@ exports.Formats = [
 	 * gimmicks. They play on a mod of their own, gen9partner, which is Showdown's ninth generation plus
 	 * those Pokemon, and nothing else on the server knows them.
 	 *
-	 * One for each fan game and one with everything, written by partner.js from its list of games.
+	 * One for each fan game and one with everything, written by partner.js from its list of games. A fan game's
+	 * own OU goes above its format: formats({ infinity: [{ name: "[Gen 6] Infinity OU", ... }] }).
 	 */
 	{
-		section: "Partner",
+		section: "Fangames",
 		column: 1,
 	},
 	...require('../data/velvet/partner.js').formats(),

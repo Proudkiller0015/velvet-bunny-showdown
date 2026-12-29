@@ -9,7 +9,7 @@
 const kit = require('./partner-kit');
 const { Dex, TeamValidator, dex, ok, is, near, mon, PLAIN, wall, battle, turn, use, total } = kit;
 const { Teams } = require('pokemon-showdown');
-const GAME = 'gen9partnersanctified';
+const GAME = 'gen9sanctified';
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 const { MOVES, ABILITIES, STONES, items } = require('pokemon-showdown/dist/data/velvet/partner-sanctified.js');
 
@@ -1202,7 +1202,7 @@ const theirs = Object.keys(dex.data.Pokedex).filter(id => dex.species.get(id).ga
 	for (const id of ['rebound', 'mountaineer', 'persistent']) is(Dex.data.Abilities[id].isNonstandard, 'CAP', `${id} elsewhere too`);
 	for (const type of ['Clean', 'Elastic']) is([dex.types.get(type).exists, Dex.types.get(type).exists, Dex.mod('gen9rp').types.get(type).exists], [true, false, false], `${type} is only here`);
 	const set = mon('Panikyu', '', ['protect'], { ability: 'Light Projection' });
-	for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9partnerinfinity']) ok(validateSet(set, format)[1], `not for ${format}`);
+	for (const format of ['gen9nationaldex', 'gen9rpou', 'gen9infinity']) ok(validateSet(set, format)[1], `not for ${format}`);
 	const [busted, wrong] = validateSet(mon('Panikyu-Busted', '', ['protect']));
 	is([wrong, busted.species], [null, 'Panikyu'], 'Panikyu-Busted goes back to Panikyu, as Mimikyu does');
 	for (const name of ['Pikachu', 'Dracostomp-Dream', 'Mewtwo', 'Rampharos-Mega']) ok(validateSet(mon(name, '', ['protect']))[1], `${name} is not picked`);
@@ -1217,7 +1217,7 @@ kit.now = 'the AI';
 {
 	const { BattleAI } = require('../src/ai');
 	const ai = new BattleAI({ difficulty: 'champion' });
-	ai.setFormat('[Gen 9] Partner: Sanctified');
+	ai.setFormat('[Gen 9] Sanctified');
 	const calc = require('@smogon/calc');
 	const gen = new (require('@pkmn/data').Generations)(require('@pkmn/dex').Dex).get(9);
 	const one = (name, ability = 'No Ability') => Object.assign(new calc.Pokemon(gen, name, { level: 100, nature: 'Serious', evs: {} }), { ability });

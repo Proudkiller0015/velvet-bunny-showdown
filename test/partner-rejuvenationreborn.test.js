@@ -9,7 +9,7 @@
 
 const kit = require('./partner-kit');
 const { TeamValidator, dex, ok, is, near, mon, PLAIN, wall, battle, turn, use, total } = kit;
-const GAME = 'gen9partnerrejuvenationreborn';
+const GAME = 'gen9rejuvenationreborn';
 const { STONES, ABILITIES } = require('pokemon-showdown/dist/data/velvet/partner-rejuvenationreborn.js');
 
 const GIGA = Object.keys(STONES).filter(id => STONES[id].into);

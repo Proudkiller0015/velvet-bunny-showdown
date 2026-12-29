@@ -330,45 +330,45 @@ config/              Showdown config, copied into the package before boot
 
 ## Credits
 
-- Partner formats: Aevian forms, Giga formes and the Crests from Pokémon Rejuvenation (Jan and the
+- Fangames formats: Aevian forms, Giga formes and the Crests from Pokémon Rejuvenation (Jan and the
   Rejuvenation team); data and sprites from what the Dawn / Chromatic
   server has public, with its owner's OK. Florges-Reborn is from Pokémon Reborn.
-- Partner: Infinity: Pokémon from Pokémon Infinity (Atomic Reactor and the Pokémon Infinity team), its
+- Fangames: Infinity: Pokémon from Pokémon Infinity (Atomic Reactor and the Pokémon Infinity team), its
   mechanics ported from Pokéathlon's Showdown (github.com/pokeathlon/pokemon-showdown, MIT).
-- Partner: Digimon: Bandai's Digimon (Akiyoshi Hongo, WiZ), as Pokemon by the Pokémon Infinity team; moving
+- Fangames: Digimon: Bandai's Digimon (Akiyoshi Hongo, WiZ), as Pokemon by the Pokémon Infinity team; moving
   sprites and cries from Dawn's public sprite repository (Let's Go Digimon: Ashley the Pikachu and
   contributors), Flymon, Okuwamon and Wizardmon from Wikimon.
-- Partner: Uranium: Pokémon Uranium by ~JV~, Involuntary-Twitch and the Uranium team. The sprites the
+- Fangames: Uranium: Pokémon Uranium by ~JV~, Involuntary-Twitch and the Uranium team. The sprites the
   Dawn / Chromatic server does not have, and the real back sprites, are from the
   [Pokémon Uranium Wiki](https://pokemon-uranium.fandom.com) (CC BY-SA). Abilities, moves and weathers
   ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown), MIT:
   `data/velvet/partner-licenses.txt`.
-- Partner: Insurgence: the Delta, armored and primal forms and more Megas of Pokémon Insurgence (thesuzerain
+- Fangames: Insurgence: the Delta, armored and primal forms and more Megas of Pokémon Insurgence (thesuzerain
   and the Insurgence team); data and sprites from what the Dawn / Chromatic server has public, the pictures
   it lacks from the [Insurgence wiki](https://wiki.p-insurgence.com), and parts of the mechanics ported from
   Pokéathlon's Showdown server, MIT.
-- Partner: Project Untamed: the Pokémon of the Mazah region from Project Untamed (the Project Untamed team).
+- Fangames: Project Untamed: the Pokémon of the Mazah region from Project Untamed (the Project Untamed team).
   The code is ours, written from the game's descriptions and behaviour.
-- Partner: Vega: Pokémon from the FireRed hacks Pokémon Altair, Sirius and Vega (the Pokémon Vega Team; in English
+- Fangames: Vega: Pokémon from the FireRed hacks Pokémon Altair, Sirius and Vega (the Pokémon Vega Team; in English
   by Dr. Akimbo and others); data and sprites from what Dawn has public, 17 pictures and what some moves do from
   the Pokémon Vega Wiki.
-- Partner: Xenoverse: Pokémon Xenoverse by Team WEEDle. The sprites are Dawn's copies, 41 of them from
+- Fangames: Xenoverse: Pokémon Xenoverse by Team WEEDle. The sprites are Dawn's copies, 41 of them from
   the [Pokémon Xenoverse Wiki](https://pokemon-xenoverse.fandom.com) (CC BY-SA), and those of seven
   Pokémon from the game itself. Abilities, moves and Acid Rain are written here from Dawn's public
   descriptions and the game's own data.
-- Partner: Radical Red: Pokémon Radical Red by soupercell, koala4 and their team. The sprites the
+- Fangames: Radical Red: Pokémon Radical Red by soupercell, koala4 and their team. The sprites the
   Dawn / Chromatic server does not have are from the
   [Radical Red Pokédex](https://github.com/JwowSquared/Radical-Red-Pokedex).
-- Partner: Blazing Emerald: Pokémon Blazing Emerald by Struedelmuffin. The sprites the Dawn / Chromatic
+- Fangames: Blazing Emerald: Pokémon Blazing Emerald by Struedelmuffin. The sprites the Dawn / Chromatic
   server does not have are from [tpp-progress](https://github.com/thatswhatyouget/tpp-progress), MIT.
-- Partner: Daybreak: Pokémon Daybreak by Mizzy and its team. The sprites the Dawn / Chromatic server does not
+- Fangames: Daybreak: Pokémon Daybreak by Mizzy and its team. The sprites the Dawn / Chromatic server does not
   have are from the [Pokémon Daybreak Wiki](https://pokemon-daybreak.fandom.com) (CC BY-SA), which also says
   what its moves do.
-- Partner: Espionage: data and pictures from what the Dawn / Chromatic server has public, with its owner's OK.
-- Partner: Sanctified: the Pokémon of the Spiral Sanctum, by the Spiral server's Sanctified project. Data and sprites
+- Fangames: Espionage: data and pictures from what the Dawn / Chromatic server has public, with its owner's OK.
+- Fangames: Sanctified: the Pokémon of the Spiral Sanctum, by the Spiral server's Sanctified project. Data and sprites
   from what Dawn has public; the code is ours, written from its descriptions.
-- Partner: Misc: made by the Dawn / Chromatic server for formats of its own. Meta Knight is Nintendo's and
+- Fangames: Misc: made by the Dawn / Chromatic server for formats of its own. Meta Knight is Nintendo's and
   HAL Laboratory's (Masahiro Sakurai). Greendon's sprite is Dawn's, Yellogre's is Pokémon Showdown's Kyogre
   in yellow, and Calyrex-Snail and Meta Knight-Brawl have none of their own.
-- Partner: Fields: the Fields of the Chromatic League (Dawn), from its public Field Manual; the idea and many of
+- Fangames: Fields: the Fields of the Chromatic League (Dawn), from its public Field Manual; the idea and many of
   the effects are from Pokémon Reborn and Pokémon Rejuvenation. Backdrops: Pokémon Showdown.
