@@ -395,5 +395,173 @@ window.VELVET_RULESETS = [
 			["on:minimize", "Minimize"],
 			["on:tarshot", "Tar Shot"]
 		]
+	},
+	{
+		"id": "gen9rebalanced",
+		"name": "Rebalanced",
+		"group": "Fangames",
+		"mod": "gen9rebalanced",
+		"gen": 9,
+		"formats": [
+			"gen9rebalancedou",
+			"gen9rebalancedubers",
+			"gen9rebalancedoubl",
+			"gen9rebalanceduu",
+			"gen9rebalancedru",
+			"gen9rebalancedhu",
+			"gen9rebalancednu",
+			"gen9rebalancedau",
+			"gen9rebalancedpu",
+			"gen9rebalancedzu",
+			"gen9rebalancedfu",
+			"gen9rebalancedlc",
+			"gen9rebalanceddraft",
+			"gen9rebalancedouwithtera",
+			"gen9rebalancedmonotype",
+			"gen9rebalancedoumegas",
+			"gen9rebalancedubersmegas",
+			"gen9rebalanceduumegas",
+			"gen9rebalanceddoubles",
+			"gen9rebalancedcustomgame"
+		],
+		"parts": [],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Hadron Engine": ["", "electricterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["snowscape", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword"
+		],
+		"weathers": [
+			["hail", "Hail"]
+		],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
+	},
+	{
+		"id": "gen9gpt",
+		"name": "GPT",
+		"group": "Fangames",
+		"mod": "gen9gpt",
+		"gen": 9,
+		"formats": [
+			"gen9gptou",
+			"gen9gptubers",
+			"gen9gptoubl",
+			"gen9gptuu",
+			"gen9gptru",
+			"gen9gptmonotype",
+			"gen9gptouhecticedition",
+			"gen9gptubershecticedition"
+		],
+		"past": true,
+		"parts": [],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Hadron Engine": ["", "electricterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["snowscape", ""],
+			"Fiery Surge": ["", "fieryterrain"],
+			"Rough Surge": ["", "roughterrain"],
+			"Rocky Surge": ["", "rockyterrain"],
+			"Aquatic Surge": ["", "aquaticterrain"],
+			"Noctem": ["newmoon", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword",
+			"Grim Reaper's Cloak"
+		],
+		"weathers": [
+			["hail", "Hail"],
+			["newmoon", "New Moon"]
+		],
+		"terrains": [
+			["aquaticterrain", "Aquatic Terrain"],
+			["fieryterrain", "Fiery Terrain"],
+			["rockyterrain", "Rocky Terrain"],
+			["roughterrain", "Rough Terrain"]
+		],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
+	},
+	{
+		"id": "gen9rebalancedclassic",
+		"name": "Rebalanced Classic",
+		"group": "Fangames",
+		"mod": "gen9rebalancedclassic",
+		"gen": 9,
+		"formats": [
+			"gen9rebalancedclassicou",
+			"gen9rebalancedclassicubers",
+			"gen9rebalancedclassicuu",
+			"gen9rebalancedclassicru"
+		],
+		"parts": [],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Hadron Engine": ["", "electricterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["snowscape", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword"
+		],
+		"weathers": [
+			["hail", "Hail"]
+		],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
 	}
 ];
