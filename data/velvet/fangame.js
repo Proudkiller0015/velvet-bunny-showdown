@@ -55,7 +55,7 @@ const GAMES = {
 	// Nothing there gives evasion, so what is banned for it is not.
 	untamed: { name: 'Untamed', gen: 8, from: ['untamed'], rules: ['Standard NatDex', 'Terastal Clause', 'Z-Move Clause', 'Dynamax Clause'], unbans: ['Sand Veil', 'Snow Cloak', 'Double Team', 'Minimize'] },
 	// Its own two moves that raise evasion go the way of Double Team, and Shadow Tag goes as in the generation's OU: Yamask and Cofagrigus, who have no other ability, are Uber for it.
-	blazingemerald: { name: 'Blazing Emerald', gen: 6, from: ['blazingemerald'], types: ['Neutral'], bans: ['Uber', 'AG', 'Shadow Tag', 'Audacity', 'Twirlenade'] },
+	blazingemerald: { name: 'Blazing Emerald', gen: 6, from: ['blazingemerald'], types: ['Neutral'], bans: ['Uber', 'AG', 'Lugia-Shadow', 'Mewtwo-Armor', 'Shadow Tag', 'Audacity', 'Twirlenade'] }, // the two have no tier for this game: as Lugia and Mewtwo, who are Uber in it
 	// A National Dex: every Pokemon, move and item there ever was. Megas, and the Z-Crystals that are one Pokemon's.
 	sanctified: {
 		name: 'Sanctified', gen: 9, from: ['sanctified'], types: ['Clean', 'Elastic'], rules: ['Standard NatDex', 'Terastal Clause'],
@@ -190,7 +190,9 @@ function apply(dex, id) {
 		if (Pokedex[mon].isCosmeticForme) continue; // it is what its Pokemon is
 		if (!inIt(mon)) { FormatsData[mon] = OUT; continue; }
 		const s = Pokedex[mon];
-		FormatsData[mon] = row(tierOf[mon] || tierOf[toID(s.battleOnly || s.baseSpecies)] || (s.evos ? (s.prevo ? 'NFE' : 'LC') : 'New'));
+		// An official forme the game's list doesn't name has the tier of its own generation, not its Pokemon's: Shaymin-Sky, Kyurem-White, Landorus-Therian.
+		const official = gen < 9 && s.forme && !s.battleOnly && !customs.has(mon) && String((FormatsData[mon] || {}).tier).replace(/[()]/g, '');
+		FormatsData[mon] = row(tierOf[mon] || (/^(AG|Uber|[OURNPZ]U(BL)?)$/.test(official) && official) || tierOf[toID(s.battleOnly || s.baseSpecies)] || (s.evos ? (s.prevo ? 'NFE' : 'LC') : 'New'));
 		if (customs.has(mon)) continue;
 		if ((it.species || {})[mon] || dex.gen < 9) Pokedex[mon] = { ...s, ...(it.species || {})[mon], ...(late(s, gen) ? { gen } : {}) };
 		const { learnset } = Learnsets[mon] || {};

@@ -1028,6 +1028,21 @@ async function bot(customs, rest) {
 		is(older().filter(mod => !there.includes(mod)), [], 'with the older generations it brought');
 		console.log(`  ${format.name}: ${rest.join('; ')}`);
 	}
+	// An official forme the game's own list doesn't name: the tier of its generation, not its Pokemon's. And who is Lugia or Mewtwo is Uber too.
+	for (const [game, tiers] of Object.entries({
+		xenoverse: { 'Kyurem-White': 'Uber', 'Kyurem-Black': 'OU', 'Shaymin-Sky': 'Uber', 'Tornadus-Therian': 'Uber', 'Landorus-Therian': 'OU', 'Thundurus-Therian': 'OU', 'Rotom-Wash': 'OU' },
+		blazingemerald: { 'Shaymin-Sky': 'Uber', 'Lugia-Shadow': 'banned', 'Mewtwo-Armor': 'banned' }, insurgence: { 'Shaymin-Sky': 'Uber' },
+	})) {
+		if (only && only !== game) continue;
+		const its = Dex.formats.all().find(f => f.mod && f.mod.endsWith(game) && / OU$/.test(f.name));
+		const there = Dex.forFormat(its);
+		for (const [name, tier] of Object.entries(tiers)) {
+			const species = there.species.get(name);
+			if (tier !== 'banned') is(species.tier, tier, `${name} in ${its.name}`);
+			const said = (TeamValidator.get(its.id).validateSet({ name: '', species: name, item: '', ability: species.abilities[0], moves: ['psychic'], level: 100, evs: { hp: 4 }, ivs: {} }, {}) || []).join(' ');
+			is(/banned/.test(said), tier !== 'OU', `${name} in ${its.name}: ${said}`);
+		}
+	}
 	console.log(`fangame: ${kit.n} checks passed`);
 	process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

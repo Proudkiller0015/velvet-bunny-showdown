@@ -1548,6 +1548,8 @@ window.VelvetPartner = {
 				"OUBL",
 				"Uber",
 				"AG",
+				"Lugia-Shadow",
+				"Mewtwo-Armor",
 				"Shadow Tag",
 				"Audacity",
 				"Twirlenade"
