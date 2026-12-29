@@ -285,15 +285,15 @@ const SCENES = {
 	ringarena: ['aquacordetown.jpg', '', 'radial-gradient(ellipse at 50% 70%, rgba(255,240,200,.5) 0, rgba(140,0,0,.55) 45%, rgba(40,0,0,.9) 90%)'],
 	volcanictop: ['volcanocave.png'],
 	skyfield: ['skypillar.jpg'],
-	hauntedgraveyard: ['darkcity.jpg', 'grayscale(.85) brightness(.6)'],
+	hauntedgraveyard: ['darkcity.jpg', '', 'radial-gradient(circle at 78% 22%, rgba(235,240,210,.95) 0 26px, rgba(190,255,190,.25) 30px, transparent 120px), linear-gradient(180deg, rgba(8,6,28,.85), rgba(14,22,40,.6) 60%, rgba(70,190,120,.5))'],
 	flowergarden: ['meadow.jpg', '', 'radial-gradient(circle, #ff9ad5 0 5px, transparent 6px) 0 0 / 47px 39px, radial-gradient(circle, #fff27a 0 4px, transparent 5px) 21px 17px / 61px 43px'],
 	desertfield: ['orasdesert.jpg'],
 	snowypeaks: ['icecave.jpg'],
-	blessedsanctum: ['leaderwallace.jpg', 'sepia(.75) saturate(1.6) brightness(1.15)'],
+	blessedsanctum: ['leaderwallace.jpg', '', 'radial-gradient(ellipse at 50% 0, rgba(255,250,205,.95), rgba(255,215,90,.6) 45%, rgba(225,160,40,.55))'],
 	acidicwasteland: ['earthycave.jpg', 'hue-rotate(75deg) saturate(1.4)'],
-	ancientruins: ['skypillar.jpg', 'hue-rotate(230deg) saturate(1.5) brightness(.75)'],
+	ancientruins: ['desert.jpg', 'hue-rotate(215deg) saturate(1.2) brightness(.8)'],
 	cave: ['dampcave.jpg'],
-	factoryfield: ['city.jpg', 'grayscale(1) contrast(1.1) brightness(.6)', 'repeating-linear-gradient(90deg, rgba(255,170,40,.28) 0 14px, transparent 14px 120px)'],
+	factoryfield: ['city.jpg', '', 'repeating-linear-gradient(135deg, #e8b400 0 18px, #1c1c1c 18px 36px) 0 100% / 100% 22px no-repeat, repeating-linear-gradient(135deg, #e8b400 0 18px, #1c1c1c 18px 36px) 0 0 / 100% 22px no-repeat, linear-gradient(rgba(70,84,104,.8), rgba(96,106,120,.72))'],
 	waterssurface: ['orassea.jpg'],
 	underwater: ['deepsea.jpg'],
 	rainbowfield: ['beach.png', '', 'linear-gradient(180deg, rgba(255,60,60,.5), rgba(255,170,40,.5) 18%, rgba(255,240,70,.5) 34%, rgba(80,220,90,.5) 50%, rgba(70,150,255,.5) 68%, rgba(180,80,255,.5) 86%)'],
@@ -303,13 +303,13 @@ const SCENES = {
 	ashenbeach: ['beachshore.png', 'grayscale(.85) contrast(1.1) brightness(.8)'],
 	corrosivemist: ['river.png', 'sepia(.6) hue-rotate(45deg) saturate(1.6)', 'linear-gradient(180deg, rgba(150,220,40,.25), rgba(170,230,60,.75))'],
 	tempestfield: ['orassea.jpg', 'grayscale(.8) brightness(.45) contrast(1.3)', 'repeating-linear-gradient(105deg, rgba(200,225,255,.35) 0 1px, transparent 1px 13px)'],
-	forgottenbattlefield: ['desert.jpg', 'grayscale(.8) brightness(.6) contrast(1.1)'],
+	forgottenbattlefield: ['mountain.png', '', 'linear-gradient(180deg, rgba(120,10,10,.8), rgba(60,48,46,.72) 45%, rgba(44,40,42,.7))'],
 	fable: ['library.jpg'],
 	glitchfield: ['darkcity.jpg', '', 'repeating-linear-gradient(0deg, rgba(255,0,200,.45) 0 7px, transparent 7px 31px, rgba(0,255,240,.45) 31px 35px, transparent 35px 64px)'],
 };
-write('fields', Object.fromEntries(Object.entries(PLACES).map(([id, { name }]) => {
+write('fields', Object.fromEntries(Object.entries(PLACES).map(([id, { name, lasts, counts = lasts }]) => {
 	const [picture, filter, over] = SCENES[id];
-	return [id, { name, scene: `${picture.endsWith('.jpg') ? 'sprites/gen6bgs/' : 'fx/'}bg-${picture}`, ...(filter ? { filter } : {}), ...(over ? { over } : {}) }];
+	return [id, { name, scene: `${picture.endsWith('.jpg') ? 'sprites/gen6bgs/' : 'fx/'}bg-${picture}`, ...(filter ? { filter } : {}), ...(over ? { over } : {}), ...(counts ? { lasts: counts } : {}) }];
 })));
 for (const file of fs.readdirSync(OUT)) if (!written[file.replace(/\.json$/, '')]) fs.unlinkSync(path.join(OUT, file));
 

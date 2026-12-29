@@ -456,6 +456,31 @@
 		}
 		return true;
 	}
+	/** Some weathers, rooms and screens last longer or shorter on a field: count down from there. */
+	function turnsHere(battle, lasts, args, kwArgs) {
+		if (args[0] === '-weather' ? kwArgs && kwArgs.upkeep : args[0] !== '-sidestart' && args[0] !== '-fieldstart') return;
+		var id = window.toID(String(args[args[0] === '-sidestart' ? 2 : 1]).replace(/^move: /, ''));
+		var turns = has(lasts, id) && lasts[id];
+		if (!turns) return;
+		var low = turns[0], high = turns[1];
+		if (args[0] === '-weather') {
+			battle.weatherTimeLeft = high;
+			battle.weatherMinTimeLeft = low === high ? 0 : low;
+		} else if (args[0] === '-sidestart') {
+			var side = battle.getSide(args[1]).sideConditions[id];
+			if (side) {
+				side[2] = low;
+				side[3] = low === high ? 0 : high;
+			}
+		} else {
+			battle.pseudoWeather.forEach(function (room) {
+				if (window.toID(room[0]) !== id) return;
+				room[1] = low;
+				room[2] = low === high ? 0 : high;
+			});
+		}
+		battle.scene.updateWeather();
+	}
 	/** A battle, live or a replay: its format is named before the first Pokemon is. */
 	function installBattle() {
 		var proto = window.Battle && window.Battle.prototype;
@@ -490,9 +515,11 @@
 				this.addPseudoWeather(field.name, 0, 0);
 				if (this.scene.$bg) this.scene.$bg.css({ background: (field.over ? field.over + ', ' : '') + 'url(' + Dex.resourcePrefix + field.scene + ') center / cover', filter: field.filter || '' });
 				this.scene.updateWeather();
+				this.partnerField = field;
 				return;
 			}
-			return runMinor.apply(this, arguments);
+			runMinor.apply(this, arguments);
+			if (this.partnerField && this.partnerField.lasts) turnsHere(this, this.partnerField.lasts, args, arguments[1]);
 		};
 		return true;
 	}
@@ -539,7 +566,38 @@
 		return true;
 	}
 
+	/** Picking a field among the controls too: on a phone the chat, where the buttons are, is out of sight. */
+	function installPick() {
+		var room = window.BattleRoom && window.BattleRoom.prototype;
+		if (!room || !room.updateTeamControls) return false;
+		var update = room.updateTeamControls;
+		room.updateTeamControls = function () {
+			update.apply(this, arguments);
+			if (this.id.indexOf('battle-' + P.fields + '-')) return;
+			fetchNow(['fields']);
+			var picked = this.partnerPick || 'none';
+			var options = '<option value="none">Any field</option>';
+			for (var id in FIELDS) options += '<option value="' + id + '"' + (id === picked ? ' selected' : '') + '>' + FIELDS[id].name + '</option>';
+			this.$controls.find('.controls').append('<p style="clear:both;margin:0;padding:8px 0 0 27px"><label>Field: <select class="button partnerpick">' + options + '</select></label></p>');
+		};
+		window.$(document).on('change', 'select.partnerpick', function () {
+			if (window.app.curRoom) window.app.curRoom.send('/setfield ' + this.value);
+		});
+		// A button in the chat or the command: the list shows that pick too.
+		var send = room.send;
+		room.send = function (text) {
+			var pick = /^\/setfield (\w+)$/.exec(text);
+			if (pick && (pick[1] === 'none' || has(FIELDS, pick[1]))) {
+				this.partnerPick = pick[1];
+				this.$controls.find('.partnerpick').val(pick[1]);
+			}
+			return send.apply(this, arguments);
+		};
+		return true;
+	}
+
 	whenReady(installSearch);
+	whenReady(installPick);
 	whenReady(installStay);
 	whenReady(installBuilder);
 	whenReady(installTeams);

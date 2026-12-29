@@ -27,7 +27,8 @@
  *   power         moves with more power: { fairywind: 1.2 }
  *   accuracy      moves with another accuracy: { zapcannon: 75, boltbeak: true }
  *   lasts         turns of a weather, a room or a side's condition: { raindance: [7, 8] }, the second when
- *                 an item or an ability makes it last longer. The client counts by the same table.
+ *                 an item or an ability makes it last longer. The client counts by the same table, or by
+ *                 `counts` where one's abilities matter too.
  *   moves         changes to a move as it is used: (move, source, target)
  *   after         what a move does besides to each target it hit: (target, source, move)
  *   on            event handlers, as in any condition
@@ -1417,6 +1418,7 @@ const FIELDS = {
 			},
 		},
 		lasts: { gravity: [6, 7], trickroom: [6, 7], magicroom: [6, 7], wonderroom: [6, 7] },
+		counts: { gravity: [6, 8], trickroom: [6, 8], magicroom: [6, 8], wonderroom: [6, 8], tailwind: [4, 6], safeguard: [5, 7] },
 		power: { aurasphere: 1.1, mysticalfire: 1.2, magicalleaf: 1.3 },
 		moves: {
 			calmmind(move) { move.boosts = { spa: 1, spd: 2 }; },
@@ -2847,7 +2849,7 @@ exports.begin = battle => {
 		if (!input.startsWith('field ')) return choose.call(this, sideid, input);
 		return exports.pick(this, this.getSide(sideid), input.slice(6));
 	};
-	const button = (id, name) => `<button class="button" style="margin:1px" name="send" value="/setfield ${id}">${name}</button>`;
+	const button = (id, name) => `<button class="button" style="margin:1px;padding:2px 5px;font-size:11px" name="send" value="/setfield ${id}">${name}</button>`;
 	battle.add('raw', `<div class="infobox"><details class="readmore" open><summary><strong>Pick a field</strong></summary>` +
 		`<p style="margin:3px 0">Until the battle starts, both players may pick one. Two different picks: one of them is drawn. No pick: any field. Type <code>/field</code> and a name for what it does.</p>` +
 		Object.entries(FIELDS).map(([id, { name }]) => button(id, name.replace(/ Field$/, ''))).join('') + `</details></div>`);
