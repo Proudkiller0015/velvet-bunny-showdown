@@ -605,7 +605,33 @@
 		return true;
 	}
 
+	/** The longest of their names ("Venusaur-Swap-Style") reach the types beside them: those are set smaller, to end before. */
+	function installNames() {
+		var rows = window.BattleSearch && window.BattleSearch.prototype;
+		if (!rows || !rows.renderPokemonRow) return false;
+		var render = rows.renderPokemonRow;
+		var pen = document.createElement('canvas').getContext('2d');
+		rows.renderPokemonRow = function (pokemon) {
+			var html = render.apply(this, arguments);
+			if (!pokemon || !has(P.species, pokemon.id)) return html;
+			return html.replace(/<span class="col pokemonnamecol">([\s\S]*?)<\/span>/, function (all, name) {
+				var forme = pokemon.forme ? pokemon.forme.length + 1 : 0;
+				var base = name.split('<small>')[0];
+				pen.font = (/<b>/.test(base) ? 'bold ' : '') + '10pt Verdana, sans-serif'; // what was typed is in bold
+				var wide = pen.measureText(pokemon.name.slice(0, pokemon.name.length - forme)).width;
+				pen.font = '8pt Verdana, sans-serif';
+				if (forme) wide += pen.measureText(pokemon.name.slice(-forme)).width;
+				if (wide <= 124) return all;
+				var size = Math.max(0.75, 124 / wide);
+				return '<span class="col pokemonnamecol" style="overflow:hidden;text-overflow:ellipsis;font-size:' + (10 * size).toFixed(1) + 'pt">' +
+					name.replace(/<small>/g, '<small style="font-size:' + (8 * size).toFixed(1) + 'pt">') + '</span>';
+			});
+		};
+		return true;
+	}
+
 	whenReady(installSearch);
+	whenReady(installNames);
 	whenReady(installPick);
 	whenReady(installStay);
 	whenReady(installBuilder);
