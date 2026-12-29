@@ -51,6 +51,7 @@ exports.open = async ({ port = 8263, width = 1400, height = 1000, phone = false,
 	socket.onmessage = event => {
 		const message = JSON.parse(event.data);
 		if (message.id) {
+			if (!waiting[message.id]) return;
 			const { done, failed } = waiting[message.id];
 			delete waiting[message.id];
 			return message.error ? failed(new Error(message.error.message)) : done(message.result);
@@ -61,9 +62,14 @@ exports.open = async ({ port = 8263, width = 1400, height = 1000, phone = false,
 		if (message.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(message.params.type)) said.push(`${message.params.type}: ${message.params.args.map(a => a.value || a.description).join(' ')}`);
 		if (message.method === 'Network.loadingFinished') heard.push(message.params.encodedDataLength);
 	};
+	socket.onclose = () => { for (const { failed } of Object.values(waiting)) failed(new Error('the browser is gone')); };
 	const send = (method, params = {}) => new Promise((done, failed) => {
-		waiting[++last] = { done, failed };
-		socket.send(JSON.stringify({ id: last, method, params }));
+		if (socket.readyState !== 1) return failed(new Error('the browser is gone'));
+		const id = ++last;
+		// (A page that is stuck says nothing.)
+		const late = setTimeout(() => { delete waiting[id]; failed(new Error(`no answer in a minute: ${method}`)); }, 60000);
+		waiting[id] = { done: value => { clearTimeout(late); done(value); }, failed: error => { clearTimeout(late); failed(error); } };
+		socket.send(JSON.stringify({ id, method, params }));
 	});
 	const run = async code => {
 		const { result, exceptionDetails } = await send('Runtime.evaluate', { expression: code, awaitPromise: true, returnByValue: true });

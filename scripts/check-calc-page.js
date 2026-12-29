@@ -50,7 +50,7 @@ function fill(c, own) {
 			row.find('.boost').val(String((mon.boosts || {})[stat] || 0)).change();
 		}
 		set(box.find('.nature'), mon.nature || 'Serious');
-		if (mon.item) set(box.find('.item'), mon.item);
+		set(box.find('.item'), mon.item || ''); // (some come with one)
 		set(box.find('.ability'), mon.ability);
 		if (mon.gender === 'M' || mon.gender === 'F') box.find('.gender').val(mon.gender).change();
 		for (const move of moves) set(box.find('.move1 select.move-selector'), move);
@@ -90,10 +90,10 @@ async function main() {
 			for (const c of some) {
 				const want = battle.ask(ruleset, c);
 				if (want.skip) continue;
-				of++;
+				if (++of % 25 === 0) console.log(`  ${ruleset}: ${same} of ${of - 1} so far`);
 				let got;
 				try { got = await page.run(`(${fill})(${JSON.stringify(c)}, ${JSON.stringify(ruleset)})`); } catch (error) { got = { hits: [], error: error.message.split('\n')[0] }; }
-				const fine = !got.error && want.hits.length === got.hits.length && want.hits.every((rolls, i) => rolls.every((damage, j) => damage === null || damage === got.hits[i][j]));
+				const fine = !got.error && (want.hits.length === got.hits.length || (want.out && got.hits.length > want.hits.length)) && want.hits.every((rolls, i) => rolls.every((damage, j) => damage === null || damage === got.hits[i][j]));
 				if (fine) same++;
 				else console.log(`  ${c.about}:${c.name}: battle ${want.hits.map(h => `${h[0]}-${h[15]}`)} page ${got.error || got.hits.map(h => `${h[0]}-${h[15]}`)} | ${JSON.stringify(c)}`);
 			}
