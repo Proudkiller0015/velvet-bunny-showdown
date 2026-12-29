@@ -185,3 +185,9 @@ exports.items = data => {
 
 // Field conditions: the Abyss's and the Shrine's terrains (a table no other file here touches).
 exports.conditions = data => Touhou.conditions(Gems.conditions(Frostbite.conditions(AbyssShrine.conditions(data))));
+
+// The tables are worked on by several hooks, and are done with once all of them have run (rp-mod.js):
+// holding on to them kept a second copy of the whole dex, 8 MB in every process.
+exports.release = () => {
+	buffedPokedex = buffedLearnsets = tierTable = moveTable = null;
+};

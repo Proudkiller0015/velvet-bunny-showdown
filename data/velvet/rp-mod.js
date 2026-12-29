@@ -21,6 +21,8 @@
  * since a generation's own entry always overrode the patched base one.
  */
 
+const slim = require('./slim.js');
+
 const TABLES = [
 	['Pokedex', 'pokedex'],
 	['Abilities', 'abilities'],
@@ -80,6 +82,10 @@ function diff() {
 	const patched = {};
 	for (const [table, file] of TABLES) {
 		pristine[table] = (table === 'FormatsData' && frozenFormatsData()) || require(`../${file}.js`)[table];
+		if (table === 'Learnsets') {
+			slim.learnsets(pristine[table]);
+			slim.forgetText(require.resolve(`../${file}.js`));
+		}
 		patched[table] = {};
 		for (const id of Object.keys(pristine[table])) patched[table][id] = clone(pristine[table][id]);
 	}
@@ -87,6 +93,7 @@ function diff() {
 	for (const table of ['Abilities', 'Conditions', 'FormatsData', 'Items', 'Learnsets', 'Moves', 'Pokedex']) {
 		velvet[HOOK[table]](patched[table]);
 	}
+	velvet.release();
 
 	DIFF = {};
 	for (const [table] of TABLES) {
