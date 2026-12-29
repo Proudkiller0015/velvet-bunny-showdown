@@ -47,5 +47,42 @@
 	"desertfield": {
 		"name": "Desert Field",
 		"scene": "sprites/gen6bgs/bg-orasdesert.jpg"
+	},
+	"snowypeaks": {
+		"name": "Snowy Peaks",
+		"scene": "sprites/gen6bgs/bg-icecave.jpg"
+	},
+	"blessedsanctum": {
+		"name": "Blessed Sanctum",
+		"scene": "sprites/gen6bgs/bg-leaderwallace.jpg",
+		"filter": "sepia(.75) saturate(1.6) brightness(1.15)"
+	},
+	"acidicwasteland": {
+		"name": "Acidic Wasteland",
+		"scene": "sprites/gen6bgs/bg-earthycave.jpg",
+		"filter": "hue-rotate(75deg) saturate(1.4)"
+	},
+	"ancientruins": {
+		"name": "Ancient Ruins",
+		"scene": "sprites/gen6bgs/bg-skypillar.jpg",
+		"filter": "hue-rotate(230deg) saturate(1.5) brightness(.75)"
+	},
+	"cave": {
+		"name": "Cave",
+		"scene": "sprites/gen6bgs/bg-dampcave.jpg"
+	},
+	"factoryfield": {
+		"name": "Factory Field",
+		"scene": "sprites/gen6bgs/bg-city.jpg",
+		"filter": "grayscale(1) contrast(1.1) brightness(.6)",
+		"over": "repeating-linear-gradient(90deg, rgba(255,170,40,.28) 0 14px, transparent 14px 120px)"
+	},
+	"waterssurface": {
+		"name": "Water's Surface",
+		"scene": "sprites/gen6bgs/bg-orassea.jpg"
+	},
+	"underwater": {
+		"name": "Underwater",
+		"scene": "sprites/gen6bgs/bg-deepsea.jpg"
 	}
 }

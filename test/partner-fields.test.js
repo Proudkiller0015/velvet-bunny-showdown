@@ -17,10 +17,10 @@ const battle = (mine, theirs, { field = here, ...options } = {}) => kit.battle(m
 const use = (mine, move, foe = wall(), { field = here, ...options } = {}) => kit.use(mine, move, foe, on(field, options));
 const turn = kit.turn;
 /** The damage here against the damage without a field. */
-const times = (mine, move, factor, foe, options, what) => {
+const times = (mine, move, factor, foe, options, what, off) => {
 	const plain = use(mine, move, foe, { ...options, field: null }).damage;
 	ok(plain > 0, `${move} does damage elsewhere`);
-	near(use(mine, move, foe, options).damage / plain, factor, what || `${move} deals ${factor}x`);
+	near(use(mine, move, foe, options).damage / plain, factor, what || `${move} deals ${factor}x`, off);
 };
 const holder = (extra = {}) => mon('Snorlax', '', ['splash'], { ...PLAIN, ...extra });
 const seeded = (extra = {}) => holder({ item: 'Prism Scale', ...extra });
@@ -35,7 +35,7 @@ function basics(id) {
 	ok(b.log.includes(`|-fieldstart|move: ${field.name}`) && b.log.includes(`|-message|${field.says}`), 'announced');
 	ok(turn(b).includes(`|${Dex.moves.get(field.nature).name}|`), 'Nature Power');
 	ok(!!b.field.pseudoWeather[id], 'still there');
-	const { log, b: after } = use(holder(), 'camouflage');
+	const { log, b: after } = use(types.includes('Normal') ? mon('Mew', '', ['splash'], PLAIN) : holder(), 'camouflage');
 	ok(types.includes(after.me.getTypes().join()) && log.includes('typechange'), 'Camouflage');
 	ok(types.includes(battle(holder({ ability: 'Mimicry' }), wall()).me.getTypes().join()), 'Mimicry');
 	ok(use(holder(), 'secretpower').log.includes(`|-anim|p1a: Snorlax|${field.secret.anim}|`), 'Secret Power looks right');
@@ -591,7 +591,405 @@ const TESTS = {
 		// Crests: Phione's Aqua Ring is no move, and stays.
 		ok(battle(mon('Phione', 'Phione Crest', ['splash'], PLAIN), wall()).me.volatiles.aquaring, 'Phione Crest');
 	},
+
+	snowypeaks() {
+		let b = battle(seeded(), wall());
+		ok(b.me.volatiles.torment, 'the seed torments');
+		boosts(b.me, { spe: 2 }, 'and quickens');
+		const snow = { weather: 'snowscape' };
+		is(battle(holder(), wall(), snow).field.weatherState.duration, 8, 'snow');
+		b = battle(holder(), mon('Glaceon', '', ['splash'], PLAIN), snow);
+		turn(b);
+		near(lost(b.me), 1 / 16, 'snow hurts');
+		is(lost(b.foe), 0, 'not Ice types');
+		b = battle(holder({ ability: 'Overcoat' }), wall(), snow);
+		turn(b);
+		is(lost(b.me), 0, 'nor under an Overcoat');
+		for (const options of [{}, snow]) {
+			b = battle(holder({ ability: 'Ice Body' }), wall(), options);
+			b.me.hp = 100;
+			turn(b);
+			near(b.me.hp - 100, b.me.maxhp / 16, 'Ice Body', 0.06);
+		}
+		times(mon('Glaceon', '', ['splash'], { ability: 'Refrigerate' }), 'tackle', 1.25);
+		times(mon('Glaceon', '', ['splash'], PLAIN), 'icebeam', 1);
+		const rocks = species => { const x = battle([holder(), mon(species, '', ['splash'], PLAIN)], wall(['stealthrock', 'splash'])); turn(x); turn(x, 'switch 2', 'move 2'); return lost(x.p1.active[0]); };
+		near(rocks('Glaceon'), 1 / 8, 'Stealth Rock on Ice', 0.05);
+		near(rocks('Articuno'), 1 / 4, 'on Ice and Flying', 0.05);
+		ok(use(holder(), 'auroraveil').b.p1.sideConditions.auroraveil, 'Aurora Veil');
+		is(['iciclecrash', 'tripleaxel', 'blizzard', 'thunder'].map(move => accuracyOf(move)), [95, 95, true, true], 'accuracy');
+		boosts(use(holder(), 'icehammer').b.me, {}, 'Ice Hammer');
+		times(holder(), 'avalanche', 2);
+		is(secret().foe.status, 'frz', 'Secret Power');
+	},
+
+	blessedsanctum() {
+		let b = battle(seeded(), wall());
+		is(b.p1.sideConditions.safeguard?.duration, 8, 'the seed');
+		is(use(holder(), 'safeguard').b.p1.sideConditions.safeguard.duration, 7, 'Safeguard: 8 turns, one gone');
+		for (const move of ['hypervoice', 'triattack', 'echoedvoice']) {
+			const { hits, b: x } = use(holder({ item: 'Flame Plate' }), move);
+			is([hits.length, hits[0].id, hits[0].type, x.me.moveSlots[0].pp], [1, 'judgment', 'Fire', x.me.moveSlots[0].maxpp - 1], move);
+		}
+		times(holder(), 'flamethrower', 0.5, wall(['splash'], { item: 'Flame Plate' }));
+		times(holder(), 'surf', 1, wall(['splash'], { item: 'Flame Plate' }));
+		for (const [ability, want] of [['Fluffy', { def: 1 }], ['Fur Coat', { def: 1 }], ['Run Away', { spe: 1 }]]) boosts(battle(holder({ ability }), wall()).me, want, ability);
+		b = battle([holder({ ability: 'Healer' }), holder()], wall());
+		b.me.setStatus('par');
+		const { me } = b;
+		turn(b, 'switch 2');
+		is(me.status, '', 'Healer');
+		times(mon('Regigigas', '', ['splash'], { ability: 'Slow Start' }), 'tackle', 2);
+		b = battle(mon('Regigigas', '', ['splash'], { ability: 'Slow Start' }), wall());
+		is(b.me.getStat('spe'), b.me.storedStats.spe, 'Slow Start does not slow');
+		turn(b);
+		near(lost(b.me), 1 / 16, 'but costs');
+		const normal = holder({ ability: 'Normalize' });
+		ok(use(normal, 'tackle', mon('Dusknoir', '', ['splash'], PLAIN)).damage > 0, 'Normalize hits Ghost');
+		b = use(normal, 'splash', wall(['sandattack'])).b;
+		boosts(b.me, {}, 'and keeps its accuracy');
+		b = battle([holder({ moves: ['healbell'] }), holder()], wall());
+		b.me.hp = b.p1.pokemon[1].hp = 100;
+		b.p1.pokemon[1].setStatus('par');
+		b.p1.pokemon[1].status = 'par';
+		turn(b);
+		is([b.me.hp, b.p1.pokemon[1].hp, b.p1.pokemon[1].status], [100, 100 + Math.floor(b.me.maxhp / 4), ''], 'Heal Bell');
+		for (const move of ['multiattack', 'mysticalfire', 'sacredfire', 'ancientpower']) times(holder(), move, 1.2);
+		b = use(holder(), 'confide', wall(), { before: x => x.me.setStatus('par') }).b;
+		is([b.me.status, b.me.boosts.spa, b.foe.boosts.spa], ['', 1, -1], 'Confide');
+		b = battle(mon('Porygon2', '', ['conversion'], PLAIN), wall());
+		b.me.moveSlots.unshift({ ...b.me.moveSlots[0], id: 'thunderbolt', move: 'Thunderbolt' });
+		const log = turn(b, 'move 2');
+		ok(b.me.hasType('Electric') && log.includes('|move|p1a: Porygon2|Thunderbolt'), 'Conversion');
+		// Healing Wish: with nobody down as always, with somebody down it also brings that one back.
+		const third = mon('Pikachu', '', ['splash'], PLAIN);
+		b = battle([holder({ moves: ['healingwish'] }), third], wall());
+		turn(b);
+		ok(b.p1.active[0].fainted && b.choose('p1', 'switch 2'), 'Healing Wish');
+		b = battle([holder({ moves: ['healingwish'] }), mon('Eevee', '', ['splash'], PLAIN), third], wall());
+		const [wisher, down, next] = b.p1.pokemon;
+		down.hp = 0; down.fainted = true; b.p1.pokemonLeft--;
+		next.hp = 5;
+		turn(b);
+		ok(!wisher.fainted && b.requestState === 'switch', 'whom to bring back');
+		ok(b.choose('p1', 'switch 2'), 'a fainted one');
+		is([down.fainted, wisher.fainted, b.requestState], [false, true, 'switch'], 'is back, and the user faints');
+		near(down.hp, down.maxhp / 2, 'at half HP');
+		ok(b.choose('p1', 'switch 3'), 'the next one');
+		is([b.p1.active[0] === next, next.hp, b.requestState], [true, next.maxhp, 'move'], 'is healed');
+		b = secret(wall(), { before: x => x.me.setStatus('brn') });
+		is(b.me.status, '', 'Secret Power uses Heal Bell');
+		// Crests: Castform's and the others have no say here; Silvally's Multi-Attack is stronger too.
+		times(mon('Silvally', 'Silvally Crest', ['splash'], { ability: 'RKS System' }), 'multiattack', 1.2);
+	},
+
+	acidicwasteland() {
+		let b = battle([seeded(), seeded()], wall(['tackle']));
+		is(b.me.item, 'prismscale', 'no seed for the leads');
+		turn(b, 'switch 2');
+		const [came] = b.p1.active;
+		ok(came.hp === came.maxhp && b.foe.status === 'psn', 'Baneful Bunker');
+		const spat = (move, foe = wall()) => use(holder({ ability: 'No Ability' }), move, foe);
+		b = spat('spikes', mon('Pidgeot', '', ['splash'], PLAIN)).b;
+		near(lost(b.foe), 1 / 3, 'Spikes, on a Flying type');
+		is(Object.keys(b.p2.sideConditions), [], 'swallowed');
+		b = use(holder(), 'spikes', wall(), { before: x => x.foe.addVolatile('substitute') }).b;
+		ok(b.foe.hp === b.foe.maxhp && !b.foe.volatiles.substitute, 'a Substitute takes it');
+		near(lost(spat('stealthrock').b.foe), 1 / 4, 'Stealth Rock');
+		near(lost(spat('stealthrock', mon('Pidgeot', '', ['splash'], PLAIN)).b.foe), 1 / 2, 'on a Flying type');
+		is(spat('toxicspikes', mon('Registeel', '', ['splash'], PLAIN)).b.foe.status, 'psn', 'Toxic Spikes on Steel');
+		b = spat('stickyweb').b;
+		boosts(b.foe, { spe: -2 }, 'Sticky Web');
+		ok(b.foe.volatiles.partiallytrapped, 'which traps');
+		b = spat('ceaselessedge').b;
+		near(lost(b.foe) - b.dealt[0].damage / b.foe.maxhp, 1 / 6, 'half from an attack');
+		b = spat('stoneaxe').b;
+		near(lost(b.foe) - b.dealt[0].damage / b.foe.maxhp, 1 / 8, 'half from an attack');
+		// Abilities.
+		ok(use(holder({ ability: 'Merciless' }), 'tackle', wall(), { lucky: true }).hits[0].crit && !use(holder({ ability: 'Merciless' }), 'swordsdance').hits.length, 'Merciless');
+		for (const [ability, part] of [['Poison Heal', 1 / 8], ['Liquid Ooze', 1 / 16]]) {
+			b = battle(holder({ ability }), wall());
+			b.me.hp = 100;
+			turn(b);
+			near(b.me.hp - 100, b.me.maxhp * part, ability, 0.05);
+		}
+		b = battle(holder({ ability: 'Poison Heal' }), wall());
+		b.me.hp = 100;
+		b.me.setStatus('tox');
+		turn(b);
+		near(b.me.hp - 100, b.me.maxhp / 8, 'Poison Heal: once with the poison', 0.05);
+		times(holder({ ability: 'Toxic Boost' }), 'tackle', 1.5);
+		times(holder({ ability: 'Toxic Boost' }), 'swift', 1);
+		// Which chances are asked for: 3 in 7 after the ability's own 3 in 10, and 6 in 10 for the other of the two.
+		const chances = (mine, foe, move = 'tackle') => {
+			const asked = [];
+			const { b: x } = use(mine, move, foe, { before: y => { y.randomChance = (a, of) => { if (of !== 100 && of !== 24) asked.push(`${a}/${of}`); return of === 100; }; } });
+			void x;
+			return asked;
+		};
+		is(chances(holder(), wall(['splash'], { ability: 'Poison Point' })), ['3/10', '3/7'], 'Poison Point, touched');
+		is(chances(holder(), wall(['splash'], { ability: 'Poison Touch' })), ['6/10'], 'Poison Touch, touched');
+		is(chances(holder({ ability: 'Poison Touch' }), wall()).sort(), ['3/10', '3/7'], 'Poison Touch, touching');
+		is(chances(holder({ ability: 'Poison Point' }), wall()), ['6/10'], 'Poison Point, touching');
+		is(chances(holder({ ability: 'Poison Point' }), wall(), 'swift'), [], 'by contact only');
+		is(chances(holder(), wall(['splash'], { ability: 'Effect Spore' })), ['3/7'], 'Effect Spore');
+		is(chances(holder({ ability: 'Stench' }), wall()), ['1/9'], 'Stench');
+		for (const move of ['mudbomb', 'mudshot', 'mudslap', 'muddywater']) times(holder(), move, 1.3, wall(), {}, move, 0.1);
+		b = use(holder(), 'gastroacid', wall(['splash'], { item: 'Leftovers', ability: 'Natural Cure' })).b;
+		ok(!b.foe.item && b.foe.volatiles.gastroacid, 'Gastro Acid');
+		b = use(holder(), 'corrosivegas', wall(['splash'], { item: 'Leftovers' }), { before: x => { x.foe.boosts.def = 3; x.me.boosts.atk = -2; } }).b;
+		boosts(b.foe, {}, 'Corrosive Gas'); boosts(b.me, {}, 'for all');
+		is(b.foe.item, '', 'and the item is gone');
+		is(secret().foe.status, 'psn', 'Secret Power');
+		// Doubles: both Pokemon of the side.
+		b = battle([holder({ moves: ['stealthrock'] }), holder()], [wall(), wall()], { doubles: true });
+		turn(b, 'move 1, move 1', 'move 1, move 1');
+		b.p2.active.forEach(p => near(lost(p), 1 / 4, 'both of them'));
+		is(lost(b.me), 0, 'none of the others');
+		// Crests: Samurott's Sacred Sword sets Spikes by an attack, so half; Zangoose heals once.
+		b = use(mon('Samurott', 'Samurott Crest', ['splash'], PLAIN), 'sacredsword', mon('Slowbro', '', ['splash'], PLAIN)).b;
+		near(lost(b.foe) - b.dealt[0].damage / b.foe.maxhp, 1 / 6, 'Samurott Crest');
+		b = battle(mon('Zangoose', 'Zangoose Crest', ['splash'], PLAIN), wall());
+		b.me.hp = 100;
+		turn(b);
+		near(b.me.hp - 100, b.me.maxhp / 8, 'Zangoose Crest', 0.05);
+	},
+
+	ancientruins() {
+		let b = battle(seeded(), wall());
+		is(b.field.pseudoWeather.wonderroom?.duration, 6, 'the seed');
+		ok(battle([seeded(), holder()], seeded()).field.pseudoWeather.wonderroom, 'two of them do not undo it');
+		for (const move of ['gravity', 'trickroom', 'magicroom', 'wonderroom']) is(use(holder(), move).b.field.pseudoWeather[move].duration, 5, `${move}: 6 turns, one gone`);
+		for (const ability of ['Anticipation', 'Forewarn']) {
+			boosts(battle(holder({ ability }), wall()).me, { spe: 1 }, ability);
+			is(use(holder({ ability }), 'gravity').b.field.pseudoWeather.gravity.duration, 7, `${ability}: Gravity`);
+			is(use(holder({ ability }), 'tailwind').b.p1.sideConditions.tailwind.duration, 5, `${ability}: Tailwind`);
+			is(use(holder({ ability }), 'safeguard').b.p1.sideConditions.safeguard.duration, 6, `${ability}: Safeguard`);
+			is(use(holder({ ability }), 'healblock').b.foe.volatiles.healblock.duration, 6, `${ability}: Heal Block`);
+		}
+		b = use(holder(), 'trickroom', wall(['splash'], { item: 'Room Service' })).b;
+		boosts(b.foe, { spe: -2 }, 'Room Service');
+		const power = mon('Alakazam', '', ['splash'], { ability: 'Huge Power' });
+		times(power, 'psychic', 2);
+		times(power, 'tackle', 1 / 2);
+		times(holder({ ability: 'Pure Power' }), 'swift', 1);
+		const jet = mon('Ninjask', '', ['aquajet'], PLAIN);
+		const log = turn(battle(holder({ ability: 'Telepathy', moves: ['growl'] }), jet));
+		ok(log.indexOf('|move|p1a') > 0 && turn(battle(holder({ ability: 'Telepathy', moves: ['growl'] }), mon('Ninjask', '', ['tackle'], PLAIN))).indexOf('|move|p1a') < 60, 'Telepathy');
+		ok(!use(holder({ ability: 'Telepathy' }), 'growl', mon('Umbreon', '', ['splash'], PLAIN)).b.foe.boosts.atk, 'and Dark types are immune to it');
+		for (const ability of ['Magician', 'Synchronize']) {
+			const { b: x, log: said } = use(holder(), 'extremespeed', wall(['splash'], { ability }));
+			ok(!x.dealt.length && said.includes('ability: Dazzling'), ability);
+			ok(use(holder(), 'tackle', wall(['splash'], { ability })).damage > 0, `${ability}: priority only`);
+		}
+		is(battle(mon('Necrozma', '', ['splash'], { ability: 'Prism Armor' }), mon('Garchomp', '', ['splash'], PLAIN)).me.getTypes(), ['Dragon', 'Ground'], 'Prism Armor');
+		for (const [move, factor] of [['aurasphere', 1.1], ['mysticalfire', 1.2], ['magicalleaf', 1.3]]) times(holder(), move, factor);
+		boosts(use(holder(), 'calmmind').b.me, { spa: 1, spd: 2 }, 'Calm Mind');
+		for (const move of ['miracleeye', 'mindreader']) {
+			boosts(use(holder(), move).b.me, { atk: 2 }, move);
+			boosts(use(mon('Alakazam', '', ['splash'], PLAIN), move).b.me, { spa: 2 }, move);
+		}
+		b = battle(holder({ moves: ['psychup', 'swordsdance'] }), wall());
+		b.foe.boosts.def = 1;
+		turn(b); turn(b, 'move 2');
+		boosts(b.me, { def: 1, atk: 4 }, 'Psych Up');
+		is(use(holder(), 'telekinesis').b.foe.status, 'par', 'Telekinesis');
+		ok(use(holder(), 'psychocut', wall(['splash'], { ability: 'Natural Cure' })).b.foe.volatiles.gastroacid, 'Psycho Cut');
+		ok(use(holder(), 'synchronoise', mon('Pikachu', '', ['splash'], PLAIN)).damage > 0, 'Synchronoise');
+		ok(secret().foe.volatiles.confusion, 'Secret Power');
+		// Doubles: Dazzling is for the partner too, and nobody blocks a partner's move.
+		b = battle([holder({ moves: ['extremespeed'] }), holder({ ability: 'Synchronize', moves: ['helpinghand'] })], [wall(), wall(['splash'], { ability: 'Magician' })], { doubles: true });
+		const said = turn(b, 'move 1 1, move 1 -1', 'move 1, move 1');
+		ok(!b.dealt.length && !said.includes('|cant|p1'), 'both foes, no friends');
+		// Crests: Magcargo's swaps Defense and Speed, and it is the stat that Wonder Room swaps.
+		b = battle(mon('Phione', 'Phione Crest', ['splash'], { ability: 'Huge Power' }), wall());
+		ok(b.me.volatiles.aquaring, 'Phione Crest');
+	},
+
+	cave() {
+		boosts(battle(seeded(), wall()).me, { def: 1 }, 'the seed');
+		is(['sandstorm', 'snowscape', 'raindance', 'sunnyday'].map(weather => battle(holder(), wall(), { weather }).field.weatherState.duration), [8, 3, 3, 3], 'weathers');
+		is(use(holder({ item: 'Damp Rock' }), 'raindance').b.field.weatherState.duration, 5, 'extended: 6, one gone');
+		for (const move of ['smackdown', 'rockwrecker', 'earthquake', 'bulldoze', 'magnitude', 'stompingtantrum', 'rocktomb', 'precipiceblades', 'selfdestruct', 'explosion']) {
+			const { b } = use(holder(), move, [wall(), wall()]);
+			ok(b.sides.every(side => side.sideConditions.stealthrock), move);
+		}
+		ok(!use(holder(), 'rockslide').b.p2.sideConditions.stealthrock, 'no other');
+		ok(!use(holder(), 'earthquake', mon('Pidgeot', '', ['splash'], PLAIN)).b.p1.sideConditions.stealthrock, 'nor one that does nothing');
+		const golem = mon('Golem', '', ['splash'], PLAIN);
+		near(use(holder(), 'tackle', golem, { weather: 'sandstorm' }).damage / use(holder(), 'tackle', golem).damage, 1 / 1.2, 'sand and Rock types', 0.05);
+		times(holder(), 'hypervoice', 1.3);
+		let b = battle(holder({ item: 'Float Stone' }), wall());
+		near(b.me.getStat('spe') / b.me.storedStats.spe, 1.25, 'Float Stone');
+		for (const ability of ['Battle Armor', 'Shell Armor']) boosts(battle(holder({ ability }), wall()).me, { def: 1 }, ability);
+		const rocks = (species, extra) => { const x = battle([holder(), mon(species, '', ['splash'], { ...PLAIN, ...extra })], wall(['stealthrock', 'splash'])); turn(x); turn(x, 'switch 2', 'move 2'); return lost(x.p1.active[0]); };
+		near(rocks('Regirock'), 1 / 16, 'Stealth Rock on Rock', 0.06);
+		near(rocks('Aerodactyl'), 1 / 16, 'on Rock and Flying', 0.06);
+		near(rocks('Lucario'), 1 / 8, 'on what resists it', 0.06);
+		near(rocks('Charizard'), 1 / 2, 'on what does not', 0.06);
+		is(rocks('Charizard', { ability: 'Sturdy' }), 0, 'Sturdy');
+		ok(!use(holder(), 'earthquake', wall(['splash'], { ability: 'Magnet Pull' })).damage, 'Magnet Pull floats');
+		ok(use(holder(), 'earthquake', wall(['splash'], { ability: 'Magnet Pull', item: 'Iron Ball' })).damage > 0, 'unless it is held down');
+		is(finalAccuracy(holder({ ability: 'Rock Head' }), 'dynamicpunch', wall()), true, 'Rock Head');
+		is(finalAccuracy(holder(), 'dynamicpunch', wall(['splash'], { ability: 'Rock Head' })), true, 'both ways');
+		is(finalAccuracy(holder(), 'dynamicpunch', wall()), 50, 'no other');
+		times(holder(), 'tackle', 0.5, wall(['splash'], { ability: 'Solid Rock' }));
+		times(holder(), 'tackle', 1, wall(['splash'], { ability: 'Solid Rock' }), { before: x => { x.foe.hp -= 50; } });
+		const soft = use(holder(), 'powergem', wall(['splash'], { evs: { hp: 252, atk: 0, def: 0, spa: 0, spd: 252, spe: 0 } }));
+		ok(soft.damage > 2 * use(holder(), 'powergem', wall(['splash'], { evs: { hp: 252, atk: 0, def: 0, spa: 0, spd: 252, spe: 0 } }), { field: null }).damage, 'Power Gem');
+		is([accuracyOf('stoneedge'), accuracyOf('rockslide')], [90, 100], 'accuracy');
+		b = battle(holder({ moves: ['secretpower'] }), mon('Shuckle', '', ['splash'], { ...PLAIN, evs: { hp: 252, atk: 0, def: 252, spa: 0, spd: 0, spe: 0 } }), { lucky: true });
+		ok(turn(b).includes('|cant|p2a: Shuckle|flinch'), 'Secret Power');
+		// Doubles, and Crests: Electrode's explodes at 1 HP and brings the cave down; Rampardos has Rock Head.
+		b = battle([mon('Electrode', 'Electrode Crest', ['explosion'], PLAIN), holder()], [wall(), wall()], { doubles: true });
+		turn(b, 'move 1, move 1', 'move 1, move 1');
+		ok(b.sides.every(side => side.sideConditions.stealthrock) && b.me.hp === 1, 'Electrode Crest');
+		is(finalAccuracy(mon('Rampardos', 'Rampardos Crest', ['splash'], { ability: 'Mold Breaker' }), 'dynamicpunch', wall()), true, 'Rampardos Crest gives Rock Head');
+	},
+
+	factoryfield() {
+		let b = battle(seeded(), wall(['earthquake']));
+		ok(b.me.volatiles.magnetrise && b.p1.sideConditions.fieldmagnet?.duration === 4, 'the seed');
+		turn(b);
+		is(lost(b.me), 0, 'off the ground');
+		b = battle([holder({ moves: ['magnetrise', 'splash'] }), holder()], wall());
+		turn(b); turn(b, 'switch 2');
+		ok(b.p1.active[0].volatiles.magnetrise, 'Magnet Rise stays with the side');
+		turn(b); 
+		ok(b.p1.active[0].volatiles.magnetrise, 'three turns');
+		turn(b);
+		ok(!b.p1.active[0].volatiles.magnetrise && !b.p1.sideConditions.fieldmagnet, 'four, and over');
+		const tech = holder({ ability: 'Technician' });
+		times(tech, 'tackle', 1, wall(), {});
+		times(tech, 'nightslash', 1.5);
+		times(tech, 'crunch', 1);
+		boosts(battle(holder({ ability: 'Download' }), mon('Shuckle', '', ['splash'], { ...PLAIN, evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 252, spe: 0 } })).me, { atk: 2 }, 'Download');
+		b = use(holder(), 'thunderbolt', wall(['splash'], { ability: 'Motor Drive' })).b;
+		boosts(b.foe, { spe: 2 }, 'Motor Drive');
+		boosts(battle(holder({ ability: 'Heavy Metal' }), wall()).me, { def: 1, spe: -1 }, 'Heavy Metal');
+		boosts(battle(holder({ ability: 'Light Metal' }), wall()).me, { def: -1, spe: 1 }, 'Light Metal');
+		b = use(holder(), 'flamethrower', wall(['splash'], { ability: 'Heatproof' })).b;
+		is(lost(b.foe), 0, 'Heatproof');
+		boosts(b.foe, { def: 2 }, 'Heatproof');
+		is(finalAccuracy(holder({ ability: 'Clear Body' }), 'dynamicpunch', wall()), true, 'Clear Body');
+		b = use(holder(), 'magnetbomb').b;
+		ok(b.p2.sideConditions.gmaxsteelsurge, 'Magnet Bomb');
+		near(use(mon('Alakazam', '', ['splash'], PLAIN), 'magnetbomb').damage / use(mon('Alakazam', '', ['splash'], PLAIN), 'steelbeam').damage, 60 / 140, 'is special', 0.05);
+		b = battle(holder({ moves: ['lockon', 'tackle'] }), mon('Ninjask', '', ['splash'], { ...PLAIN, evs: { hp: 252, atk: 0, def: 252, spa: 0, spd: 0, spe: 0 } }));
+		turn(b, 'move 2');
+		const plain = b.dealt[0].damage;
+		b.foe.hp = b.foe.maxhp;
+		turn(b);
+		const log = turn(b, 'move 2');
+		near(b.dealt[0].damage / plain, 1.5, 'Lock-On');
+		ok(log.indexOf('|move|p1a') < log.indexOf('|move|p2a'), 'and first');
+		for (const move of ['discharge', 'geargrind', 'gyroball', 'flashcannon']) times(holder(), move, 1.2);
+		boosts(use(holder(), 'gearup').b.me, { atk: 2, spa: 2 }, 'Gear Up');
+		boosts(use(holder(), 'metalsound').b.foe, { spd: -3 }, 'Metal Sound');
+		boosts(use(holder(), 'autotomize').b.me, { spe: 3 }, 'Autotomize');
+		boosts(use(holder(), 'shiftgear').b.me, { spe: 3, atk: 2 }, 'Shift Gear');
+		boosts(use(holder(), 'chargebeam', wall(), { lucky: true }).b.me, { spa: 2 }, 'Charge Beam');
+		b = battle(holder(), wall());
+		times(holder(), 'heavyslam', b.me.storedStats.def / b.me.storedStats.atk, wall(), {}, 'Heavy Slam');
+		b = use(holder(), 'steelroller', wall(), { weather: 'raindance' }).b;
+		ok(b.dealt.length === 1 && !b.field.weather, 'Steel Roller on weather');
+		ok(!use(holder(), 'steelroller').hits.length, 'fails without either');
+		near(lost(use(holder(), 'steelbeam').b.me), 1 / 3, 'Steel Beam');
+		boosts(secret().foe, { atk: -1 }, 'Secret Power');
+		// Doubles: the whole side floats, and Gear Up is for Plus and Minus and the user.
+		b = battle([seeded({ moves: ['gearup'] }), holder()], [wall(), wall()], { doubles: true });
+		ok(b.p1.active.every(p => p.volatiles.magnetrise), 'both float');
+		turn(b, 'move 1, move 1', 'move 1, move 1');
+		is(b.p1.active.map(p => p.boosts.atk), [2, 0], 'Gear Up');
+		// Crests: Dusknoir's Technician.
+		times(mon('Dusknoir', 'Dusknoir Crest', ['splash'], { ability: 'Pressure' }), 'nightslash', 1.5);
+	},
+
+	waterssurface() {
+		let b = battle(seeded(), wall());
+		ok(b.me.volatiles.aquaring, 'the seed');
+		b.me.hp = 100;
+		turn(b);
+		near(b.me.hp - 100, b.me.maxhp / 8, 'Aqua Ring', 0.05);
+		const rain = { weather: 'raindance' };
+		is(battle(holder(), wall(), rain).field.weatherState.duration, 7, 'rain');
+		times(holder(), 'surf', 1.6 / 1.5, wall(), rain);
+		b = battle(holder(), wall());
+		b.me.setStatus('brn');
+		turn(b);
+		near(lost(b.me), 1 / 32, 'a burn', 0.08);
+		b = battle(mon('Wishiwashi', '', ['splash'], { ability: 'Schooling' }), mon('Wishiwashi', '', ['splash'], { ability: 'Schooling' }));
+		b.me.hp = 1;
+		turn(b);
+		is(b.me.species.name, 'Wishiwashi-School', 'Schooling');
+		b = battle([holder(), mon('Wishiwashi', '', ['splash'], { ability: 'Schooling' })], wall());
+		b.p1.pokemon[1].hp = 3;
+		turn(b, 'switch 2');
+		is(b.p1.active[0].species.name, 'Wishiwashi-School', 'also as it comes in');
+		for (const options of [{}, rain]) {
+			b = battle(holder({ ability: 'Rain Dish' }), wall(), options);
+			b.me.hp = 100;
+			turn(b);
+			near(b.me.hp - 100, b.me.maxhp / 16, 'Rain Dish', 0.06);
+		}
+		boosts(battle(holder({ ability: 'Water Compaction' }), wall()).me, { def: 2 }, 'Water Compaction');
+		for (const move of ['thunderwave', 'toxic', 'spore', 'willowisp']) ok(!use(holder(), move, wall(['splash'], { ability: 'Water Veil' })).b.foe.status, `Water Veil: ${move}`);
+		ok(use(holder(), 'whirlpool').b.foe.volatiles.confusion, 'Whirlpool');
+		for (const move of ['discharge', 'paraboliccharge', 'shockwave']) times(holder(), move, 1.3);
+		b = use(holder(), 'dive').b;
+		ok(b.dealt.length === 1 && b.me.boosts.spe === 1, 'Dive');
+		b = use(holder(), 'lifedew', wall(), { before: x => { x.me.hp = 100; } }).b;
+		near(b.me.hp - 100, b.me.maxhp / 3, 'Life Dew');
+		ok(b.field.pseudoWeather.mudsport, 'and Mud Sport');
+		ok(secret().foe.volatiles.partiallytrapped?.sourceEffect.id === 'whirlpool', 'Secret Power');
+		// Crests: Phione's Aqua Ring restores as much.
+		b = battle(mon('Phione', 'Phione Crest', ['splash'], PLAIN), wall());
+		b.me.hp = 100;
+		turn(b);
+		near(b.me.hp - 100, b.me.maxhp / 8, 'Phione Crest', 0.05);
+	},
+
+	underwater() {
+		let b = battle(seeded(), wall());
+		is([b.me.getTypes(), b.me.boosts.spe], [['Water'], 1], 'the seed');
+		for (const move of ['raindance', 'sunnyday', 'sandstorm', 'snowscape']) ok(!use(holder(), move).b.field.weather, move);
+		ok(!use(holder(), 'willowisp').b.foe.status, 'no burns');
+		const speed = (species, ability = 'No Ability') => { const { me } = battle(mon(species, '', ['splash'], { ability }), wall()); return me.getStat('spe') / me.storedStats.spe; };
+		near(speed('Snorlax'), 0.75, 'slow');
+		is(['Swift Swim', 'Steelworker', 'Levitate', 'Magic Guard'].map(ability => speed('Snorlax', ability)), [1, 1, 1, 1], 'not with these');
+		is(speed('Blastoise'), 1, 'nor a Water type');
+		b = battle(mon('Wishiwashi', '', ['splash'], { ability: 'Schooling' }), wall());
+		b.me.hp = 1;
+		turn(b);
+		is(b.me.species.name, 'Wishiwashi-School', 'Schooling');
+		const worker = (species = 'Blissey') => mon(species, '', ['splash'], { ability: 'Steelworker', evs: { hp: 252, atk: 0, def: 252, spa: 0, spd: 0, spe: 0 } });
+		is(use(holder(), 'tackle', worker()).hits[0].mod, -1, 'Steelworker resists as Steel');
+		is(use(holder(), 'brickbreak', worker()).hits[0].mod, 1, 'without its weaknesses');
+		ok(!use(holder(), 'sludgebomb', worker()).damage && !use(holder(), 'toxic', worker()).b.foe.status, 'and is immune to Poison');
+		for (const ability of ['Dry Skin', 'Water Absorb']) {
+			b = battle(holder({ ability }), wall());
+			b.me.hp = 100;
+			turn(b);
+			near(b.me.hp - 100, b.me.maxhp / 8, ability, 0.05);
+		}
+		for (const move of ['anchorshot', 'discharge', 'paraboliccharge', 'shockwave', 'sludgewave', 'tripledive', 'waterpulse']) times(holder(), move, 1.3);
+		ok(use(holder(), 'wavecrash', wall(['splash'], { ability: 'Water Absorb' })).damage > 0, 'Wave Crash');
+		b = use(holder(), 'whirlpool').b;
+		near(lost(b.foe) - b.dealt[0].damage / b.foe.maxhp, 1 / 6, 'Whirlpool');
+		const dive = use(holder(), 'dive', mon('Blastoise', '', ['splash'], PLAIN)).hits;
+		is([dive.length, dive[0].mod], [1, 1], 'Dive');
+		boosts(secret().foe, { spe: -1 }, 'Secret Power');
+		// Crests: Magcargo's Speed is its Defense, and the water slows that too.
+		b = battle(mon('Magcargo', 'Magcargo Crest', ['splash'], PLAIN), wall());
+		near(b.me.getStat('spe') / kit.battle(mon('Magcargo', 'Magcargo Crest', ['splash'], PLAIN), wall()).me.getStat('spe'), 0.75, 'Magcargo Crest');
+	},
 };
+/** What the accuracy is once everything has had its say: true if it can't miss. */
+function finalAccuracy(mine, move, foe) {
+	const b = battle({ ...mine, moves: [move] }, foe);
+	const active = b.dex.getActiveMove(move);
+	return b.runEvent('Accuracy', b.foe, b.me, active, active.accuracy);
+}
 /** The accuracy a move has here, before stages. */
 function accuracyOf(move, mine = holder(), foe = wall(), options = {}) {
 	let seen;

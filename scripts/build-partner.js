@@ -288,6 +288,14 @@ const SCENES = {
 	hauntedgraveyard: ['darkcity.jpg', 'grayscale(.85) brightness(.6)'],
 	flowergarden: ['meadow.jpg', '', 'radial-gradient(circle, #ff9ad5 0 5px, transparent 6px) 0 0 / 47px 39px, radial-gradient(circle, #fff27a 0 4px, transparent 5px) 21px 17px / 61px 43px'],
 	desertfield: ['orasdesert.jpg'],
+	snowypeaks: ['icecave.jpg'],
+	blessedsanctum: ['leaderwallace.jpg', 'sepia(.75) saturate(1.6) brightness(1.15)'],
+	acidicwasteland: ['earthycave.jpg', 'hue-rotate(75deg) saturate(1.4)'],
+	ancientruins: ['skypillar.jpg', 'hue-rotate(230deg) saturate(1.5) brightness(.75)'],
+	cave: ['dampcave.jpg'],
+	factoryfield: ['city.jpg', 'grayscale(1) contrast(1.1) brightness(.6)', 'repeating-linear-gradient(90deg, rgba(255,170,40,.28) 0 14px, transparent 14px 120px)'],
+	waterssurface: ['orassea.jpg'],
+	underwater: ['deepsea.jpg'],
 };
 write('fields', Object.fromEntries(Object.entries(PLACES).map(([id, { name }]) => {
 	const [picture, filter, over] = SCENES[id];
