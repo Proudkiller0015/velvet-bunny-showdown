@@ -145,7 +145,7 @@ exports.now = (ruleset, c) => {
 	const { dex } = b;
 	const seen = [b.p1.active[0], b.p2.active[0]].map(pokemon => ({
 		species: pokemon.species.name, ability: dex.abilities.get(pokemon.ability).name, item: pokemon.item ? dex.items.get(pokemon.item).name : '', hp: pokemon.hp, maxhp: pokemon.maxhp, status: pokemon.status,
-		boosts: { ...pokemon.boosts }, stats: { hp: pokemon.maxhp, ...pokemon.storedStats }, volatiles: Object.keys(pokemon.volatiles), gender: pokemon.gender, level: pokemon.level,
+		boosts: { ...pokemon.boosts }, stats: { hp: pokemon.maxhp, ...pokemon.storedStats }, volatiles: Object.keys(pokemon.volatiles), gender: pokemon.gender, level: pokemon.level, transformed: pokemon.transformed,
 	}));
 	const out = { seen, weather: b.field.weather, terrain: b.field.terrain, place: c.place ? dex.conditions.get(c.place).name : '' };
 	b.destroy();

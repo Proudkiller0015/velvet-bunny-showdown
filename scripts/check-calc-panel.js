@@ -96,8 +96,14 @@ function ask(c, now, official) {
 		return { ...state[key], sideid: key, active: true, selectionIndex: 0, activeIndices: [0], pokemon: [mon(key, asked, seen)], side };
 	};
 	const [me, foe] = now.seen;
+	// Who has transformed goes by the other's stats but for its HP, and the panel knows that. (Beside each in a double battle is somebody plain.)
+	const asWho = (own, other, seen) => {
+		if (!seen.transformed) return own;
+		const theirs = c.doubles ? {} : other;
+		return { ...own, nature: theirs.nature, evs: { ...theirs.evs, hp: (own.evs || {}).hp || 0 }, ivs: { ...theirs.ivs, hp: (own.ivs || {}).hp === undefined ? 31 : own.ivs.hp } };
+	};
 	const as = {
-		...state, gameType: c.doubles ? 'Doubles' : 'Singles', playerKey: 'p1', opponentKey: 'p2', p1: player('p1', c.attacker, me), p2: player('p2', c.defender, foe),
+		...state, gameType: c.doubles ? 'Doubles' : 'Singles', playerKey: 'p1', opponentKey: 'p2', p1: player('p1', asWho(c.attacker, c.defender, me), me), p2: player('p2', asWho(c.defender, c.attacker, foe), foe),
 		field: { ...state.field, weather: WEATHER[now.weather] || null, terrain: TERRAIN[now.terrain] || null, dirtyWeather: null, dirtyTerrain: null, autoWeather: null, autoTerrain: null,
 			isGravity: (c.rooms || []).includes('gravity'), isWonderRoom: (c.rooms || []).includes('wonderroom'), isMagicRoom: (c.rooms || []).includes('magicroom') },
 	};
