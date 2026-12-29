@@ -593,9 +593,9 @@ exports.commands = {
 		const id = F.find(now ? now[1] : target);
 		if (target && !id) throw new Chat.ErrorMessage(`There is no field called "${target}". Type /field for the list.`);
 		if (id) return this.sendReplyBox(`<strong>${F.FIELDS[id].name}</strong>${F.describe(id)}`);
-		this.sendReplyBox(`<strong>The Fields</strong> ([Gen 9] Fields)<br />${Object.entries(F.FIELDS).map(([key, { name }]) => `<button class="button" name="send" value="/field ${key}">${name}</button>`).join(' ')}`);
+		this.sendReplyBox(`<strong>The Fields</strong><br />${Object.entries(F.FIELDS).map(([key, { name }]) => `<button class="button" name="send" value="/field ${key}">${name}</button>`).join(' ')}`);
 	},
-	fieldhelp: ['/field [field] - Shows what a field of [Gen 9] Fields does. Without a name: the one you are fighting on, or the list. !field shows it to everyone.'],
+	fieldhelp: ['/field [field] - Shows what a field of the Fields formats does. Without a name: the one you are fighting on, or the list. !field shows it to everyone.'],
 
 	/*
 	 * The RP Guide saying it can't take an encounter right now (src/rp-bot.js,

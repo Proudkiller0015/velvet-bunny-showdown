@@ -8,7 +8,7 @@
  * their boosts and status, the field, and which moves they have shown.
  */
 
-const IDENT = /^(p[12])([a-c]?): (.*)$/;
+const IDENT = /^(p[1-4])([a-c]?): (.*)$/;
 
 // The AI's dex, so our own species and abilities are in it.
 const aiDex = require('./ai-dex');
@@ -46,7 +46,7 @@ function parseCondition(cond) {
 class BattleState {
 	constructor(roomId) {
 		this.room = roomId;
-		this.myPlayer = null;      // 'p1' | 'p2'
+		this.myPlayer = null;      // 'p1' to 'p4'
 		this.gen = 9;
 		this.gameType = 'singles';
 		this.turn = 0;
@@ -58,18 +58,51 @@ class BattleState {
 		this.pseudo = {};          // Trick Room / Gravity / Magic Room / Wonder Room
 		this.opponent = {};        // slot -> {species, details, level, hp, maxhp, status, boosts, moves:Set, item, ability, tera}
 		this.mine = {};            // slot -> {species, hp, maxhp, status, boosts, tera}
-		this.hazards = { p1: {}, p2: {} };
+		this.hazards = { p1: {}, p2: {}, p3: {}, p4: {} };
 		// The moves of the turn being played and of the one before, in order: who
 		// moved first is how a Choice Scarf gives itself away.
 		this.turnMoves = [];
 		this.lastTurnMoves = [];
 		// The turn each side last used Future Sight or Doom Desire; a second one fails until it lands.
-		this.futureSight = { p1: -9, p2: -9 };
+		this.futureSight = { p1: -9, p2: -9, p3: -9, p4: -9 };
 		this.rated = false;
 		this.ended = false;
 	}
 
 	get theirPlayer() { return this.myPlayer === 'p1' ? 'p2' : 'p1'; }
+
+	/**
+	 * Everybody for themselves: the other three players are one opponent with three Pokemon out, a, b and c
+	 * in the order of the players, so nothing else here or in the AI has to know of a third side. What lies on
+	 * a side (hazards, screens) is read off the first of them.
+	 */
+	freeForAll(parts) {
+		if (this.gameType !== 'freeforall' || !this.myPlayer) return parts;
+		const others = ['p1', 'p2', 'p3', 'p4'].filter(id => id !== this.myPlayer);
+		const [cmd] = parts;
+		if (/^-side(start|end)$/.test(cmd) && others.indexOf(String(parts[1]).slice(0, 2)) > 0) return ['', ...parts.slice(1)];
+		// How many each brought: together.
+		if (cmd === 'teamsize' && others.includes(parts[1])) {
+			(this.teamSizes = this.teamSizes || {})[parts[1]] = +parts[2] || 0;
+			return [cmd, this.theirPlayer, String(Object.values(this.teamSizes).reduce((a, b) => a + b, 0))];
+		}
+		return parts.map((part, i) => {
+			if (i === 1 && others.includes(part) && cmd !== 'player') return this.theirPlayer;
+			return String(part).replace(/^(\[of\] )?(p[1-4])([a-c]?): /, (all, of = '', side, slot) => {
+				const at = others.indexOf(side);
+				return at < 0 ? all : `${of}${this.theirPlayer}${slot && 'abc'[at]}: `;
+			});
+		});
+	}
+
+	/** The number a move is aimed with to hit the foe in that slot: 0 when there is nobody else to hit. */
+	aim(slot, active = 1) {
+		const at = Math.max(0, 'abc'.indexOf(slot || 'a'));
+		if (this.gameType !== 'freeforall') return active > 1 ? at + 1 : 0;
+		const me = +String(this.myPlayer).slice(1) - 1;
+		const [foe] = [0, 1, 2, 3].filter(n => n !== me).slice(at);
+		return (foe % 2 === me % 2 ? -1 : 1) * (Math.floor(foe / 2) + 1);
+	}
 
 	slotOf(ident) {
 		const id = parseIdent(ident);
@@ -93,6 +126,7 @@ class BattleState {
 
 	/** Feed one protocol line (already split on '|', without the leading empty). */
 	line(parts) {
+		parts = this.freeForAll(parts);
 		const [cmd, ...args] = parts;
 		// The line before this one, for replies that only mean something straight after a move (-heal below).
 		this.prevParts = this.thisParts || null;
@@ -105,7 +139,7 @@ class BattleState {
 		 * Pokemon whose Speed that weather doubles.
 		 */
 		const from = parts.find(p => /^\[from\] ability: /.test(p));
-		const of = parts.find(p => /^\[of\] p[12][a-c]?: /.test(p));
+		const of = parts.find(p => /^\[of\] p[1-4][a-c]?: /.test(p));
 		if (from) {
 			const ability = from.slice('[from] ability: '.length).trim();
 			/*
@@ -162,7 +196,7 @@ class BattleState {
 		case 'gen': this.gen = +args[0] || 9; break;
 		// Team preview: |poke|p1|Garchomp, M|item
 		case 'poke': {
-			this.preview = this.preview || { p1: [], p2: [] };
+			this.preview = this.preview || { p1: [], p2: [], p3: [], p4: [] };
 			const species = String(args[1] || '').split(',')[0].trim();
 			const level = (/, L(\d+)/.exec(args[1] || '') || [])[1];
 			if (this.preview[args[0]] && species) this.preview[args[0]].push({ species, level: level ? +level : 100 });
@@ -363,7 +397,7 @@ class BattleState {
 			if (!id) break;
 			const store = id.side === this.myPlayer ? this.mine : this.opponent;
 			const mon = store[id.slot];
-			if (mon) mon.transformed = (args[1] || '').split(',')[0].replace(/^p[12][a-c]?: /, '').trim() || null;
+			if (mon) mon.transformed = (args[1] || '').split(',')[0].replace(/^p[1-4][a-c]?: /, '').trim() || null;
 			break;
 		}
 		case '-terastallize': {

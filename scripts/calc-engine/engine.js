@@ -14,10 +14,12 @@
  *                          boosted              the stat of Protosynthesis and Quark Drive, 'auto' or ''
  *                          abilityOn            false: what the ability does on coming in, or its condition, isn't there
  *                          entry                false: nothing it does on coming in is counted (a battle under way: it is in the boosts)
+ *                          mixed                the item whose forme it has taken something of (Mix and Mega)
  *                          volatiles, side      ids of conditions on it and on its side
  *                          allies }             abilities of others beside it
  *   move                 { name, crit, hits, times, z, max, stellar, streak (Metronome), power, type, category }
- *   weather, terrain, rooms, place (a Field of partner-fields.js), auras (abilities of others in the battle), doubles
+ *   weather, terrain, rooms, place (a Field of partner-fields.js), auras (abilities of others in the battle), doubles,
+ *   crowd (more than one to hit where everybody fights for themselves)
  */
 const require = requireFrom('/');
 const toID = text => String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -136,6 +138,14 @@ function setUp(mod, q) {
 		while (side.active.length < teams[i].length) side.active.push(null);
 		const mon = i ? q.defender : q.attacker;
 		side.totalFainted = mon.fainted || 0;
+		if (mon.mixed) {
+			const mix = require('./data/velvet/partner-mix.js');
+			const { ability } = mains[i];
+			mix.arm(battle);
+			mix.become(battle, mains[i], mix.formeOf(dex.items.get(mon.mixed), dex));
+			mains[i].ability = mains[i].baseAbility = ability;
+			format.onBasePower = mix.HANDLERS.onBasePower;
+		}
 		// What was typed over the species' own.
 		if (mon.baseStats || mon.types) {
 			const own = mains[i];
@@ -251,6 +261,7 @@ function order(battle, q, attacker, defender, move) {
 
 exports_.attack = (mod, q) => {
 	const { battle, dex, attacker, defender, log } = setUp(mod, q);
+	if (q.crowd) battle.gameType = 'freeforall';
 	const { actions } = battle;
 	const hits = [];
 	const notes = new Map();
@@ -383,7 +394,7 @@ exports_.attack = (mod, q) => {
 			attacker.moveLastTurnResult = true;
 			if (metronome) Object.assign(metronome, { lastMove: move.id, numConsecutive: pick.streak - 1 });
 		}
-		if (q.doubles && ['allAdjacent', 'allAdjacentFoes'].includes(move.target) && !pick.z && !pick.max) move.spreadHit = true;
+		if ((q.doubles || q.crowd) && ['allAdjacent', 'allAdjacentFoes'].includes(move.target) && !pick.z && !pick.max) move.spreadHit = true;
 		battle.setActiveMove(null);
 		actions.useMove(move, attacker, options);
 	};

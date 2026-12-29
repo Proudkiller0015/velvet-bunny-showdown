@@ -170,7 +170,7 @@ const power = (b, id) => {
 	new Function('window', fs.readFileSync(path.join(client, 'js', 'velvet-partner-data.js'), 'utf8'))(head);
 	const { formats, games, was } = head.VelvetPartner;
 	same(was, partner.OLD_IDS, 'the client knows the old ids');
-	same(formats, Object.fromEntries([['', ''], ...Object.keys(partner.GAMES).map(g => [g, g])].map(([g, v]) => [partner.formatId(g), v]).concat([[partner.FIELDS_FORMAT, '']])), 'the client knows the formats');
+	same(formats, Object.fromEntries([['', ''], ...Object.keys(partner.GAMES).map(g => [g, g])].map(([g, v]) => [partner.formatId(g), v]).concat(partner.FIELDS_FORMATS.map(id => [id, '']))), 'the client knows the formats');
 	same(Object.keys(games), Object.keys(partner.GAMES), 'and the games');
 	const pictures = !/PICTURES = window\.VELVET_PARTNER_PICTURES \|\| ''/.test(fs.readFileSync(path.join(client, 'js', 'velvet-partner.js'), 'utf8'));
 	const sent = {};
@@ -243,11 +243,11 @@ for (const [game, id] of [...Object.keys(partner.GAMES).map(g => [g, partner.for
 {
 	const section = Dex.formats.all().filter(f => f.mod === partner.MOD.id);
 	ok(section.every(f => f.section === 'Fangames'), 'the section');
-	same(section.map(f => f.name), [...Object.values(partner.GAMES).map(g => `[Gen 9] ${g.name}`), '[Gen 9] All Fangames', '[Gen 9] Fields'], 'the formats');
-	const everything = section.at(-2);
-	same([section[0].id, everything.id, section.at(-1).id], [GAME, FORMAT, partner.FIELDS_FORMAT], 'their ids');
+	same(section.map(f => f.name), [...Object.values(partner.GAMES).map(g => `[Gen 9] ${g.name}`), '[Gen 9] All Fangames', '[Gen 9] Fields', '[Gen 9] Fields Doubles', '[Gen 9] Fields Free-For-All', '[Gen 9] Random Crest', '[Gen 9] Fields Mix and Mega'], 'the formats');
+	const [everything, ...fields] = section.slice(-6);
+	same([section[0].id, everything.id, ...fields.map(f => f.id)], [GAME, FORMAT, ...partner.FIELDS_FORMATS], 'their ids');
 	// They were "[Gen 9] Partner: Vega" for a day: replays and teams of then are read by the name of now.
-	same(Object.values(partner.OLD_IDS).sort(), section.map(f => f.id).sort(), 'an old id for each');
+	same(Object.values(partner.OLD_IDS).sort(), section.slice(0, -4).map(f => f.id).sort(), 'an old id for each of that day');
 	for (const [old, id] of Object.entries(partner.OLD_IDS)) {
 		ok(partner.isFormat(old) && Dex.toID(partner.nameNow(old)) === id && partner.nameNow(id) === id && !Dex.formats.get(old).exists, `${old} is ${id} now`);
 	}

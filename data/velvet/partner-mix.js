@@ -24,16 +24,20 @@ const primal = (item, dex) => dex.species.get(`${item.itemUser[0]}-Primal`).exis
 /** Those that also give power, to whoever has the forme: 1.2x, for these types (the Masks: for all). */
 const POWER = { adamantcrystal: ['Steel', 'Dragon'], lustrousglobe: ['Water', 'Dragon'], griseouscore: ['Ghost', 'Dragon'], vilevial: ['Poison', 'Flying'], cornerstonemask: null, hearthflamemask: null, wellspringmask: null };
 
-/** The forme an item brings, for good: before anybody is out. */
-function become(battle, pokemon, forme) {
+/** The forme an item brings. */
+exports.formeOf = (item, dex) => (!mixes(item) ? '' : item.megaStone ? Object.values(item.megaStone)[0] : item.isPrimalOrb ? primal(item, dex) :
+	{ rustedsword: 'Zacian-Crowned', rustedshield: 'Zamazenta-Crowned' }[item.id] || item.forcedForme);
+/** ... for good: before anybody is out (and in the damage calculator). */
+const become = exports.become = (battle, pokemon, forme) => {
 	const species = pokemon.setSpecies(battle.actions.getMixedSpecies(pokemon.m.originalSpecies, forme, pokemon));
 	if (!species) return;
 	pokemon.baseSpecies = species;
 	pokemon.details = pokemon.getUpdatedDetails();
 	pokemon.ability = pokemon.baseAbility = battle.toID(species.abilities['0']);
-}
+};
 
-exports.begin = battle => {
+/** The mod's functions, for this battle alone. */
+exports.arm = battle => {
 	const { actions } = require('../mods/mixandmega/scripts.js').Scripts;
 	const own = battle.actions.canMegaEvo;
 	Object.assign(battle.actions, actions, {
@@ -49,13 +53,16 @@ exports.begin = battle => {
 			return species;
 		},
 	});
+	for (const pokemon of battle.getAllPokemon()) pokemon.m.originalSpecies = pokemon.baseSpecies.name;
+};
+exports.begin = battle => {
+	exports.arm(battle);
 	// Knock Off, Trick and Fling ask the item alone.
 	const { singleEvent } = battle;
 	battle.singleEvent = function (event, effect, ...rest) {
 		return event === 'TakeItem' && mixes(effect) ? false : singleEvent.call(this, event, effect, ...rest);
 	};
 	for (const pokemon of battle.getAllPokemon()) {
-		pokemon.m.originalSpecies = pokemon.baseSpecies.name;
 		pokemon.canMegaEvo = battle.actions.canMegaEvo(pokemon);
 		const item = pokemon.getItem();
 		if (item.forcedForme && !item.zMove && item.forcedForme !== pokemon.species.name) become(battle, pokemon, item.forcedForme);
@@ -64,12 +71,12 @@ exports.begin = battle => {
 /** The Rusted items work as the battle starts, and make Iron Head the move of their forme. */
 exports.start = battle => {
 	for (const pokemon of battle.getAllPokemon()) {
-		const crowned = { rustedsword: ['Zacian-Crowned', 'behemothblade'], rustedshield: ['Zamazenta-Crowned', 'behemothbash'] }[pokemon.item];
-		if (!crowned) continue;
-		become(battle, pokemon, crowned[0]);
+		const behemoth = { rustedsword: 'behemothblade', rustedshield: 'behemothbash' }[pokemon.item];
+		if (!behemoth) continue;
+		become(battle, pokemon, exports.formeOf(pokemon.getItem(), battle.dex));
 		const slot = pokemon.baseMoves.indexOf('ironhead');
 		if (slot < 0) continue;
-		const move = battle.dex.moves.get(crowned[1]);
+		const move = battle.dex.moves.get(behemoth);
 		const pp = battle.calculatePP(move, pokemon.ppUps[slot]);
 		pokemon.baseMoveSlots[slot] = { move: move.name, id: move.id, pp, maxpp: pp, target: move.target, disabled: false, disabledSource: '', used: false };
 		pokemon.moveSlots = pokemon.baseMoveSlots.slice();
@@ -106,7 +113,7 @@ exports.HANDLERS = {
 	onSwitchIn(pokemon) {
 		const item = pokemon.getItem();
 		if (item.isPrimalOrb && !pokemon.species.isPrimal && !pokemon.species.originalSpecies && !pokemon.transformed && !item.itemUser.includes(pokemon.baseSpecies.baseSpecies)) {
-			const species = this.actions.getMixedSpecies(pokemon.m.originalSpecies, primal(item, this.dex), pokemon);
+			const species = this.actions.getMixedSpecies(pokemon.m.originalSpecies, exports.formeOf(item, this.dex), pokemon);
 			pokemon.formeChange(species, item, true);
 			pokemon.baseSpecies = species;
 		}

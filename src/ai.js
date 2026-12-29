@@ -621,7 +621,7 @@ class BattleAI {
 
 	/** Build a calc Pokemon for one of our own mon (we know everything). */
 	myPokemon(gen, entry, state) {
-		const ownSpecies = (entry.details || entry.ident || '').split(',')[0].replace(/^p[12][a-c]?: /, '').trim();
+		const ownSpecies = (entry.details || entry.ident || '').split(',')[0].replace(/^p[1-4][a-c]?: /, '').trim();
 		const level = (/, L(\d+)/.exec(entry.details || '') || [])[1];
 		const cond = /^(\d+)\/(\d+)/.exec(entry.condition || '');
 		const status = (/ (brn|psn|tox|par|slp|frz)/.exec(entry.condition || '') || [])[1];
@@ -2799,13 +2799,61 @@ class BattleAI {
 		}
 		try {
 			if (request.teamPreview) return this.teamOrder(request, state);
-			if (request.forceSwitch) return this.forceSwitch(request, state);
-			if (request.active) return this.turnChoice(request, state);
+			if (request.forceSwitch) return this.together(request, state) || this.forceSwitch(request, state);
+			if (request.active) return this.together(request, state, this.turnChoice(request, state));
 			return 'default';
 		} finally {
 			this._memo = null;
 			aiDex.use('');
 		}
+	}
+
+	/**
+	 * What each slot chose on its own, made one choice the battle takes: not the same Pokemon sent in twice, one
+	 * Mega a turn, an ally aimed at as an ally, somebody for every empty slot, and a fainted one where one
+	 * is to be brought back. (Refused, the whole turn became "default".) Only in the Fangames formats: the bot
+	 * plays every other one as it always has.
+	 */
+	together(request, state, choice) {
+		if (!require('pokemon-showdown/dist/data/velvet/partner.js').isFormat(this.format)) return choice;
+		const team = request.side.pokemon;
+		const gen = this.gen(state.gen);
+		const field = calcField(state.weather, state.terrain);
+		const sent = new Set();
+		const down = p => /fnt/.test(p.condition);
+		const send = (fits = p => !p.active && !down(p)) => {
+			const [best] = team.map((p, i) => ({ p, i: i + 1 })).filter(({ p, i }) => fits(p) && !sent.has(i))
+				.map(o => ({ ...o, score: down(o.p) ? 0 : this.benchScore(gen, o.p, state, field, request) + this.jitter() })).sort((a, b) => b.score - a.score);
+			if (!best) return 'pass';
+			sent.add(best.i);
+			return `switch ${best.i}`;
+		};
+		if (request.forceSwitch) {
+			const back = i => !!team[i].reviving;
+			if (request.forceSwitch.length < 2 && !back(0)) return '';
+			return request.forceSwitch.map((must, i) => (must ? send(back(i) ? down : undefined) : 'pass')).join(', ');
+		}
+		const once = new Set();
+		return choice.split(', ').map((words, i) => {
+			if (team[i].commanding) return 'pass';
+			const to = +(/^switch (\d+)/.exec(words) || [])[1];
+			if (to) {
+				if (!sent.has(to)) return sent.add(to) && words;
+				const other = send();
+				if (other !== 'pass') return other;
+				const n = request.active[i].moves.findIndex(m => !m.disabled);
+				words = `move ${n + 1}${NEEDS_TARGET.has((request.active[i].moves[n] || {}).target) ? ' 1' : ''}`;
+			}
+			const [, n, aim = '', extra = ''] = /^move (\d+)( -?\d)?(.*)$/.exec(words) || [];
+			const target = n && !/zmove/.test(extra) && (request.active[i].moves[n - 1] || {}).target;
+			const special = extra.trim();
+			const keep = special && once.has(special) ? '' : extra;
+			if (special) once.add(special);
+			if (!n) return words;
+			if (!/^adjacentAlly/.test(target) || !aim) return `move ${n}${aim}${keep}`;
+			// An ally's number is negative; alone on one's side there is none, and none is needed.
+			return `move ${n}${request.active.length < 2 ? '' : ` -${(target === 'adjacentAlly' ? 1 - i : i) + 1}`}${keep}`;
+		}).join(', ');
 	}
 
 	/*
@@ -3683,7 +3731,8 @@ class BattleAI {
 			for (const id of ids) {
 				const m = legal.find(x => x.id === id);
 				if (!m) continue;
-				const target = request.active.length > 1 && NEEDS_TARGET.has(m.target) ? ` ${'abc'.indexOf(foe.slot) + 1}` : '';
+				const at = NEEDS_TARGET.has(m.target) && state.aim(foe.slot, request.active.length);
+				const target = at ? ` ${at}` : '';
 				this.log(`troll: ${m.move || id}`);
 				return `move ${m.n}${target}`;
 			}
@@ -3815,8 +3864,8 @@ class BattleAI {
 		// it simply does not work the position out some of the time.
 		if (this.cfg.blunder && Math.random() < this.cfg.blunder) {
 			const roll = legal[Math.floor(Math.random() * legal.length)];
-			const needs = request.active.length > 1 && NEEDS_TARGET.has(roll.target);
-			return needs ? `move ${roll.n} 1` : `move ${roll.n}`;
+			const needs = NEEDS_TARGET.has(roll.target) && state.aim(foes[0] && request.active.length < 2 ? foes[0].slot : 'a', request.active.length);
+			return needs ? `move ${roll.n} ${needs}` : `move ${roll.n}`;
 		}
 
 		// How hard we are about to be hit, used by every other judgement below.
@@ -3921,7 +3970,7 @@ class BattleAI {
 					const guardedLast = liveMon.lastMoveTurn === state.turn - 1 && /^(max guard|protect|detect)$/i.test(String(liveMon.lastMove || ''));
 					score = guardedLast ? -30 : Math.min(score, 6);
 				}
-				if (foes.length > 1 && foe) target = foe.slot === 'b' ? 2 : 1;
+				if (foes.length > 1 && foe) target = 'abc'.indexOf(foe.slot) + 1;
 			} else {
 				score = -Infinity;
 				for (const foe of foes) {
@@ -4046,7 +4095,7 @@ class BattleAI {
 					 */
 					if (this.cfg.accuracy && !this.cfg.naive && s > 0) s *= this.hitChance(gen, data, me, foe, state, state.mine && state.mine['abc'[index]]);
 					if (outsped && pct < 100 && !(data && data.priority > 0) && s > 0) s *= 0.35;
-					if (s > score) { score = s; target = foe.slot === 'b' ? 2 : 1; }
+					if (s > score) { score = s; target = 'abc'.indexOf(foe.slot) + 1; }
 				}
 				/*
 				 * Future Sight and Doom Desire land two turns later, on whatever is in
@@ -4361,9 +4410,10 @@ class BattleAI {
 		// number, so take the requirement from the request rather than guessing
 		// from how many foes happen to be standing.
 		const chosen = legal.find(m => m.n === best.n);
-		if (request.active.length > 1 && chosen && NEEDS_TARGET.has(chosen.target)) {
-			const slot = best.target || (foes[0] && foes[0].slot === 'b' ? 2 : 1) || 1;
-			choice += ` ${slot}`;
+		if (chosen && NEEDS_TARGET.has(chosen.target)) {
+			const slot = best.target ? 'abc'[best.target - 1] : foes[0] && foes[0].slot;
+			const at = state.aim(slot, request.active.length);
+			if (at) choice += ` ${at}`;
 		}
 
 		// Terastallizing is once per battle, so spend it only when this turn is

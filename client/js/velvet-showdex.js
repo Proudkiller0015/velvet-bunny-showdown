@@ -68,6 +68,11 @@
 			});
 			theirs.species = Object.assign(Object.create(Object.getPrototypeOf(theirs.species)), theirs.species, { name: ours.name, baseStats: base });
 			if (plain) theirs.types = ours.types.slice();
+			// Mix and Mega: the battle names the stone or orb whose forme it has taken something of.
+			theirs.mixed = Object.keys(pokemon.volatiles || {}).find(function (id) {
+				var item = dex.items.get(id);
+				return item.exists && (item.megaStone || item.forcedForme || item.isPrimalOrb || /^rusted/.test(id));
+			});
 		}
 		// An ability with a tick box that is off is given to the calculation as another one.
 		var ability = pokemon.dirtyAbility || pokemon.ability;
@@ -118,7 +123,9 @@
 				if (own(ruleset.places, id)) place = id;
 			});
 		}
-		there.velvet = { place: place };
+		// Everybody for themselves: a move that hits all of them is weaker while there are two or more to hit.
+		var standing = battle && battle.gameType === 'freeforall' ? battle.nearSide.active.concat(battle.farSide.active).filter(function (mon) { return mon && !mon.fainted; }) : [];
+		there.velvet = { place: place, crowd: standing.length > 2 };
 		// Showdex has whoever is out on the way out, which only Pursuit would notice.
 		there.attackerSide.isSwitching = there.defenderSide.isSwitching = undefined;
 		[['attackerSide', about.player, about.pokemon, from], ['defenderSide', about.opponent, about.foe, to]].forEach(function (one) {

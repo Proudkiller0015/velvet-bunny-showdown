@@ -52,7 +52,7 @@ function pokemonOf(dex, pokemon, side, options) {
 		status: pokemon.status, toxic: pokemon.toxicCounter, boosts: pokemon.boosts, tera: pokemon.teraType || undefined, max: pokemon.isDynamaxed,
 		fainted: pokemon.alliesFainted || 0, boosted: pokemon.boostedStat === undefined && options.entry === false ? '' : pokemon.boostedStat || (/^(protosynthesis|quarkdrive)$/.test(ability) ? '' : undefined),
 		abilityOn: pokemon.abilityOn || !options.toggled || options.toggled(pokemon.ability) ? !!pokemon.abilityOn : undefined, entry: options.entry,
-		volatiles, allies, side: [...chosen(side, SIDE), ...own.filter(id => !id.startsWith('on:'))], leaving: side && side.isSwitching === 'out',
+		mixed: pokemon.mixed, volatiles, allies, side: [...chosen(side, SIDE), ...own.filter(id => !id.startsWith('on:'))], leaving: side && side.isSwitching === 'out',
 	};
 }
 
@@ -64,7 +64,7 @@ const evText = (dex, pokemon, stat, name) => {
 
 /**
  * `options`: `toggled`, whether an ability's tick box is there to be read; `entry` false, nothing counts for
- * coming in (a battle under way). `field.velvet` is what our own switches of the field say: { place, rooms }.
+ * coming in (a battle under way). `field.velvet` is what our own switches of the field say: { place, rooms, crowd }.
  */
 exports_.calculate = (mod, attacker, defender, move, field, options = {}) => {
 	const dex = dexOf(mod);
@@ -83,7 +83,7 @@ exports_.calculate = (mod, attacker, defender, move, field, options = {}) => {
 		},
 		weather: named(WEATHERS, field && field.weather), terrain: named(TERRAINS, field && field.terrain),
 		rooms: [...(field && field.isGravity ? ['gravity'] : []), ...(field && field.isWonderRoom ? ['wonderroom'] : []), ...(field && field.isMagicRoom ? ['magicroom'] : []), ...(more.rooms || [])],
-		place: more.place || '', auras: chosen(field, AURAS), doubles: !!field && field.gameType === 'Doubles',
+		place: more.place || '', auras: chosen(field, AURAS), doubles: !!field && field.gameType === 'Doubles', crowd: more.crowd,
 	};
 	const made = exports_.attack(mod, question);
 	const { hits, notes } = made;

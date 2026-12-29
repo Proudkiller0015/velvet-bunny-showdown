@@ -107,7 +107,7 @@ function page({ index, pick, replay }) {
 	for (const g of index.games) ok(index.tracks.some(t => t.game === g.id), `${g.name} has a track`);
 
 	// ---- Every format: music, of its own game, the same for everybody.
-	const formats = [...Object.keys(partner.GAMES).map(partner.formatId), partner.formatId(), partner.FIELDS_FORMAT];
+	const formats = [...Object.keys(partner.GAMES).map(partner.formatId), partner.formatId(), ...partner.FIELDS_FORMATS];
 	const here = page({ index });
 	same(here.box.VelvetPartner.music, partner.MUSIC, 'the client has the table (scripts/build-partner.js)');
 	const count = {};

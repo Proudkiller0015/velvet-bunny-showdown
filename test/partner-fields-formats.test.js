@@ -291,6 +291,33 @@ const TESTS = {
 		ok(fields.size > 10, 'random fields');
 	},
 
+	/** The damage calculator (client/calc, packed by scripts/build-partner.js) knows what the panel tells it of these formats. */
+	calculator() {
+		const fs = require('fs');
+		const vm = require('vm');
+		const context = vm.createContext({ console });
+		context.globalThis = context;
+		for (const file of ['engine', 'fangames']) vm.runInContext(fs.readFileSync(`${__dirname}/../client/calc/${file}.js`, 'utf8'), context);
+		const evs = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
+		const most = (attacker, move, more = {}) => context.VelvetEngine.attack('gen9partner', { attacker, defender: { species: 'Blissey', ability: 'No Ability', evs: { ...evs, hp: 252, def: 252 } }, move: { name: move }, place: 'ringarena', ...more }).hits[0][15];
+		// Mix and Mega: with another's stone, orb or sword.
+		for (const [item, move, then] of [['Charizardite X', 'Body Slam', ' mega'], ['Flygonite U', 'Body Slam', ' mega'], ['Rusted Sword', 'Body Slam', ''], ['Griseous Core', 'Dragon Pulse', ''], ['Blue Orb', 'Surf', ''], ['Pixie Plate', 'Play Rough', '']]) {
+			const b = kit.battle(mon('Snorlax', item, [Dex.toID(move)], PLAIN), wall(), on(MIX, 'ringarena'));
+			turn(b, `move 1${then}`);
+			const { ability, species } = b.me;
+			// (Coming in with what it became, the ability has done its part: a boost, a weather.)
+			is(most({ species: 'Snorlax', item, mixed: item, ability, evs, entry: false, boosts: { ...b.me.boosts } }, move, { weather: b.field.weather }), b.dealt[0].damage, `${item}: ${species.types}`);
+		}
+		// Free-For-All: half on all of three, whole on the last one.
+		for (const left of [3, 1]) {
+			const b = four('ringarena', [plain(['earthquake']), ...[1, 2, 3].map(() => wall())]);
+			b.sides.slice(1 + left).forEach(side => side.pokemon.forEach(p => p.faint()));
+			b.faintMessages();
+			for (const side of b.sides) if (!side.isChoiceDone()) ok(b.choose(side.id, 'default'), 'chosen');
+			is(b.dealt.filter(d => d.by === 'p1').map(d => d.damage), Array(left).fill(most({ species: 'Snorlax', ability: 'No Ability', evs }, 'Earthquake', { crowd: left > 1 })), `Earthquake on ${left}`);
+		}
+	},
+
 	/** Whole battles on every field, with random moves: nothing breaks with four Pokemon out. */
 	battles() {
 		const prng = new PRNG([9, 9, 9, 9]);
