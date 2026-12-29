@@ -226,9 +226,42 @@ const ACTIONS = {
 	},
 };
 
+/**
+ * What a Pokemon's stats come to now, for the tooltip: the client works that out from a list of names, in
+ * which no field, Crest or ability of a fan game is. Asked as the engine asks when it needs one, for a move
+ * of no type. Nothing in the battle is changed by asking, its random numbers included.
+ */
+const MODIFY = { atk: 'ModifyAtk', def: 'ModifyDef', spa: 'ModifySpA', spd: 'ModifySpD', spe: 'ModifySpe' };
+function statsNow(pokemon) {
+	const { battle } = pokemon;
+	const { prng, log, event, effect, effectState, eventDepth } = battle;
+	const lines = log.length;
+	const out = {};
+	battle.prng = prng.clone();
+	for (const [stat, ask] of Object.entries(MODIFY)) {
+		const move = { id: '', name: '', type: '???', category: stat.startsWith('sp') ? 'Special' : 'Physical', basePower: 0, flags: {}, target: 'normal', effectType: 'Move' };
+		try {
+			out[stat] = stat === 'spe' ? pokemon.getStat(stat) : battle.runEvent(ask, pokemon, null, move, pokemon.getStat(stat, false, true));
+		} catch (e) {
+			// One that needs to know the target: the client's own number stays.
+			Object.assign(battle, { event, effect, effectState, eventDepth });
+		}
+	}
+	battle.prng = prng;
+	log.length = lines;
+	return out;
+}
+const POKEMON = {
+	getSwitchRequestData(forAlly) {
+		const entry = Object.getPrototypeOf(this).getSwitchRequestData.call(this, forAlly);
+		if (this.isActive && this.hp) entry.statsNow = statsNow(this);
+		return entry;
+	},
+};
+
 const late = (name, get) => Object.defineProperty(exports, name, { get, enumerable: true });
 /** The mod's own versions of the functions of a Pokemon, of `actions` and of the battle. */
-late('POKEMON', () => engine('POKEMON'));
+late('POKEMON', () => ({ ...engine('POKEMON'), ...POKEMON }));
 late('ACTIONS', () => ({ ...engine('ACTIONS'), ...ACTIONS }));
 late('BATTLE', () => engine('BATTLE'));
 

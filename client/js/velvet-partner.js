@@ -30,6 +30,7 @@
 	var AS = 'gen9nationaldexag';
 	var DATA = '/partner/';
 	var TYPE_ICONS = '/sprites/partner/types/';
+	var FX = '/sprites/partner/fx/';   // fields, weathers and hazards
 	/** The format of the replay this page is, if it is one ("/replay/gen9allfangames-12"). */
 	var REPLAY = (/^\/replay\/([a-z0-9]+)-/.exec(window.location.pathname) || [])[1];
 
@@ -79,7 +80,8 @@
 
 	// ---- Loading.
 
-	var FIELDS = {};      // Partner: Fields: id -> { name, scene, filter, over, lasts }
+	var FIELDS = {};      // Fields: id -> { name, lasts }
+	var HAZARDS = {};     // id -> { art, ours, size, scale, opacity, filter, layers or many }
 	var loaded = {};      // file -> true, or the promise of one on its way
 	function url(file) { return DATA + file + '.json?' + P.version; }
 	function files(game, learnsets) {
@@ -155,6 +157,7 @@
 		lay(function () { return window.BattleText && window.BattleText.en; }, function () { return addText(data); });
 		lay(function () { return window.BattleMoveAnims; }, function () { return addAnims(data.anims); });
 		addFields(data.fields);
+		for (id in data.hazards) HAZARDS[id] = data.hazards[id];
 		whenReady(function () { return addSearch(data.search, data.aliases); });
 	}
 	/**
@@ -255,19 +258,21 @@
 				for (var line in lines || {}) entry[line] = lines[line];
 			}
 		});
-		// A weather's name and its "is hurt by" are looked for among the weathers. (Not every one is a move's: Eclipse.)
+		// A weather's name and its "is hurt by" are looked for among the weathers. (Not every one is a move's: Eclipse.) So is a hazard no move has the name of.
 		for (var id in data.text || {}) {
-			if (!data.text[id].weatherName || !en.Default) continue;
+			var weather = data.text[id].weatherName;
+			if (!en.Default || !weather && !(has(data.hazards, id) && !data.moves[id])) continue;
 			en.Default[id] = data.text[id];
-			if (!data.text[id].longer) WEATHERS[id] = 1;
+			if (weather && !data.text[id].longer) WEATHERS[id] = 1;
 		}
 	}
-	/** The background of a weather or terrain of theirs: { id: [an official one's picture or none, its colour, the text's] }. */
+	/** The background of a weather or terrain of theirs: { id: [its picture, its colour, the text's, whether the picture is one of FX] }. */
 	function addFields(fields) {
 		var css = '';
 		for (var id in fields || {}) {
-			css += '.' + id + 'weather{background:' + fields[id][1] + (fields[id][0] ? ' url(' + Dex.resourcePrefix + 'fx/' + fields[id][0] + ') no-repeat scroll left top' : '') + ';' +
-				'background-blend-mode:multiply;color:' + fields[id][2] + '}';
+			var field = fields[id], ours = field[3];
+			css += '.' + id + 'weather{background:' + field[1] + ' url(' + (ours ? FX : Dex.resourcePrefix + 'fx/') + field[0] + ') no-repeat scroll center;' +
+				(ours ? '' : 'background-blend-mode:multiply;') + 'color:' + field[2] + '}';
 		}
 		if (css) document.head.appendChild(document.createElement('style')).textContent = css;
 	}
@@ -531,6 +536,73 @@
 		}
 		battle.scene.updateWeather();
 	}
+	/**
+	 * A field's picture where the backdrop was. That is bigger than what shows of it (700x500 for 640x360, for
+	 * the moves that shake it): the picture is as wide, and around it is its own middle colour.
+	 */
+	function drawField(scene, id) {
+		if (scene.$bg) scene.$bg.css({ background: '#444 url(' + FX + 'field-' + id + '.webp) no-repeat 0 60px / 700px 420px', opacity: 1 });
+	}
+	// Where a hazard's pictures lie, from the middle of the side: towards its trainer, and up.
+	var SPOTS = [[-40, 12], [22, 38], [-12, 32], [48, 14], [8, 6]];
+	function installHazards() {
+		var scene = window.BattleScene && window.BattleScene.prototype, side = window.Side && window.Side.prototype, battle = window.Battle && window.Battle.prototype;
+		if (!scene || !scene.addSideCondition || !side || !battle || !window.Sprite || !window.BattleEffects) return false;
+		var draw = scene.addSideCondition;
+		scene.addSideCondition = function (siden, id) {
+			var hazard = has(HAZARDS, id) && HAZARDS[id];
+			if (!hazard || !this.animating) return draw.apply(this, arguments);
+			var side = this.battle.sides[siden], state = side.sideConditions[id];
+			var sprites = this.sideConditions[siden][id] || (this.sideConditions[siden][id] = []);
+			var many = hazard.many || Math.min(hazard.layers, state ? state[1] : 1);
+			var art = hazard.ours ? { url: FX + hazard.art, w: hazard.size[0], h: hazard.size[1] } : window.BattleEffects[hazard.art];
+			while (sprites.length < many) {
+				var at = SPOTS[sprites.length];
+				var sprite = new window.Sprite(art, { display: 'block', x: side.x + side.leftof(at[0]), y: side.y - at[1], z: side.z, scale: hazard.scale, opacity: hazard.opacity || 1 }, this);
+				if (hazard.filter) sprite.$el.css('filter', hazard.filter);
+				this.$spritesFront[+side.isFar].append(sprite.$el);
+				sprites.push(sprite);
+			}
+		};
+		// One more layer of a hazard that has them.
+		var add = side.addSideCondition;
+		side.addSideCondition = function (effect) {
+			var hazard = effect && has(HAZARDS, effect.id) && HAZARDS[effect.id], state = this.sideConditions[effect && effect.id];
+			if (hazard && hazard.layers && state) state[1]++;
+			return add.apply(this, arguments);
+		};
+		// Court Change takes them across: the client only moves those it knows.
+		var swap = battle.swapSideConditions;
+		battle.swapSideConditions = function () {
+			swap.apply(this, arguments);
+			var one = this.sides[0], other = this.sides[1];
+			for (var id in HAZARDS) {
+				var a = one.sideConditions[id], b = other.sideConditions[id];
+				if (!a && !b) continue;
+				one.removeSideCondition(id);
+				other.removeSideCondition(id);
+				if (b) { one.sideConditions[id] = b; this.scene.addSideCondition(one.n, id); }
+				if (a) { other.sideConditions[id] = a; this.scene.addSideCondition(other.n, id); }
+			}
+		};
+		return true;
+	}
+	/**
+	 * "(After stat modifiers:)": the client knows nothing of what a field, a Crest or a fan game's ability does
+	 * to a stat, so the server says what the stats of a Pokemon in battle come to (`statsNow`, data/velvet/partner.js).
+	 */
+	function installStats() {
+		var tips = window.BattleTooltips && window.BattleTooltips.prototype;
+		if (!tips || !tips.calculateModifiedStats) return false;
+		var calculate = tips.calculateModifiedStats;
+		tips.calculateModifiedStats = function (clientPokemon, serverPokemon, stagesOnly) {
+			var stats = calculate.apply(this, arguments);
+			var now = !stagesOnly && serverPokemon && serverPokemon.statsNow;
+			for (var stat in now || {}) if (has(stats, stat)) stats[stat] = now[stat];
+			return stats;
+		};
+		return true;
+	}
 	/** A battle, live or a replay: its format is named before the first Pokemon is. */
 	function installBattle() {
 		var proto = window.Battle && window.Battle.prototype;
@@ -563,7 +635,7 @@
 			if (field) {
 				// It lasts the whole battle: no turns to count.
 				this.addPseudoWeather(field.name, 0, 0);
-				if (this.scene.$bg) this.scene.$bg.css({ background: (field.over ? field.over + ', ' : '') + 'url(' + Dex.resourcePrefix + field.scene + ') center / cover', filter: field.filter || '' });
+				drawField(this.scene, window.toID(args[1].replace(/^move: /, '')));
 				this.scene.updateWeather();
 				this.partnerField = field;
 				return;
@@ -678,6 +750,8 @@
 	whenReady(installBuilder);
 	whenReady(installTeams);
 	whenReady(installBattle);
+	whenReady(installHazards);
+	whenReady(installStats);
 	whenReady(catchUp);
 	if (REPLAY && P.isFormat(REPLAY)) P.need(P.gameOf(REPLAY));
 })();

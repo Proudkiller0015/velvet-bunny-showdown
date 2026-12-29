@@ -423,6 +423,9 @@
 	"fields": {
 
 	},
+	"hazards": {
+
+	},
 	"text": {
 		"zealousdance": {"start":"  {POKEMON} is fired up by its dance!"},
 		"slipperypeel": {"activate":"  {POKEMON} left its peel underfoot!"},

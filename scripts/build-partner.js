@@ -172,6 +172,10 @@ const TEXT = {
 	},
 	jetstream: { start: '  A stream of air carries {TEAM}!', end: "  {TEAM}'s Jet Stream died down!" },
 	permafrost: { start: '  Frost covers the ground around {TEAM}!', end: '  The Permafrost around {TEAM} melted away!' },
+	stealthcoal: { // Stealth Rock from a Pokemon with Foundry
+		start: '  Glowing coals float in the air around {TEAM}!', end: '  The glowing coals disappeared from around {TEAM}!',
+		damage: '  Glowing coals dug into {POKEMON}!',
+	},
 	livewire: { start: '  A live wire lies around {TEAM}!', end: '  The Livewire around {TEAM} is gone!' },
 	spiritaway: { prepare: '  {POKEMON} spirited {TARGET} away!', end: '  {POKEMON} was brought back!' },
 	regurgitation: { activate: '  The Pok\u00e9mon in its mouth attacks too!' },
@@ -305,16 +309,33 @@ const LIKE = {
 	ultraviolet: 'signalbeam', riftbreaker: 'hyperspacehole', cleansingtorque: 'aquastep', rapturenova: 'fleurcannon',
 	luminarflare: 'photongeyser', alltostone: 'stoneedge', churningchainsaw: 'smartstrike', silverbullet: 'flashcannon',
 };
-// How a weather or terrain of theirs looks: an official one's picture (or none) in another colour, and the colour of its name.
+// How a weather or terrain of theirs looks: its picture (1: in sprites/partner/fx/; else an official one, in
+// this colour), its colour until that is there, and the colour of its name.
 const FIELDS = {
-	fallout: ['weather-sandstorm.png', '#8FE36B', '#1E4A12'],
-	thunderstorm: ['weather-raindance.jpg', '#8F8FB8', '#2A2A55'],
-	stickyterrain: ['weather-mistyterrain.png', '#B98AD6', '#3F1257'],
-	newmoon: ['', '#1b1830', '#b9aee0'],
-	acidrain: ['weather-raindance.jpg', '#A6CF5A', '#33470F'],
-	eclipse: ['weather-sandstorm.png', '#5A4A78', '#E6DCFF'],
+	fallout: ['weather-fallout.webp', '#8FE36B', '#1E4A12', 1],
+	thunderstorm: ['weather-thunderstorm.webp', '#8F8FB8', '#2A2A55', 1],
+	stickyterrain: ['weather-stickyterrain.webp', '#A9D6AE', '#1F4A26', 1],
+	newmoon: ['weather-newmoon.webp', '#3B3450', '#1b1830', 1],
+	acidrain: ['weather-acidrain.webp', '#9AD0C2', '#1B4A40', 1],
+	eclipse: ['weather-eclipse.webp', '#7A766F', '#2A2622', 1],
 	volcanicterrain: ['weather-mistyterrain.png', '#E2683C', '#5A1A08'],
 };
+/**
+ * Hazards on the ground: `art`, one of the client's own pictures or (`ours`) of sprites/partner/fx/, how big,
+ * how faint, a CSS filter, and either how many of them there are or one for each of up to `layers`.
+ */
+const HAZARDS = {
+	livewire: { art: 'electricspike.webp', ours: 1, size: [40, 40], scale: 0.7, layers: 5 },
+	permafrost: { art: 'icicle', scale: 0.4, opacity: 0.8, layers: 5 },
+	stealthcoal: { art: 'rock1', scale: 0.2, opacity: 0.75, filter: 'brightness(.35) sepia(1) saturate(4) hue-rotate(-25deg)', many: 4 },
+	velvetscales: { art: 'leaf2', scale: 0.45, opacity: 0.85, filter: 'hue-rotate(190deg) saturate(1.4)', many: 5 },
+	scorchedashes: { art: 'blackwisp', scale: 0.25, opacity: 0.6, many: 5 },
+};
+const GAME_HAZARDS = { insurgence: ['livewire', 'permafrost', 'stealthcoal'], xenoverse: ['velvetscales', 'scorchedashes'] };
+{
+	const all = Object.keys(require('pokemon-showdown/dist/data/velvet/partner-hazards.js').HAZARDS);
+	if (all.some(id => !HAZARDS[id])) throw new Error('a hazard without a picture');
+}
 // The weathers that no move of theirs has the name of.
 const WEATHERS = { blazingemerald: ['eclipse'] };
 for (const id of partner.MOVE_IDS) if (!LIKE[id] || !Dex.moves.get(LIKE[id]).exists) throw new Error(`no animation for ${id}`);
@@ -338,7 +359,7 @@ for (const [game, { move, ability, item }] of Object.entries(games)) {
 	write(game, {
 		species: only(species, members), moves: only(moves, move), abilities: only(abilities, ability), items: only(items, item),
 		art: Object.fromEntries(Object.entries(art).filter(([key]) => members.includes(key.replace(/-f$/, '')))),
-		anims: only(LIKE, move), fields: only(FIELDS, [...move, ...(WEATHERS[game] || [])]), text: only(TEXT, [...move, ...ability, ...item, ...(WEATHERS[game] || [])]),
+		anims: only(LIKE, move), fields: only(FIELDS, [...move, ...(WEATHERS[game] || [])]), hazards: only(HAZARDS, GAME_HAZARDS[game] || []), text: only(TEXT, [...new Set([...move, ...ability, ...item, ...(WEATHERS[game] || []), ...(GAME_HAZARDS[game] || [])])]),
 		search: search.filter(row => mine.has(`${row[1]}:${row[0]}`)), aliases: aliases.filter(row => mine.has(`${row[1]}:${row[2]}`)),
 	});
 	const letters = id => {
@@ -348,44 +369,13 @@ for (const [game, { move, ability, item }] of Object.entries(games)) {
 	};
 	write(`${game}-learnsets`, Object.fromEntries(members.filter(id => learnsets[id]).map(id => [id, letters(id)])));
 }
-// Partner: Fields: where each is fought: an official backdrop (Showdown's sprites/gen6bgs/ and fx/), a CSS
-// filter, and what lies over it. No two may look alike.
+// Fields: their pictures are sprites/partner/fx/field-<id>.webp (from Dawn's public client: see README.md).
+const FX = path.join(ROOT, 'client', 'sprites', 'partner', 'fx');
 const PLACES = require('pokemon-showdown/dist/data/velvet/partner-fields.js').FIELDS;
-const SCENES = {
-	junglefield: ['forest.jpg'],
-	eclipsefield: ['darkmeadow.jpg', 'brightness(.5) saturate(.55)'],
-	dragonsden: ['elite4drake.jpg'],
-	thunderingplateau: ['thunderplains.png'],
-	starlightarena: ['darkbeach.jpg', 'hue-rotate(60deg) saturate(1.3)'],
-	ringarena: ['aquacordetown.jpg', '', 'radial-gradient(ellipse at 50% 70%, rgba(255,240,200,.5) 0, rgba(140,0,0,.55) 45%, rgba(40,0,0,.9) 90%)'],
-	volcanictop: ['volcanocave.png'],
-	skyfield: ['skypillar.jpg'],
-	hauntedgraveyard: ['darkcity.jpg', '', 'radial-gradient(circle at 78% 22%, rgba(235,240,210,.95) 0 26px, rgba(190,255,190,.25) 30px, transparent 120px), linear-gradient(180deg, rgba(8,6,28,.85), rgba(14,22,40,.6) 60%, rgba(70,190,120,.5))'],
-	flowergarden: ['meadow.jpg', '', 'radial-gradient(circle, #ff9ad5 0 5px, transparent 6px) 0 0 / 47px 39px, radial-gradient(circle, #fff27a 0 4px, transparent 5px) 21px 17px / 61px 43px'],
-	desertfield: ['orasdesert.jpg'],
-	snowypeaks: ['icecave.jpg'],
-	blessedsanctum: ['leaderwallace.jpg', '', 'radial-gradient(ellipse at 50% 0, rgba(255,250,205,.95), rgba(255,215,90,.6) 45%, rgba(225,160,40,.55))'],
-	acidicwasteland: ['earthycave.jpg', 'hue-rotate(75deg) saturate(1.4)'],
-	ancientruins: ['desert.jpg', 'hue-rotate(215deg) saturate(1.2) brightness(.8)'],
-	cave: ['dampcave.jpg'],
-	factoryfield: ['city.jpg', '', 'repeating-linear-gradient(135deg, #e8b400 0 18px, #1c1c1c 18px 36px) 0 100% / 100% 22px no-repeat, repeating-linear-gradient(135deg, #e8b400 0 18px, #1c1c1c 18px 36px) 0 0 / 100% 22px no-repeat, linear-gradient(rgba(70,84,104,.8), rgba(96,106,120,.72))'],
-	waterssurface: ['orassea.jpg'],
-	underwater: ['deepsea.jpg'],
-	rainbowfield: ['beach.png', '', 'linear-gradient(180deg, rgba(255,60,60,.5), rgba(255,170,40,.5) 18%, rgba(255,240,70,.5) 34%, rgba(80,220,90,.5) 50%, rgba(70,150,255,.5) 68%, rgba(180,80,255,.5) 86%)'],
-	inversefield: ['route.png', 'invert(1)'],
-	bewitchedwoods: ['forest.jpg', 'hue-rotate(150deg) saturate(1.5)'],
-	undercolony: ['earthycave.jpg'],
-	ashenbeach: ['beachshore.png', 'grayscale(.85) contrast(1.1) brightness(.8)'],
-	corrosivemist: ['river.png', 'sepia(.6) hue-rotate(45deg) saturate(1.6)', 'linear-gradient(180deg, rgba(150,220,40,.25), rgba(170,230,60,.75))'],
-	tempestfield: ['orassea.jpg', 'grayscale(.8) brightness(.45) contrast(1.3)', 'repeating-linear-gradient(105deg, rgba(200,225,255,.35) 0 1px, transparent 1px 13px)'],
-	forgottenbattlefield: ['mountain.png', '', 'linear-gradient(180deg, rgba(120,10,10,.8), rgba(60,48,46,.72) 45%, rgba(44,40,42,.7))'],
-	fable: ['library.jpg'],
-	glitchfield: ['darkcity.jpg', '', 'repeating-linear-gradient(0deg, rgba(255,0,200,.45) 0 7px, transparent 7px 31px, rgba(0,255,240,.45) 31px 35px, transparent 35px 64px)'],
-};
-write('fields', Object.fromEntries(Object.entries(PLACES).map(([id, { name, lasts, counts = lasts }]) => {
-	const [picture, filter, over] = SCENES[id];
-	return [id, { name, scene: `${picture.endsWith('.jpg') ? 'sprites/gen6bgs/' : 'fx/'}bg-${picture}`, ...(filter ? { filter } : {}), ...(over ? { over } : {}), ...(counts ? { lasts: counts } : {}) }];
-})));
+for (const name of [...Object.keys(PLACES).map(id => `field-${id}`), ...Object.values(FIELDS).filter(([, , , ours]) => ours).map(([picture]) => picture.replace('.webp', '')), 'electricspike']) {
+	if (!fs.existsSync(path.join(FX, `${name}.webp`))) throw new Error(`no picture ${name}`);
+}
+write('fields', Object.fromEntries(Object.entries(PLACES).map(([id, { name, lasts, counts = lasts }]) => [id, { name, ...(counts ? { lasts: counts } : {}) }])));
 // The fan games' own formats.
 const fan = require('./build-fangame').build((name, data) => {
 	written[name] = JSON.stringify(data);

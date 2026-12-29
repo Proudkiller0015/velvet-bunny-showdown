@@ -417,7 +417,11 @@
 		"xtransform": "transform"
 	},
 	"fields": {
-		"acidrain": ["weather-raindance.jpg","#A6CF5A","#33470F"]
+		"acidrain": ["weather-acidrain.webp","#9AD0C2","#1B4A40",1]
+	},
+	"hazards": {
+		"velvetscales": {"art":"leaf2","scale":0.45,"opacity":0.85,"filter":"hue-rotate(190deg) saturate(1.4)","many":5},
+		"scorchedashes": {"art":"blackwisp","scale":0.25,"opacity":0.6,"many":5}
 	},
 	"text": {
 		"acidrain": {"weatherName":"Acid Rain","start":"  Acid rain began to fall!","end":"  The acid rain stopped.","upkeep":"  (The acid rain keeps falling.)","damage":"  {POKEMON} is hurt by the acid rain!"},

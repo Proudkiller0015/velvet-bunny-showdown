@@ -26,3 +26,16 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+===============================================================================
+Dawn's client, https://github.com/Volco/Server-Client
+In: client/sprites/partner/fx/ (pictures only: its fx/field-*.png, fx/weather-*.png and fx/electricspike.png,
+made smaller as WebP; none of its code). The fields, and the electric spike by its own word ("by the folks who
+make Rejuvenation"), go back to the Pokemon Reborn and Pokemon Rejuvenation teams. It names no other artist.
+===============================================================================
+
+Copyright (c) the authors of Pokemon Showdown's client and of Dawn's changes to it
+
+These pictures are distributed under the terms of the GNU Affero General Public License, version 3, as
+published by the Free Software Foundation: https://www.gnu.org/licenses/agpl-3.0.html
+They come without any warranty. The originals are at the address above, the copies in this repository.

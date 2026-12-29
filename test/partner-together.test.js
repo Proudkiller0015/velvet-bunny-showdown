@@ -27,7 +27,9 @@ kit.now = 'the engine';
 			const code = require(`pokemon-showdown/dist/data/velvet/partner-${game}.js`);
 			return [...Object.keys(code[key] || {}), ...Object.keys((code.wrap || {})[key] || {})];
 		}));
-		if (key === 'ACTIONS') all.add('canMegaEvo'); // partner.js's own
+		// partner.js's own
+		if (key === 'ACTIONS') all.add('canMegaEvo');
+		if (key === 'POKEMON') all.add('getSwitchRequestData');
 		is(Object.keys(partner[key]).sort(), [...all].sort(), `${key}: every game's`);
 	}
 	ok(rejuvenation.POKEMON.isGrounded && rejuvenation.BATTLE.fieldEvent && insurgence.wrap.POKEMON.setStatus && insurgence.wrap.ACTIONS.modifyDamage, 'of two games at least');

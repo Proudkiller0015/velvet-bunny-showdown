@@ -970,6 +970,9 @@
 	"fields": {
 		"volcanicterrain": ["weather-mistyterrain.png","#E2683C","#5A1A08"]
 	},
+	"hazards": {
+
+	},
 	"text": {
 		"volcanicterrain": {"start":"  A nearby volcano erupted!","end":"  The lava on the battlefield cooled off.","damage":"  {POKEMON} is hurt by the volcanic ground!"},
 		"gumspray": {"start":"  {POKEMON} is stuck in gum!"},

@@ -376,4 +376,7 @@ config/              Showdown config, copied into the package before boot
   `data/velvet/partner-licenses.txt`; Blazing Emerald's from the game's public spreadsheet by TheWiserLemon and its
   Fandom wiki.
 - Fangames: Fields: the Fields of the Chromatic League (Dawn), from its public Field Manual; the idea and many of
-  the effects are from Pokémon Reborn and Pokémon Rejuvenation. Backdrops: Pokémon Showdown.
+  the effects are from Pokémon Reborn and Pokémon Rejuvenation. The pictures of the fields, of Uranium's,
+  Insurgence's, Xenoverse's and Blazing Emerald's weathers and of Livewire (an electric spike "by the folks
+  who make Rejuvenation") are from [Dawn's public client](https://github.com/Volco/Server-Client), AGPL-3.0
+  (`data/velvet/partner-licenses.txt`), and from the Pokémon Reborn and Pokémon Rejuvenation teams.

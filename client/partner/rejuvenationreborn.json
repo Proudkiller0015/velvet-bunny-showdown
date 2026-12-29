@@ -384,6 +384,9 @@
 	"fields": {
 
 	},
+	"hazards": {
+
+	},
 	"text": {
 		"arenitewall": {"start":"  A wall of sand rose around {TEAM}!","end":"  {TEAM}'s wall of sand crumbled!"},
 		"resuscitation": {"activate":"  {POKEMON} came back in its Zombie Form!"},

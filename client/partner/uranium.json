@@ -512,9 +512,12 @@
 		"thunderstorm": "raindance"
 	},
 	"fields": {
-		"fallout": ["weather-sandstorm.png","#8FE36B","#1E4A12"],
-		"stickyterrain": ["weather-mistyterrain.png","#B98AD6","#3F1257"],
-		"thunderstorm": ["weather-raindance.jpg","#8F8FB8","#2A2A55"]
+		"fallout": ["weather-fallout.webp","#8FE36B","#1E4A12",1],
+		"stickyterrain": ["weather-stickyterrain.webp","#A9D6AE","#1F4A26",1],
+		"thunderstorm": ["weather-thunderstorm.webp","#8F8FB8","#2A2A55",1]
+	},
+	"hazards": {
+
 	},
 	"text": {
 		"fallout": {"weatherName":"Fallout","start":"  Nuclear fallout came down!","end":"  The nuclear fallout cleared.","upkeep":"  (The nuclear fallout goes on.)","damage":"  {POKEMON} is hurt by the nuclear fallout!"},

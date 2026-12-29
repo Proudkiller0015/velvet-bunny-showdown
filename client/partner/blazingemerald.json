@@ -225,7 +225,10 @@
 		"wildroar": "hypervoice"
 	},
 	"fields": {
-		"eclipse": ["weather-sandstorm.png","#5A4A78","#E6DCFF"]
+		"eclipse": ["weather-eclipse.webp","#7A766F","#2A2622",1]
+	},
+	"hazards": {
+
 	},
 	"text": {
 		"toxifume": {"prepare":"  {POKEMON} is thickening its fumes!"},

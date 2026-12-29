@@ -1,145 +1,97 @@
 {
 	"junglefield": {
-		"name": "Jungle Field",
-		"scene": "sprites/gen6bgs/bg-forest.jpg"
+		"name": "Jungle Field"
 	},
 	"eclipsefield": {
-		"name": "Eclipse Field",
-		"scene": "sprites/gen6bgs/bg-darkmeadow.jpg",
-		"filter": "brightness(.5) saturate(.55)"
+		"name": "Eclipse Field"
 	},
 	"dragonsden": {
-		"name": "Dragon's Den",
-		"scene": "sprites/gen6bgs/bg-elite4drake.jpg"
+		"name": "Dragon's Den"
 	},
 	"thunderingplateau": {
-		"name": "Thundering Plateau",
-		"scene": "fx/bg-thunderplains.png"
+		"name": "Thundering Plateau"
 	},
 	"starlightarena": {
-		"name": "Starlight Arena",
-		"scene": "sprites/gen6bgs/bg-darkbeach.jpg",
-		"filter": "hue-rotate(60deg) saturate(1.3)"
+		"name": "Starlight Arena"
 	},
 	"ringarena": {
-		"name": "Ring Arena",
-		"scene": "sprites/gen6bgs/bg-aquacordetown.jpg",
-		"over": "radial-gradient(ellipse at 50% 70%, rgba(255,240,200,.5) 0, rgba(140,0,0,.55) 45%, rgba(40,0,0,.9) 90%)"
+		"name": "Ring Arena"
 	},
 	"volcanictop": {
 		"name": "Volcanic Top",
-		"scene": "fx/bg-volcanocave.png",
 		"lasts": {"sunnyday":[7,8]}
 	},
 	"skyfield": {
 		"name": "Sky Field",
-		"scene": "sprites/gen6bgs/bg-skypillar.jpg",
 		"lasts": {"sunnyday":[8,8],"raindance":[8,8],"sandstorm":[8,8],"hail":[8,8],"snowscape":[8,8],"tailwind":[5,5]}
 	},
 	"hauntedgraveyard": {
-		"name": "Haunted Graveyard",
-		"scene": "sprites/gen6bgs/bg-darkcity.jpg",
-		"over": "radial-gradient(circle at 78% 22%, rgba(235,240,210,.95) 0 26px, rgba(190,255,190,.25) 30px, transparent 120px), linear-gradient(180deg, rgba(8,6,28,.85), rgba(14,22,40,.6) 60%, rgba(70,190,120,.5))"
+		"name": "Haunted Graveyard"
 	},
 	"flowergarden": {
-		"name": "Flower Garden",
-		"scene": "sprites/gen6bgs/bg-meadow.jpg",
-		"over": "radial-gradient(circle, #ff9ad5 0 5px, transparent 6px) 0 0 / 47px 39px, radial-gradient(circle, #fff27a 0 4px, transparent 5px) 21px 17px / 61px 43px"
+		"name": "Flower Garden"
 	},
 	"desertfield": {
 		"name": "Desert Field",
-		"scene": "sprites/gen6bgs/bg-orasdesert.jpg",
 		"lasts": {"sandstorm":[7,8],"sunnyday":[7,8]}
 	},
 	"snowypeaks": {
 		"name": "Snowy Peaks",
-		"scene": "sprites/gen6bgs/bg-icecave.jpg",
 		"lasts": {"snowscape":[8,8],"hail":[8,8]}
 	},
 	"blessedsanctum": {
 		"name": "Blessed Sanctum",
-		"scene": "sprites/gen6bgs/bg-leaderwallace.jpg",
-		"over": "radial-gradient(ellipse at 50% 0, rgba(255,250,205,.95), rgba(255,215,90,.6) 45%, rgba(225,160,40,.55))",
 		"lasts": {"safeguard":[8,8]}
 	},
 	"acidicwasteland": {
-		"name": "Acidic Wasteland",
-		"scene": "sprites/gen6bgs/bg-earthycave.jpg",
-		"filter": "hue-rotate(75deg) saturate(1.4)"
+		"name": "Acidic Wasteland"
 	},
 	"ancientruins": {
 		"name": "Ancient Ruins",
-		"scene": "sprites/gen6bgs/bg-desert.jpg",
-		"filter": "hue-rotate(215deg) saturate(1.2) brightness(.8)",
 		"lasts": {"gravity":[6,8],"trickroom":[6,8],"magicroom":[6,8],"wonderroom":[6,8],"tailwind":[4,6],"safeguard":[5,7]}
 	},
 	"cave": {
 		"name": "Cave",
-		"scene": "sprites/gen6bgs/bg-dampcave.jpg",
 		"lasts": {"sandstorm":[8,8],"snowscape":[3,6],"hail":[3,6],"raindance":[3,6],"sunnyday":[3,6]}
 	},
 	"factoryfield": {
-		"name": "Factory Field",
-		"scene": "sprites/gen6bgs/bg-city.jpg",
-		"over": "repeating-linear-gradient(135deg, #e8b400 0 18px, #1c1c1c 18px 36px) 0 100% / 100% 22px no-repeat, repeating-linear-gradient(135deg, #e8b400 0 18px, #1c1c1c 18px 36px) 0 0 / 100% 22px no-repeat, linear-gradient(rgba(70,84,104,.8), rgba(96,106,120,.72))"
+		"name": "Factory Field"
 	},
 	"waterssurface": {
 		"name": "Water's Surface",
-		"scene": "sprites/gen6bgs/bg-orassea.jpg",
 		"lasts": {"raindance":[7,8]}
 	},
 	"underwater": {
-		"name": "Underwater",
-		"scene": "sprites/gen6bgs/bg-deepsea.jpg"
+		"name": "Underwater"
 	},
 	"rainbowfield": {
-		"name": "Rainbow Field",
-		"scene": "fx/bg-beach.png",
-		"over": "linear-gradient(180deg, rgba(255,60,60,.5), rgba(255,170,40,.5) 18%, rgba(255,240,70,.5) 34%, rgba(80,220,90,.5) 50%, rgba(70,150,255,.5) 68%, rgba(180,80,255,.5) 86%)"
+		"name": "Rainbow Field"
 	},
 	"inversefield": {
-		"name": "Inverse Field",
-		"scene": "fx/bg-route.png",
-		"filter": "invert(1)"
+		"name": "Inverse Field"
 	},
 	"bewitchedwoods": {
-		"name": "Bewitched Woods",
-		"scene": "sprites/gen6bgs/bg-forest.jpg",
-		"filter": "hue-rotate(150deg) saturate(1.5)"
+		"name": "Bewitched Woods"
 	},
 	"undercolony": {
-		"name": "Undercolony",
-		"scene": "sprites/gen6bgs/bg-earthycave.jpg"
+		"name": "Undercolony"
 	},
 	"ashenbeach": {
-		"name": "Ashen Beach",
-		"scene": "fx/bg-beachshore.png",
-		"filter": "grayscale(.85) contrast(1.1) brightness(.8)"
+		"name": "Ashen Beach"
 	},
 	"corrosivemist": {
-		"name": "Corrosive Mist",
-		"scene": "fx/bg-river.png",
-		"filter": "sepia(.6) hue-rotate(45deg) saturate(1.6)",
-		"over": "linear-gradient(180deg, rgba(150,220,40,.25), rgba(170,230,60,.75))"
+		"name": "Corrosive Mist"
 	},
 	"tempestfield": {
-		"name": "Tempest Field",
-		"scene": "sprites/gen6bgs/bg-orassea.jpg",
-		"filter": "grayscale(.8) brightness(.45) contrast(1.3)",
-		"over": "repeating-linear-gradient(105deg, rgba(200,225,255,.35) 0 1px, transparent 1px 13px)"
+		"name": "Tempest Field"
 	},
 	"forgottenbattlefield": {
-		"name": "Forgotten Battlefield",
-		"scene": "fx/bg-mountain.png",
-		"over": "linear-gradient(180deg, rgba(120,10,10,.8), rgba(60,48,46,.72) 45%, rgba(44,40,42,.7))"
+		"name": "Forgotten Battlefield"
 	},
 	"fable": {
-		"name": "Fable",
-		"scene": "sprites/gen6bgs/bg-library.jpg"
+		"name": "Fable"
 	},
 	"glitchfield": {
-		"name": "Glitch Field",
-		"scene": "sprites/gen6bgs/bg-darkcity.jpg",
-		"over": "repeating-linear-gradient(0deg, rgba(255,0,200,.45) 0 7px, transparent 7px 31px, rgba(0,255,240,.45) 31px 35px, transparent 35px 64px)"
+		"name": "Glitch Field"
 	}
 }
