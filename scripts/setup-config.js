@@ -171,6 +171,19 @@ if (fs.existsSync(dataSrc)) {
 		'};',
 		'',
 	].join('\n'));
+	// The fan games' own formats: one mod for each game, over its own generation (data/velvet/fangame.js).
+	const fangame = require(path.join(dataSrc, 'fangame.js'));
+	const fanMods = Object.keys(fangame.GAMES).filter(game => fs.existsSync(path.join(dataSrc, `fangame-${game}.json`)));
+	for (const game of fanMods) {
+		const dir = path.join(dataDest, 'mods', fangame.modOf(game));
+		fs.mkdirSync(dir, { recursive: true });
+		fs.writeFileSync(path.join(dir, 'scripts.js'), [
+			"'use strict';",
+			`// Written by scripts/setup-config.js: ${fangame.nameOf(game)}. See data/velvet/fangame.js.`,
+			`exports.Scripts = require('../../velvet/fangame.js').scripts('${game}');`,
+			'',
+		].join('\n'));
+	}
 	// The draft's data, frozen when its auction opened (data/velvet-draft-s1/FROZEN.md):
 	// the same RP layer, worked out from the frozen copy, as a mod of its own.
 	const frozenSrc = path.join(__dirname, '..', 'data', 'velvet-draft-s1');
@@ -200,7 +213,7 @@ if (fs.existsSync(dataSrc)) {
 	const rbDir = path.join(dataDest, 'random-battles', 'gen9rp');
 	fs.mkdirSync(rbDir, { recursive: true });
 	fs.writeFileSync(path.join(rbDir, 'teams.js'), "'use strict';\n// Written by scripts/setup-config.js.\nmodule.exports = require('../gen9/teams');\n");
-	console.log(`custom data -> RP mods ${MODS.map(m => m.id).join(', ')}; ${partner.id}`);
+	console.log(`custom data -> RP mods ${MODS.map(m => m.id).join(', ')}; ${[partner.id, ...fanMods.map(fangame.modOf)].join(', ')}`);
 }
 
 /*

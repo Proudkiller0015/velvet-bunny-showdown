@@ -305,7 +305,8 @@ if (!quick) {
 	let customs = 0;
 	const theirOwn = {}; // another mod's own Pokemon by the name of one of these
 	for (const other of Dex.formats.all()) {
-		if (other.effectType !== 'Format' || other.mod === partner.MOD.id) continue;
+		// (The fan games' own formats have their game's: test/fangame.test.js.)
+		if (other.effectType !== 'Format' || other.mod === partner.MOD.id || other.fanGame) continue;
 		const known = Dex.forFormat(other);
 		const unknown = IDS.filter(id => {
 			const row = known.species.get(NAMES[id]);

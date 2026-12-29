@@ -43,14 +43,17 @@ exports.TYPES = {
 
 /**
  * Lay them over a type chart ({ fire: { damageTaken } }), with `more` in their rows. The official rows
- * are replaced, not edited: a mod's table holds its parent's.
+ * are replaced, not edited: a mod's table holds its parent's. `names`: only these (fangame.js); an older
+ * generation's chart may lack an official one.
  */
-exports.lay = (chart, more = {}) => {
-	for (const [name, { takes, given }] of Object.entries(exports.TYPES)) {
+exports.lay = (chart, more = {}, names = Object.keys(exports.TYPES)) => {
+	for (const name of names) {
+		const { takes, given } = exports.TYPES[name];
 		const id = name.toLowerCase();
 		if (chart[id]) throw new Error(`partner: there is already the type ${name}`);
 		for (const [type, how] of Object.entries(given)) {
 			const row = chart[type.toLowerCase()];
+			if (!row) continue;
 			chart[type.toLowerCase()] = { ...row, damageTaken: { ...row.damageTaken, [name]: how } };
 		}
 		chart[id] = { ...more, damageTaken: { ...takes } };

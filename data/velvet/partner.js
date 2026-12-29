@@ -75,19 +75,20 @@ const itemsOf = id => [...Object.keys(code(id).STONES || {}), ...(code(id).items
 /**
  * The games' versions of the engine's functions. One in a game's POKEMON, ACTIONS or BATTLE stands in for
  * the engine's, and only one game can have it; one in its `wrap` is given what is there so far, so that
- * several games can have their own.
+ * several games can have their own. `ids`: of which games; `parent`: the functions the generation they
+ * are laid over has itself (fangame.js: an older one may).
  */
-const engine = key => {
+const engine = (key, ids = Object.keys(GAMES), parent = {}) => {
 	const out = {};
-	for (const id of Object.keys(GAMES)) {
+	for (const id of ids) {
 		for (const [name, own] of Object.entries(code(id)[key] || {})) {
 			if (out[name]) throw new Error(`partner: ${name} of ${key} is another game's already: put ${id}'s in its wrap`);
 			out[name] = own;
 		}
 	}
-	for (const id of Object.keys(GAMES)) {
+	for (const id of ids) {
 		for (const [name, around] of Object.entries((code(id).wrap || {})[key] || {})) {
-			out[name] = around(out[name] || function (...args) { return Object.getPrototypeOf(this)[name].apply(this, args); });
+			out[name] = around(out[name] || parent[name] || function (...args) { return Object.getPrototypeOf(this)[name].apply(this, args); });
 		}
 	}
 	return out;
@@ -106,6 +107,19 @@ function unpack(packed) {
 /** What a Pokemon Mega Evolves into with a game's stone: none of the regional formes of an official one, nor the other Urshifu. */
 const megaOf = (item, species) => (item.game && item.megaStone && !/^(Alola|Galar|Hisui|Paldea)/.test(species.forme) &&
 	(item.megaStone[species.name] || (!species.game && !/^Rapid-Strike/.test(species.forme) && item.megaStone[species.baseSpecies]))) || null;
+
+/** A Mega Stone's entry, from its row in a game's STONES. */
+const stoneRow = (id, { num, name, of, into = `${of}-Mega`, icon }, Items, gen = 9) => ({
+	name, num, gen, game: id,
+	spritenum: Items[icon].spritenum,
+	megaStone: { [of]: into },
+	itemUser: [of],
+	onTakeItem(item, source) {
+		return !item.megaStone[source.baseSpecies.name] && !Object.values(item.megaStone).includes(source.baseSpecies.name);
+	},
+	desc: `If held by a ${of}, this item allows it to Mega Evolve in battle.`,
+	shortDesc: `If held by a ${of}, this item allows it to Mega Evolve in battle.`,
+});
 
 /** One handler of an official entry, wrapped, in this mod's table. */
 const change = (table, id, key, wrap) => {
@@ -158,17 +172,7 @@ exports.apply = (dex) => {
 		const { ABILITIES, MOVES, STONES, items } = code(id);
 		adopt(Abilities, ABILITIES || {}, 'the ability', a => ({ ...a, gen: 9 }));
 		adopt(Moves, MOVES || {}, 'the move', m => ({ priority: 0, target: 'normal', secondary: null, ...m, gen: 9 }));
-		adopt(Items, STONES || {}, 'the item', ({ num, name, of, into = `${of}-Mega`, icon }) => ({
-			name, num, gen: 9, game: id,
-			spritenum: Items[icon].spritenum,
-			megaStone: { [of]: into },
-			itemUser: [of],
-			onTakeItem(item, source) {
-				return !item.megaStone[source.baseSpecies.name] && !Object.values(item.megaStone).includes(source.baseSpecies.name);
-			},
-			desc: `If held by a ${of}, this item allows it to Mega Evolve in battle.`,
-			shortDesc: `If held by a ${of}, this item allows it to Mega Evolve in battle.`,
-		}));
+		adopt(Items, STONES || {}, 'the item', stone => stoneRow(id, stone, Items));
 		if (items) adopt(Items, items(Items), 'the item');
 	}
 	for (const id of Object.keys(GAMES)) for (const [what, from] of Object.entries(shared(id))) {
@@ -228,6 +232,22 @@ late('POKEMON', () => engine('POKEMON'));
 late('ACTIONS', () => ({ ...engine('ACTIONS'), ...ACTIONS }));
 late('BATTLE', () => engine('BATTLE'));
 
+/**
+ * One whose form comes with what it holds is in that form, as Arceus is with a Plate: Shyleon with a
+ * Terrestrial Ring, Bidoof-Xenoversal with an Insect Plate, Volcarona-Delta with its armor.
+ * (Showdown's `forcedForme` looks at the base species.)
+ */
+function formeByItem(set) {
+	const species = this.dex.species.get(set.species);
+	const { name } = this.dex.items.get(set.item);
+	if (!species.game || !name) return;
+	const forme = (this.dex.species.get(species.baseSpecies).otherFormes || []).map(other => this.dex.species.get(other))
+		.find(other => !other.battleOnly && other.name.startsWith(`${species.name}-`) && (other.requiredItems || []).includes(name));
+	if (!forme) return;
+	set.species = forme.name;
+	if (!Object.values(forme.abilities).includes(this.dex.abilities.get(set.ability).name)) set.ability = forme.abilities[0];
+}
+
 exports.MOD = { id: 'gen9partner', gen: 9, inherit: 'gen9' };
 exports.GAMES = GAMES;
 exports.TYPES = types.TYPES;
@@ -271,21 +291,7 @@ exports.formats = (above = {}) => {
 		challengeShow: true,
 		tournamentShow: true,
 		rated: false,
-		/**
-		 * One whose form comes with what it holds is in that form, as Arceus is with a Plate: Shyleon with a
-		 * Terrestrial Ring, Bidoof-Xenoversal with an Insect Plate, Volcarona-Delta with its armor.
-		 * (Showdown's `forcedForme` looks at the base species.)
-		 */
-		onChangeSet(set) {
-			const species = this.dex.species.get(set.species);
-			const { name } = this.dex.items.get(set.item);
-			if (!species.game || !name) return;
-			const forme = (this.dex.species.get(species.baseSpecies).otherFormes || []).map(other => this.dex.species.get(other))
-				.find(other => !other.battleOnly && other.name.startsWith(`${species.name}-`) && (other.requiredItems || []).includes(name));
-			if (!forme) return;
-			set.species = forme.name;
-			if (!Object.values(forme.abilities).includes(this.dex.abilities.get(set.ability).name)) set.ability = forme.abilities[0];
-		},
+		onChangeSet: formeByItem,
 	};
 	return [
 		...Object.keys(GAMES).flatMap(game => [...(above[game] || []), {
@@ -366,3 +372,6 @@ late('ITEM_IDS', () => Object.keys(GAMES).flatMap(itemsOf));
 const ownerOf = move => Object.keys(GAMES).find(id => (code(id).MOVES || {})[move]);
 /** Whether an item is one of a game's: its own, or one it shares. */
 exports.has = (game, item) => !!item.game && (item.game === game || shared(game)[item.id] === item.game);
+/** What the fan games' own formats (fangame.js) are made of as well. */
+exports.itemsOf = itemsOf;
+exports.parts = { code, game, list, unpack, change, engine, stoneRow, formeByItem, ACTIONS, rest: () => { read = {}; } };

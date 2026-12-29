@@ -137,10 +137,10 @@ function check() {
 	}
 	const busy = busyWith();
 	// The Partner section's Pokemon, once its last battle is a minute old: a rematch finds them still here.
-	partnerChecks = aiDex.knowsPartner() && !players.some(p => p.battles && [...p.battles.keys()].some(room => aiDex.isPartner(room.split('-')[1]))) ?
-		partnerChecks + 1 : 0;
+	const playing = players.flatMap(p => [...(p.battles ? p.battles.keys() : [])].map(room => room.split('-')[1])).filter(aiDex.isPartner);
+	partnerChecks = aiDex.partnerIdle(playing) ? partnerChecks + 1 : 0;
 	if (partnerChecks > 2) {
-		aiDex.forgetPartner(bot.builder);
+		aiDex.forgetPartner(bot.builder, playing);
 		hadPartner = true;
 		console.log('[bots] no Partner battle left: their Pokemon are let go');
 	}

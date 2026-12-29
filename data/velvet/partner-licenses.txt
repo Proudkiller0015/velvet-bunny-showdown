@@ -2,7 +2,8 @@ Code in the Partner section that is ported from other projects, and their licenc
 
 ===============================================================================
 Pokéathlon's Pokémon Showdown server, https://github.com/pokeathlon/pokemon-showdown
-In: partner-infinity.js (its gen9infinity mod), partner-uranium.js, partner-insurgence.js (gen9insurgence)
+In: partner-infinity.js (its gen9infinity mod), partner-uranium.js, partner-insurgence.js (gen9insurgence),
+fangame-infinity.js and fangame-infinity.json (gen6infinity)
 ===============================================================================
 
 The MIT License (MIT)

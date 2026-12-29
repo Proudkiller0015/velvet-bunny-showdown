@@ -118,6 +118,7 @@ function build(upstream) {
 <script src="js/velvet-draft.js"></script>
 <script src="js/velvet-partner-data.js"></script>
 <script src="js/velvet-partner.js"></script>
+<script src="js/velvet-fangame.js"></script>
 <script src="js/velvet-data.js"></script>
 <script src="js/lib/omggif.js"></script>
 <script src="js/velvet-avatar-test.js"></script>

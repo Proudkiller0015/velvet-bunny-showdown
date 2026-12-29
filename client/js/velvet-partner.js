@@ -41,7 +41,9 @@
 		var id = window.toID(format || '');
 		return has(P.was, id) ? P.was[id] : id;
 	};
-	P.isFormat = function (format) { return has(P.formats, P.idOf(format)); };
+	// (`fan`: the fan games' own formats, velvet-fangame.js. Theirs is the section's file of the game and one more.)
+	P.fan = P.fan || {};
+	P.isFormat = function (format) { var id = P.idOf(format); return has(P.formats, id) || has(P.fan, id); };
 
 	// Never listed, even here: the formes that are turned into, not picked. (A Mega is picked, as in
 	// National Dex: that puts its stone on.)
@@ -82,6 +84,10 @@
 	function url(file) { return DATA + file + '.json?' + P.version; }
 	function files(game, learnsets) {
 		var out = ['foreign'];
+		if (/^fangame-/.test(game)) {
+			for (var f in P.fan) if ('fangame-' + P.fan[f].id === game) out = out.concat(P.fan[f].games);
+			return out.concat(game);
+		}
 		for (var g in P.games) if (!game || g === game) { out.push(g); if (learnsets) out.push(g + '-learnsets'); }
 		return out;
 	}
@@ -90,7 +96,8 @@
 		loaded[file] = true;
 		if (file === 'fields') { FIELDS = data; return; }
 		if (file === 'foreign') { foreign = data; hidden = {}; takeTypes(data.types); return; }
-		if (/-learnsets$/.test(file)) takeLearnsets(data);
+		if (/^fangame-/.test(file)) { takeGame(file, data.own); if (P.takeFan) P.takeFan(file.slice(8), data); else (P.fanFiles = P.fanFiles || []).push([file.slice(8), data]); }
+		else if (/-learnsets$/.test(file)) takeLearnsets(data);
 		else takeGame(file, data);
 	}
 	/**
@@ -123,7 +130,7 @@
 		});
 		if (coming.length && then) Promise.all(coming).then(then);
 	}
-	P.gameOf = function (format) { return P.formats[P.idOf(format)]; };
+	P.gameOf = function (format) { var id = P.idOf(format); return has(P.fan, id) ? 'fangame-' + P.fan[id].id : P.formats[id]; };
 
 	/** Rows into one of the client's tables. A lookup made too early left a "does not exist" there. */
 	function rows(table, ours) {
@@ -360,6 +367,9 @@
 		return kept.filter(function (row, at) { return row[0] !== 'header' || (kept[at + 1] && kept[at + 1][0] !== 'header'); });
 	}
 
+	P.strip = strip;
+	P.whenReady = whenReady;
+
 	function installSearch() {
 		var search = window.DexSearch;
 		if (!search || !search.prototype || !search.prototype.getTypedSearch) return false;
@@ -369,6 +379,11 @@
 		var getTypedSearch = search.prototype.getTypedSearch;
 		search.prototype.getTypedSearch = function (searchType, format, speciesOrSet) {
 			var id = P.idOf(format);
+			if (has(P.fan, id) && P.fanSearch) {
+				var self = this;
+				P.need(P.gameOf(id));
+				return P.fanSearch(function (as) { return getTypedSearch.call(self, searchType, as, speciesOrSet); }, searchType, id, OURS, foreign);
+			}
 			var here = has(P.formats, id);
 			var game = here ? P.formats[id] : '';
 			if (here) P.need(game, true);

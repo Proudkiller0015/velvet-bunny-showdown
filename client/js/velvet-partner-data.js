@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "45a355fc",
+	"version": "af8487af",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -1339,6 +1339,23 @@ window.VelvetPartner = {
 				"asonewochien"
 			],
 			"item": []
+		}
+	},
+	"fan": {
+		"gen6infinityou": {
+			"id": "infinity",
+			"name": "Infinity",
+			"gen": 6,
+			"mod": "gen6infinity",
+			"games": [
+				"infinity",
+				"digimon"
+			],
+			"banned": [
+				"OUBL",
+				"Uber",
+				"AG"
+			]
 		}
 	}
 };

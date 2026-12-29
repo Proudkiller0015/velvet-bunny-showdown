@@ -1522,15 +1522,26 @@ function partnerMemory() {
 	if (global.velvetPartnerMemory) return;
 	global.velvetPartnerMemory = true;
 	const partner = require('../dist/data/velvet/partner.js');
+	const fangame = require('../dist/data/velvet/fangame.js');
 	let idle = 0;
+	let idleGames = 0;
 	const timer = setInterval(() => {
 		try {
-			const unused = partner.loaded() && ![...Rooms.rooms.values()].some(r => r.battle && !r.battle.ended && partner.isFormat(r.battle.format));
+			const on = [...Rooms.rooms.values()].filter(r => r.battle && !r.battle.ended).map(r => r.battle.format);
+			const unused = partner.loaded() && !on.some(partner.isFormat);
 			idle = unused ? idle + 1 : 0;
-			if (idle < 3) return;
-			idle = 0;
-			partner.forget();
-			console.log('[partner] no battle left: their Pokemon are let go');
+			if (idle >= 3) {
+				idle = 0;
+				partner.forget();
+				console.log('[partner] no battle left: their Pokemon are let go');
+			}
+			// The fan games' own formats, each by itself, with the old generation it stands on if nobody plays that.
+			const playing = on.map(fangame.gameOf).filter(Boolean);
+			idleGames = fangame.loaded().some(game => !playing.includes(game)) ? idleGames + 1 : 0;
+			if (idleGames < 3) return;
+			idleGames = 0;
+			const gone = fangame.forget(playing, gen => on.some(format => format.slice(0, 4) <= gen && format.slice(0, 3) === 'gen' && !fangame.isFormat(format)));
+			console.log(`[partner] nobody plays ${gone.join(', ')}: let go`);
 		} catch (e) { console.log('[partner] letting go failed:', e.message); }
 	}, 20000);
 	if (timer.unref) timer.unref();

@@ -261,6 +261,8 @@ class TeamBuilder {
 
 	/** Formats data.pkmn.cc might file this format under, most specific first. */
 	remoteAliases(id) {
+		// Pokemon of these names, but a fan game's: other stats, movepools and tiers.
+		if (Dex.formats.get(id).fanGame) return [];
 		const out = [id];
 		const trimmed = id.replace(/(blitz|bo3|bo5|suspecttest|beta|classic)$/, '');
 		if (trimmed !== id) out.push(trimmed);
@@ -337,7 +339,9 @@ class TeamBuilder {
 
 		const pool = [];
 		// The Partner section's formats: a fan game's own Pokemon, or the official ones and some of theirs.
-		const draw = partner.isFormat(key) && partner.draw(format.partnerGame, this.partnerDraws = (this.partnerDraws || 0) + 1);
+		// In a fan game's own format (Partner: Fangame) its own ones, and as many official ones of its upper tiers.
+		const games = format.fanGame ? require('pokemon-showdown/dist/data/velvet/fangame.js') : partner.isFormat(key) ? partner : null;
+		const draw = games && games.draw(format.fanGame || format.partnerGame, this.partnerDraws = (this.partnerDraws || 0) + 1);
 		for (const species of draw ? draw.map(id => dex.species.get(id)) : dex.species.all()) {
 			if (species.battleOnly || species.isNonstandard === 'Custom') continue;
 			if (species.forme && species.forme.startsWith('Mega')) continue;
@@ -1578,6 +1582,15 @@ class TeamBuilder {
 	 * is exactly where an even shuffle hands the bot a Combee.
 	 */
 	rank(ctx, pool, rng) {
+		/*
+		 * A fan game's own format (Partner: Fangame): nobody's usage and nothing of RP's says
+		 * anything about these Pokemon; the game's own tiers do. Drawn one by one, an OU
+		 * Pokemon four times as likely as an RU one.
+		 */
+		if (ctx.format.fanGame) {
+			const weight = s => ({ OU: 4, UUBL: 3, UU: 2 }[s.tier] || 1);
+			return pool.map(s => [s, Math.pow(rng(), 1 / weight(s))]).sort((a, b) => b[1] - a[1]).map(([s]) => s);
+		}
 		const sets = this.smogon.get(ctx.id);
 		const stats = this.usage.get(ctx.id);
 
@@ -1737,7 +1750,7 @@ class TeamBuilder {
 	 * has an analysis anywhere.
 	 */
 	assembles(ctx, constraints) {
-		return (/^gen\d+rp/.test(ctx.id) || !!ctx.format.partnerGame) && this.drafts(ctx, constraints) && !this.smogon.get(ctx.id) &&
+		return (/^gen\d+rp/.test(ctx.id) || !!ctx.format.partnerGame || !!ctx.format.fanGame) && this.drafts(ctx, constraints) && !this.smogon.get(ctx.id) &&
 			!constraints.noEVs && !constraints.mustEvolve;
 	}
 

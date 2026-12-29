@@ -216,7 +216,7 @@ class TurnSearch {
 
 	movePriority(gen, name) {
 		try {
-			const move = require('@pkmn/dex').Dex.forGen(gen.num).moves.get(name);
+			const move = require('./calc-dex').Dex.forGen(gen.num).moves.get(name);
 			return move ? (move.priority || 0) : 0;
 		} catch (e) {
 			return 0;
@@ -360,7 +360,7 @@ class TurnSearch {
 		const theirs = list.filter(f => !f.fainted && (f.hp === undefined || f.hp > 0));
 		if (unknown > 0 || !theirs.length || theirs.length > 3) return null;
 
-		const { Dex } = require('@pkmn/dex');
+		const { Dex } = require('./calc-dex');
 		const dex = Dex.forGen(gen.num);
 		const attack = name => { const d = dex.moves.get(name); return d && d.exists && d.category !== 'Status' ? d : null; };
 		/*

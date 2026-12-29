@@ -12,14 +12,15 @@ const IDENT = /^(p[12])([a-c]?): (.*)$/;
 
 // The AI's dex, so our own species and abilities are in it.
 const aiDex = require('./ai-dex');
-function dex() {
-	try { return aiDex(); } catch (e) { return null; }
+function dex(room) {
+	aiDex.use(room.split('-')[1]);
+	try { return aiDex(); } catch (e) { return null; } finally { aiDex.use(''); }
 }
 const toId = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
-/** Whether a species is allowed this ability at all - including the ones we added. */
-function canHave(species, ability) {
-	const d = dex();
+/** Whether a species is allowed this ability at all in this room's format - including the ones we added. */
+function canHave(room, species, ability) {
+	const d = dex(String(room || ''));
 	if (!d || !species) return false;
 	const sheet = d.species.get(species);
 	if (!sheet || !sheet.exists) return false;
@@ -126,8 +127,8 @@ class BattleState {
 				return (store[slot.slot] && store[slot.slot].species) || slot.name;
 			};
 			let owner = null;
-			const namedFits = named && canHave(speciesOf(named), ability);
-			const otherFits = other && canHave(speciesOf(other), ability);
+			const namedFits = named && canHave(this.room, speciesOf(named), ability);
+			const otherFits = other && canHave(this.room, speciesOf(other), ability);
 			if (namedFits !== otherFits) owner = namedFits ? named : other;
 			else owner = other || named;
 			if (owner && ability) {

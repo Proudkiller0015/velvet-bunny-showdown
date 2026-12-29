@@ -329,6 +329,7 @@ function replayPage(replay) {
 <script src="${cdn}/data/items.js"></script>
 <script src="/js/velvet-partner-data.js?${stamp}"></script>
 <script src="/js/velvet-partner.js?${stamp}"></script>
+<script src="/js/velvet-fangame.js?${stamp}"></script>
 <script src="/js/velvet-data.js?${stamp}"></script>
 <div class="wrapper replay-wrapper">
 <div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>

@@ -20,10 +20,8 @@
  * attacks and item, corrected by how hard they actually hit.
  */
 
-// Our moves and abilities into the AI's data before anything caches it (src/velvet-pkmn.js).
-require('./velvet-pkmn').patchPkmnData();
-const { Generations } = require('@pkmn/data');
-const { Dex: PkmnDex } = require('@pkmn/dex');
+// @pkmn/dex with this server's moves and abilities in it, or a fan game's own dex.
+const { Dex: PkmnDex, GENS } = require('./calc-dex');
 const playbook = require('./playbook');
 const calc = require('@smogon/calc');
 const aiDex = require('./ai-dex');
@@ -31,7 +29,6 @@ const { TurnSearch, DEFAULT_WEIGHTS } = require('./search');
 const { loadBrain } = require('./brain');
 const { presetsFor } = require('./presets');
 
-const GENS = new Generations(PkmnDex);
 // Moves whose damage the calculator cannot give from two Pokemon alone (they answer a hit, or always KO).
 const NO_CALC_POWER = new Set(['Counter', 'Mirror Coat', 'Metal Burst', 'Comeuppance', 'Bide', 'Fissure', 'Guillotine', 'Horn Drill', 'Sheer Cold', 'Beat Up', 'Present', 'Fling', 'Spit Up', 'Final Gambit']);
 /** This server's own data for a move, for what the calculator has never heard of. */
@@ -1225,7 +1222,7 @@ class BattleAI {
 	 */
 	setFormat(format) {
 		this.format = format || '';
-		if (aiDex.isPartner(format)) aiDex.learnPartner();
+		if (aiDex.isPartner(format)) aiDex.learnPartner(format);
 		this.presets = format ? presetsFor(format) : null;
 		this.presetDamaging = new Map();
 		this._guess = null;
@@ -2792,6 +2789,7 @@ class BattleAI {
 	 */
 	decide(request, state) {
 		if (request.wait) return null;
+		aiDex.use(this.format);
 		// One decision's cache (see memo()); closed again whatever happens.
 		this._memo = new Map();
 		if (this.cfg.fearCoverage && request.side && request.side.pokemon) {
@@ -2806,6 +2804,7 @@ class BattleAI {
 			return 'default';
 		} finally {
 			this._memo = null;
+			aiDex.use('');
 		}
 	}
 

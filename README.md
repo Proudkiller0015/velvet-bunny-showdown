@@ -370,5 +370,8 @@ config/              Showdown config, copied into the package before boot
 - Fangames: Misc: made by the Dawn / Chromatic server for formats of its own. Meta Knight is Nintendo's and
   HAL Laboratory's (Masahiro Sakurai). Greendon's sprite is Dawn's, Yellogre's is Pokémon Showdown's Kyogre
   in yellow, and Calyrex-Snail and Meta Knight-Brawl have none of their own.
+- Fangames, "[Gen 6] Infinity OU" and the like: each fan game's own format, with what the game changes in official Pokémon: the games' makers as
+  above, tiers and rules from what the Dawn / Chromatic server has public. Infinity's changes are from
+  Pokéathlon's Showdown server (its gen6infinity), MIT: `data/velvet/partner-licenses.txt`.
 - Fangames: Fields: the Fields of the Chromatic League (Dawn), from its public Field Manual; the idea and many of
   the effects are from Pokémon Reborn and Pokémon Rejuvenation. Backdrops: Pokémon Showdown.

@@ -7,10 +7,16 @@
  * (forgetPartner, called by src/bots.js): the server has 512 MB, and most days nobody plays a Partner
  * format. RP comes first where both know a name, which is every official one; the partner Pokemon, moves,
  * abilities and stones carry names RP does not have, so to an RP battle nothing changes.
+ *
+ * A fan game's own format (Partner: Fangame, data/velvet/fangame.js) is played with that game's dex and
+ * nothing else, in its own generation: `use(format)` before each decision says whether this battle is one.
  */
 const rpDex = require('./rp-dex');
+const partnerGames = () => require('pokemon-showdown/dist/data/velvet/partner.js');
+const fanGames = () => require('pokemon-showdown/dist/data/velvet/fangame.js');
 
 let known = null;
+let game = null;   // the fan game of the battle being thought about
 
 /** `mine`, and `theirs` for what it has never heard of. `about` are the methods that ask about a Pokemon. */
 function both(mine, theirs, about = []) {
@@ -30,15 +36,20 @@ function both(mine, theirs, about = []) {
 }
 
 function aiDex() {
-	return known || rpDex();
+	return aiDex.fanGame() || known || rpDex();
 }
 
-/** Whether a format is one of the Partner section's ("[Gen 9] Partner: Everything" or its id). */
-aiDex.isPartner = format => require('pokemon-showdown/dist/data/velvet/partner.js').isFormat(format);
+/** The battle being thought about: its fan game's dex from here on, or the usual one. */
+aiDex.use = format => { game = fanGames().gameOf(format); };
+/** The dex of the fan game whose battle it is, or null. */
+aiDex.fanGame = () => (game ? require('pokemon-showdown').Dex.mod(fanGames().modOf(game)) : null);
 
-/** A battle of the Partner section: from here on the AI knows its Pokemon. */
-aiDex.learnPartner = () => {
-	if (known) return;
+/** Whether a format is one of the Partner section's ("[Gen 9] Partner: Everything" or its id), the fan games' own included. */
+aiDex.isPartner = format => partnerGames().isFormat(format) || fanGames().isFormat(format);
+
+/** A battle of the Partner section: from here on the AI knows its Pokemon. A fan game's own come with its dex. */
+aiDex.learnPartner = format => {
+	if (known || fanGames().isFormat(format)) return;
 	const partner = require('pokemon-showdown').Dex.mod('gen9partner');
 	const rp = rpDex();
 	known = Object.create(rp);
@@ -47,13 +58,23 @@ aiDex.learnPartner = () => {
 	require('./velvet-pkmn').patchPartnerData();
 };
 
-aiDex.knowsPartner = () => !!known;
+aiDex.knowsPartner = () => !!known || fanGames().loaded().length > 0;
 
-/** No battle of theirs is on: what was loaded for them goes, here and in the team builder. */
-aiDex.forgetPartner = builder => {
-	known = null;
-	if (builder) builder.forget(aiDex.isPartner);
-	require('pokemon-showdown/dist/data/velvet/partner.js').forget();
+/** Whether anything is loaded that none of these battles' formats needs. */
+aiDex.partnerIdle = (formats = []) => (!!known && !formats.some(partnerGames().isFormat)) ||
+	fanGames().loaded().some(id => !formats.some(format => fanGames().gameOf(format) === id));
+
+/** No battle of theirs is on but those of `formats`: what was loaded for the others goes, here and in the team builder. */
+aiDex.forgetPartner = (builder, formats = []) => {
+	const playing = formats.map(fanGames().gameOf).filter(Boolean);
+	const partner = formats.some(partnerGames().isFormat);
+	if (!partner) known = null;
+	game = null;
+	require('./calc-dex').forget();
+	const needed = format => (partnerGames().isFormat(format) ? partner : playing.includes(fanGames().gameOf(format)));
+	if (builder) builder.forget(format => aiDex.isPartner(format) && !needed(format));
+	fanGames().forget(playing);
+	if (!partner) partnerGames().forget();
 };
 
 module.exports = aiDex;

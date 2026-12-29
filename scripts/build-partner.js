@@ -386,6 +386,11 @@ write('fields', Object.fromEntries(Object.entries(PLACES).map(([id, { name, last
 	const [picture, filter, over] = SCENES[id];
 	return [id, { name, scene: `${picture.endsWith('.jpg') ? 'sprites/gen6bgs/' : 'fx/'}bg-${picture}`, ...(filter ? { filter } : {}), ...(over ? { over } : {}), ...(counts ? { lasts: counts } : {}) }];
 })));
+// The fan games' own formats.
+const fan = require('./build-fangame').build((name, data) => {
+	written[name] = JSON.stringify(data);
+	fs.writeFileSync(path.join(OUT, `${name}.json`), written[name]);
+});
 for (const file of fs.readdirSync(OUT)) if (!written[file.replace(/\.json$/, '')]) fs.unlinkSync(path.join(OUT, file));
 
 const version = require('crypto').createHash('sha1').update(Object.values(written).join('')).digest('hex').slice(0, 8);
@@ -394,7 +399,7 @@ fs.writeFileSync(path.join(ROOT, 'client', 'js', 'velvet-partner-data.js'), `/**
  * data/velvet/partner.js: do not edit by hand. The Pokemon are in partner/<game>.json, which
  * velvet-partner.js fetches when they are wanted.
  */
-window.VelvetPartner = ${JSON.stringify({ version, formats, was: partner.OLD_IDS, fields: partner.FIELDS_FORMAT, games }, null, '\t')};
+window.VelvetPartner = ${JSON.stringify({ version, formats, was: partner.OLD_IDS, fields: partner.FIELDS_FORMAT, games, fan }, null, '\t')};
 `);
 console.log(`${Object.keys(species).length} species, ${Object.keys(moves).length} moves, ${Object.keys(abilities).length} abilities, ${Object.keys(items).length} items; foreign: ` +
 	Object.entries(foreign).map(([k, v]) => `${v.length} ${k}`).join(', '));

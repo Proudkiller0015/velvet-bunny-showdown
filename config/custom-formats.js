@@ -1974,7 +1974,7 @@ exports.Formats = [
 		section: "Fangames",
 		column: 1,
 	},
-	...require('../data/velvet/partner.js').formats(),
+	...require('../data/velvet/partner.js').formats(require('../data/velvet/fangame.js').formats()),
 ];
 
 /*
