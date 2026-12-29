@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Partner: Fangame: what Pokémon Insurgence has in its own format beyond partner-insurgence.js, which has the New
+ * Fangames: what Pokémon Insurgence has in its own format beyond partner-insurgence.js, which has the New
  * Moon and nearly all it does to official moves and abilities, and the numbers in fangame-insurgence.json.
  *
  * Credit: Pokémon Insurgence (thesuzerain and the Insurgence team). After the gen6insurgence and gen9insurgence

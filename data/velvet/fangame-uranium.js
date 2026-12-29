@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Partner: Fangame: what Pokémon Uranium has in its own format beyond partner-uranium.js and the numbers in
+ * Fangames: what Pokémon Uranium has in its own format beyond partner-uranium.js and the numbers in
  * fangame-uranium.json: the three sea monsters' own moves and abilities, sleep of up to six turns, Rest, Sleep Talk and Aftermath as they are in the game, and
  * its two type-changing abilities with the sixth generation's power.
  *

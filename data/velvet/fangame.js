@@ -1,8 +1,8 @@
 'use strict';
 /**
- * Partner: Fangame, the fan games' own formats: each game as it is played, in its own generation, with its
+ * Fangames, the fan games' own formats: each game as it is played, in its own generation, with its
  * custom Pokemon and the official ones that exist there, its tiers, and what it changes in official
- * Pokemon, moves, abilities and items ("[Gen 6] Infinity OU"). The formats above them in the Partner section
+ * Pokemon, moves, abilities and items ("[Gen 6] Infinity OU"). The formats under them in the same section
  * (partner.js) put the custom Pokemon alone into the ninth generation; those are another thing and stay.
  *
  * A game here is a mod of its own (gen6infinity; scripts/setup-config.js writes it) over its generation's, so

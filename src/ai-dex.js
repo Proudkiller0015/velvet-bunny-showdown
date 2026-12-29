@@ -8,7 +8,7 @@
  * format. RP comes first where both know a name, which is every official one; the partner Pokemon, moves,
  * abilities and stones carry names RP does not have, so to an RP battle nothing changes.
  *
- * A fan game's own format (Partner: Fangame, data/velvet/fangame.js) is played with that game's dex and
+ * A fan game's own format (Fangames, data/velvet/fangame.js) is played with that game's dex and
  * nothing else, in its own generation: `use(format)` before each decision says whether this battle is one.
  */
 const rpDex = require('./rp-dex');

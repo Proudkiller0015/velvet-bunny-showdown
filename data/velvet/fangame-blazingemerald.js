@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Partner: Fangame: what Pokémon Blazing Emerald has in its own format beyond partner-blazingemerald.js and the
+ * Fangames: what Pokémon Blazing Emerald has in its own format beyond partner-blazingemerald.js and the
  * numbers in fangame-blazingemerald.json: the seven moves and nine abilities only its official Pokemon have, and
  * what it changes in the effects of official moves and abilities.
  *

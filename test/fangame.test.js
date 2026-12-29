@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Partner: Fangame (data/velvet/fangame.js): each fan game's own format in its own generation.
+ * Fangames (data/velvet/fangame.js): each fan game's own format in its own generation.
  *
  * The same questions to every game: who may play and who may not, whether the generation's rules hold, whether
  * every official Pokemon the game changes is the game's there and nobody else's anywhere else, in a battle

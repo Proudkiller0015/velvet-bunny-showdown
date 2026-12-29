@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Partner: Fangame: what Pokémon Infinity has in its own format beyond partner-infinity.js and the numbers in
+ * Fangames: what Pokémon Infinity has in its own format beyond partner-infinity.js and the numbers in
  * fangame-infinity.json: two moves and an ability that the Dawn / Chromatic server leaves out, and the
  * official moves and items that work differently there.
  *

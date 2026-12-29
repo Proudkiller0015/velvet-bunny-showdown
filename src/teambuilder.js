@@ -339,7 +339,7 @@ class TeamBuilder {
 
 		const pool = [];
 		// The Partner section's formats: a fan game's own Pokemon, or the official ones and some of theirs.
-		// In a fan game's own format (Partner: Fangame) its own ones, and as many official ones of its upper tiers.
+		// In a fan game's own format (Fangames) its own ones, and as many official ones of its upper tiers.
 		const games = format.fanGame ? require('pokemon-showdown/dist/data/velvet/fangame.js') : partner.isFormat(key) ? partner : null;
 		const draw = games && games.draw(format.fanGame || format.partnerGame, this.partnerDraws = (this.partnerDraws || 0) + 1);
 		for (const species of draw ? draw.map(id => dex.species.get(id)) : dex.species.all()) {
@@ -1583,7 +1583,7 @@ class TeamBuilder {
 	 */
 	rank(ctx, pool, rng) {
 		/*
-		 * A fan game's own format (Partner: Fangame): nobody's usage and nothing of RP's says
+		 * A fan game's own format (Fangames): nobody's usage and nothing of RP's says
 		 * anything about these Pokemon; the game's own tiers do. Drawn one by one, an OU
 		 * Pokemon four times as likely as an RU one, and the game's own twice as likely as an official one.
 		 */

@@ -1,6 +1,6 @@
 'use strict';
 /**
- * The fan games' own formats (Partner: Fangame) for the client: client/partner/fangame-<game>.json, one for
+ * The fan games' own formats (Fangames) for the client: client/partner/fangame-<game>.json, one for
  * each game, read by client/js/velvet-fangame.js. A part of scripts/build-partner.js, which writes them:
  *
  *   npm run setup && node scripts/build-partner.js

@@ -1,5 +1,5 @@
 /**
- * The fan games' own formats (Partner: Fangame, data/velvet/fangame.js), for the client.
+ * The fan games' own formats (Fangames, data/velvet/fangame.js), for the client.
  *
  * Each is a game as it is played, in its own generation. For the builder and for a battle that is a dex of
  * its own, as the official client has for Let's Go: the generation's, with the game's changes in official
