@@ -1,10 +1,13 @@
 'use strict';
 /**
  * Fangames: the stats the tooltip shows after everything that changes them (`statsNow` in data/velvet/partner.js),
- * and that asking for them changes nothing.  node test/partner-stats.test.js
+ * and that asking for them changes nothing. In All Fangames and Fields, in each fan game's own format and in
+ * each ruleset.  node test/partner-stats.test.js
  */
 
 const kit = require('./partner-kit.js');
+const fangame = require('pokemon-showdown/dist/data/velvet/fangame.js');
+const rulesets = require('pokemon-showdown/dist/data/velvet/ruleset.js');
 const { ok, is, mon, battle, wall, PLAIN, dex, Battle } = kit;
 
 const shown = (b, side = b.p1) => side.activeRequest.side.pokemon.find(entry => entry.active);
@@ -70,15 +73,54 @@ kit.now = 'whatever ability or item';
 	is(lost, ['stakeout'], 'all five stats, but for the one that asks who the target is');
 }
 
+/** The fan games' own formats and the rulesets: every one there is, a new one too. */
+const FORMATS = [
+	...Object.keys(fangame.GAMES).map(id => kit.Dex.toID(fangame.nameOf(id))),
+	...Object.keys(rulesets.RULESETS).map(id => rulesets.formatIds(id)[0]),
+];
+for (const format of FORMATS) {
+	kit.now = format;
+	const own = kit.Dex.forFormat(format);
+	times(mon('Snorlax', '', ['splash'], PLAIN), {}, { format }, 'nothing at work');
+	const lost = [];
+	for (const { name } of own.abilities.all()) {
+		const { statsNow } = shown(battle(mon('Snorlax', '', ['splash'], { ability: name }), wall(), { format }));
+		if (name !== 'Stakeout' && !(Object.keys(statsNow).length === 5 && Object.values(statsNow).every(Number.isFinite))) lost.push(name);
+	}
+	is(lost, [], 'all five stats, whatever the ability');
+}
+/** Something of its own in each: [the format, the Pokemon, what each stat is times the one without, what is done first]. */
+const vest = { item: 'Strike Vest', ability: 'No Ability' };
+for (const [format, set, want, first] of [
+	['gen6infinityou', { ability: 'Pure Focus' }, { spa: 2 }],
+	['gen6insurgenceou', { ability: 'Ice Cleats' }, { spe: 2 }, b => b.field.setWeather('hail', b.me)],
+	['gen6uraniumou', { ability: 'Sharp Coral' }, { atk: 2, spa: 2, def: 0.5, spd: 0.5 }],
+	['gen6blazingemeraldou', { ability: 'Tenacious' }, { def: 2 }],
+	['gen9rebalancedou', vest, { def: 1.5 }],
+	['gen9rebalancedclassicou', { ability: 'Gorilla Tactics' }, { atk: 1.3 }],
+	['gen9gptou', { ability: 'Lunar Power' }, { spa: 1.5, spd: 1.5 }, b => b.field.setWeather('newmoon', b.me)],
+]) {
+	kit.now = format;
+	const b = battle(mon('Snorlax', '', ['splash'], set), wall(), { format });
+	const what = set.item || set.ability;
+	ok(kit.Dex.forFormat(format)[set.item ? 'items' : 'abilities'].get(what).exists, `${what} is in it`);
+	if (first) {
+		first(b);
+		kit.turn(b);
+	}
+	const { stats, statsNow } = shown(b);
+	for (const stat in stats) ok(Math.abs(statsNow[stat] - stats[stat] * (want[stat] || 1)) <= 1, `${what}: ${stat} ${stats[stat]} is ${statsNow[stat]}, not ${want[stat] || 1}x`);
+}
+
 kit.now = 'nothing changes by asking';
-for (const [field, seed] of [['jungle', 1], ['ringarena', 2], ['glitchfield', 3], ['tempestfield', 4], ['ashenbeach', 5]]) {
+for (const [field, seed, format = 'gen9fields'] of [['jungle', 1], ['ringarena', 2], ['glitchfield', 3], ['tempestfield', 4], ['ashenbeach', 5], ...FORMATS.map((id, i) => ['', 6 + i, id])]) {
 	const play = asked => {
 		const team = [mon('Scizor', 'Leftovers', ['bulletpunch', 'metronome', 'swordsdance']), mon('Snorlax', 'Snorlium Z', ['bodyslam', 'metronome'])];
-		const b = new Battle({ formatid: 'gen9fields', seed: [seed, 2, 3, 4], p1: { team }, p2: { team } });
+		const b = new Battle({ formatid: format, seed: [seed, 2, 3, 4], p1: { team }, p2: { team } });
 		if (!asked) {
 			for (const pokemon of b.getAllPokemon()) pokemon.getSwitchRequestData = Object.getPrototypeOf(pokemon).getSwitchRequestData;
 		}
-		b.choose('p1', `field ${field}`);
+		if (field) b.choose('p1', `field ${field}`);
 		for (let i = 0; i < 40 && !b.ended; i++) for (const side of ['p1', 'p2']) if (!b[side].isChoiceDone()) b.choose(side, i % 3 ? 'default' : 'move 2') || b.choose(side, 'default');
 		const said = 'statsNow' in b.p1.active[0].getSwitchRequestData();
 		if (!b.ended) is(said, asked, 'asked or not');
@@ -86,6 +128,6 @@ for (const [field, seed] of [['jungle', 1], ['ringarena', 2], ['glitchfield', 3]
 	};
 	const [plain, asked] = [play(false), play(true)];
 	ok(plain[0].includes('|turn|3'), 'a battle of some turns');
-	is(asked, plain, `${field}: the same battle and the same random numbers`);
+	is(asked, plain, `${field || format}: the same battle and the same random numbers`);
 }
 kit.done('partner-stats');

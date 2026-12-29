@@ -230,6 +230,7 @@ exports.scripts = id => ({
 	gen: 9,
 	inherit: 'gen9',
 	init() { apply(this, id); },
+	pokemon: { ...require('./partner.js').parts.POKEMON },
 	...(code(id).SCRIPTS || {}),
 });
 

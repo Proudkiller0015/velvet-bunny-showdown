@@ -230,6 +230,9 @@ const ACTIONS = {
  * What a Pokemon's stats come to now, for the tooltip: the client works that out from a list of names, in
  * which no field, Crest or ability of a fan game is. Asked as the engine asks when it needs one, for a move
  * of no type. Nothing in the battle is changed by asking, its random numbers included.
+ *
+ * `parts.POKEMON` is in every mod of the Fangames section: this one, each fan game's own (fangame.js) and each
+ * ruleset's (ruleset.js). A new one there has it by itself.
  */
 const MODIFY = { atk: 'ModifyAtk', def: 'ModifyDef', spa: 'ModifySpA', spd: 'ModifySpD', spe: 'ModifySpe' };
 function statsNow(pokemon) {
@@ -407,4 +410,4 @@ const ownerOf = move => Object.keys(GAMES).find(id => (code(id).MOVES || {})[mov
 exports.has = (game, item) => !!item.game && (item.game === game || shared(game)[item.id] === item.game);
 /** What the fan games' own formats (fangame.js) are made of as well. */
 exports.itemsOf = itemsOf;
-exports.parts = { code, game, list, unpack, change, engine, stoneRow, formeByItem, ACTIONS, rest: () => { read = {}; } };
+exports.parts = { code, game, list, unpack, change, engine, stoneRow, formeByItem, ACTIONS, POKEMON, rest: () => { read = {}; } };

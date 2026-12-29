@@ -169,8 +169,8 @@ const brought = {};
 /** A game's mod, for the file scripts/setup-config.js writes. */
 exports.scripts = id => {
 	const { gen, from } = GAMES[id];
-	const { engine, ACTIONS } = partner.parts;
-	const engines = key => ({ inherit: true, ...engine(key, from), ...(key === 'ACTIONS' ? ACTIONS : {}) });
+	const { engine, ACTIONS, POKEMON } = partner.parts;
+	const engines = key => ({ inherit: true, ...engine(key, from), ...{ ACTIONS, POKEMON }[key] });
 	return {
 		gen,
 		inherit: `gen${gen}`,
