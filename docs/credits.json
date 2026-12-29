@@ -171,6 +171,16 @@
 			"code": "Ours; none of theirs is used.",
 			"music": [],
 			"plays": "Pokémon Showdown's music"
+		},
+		{
+			"id": "mtdl",
+			"name": "MTDL Super Staff Bros",
+			"by": "The staff of the MTDL server, each of whom made up their own Pokémon; after Pokémon Showdown's Super Staff Bros",
+			"site": [["Pokémon Showdown", "https://github.com/smogon/pokemon-showdown"]],
+			"pictures": "Swadloon-Eternal (\"Eternal Flower Swadloon\") was drawn by V2 (MTDL). The others have Pokémon Showdown's.",
+			"code": "Ours; teams, names and lines go the way of Pokémon Showdown's Super Staff Bros (data/mods/gen9ssb, MIT).",
+			"music": [],
+			"plays": "Pokémon Showdown's music"
 		}
 	]
 }

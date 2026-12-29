@@ -45,7 +45,7 @@ function ownOf(id, dex) {
 	const known = knownTo(id);
 	const fresh = (table, entries = {}) => Object.fromEntries(Object.entries(entries).filter(([what]) => dex[table].get(what).exists && !known(table, what).exists));
 	const ruleset = rulesets.RULESETS[id];
-	const { LIKE = {}, ART = {}, FIELDS, TEXT, LOOKS = {}, SOUNDS, ...code } = ruleset ? rulesets.code(id) : fangame.own(id);
+	const { LIKE = {}, ART = {}, FIELDS, TEXT, LOOKS = {}, SIZES = {}, SOUNDS, ...code } = ruleset ? rulesets.code(id) : fangame.own(id);
 	if (ruleset && ruleset.official) Object.assign(code, { MOVES: dex.data.Moves, ABILITIES: dex.data.Abilities, ITEMS: () => dex.data.Items });
 	const [MOVES, ABILITIES, ITEMS] = [fresh('moves', code.MOVES), fresh('abilities', code.ABILITIES), fresh('items', typeof code.ITEMS === 'function' ? code.ITEMS(Dex.data.Items) : code.ITEMS)];
 	const pick = (from, keys) => Object.fromEntries(keys.filter(k => from[k] !== undefined && from[k] !== '' && from[k] !== null).map(k => [k, from[k]]));
@@ -56,7 +56,8 @@ function ownOf(id, dex) {
 	const items = rows('items', ITEMS, ['num', 'name', 'spritenum', 'megaStone', 'itemUser', 'fling', 'isBerry', 'naturalGift', 'desc', 'shortDesc', 'gen']);
 	// Its own Pokemon: like one with a picture already (ART), or with their own (Digimon Showdown's).
 	const mine = ruleset ? [] : Object.keys(fangame.data(id).own || {}).filter(mon => !known('species', mon).exists);
-	const art = Object.fromEntries(mine.map(mon => [mon, artOf(mon)]));
+	const drawn = Object.keys(LOOKS).map(mon => [mon, drawnOf(mon, SIZES[mon])]).filter(([, pictures]) => pictures);
+	const art = Object.fromEntries([...mine.map(mon => [mon, artOf(mon)]), ...drawn]);
 	const species = rows('species', { ...ART, ...art, ...LOOKS }, ['num', 'name', 'baseSpecies', 'forme', 'types', 'genderRatio', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'battleOnly', 'gen']);
 	if (ruleset) for (const mon of dex.species.all()) if (mon.exists && !mon.isNonstandard && !known('species', mon.id).exists && !species[mon.id]) throw new Error(`no picture for ${mon.name}`);
 	const search = [[species, 'pokemon'], [moves, 'move'], [abilities, 'ability'], [items, 'item']].flatMap(([table, type]) => Object.keys(table).map(what => [what, type, offsetsFor(table[what].name)]));
@@ -73,6 +74,20 @@ const PICTURES = JSON.parse(fs.readFileSync(path.join(ROOT, 'art', 'partner', 'p
 function artOf(mon) {
 	if (!PICTURES[mon]) throw new Error(`no pictures for ${mon}`);
 	return [[`${mon}.png`, 96, 96], [`${mon}-back.png`, 96, 96], PICTURES[mon][2]];
+}
+
+/** The pictures of a Pokemon that looks like another one until it has some (LOOKS): there are three, or none. Of any size, drawn `width` across. */
+function drawnOf(mon, width = 96) {
+	const at = file => path.join(ROOT, 'client', 'sprites', 'partner', file);
+	const files = [`${mon}.png`, `${mon}-back.png`, `${mon}-icon.png`];
+	const missing = files.filter(file => !fs.existsSync(at(file)));
+	if (missing.length === files.length) return null;
+	if (missing.length) throw new Error(`${mon} has a picture, but no ${missing.join(' and no ')}`);
+	return files.slice(0, 2).map(file => {
+		const png = fs.readFileSync(at(file));
+		const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+		return w === 96 && h === 96 && width === 96 ? [file, 96, 96] : [file, width, Math.round(h * width / w), 1];
+	});
 }
 
 function build(id) {
@@ -189,7 +204,7 @@ function build(id) {
 
 /** A ruleset's formats: `banned` are the tiers nobody of which may play, `out` who else may not. */
 function formatsOf(id) {
-	const { name, from = [], also = [], learn } = rulesets.RULESETS[id];
+	const { name, from = [], also = [], learn, written } = rulesets.RULESETS[id];
 	const dex = Dex.mod(rulesets.modOf(id));
 	const { tiers } = rulesets.data(id);
 	return Object.keys(rulesets.RULESETS[id].formats).map(format => {
@@ -200,7 +215,7 @@ function formatsOf(id) {
 		const out = Object.keys(tiers).filter(tier => !banned.includes(tier)).flatMap(tier => tiers[tier].split(' ').filter(not));
 		return [Dex.toID(rulesets.nameOf(id, format)), {
 			id, name, gen: rulesets.genOf(id), mod: rulesets.modOf(id), games: [...from, ...also], banned, ...(out.length ? { out: out.join(' ') } : {}),
-			...(learn === 'all' ? { as: 'gen9nationaldex' } : {}), ...(!megas && banned.includes('AG') ? { stones: false } : {}),
+			...(learn === 'all' ? { as: 'gen9nationaldex' } : {}), ...(written ? { told: true } : {}), ...(!megas && banned.includes('AG') ? { stones: false } : {}),
 		}];
 	});
 }

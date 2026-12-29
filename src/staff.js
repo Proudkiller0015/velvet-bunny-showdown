@@ -12,7 +12,7 @@ const FORMAT = 'gen9mtdlsuperstaffbros';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const HAZARDS = ['Stealth Rock', 'Sticky Web', 'Toxic Spikes', 'Spikes'];
 /** Their abilities, as ones the calculator has. */
-const LIKE = { 'Embody Aspect': 'Water Bubble', 'Queen Wrath at Home': 'Mold Breaker', 'Every Ability': 'Mold Breaker' };
+const LIKE = { 'Embody Aspect': 'Water Bubble', 'Queen Wrath at Home': 'Mold Breaker', 'Every Ability': 'Mold Breaker', 'Eternal Aura': 'Fairy Aura' };
 /** What W Seed's Every Ability stops of an attack that doesn't ignore abilities: Wonder Guard, and who is immune to a type, sound, bullets, priority and one-hit KOs. */
 const ABSORBED = ['Fire', 'Water', 'Electric', 'Grass', 'Ground'];
 const stops = (move, effect) => effect <= 1 || ABSORBED.includes(move.type) || move.priority > 0 || !!move.ohko || !!move.flags.sound || !!move.flags.bullet;
@@ -25,7 +25,7 @@ const stage = (mon, stat) => {
 function profile(dex, species) {
 	const { CAST, MERCHANT } = cast();
 	const id = toID(species);
-	const [person] = Object.values(CAST).filter(one => [toID(one.as || one.species), one === CAST.epic && toID(MERCHANT.name), one === CAST.v2 && 'reuniclus'].includes(id));
+	const [person] = Object.values(CAST).filter(one => [toID(one.as || one.species), one === CAST.epic && toID(MERCHANT.name)].includes(id));
 	if (!person) return [];
 	const choices = person.moves.map(slot => slot.split(' / '));
 	const evs = Object.fromEntries(['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map((stat, i) => [stat, person.evs[i]]));
@@ -84,6 +84,8 @@ const METHODS = proto => {
 			if (move.id === 'foxmonkey' && cast().isEpic({ name: defender.name })) return 100;
 
 			let scale = 1;
+			// (Its own Fairy moves the calculator does; everybody else's are stronger too.)
+			if (defender.ability === 'Eternal Aura' && move.type === 'Fairy' && !['Eternal Aura', 'Every Ability'].includes(attacker.ability)) scale = 5448 / 4096;
 			if (move.id === 'prog') scale = Math.min(5, this.progs(!!attacker.velvetFoe) + 1);
 			if (move.id === 'weightedswing' && field.isGravity) scale = 1.5;
 			// (What the type chart does to these two, the calculator takes from the move's one type.)

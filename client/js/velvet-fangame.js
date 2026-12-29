@@ -382,7 +382,7 @@
 		};
 		return true;
 	}
-	/** And what it is changed in, under its name when the mouse is on it. */
+	/** And what it is changed in, under its name when the mouse is on it; where everybody has an ability of their own (`told`), what that does too. */
 	function installTooltips() {
 		var tips = window.BattleTooltips && window.BattleTooltips.prototype;
 		if (!tips || !tips.showPokemonTooltip) return false;
@@ -392,7 +392,14 @@
 			var dex = this.battle && this.battle.dex;
 			var poke = clientPokemon || serverPokemon;
 			if (!dex || !dex.velvetFan || !poke) return html;
-			var change = P.fanChange(dex, dex.species.get(poke.speciesForme || poke.name), true);
+			var species = dex.species.get(poke.speciesForme || poke.name);
+			if (GAMES[dex.velvetFan].format.told) {
+				var ability = (clientPokemon && clientPokemon.ability) || (serverPokemon && (serverPokemon.ability || serverPokemon.baseAbility)) || species.abilities[0];
+				var own = GAMES[dex.velvetFan].own.abilities[window.toID(ability)];
+				if (own) html += '<p class="tooltip-section"><small>' + esc(own.name) + ':</small> ' + esc(own.shortDesc) + '</p>';
+				return html;
+			}
+			var change = P.fanChange(dex, species, true);
 			return change ? html + '<p class="tooltip-section"><small>In ' + esc(GAMES[dex.velvetFan].format.name) + ':</small> ' + esc(change) + '</p>' : html;
 		};
 		return true;

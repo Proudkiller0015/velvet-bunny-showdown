@@ -241,12 +241,13 @@
 							'background-position:10px 5px;image-rendering:pixelated;'),
 			};
 		};
-		for (var look in data.looks) LOOKS[look] = data.looks[look];
+		// (Who has pictures of their own has only the cry of whom they look like.)
+		for (var look in data.looks) if (!has(data.art, look)) LOOKS[look] = data.looks[look];
 		for (var like in data.artOf) ART[like] = ART[data.artOf[like]]; // another's here already
 		for (var id in data.species) {
 			if (has(data.artOf, id) || has(LOOKS, id)) continue;
 			// A fan game's own Pokemon has no official cry to play (a Digimon has one of its own: `cry`).
-			var cry = data.species[id].num < 0 ? '' : 'audio/cries/' + data.species[id].baseSpecies.toLowerCase().replace(/[^a-z0-9]/g, '') + '.mp3';
+			var cry = data.species[id].num < 0 ? '' : 'audio/cries/' + (has(data.looks, id) ? data.looks[id] : data.species[id].baseSpecies).toLowerCase().replace(/[^a-z0-9]/g, '') + '.mp3';
 			ART[id] = one(id, cry);
 			if (data.art[id + '-f']) ART[id].female = one(id + '-f', cry);
 		}

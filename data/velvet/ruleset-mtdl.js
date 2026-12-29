@@ -19,7 +19,7 @@ const list = text => (text ? text.split(' / ') : []);
 
 /**
  * species   whose stats, types and movepool it has. `as`: a Pokemon of its own by this name, made from that one.
- * stats     base stats (HP, Atk, Def, SpA, SpD, Spe), where they aren't the official ones
+ * stats     base stats (HP, Atk, Def, SpA, SpD, Spe), and `types`, where they aren't the official ones
  * item, tera, nature     one of these, "a / b"
  * evs       in the order of the stats
  * off       true: not in the draw for now
@@ -75,10 +75,11 @@ const CAST = {
 		enter: 'It is not cheese, it is a strategy.', faint: 'Fine. It was cheese.',
 	},
 	v2: {
-		name: 'V2', as: 'Swadloon-Partner', species: 'Swadloon', stats: [75, 83, 110, 70, 100, 52],
-		ability: 'Version 2.0', item: 'Eviolite', nature: 'Modest / Bold', evs: [252, 0, 4, 252, 0, 0], tera: 'Psychic / Steel / Water',
-		signature: ['Patch Notes'], moves: ['Bug Buzz / Energy Ball', 'Calm Mind', 'Giga Drain / Synthesis / Sticky Web'],
-		enter: 'Version 1.0, stable release.', faint: 'End of support.',
+		// Eternal Flower Swadloon, to V2's own spec. The Power Herb is for Geomancy; Light of Ruin's recoil is damage Magic Guard stops.
+		name: 'V2', as: 'Swadloon-Eternal', species: 'Swadloon', types: ['Bug', 'Fairy'], stats: [80, 50, 110, 130, 110, 80],
+		ability: 'Eternal Aura', item: 'Power Herb', nature: 'Timid / Modest', evs: [4, 0, 0, 252, 0, 252], tera: 'Fairy / Fire / Ground',
+		signature: ['Geomancy', 'Light of Ruin'], moves: ['Bug Buzz / Energy Ball / Giga Drain', 'Synthesis / Sticky Web / Giga Drain / Air Slash'],
+		enter: 'An eternal flower needs its eternal nap.', faint: 'Not so eternal after all.',
 	},
 	richard: {
 		name: 'Richard', species: 'Archaludon',
@@ -109,8 +110,6 @@ const CAST = {
 };
 /** What Epic turns into: Gouging Fire with 100 more. */
 const MERCHANT = { name: 'Gouging Fire-Merchant', species: 'Gouging Fire', stats: [105, 145, 131, 75, 103, 131], ability: 'Merchantsynthesis' };
-/** What V2 turns into. */
-const SECOND = 'Reuniclus';
 
 /** What somebody says, in the chat. */
 const say = (battle, name, line) => battle.add('c', `•${name}`, line);
@@ -219,6 +218,17 @@ const ABILITIES = {
 		shortDesc: 'Water Bubble, and a built-in Mental Herb that works once per battle.',
 		desc: "Water Bubble: this Pokemon's Water moves have double power, Fire moves do half damage to it and it can't be burned. The first time in a battle that it is under Attract, Disable, Encore, Heal Block, Taunt or Torment, it is cured of all of them at once.",
 	},
+	// (Fairy Aura's and Magic Guard's own handlers: `patch`.)
+	eternalaura: {
+		name: 'Eternal Aura',
+		onStart(pokemon) {
+			if (this.suppressingAbility(pokemon)) return;
+			this.add('-ability', pokemon, 'Eternal Aura');
+		},
+		rating: 5,
+		shortDesc: 'Fairy Aura and Magic Guard: Fairy moves have 1.33x power, and only attacks damage it.',
+		desc: "Fairy Aura and Magic Guard in one. While this Pokemon is active, every Pokemon's Fairy moves have 1.33 times their power (once, however many auras there are). It is only damaged by attacks: no recoil, poison, burn, hazards or weather.",
+	},
 	everyability: every.ABILITY,
 	somethingstinks: {
 		name: 'Something Stinks',
@@ -240,30 +250,6 @@ const ABILITIES = {
 		rating: 4.5,
 		shortDesc: 'Its status moves have +1 priority, and work on Dark types.',
 		desc: "This Pokemon's status moves have 1 more priority, as with Prankster. Dark types are not immune to them.",
-	},
-	version20: {
-		name: 'Version 2.0',
-		onDamagePriority: -40, // after everything that lowers the damage
-		onDamage(damage, target) {
-			const { updating } = this.effectState;
-			if (damage < target.hp || target.transformed || (target.m.version2 && !updating)) return;
-			if (!updating) this.add('-activate', target, 'ability: Version 2.0');
-			this.effectState.updating = target.m.version2 = true;
-			return target.hp - 1;
-		},
-		onUpdate(pokemon) {
-			if (!this.effectState.updating || !pokemon.hp) return;
-			this.effectState.updating = false;
-			say(this, pokemon.name, 'Version 2.0 is out now.');
-			pokemon.formeChange(SECOND, this.effect, true, '1');
-			pokemon.hp = Math.max(1, Math.floor(pokemon.maxhp / 2));
-			this.add('-heal', pokemon, pokemon.getHealth, '[silent]');
-			this.add('-ability', pokemon, pokemon.getAbility().name);
-		},
-		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1, notransform: 1 },
-		rating: 5,
-		shortDesc: `When damage would make it faint, it becomes ${SECOND} at half its HP instead. Once per battle.`,
-		desc: `Once per battle, when damage would make this Pokemon faint, it turns into a ${SECOND} with Magic Guard and half its HP instead, and stays one. What makes it faint without damage, such as Perish Song, is not stopped.`,
 	},
 	shrug: {
 		name: 'Shrug',
@@ -371,22 +357,6 @@ const MOVES = {
 		shortDesc: 'Taunt and Leech Seed in one.',
 		desc: "The target can't use status moves for 3 turns, and loses 1/8 of its maximum HP to the user each turn until it leaves. Grass types can't be seeded.",
 	},
-	patchnotes: {
-		name: 'Patch Notes', type: 'Psychic', category: 'Special', basePower: 90, accuracy: 100, pp: 10,
-		flags: { protect: 1, mirror: 1 },
-		self: {
-			onHit(pokemon) {
-				pokemon.cureStatus();
-				const fixed = {};
-				for (const stat in pokemon.boosts) if (pokemon.boosts[stat] < 0) fixed[stat] = 0;
-				if (!Object.keys(fixed).length) return;
-				pokemon.setBoost(fixed);
-				this.add('-clearnegativeboost', pokemon);
-			},
-		},
-		shortDesc: "Cures the user's status and undoes its lowered stats.",
-		desc: "After the hit, the user's burn, poison, paralysis, sleep or freeze is cured, and its lowered stats are back to normal.",
-	},
 	uhhidk: {
 		name: 'Uhh Idk', type: 'Dragon', category: 'Special', basePower: 157, accuracy: true, pp: 10, // (157: the four's average)
 		flags: { failencore: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failmimic: 1, failinstruct: 1 },
@@ -448,25 +418,37 @@ const spread = numbers => Object.fromEntries(STATS.map((stat, i) => [stat, numbe
  */
 function data() {
 	const own = {}, species = {}, learnsets = {};
-	for (const { as, species: from, stats, ability, signature = [] } of [...Object.values(CAST), { ...MERCHANT, as: MERCHANT.name }]) {
-		const row = { ...(stats ? { baseStats: spread(stats) } : {}), ...(ability ? { abilities: { 0: ability } } : {}) };
+	for (const { as, species: from, types, stats, ability, signature = [] } of [...Object.values(CAST), { ...MERCHANT, as: MERCHANT.name }]) {
+		const row = { ...(types ? { types } : {}), ...(stats ? { baseStats: spread(stats) } : {}), ...(ability ? { abilities: { 0: ability } } : {}) };
 		learnsets[toID(as || from)] = [signature.map(toID).join(' ')];
 		if (!as) { species[toID(from)] = row; continue; }
 		const forme = as.startsWith(`${from}-`) ? as.slice(from.length + 1) : '';
 		own[toID(as)] = [toID(from), { name: as, baseSpecies: forme ? from : as, forme, ...row, ...(as === MERCHANT.name ? { requiredItem: 'Merchantite', battleOnly: CAST.epic.species } : {}) }];
 	}
-	return { tiers: { MTDL: [...Object.keys(own), ...Object.keys(species), toID(SECOND)].join(' ') }, own, species, learnsets, moves: {} };
+	return { tiers: { MTDL: [...Object.keys(own), ...Object.keys(species)].join(' ') }, own, species, learnsets, moves: {} };
 }
 
 /** Laid over the mod's tables once the rest is in them. */
 function patch({ Abilities, Moves, Pokedex, FormatsData }) {
-	// Eviolite asks whether there is somebody to evolve into: Crobat and Leavanny are there, if only for that.
+	// Eviolite asks whether there is somebody to evolve into: Crobat, Leavanny and Ferrothorn are there, if only for that.
 	for (const { species } of Object.values(CAST)) {
 		for (const evo of (Pokedex[toID(species)].evos || []).map(toID)) FormatsData[evo] = { tier: 'Illegal', doublesTier: 'Illegal', natDexTier: 'Illegal' };
 	}
 	const { onBeforeSwitchIn, onDamagingHit, onEnd, onFaint, flags } = Abilities.illusion;
 	Abilities.larpbond = { ...Abilities.larpbond, onBeforeSwitchIn, onDamagingHit, onEnd, onFaint, flags };
 	Abilities.wanderingspirit = { ...Abilities.wanderingspirit, onDamagingHit: every.wanderingSpirit(Abilities.wanderingspirit.onDamagingHit) };
+	// One aura at a time, of whichever ability: each asks whether another one is at work already.
+	const aura = {
+		onAnyBasePowerPriority: Abilities.fairyaura.onAnyBasePowerPriority,
+		onAnyBasePower(basePower, source, target, move) {
+			if (target === source || move.category === 'Status' || move.type !== 'Fairy') return;
+			const holder = this.effectState.target;
+			if (!move.auraBooster || !move.auraBooster.hasAbility(['fairyaura', 'eternalaura'])) move.auraBooster = holder;
+			if (move.auraBooster === holder) return this.chainModify([move.hasAuraBreak ? 3072 : 5448, 4096]);
+		},
+	};
+	Abilities.fairyaura = { ...Abilities.fairyaura, ...aura };
+	Abilities.eternalaura = { ...Abilities.eternalaura, ...aura, onDamage: Abilities.magicguard.onDamage, flags: {} };
 	const { rating, num, name, desc, shortDesc, ...bubble } = Abilities.waterbubble;
 	Abilities.embodyaspect = { ...bubble, ...Abilities.embodyaspect, onUpdate(pokemon) {
 		bubble.onUpdate.call(this, pokemon);
@@ -519,20 +501,25 @@ class Teams {
 	}
 }
 
-/** Whose picture its own Pokemon have, until they have one (client/sprites/partner/<id>.png, <id>-back.png and <id>-icon.png). */
-const LOOKS = { samanthaathome: 'Grimmsnarl', gougingfiremerchant: 'Gouging Fire', swadloonpartner: 'Swadloon' };
+/**
+ * Whose cry its own Pokemon have, and whose picture as long as they have none. To give one its own, put three files
+ * into client/sprites/partner/ and run scripts/build-partner.js: <id>.png, <id>-back.png and <id>-icon.png (40x30).
+ * SIZES: how wide the first two are drawn in a battle, in pixels, if not at 96 (Showdown's own small ones are about 60).
+ */
+const LOOKS = { samanthaathome: 'Grimmsnarl', gougingfiremerchant: 'Gouging Fire', swadlooneternal: 'Swadloon' };
+const SIZES = { swadlooneternal: 64 };
 /** Official moves whose animations they have. */
 const LIKE = {
 	weightedswing: 'hammerarm', prog: 'originpulse', larpbeam: 'moongeistbeam', foxmonkey: 'flashcannon', letsmerchant: 'dragondance', houseodds: 'gunkshot',
 	queenbeam: 'moonblast', queensblitz: 'suckerpunch', queensheal: 'moonlight',
-	extracheese: 'leechseed', patchnotes: 'psychic', uhhidk: 'metronome', head: 'headsmash', triphazard: 'stealthrock',
+	extracheese: 'leechseed', uhhidk: 'metronome', head: 'headsmash', triphazard: 'stealthrock',
 };
 /** A sound a move is heard with: somebody's cry, or a file of ours ('audio/larpbeam.mp3', under client/). */
 const SOUNDS = { larpbeam: { cry: 'Zoroark-Hisui' } };
 /** What the battle says of them (the client's text files' keys). */
 const TEXT = {
-	version20: { activate: '  [POKEMON] is being updated!' },
-	embodyaspect: { activate: '  [POKEMON] ate its herb and shook it all off!' },
+	eternalaura: { start: '  {POKEMON} is radiating an eternal aura!' },
+	embodyaspect: { activate: '  {POKEMON} ate its herb and shook it all off!' },
 };
 
-module.exports = { CAST, FROM_RP, MERCHANT, ABILITIES, MOVES, ITEMS, IDK, FORMAT, LOOKS, LIKE, SOUNDS, TEXT, Teams, data, patch, address, isEpic, POKEMON: every.POKEMON, FIELD: every.FIELD, BATTLE: every.BATTLE };
+module.exports = { CAST, FROM_RP, MERCHANT, ABILITIES, MOVES, ITEMS, IDK, FORMAT, LOOKS, SIZES, LIKE, SOUNDS, TEXT, Teams, data, patch, address, isEpic, POKEMON: every.POKEMON, FIELD: every.FIELD, BATTLE: every.BATTLE };
