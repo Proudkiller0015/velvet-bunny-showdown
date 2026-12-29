@@ -560,6 +560,9 @@ function buildSets(dex, team, { rng, level = 100, items = null, uniqueItems = fa
 
 // ------------------------------------------------------------ the entry point
 
+// In `profiles`: not for a stall team.
+const OUT = {};
+
 /**
  * A stall team, or null when the pool cannot make one.
  *
@@ -596,9 +599,10 @@ function build(dex, pool, options = {}) {
 			let p = profiles && profiles.get(key);
 			if (!p) {
 				p = profile(dex, species, { learn, mega, eviolite: items === null || (items && items.has('eviolite')) });
-				if (profiles) profiles.set(key, p);
+				// One that is out needs no more than that: its whole list of moves, for a thousand Pokemon, was 5 MB a format.
+				if (profiles) profiles.set(key, stallWorthy(p) ? p : OUT);
 			}
-			if (!stallWorthy(p)) continue;
+			if (p === OUT || !stallWorthy(p)) continue;
 			/*
 			 * `taste`: this build's own liking for each candidate, drawn fresh every
 			 * build. Without it the best wall on paper was on every team - Blissey
