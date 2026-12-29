@@ -89,7 +89,7 @@ if (!stock && fs.existsSync(clientSrc)) {
 		const pagePath = path.join(staticDir, name);
 		if (!fs.existsSync(pagePath)) continue;
 		const page = fs.readFileSync(pagePath, 'utf8')
-			.replace(/(src|href)="(\/?(?:js|style|config|showdex)\/[^"?]+)(\?[^"]*)?"/g, `$1="$2?${stamp}"`);
+			.replace(/(src|href)="(\/?(?:js|style|config|showdex|calc)\/[^"?]+)(\?[^"]*)?"/g, `$1="$2?${stamp}"`);
 		fs.writeFileSync(pagePath, page);
 	}
 

@@ -4,23 +4,23 @@
  *
  *   node scripts/build-calc-page.js [--offline]
  *
- * Exactly the trick scripts/build-client-page.js plays with the client, for the
- * same reasons. The official calculator at calc.pokemonshowdown.com is the one
- * everybody already knows how to use, it is four thousand lines of careful
- * mechanics, and it is wrong about this server in precisely one way: it has
- * never heard of anything we invented. So we serve theirs, with ours added.
+ * The official calculator at calc.pokemonshowdown.com is the one everybody already knows how to use, and it
+ * is wrong about this server in one way: it has never heard of anything we invented. So we serve theirs,
+ * with ours added.
  *
- * Everything still loads from their host - scripts, styles, sprites - so their
- * fixes arrive without us doing anything and this repository stays small. Two
- * files of ours go in at the end:
+ * Its page, its calculation and its controls belong together: they are fetched together and kept together,
+ * in client/calc/official, as they were on that day. (Until December 2026 only the page was kept and the
+ * rest came from their host as it was at the time; a page of September with the controls of December had
+ * terrains that could not be turned off again.) Run this once in a while for their newest, and then
+ * scripts/check-calc.js. What cannot fall out of step still comes from their host: the libraries, the
+ * pictures and the sets.
  *
- *   - js/velvet-calc-data.js, the generated tables (build-calc-data.js)
- *   - js/velvet-calc.js, which puts them into the calculator's own data and
- *     teaches it what our abilities, items and moves actually do
+ * Ours are two files, after their calculation and before their controls:
  *
- * Both land after their scripts and before their `$(document).ready` runs,
- * which is the one window where the data can be changed before the dropdowns
- * are built out of it.
+ *   - js/velvet-calc-rulesets.js, which rulesets there are (build-calc-engine.js)
+ *   - js/velvet-calc.js, which makes them work
+ *
+ * The rulesets themselves are in client/calc and fetched when one is picked: see docs/calculators.md.
  */
 
 const fs = require('fs');
@@ -28,10 +28,14 @@ const path = require('path');
 const https = require('https');
 
 const SOURCE = 'https://calc.pokemonshowdown.com/';
-const OUT = path.join(__dirname, '..', 'client', 'calc.html');
-const CACHE = path.join(__dirname, '..', 'client', '.upstream-calc.html');
+const CLIENT = path.join(__dirname, '..', 'client');
+const OUT = path.join(CLIENT, 'calc.html');
+const KEPT = path.join(CLIENT, 'calc', 'official');
+const CACHE = path.join(CLIENT, '.upstream-calc.html');
+/** Theirs that we keep: the calculation, the controls and the looks. */
+const KEEP = /^(calc\/.+\.js|js\/[^/]+\.js|css\/[^/]+\.css)$/;
 
-function fetchPage(url) {
+function fetchText(url) {
 	return new Promise((resolve, reject) => {
 		https.get(url, { headers: { 'User-Agent': 'velvet-bunny-showdown build' } }, res => {
 			if (res.statusCode !== 200) return reject(new Error(`${url} returned ${res.statusCode}`));
@@ -44,15 +48,16 @@ function fetchPage(url) {
 }
 
 function build(upstream) {
-	let html = upstream;
-
-	/*
-	 * Their page addresses everything relatively - `./calc/calc.js`, `./js/...`,
-	 * `./style/...`, `./img/...` - and served from here those would all be our
-	 * paths. Absolute URLs back to their host are the whole point: the mechanics
-	 * stay theirs and stay current.
-	 */
-	html = html.replace(/(src|href)="\.\/([^"]+)"/g, (m, attr, rest) => `${attr}="${SOURCE}${rest}"`);
+	const kept = [];
+	// Everything of theirs is addressed relatively: what we keep is here, the rest is on their host.
+	let html = upstream.replace(/(src|href)="\.\/([^"?]+)(\?[^"]*)?"/g, (m, attr, file, query) => {
+		if (!KEEP.test(file)) return `${attr}="${SOURCE}${file}${query || ''}"`;
+		kept.push(file);
+		return `${attr}="calc/official/${file}"`;
+	});
+	html = html.replace(/srcset="[^"]*"/g, set => set.replace(/\.\//g, SOURCE));
+	// The other modes (one against all, random battles, Champions) are pages of theirs.
+	html = html.replace(/<body/, `<body data-official="${SOURCE}"`);
 
 	// Not ours to run, on someone else's server.
 	html = html.replace(/<script[^>]*googletagmanager[^>]*>[\s\S]*?<\/script>\n?/g, '');
@@ -63,22 +68,16 @@ function build(upstream) {
 		'<title>Velvet Bunny damage calculator</title>\n' +
 		'<link rel="icon" href="/favicon.ico" />\n' +
 		'<meta name="theme-color" content="#1a0d1a" />');
+	html = html.replace(/<link rel="icon" type="image\/x-icon"[^>]*>\s*/, '');
+	html = html.replace('</head>', '\t<link type="text/css" rel="stylesheet" href="style/velvet-calc.css" />\n</head>');
 
 	/*
-	 * Ours, last: after every script of theirs, and before the ready handler
-	 * that reads calc.SPECIES and friends into the dropdowns. A script tag at
-	 * the end of the body runs before any $(document).ready callback, which is
-	 * what makes this the right place rather than a race.
+	 * Ours: the tables can only be changed once they are there, and our buttons have to be there before
+	 * the controls look for theirs.
 	 */
-	const ours = `
-<!-- Ours, and only ours, below this line. -->
-<script src="js/velvet-calc-data.js"></script>
-<script src="js/velvet-calc.js"></script>
-`;
-	if (!html.includes('</body>')) throw new Error('no </body> to add ours before');
-	html = html.replace('</body>', `${ours}</body>`);
-
-	return html;
+	html = html.replace(/([ \t]*)(<script[^>]*src="calc\/official\/js\/shared_controls\.js")/, (m, space, controls) =>
+		`${space}<!-- Ours, and only ours: RP and the fan games. -->\n${space}<script src="js/velvet-calc-rulesets.js"></script>\n${space}<script src="js/velvet-calc.js"></script>\n${space}${controls}`);
+	return { html, kept };
 }
 
 async function main() {
@@ -88,12 +87,20 @@ async function main() {
 		upstream = fs.readFileSync(CACHE, 'utf8');
 		console.log(`offline: using ${CACHE}`);
 	} else {
-		upstream = await fetchPage(SOURCE);
+		upstream = await fetchText(SOURCE);
 		fs.writeFileSync(CACHE, upstream);
 		console.log(`fetched ${SOURCE} (${Math.round(upstream.length / 1024)}KB)`);
 	}
 
-	const html = build(upstream);
+	const { html, kept } = build(upstream);
+	if (!offline) {
+		for (const file of kept) {
+			const text = (await fetchText(SOURCE + file)).replace(/url\((['"]?)\.\.\//g, `url($1${SOURCE}`);
+			fs.mkdirSync(path.dirname(path.join(KEPT, file)), { recursive: true });
+			fs.writeFileSync(path.join(KEPT, file), text);
+		}
+		console.log(`fetched ${kept.length} files of theirs into ${KEPT}`);
+	}
 	fs.writeFileSync(OUT, html);
 	console.log(`wrote ${OUT} (${Math.round(html.length / 1024)}KB)`);
 
@@ -101,17 +108,21 @@ async function main() {
 	// under us, which is the only way this file can quietly produce a calculator
 	// that looks fine and has none of our data in it.
 	const problems = [];
-	if (!html.includes('js/velvet-calc.js')) problems.push('our script is missing');
-	if (!html.includes('js/velvet-calc-data.js')) problems.push('our data is missing');
-	if (html.includes('src="./')) problems.push('some relative URLs were not rewritten');
-	if (!html.includes(`${SOURCE}calc/calc.js`)) problems.push('their calculator script is not linked');
-	if (!html.includes(`${SOURCE}js/shared_controls.js`)) problems.push('their controls are not linked');
+	const at = file => html.indexOf(`src="${file}"`);
+	for (const file of ['js/velvet-calc-rulesets.js', 'js/velvet-calc.js', 'calc/official/calc/index.js', 'calc/official/js/shared_controls.js']) if (at(file) < 0) problems.push(`${file} is missing`);
+	if (!(at('calc/official/calc/index.js') < at('js/velvet-calc.js') && at('js/velvet-calc.js') < at('calc/official/js/shared_controls.js'))) problems.push('our scripts are not between their calculation and their controls');
+	if (/(src|href)="\.\//.test(html)) problems.push('some relative URLs were not rewritten');
 	if (html.includes('googletagmanager')) problems.push('analytics survived');
+	for (const file of kept) if (!fs.existsSync(path.join(KEPT, file))) problems.push(`${file} is not in ${KEPT}`);
+	// What js/velvet-calc.js holds on to in their page and their controls.
+	for (const part of ['label class="btn btn-small btn-right" for="gen9"', 'aria-labelledby="selectWeatherInstruction"', 'aria-labelledby="selectTerrainInstruction"', 'class="field"', 'class="abilityToggle calc-trigger"']) if (!html.includes(part)) problems.push(`their page has no ${part} any more`);
+	const controls = fs.readFileSync(path.join(KEPT, 'js', 'shared_controls.js'), 'utf8');
+	for (const part of ['function createField()', 'weatherAbilitiesSVChampions', 'terrainAbilities', '$(".gen").change(']) if (!controls.includes(part)) problems.push(`their controls have no ${part} any more`);
 	if (problems.length) {
 		console.error('problems:\n  ' + problems.join('\n  '));
 		process.exit(1);
 	}
-	console.log('checked: their mechanics are linked, ours are added, analytics are out');
+	console.log('checked: their files are kept together, ours are in their place, analytics are out');
 }
 
 main().catch(e => { console.error(e.message); process.exit(1); });
