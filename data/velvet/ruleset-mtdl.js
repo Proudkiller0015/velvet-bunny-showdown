@@ -39,7 +39,7 @@ const CAST = {
 	samantha: {
 		name: 'Samantha at Home', as: 'Samantha at Home', species: 'Grimmsnarl', stats: [95, 120, 65, 95, 75, 60],
 		ability: 'Queen Wrath at Home', item: 'Leftovers', nature: 'Adamant', evs: [0, 252, 4, 0, 0, 252], tera: 'Dark / Fairy',
-		signature: ['Weighted Swing', 'Queen Beam', "Queen's Blitz", "Queen's Heal"], moves: [],
+		signature: ['Weighted Swing', 'Queen Beam at Home', "Queen's Blitz at Home", "Queen's Heal at Home"], moves: [],
 		enter: 'Mom, can we get Samantha? We have Samantha at home.', faint: 'You should have bought the real one.',
 	},
 	kora: {
@@ -221,13 +221,12 @@ const ABILITIES = {
 			}
 		},
 		onTryBoost: queen.clearBody('Queen Wrath at Home'),
-		...queen.firstAlways,
 		onTryHit: queen.chainTryHit(queen.goodAsGold('Queen Wrath at Home'), queen.ignoreOhko('Queen Wrath at Home')),
 		...queen.untrappable,
 		flags: { cantsuppress: 1, failskillswap: 1, failroleplay: 1, noentrain: 1, noreceiver: 1, notrace: 1 },
 		rating: 5,
 		shortDesc: 'Halves damage at full HP. Only attacks hurt it. No status moves, stat drops or priority against it.',
-		desc: "Samantha's Queen Wrath without the doubled attacks and the second hit. At full HP it takes half damage and survives any one hit, one-hit KO moves included. Only attacks damage it. Other Pokemon's status moves and priority moves do nothing to it, its stats can't be lowered and it can't be trapped. It moves first within its priority bracket. Its moves ignore abilities, and its contact moves go through Protect.",
+		desc: "Samantha's Queen Wrath without the doubled attacks, the second hit and the first move of every turn. At full HP it takes half damage and survives any one hit, one-hit KO moves included. Only attacks damage it. Other Pokemon's status moves and priority moves do nothing to it, its stats can't be lowered and it can't be trapped. Its moves ignore abilities, and its contact moves go through Protect.",
 	},
 	hightide: {
 		name: 'High Tide',
@@ -541,9 +540,39 @@ const MOVES = {
 	},
 };
 
-/** Samantha's own, and the Merchant's, as they are in RP. */
-for (const id of ['queenbeam', 'queensblitz', 'queensheal', 'merchantscall']) MOVES[id] = rp[id];
-const FROM_RP = ['queenbeam', 'queensblitz', 'queensheal', 'merchantscall', 'norefunds', 'brokenpact'];
+/** The Merchant's, as it is in RP. */
+MOVES.merchantscall = rp.merchantscall;
+/**
+ * Samantha's own, the cheap version. In games of the bot in which one side alone has Samantha at Home, that side won 92% with
+ * the real ones (250 and 200 power, all of the HP back), whatever the stats were, and about half with these.
+ */
+MOVES.queenbeamathome = {
+	...rp.queenbeam, name: 'Queen Beam at Home', basePower: 125, pp: 10,
+	shortDesc: rp.queenbeam.shortDesc, desc: rp.queenbeam.desc,
+};
+MOVES.queensblitzathome = {
+	...rp.queensblitz, name: "Queen's Blitz at Home", basePower: 60,
+	// (RP's looks for its own name.)
+	beforeTurnCallback(pokemon) {
+		for (const action of this.queue.list) {
+			if (action.choice === 'move' && action.pokemon === pokemon && action.move && action.move.id === 'queensblitzathome') action.order = 102;
+		}
+		this.queue.sort();
+	},
+	desc: rp.queensblitz.desc,
+};
+MOVES.queenshealathome = {
+	name: "Queen's Heal at Home", type: rp.queensheal.type, category: 'Status', basePower: 0, accuracy: true, pp: 10, priority: 0,
+	flags: { snatch: 1, heal: 1, metronome: 1 },
+	onHit(target) {
+		const healed = this.heal(Math.ceil(target.maxhp / 2), target, target);
+		return target.cureStatus() || healed || null;
+	},
+	target: 'self',
+	shortDesc: 'Heals the user by 1/2 of its max HP and cures its status.',
+	desc: "The user restores 1/2 of its maximum HP and is cured of its status condition. The real Queen's Heal restores everything.",
+};
+const FROM_RP = ['merchantscall', 'norefunds', 'brokenpact'];
 
 const ITEMS = Items => ({
 	brokenpact: rp.brokenpact,
@@ -666,7 +695,7 @@ const SIZES = { swadlooneternal: 64 };
 /** Official moves whose animations they have. */
 const LIKE = {
 	weightedswing: 'hammerarm', prog: 'originpulse', larpbeam: 'moongeistbeam', foxmonkey: 'flashcannon', letsmerchant: 'dragondance', houseodds: 'gunkshot',
-	queenbeam: 'moonblast', queensblitz: 'suckerpunch', queensheal: 'moonlight',
+	queenbeamathome: 'moonblast', queensblitzathome: 'suckerpunch', queenshealathome: 'moonlight',
 	extracheese: 'leechseed', didyouknow: 'hydrocannon', baxshot: 'icebeam', uhhidk: 'metronome', head: 'headsmash', triphazard: 'stealthrock',
 };
 /** Those whose animation is so many times as big. */

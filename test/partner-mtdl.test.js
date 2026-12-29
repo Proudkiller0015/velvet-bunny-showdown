@@ -65,6 +65,8 @@ const ABILITIES = {
 		one.me.setBoost({ def: -6 });
 		turn(one, 'move 1', 'move 2');
 		is(one.me.hp, 1, 'and it survives any one hit from full HP');
+		const slow = turn(fight(sam(['splash']), foe(['tackle'], { species: 'Ninjask', nature: 'Jolly', evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 252 } })), 'move 1', 'move 1');
+		ok(slow.indexOf('|Tackle|') < slow.indexOf('|Splash|') && slow.includes('|Tackle|'), 'and it waits for whoever is faster');
 	},
 	hightide() {
 		const b = fight(who('kora', ['splash'], { item: '' }));
@@ -169,7 +171,7 @@ const ABILITIES = {
 		if (pass.p1.requestState === 'switch') pass.choose('p1', 'switch 2');
 		is([pass.p1.active[0].name, !!pass.p1.active[0].m.every, pass.p1.active[0].getAbility().name], ['Cuane', false, 'Something Stinks'], 'not to a teammate');
 		// Mold Breaker's kind goes through; Trace adds.
-		const sam = fight(seed(), who('samantha', ['queenbeam']));
+		const sam = fight(seed(), who('samantha', ['queenbeamathome']));
 		ok(!sam.foe.ignoringAbility(), 'Samantha at Home keeps hers');
 		turn(sam);
 		ok(sam.me.hp < sam.me.maxhp, 'and goes through it');
@@ -296,6 +298,24 @@ const ABILITIES = {
 };
 
 const MOVES = {
+	queenbeamathome() {
+		is(dex.moves.get('queenbeamathome').basePower * 2, Dex.mod('gen9rp').moves.get('queenbeam').basePower, 'half as strong as the real one');
+		ok(hit(who('samantha'), 'queenbeamathome') > 0, 'it hits');
+	},
+	queensblitzathome() {
+		is([dex.moves.get('queensblitzathome').basePower, Dex.mod('gen9rp').moves.get('queensblitz').basePower], [60, 200], 'weaker than the real one');
+		const b = fight(who('samantha', ['queensblitzathome']), [foe(['splash']), foe(['splash'], { name: 'Other' })]);
+		const log = turn(b, 'move 1', 'switch 2');
+		ok(log.indexOf('|move|') > -1 && log.indexOf('|move|') < log.indexOf('|switch|'), 'still before a switch');
+		ok(/\|-crit\|/.test(log), 'and always a critical hit');
+	},
+	queenshealathome() {
+		const b = fight(who('samantha', ['queenshealathome'], { item: '' }), foe(['splash']));
+		b.me.sethp(10);
+		b.me.setStatus('brn');
+		turn(b);
+		is([b.me.hp, b.me.status], [10 + Math.ceil(b.me.maxhp / 2), ''], 'half of it, and no status');
+	},
 	weightedswing() {
 		near(hit(who('samantha'), 'weightedswing', foe(), { before: b => b.field.addPseudoWeather('gravity', b.foe) }), hit(who('samantha'), 'weightedswing') * 1.5, '1.5x under Gravity');
 		is([dex.moves.get('weightedswing').basePower, dex.moves.get('weightedswing').priority], [90, 1], 'as the owner said');
@@ -676,9 +696,9 @@ const BOT = {
 		};
 		const [kora, toast] = ['kora', 'toast'].map(id => who(id, ['splash'], { item: '' }));
 		compare(who('samantha'), 'weightedswing', kora);
-		compare(who('samantha'), 'queenbeam', kora);
-		compare(who('samantha'), 'queenbeam', toast);
-		compare(who('samantha'), 'queensblitz', kora);
+		compare(who('samantha'), 'queenbeamathome', kora);
+		compare(who('samantha'), 'queenbeamathome', toast);
+		compare(who('samantha'), 'queensblitzathome', kora);
 		compare(who('kora'), 'prog', toast);
 		compare(who('kora'), 'thunder', who('samantha', ['splash']));
 		compare(who('kora'), 'prog', who('epic', ['splash']));

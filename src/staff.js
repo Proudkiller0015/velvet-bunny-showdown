@@ -101,8 +101,8 @@ const METHODS = proto => {
 			if (move.id === 'prog') scale = Math.min(5, this.progs(!!attacker.velvetFoe) + 1);
 			if (move.id === 'weightedswing' && field.isGravity) scale = 1.5;
 			// (What the type chart does to these two, the calculator takes from the move's one type.)
-			if (move.id === 'queenbeam') scale = effect(dex, 'Dark', types);
-			if (move.id === 'queensblitz') scale = 1 / effect(dex, 'Dark', types) * (defender.teraType || defender.name === cast().MERCHANT.name ? 2 : 1);
+			if (move.id === 'queenbeamathome') scale = effect(dex, 'Dark', types);
+			if (move.id === 'queensblitzathome') scale = 1 / effect(dex, 'Dark', types) * (defender.teraType || defender.name === cast().MERCHANT.name ? 2 : 1);
 			// Always on: the highest stat, of whoever has it.
 			const best = mon => mon.ability === 'Merchantsynthesis' && ['atk', 'def', 'spa', 'spd', 'spe'].reduce((a, b) => (stage(mon, b) > stage(mon, a) ? b : a));
 			const [hits, holds] = move.category === 'Physical' ? ['atk', 'def'] : ['spa', 'spd'];
@@ -154,10 +154,10 @@ const METHODS = proto => {
 				const seed = !(foe.types || []).includes('Grass') && !caught.has('leechseed');
 				return seed ? 48 : caught.has('taunt') ? -30 : 15;
 			}
-			if (move.id === 'queensheal') {
+			if (move.id === 'queenshealathome') {
 				if (hp > 99 && !me.status) return -30;
-				// Back to full: worth what they can't take off again at once.
-				return (100 - hp) * (incoming >= 100 ? 0.2 : incoming > 60 ? 0.5 : 0.9) + (me.status ? 12 : 0) - 8;
+				// Half of it back: worth what they can't take off again at once.
+				return Math.min(50, 100 - hp) * (incoming >= 100 ? 0.2 : incoming > 60 ? 0.5 : 0.9) + (me.status ? 12 : 0) - 8;
 			}
 			return proto.statusScore.call(this, gen, moveName, me, foe, state, incoming, ctx);
 		},
