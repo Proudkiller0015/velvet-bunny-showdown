@@ -380,3 +380,6 @@ config/              Showdown config, copied into the package before boot
   Insurgence's, Xenoverse's and Blazing Emerald's weathers and of Livewire (an electric spike "by the folks
   who make Rejuvenation") are from [Dawn's public client](https://github.com/Volco/Server-Client), AGPL-3.0
   (`data/velvet/partner-licenses.txt`), and from the Pokémon Reborn and Pokémon Rejuvenation teams.
+- Fangames, Rebalanced, Rebalanced Classic and GPT: rulesets with changed official Pokémon by the Dawn / Chromatic
+  server's community; stats, tiers and movepools from what it has public, Rebalanced's from its public list of
+  changes too. The code is ours; New Moon in GPT is Pokémon Insurgence's.
