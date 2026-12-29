@@ -20,7 +20,9 @@
 
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 const zlib = require('zlib');
+const { Dex } = require('pokemon-showdown');
 const esbuild = require('esbuild');
 const { execFileSync } = require('child_process');
 
@@ -88,13 +90,13 @@ function reach(from, found = new Set()) {
 /** Descriptions are the client's to show; nothing in a battle reads them. */
 const undescribed = code => code.replace(/^(\s*)(?:desc|shortDesc):\s*(?:'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"),?$/gm, '');
 
-const pack = files => files.map(file => {
+const pack = (files, movepools) => files.map(file => {
 	const body = INSTEAD[file] ? INSTEAD[file]() : file.endsWith('.json') ? null : undescribed(read(file));
 	if (body === null) {
 		const json = JSON.parse(fs.readFileSync(path.join(DIST, file), 'utf8'));
-		// A game's Pokemon: the learnsets are the team builder's.
+		// A game's Pokemon: the movepools are the team builder's.
 		if (json.species) for (const id of Object.keys(json.species)) json.species[id] = pick(json.species[id], SPECIES);
-		if (json.learnsets) for (const id of Object.keys(json.learnsets)) json.learnsets[id] = {};
+		if (json.learnsets && !movepools) for (const [id, moves] of Object.entries(json.learnsets)) json.learnsets[id] = Array.isArray(moves) ? [] : typeof moves === 'string' ? '' : {};
 		return `FILES['/${file}'] = ${JSON.stringify(JSON.stringify(json))};`;
 	}
 	return `FILES['/${file}'] = function (module, exports, require, __dirname) {\n${body}\n};`;
@@ -120,6 +122,31 @@ ${source('engine.js')}
 ${source('calc.js')}
 globalThis.VelvetEngine = Object.assign(exports_, { add(files) { files(FILES); } });
 })();`);
+const generation = files => `VelvetEngine.add(function (FILES) {\n'use strict';\n${pack(files)}\n});`;
+/** A place for the packed files to run in. */
+const place = () => {
+	const context = vm.createContext({ console });
+	context.globalThis = context;
+	vm.runInContext(made[path.join(OUT, 'engine.js')], context, { filename: 'engine.js' });
+	return context;
+};
+/** What the server's dex has and a packed one has not, or has otherwise. */
+function lost(mod, files) {
+	const context = place();
+	for (const code of files) vm.runInContext(code, context);
+	const [ours, theirs] = [context.VelvetEngine.dex(mod), Dex.mod(mod)];
+	const says = {
+		species: s => [s.types, s.baseStats, s.abilities, s.weightkg, s.isNonstandard], moves: m => [m.type, m.basePower, m.category, m.priority, m.isNonstandard, m.target, m.flags, m.multihit, m.critRatio],
+		abilities: a => a.isNonstandard, items: i => [i.isNonstandard, i.megaStone],
+	};
+	return Object.keys(says).flatMap(table => {
+		const all = new Map(ours[table].all().map(thing => [thing.name, thing]));
+		return theirs[table].all().filter(thing => {
+			const here = all.get(thing.name);
+			return !here || JSON.stringify(says[table](here)) !== JSON.stringify(says[table](thing));
+		}).map(thing => thing.name);
+	});
+}
 /** The older generations a ruleset is laid over are files of their own, for all of them. */
 const OLDER = /^data\/mods\/(gen[1-8])\//;
 const older = {};
@@ -129,19 +156,23 @@ for (const [id, ruleset] of Object.entries(RULESETS)) {
 	const own = wanted.filter(file => !OLDER.test(file));
 	ruleset.parts = [...new Set(wanted.filter(file => OLDER.test(file)).map(file => OLDER.exec(file)[1]))].sort();
 	for (const part of ruleset.parts) older[part] = [...new Set([...(older[part] || []), ...wanted.filter(file => file.startsWith(`data/mods/${part}/`))])].sort();
-	write(`${id}.js`, `VelvetEngine.add(function (FILES) {\n'use strict';\n${pack(own)}\n});\nVelvetEngine.know(${JSON.stringify(ruleset.mod)}, ${JSON.stringify({ overflows: ruleset.overflows, rules: ruleset.rules })});`);
+	const file = movepools => `VelvetEngine.add(function (FILES) {\n'use strict';\n${pack(own, movepools)}\n});\nVelvetEngine.know(${JSON.stringify(ruleset.mod)}, ${JSON.stringify({ overflows: ruleset.overflows, rules: ruleset.rules })});`;
+	// Some take a move in because one of their Pokemon learns it: then the movepools stay.
+	const parts = ruleset.parts.map(part => generation(older[part]));
+	let code = file(false);
+	if (lost(ruleset.mod, [...parts, code]).length) code = file(true);
+	const still = lost(ruleset.mod, [...parts, code]);
+	if (still.length) throw new Error(`${id}: ${still.length} things are not as on the server: ${still.slice(0, 10).join(', ')}`);
+	write(`${id}.js`, code);
 }
-for (const [part, files] of Object.entries(older)) write(`${part}.js`, `VelvetEngine.add(function (FILES) {\n'use strict';\n${pack(files)}\n});`);
+for (const [part, files] of Object.entries(older)) write(`${part}.js`, generation(files));
 
 /*
  * What the pages say of a ruleset before its file is there: js/velvet-calc-rulesets.js. All of it is asked of
  * the packed files themselves, so a new weather, screen or Field is on the page after the next build.
  */
-const vm = require('vm');
-const context = vm.createContext({ console });
-context.globalThis = context;
+const context = place();
 const run = name => vm.runInContext(made[path.join(OUT, name)], context, { filename: name });
-run('engine.js');
 /** Events a condition can change damage by. (What only makes a move fail is not offered.) */
 const COUNTS = /^on(?:Any|Foe|Source|Ally)?(?:BasePower|ModifyAtk|ModifySpA|ModifyDef|ModifySpD|ModifyDamage|WeatherModifyDamage|Effectiveness|ModifyType|ModifyBoost|NegateImmunity)$/;
 /** What the calculator has a switch of its own for, and what stands for nothing a player would tick. */
