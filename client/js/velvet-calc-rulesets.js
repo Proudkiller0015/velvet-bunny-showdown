@@ -1166,5 +1166,50 @@ window.VELVET_RULESETS = [
 			["on:minimize", "Minimize"],
 			["on:tarshot", "Tar Shot"]
 		]
+	},
+	{
+		"id": "gen9mtdl",
+		"name": "MTDL Super Staff Bros",
+		"group": "Partner",
+		"mod": "gen9mtdl",
+		"gen": 9,
+		"formats": [
+			"gen9mtdlsuperstaffbros"
+		],
+		"parts": [],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Hadron Engine": ["", "electricterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["snowscape", ""],
+			"High Tide": ["raindance", ""],
+			"Every Ability": ["primordialsea", "psychicterrain"]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword",
+			"Every Ability"
+		],
+		"weathers": [
+			["hail", "Hail"]
+		],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
 	}
 ];

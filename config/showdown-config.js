@@ -1644,7 +1644,7 @@ function goodbye() {
 function rpSectionFirst() {
 	// In this order: the current generation first, the older ones under it, then the
 	// fan games' formats, and everything Showdown ships below that.
-	const SECTIONS = ['RP', 'RP Past Gens', 'Fangames'];
+	const SECTIONS = ['RP', 'RP Past Gens', 'Fangames', 'Partner'];
 
 	const formats = Dex.formats.all();
 	const ours = [];
@@ -1725,7 +1725,7 @@ function everyTierLadderable() {
 		if (format.section) section = format.section;
 		if (!format.name || RP_SECTIONS.includes(section)) continue;
 		if (format.searchShow || !format.challengeShow) continue;
-		// Unranked for good: the Fangames section (config/custom-formats.js).
+		// Unranked for good: the Fangames and Partner sections (config/custom-formats.js).
 		if (format.ladder === false) continue;
 		if ((format.playerCount || 2) !== 2 || /multi|freeforall/i.test(format.gameType || '')) continue;
 		format.searchShow = true;

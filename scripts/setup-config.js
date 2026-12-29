@@ -234,6 +234,11 @@ if (fs.existsSync(dataSrc)) {
 		fs.mkdirSync(dir, { recursive: true });
 		fs.writeFileSync(path.join(dir, 'teams.js'), `'use strict';\n// Written by scripts/setup-config.js.\nexports.default = require('../../velvet/fangame-${game}.js').Teams;\n`);
 	}
+	for (const id of Object.keys(RULESETS).filter(id => RULESETS[id].written)) {
+		const dir = path.join(dataDest, 'random-battles', modOf(id));
+		fs.mkdirSync(dir, { recursive: true });
+		fs.writeFileSync(path.join(dir, 'teams.js'), `'use strict';\n// Written by scripts/setup-config.js.\nexports.default = require('../../velvet/ruleset-${id}.js').Teams;\n`);
+	}
 	console.log(`custom data -> RP mods ${MODS.map(m => m.id).join(', ')}; ${[partner.id, ...fanMods.map(fangame.modOf), ...Object.keys(RULESETS).map(modOf)].join(', ')}`);
 }
 

@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "0b46e068",
+	"version": "8c2b1571",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -2357,6 +2357,15 @@ window.VelvetPartner = {
 			"games": [],
 			"banned": [],
 			"out": "mewtwo lugia hooh kyogre groudon rayquaza dialga palkia giratina arceus arceusbug arceusdark arceusdragon arceuselectric arceusfighting arceusfire arceusflying arceusghost arceusgrass arceusground arceusice arceuspoison arceuspsychic arceusrock arceussteel arceuswater reshiram zekrom jirachi"
+		},
+		"gen9mtdlsuperstaffbros": {
+			"id": "mtdl",
+			"name": "MTDL Super Staff Bros",
+			"gen": 9,
+			"mod": "gen9mtdl",
+			"games": [],
+			"banned": [],
+			"as": "gen9nationaldex"
 		}
 	}
 };

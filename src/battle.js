@@ -510,6 +510,7 @@ class BattleState {
 			const vmon = vid && (vid.side === this.myPlayer ? this.mine : this.opponent)[vid.slot];
 			if (vmon) {
 				const what = String(args[1] || '').replace(/^move: /, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+				if (what === 'typechange') vmon.typesNow = cmd === '-start' ? String(args[2] || '').split('/') : null; // (read by src/staff.js)
 				const count = /^perish(\d)$/.exec(what);
 				if (count) vmon.perish = cmd === '-start' ? +count[1] : 0;
 				else if (cmd === '-start') (vmon.volatiles || (vmon.volatiles = new Set())).add(what);

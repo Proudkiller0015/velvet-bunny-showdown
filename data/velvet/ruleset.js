@@ -37,6 +37,11 @@ const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
  * Fangames section's games whose Pokemon it has; `code`: another ruleset's file, if it has none; `without`: what of that file it has not; `also`: more games
  * that have moves and abilities of its, for the client.
  *
+ * `section`: the section its formats are in, if not Fangames. `written`: it is all in its ruleset-<id>.js, without a json: `data` is a
+ * function, with `own` in what it gives, Pokemon of its own, each made from an official one; `FORMAT`, what its formats do besides; `POKEMON`,
+ * `FIELD` and `BATTLE`, its versions of functions of the engine;
+ * `Teams`, its team generator.
+ *
  * `formats`, by what follows the ruleset's name: `cap`, `ban` and `megas` as above, and Showdown's own rules and bans.
  * `team`: random teams, by that function of the mod's own generator. `tiers`: the ruleset's own, where they are others than TIERS.
  * A string in `like` starts from another of its formats. All as the partner server's /tier says them.
@@ -142,6 +147,13 @@ const RULESETS = {
 			'Doubles OU': { doubles: true, rules: ['Standard', 'Sleep Moves Clause'], bans: ['DUber', ...POKEMMO_BANS] },
 		},
 	},
+	mtdl: {
+		name: 'MTDL Super Staff Bros', section: 'Partner', written: true, learn: 'all', tiers: ['MTDL'],
+		about: "Random teams of the MTDL server's staff, each with an ability and moves of their own",
+		formats: {
+			'': { cap: 'MTDL', team: 'randomStaff', rules: ['Team Preview', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Endless Battle Clause'], bans: [] },
+		},
+	},
 };
 
 const genOf = id => RULESETS[id].gen || 9;
@@ -161,6 +173,7 @@ const of = format => FORMATS[toID(String(format || '').split('@@@')[0])] || [];
 /** Who is in a mod that is carried whole: whom the generation itself hasn't got. */
 const newIn = Pokedex => Object.keys(Pokedex).filter(mon => !Object.prototype.hasOwnProperty.call(sim().mod('gen9').data.Pokedex, mon));
 const data = id => {
+	if (RULESETS[id].written) return code(id).data();
 	if (!RULESETS[id].official) return JSON.parse(fs.readFileSync(path.join(__dirname, `ruleset-${id}.json`), 'utf8'));
 	return { tiers: { [RULESETS[id].tiers[0]]: newIn(sim().mod(modOf(id)).data.Pokedex).join(' ') }, species: {}, learnsets: {}, moves: {} };
 };
@@ -208,6 +221,13 @@ function apply(dex, id) {
 			for (const ability of Object.values(species[mon].abilities).map(toID)) if ((theirs.ABILITIES || {})[ability]) Abilities[ability] = { ...theirs.ABILITIES[ability], gen: 9 };
 			for (const move in learnset) if (theirs.MOVES[move]) Moves[move] = { priority: 0, target: 'normal', secondary: null, ...theirs.MOVES[move], gen: 9 };
 		}
+	}
+
+	for (const mon in it.own) {
+		const [from, row] = it.own[mon];
+		const { otherFormes, formeOrder, cosmeticFormes, prevo, evoLevel, tags, ...like } = Pokedex[from];
+		Pokedex[mon] = { ...like, ...row, gen: 9 };
+		Learnsets[mon] = Learnsets[from];
 	}
 
 	for (const mon of Object.keys(Pokedex)) {
@@ -277,7 +297,8 @@ const broughtBy = id => {
 /** A ruleset's mod, for the file scripts/setup-config.js writes. */
 exports.scripts = id => {
 	const { POKEMON } = require('./partner.js').parts;
-	const { apply: lay, ACTIONS } = genOf(id) < 9 ? code(id) : {};
+	const { written } = RULESETS[id];
+	const { apply: lay, ACTIONS, POKEMON: own, FIELD, BATTLE } = genOf(id) < 9 || written ? code(id) : {};
 	const theirs = RULESETS[id].official ? require(`../mods/${modOf(id)}/official.js`).Scripts : {};
 	return {
 		gen: genOf(id),
@@ -290,7 +311,9 @@ exports.scripts = id => {
 			return function () { if (lay) lay(this, sim(), data(id), change); else (RULESETS[id].official ? applyOfficial : apply)(this, id); };
 		},
 		...(ACTIONS ? { actions: ACTIONS } : {}),
-		pokemon: { ...theirs.pokemon, ...POKEMON },
+		...BATTLE,
+		...(FIELD ? { field: FIELD } : {}),
+		pokemon: { ...theirs.pokemon, ...POKEMON, ...own },
 	};
 };
 
@@ -378,8 +401,8 @@ exports.stonesOf = format => {
 	return out;
 };
 
-/** The formats, for config/custom-formats.js, at the end of the Fangames section. Challenges and tournaments only, unranked. */
-exports.formats = () => Object.keys(RULESETS).flatMap(id => (
+/** A section's formats, for config/custom-formats.js: at the end of Fangames, and Partner. Challenges and tournaments only, unranked. */
+exports.formats = (section = 'Fangames') => Object.keys(RULESETS).filter(id => (RULESETS[id].section || 'Fangames') === section).flatMap(id => (
 	Object.keys(RULESETS[id].formats).map(format => {
 		const { rules, bans = [], unbans, doubles, custom, team, cap = 'OU' } = spec(id, format);
 		const order = tiersOf(id);
@@ -388,6 +411,7 @@ exports.formats = () => Object.keys(RULESETS).flatMap(id => (
 			name: nameOf(id, format),
 			mod: modOf(id),
 			desc: `${RULESETS[id].about}${order === TIERS ? ', and tiers of its own' : ''}. Unranked.`,
+			...(RULESETS[id].written ? code(id).FORMAT : {}),
 			...(team ? { team } : {}),
 			ruleset: rules,
 			...(bans.length ? { banlist: bans } : {}),

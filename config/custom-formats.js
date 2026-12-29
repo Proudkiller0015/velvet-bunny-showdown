@@ -1977,6 +1977,16 @@ exports.Formats = [
 	...require('../data/velvet/partner.js').formats(require('../data/velvet/fangame.js').formats()),
 	// Rebalanced, GPT and Rebalanced Classic: rulesets with changed official Pokemon (data/velvet/ruleset.js), a mod each.
 	...require('../data/velvet/ruleset.js').formats(),
+
+	/*
+	 * Formats made with or for another server (the owner, 29 Dec 2026). The first is the staff of MTDL as Pokemon
+	 * (data/velvet/ruleset-mtdl.js). A mod each and unranked, as in Fangames.
+	 */
+	{
+		section: "Partner",
+		column: 1,
+	},
+	...require('../data/velvet/ruleset.js').formats('Partner'),
 ];
 
 /*

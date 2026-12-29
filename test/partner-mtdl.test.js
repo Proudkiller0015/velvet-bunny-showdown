@@ -1,0 +1,599 @@
+'use strict';
+/**
+ * Partner, MTDL Super Staff Bros (data/velvet/ruleset-mtdl.js): what every ability and move does, the random
+ * teams, what the bot makes of it (src/staff.js), games of it, and that nobody else has any of it.
+ *
+ *   node test/partner-mtdl.test.js [games]
+ */
+
+const kit = require('./partner-kit.js');
+const { ok, is, near, battle, turn, total, Dex, Battle } = kit;
+const { Teams, BattleStream, getPlayerStreams } = require('pokemon-showdown');
+const mtdl = require('pokemon-showdown/dist/data/velvet/ruleset-mtdl.js');
+const rules = require('pokemon-showdown/dist/data/velvet/ruleset.js');
+const every = require('pokemon-showdown/dist/data/velvet/every-ability.js');
+const { BattleAI } = require('../src/ai');
+const { BattleState } = require('../src/battle');
+const { FORMAT } = require('../src/staff');
+
+const GAMES = +process.argv[2] || 20;
+const { CAST } = mtdl;
+const plain = () => JSON.stringify(['gen9', 'gen9rp'].map(gen => [...['gholdengo', 'golbat', 'kyogre', 'grimmsnarl', 'samantha', 'araquanid', 'reuniclus'].map(id => Dex.mod(gen).species.get(id)),
+	...['queenwrath', 'illusion', 'waterbubble', 'embodyaspectteal', 'protosynthesis'].map(id => Object.entries(Dex.mod(gen).abilities.get(id)).map(([key, value]) => [key, String(value)])),
+	...['makeitrain', 'queenbeam', 'queensblitz', 'queensheal'].map(id => Object.entries(Dex.mod(gen).moves.get(id)).map(([key, value]) => [key, String(value)])),
+	...['foxmonkey', 'head', 'larpbeam'].map(id => Dex.mod(gen).moves.get(id).exists), Dex.mod(gen).abilities.get('embodyaspect').exists, Dex.mod(gen).items.get('merchantite').exists, Dex.mod(gen).species.get('samanthaathome').exists]));
+const before = plain();
+const dex = Dex.forFormat(FORMAT);
+
+/** Somebody of the cast with these moves (the first of each choice if not said). */
+const who = (id, moves, extra = {}) => ({ ...new mtdl.Teams(null, [1, 2, 3, 4]).set(id), ...(moves ? { moves } : {}), ...extra });
+const foe = (moves = ['splash'], extra = {}) => kit.wall(moves, { name: 'Foe', ...extra });
+const mon = (species, moves = ['splash'], extra = {}) => ({ ...kit.mon('Snorlax', '', moves, { ability: 'No Ability' }), species, ...extra });
+const fight = (mine, theirs = foe(), options = {}) => battle(mine, theirs, { format: FORMAT, ...options });
+const hit = (mine, move, theirs = foe(), options = {}) => kit.use(mine, move, theirs, { format: FORMAT, ...options }).damage;
+const said = (log, line) => log.split('\n').includes(line);
+const text = b => b.log.join('\n');
+
+const ABILITIES = {
+	queenwrathathome() {
+		const sam = moves => who('samantha', moves);
+		const without = who('samantha', ['weightedswing'], { ability: 'No Ability' });
+		is(kit.use(sam(), 'weightedswing', foe(), { format: FORMAT }).hits.length, 1, 'no second hit');
+		near(hit(sam(), 'weightedswing'), hit(without, 'weightedswing'), 'no doubled attack');
+		const [first, second] = (() => {
+			const b = fight(sam(['splash']), foe(['nightshade', 'triattack']));
+			const hits = [];
+			for (let i = 0; i < 2; i++) { turn(b, 'move 1', 'move 2'); hits.push(total(b.dealt)); }
+			return hits;
+		})();
+		near(first * 2, second, 'half damage at full HP', 0.05);
+		const b = fight(sam(['splash']), foe(['toxic', 'machpunch', 'sandstorm', 'head', 'growl']));
+		turn(b, 'move 1', 'move 1');
+		is([b.me.status, b.me.hp], ['', b.me.maxhp], 'no status move');
+		ok(/\|cant\|/.test(turn(b, 'move 1', 'move 2')) && b.me.hp === b.me.maxhp, 'no priority move');
+		turn(b, 'move 1', 'move 3');
+		is(b.me.hp, b.me.maxhp, 'nor sand');
+		turn(b, 'move 1', 'move 4');
+		is(b.me.hp, b.me.maxhp, 'nor Head');
+		turn(b, 'move 1', 'move 5');
+		is(b.me.boosts.atk, 0, 'nor a lowered stat');
+		const one = fight(sam(['splash']), foe(['fissure', 'explosion'], { evs: { hp: 252, atk: 252, def: 0, spa: 0, spd: 0, spe: 0 } }));
+		one.foe.setBoost({ atk: 6 });
+		one.me.setBoost({ def: -6 });
+		turn(one, 'move 1', 'move 2');
+		is(one.me.hp, 1, 'and it survives any one hit from full HP');
+	},
+	hightide() {
+		const b = fight(who('kora', ['splash'], { item: '' }));
+		is([b.field.weather, b.field.weatherState.duration], ['raindance', 5], 'five turns of rain');
+		b.me.sethp(100);
+		turn(b);
+		is(b.me.hp, 100 + Math.floor(b.me.baseMaxhp / 16), 'a sixteenth a turn');
+		b.field.clearWeather();
+		turn(b);
+		is(b.me.hp, 100 + Math.floor(b.me.baseMaxhp / 16), 'not without rain');
+	},
+	larpbond() {
+		const team = [who('justin', ['splash']), who('kora', ['splash'])];
+		for (const move of ['bodyslam', 'closecombat', 'shadowball', 'head', 'willowisp', 'earthquake', 'judgment']) {
+			const b = fight(team, [foe([move]), foe()]);
+			is([b.me.species.name, b.me.illusion && b.me.illusion.name], ['Zoroark-Hisui', 'Kora'], 'it looks like Kora');
+			ok(b.log.some(line => line.startsWith('|switch|p1a: Kora|Kyogre')) && !/switch\|p1a: Justin/.test(b.log.filter(line => !/^\|(request|sideupdate)/.test(line)).join('\n').split('\n').filter((line, i, all) => all[i - 2] !== '|split|p1').join('\n')), 'to the foe');
+			const log = turn(b);
+			const falls = ['bodyslam', 'closecombat', 'shadowball', 'judgment'].includes(move);
+			is(b.foe.fainted, falls, `${move}: ${falls ? 'the foe faints' : 'nothing happens'}`);
+			if (move !== 'head') is([b.me.boosts.atk, b.me.boosts.spa, b.me.boosts.spe], falls ? [1, 1, 1] : [0, 0, 0], `${move}: the boosts`);
+			if (falls) ok(!b.me.illusion && said(log, '|-message|Foe fell for the larp!'), 'and the disguise is off');
+		}
+		// Seen, and a second time.
+		const b = fight(who('justin', ['splash', 'terablast']), [foe(['bodyslam', 'protect']), foe(['bodyslam', 'tackle'])]);
+		is(b.me.illusion, null, 'alone it is nobody else');
+		turn(b);
+		b.choose('p2', 'switch 2');
+		turn(b, 'move 1', 'move 2');
+		is([b.p2.active[0].fainted, b.p2.pokemonLeft, b.me.boosts.atk], [true, 0, 1], 'every time, the boost once');
+		// A miss, Protect, a status move, a move that ignores immunity.
+		const away = fight(who('justin', ['protect', 'fly']), foe(['bodyslam', 'growl']));
+		turn(away);
+		ok(!away.foe.fainted, 'not through Protect');
+		turn(away, 'move 2', 'move 1');
+		ok(!away.foe.fainted, 'nor a miss');
+		turn(away, 'move 1', 'move 2');
+		ok(!away.foe.fainted, 'nor a status move');
+		const scrappy = fight(who('justin', ['splash']), foe(['bodyslam'], { ability: 'Scrappy' }));
+		turn(scrappy);
+		ok(!scrappy.foe.fainted && scrappy.me.hp < scrappy.me.maxhp, 'nor one that does hit it (Scrappy)');
+		const tera = fight(who('justin', ['splash'], { teraType: 'Fighting' }), foe(['bodyslam']));
+		turn(tera, 'move 1 terastallize');
+		ok(!tera.foe.fainted && tera.me.hp < tera.me.maxhp, 'nor when it is of another type');
+	},
+	merchantsynthesis() {
+		const b = fight(who('epic', ['splash', 'dragonclaw'], { nature: 'Adamant' }));
+		turn(b, 'move 1 mega');
+		is([b.me.species.name, b.me.getAbility().name, b.me.getTypes()], ['Gouging Fire-Merchant', 'Merchantsynthesis', ['Fire', 'Dragon']], 'the Mega');
+		is(b.me.species.bst, Dex.species.get('Gouging Fire').bst + 100, '100 more than Gouging Fire');
+		is([b.field.weather, b.me.item, b.me.volatiles.merchantsynthesis.bestStat], ['', 'merchantite', 'atk'], 'without sun or an item');
+		const strong = b.runEvent('ModifyAtk', b.me, b.foe, dex.getActiveMove('dragonclaw'), 1000);
+		is(strong, 1300, '1.3x');
+		const fast = fight(who('epic', ['splash'], { nature: 'Jolly', evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 252 } }));
+		turn(fast, 'move 1 mega');
+		is([fast.me.volatiles.merchantsynthesis.bestStat, fast.me.getStat('spe')], ['spe', Math.floor(fast.me.getStat('spe', false, true) * 1.5)], 'or 1.5x Speed');
+		is(fight(who('epic')).me.trySetStatus && !!fight(who('epic', ['splash']), foe(['knockoff'])).me.item, true, 'it holds the stone');
+	},
+	embodyaspect() {
+		const spider = moves => who('araquanid', moves);
+		near(hit(spider(), 'liquidation'), hit(who('araquanid', null, { ability: 'No Ability' }), 'liquidation') * 2, 'Water is 2x');
+		near(hit(mon('Charizard'), 'flamethrower', spider(['splash'])) * 2, hit(mon('Charizard'), 'flamethrower', who('araquanid', ['splash'], { ability: 'No Ability' })), 'Fire a half', 0.05);
+		const b = fight(spider(['splash']), foe(['taunt', 'encore', 'willowisp']));
+		turn(b);
+		is([!!b.me.volatiles.taunt, b.me.m.herbUsed, b.me.item], [false, true, 'focussash'], 'the herb against Taunt, and the sash stays');
+		turn(b, 'move 1', 'move 2');
+		ok(b.me.volatiles.encore, 'once');
+		turn(b, 'move 1', 'move 3');
+		is(b.me.status, '', 'no burn');
+		is([dex.abilities.get('Embody Aspect').id, dex.abilities.get('Embody Aspect (Teal)').id], ['embodyaspect', 'embodyaspectteal'], "none of Ogerpon's");
+		is(String(dex.abilities.get('embodyaspectteal').onStart), String(Dex.abilities.get('embodyaspectteal').onStart), 'which are as they were');
+		const pon = fight(mon('Ogerpon-Teal-Tera', ['splash'], { ability: 'Embody Aspect (Teal)' }));
+		is(pon.me.getAbility().id, 'embodyaspectteal', 'and work');
+	},
+	everyability() {
+		const seed = (moves = ['splash'], extra) => who('wseed', moves, { item: '', ...extra });
+		const real = every.list();
+		const official = Dex.mod('gen9').abilities.all().filter(ability => ability.num > 0 && ability.isNonstandard !== 'CAP').map(ability => ability.id);
+		is([real.length, official.filter(id => !real.includes(id))], [official.length - 1, ['imposter']], 'every one but Imposter');
+		ok(['wonderguard', 'truant', 'slowstart', 'defeatist', 'klutz', 'neutralizinggas', 'illusion', 'trace', 'drizzle', 'drought'].every(id => real.includes(id)), 'the bad ones too');
+		const b = fight([seed(), who('cuane', ['splash'])], [who('araquanid', ['liquidation', 'closecombat', 'thunderwave', 'splash']), foe(['bugbuzz', 'splash'])]);
+		const at = b.log.findIndex(line => /abilities start at once/.test(line));
+		const entry = b.log.slice(at);
+		ok(at > 0 && entry.length < 20, `${entry.length} lines for all of it`);
+		is([b.me.illusion.name, b.field.weather, b.field.terrain, b.me.getTypes()], ['Cuane', 'primordialsea', 'psychicterrain', ['Psychic']], 'a disguise, a weather, a terrain and its type');
+		is(real.every(id => b.me.hasAbility(id)), true, 'all of them are on');
+		is([b.foe.ignoringAbility(), b.me.ignoringAbility(), b.me.ignoringItem()], [true, false, true], 'its gas is not for itself; Klutz is');
+		turn(b, 'move 1', 'move 2');
+		is(b.me.hp, b.me.maxhp, 'Wonder Guard: not Fighting on Psychic');
+		turn(b, 'move 1', 'move 3');
+		is(b.me.status, '', 'no status move');
+		// (It came in with a loafing turn to come: Truant.)
+		ok(b.log.some(line => /\|cant\|p1a[^|]*\|ability: Truant/.test(line)), 'Truant');
+		turn(b, 'switch 2');
+		const [left] = b.p1.pokemon.filter(p => p.name === 'W Seed');
+		is([left.m.every, Object.keys(left.volatiles), b.foe.ignoringAbility(), b.field.weather], [null, [], false, ''], 'nothing stays behind');
+		turn(b, 'switch 2');
+		is(b.p1.active[0].hasAbility('hugepower'), true, 'and back again');
+		// Baton Pass takes none along.
+		const pass = fight([seed(['batonpass']), who('cuane', ['splash'])], foe());
+		pass.choose('p1', 'move 1'); pass.choose('p2', 'move 1');
+		if (pass.p1.requestState === 'switch') pass.choose('p1', 'switch 2');
+		is([pass.p1.active[0].name, !!pass.p1.active[0].m.every, pass.p1.active[0].getAbility().name], ['Cuane', false, 'Something Stinks'], 'not to a teammate');
+		// Mold Breaker's kind goes through; Trace adds.
+		const sam = fight(seed(), who('samantha', ['queenbeam']));
+		ok(!sam.foe.ignoringAbility(), 'Samantha at Home keeps hers');
+		turn(sam);
+		ok(sam.me.hp < sam.me.maxhp, 'and goes through it');
+		const kora = fight(seed(), who('kora', ['splash']));
+		is([kora.me.ability, kora.me.hasAbility('hightide')], ['everyability', true], 'Trace comes on top');
+		const two = fight(seed(), who('wseed', ['splash'], { item: '' }));
+		for (let i = 0; i < 4; i++) turn(two, 'default', 'default');
+		ok(!two.log.some(line => /STACK|object Object/.test(line)), 'two of them');
+		// Somebody with nothing against it.
+		for (const [mine, theirs] of [[seed(['splash']), foe(['bodyslam', 'recover'])], [who('wseed'), [foe(['bodyslam', 'recover']), foe(['swift', 'softboiled'])]]]) {
+			const long = fight(mine, theirs);
+			const start = Date.now();
+			let slowest = 0;
+			while (!long.ended) {
+				const from = Date.now();
+				for (const side of long.sides) if (side.requestState && !side.isChoiceDone()) long.choose(side.id, side.id === 'p2' && long.turn % 2 && side.requestState === 'move' && !side.activeRequest.active[0].moves[1]?.disabled && side.activeRequest.active[0].moves[1] ? 'move 2' : 'default');
+				slowest = Math.max(slowest, Date.now() - from);
+			}
+			ok(long.turn <= 1000, `it ends (turn ${long.turn}, ${Date.now() - start} ms, the slowest ${slowest} ms)`);
+			console.log(`  W Seed against nothing that hurts it: over on turn ${long.turn}, ${((Date.now() - start) / long.turn).toFixed(1)} ms a turn, the slowest ${slowest} ms`);
+		}
+	},
+	somethingstinks() {
+		for (const [move, status] of [['tackle', 'tox'], ['swift', '']]) {
+			const b = fight(who('cuane', ['splash']), foe([move]));
+			turn(b);
+			is(b.foe.status, status, move);
+		}
+	},
+	cheesestrat() {
+		for (const [ability, status] of [['Cheese Strat', 'par'], ['Prankster', '']]) {
+			const b = fight(who('cheese', ['thunderwave'], { ability }), mon('Umbreon', ['splash']));
+			const log = turn(b);
+			is(b.foe.status, status, `${ability} on a Dark type`);
+			if (ability === 'Cheese Strat') ok(log.indexOf('Thunder Wave') < log.indexOf('Splash'), 'first');
+		}
+		const b = fight(who('cheese', ['thunderwave']), mon('Regieleki', ['splash', 'quickattack']));
+		ok(/Thunder Wave[^]*Splash/.test(turn(b)), 'before somebody faster');
+	},
+	version20() {
+		const b = fight([who('v2', ['splash']), who('kora', ['splash'])], foe(['moonblast', 'explosion', 'perishsong']));
+		b.me.sethp(1);
+		const log = turn(b);
+		is([b.me.species.name, b.me.hp, b.me.getAbility().name, b.me.fainted], ['Reuniclus', Math.floor(b.me.maxhp / 2), 'Magic Guard', false], 'the second version');
+		ok(/\|detailschange\|p1a: V2\|Reuniclus/.test(log), 'said so');
+		turn(b, 'switch 2');
+		turn(b, 'switch 2');
+		is([b.p1.active[0].species.name, b.p1.active[0].getAbility().name], ['Reuniclus', 'Magic Guard'], 'for good');
+		b.p1.active[0].sethp(1);
+		turn(b);
+		is(b.p1.pokemonLeft, 1, 'once');
+		// By Head, and by something that is no attack.
+		const head = fight(who('v2', ['splash']), who('spect', ['head']));
+		turn(head);
+		is(head.me.species.name, 'Reuniclus', 'after Head as well');
+		const sick = fight(who('v2', ['splash'], { item: '' }), foe(['toxic']));
+		sick.me.sethp(5);
+		turn(sick);
+		is([sick.me.species.name, sick.me.hp > 100], ['Reuniclus', true], 'and after poison');
+		const rocks = fight([who('kora', ['splash']), who('v2', ['splash'])], foe(['stealthrock', 'spikes']));
+		turn(rocks);
+		turn(rocks, 'move 1', 'move 2');
+		rocks.p1.pokemon[1].hp = 1;
+		turn(rocks, 'switch 2');
+		is([rocks.p1.active[0].species.name, rocks.p1.active[0].hp], ['Reuniclus', Math.floor(rocks.p1.active[0].maxhp / 2)], 'and after two hazards at once');
+	},
+	shrug() {
+		const b = fight(who('richard', ['splash']), foe(['frostbreath']));
+		turn(b);
+		is([b.me.boosts.def, b.dealt[0].crit], [1, false], '+1 Defense, and Frost Breath is no critical hit');
+	},
+};
+
+const MOVES = {
+	weightedswing() {
+		near(hit(who('samantha'), 'weightedswing', foe(), { before: b => b.field.addPseudoWeather('gravity', b.foe) }), hit(who('samantha'), 'weightedswing') * 1.5, '1.5x under Gravity');
+		is([dex.moves.get('weightedswing').basePower, dex.moves.get('weightedswing').priority], [90, 1], 'as the owner said');
+	},
+	prog() {
+		const b = fight(who('kora', ['prog', 'splash']), foe(['recover', 'splash']));
+		const powers = [];
+		const read = b.runEvent;
+		b.runEvent = function (id, target, source, effect, relay, ...rest) {
+			if (id === 'BasePower' && effect.id === 'prog') powers.push(relay);
+			return read.call(this, id, target, source, effect, relay, ...rest);
+		};
+		for (let i = 0; i < 6; i++) turn(b);
+		turn(b, 'move 2');
+		turn(b, 'move 1');
+		is(powers, [40, 80, 120, 160, 200, 200, 40], 'the power of each');
+	},
+	larpbeam() {
+		const b = fight(who('justin', ['larpbeam']), mon('Registeel', ['calmmind', 'splash'], { evs: { hp: 252, atk: 0, def: 0, spa: 0, spd: 252, spe: 0 } }));
+		turn(b, 'move 1', 'move 2');
+		const plain = total(b.dealt);
+		b.foe.sethp(b.foe.maxhp);
+		b.foe.setBoost({ spa: 2, spd: 2, atk: -1 });
+		turn(b, 'move 1', 'move 2');
+		is([b.me.boosts.spa, b.me.boosts.spd, b.foe.boosts.spa, b.foe.boosts.spd, b.foe.boosts.atk], [2, 2, 0, 0, -1], 'the raised ones change hands');
+		near(total(b.dealt), plain * 2, 'before the hit');
+	},
+	foxmonkey() {
+		for (const [epic, mega] of [[who('epic', ['splash']), ''], [who('epic', ['splash']), ' mega']]) {
+			const b = fight(who('toast', ['foxmonkey', 'splash']), [epic, foe()]);
+			if (mega) turn(b, 'move 2', `move 1${mega}`);
+			b.foe.setBoost({ evasion: 6 });
+			turn(b, 'move 1');
+			is([b.foe.fainted, /\|-mega\|/.test(text(b))], [true, !!mega], 'Epic faints');
+			is(b.me.boosts, { atk: 1, def: 1, spa: 1, spd: 1, spe: 1, accuracy: 0, evasion: 0 }, 'and it is up in everything');
+			is(b.me.moveSlots[0].maxpp, 1, 'once a battle');
+		}
+		const guard = fight(who('toast', ['foxmonkey']), who('epic', ['protect']));
+		turn(guard);
+		ok(!guard.foe.fainted && !guard.me.boosts.atk, 'not through Protect');
+		const other = fight(who('toast', ['foxmonkey']), foe());
+		turn(other);
+		near(total(other.dealt), hit(who('toast'), 'flashcannon') * 90 / 80, 'on everybody else 90 power', 0.05);
+		const zoroark = fight(who('toast', ['foxmonkey']), [who('justin', ['splash']), who('epic')]);
+		turn(zoroark);
+		ok(total(zoroark.dealt) > 0 && total(zoroark.dealt) !== zoroark.foe.maxhp, 'and on somebody who only looks like Epic');
+	},
+	letsmerchant() {
+		const b = fight(who('epic', ['letsmerchant']));
+		ok(said(turn(b), "|c|•Epic|let's merchant, just this once"), 'Epic says it');
+		is([b.me.boosts.atk, b.me.boosts.spe], [2, 2], '+2 and +2');
+	},
+	houseodds() {
+		const seen = new Set();
+		for (let seed = 1; seed < 20; seed++) seen.add(Math.round(hit(who('cuane'), 'houseodds', foe(), { before: b => { b.randomChance = (a, of) => of === 100 || (of === 2 && seed % 2 > 0); } })));
+		const [low, high] = [...seen].sort((a, b) => a - b);
+		is(seen.size, 2, 'two outcomes');
+		near(high, low * 4, '200 and 50', 0.05);
+	},
+	extracheese() {
+		const b = fight(who('cheese', ['extracheese']), foe(['growl']));
+		turn(b);
+		is([!!b.foe.volatiles.taunt, !!b.foe.volatiles.leechseed], [true, true], 'both');
+		const grass = fight(who('cheese', ['extracheese']), mon('Venusaur', ['growl']));
+		turn(grass);
+		is([!!grass.foe.volatiles.taunt, !!grass.foe.volatiles.leechseed], [true, false], 'a Grass type is taunted alone');
+		const gold = fight(who('cheese', ['extracheese']), who('toast', ['splash']));
+		turn(gold);
+		is([!!gold.foe.volatiles.taunt, !!gold.foe.volatiles.leechseed], [false, false], 'not Toast');
+	},
+	patchnotes() {
+		const b = fight(who('v2', ['patchnotes']));
+		b.me.setStatus('par', b.foe, null, true);
+		b.me.setBoost({ atk: -2, spa: 1 });
+		turn(b);
+		is([b.me.status, b.me.boosts.atk, b.me.boosts.spa], ['', 0, 1], 'only the bad is gone');
+	},
+	uhhidk() {
+		const seen = {};
+		for (let seed = 1; seed < 40; seed++) {
+			const b = fight(who('richard', ['uhhidk']), mon('Mew'), { seed: [seed, 5, 5, 5] });
+			const log = turn(b);
+			const [, move] = /\|move\|p1a: Richard\|(?!Uhh Idk)([^|]+)\|/.exec(log);
+			seen[move] = total(b.dealt);
+		}
+		is(Object.keys(seen).sort(), [...mtdl.IDK.moves].sort(), 'all four');
+		for (const move in seen) near(seen[move], hit(who('richard'), dex.moves.get(move).id, mon('Mew')) * 1.5, `${move} at 1.5x`, 0.04);
+		const taunted = fight(who('richard', ['uhhidk']), mon('Mew', ['taunt']));
+		turn(taunted);
+		turn(taunted);
+		ok(total(taunted.dealt) > 0, 'and Taunt does not stop it');
+	},
+	head() {
+		const b = fight(who('spect', ['head']), [foe(), who('samantha', ['splash'])]);
+		turn(b);
+		ok(b.foe.fainted, 'one hit');
+		b.choose('p2', 'switch 2');
+		turn(b);
+		ok(!b.p2.active[0].fainted, 'not Samantha at Home');
+		is(b.me.moveSlots[0].maxpp, 5, 'five times at most');
+	},
+	triphazard() {
+		const b = fight(who('spect', ['triphazard']));
+		turn(b);
+		const there = () => Object.entries(b.p2.sideConditions).map(([id, state]) => [id, state.layers || 1]).sort();
+		is(there(), [['spikes', 1], ['stealthrock', 1], ['stickyweb', 1], ['toxicspikes', 1]], 'all of them, once');
+		ok(/\|-fail\|/.test(turn(b)), 'a second one fails');
+		is(there().map(([, layers]) => layers), [1, 1, 1, 1], 'and adds nothing');
+	},
+};
+
+kit.now = 'what it is';
+{
+	const format = Dex.formats.get(FORMAT);
+	is([format.exists, format.name, format.section, format.mod, format.rated, !!format.ladder, !!format.searchShow, !!format.challengeShow], [true, '[Gen 9] MTDL Super Staff Bros', 'Partner', 'gen9mtdl', false, false, false, true], 'the format');
+	is(Dex.formats.all().filter(one => one.section === 'Partner').map(one => one.id), [FORMAT], 'the only one of its section');
+	is([dex.species.get('samanthaathome').bst, dex.species.get('samanthaathome').types, dex.species.get('gholdengo').baseStats.spe], [720, ['Dark', 'Fairy'], 111], 'stats');
+	is([dex.species.get('golbat').nfe, dex.species.get('swadloonpartner').nfe], [true, true], 'Eviolite works for both');
+	for (const id in CAST) {
+		const person = CAST[id];
+		const pool = Dex.species.getMovePool(Dex.toID(person.species), true);
+		for (const move of person.moves.flatMap(slot => slot.split(' / '))) ok(dex.moves.get(move).exists && pool.has(dex.moves.get(move).id), `${id}: ${move} is of its real movepool`);
+		const others = new Set(person.moves.flatMap(slot => slot.split(' / ')));
+		ok(id === 'samantha' || (others.size >= 4 && others.size <= 9), `${id}: ${others.size} moves to choose from`);
+		ok(!/@|\d{17}/.test(JSON.stringify(person)), 'nicknames and nothing else');
+	}
+	for (const [table, entries] of [['abilities', mtdl.ABILITIES], ['moves', mtdl.MOVES]]) {
+		for (const id in entries) {
+			const it = dex[table].get(id);
+			ok(it.exists && it.id === Dex.toID(it.name) && it.desc && it.shortDesc && it.shortDesc.length <= 110, `${id}: a name and what it does`);
+			is([Dex[table].get(id).exists, Dex.mod('gen9rp')[table].get(id).exists], [false, mtdl.FROM_RP.includes(id)], `${id} is nowhere else`);
+		}
+	}
+}
+
+kit.now = 'the lines';
+{
+	const b = fight([who('justin', ['splash', 'larpbeam']), who('epic'), who('kora')], [foe(['darkpulse', 'splash']), foe()]);
+	ok(said(text(b), `|c|•Kora|${CAST.kora.enter}`) && !said(text(b), `|c|•Justin|${CAST.justin.enter}`), 'a disguise says the line of whom it looks like');
+	b.me.sethp(1);
+	ok(said(turn(b), `|c|•Justin|${CAST.justin.faint}`), 'and its own at the end');
+	b.choose('p1', 'switch 2');
+	ok(said(text(b), `|c|•Epic|${CAST.epic.enter}`), 'entry');
+	const seen = [];
+	for (let seed = 1; seed <= 200; seed++) {
+		const rain = fight(who('toast', ['makeitrain']), foe(), { seed: [seed, 2, 3, 4] });
+		seen.push(...turn(rain).split('\n').filter(line => line.startsWith('|c|•Toast|')));
+		if (seed > 25) continue;
+		ok(!fight(mon('Mew', ['makeitrain'])).log.concat(turn(fight(mon('Mew', ['makeitrain']))).split('\n')).some(line => line.startsWith('|c|•Toast')), "only Toast's");
+	}
+	is(seen.length, 200, 'one each time');
+	for (const line of seen) {
+		const parts = (/\|(\d+(?:\.\d+){3}),/.exec(line) || ['', ''])[1].split('.').map(Number);
+		if (parts.length !== 4 || !parts.every(part => part > 255 && part < 1000)) ok(false, `${line} could be an address`);
+	}
+	ok(new Set(seen).size > 190, 'another one every time');
+	const again = [1, 2].map(() => turn(fight(who('toast', ['makeitrain']), foe(), { seed: [9, 9, 9, 9] })).split('\n').find(line => line.startsWith('|c|•Toast')));
+	is(again[0], again[1], "from the battle's own random numbers");
+}
+
+kit.now = '500 teams';
+{
+	const drawn = {}, sets = {};
+	const speeds = { toast: Infinity, justin: 0 };
+	for (let i = 0; i < 500; i++) {
+		const team = Teams.generate(FORMAT, { seed: [i, 7, 7, 7] });
+		if (team.length !== 6 || new Set(team.map(set => set.species)).size !== 6) ok(false, `team ${i} is six different ones`);
+		for (const set of team) {
+			const species = dex.species.get(set.species);
+			const bad = [
+				!species.exists, set.moves.length !== 4, new Set(set.moves).size !== 4, set.moves.some(move => !dex.moves.get(move).exists), !dex.items.get(set.item).exists,
+				!dex.abilities.get(set.ability).exists, species.abilities[0] !== set.ability, !dex.natures.get(set.nature).exists, !dex.types.isName(set.teraType),
+				Object.values(set.evs).reduce((a, b) => a + b) > 510, set.level !== 100, set.name.length > 18, !dex.moves.get(set.moves[0]).exists,
+			].findIndex(Boolean);
+			if (bad >= 0) ok(false, `${set.name}: ${bad} of ${JSON.stringify(set)}`);
+			drawn[set.name] = (drawn[set.name] || 0) + 1;
+			(sets[set.name] ||= new Set()).add([...set.moves].sort().join());
+			const speed = () => fight(set).me.getStat('spe');
+			if (set.name === 'Toast') speeds.toast = Math.min(speeds.toast, sets.Toast.size < 8 ? speed() : Infinity);
+			if (set.name === 'Justin') { speeds.justin = Math.max(speeds.justin, sets.Justin.size < 8 ? speed() : 0); if (set.item === 'Choice Scarf') ok(false, 'no Scarf on Justin'); }
+		}
+	}
+	is(Object.keys(drawn).length, Object.keys(CAST).length, 'everybody is drawn');
+	ok(Math.min(...Object.values(drawn)) > 200, `about as often (${JSON.stringify(drawn)})`);
+	ok(Object.entries(sets).every(([name, all]) => name === CAST.samantha.name || all.size >= 4), 'and not always with the same moves');
+	ok(speeds.toast > speeds.justin, `Toast is faster than Justin (${speeds.toast}, ${speeds.justin})`);
+	is(Math.min(...Array.from({ length: 200 }, (_, i) => Teams.generate(FORMAT, { seed: [i, 1, 1, 1] })).filter(team => team.some(set => set.name === "Toast's Araquanid")).map(team => team.find(set => set.name === "Toast's Araquanid").moves.includes('Sticky Web') ? 1 : 0)), 1, 'Araquanid always has Sticky Web');
+}
+
+/** One decision of the bot, as p1 of a battle in which nothing has happened but `turns`. */
+function decides(mine, theirs, turns = []) {
+	const b = fight(mine, theirs);
+	for (const [p1, p2] of turns) turn(b, p1, p2);
+	const state = new BattleState(`battle-${FORMAT}-1`);
+	state.myPlayer = 'p1';
+	for (let i = 0; i < b.log.length; i++) {
+		// What a player gets: their own side's half of a split line.
+		let line = b.log[i];
+		if (line.startsWith('|split|')) { line = b.log[line === '|split|p1' ? i + 1 : i + 2]; i += 2; }
+		if (line && line.startsWith('|')) state.line(line.slice(1).split('|'));
+	}
+	const ai = new BattleAI({ difficulty: 'hard', log: process.env.VELVET_AI_TRACE ? console.log : undefined });
+	ai.setFormat(FORMAT);
+	ai.cfg = { ...ai.cfg, blunder: 0 }; // (it does so on purpose now and then)
+	const choice = ai.decide(JSON.parse(JSON.stringify(b.p1.activeRequest)), state);
+	return { b, choice, ai };
+}
+const BOT = {
+	larp() {
+		const mine = [mon('Snorlax', ['bodyslam', 'closecombat', 'shadowball', 'icebeam']), mon('Mew', ['psychic'])];
+		for (let i = 0; i < 5; i++) is(decides(mine, who('justin', ['splash'])).choice, 'move 4', 'the only one that is no trap');
+		is(decides([mon('Snorlax', ['bodyslam', 'closecombat']), mon('Umbreon', ['foulplay'])], who('justin', ['splash'])).choice, 'switch 2', 'or somebody else');
+		const { choice } = decides([mon('Snorlax', ['bodyslam', 'splash'], { evs: { hp: 0, atk: 252, def: 0, spa: 0, spd: 0, spe: 0 } })], [who('justin', ['splash']), who('toast', ['splash'], { species: 'Blissey' })]);
+		ok(/^move 1/.test(choice), `disguised, it is whom it looks like (${choice})`);
+	},
+	head() {
+		ok(/^move 1/.test(decides(who('spect', ['head', 'bravebird', 'roost']), foe(['splash'])).choice), 'a knockout');
+		ok(!/^move 1/.test(decides(who('spect', ['head', 'bravebird', 'roost']), who('samantha', ['splash'])).choice), 'not on who is immune');
+	},
+	wseed() {
+		// Psychic after its terrain.
+		const { choice } = decides([who('justin', ['hypervoice', 'focusblast', 'willowisp', 'larpbeam'])], who('wseed', ['splash']));
+		ok(/^move 4/.test(choice), `what gets through Wonder Guard (${choice})`);
+	},
+	triphazard() {
+		const theirs = [foe(['splash']), foe(), foe(), foe()];
+		ok(/^move 1/.test(decides(who('spect', ['triphazard', 'uturn']), theirs).choice), 'four hazards are worth a turn');
+		ok(!/^move 1/.test(decides(who('spect', ['triphazard', 'uturn']), theirs, [['move 1', 'move 1']]).choice), 'not a second one');
+	},
+	foxmonkey() {
+		ok(/^move 1/.test(decides(who('toast', ['foxmonkey', 'thunderbolt', 'shadowball']), who('epic', ['splash'])).choice), 'on Epic');
+	},
+	extracheese() {
+		ok(/^move 1/.test(decides(who('cheese', ['extracheese', 'uturn']), foe(['softboiled'])).choice), 'on a wall');
+		ok(!/^move 1/.test(decides(who('cheese', ['extracheese', 'uturn']), foe(['softboiled']), [['move 1', 'move 1']]).choice), 'not again');
+		ok(!/^move 1/.test(decides(who('cheese', ['extracheese', 'foulplay']), who('toast', ['splash'])).choice), 'not on Toast');
+	},
+	cheesestrat() {
+		const { choice } = decides(who('cheese', ['thunderwave', 'splash']), who('cuane', ['splash']));
+		ok(/^move 1/.test(choice), 'its Thunder Wave works on a Dark type');
+	},
+	letsmerchant() {
+		const { choice } = decides(who('epic', ['letsmerchant', 'flareblitz', 'closecombat', 'earthquake']), [foe(['softboiled']), foe(['splash']), foe(['splash'])]);
+		ok(/ mega$/.test(choice), `it Mega Evolves (${choice})`);
+	},
+	numbers() {
+		// The bot's figures against the battle's own.
+		const ai = new BattleAI({ difficulty: 'hard' });
+		ai.setFormat(FORMAT);
+		const aiDex = require('../src/ai-dex');
+		aiDex.use(FORMAT);
+		const calc = require('@smogon/calc');
+		const { GENS } = require('../src/calc-dex');
+		const gen = GENS.get(9);
+		const pokemon = pokemon => {
+			const one = new calc.Pokemon(gen, pokemon.species.name, { ability: pokemon.getAbility().name, item: pokemon.getItem().name, nature: pokemon.set.nature, evs: pokemon.set.evs, boosts: { ...pokemon.boosts }, curHP: pokemon.hp });
+			one.originalCurHP = pokemon.hp;
+			return one;
+		};
+		const compare = (mine, move, theirs, setUp) => {
+			const { b, damage } = kit.use(mine, move, theirs, { format: FORMAT, before: setUp });
+			const fresh = fight({ ...mine, moves: [move] }, theirs);
+			if (setUp) setUp(fresh);
+			const said = ai.damagePct(gen, pokemon(fresh.me), pokemon(fresh.foe), dex.moves.get(move).name, new calc.Field({ weather: b.field.weather === 'raindance' ? 'Rain' : undefined }));
+			near(said, damage * 0.925 / fresh.foe.hp * 100, `${move} on ${fresh.foe.name}`, 0.04); // (the highest roll and the average one)
+		};
+		const [kora, toast] = ['kora', 'toast'].map(id => who(id, ['splash'], { item: '' }));
+		compare(who('samantha'), 'weightedswing', kora);
+		compare(who('samantha'), 'queenbeam', kora);
+		compare(who('samantha'), 'queenbeam', toast);
+		compare(who('samantha'), 'queensblitz', kora);
+		compare(who('kora'), 'prog', toast);
+		compare(who('kora'), 'thunder', who('samantha', ['splash']));
+		compare(who('kora'), 'prog', who('epic', ['splash']));
+		compare(who('justin'), 'larpbeam', toast, b => b.foe.setBoost({ spa: 1 }));
+		compare(who('araquanid'), 'liquidation', toast);
+		compare(who('richard'), 'bodypress', kora);
+		aiDex.use('');
+	},
+};
+
+kit.run(ABILITIES, Object.keys(mtdl.ABILITIES), 'abilities');
+kit.run(MOVES, Object.keys(mtdl.MOVES).filter(id => !mtdl.FROM_RP.includes(id)), 'moves');
+kit.run(BOT, Object.keys(BOT), 'the bot');
+
+/** Two bots, random teams. What each brought, who won, and what was refused. */
+async function game(seed) {
+	const streams = getPlayerStreams(new BattleStream());
+	const errors = [], teams = {}, used = new Set();
+	let turns = 0, winner = '';
+	const play = async who => {
+		const state = new BattleState(`battle-${FORMAT}-1`);
+		const ai = new BattleAI({ difficulty: 'hard' });
+		ai.setFormat(FORMAT);
+		let chose = '';
+		for await (const chunk of streams[who]) {
+			for (const line of chunk.split('\n')) {
+				if (!line.startsWith('|')) continue;
+				const parts = line.slice(1).split('|');
+				if (parts[0] === 'player' && parts[2] === who.toUpperCase()) state.myPlayer = parts[1];
+				if (parts[0] === 'turn') turns = +parts[1];
+				if (parts[0] === 'win') winner = parts[1].toLowerCase();
+				if (parts[0] === 'move') used.add(parts[2]);
+				if (parts[0] === 'error') {
+					errors.push(`${who}: ${chose}: ${parts[1]}`);
+					void streams[who].write('default');
+				} else if (parts[0] === 'request' && parts[1]) {
+					const request = JSON.parse(parts.slice(1).join('|'));
+					teams[who] ||= request.side.pokemon.map(p => p.ident.slice(4));
+					setImmediate(() => {
+						if (turns > 200) return void streams.omniscient.write('>forcetie\n');
+						chose = ai.decide(request, state);
+						if (chose) void streams[who].write(chose);
+					});
+				} else {
+					state.line(parts);
+				}
+			}
+		}
+	};
+	void streams.omniscient.write(`>start ${JSON.stringify({ formatid: FORMAT, seed: [seed, 2, 3, 4] })}\n>player p1 ${JSON.stringify({ name: 'P1', seed: [seed, 1, 1, 1] })}\n>player p2 ${JSON.stringify({ name: 'P2', seed: [seed, 9, 9, 9] })}\n`);
+	await Promise.all([play('p1'), play('p2'), (async () => { for await (const chunk of streams.omniscient) void chunk; })()]);
+	return { errors, teams, turns, winner, used };
+}
+exports.game = game;
+
+(async () => {
+	const errors = [], cast = new Set(), used = new Set();
+	const share = {};
+	let turns = 0;
+	for (let i = 1; i <= GAMES; i++) {
+		const r = await game(i);
+		errors.push(...r.errors);
+		turns += r.turns;
+		for (const move of r.used) used.add(move);
+		for (const who of ['p1', 'p2']) for (const name of r.teams[who]) {
+			cast.add(name);
+			const [won, of] = share[name] || [0, 0];
+			share[name] = [won + (r.winner === who ? 1 : r.winner ? 0 : 0.5), of + 1];
+		}
+	}
+	kit.now = `${GAMES} games of the bot`;
+	if (errors.length) console.log(errors.slice(0, 10).join('\n'));
+	is(errors.length, 0, 'only choices the battle takes');
+	if (GAMES >= 20) is(cast.size, Object.keys(CAST).length, 'everybody was there');
+	console.log(`  ${GAMES} games, ${turns} turns; wins with: ${Object.entries(share).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]).map(([name, [won, of]]) => `${name} ${Math.round(won / of * 100)}% of ${of}`).join(', ')}`);
+	if (GAMES >= 20) ok(used.has("Let's Merchant") && used.has('Head') && used.has('Extra Cheese') && used.has('Trip Hazard'), 'the moves that need a decision are used');
+	console.log(`  never used: ${Object.values(mtdl.MOVES).map(move => move.name).filter(name => !used.has(name)).join(', ') || 'none'}`);
+
+	kit.now = 'and after it';
+	ok(rules.loaded().includes('mtdl'), 'it was loaded');
+	require('../src/ai-dex').forgetPartner(null, []);
+	is([rules.loaded().includes('mtdl'), !!Dex.dexes.gen9mtdl.dataCache], [false, false], 'let go of');
+	is(plain(), before, 'the ninth generation and RP are what they were');
+	kit.done('partner mtdl');
+})().catch(e => { console.error(`FAIL: ${e.stack}`); process.exitCode = 1; });

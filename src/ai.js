@@ -1226,6 +1226,7 @@ class BattleAI {
 		this.presets = format ? presetsFor(format) : null;
 		this.presetDamaging = new Map();
 		this._guess = null;
+		require('./staff').know(this, format); // the Super Staff Bros' own abilities and moves
 		return this.presets;
 	}
 
@@ -4092,6 +4093,7 @@ class BattleAI {
 					 * first, it does not kill, and their best hit only kills us through the drop.
 					 */
 					if (movesFirst && pct < 60 && this.dropOpensKo(gen, me, foe, data, field)) s -= 25;
+					if (this.staffWorth && pct > 0) s += this.staffWorth(data, me, foe, pct); // (src/staff.js)
 					// We are dead before this lands unless it kills or it has priority.
 					/*
 					 * Expected value, KO bonus included: a 70% KO is worth 70% of a KO

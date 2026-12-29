@@ -163,6 +163,7 @@
 		lay(function () { return window.BattleText && window.BattleText.en; }, function () { return addText(data); });
 		lay(function () { return window.BattleMoveAnims; }, function () { return addAnims(data.anims); });
 		addFields(data.fields);
+		for (id in data.sounds) SOUNDS[id] = data.sounds[id];
 		for (id in data.hazards) HAZARDS[id] = data.hazards[id];
 		whenReady(function () { return addSearch(data.search, data.aliases); });
 	}
@@ -240,15 +241,67 @@
 							'background-position:10px 5px;image-rendering:pixelated;'),
 			};
 		};
+		for (var look in data.looks) LOOKS[look] = data.looks[look];
 		for (var like in data.artOf) ART[like] = ART[data.artOf[like]]; // another's here already
 		for (var id in data.species) {
-			if (has(data.artOf, id)) continue;
+			if (has(data.artOf, id) || has(LOOKS, id)) continue;
 			// A fan game's own Pokemon has no official cry to play (a Digimon has one of its own: `cry`).
 			var cry = data.species[id].num < 0 ? '' : 'audio/cries/' + data.species[id].baseSpecies.toLowerCase().replace(/[^a-z0-9]/g, '') + '.mp3';
 			ART[id] = one(id, cry);
 			if (data.art[id + '-f']) ART[id].female = one(id + '-f', cry);
 		}
 	}
+
+	/** Whose picture somebody without one has: an official Pokemon's, asked for by its name. */
+	var LOOKS = {};
+	function installLooks() {
+		var dex = window.Dex;
+		if (!dex || !dex.getSpriteData || !dex.getPokemonIcon) return false;
+		if (dex.velvetLooks) return true;
+		dex.velvetLooks = true;
+		var look = function (pokemon) {
+			var name = !pokemon || typeof pokemon === 'string' ? pokemon : pokemon.getSpeciesForme ? pokemon.getSpeciesForme() : pokemon.speciesForme || pokemon.species || pokemon.name;
+			var id = window.toID(name && name.name || name);
+			return has(LOOKS, id) ? LOOKS[id] : '';
+		};
+		var getSpriteData = dex.getSpriteData;
+		dex.getSpriteData = function (pokemon, isFront, options) {
+			var as = look(pokemon);
+			if (as && pokemon.getSpeciesForme) options = Object.assign({ gen: 9 }, options, { shiny: pokemon.shiny, gender: pokemon.gender });
+			return getSpriteData.call(this, as || pokemon, isFront, options);
+		};
+		var getPokemonIcon = dex.getPokemonIcon;
+		dex.getPokemonIcon = function (pokemon, facingLeft) {
+			var as = look(pokemon);
+			var html = getPokemonIcon.call(this, as || pokemon, facingLeft);
+			return as && pokemon.fainted ? html + ';opacity:.3;filter:grayscale(100%) brightness(.5)' : html;
+		};
+		var getTeambuilderSprite = dex.getTeambuilderSprite;
+		if (getTeambuilderSprite) dex.getTeambuilderSprite = function (pokemon) {
+			var as = look(pokemon), args = [].slice.call(arguments);
+			if (as) args[0] = as;
+			return getTeambuilderSprite.apply(this, args);
+		};
+	}
+	lay(function () { return window.Dex; }, installLooks);
+
+	/** A move that is heard: with somebody's cry, or with a file of ours. As loud as the player has effects, and not at all when muted. */
+	function installSounds() {
+		var scene = window.BattleScene && window.BattleScene.prototype, battle = window.Battle && window.Battle.prototype;
+		if (!scene || !battle || !battle.useMove || !window.BattleSound) return false;
+		if (battle.velvetSounds) return true;
+		battle.velvetSounds = true;
+		var useMove = battle.useMove;
+		battle.useMove = function (pokemon, move) {
+			var sound = move && SOUNDS[move.id];
+			if (sound && this.scene && this.scene.animating) {
+				try { BattleSound.playEffect(sound.cry ? window.Dex.getSpriteData(sound.cry, true).cryurl : sound); } catch (e) { /* the move goes on without */ }
+			}
+			return useMove.apply(this, arguments);
+		};
+	}
+	var SOUNDS = {};
+	lay(function () { return window.Battle; }, installSounds);
 
 	// ---- Text and animations.
 

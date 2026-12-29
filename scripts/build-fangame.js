@@ -45,7 +45,7 @@ function ownOf(id, dex) {
 	const known = knownTo(id);
 	const fresh = (table, entries = {}) => Object.fromEntries(Object.entries(entries).filter(([what]) => dex[table].get(what).exists && !known(table, what).exists));
 	const ruleset = rulesets.RULESETS[id];
-	const { LIKE = {}, ART = {}, FIELDS, TEXT, ...code } = ruleset ? rulesets.code(id) : fangame.own(id);
+	const { LIKE = {}, ART = {}, FIELDS, TEXT, LOOKS = {}, SOUNDS, ...code } = ruleset ? rulesets.code(id) : fangame.own(id);
 	if (ruleset && ruleset.official) Object.assign(code, { MOVES: dex.data.Moves, ABILITIES: dex.data.Abilities, ITEMS: () => dex.data.Items });
 	const [MOVES, ABILITIES, ITEMS] = [fresh('moves', code.MOVES), fresh('abilities', code.ABILITIES), fresh('items', typeof code.ITEMS === 'function' ? code.ITEMS(Dex.data.Items) : code.ITEMS)];
 	const pick = (from, keys) => Object.fromEntries(keys.filter(k => from[k] !== undefined && from[k] !== '' && from[k] !== null).map(k => [k, from[k]]));
@@ -57,7 +57,7 @@ function ownOf(id, dex) {
 	// Its own Pokemon: like one with a picture already (ART), or with their own (Digimon Showdown's).
 	const mine = ruleset ? [] : Object.keys(fangame.data(id).own || {}).filter(mon => !known('species', mon).exists);
 	const art = Object.fromEntries(mine.map(mon => [mon, artOf(mon)]));
-	const species = rows('species', { ...ART, ...art }, ['num', 'name', 'baseSpecies', 'forme', 'types', 'genderRatio', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'battleOnly', 'gen']);
+	const species = rows('species', { ...ART, ...art, ...LOOKS }, ['num', 'name', 'baseSpecies', 'forme', 'types', 'genderRatio', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'battleOnly', 'gen']);
 	if (ruleset) for (const mon of dex.species.all()) if (mon.exists && !mon.isNonstandard && !known('species', mon.id).exists && !species[mon.id]) throw new Error(`no picture for ${mon.name}`);
 	const search = [[species, 'pokemon'], [moves, 'move'], [abilities, 'ability'], [items, 'item']].flatMap(([table, type]) => Object.keys(table).map(what => [what, type, offsetsFor(table[what].name)]));
 	// By its second word too: "seed" for Fiery Seed.
@@ -65,7 +65,7 @@ function ownOf(id, dex) {
 		const parts = { pokemon: species, move: moves, ability: abilities, item: items }[type][what].name.split(/[ -]/).map(Dex.toID);
 		return parts.slice(1).map((part, i) => [parts.slice(i + 1).join(''), type, what, parts.slice(0, i + 1).join('').length]);
 	});
-	return { species, moves, abilities, items, art, ...(Object.keys(ART).length ? { artOf: ART } : {}), anims: LIKE, search, aliases, ...(FIELDS ? { fields: FIELDS } : {}), ...(TEXT ? { text: TEXT } : {}) };
+	return { species, moves, abilities, items, art, ...(Object.keys(ART).length ? { artOf: ART } : {}), anims: LIKE, search, aliases, ...(FIELDS ? { fields: FIELDS } : {}), ...(TEXT ? { text: TEXT } : {}), ...(SOUNDS ? { sounds: SOUNDS } : {}), ...(Object.keys(LOOKS).length ? { looks: LOOKS } : {}) };
 }
 
 /** A Pokemon's pictures, in the shape scripts/build-partner.js gives them: all of these are 96x96. */
@@ -82,8 +82,8 @@ function build(id) {
 	const dex = Dex.mod(fangame.modOf(id));
 	const plain = Dex.forGen(dex.gen);
 	const official = !!ruleset && ruleset.official;
-	const { tiers, customs: theirs } = ruleset ? rulesets.data(id) : fangame.data(id);
-	const customs = new Set(ruleset ? Object.values(tiers).flatMap(ids => ids.split(' ')).filter(mon => official || dex.species.get(mon).game) : theirs.split(' '));
+	const { tiers, customs: theirs, own: made = {} } = ruleset ? rulesets.data(id) : fangame.data(id);
+	const customs = new Set(ruleset ? Object.values(tiers).flatMap(ids => ids.split(' ')).filter(mon => official || made[mon] || dex.species.get(mon).game) : theirs.split(' '));
 	const { ruleTable } = ruleset ? { ruleTable: { isBanned: () => false } } : new TeamValidator(fangame.nameOf(id)); // (a ruleset has several, and its formats say which)
 	/** Whether it is legal: in a National Dex ruleset, what is of the past too. */
 	const natdex = ruleset ? ruleset.learn === 'all' : fangame.natdex(id);
