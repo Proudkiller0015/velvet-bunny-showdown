@@ -58,10 +58,34 @@ function patchPkmnData() {
 }
 
 /** The same for the Partner section's, when one of its battles first comes up (src/ai-dex.js). */
-function patchPartnerData(partner) {
-	const { MOVE_IDS, ABILITY_IDS, SPECIES, FORMES } = require('pokemon-showdown/dist/data/velvet/partner.js');
-	copyIn(MOVE_IDS.map(id => partner.moves.get(id)), ABILITY_IDS.map(id => partner.abilities.get(id)),
-		[...SPECIES, ...FORMES].map(id => partner.species.get(id)), []);
+let partnerIn = false;
+function patchPartnerData() {
+	if (partnerIn) return;
+	partnerIn = true;
+	const { MOVE_IDS, ABILITY_IDS, SPECIES, FORMES, LINKS, MOD } = require('pokemon-showdown/dist/data/velvet/partner.js');
+	const partner = () => require('pokemon-showdown').Dex.mod(MOD.id);
+	copyIn(MOVE_IDS.map(id => partner().moves.get(id)), ABILITY_IDS.map(id => partner().abilities.get(id)), [], []);
+	// There are many of them and a battle has twelve: a row is made when somebody reads it.
+	const { Species, FormatsData } = require('@pkmn/dex').Dex.data;
+	const tier = { tier: 'Partner', doublesTier: 'Partner', natDexTier: 'Partner' };
+	// The base form has to own a forme, as in copyIn.
+	for (const [id, { otherFormes = [] }] of LINKS) {
+		const row = Species[id];
+		if (!row || !otherFormes.length) continue;
+		row.otherFormes = [...new Set([...(row.otherFormes || []), ...otherFormes])];
+		row.formeOrder = [...new Set([...(row.formeOrder || [row.name]), ...otherFormes])];
+	}
+	for (const id of [...SPECIES, ...FORMES]) {
+		if (Object.prototype.hasOwnProperty.call(Species, id)) continue;
+		if (FormatsData && !FormatsData[id]) FormatsData[id] = tier;
+		Object.defineProperty(Species, id, { enumerable: true, configurable: true, get: () => speciesRow(partner().species.get(id)) });
+	}
+}
+
+function speciesRow(mon) {
+	const row = { gen: 9 };
+	for (const field of SPECIES_FIELDS) if (mon[field] !== undefined) row[field] = mon[field];
+	return row;
 }
 
 function copyIn(newMoves, newAbilities, newSpecies, changedMoves) {
@@ -91,9 +115,7 @@ function copyIn(newMoves, newAbilities, newSpecies, changedMoves) {
 	 */
 	for (const mon of newSpecies) {
 		if (!mon.exists || species[mon.id]) continue;
-		const row = { gen: 9 };
-		for (const field of SPECIES_FIELDS) if (mon[field] !== undefined) row[field] = mon[field];
-		species[mon.id] = row;
+		species[mon.id] = speciesRow(mon);
 		/*
 		 * And its tier. @pkmn/dex looks a forme's tier up on its base's formats-data row and
 		 * throws when there is none: every non-battle-only Touhou forme (Hecatia-Earth,

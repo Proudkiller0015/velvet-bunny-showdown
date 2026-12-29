@@ -75,6 +75,7 @@ const players = [];   // every bot that can be in a battle
 const difficultyFor = new Map();
 
 const { ShowdownBot, expireIdleBattles } = require('./bot');
+const aiDex = require('./ai-dex');
 const bot = new ShowdownBot({ url, difficultyFor });
 bot.connect();
 players.push(bot);
@@ -116,6 +117,7 @@ const statusFile = path.join(process.env.PS_CACHE_DIR || os.tmpdir(), 'velvet-bo
 let highChecks = 0;
 let pressureChecks = 0;
 let recycling = false;
+let partnerChecks = 0;
 
 function check() {
 	const memory = process.memoryUsage();
@@ -127,6 +129,13 @@ function check() {
 		if (dropped) console.log(`[bots] ${p.name}: dropped ${dropped} battle(s) idle for over 30 minutes`);
 	}
 	const busy = busyWith();
+	// The Partner section's Pokemon, once its last battle is a minute old: a rematch finds them still here.
+	partnerChecks = aiDex.knowsPartner() && !players.some(p => p.battles && [...p.battles.keys()].some(room => aiDex.isPartner(room.split('-')[1]))) ?
+		partnerChecks + 1 : 0;
+	if (partnerChecks > 2) {
+		aiDex.forgetPartner(bot.builder);
+		console.log('[bots] no Partner battle left: their Pokemon are let go');
+	}
 	try {
 		fs.mkdirSync(path.dirname(statusFile), { recursive: true });
 		fs.writeFileSync(statusFile, JSON.stringify({

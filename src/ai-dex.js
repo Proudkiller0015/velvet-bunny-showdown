@@ -3,7 +3,8 @@
  * What the AI knows of this server's own Pokemon: the RP dex, and once a battle of the Partner section
  * has come up, that section's Pokemon with it (data/velvet/partner.js).
  *
- * Nothing of theirs is read before that: the server has 512 MB, and most days nobody plays a Partner
+ * Nothing of theirs is read before that, and it is let go of when their battles are over
+ * (forgetPartner, called by src/bots.js): the server has 512 MB, and most days nobody plays a Partner
  * format. RP comes first where both know a name, which is every official one; the partner Pokemon, moves,
  * abilities and stones carry names RP does not have, so to an RP battle nothing changes.
  */
@@ -30,7 +31,7 @@ function aiDex() {
 }
 
 /** Whether a format is one of the Partner section's ("[Gen 9] Partner: Everything" or its id). */
-aiDex.isPartner = format => /^gen9partner(?!sincrime)/.test(String(format || '').toLowerCase().replace(/[^a-z0-9]/g, ''));
+aiDex.isPartner = format => require('pokemon-showdown/dist/data/velvet/partner.js').isFormat(format);
 
 /** A battle of the Partner section: from here on the AI knows its Pokemon. */
 aiDex.learnPartner = () => {
@@ -40,7 +41,16 @@ aiDex.learnPartner = () => {
 	known = Object.create(rp);
 	known.species = both(rp.species, partner.species, ['getByID', 'getMovePool', 'getLearnsetData', 'getFullLearnset', 'learnsetParent']);
 	for (const table of ['moves', 'abilities', 'items']) known[table] = both(rp[table], partner[table], ['getByID']);
-	require('./velvet-pkmn').patchPartnerData(partner);
+	require('./velvet-pkmn').patchPartnerData();
+};
+
+aiDex.knowsPartner = () => !!known;
+
+/** No battle of theirs is on: what was loaded for them goes, here and in the team builder. */
+aiDex.forgetPartner = builder => {
+	known = null;
+	if (builder) builder.forget(aiDex.isPartner);
+	require('pokemon-showdown/dist/data/velvet/partner.js').forget();
 };
 
 module.exports = aiDex;

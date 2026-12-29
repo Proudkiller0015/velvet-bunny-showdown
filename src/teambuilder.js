@@ -333,7 +333,10 @@ class TeamBuilder {
 		const ruleTable = validator.ruleTable;
 
 		const pool = [];
-		for (const species of dex.species.all()) {
+		// The Partner section's formats: a fan game's own Pokemon, or the official ones and some of theirs.
+		const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
+		const draw = partner.isFormat(key) && partner.draw(format.partnerGame, this.partnerDraws = (this.partnerDraws || 0) + 1);
+		for (const species of draw ? draw.map(id => dex.species.get(id)) : dex.species.all()) {
 			if (species.battleOnly || species.isNonstandard === 'Custom') continue;
 			if (species.forme && species.forme.startsWith('Mega')) continue;
 			if (species.requiredItem || species.requiredMove) continue;
@@ -342,9 +345,8 @@ class TeamBuilder {
 			// them to their own tier: Collab to RP Collab, Touhou to RP Touhou.
 			if (species.tier === 'Collab' && !/rpcollab$/.test(format.id)) continue;
 			if (species.tier === 'Touhou' && !/rptouhou$/.test(format.id)) continue;
-			// A fan game's own format (data/velvet/partner.js) takes that game's Pokemon and no others.
-			if (format.partnerGame && species.game !== format.partnerGame) continue;
-			if (!dex.species.getMovePool(species.id).size) continue;
+			// Every partner Pokemon has a learnset (scripts/import-partner.js), unpacked only for those drawn.
+			if (!species.game && !dex.species.getMovePool(species.id).size) continue;
 			pool.push(species);
 		}
 
@@ -367,6 +369,12 @@ class TeamBuilder {
 		this.formats.set(key, ctx);
 		this.evict();
 		return ctx;
+	}
+
+	/** Let go of the formats `gone` says yes to: each holds a validator and a dex. */
+	forget(gone) {
+		for (const map of [this.formats, this.smogon, this.usage]) for (const id of [...map.keys()]) if (gone(id)) map.delete(id);
+		for (const key of [...this.speciesOk.keys()]) if (gone(key.split('|')[0])) this.speciesOk.delete(key);
 	}
 
 	// ------------------------------------------------------------ set sourcing

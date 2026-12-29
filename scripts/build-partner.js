@@ -5,7 +5,7 @@
  *
  *   npm run setup && node scripts/build-partner.js
  *
- * Run it after every change to data/velvet/partner.js or partner-data.json. Read by
+ * Run it after every change to data/velvet/partner*.js or .json. Read by
  * client/js/velvet-partner.js. Everything comes from the gen9partner mod's own dex (so setup first),
  * and foreign.json from the rules: what the builder's National Dex list holds because RP put it there, and
  * the Partner section refuses.
@@ -31,6 +31,7 @@ const pick = (from, keys) => Object.fromEntries(keys.filter(k => from[k] !== und
 
 const species = {};
 const learnsets = {};
+const ownMoves = new Set(partner.MOVE_IDS);
 for (const id of [...partner.SPECIES, ...partner.FORMES]) {
 	const s = dex.species.get(id);
 	species[id] = {
@@ -42,7 +43,7 @@ for (const id of [...partner.SPECIES, ...partner.FORMES]) {
 	if (s.battleOnly) continue;
 	// The builder's letters: '9' is what National Dex asks for, 'a' the region-born mark, 'e' an egg move.
 	const learnset = dex.species.getLearnsetData(id).learnset;
-	const order = Object.keys(learnset).sort((a, b) => partner.MOVE_IDS.includes(b) - partner.MOVE_IDS.includes(a));
+	const order = Object.keys(learnset).sort((a, b) => ownMoves.has(b) - ownMoves.has(a) || (a < b ? -1 : 1));
 	learnsets[id] = Object.fromEntries(order.map(m => [m, learnset[m].some(from => from.startsWith('9E')) ? '9ae' : '9a']));
 }
 const moves = Object.fromEntries(partner.MOVE_IDS.map(id => [id, pick(dex.moves.get(id), ['num', 'accuracy', 'basePower', 'category', 'name', 'pp', 'priority', 'flags',

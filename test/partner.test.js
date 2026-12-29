@@ -15,7 +15,7 @@ const { RandomPlayerAI } = require('pokemon-showdown/dist/sim/tools/random-playe
 const FORMAT = 'gen9partnereverything';
 const GAME = 'gen9partnerrejuvenationreborn';
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
-const source = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'art', 'partner', 'source.json'), 'utf8'));
+const source = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'art', 'partner', 'rejuvenationreborn.json'), 'utf8'));
 const dex = Dex.forFormat(FORMAT);
 const IDS = Object.keys(source.pokedex);
 
@@ -608,6 +608,32 @@ step(`moves: all ${partner.MOVE_IDS.length}`);
 	ok(aiDex().species.get('gyaradosaevian').exists && !aiDex().species.get('nosuchmon').exists, 'and knows them after one');
 	ok(own > 0, 'and uses their moves');
 	step(`2 battles of the server's player against itself, ${aiTurns} turns, ${own} of their own moves used`);
+
+	// ---- When nobody plays them they are let go of, and the next one to ask finds them again.
+	{
+		const on = battle([mon('Gyarados-Aevian', ['magmadrift'])], [wall()]);
+		const files = [];
+		const { readFileSync } = fs;
+		fs.readFileSync = function (file, ...rest) { if (/partner-[a-z]+\.json$/.test(file)) files.push(path.basename(file)); return readFileSync.call(this, file, ...rest); };
+		ok(partner.loaded() && aiDex.knowsPartner(), 'in memory while they are played');
+		aiDex.forgetPartner(builder);
+		ok(!partner.loaded() && !aiDex.knowsPartner() && ![...builder.formats.keys()].some(partner.isFormat), 'gone after');
+		ok(aiDex().species.get('pikachu').exists && !aiDex().species.get('gyaradosaevian').exists, 'what is left is the RP dex');
+		turn(on, 'move 1', 'move 1');
+		ok(on.p2.active[0].hp < on.p2.active[0].maxhp, 'a battle still on goes on');
+		const again = Dex.forFormat(FORMAT);
+		ok(again !== dex && again.species.get('Gyarados').otherFormes.includes('Gyarados-Aevian'), 'a new dex, with their names');
+		ok(!files.includes('partner-rejuvenationreborn.json'), 'and without their data');
+		same(again.species.get('gyaradosaevian').baseStats, dex.species.get('gyaradosaevian').baseStats, 'which comes when it is asked for');
+		same(files.filter(f => f === 'partner-rejuvenationreborn.json').length, 1, 'read once');
+		same(again.species.getLearnsetData('gyaradosaevian').learnset, dex.species.getLearnsetData('gyaradosaevian').learnset, 'the learnset too');
+		ok(TeamValidator.get(GAME).validateTeam(Teams.unpack(builder.build(GAME, 99))) === null, 'and the bot builds again');
+		fs.readFileSync = readFileSync;
+		ok(partner.isFormat('[Gen 9] Partner: Everything') && !partner.isFormat('gen9partnersincrime') && !partner.isFormat('gen9ou'), 'its formats and no others');
+		const draws = [0, 1, 2].map(k => partner.draw('', k).filter(id => partner.SPECIES.includes(id)).length);
+		ok(draws.every(k => k > 0 && k <= 200), `the bot looks at up to 200 of them for Everything (${draws})`);
+		step('let go of when nobody plays them, and back when asked for');
+	}
 	console.log(`partner: ${n} checks passed`);
 	process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

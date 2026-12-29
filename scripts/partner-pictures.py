@@ -9,7 +9,7 @@ of what is in it. The games in HERE are also copied to client/sprites/partner/, 
 serves itself while that setting is empty. art/partner/pictures.json is the same index, committed, so
 scripts/build-partner.js needs no pictures.
 
-The files are the ones art/partner/source.json names under "sprites", downloaded from the partner
+The files are the ones art/partner/<game>.json name under "sprites", downloaded from the partner
 server's /sprites/ folder. Writes <id>.png, <id>-back.png and <id>-icon.png (and -f ones for a female
 that is drawn differently):
   - fronts and backs come on a 97x97 sheet with an empty last row and column: 96x96, the standard one.
@@ -31,10 +31,12 @@ CLIENT = os.path.join(ROOT, 'client', 'sprites', 'partner')
 HERE = ['rejuvenationreborn']
 for folder in (OUT, CLIENT):
     os.makedirs(folder, exist_ok=True)
-with open(os.path.join(ROOT, 'art', 'partner', 'source.json'), encoding='utf8') as f:
-    names = json.load(f)['sprites']
-with open(os.path.join(ROOT, 'data', 'velvet', 'partner-data.json'), encoding='utf8') as f:
-    games = {id: s['game'] for id, s in json.load(f)['species'].items()}
+with open(os.path.join(ROOT, 'data', 'velvet', 'partner-games.json'), encoding='utf8') as f:
+    games = {id: game for game, row in json.load(f).items() for id in row['species'] + row['formes']}
+names = {}
+for game in sorted(set(games.values())):
+    with open(os.path.join(ROOT, 'art', 'partner', game + '.json'), encoding='utf8') as f:
+        names.update(json.load(f)['sprites'])
 
 
 def load(folder, name):

@@ -1482,6 +1482,29 @@ function botIdle() {
 	if (timer.unref) timer.unref();
 }
 
+/**
+ * The Partner section's Pokemon are read when one of its formats is used (data/velvet/partner.js), and
+ * let go of when its last battle has been over for a minute: the box has 512 MB. The bots' process does
+ * the same for its own copy (src/bots.js).
+ */
+function partnerMemory() {
+	if (global.velvetPartnerMemory) return;
+	global.velvetPartnerMemory = true;
+	const partner = require('../dist/data/velvet/partner.js');
+	let idle = 0;
+	const timer = setInterval(() => {
+		try {
+			const unused = partner.loaded() && ![...Rooms.rooms.values()].some(r => r.battle && !r.battle.ended && partner.isFormat(r.battle.format));
+			idle = unused ? idle + 1 : 0;
+			if (idle < 3) return;
+			idle = 0;
+			partner.forget();
+			console.log('[partner] no battle left: their Pokemon are let go');
+		} catch (e) { console.log('[partner] letting go failed:', e.message); }
+	}, 20000);
+	if (timer.unref) timer.unref();
+}
+
 function replaySnapshots() {
 	if (global.velvetSnapshots) return;
 	global.velvetSnapshots = true;
@@ -2889,6 +2912,7 @@ exports.startuphook = function () {
 	rpBattlesToRoleplay();
 	replaySnapshots();
 	botIdle();
+	partnerMemory();
 	goodbye();
 
 	setInterval(() => {
