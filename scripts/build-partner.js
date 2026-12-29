@@ -395,3 +395,5 @@ console.log(`${Object.keys(species).length} species, ${Object.keys(moves).length
 	Object.entries(foreign).map(([k, v]) => `${v.length} ${k}`).join(', '));
 const zlib = require('zlib');
 for (const [name, text] of Object.entries(written)) console.log(`  partner/${name}.json ${(text.length / 1024).toFixed(0)} KB, ${(zlib.gzipSync(text).length / 1024).toFixed(1)} KB gzipped`);
+// The damage calculators play by the same data (docs/calculators.md).
+require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'build-calc-engine.js')], { stdio: 'inherit' });

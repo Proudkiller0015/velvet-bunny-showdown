@@ -18,16 +18,15 @@
 (function () {
 	'use strict';
 
-	// The generation our rulesets are played in, and whose tables they take the place of.
-	const GEN = 9;
 	const RULESETS = window.VELVET_RULESETS || [];
 	const calc = window.calc;
 	if (!calc || !calc.SPECIES || !RULESETS.length) return;
 	const toID = text => String(text).toLowerCase().replace(/[^a-z0-9]+/g, '');
 
-	/** The ruleset in use: null for the official ones. */
+	/** The ruleset in use, in the place of its generation: null for the official ones. */
 	let now = null;
-	const official = { SPECIES: calc.SPECIES[GEN], MOVES: calc.MOVES[GEN], ABILITIES: calc.ABILITIES[GEN], ITEMS: calc.ITEMS[GEN], TYPE_CHART: calc.TYPE_CHART[GEN] };
+	const TABLES = ['SPECIES', 'MOVES', 'ABILITIES', 'ITEMS', 'TYPE_CHART'];
+	const theirTables = calc.SPECIES.map((_, gen) => Object.fromEntries(TABLES.map(name => [name, calc[name][gen]])));
 
 	/* ------------------------------------------------------------------ data */
 
@@ -41,9 +40,12 @@
 	/** A ruleset's tables, in the calculator's own shape, from its dex. Both what the menus read and what a calculation looks up by id. */
 	function tablesOf(ruleset) {
 		const dex = window.VelvetEngine.dex(ruleset.mod);
+		const official = theirTables[ruleset.gen];
 		const out = { SPECIES: {}, MOVES: {}, ABILITIES: [], ITEMS: [], TYPE_CHART: {}, byId: { Species: {}, Moves: {}, Abilities: {}, Items: {}, Types: {} } };
-		// Of Smogon's own inventions the ones the calculator has, and no costumes.
-		const here = (thing, table) => thing.exists && (thing.isNonstandard !== 'CAP' || (Array.isArray(table) ? table.includes(thing.name) : thing.name in table));
+		// Of Smogon's own inventions the ones the calculator has, and no costumes. What came later or is gone only where that is played with.
+		const OUT = ['Past', 'Future', 'LGPE', 'Gigantamax'];
+		const here = (thing, table) => thing.exists && (thing.isNonstandard !== 'CAP' || (Array.isArray(table) ? table.includes(thing.name) : thing.name in table)) &&
+			(ruleset.past || (!OUT.includes(thing.isNonstandard) && thing.gen <= ruleset.gen));
 		for (const s of dex.species.all()) {
 			if (!here(s, official.SPECIES) || s.isCosmeticForme || /Gmax$/.test(s.forme) || !s.baseStats.hp) continue;
 			const row = { types: s.types.slice(), bs: {}, weightkg: s.weightkg, abilities: { 0: s.abilities[0] } };
@@ -54,7 +56,7 @@
 			if (s.baseSpecies !== s.name) row.baseSpecies = s.baseSpecies;
 			out.SPECIES[s.name] = row;
 		}
-		for (const [name, row] of Object.entries(official.SPECIES)) if (/^Aegislash-/.test(name) && !out.SPECIES[name]) out.SPECIES[name] = row;
+		for (const [name, row] of Object.entries(official.SPECIES)) if (/^Aegislash-/.test(name) && out.SPECIES.Aegislash && !out.SPECIES[name]) out.SPECIES[name] = row;
 		for (const name of Object.keys(out.SPECIES)) {
 			const base = out.SPECIES[name].baseSpecies;
 			if (base && out.SPECIES[base]) (out.SPECIES[base].otherFormes = out.SPECIES[base].otherFormes || []).push(name);
@@ -114,7 +116,7 @@
 		if (!proto) continue;
 		const { get } = proto;
 		proto.get = function (id) {
-			if (!now || this.gen !== GEN) return get.call(this, id);
+			if (!now || this.gen !== now.gen) return get.call(this, id);
 			const { byId } = now.tables;
 			if (kind === 'Species' && id && !byId.Species[id]) {
 				// A costume is no choice of its own in the menu: it is its Pokemon in another colour.
@@ -151,7 +153,7 @@
 	function ours(gen, attacker, defender, move, field) {
 		const number = typeof gen === 'number' ? gen : gen.num;
 		const result = calculate.apply(this, arguments);
-		if (!now || number !== GEN) return result;
+		if (!now || number !== now.gen) return result;
 		return answer(now.mod, result, attacker, defender, move, field, { toggled });
 	}
 	/** Their Result with the damage our engine finds, and its description of it. */
@@ -189,15 +191,15 @@
 		document.head.appendChild(script);
 	}));
 
-	/** Puts a ruleset's tables in the place of the ninth generation's, or theirs back. Its files must be there. */
+	/** Puts a ruleset's tables in the place of its generation's, or theirs back. Its files must be there. */
 	function use(id) {
 		const ruleset = RULESETS.find(r => r.id === id);
 		if (ruleset && !ruleset.tables) ruleset.tables = tablesOf(ruleset);
+		if (now) for (const name of TABLES) calc[name][now.gen] = theirTables[now.gen][name];
 		now = ruleset || null;
-		const tables = now ? now.tables : official;
-		for (const name of Object.keys(official)) calc[name][GEN] = tables[name];
+		if (now) for (const name of TABLES) calc[name][now.gen] = now.tables[name];
 	}
-	const fetchRuleset = id => load('engine.js').then(() => load(`${id}.js`));
+	const fetchRuleset = id => load('engine.js').then(() => Promise.all([id, ...RULESETS.find(r => r.id === id).parts].map(file => load(`${file}.js`))));
 
 	window.VelvetCalc = { use, fetch: fetchRuleset, answer, get ruleset() { return now && now.id; } };
 
@@ -213,9 +215,25 @@
 		`<input class="visually-hidden calc-trigger ${more}" type="${type}" ${group ? `name="${group}"` : ''} value="${value}" id="${id}" /> <label class="btn ${look}" for="${id}">${text}</label> `;
 	const edge = (i, n) => (n === 1 ? '' : i === 0 ? 'btn-left' : i === n - 1 ? 'btn-right' : 'btn-mid');
 
-	// A button for each ruleset beside the generations. For the page they are the ninth.
-	$('label[for=gen9]').removeClass('btn-right').addClass('btn-mid').after(RULESETS.map((r, i) =>
-		`<input class="gen visually-hidden" type="radio" name="gen" value="${GEN}" id="ruleset-${r.id}" data-ruleset="${r.id}" /><label class="btn btn-small ${i === RULESETS.length - 1 ? 'btn-right' : 'btn-mid'} velvet-ruleset" for="ruleset-${r.id}">${r.name}</label>`).join(''));
+	/*
+	 * A button for each ruleset beside the generations, and one for each group of them, with a list to pick from.
+	 * For the page a ruleset is its generation: that is what the button's value says.
+	 */
+	const groups = [...new Set(RULESETS.map(r => r.group || r.name))].map(name => ({ name, sets: RULESETS.filter(r => (r.group || r.name) === name) }));
+	$('label[for=gen9]').removeClass('btn-right').addClass('btn-mid').after(groups.map(({ name, sets: [r] }, i) =>
+		`<input class="gen visually-hidden" type="radio" name="gen" value="${r.gen}" id="ruleset-${r.id}" data-ruleset="${r.id}" /><label class="btn btn-small ${i === groups.length - 1 ? 'btn-right' : 'btn-mid'} velvet-ruleset" for="ruleset-${r.id}">${name}</label>`).join(''));
+	$('.genSelection').after(groups.filter(({ sets }) => sets.length > 1).map(({ name, sets }) =>
+		` <span class="velvet-only ${sets.map(r => `velvet-${r.id}`).join(' ')}"><select class="velvet-which" title="${name}" aria-label="${name}">${sets.map(r => `<option value="${r.id}">${r.name}${r.gen === 9 ? '' : ` (Gen ${r.gen})`}</option>`).join('')}</select></span>`).join(''));
+	const buttonOf = id => {
+		const { sets } = groups.find(group => group.sets.some(r => r.id === id));
+		return $(`#ruleset-${sets[0].id}`);
+	};
+	/** Has the page change to a ruleset, by its button. */
+	const press = id => {
+		const { gen } = RULESETS.find(r => r.id === id);
+		buttonOf(id).attr('data-ruleset', id).val(gen).prop('checked', true).change();
+	};
+	$('.velvet-which').change(function () { switchTo(this.value); });
 
 	// What a ruleset's battlefield has beside the official: in the groups the page reads anyway where there is one.
 	for (const r of RULESETS) {
@@ -232,7 +250,9 @@
 	}
 	const showOurs = () => {
 		$('.velvet-only').hide();
-		if (now) $(`.velvet-${now.id}`).show();
+		if (!now) return;
+		$(`.velvet-${now.id}`).show();
+		$('.velvet-which').val(now.id);
 	};
 
 	/** Asked before the page's own handler, which builds its menus from the tables: a ruleset is there first, or the page waits for it. */
@@ -242,7 +262,6 @@
 		const id = $(this).attr('data-ruleset') || '';
 		wanted = id;
 		if (started) remembered(id);
-		if (started && asked.get('ruleset') !== null && asked.get('ruleset') !== id && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
 		$('.velvet-only input, .velvet-ruleset').removeClass('velvet-waiting');
 		$('.velvet-only input').prop('checked', false);
 		$('.velvet-place').val('');
@@ -251,10 +270,11 @@
 		if (!ruleset || ruleset.ready) {
 			use(id);
 			if (now) for (const [ability, [weather, terrain]] of Object.entries(now.brings)) bring(ability, weather, terrain);
+			levels();
 			return showOurs();
 		}
 		event.stopImmediatePropagation();
-		const label = $(`label[for=ruleset-${id}]`).addClass('velvet-waiting').attr('title', 'Loading...');
+		const label = $(`label[for=${this.id}]`).addClass('velvet-waiting').attr('title', 'Loading...');
 		fetchRuleset(id).then(() => {
 			ruleset.ready = true;
 			label.removeClass('velvet-waiting').removeAttr('title');
@@ -265,24 +285,48 @@
 		});
 	});
 
-	/** A Pokemon that brings a weather or a terrain sets it, as the page has it for the official ones. */
+	/** The page's button for a weather or a terrain. (Hail has a button of theirs only before the ninth generation, which has Snow.) */
+	const buttonFor = (table, id) => table[id] || (id === 'hail' && now.gen < 9 ? 'hail' : `${now.id}-${id}`);
 	const WEATHER = { sunnyday: 'sun', raindance: 'rain', sandstorm: 'sand', snowscape: 'snow', desolateland: 'harsh-sunshine', primordialsea: 'heavy-rain', deltastream: 'strong-winds' };
 	const TERRAIN = { electricterrain: 'electric', grassyterrain: 'grassy', mistyterrain: 'misty', psychicterrain: 'psychic' };
+	/** A Pokemon that brings a weather or a terrain sets it, as the page has it for the official ones. */
 	function bring(ability, weather, terrain) {
-		if (weather) window.weatherAbilitiesSVChampions[ability] = WEATHER[weather] || `${now.id}-${weather}`;
-		if (terrain) window.terrainAbilities[ability] = TERRAIN[terrain] || `${now.id}-${terrain}`;
+		if (weather) (now.gen < 9 ? window.weatherAbilities : window.weatherAbilitiesSVChampions)[ability] = buttonFor(WEATHER, weather);
+		if (terrain) window.terrainAbilities[ability] = buttonFor(TERRAIN, terrain);
 	}
+
+	/** A ruleset may be played at a level of its own: a blank set has it, and there is a button for it. */
+	function levels() {
+		const own = now && now.level;
+		$('.velvet-level').remove();
+		if (own) {
+			$('label[for=default-level-5]').removeClass('btn-right').addClass('btn-mid')
+				.after(` <input class="visually-hidden velvet-level" type="radio" name="defaultLevel" value="${own}" id="velvet-level" /><label class="btn btn-wide btn-right velvet-level" for="velvet-level">Level ${own}</label>`);
+			$('#velvet-level').change(() => setLevel(own)).prop('checked', true);
+		} else if (levels.own) {
+			$('label[for=default-level-5]').removeClass('btn-mid').addClass('btn-right');
+			$('#default-level-100').prop('checked', true).change();
+		}
+		levels.own = own;
+	}
+	const setLevel = level => {
+		window.defaultLevel = level;
+		$('.poke-info .level').val(level).change();
+	};
 
 	/** To another ruleset with the same two Pokemon, where it has them. */
 	function switchTo(id) {
 		const sets = $('.poke-info').map(function () { return $(this).find('input.set-selector').val(); }).get();
-		$(`#ruleset-${id}`).prop('checked', true).change();
+		press(id);
 		$('.poke-info').each(function (i) {
 			const name = String(sets[i] || '').split(' (')[0];
-			if (!name || !(name in calc.SPECIES[GEN])) return;
+			if (!name || !now || now.id !== id || !(name in calc.SPECIES[now.gen])) return;
+			// The same set, if this generation has it.
+			const known = Object.keys((window.setdex || {})[name] || {});
+			const set = known.some(one => sets[i] === `${name} (${one})`) ? sets[i] : `${name} (${known[0] || 'Blank Set'})`;
 			const selector = $(this).find('input.set-selector');
-			selector.val(sets[i]).change();
-			selector.siblings('.select2-container').find('.select2-chosen').first().text(sets[i]);
+			selector.val(set).change();
+			selector.siblings('.select2-container').find('.select2-chosen').first().text(set);
 		});
 	}
 
@@ -297,7 +341,7 @@
 	}
 	const asked = new URLSearchParams(window.location.search);
 	const last = remembered();
-	const first = asked.get('gen') ? '' : asked.get('ruleset') !== null ? asked.get('ruleset') : last === null ? RULESETS[0].id : last;
+	const first = asked.get('ruleset') !== null ? asked.get('ruleset') : asked.get('gen') ? '' : last === null ? RULESETS[0].id : last;
 
 	/** The page's own controls, once they are there: what they don't know of ours. */
 	$(document).ready(() => {
@@ -318,10 +362,25 @@
 			$(this).closest('.poke-info').find('.abilityToggle').show().prop('checked', true);
 		});
 		showOurs();
+		// After the page's own: it has built its menus and put a set in.
+		$('.gen').change(() => {
+			if (now && now.level) setLevel(now.level);
+			if (!started) return;
+			// The address says which one it is (theirs only knows generations), to send to somebody.
+			const link = new URLSearchParams(window.location.search);
+			link.delete('ruleset');
+			if (now) { link.delete('gen'); link.set('ruleset', now.id); }
+			window.history.replaceState({}, document.title, window.location.pathname + (`${link}` ? `?${link}` : ''));
+		});
+		// Its sets are for level 100.
+		$('.set-selector').change(function () {
+			const level = $(this).closest('.poke-info').find('.level');
+			if (now && now.level && level.val() === '100') level.val(now.level).change();
+		});
 		// Once theirs have run too, and the page is there to look at.
 		setTimeout(() => {
 			started = true;
-			if (RULESETS.some(r => r.id === first)) $(`#ruleset-${first}`).prop('checked', true).change();
+			if (RULESETS.some(r => r.id === first)) press(first);
 		}, 0);
 	});
 

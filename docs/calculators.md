@@ -21,21 +21,23 @@ its descriptions and knock-out chances work as ever.
 | --- | --- | --- |
 | `client/calc/engine.js` | the simulator and the official data | `scripts/build-calc-engine.js` |
 | `client/calc/<ruleset>.js` | a ruleset's mod and data | the same |
+| `client/calc/gen8.js`, `gen7.js` ... | the older generations a ruleset is laid over | the same |
 | `client/js/velvet-calc-rulesets.js` | which there are, and what the page shows for each | the same |
 | `client/calc/official/` and `client/calc.html` | Showdown's calculator | `scripts/build-calc-page.js` |
 
-The first two are fetched when a ruleset is picked, or a battle in one of its formats is opened, and never
+The first three are fetched when a ruleset is picked, or a battle in one of its formats is opened, and never
 before. They are files for a browser: the server and the bots never load them.
 
 ## After a change to data/velvet
 
 ```
-npm run setup          # the data goes where the server and the packer read it
-npm run build:calc     # packs it (and fetches the official calculator's newest)
-npm run test:calc      # asks both sides
+npm run setup                          # the data goes where the server and the packer read it
+node scripts/build-calc-engine.js      # packs it
+node test/calc.test.js                 # fails if that was forgotten; a short look at every ruleset
 ```
 
-`node scripts/build-calc-engine.js` alone is enough for new data. Commit what it writes.
+`scripts/build-partner.js` packs it too. Commit what is written. `npm run build:calc` also fetches the
+official calculator's newest page and files.
 
 ## Is it right?
 
@@ -48,16 +50,21 @@ turning a Pokemon's type on the first), and what lasted only for the first turn.
 
 ## Another ruleset
 
-A line in `scripts/calc-engine/rulesets.js`:
+Nothing to write. Every mod that a format in the server's Fangames section plays on is a ruleset, found by
+`scripts/calc-engine/rulesets.js` in the list of formats. From there and from the data itself come
 
-```js
-name: { name: 'What the player reads', mod: 'the mod its formats play on', get formats() { return playing('the mod'); } },
-```
+- what the player reads: what the names of its formats have in common ("Rebalanced")
+- its generation, whose place it takes on the page, and the older ones it is laid over
+- its level, if it isn't 100, and the rules that change a stat (Overflow Stat Mod)
+- whether things that are not in that generation exist there (`Past`)
+- its files: whatever the server's dex reads to load it (`scripts/calc-engine/reads.js`)
+- its new weathers, terrains, screens, conditions, and the abilities that act on coming in
 
-`files` names what its code requires by a name it puts together. The formats, new weathers, terrains, Fields,
-screens and abilities that act on coming in are read from the data by the build. Then `npm run build:calc`
-and `node scripts/check-calc.js name`. A mod that inherits an older generation needs `gen` too: its tables
-take that generation's place in the page.
+So: make the mod and its formats, then the three commands above, and `node scripts/check-calc.js gen9name
+--size=0.3` for a long look. On the page it is in the list beside Fangames, in a battle the panel knows its
+formats. Only a ruleset outside that section, or one with a name or a limit that no format says, needs a line
+in `KNOWN` there. If its code can only be reached by something the packer cannot see (a file name put together
+in the middle of a battle), the check says "Cannot find module" and names it.
 
 ## Licences
 

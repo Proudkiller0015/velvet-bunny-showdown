@@ -6,6 +6,10 @@
 	padding-left: 0.7em;
 	padding-right: 0.7em;
 }
+.velvet-which {
+	position: relative;
+	top: -8px;
+}
 .velvet-waiting {
 	animation: velvet-waiting 0.8s ease-in-out infinite alternate;
 }

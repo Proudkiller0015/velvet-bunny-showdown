@@ -3,7 +3,7 @@
  * The calculator's page itself, in a real browser: its own buttons and menus are set to a fight, and the
  * number on it is held against a real battle of the server's.
  *
- *   node scripts/check-calc-page.js [rp|fangames] [--of=200] [--name=Technician] [--seed=1] [--port=8263]
+ *   node scripts/check-calc-page.js [rp|fangames|gen6infinity ...] [--of=200] [--name=Technician] [--seed=1] [--port=8263]
  *
  * scripts/check-calc.js asks the calculation about everything; this asks whether the page asks it right.
  */
@@ -23,7 +23,7 @@ function fill(c, own) {
 	const SHORT = { hp: 'hp', atk: 'at', def: 'df', spa: 'sa', spd: 'sd', spe: 'sp' };
 	const SIDES = { reflect: 'reflect', lightscreen: 'lightScreen', auroraveil: 'auroraVeil', tailwind: 'tailwind' };
 	const ON = { charge: 'charge', foresight: 'foresight', helpinghand: 'helpingHand' };
-	const WEATHER = { sunnyday: 'sun', raindance: 'rain', sandstorm: 'sand', snowscape: 'snow', desolateland: 'harsh-sunshine', primordialsea: 'heavy-rain', deltastream: 'strong-winds' };
+	const WEATHER = { sunnyday: 'sun', raindance: 'rain', sandstorm: 'sand', snowscape: 'snow', desolateland: 'harsh-sunshine', primordialsea: 'heavy-rain', deltastream: 'strong-winds', ...(window.gen < 9 ? { hail: 'hail' } : {}) };
 	const TERRAIN = { electricterrain: 'electric', grassyterrain: 'grassy', mistyterrain: 'misty', psychicterrain: 'psychic' };
 	const set = (box, value) => {
 		box.val(value);
@@ -42,7 +42,7 @@ function fill(c, own) {
 	for (const [at, mon, L, moves] of [['#p1', c.attacker, 'L', [c.move]], ['#p2', c.defender, 'R', []]]) {
 		const box = $(at);
 		box.find('input.set-selector').val(`${mon.species} (Blank Set)`).change();
-		if ($(at).find('.ability').val() === undefined || !(mon.species in window.calc.SPECIES[9])) throw new Error(`the page has no ${mon.species}`);
+		if ($(at).find('.ability').val() === undefined || !(mon.species in window.calc.SPECIES[window.gen])) throw new Error(`the page has no ${mon.species}`);
 		box.find('.level').val(mon.level || 100);
 		for (const stat of Object.keys(SHORT)) {
 			const row = box.find(`.${SHORT[stat]}`);

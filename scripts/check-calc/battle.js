@@ -10,9 +10,10 @@
 const path = require('path');
 const { Battle, Dex } = require(path.join(__dirname, '..', '..', 'node_modules', 'pokemon-showdown'));
 const partner = require(path.join(__dirname, '..', '..', 'data', 'velvet', 'partner.js'));
+const { RULESETS } = require('../calc-engine/rulesets.js');
 
 /** Where a ruleset is played. */
-const FORMATS = { official: 'gen9customgame', rp: 'gen9rpbattle', fangames: partner.formatId(), fields: partner.FIELDS_FORMAT };
+const FORMATS = { ...Object.fromEntries(Object.entries(RULESETS).map(([id, { formats }]) => [id, formats[0]])), official: 'gen9customgame', fangames: partner.formatId(), fields: partner.FIELDS_FORMAT };
 const NONE = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
 const FULL = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
 

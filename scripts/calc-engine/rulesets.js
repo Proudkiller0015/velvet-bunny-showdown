@@ -3,31 +3,47 @@
  * The rulesets of our own the damage calculators have, by id. Read by scripts/build-calc-engine.js, which
  * packs each, and by scripts/check-calc.js.
  *
- *   name        what the player reads
- *   mod         the mod its formats play on
- *   formats     its formats, by id: a battle in one of them is calculated with this ruleset. Taken from
- *               where the formats are made, so that a new or renamed one needs nothing here
- *   files       files its code asks for by a name it puts together, which the packer cannot see
- *   overflows   false: no 16-bit limits (RP Battle, for Samantha's stats)
+ * Nothing has to be written here for a new one. Every mod that a format in the Fangames section plays on is a
+ * ruleset (the fan games together, a game's own OU, a set of changed official Pokemon), and what it is called,
+ * its generation, its level and its formats are read off those formats. RP is the one that is named.
+ *
+ *   id         the mod's, but for the two that were there first
+ *   name       what the player reads
+ *   group      what it is found under on the page, if it isn't a button of its own
+ *   mod, gen   the mod its formats play on, and the generation whose place it takes
+ *   formats    its formats, by id: a battle in one of them is calculated with this ruleset
+ *   level      if it isn't 100
+ *   past       what the generation itself has not is there too
+ *   rules      of the formats' rules, those that change a number
+ *   overflows  false: no 16-bit limits (RP Battle, for Samantha's stats)
  */
-const fs = require('fs');
-const path = require('path');
+const { Dex } = require('pokemon-showdown');
 
-const VELVET = path.join(__dirname, '..', '..', 'data', 'velvet');
-const velvet = pattern => fs.readdirSync(VELVET).filter(file => pattern.test(file)).map(file => `data/velvet/${file}`);
-const toID = text => String(text).toLowerCase().replace(/[^a-z0-9]/g, '');
-const fangames = require(path.join(VELVET, 'partner.js'));
-
-/** The formats of the server's that play on one of these mods. */
-const playing = (...mods) => {
-	const { Dex } = require('pokemon-showdown');
-	return Dex.formats.all().filter(format => format.effectType === 'Format' && mods.includes(format.mod)).map(format => format.id);
+const SECTION = 'Fangames';
+/** Rules that change a stat or the damage. */
+const COUNT = ['overflowstatmod', 'inversemod'];
+/** By mod: the id it goes by, and what cannot be read off a format. */
+const KNOWN = {
+	gen9rp: { id: 'rp', name: 'RP', overflows: false, past: true },
+	gen9partner: { id: 'fangames', name: 'All Fangames' },
 };
 
-exports.RULESETS = {
-	rp: { name: 'RP', mod: 'gen9rp', overflows: false, files: ['data/frozen-base/formats-data.js'], get formats() { return playing('gen9rp'); } },
-	fangames: {
-		name: 'Fangames', mod: fangames.MOD.id, files: velvet(/^partner-(?!games)[a-z]+(-[a-z]+)?\.js(on)?$|^partner-games\.json$/),
-		get formats() { return [...new Set([...fangames.formats().map(format => toID(format.name)), ...playing(fangames.MOD.id)])]; },
-	},
+const played = Dex.formats.all().filter(format => format.effectType === 'Format');
+const mods = ['gen9rp', ...new Set(played.filter(format => format.section === SECTION).map(format => format.mod))];
+/** What the names of a ruleset's formats have in common: "Rebalanced" of "Rebalanced OU" and "Rebalanced Ubers". */
+const common = names => {
+	const words = names.map(name => name.replace(/^\[Gen \d+\] /, '').split(' '));
+	const same = words[0].slice(0, words[0].findIndex((word, i) => words.some(other => other[i] !== word)) >>> 0);
+	return (same.length ? same : words[0]).join(' ');
 };
+
+exports.RULESETS = Object.fromEntries(mods.map(mod => {
+	const { id = mod, ...known } = KNOWN[mod] || {};
+	const formats = played.filter(format => format.mod === mod);
+	const table = Dex.formats.getRuleTable(formats[0]);
+	return [id, {
+		name: common(formats.map(format => format.name)), ...(mod === 'gen9rp' ? {} : { group: SECTION }), mod, gen: Dex.mod(mod).gen, formats: formats.map(format => format.id),
+		...(table.defaultLevel !== 100 ? { level: table.defaultLevel } : {}), ...(table.has('+tag:past') ? { past: true } : {}),
+		...(COUNT.some(rule => table.has(rule)) ? { rules: COUNT.filter(rule => table.has(rule)) } : {}), ...known,
+	}];
+}));

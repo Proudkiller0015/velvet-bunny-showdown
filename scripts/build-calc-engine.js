@@ -4,7 +4,8 @@
  *
  *   npm run setup && node scripts/build-calc-engine.js
  *
- * Run it after every change to data/velvet. The damage calculators (client/calc.html and the Showdex panel)
+ * Run it after every change to data/velvet; scripts/build-partner.js does, and test/calc.test.js fails if
+ * nobody did. The damage calculators (client/calc.html and the Showdex panel)
  * come with Showdown's calculator, which knows the official mechanics by heart and nothing of ours: every
  * ability, item, move, type, weather and Field of this server's would have to be written a second time, in
  * its terms, and kept the same. So for our rulesets the attack is made by the code the server itself makes
@@ -14,18 +15,23 @@
  * asks it) and one file for each ruleset (its mod and the data/velvet files that takes). A page fetches the
  * engine and a ruleset's file when that ruleset is wanted, not before.
  *
- * A new ruleset is a mod on the server and a line in calc-engine/rulesets.js. See docs/calculators.md.
+ * A new ruleset needs nothing here: see docs/calculators.md.
  */
 
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 const esbuild = require('esbuild');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'node_modules', 'pokemon-showdown', 'dist');
 const OUT = path.join(ROOT, 'client', 'calc');
+/** --check: nothing is written; fails if what is there isn't what would be (test/calc.test.js). */
+const CHECK = process.argv.includes('--check');
 const HERE = path.join(__dirname, 'calc-engine');
 const { RULESETS } = require(path.join(HERE, 'rulesets.js'));
+const { FIELDS_FORMAT } = require(path.join(ROOT, 'data', 'velvet', 'partner.js'));
 
 const read = file => fs.readFileSync(path.join(DIST, file), 'utf8').replace(/^\/\/# sourceMappingURL=.*$/m, '');
 const data = (file, table) => require(path.join(DIST, 'data', file))[table];
@@ -51,6 +57,7 @@ const INSTEAD = {
 	// Of the other names only those of the formes that are no entry of their own ("burmysandy").
 	'data/aliases.js': () => table('Aliases', cosmetic()) + 'exports.CompoundWordNames = [];',
 	'data/rulesets.js': () => 'exports.Rulesets = {};',
+	...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].flatMap(gen => [[`data/mods/gen${gen}/learnsets.js`, () => 'exports.Learnsets = {};'], [`data/mods/gen${gen}/rulesets.js`, () => 'exports.Rulesets = {};']])),
 	'data/pokemongo.js': () => 'exports.PokemonGoData = {};',
 	'config/formats.js': () => 'exports.Formats = [];',
 	'config/custom-formats.js': () => 'exports.Formats = [];',
@@ -97,11 +104,11 @@ const small = code => esbuild.transformSync(code, { minify: true, target: 'es202
 const NOTICE = `/* Written by scripts/build-calc-engine.js. Pokemon Showdown's simulator (https://github.com/smogon/pokemon-showdown),
  * Copyright (c) 2011-2026 Guangcong Luo and other contributors, MIT License: see /calc/LICENSE.txt. */\n`;
 
-fs.mkdirSync(OUT, { recursive: true });
+/** What is written, by path. */
+const made = {};
 const write = (name, code) => {
-	fs.writeFileSync(path.join(OUT, name), NOTICE + (process.env.PLAIN ? code : small(code))); // PLAIN=1: to read it in a debugger
-	const zipped = require('zlib').gzipSync(fs.readFileSync(path.join(OUT, name))).length;
-	console.log(`${name}: ${Math.round(fs.statSync(path.join(OUT, name)).size / 1024)}KB, ${Math.round(zipped / 1024)}KB zipped`);
+	const text = made[path.join(OUT, name)] = NOTICE + (process.env.PLAIN ? code : small(code)); // PLAIN=1: to read it in a debugger
+	if (!CHECK) console.log(`${name}: ${Math.round(Buffer.byteLength(text) / 1024)}KB, ${Math.round(zlib.gzipSync(text).length / 1024)}KB zipped`);
 };
 const source = name => fs.readFileSync(path.join(HERE, name), 'utf8');
 write('engine.js', `(function () {
@@ -113,11 +120,18 @@ ${source('engine.js')}
 ${source('calc.js')}
 globalThis.VelvetEngine = Object.assign(exports_, { add(files) { files(FILES); } });
 })();`);
-for (const [id, { files = [], ...ruleset }] of Object.entries(RULESETS)) {
-	const wanted = [...reach([`data/mods/${ruleset.mod}/scripts.js`, ...files])];
-	write(`${id}.js`, `VelvetEngine.add(function (FILES) {\n'use strict';\n${pack(wanted)}\n});\nVelvetEngine.know(${JSON.stringify(ruleset.mod)}, ${JSON.stringify(ruleset)});`);
-	console.log(`  ${wanted.length} files`);
+/** The older generations a ruleset is laid over are files of their own, for all of them. */
+const OLDER = /^data\/mods\/(gen[1-8])\//;
+const older = {};
+for (const [id, ruleset] of Object.entries(RULESETS)) {
+	const reads = JSON.parse(execFileSync(process.execPath, [path.join(HERE, 'reads.js'), ruleset.mod], { encoding: 'utf8' }));
+	const wanted = [...reach(reads)].sort();
+	const own = wanted.filter(file => !OLDER.test(file));
+	ruleset.parts = [...new Set(wanted.filter(file => OLDER.test(file)).map(file => OLDER.exec(file)[1]))].sort();
+	for (const part of ruleset.parts) older[part] = [...new Set([...(older[part] || []), ...wanted.filter(file => file.startsWith(`data/mods/${part}/`))])].sort();
+	write(`${id}.js`, `VelvetEngine.add(function (FILES) {\n'use strict';\n${pack(own)}\n});\nVelvetEngine.know(${JSON.stringify(ruleset.mod)}, ${JSON.stringify({ overflows: ruleset.overflows, rules: ruleset.rules })});`);
 }
+for (const [part, files] of Object.entries(older)) write(`${part}.js`, `VelvetEngine.add(function (FILES) {\n'use strict';\n${pack(files)}\n});`);
 
 /*
  * What the pages say of a ruleset before its file is there: js/velvet-calc-rulesets.js. All of it is asked of
@@ -126,14 +140,16 @@ for (const [id, { files = [], ...ruleset }] of Object.entries(RULESETS)) {
 const vm = require('vm');
 const context = vm.createContext({ console });
 context.globalThis = context;
-const run = name => vm.runInContext(fs.readFileSync(path.join(OUT, name), 'utf8'), context, { filename: name });
+const run = name => vm.runInContext(made[path.join(OUT, name)], context, { filename: name });
 run('engine.js');
 /** Events a condition can change damage by. (What only makes a move fail is not offered.) */
 const COUNTS = /^on(?:Any|Foe|Source|Ally)?(?:BasePower|ModifyAtk|ModifySpA|ModifyDef|ModifySpD|ModifyDamage|WeatherModifyDamage|Effectiveness|ModifyType|ModifyBoost|NegateImmunity)$/;
 /** What the calculator has a switch of its own for, and what stands for nothing a player would tick. */
 const HAVE = ['reflect', 'lightscreen', 'auroraveil', 'charge', 'helpinghand', 'foresight', 'protect', 'healblock', 'miracleeye', 'gravity', 'wonderroom'];
 const engine = context.VelvetEngine;
-const rulesets = Object.entries(RULESETS).map(([id, { name, mod, formats }]) => {
+for (const part of Object.keys(older)) run(`${part}.js`);
+const rulesets = Object.entries(RULESETS).map(([id, ruleset]) => {
+	const { mod, formats } = ruleset;
 	run(`${id}.js`);
 	const dex = engine.dex(mod);
 	const official = engine.dex(`gen${dex.gen}`);
@@ -164,18 +180,36 @@ const rulesets = Object.entries(RULESETS).map(([id, { name, mod, formats }]) => 
 	}
 	weathers.delete('');
 	terrains.delete('');
-	const places = Object.keys(RULESETS[id].files).length && RULESETS[id].files.includes('data/velvet/partner-fields.js') ? Object.entries(engine.require('./data/velvet/partner-fields.js').FIELDS).map(([place, field]) => [place, field.name]) : [];
+	const places = formats.includes(FIELDS_FORMAT) ? Object.entries(engine.require('./data/velvet/partner-fields.js').FIELDS).map(([place, field]) => [place, field.name]) : [];
 	// (Hail is official, but the ninth generation's page has no button for it.)
-	const named = list => by([...list].filter(condition => isNew(condition) || condition === 'hail').map(condition => [condition, title(condition)]));
-	return { id, name, mod, formats, brings, enters, weathers: named(weathers), terrains: named(terrains), places: by(places), sides: by(sides) };
+	const named = list => by([...list].filter(condition => isNew(condition) || (condition === 'hail' && dex.gen > 8)).map(condition => [condition, title(condition)]));
+	const { overflows, rules, ...told } = ruleset;
+	return { id, ...told, brings, enters, weathers: named(weathers), terrains: named(terrains), places: by(places), sides: by(sides) };
 });
-fs.writeFileSync(path.join(ROOT, 'client', 'js', 'velvet-calc-rulesets.js'), `/**
+made[path.join(ROOT, 'client', 'js', 'velvet-calc-rulesets.js')] = `/**
  * The rulesets of this server's own that the damage calculators have, and what their pages show for each.
  *
  * Generated by scripts/build-calc-engine.js - do not edit by hand.
  */
 window.VELVET_RULESETS = ${JSON.stringify(rulesets, null, '\t').replace(/\[\n\t+("(?:[^"\\]|\\.)*"),\n\t+("(?:[^"\\]|\\.)*")\n\t+\]/g, '[$1, $2]')};
-`);
+`;
+
+if (CHECK) {
+	// (A checkout on Windows may have other line ends.)
+	const plain = text => text.replace(/\r\n/g, '\n');
+	const kept = Object.keys(made).filter(file => fs.existsSync(file));
+	const old = Object.keys(made).filter(file => !kept.includes(file) || plain(fs.readFileSync(file, 'utf8')) !== plain(made[file]));
+	const gone = fs.readdirSync(OUT).filter(name => name.endsWith('.js') && !(path.join(OUT, name) in made));
+	if (old.length || gone.length) {
+		console.error(`The calculators are behind the data: ${[...old.map(file => path.basename(file)), ...gone.map(name => `${name} (no such ruleset any more)`)].join(', ')}.\nRun: node scripts/build-calc-engine.js`);
+		process.exit(1);
+	}
+	console.log(`the calculators' ${Object.keys(made).length} files are what the data makes of them`);
+	process.exit(0);
+}
+fs.mkdirSync(OUT, { recursive: true });
+for (const name of fs.readdirSync(OUT)) if (name.endsWith('.js') && !(path.join(OUT, name) in made)) fs.unlinkSync(path.join(OUT, name));
+for (const [file, text] of Object.entries(made)) fs.writeFileSync(file, text);
 for (const { name, formats, weathers, terrains, places, sides, enters } of rulesets) {
 	console.log(`${name}: ${formats.length} formats, ${weathers.length} weathers, ${terrains.length} terrains, ${places.length} Fields, ${sides.length} conditions, ${enters.length} abilities on coming in`);
 }

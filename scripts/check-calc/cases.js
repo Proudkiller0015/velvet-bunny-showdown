@@ -29,8 +29,9 @@ const NOT_NOW = ['Imposter', "Queen's Morph", 'Truant', 'Lazy'];
 exports.make = (ruleset, dex, info, { seed = 1, size = 1, only } = {}) => {
 	const roll = dice(seed);
 	const cases = [];
-	const cap = thing => thing.isNonstandard === 'CAP' || thing.isNonstandard === 'Custom';
-	const own = thing => (ruleset === 'fangames' ? thing.game || thing.num < 0 : ruleset === 'rp' ? thing.num < 0 : false);
+	const cap = thing => ['CAP', ...(ruleset === 'official' ? ['Custom'] : [])].includes(thing.isNonstandard) || (!info.past && (['Past', 'Future', 'LGPE', 'Gigantamax'].includes(thing.isNonstandard) || thing.gen > info.gen));
+	// (In a game's own format the official Pokemon are its own too: it changed them.)
+	const own = thing => (!info.past ? true : ruleset === 'fangames' ? thing.game || thing.num < 0 : ruleset === 'rp' ? thing.num < 0 : false);
 	const species = dex.species.all().filter(s => s.exists && !cap(s) && !s.isCosmeticForme && !/Gmax$/.test(s.forme) && s.baseStats.hp > 1 && !/Totem|Starter|^Pikachu-|Eternamax/.test(s.name));
 	const attacks = dex.moves.all().filter(m => m.exists && !cap(m) && m.category !== 'Status' && !m.isZ && !m.isMax && !m.realMove && !NO_ONE_ANSWER.includes(m.id) && !m.ohko);
 	const abilities = dex.abilities.all().filter(a => a.exists && !cap(a) && a.id !== 'noability');
@@ -41,7 +42,7 @@ exports.make = (ruleset, dex, info, { seed = 1, size = 1, only } = {}) => {
 	const some = () => (mine.length && roll.chance(0.5) ? roll.one(mine) : roll.one(species));
 	const natures = ['Adamant', 'Modest', 'Bold', 'Calm', 'Jolly', 'Timid', 'Serious', 'Brave', 'Quiet'];
 	const evs = () => ({ hp: roll.one([0, 4, 252]), atk: roll.one([0, 100, 252]), def: roll.one([0, 4, 252]), spa: roll.one([0, 100, 252]), spd: roll.one([0, 4, 252]), spe: roll.one([0, 60, 252]) });
-	const mon = (s, more = {}) => ({ species: s.name, ability: roll.one(Object.values(s.abilities)), nature: roll.one(natures), evs: evs(), gender: s.gender || roll.one(['M', 'F']), ...more });
+	const mon = (s, more = {}) => ({ species: s.name, ability: roll.one(Object.values(s.abilities)), nature: roll.one(natures), evs: evs(), gender: s.gender || roll.one(['M', 'F']), ...(info.level ? { level: info.level } : {}), ...more });
 	/** An attack that suits it: of its own types more often than not. */
 	const attack = s => {
 		const suits = attacks.filter(m => s.types.includes(m.type));
@@ -81,8 +82,8 @@ exports.make = (ruleset, dex, info, { seed = 1, size = 1, only } = {}) => {
 	const plain = item => !/ite( [XYZ])?$|ium Z$/.test(item.name) || item.game;
 	for (const item of items) {
 		if (!plain(item) && !own(item)) continue;
-		const users = (item.itemUser || []).map(name => dex.species.get(name)).filter(s => s.exists);
-		const formes = item.megaStone ? Object.values(item.megaStone).map(name => dex.species.get(name)).filter(s => s.exists) : [];
+		const users = (item.itemUser || []).map(name => dex.species.get(name)).filter(s => s.exists && !cap(s));
+		const formes = item.megaStone ? Object.values(item.megaStone).map(name => dex.species.get(name)).filter(s => s.exists && !cap(s)) : [];
 		for (const i of times(own(item) ? 6 : 2)) {
 			const s = formes.length ? roll.one(formes) : users.length ? roll.one(users) : some();
 			if (i % 3 !== 2) add('items', item.name, { attacker: mon(s, { item: item.name, ...state(i) }), defender: mon(some()), move: attack(s), ...around(i) });
@@ -100,7 +101,7 @@ exports.make = (ruleset, dex, info, { seed = 1, size = 1, only } = {}) => {
 	}
 	for (const room of ['gravity', 'wonderroom', 'magicroom']) for (const i of times(12)) add('conditions', room, { attacker: mon(some(), i % 2 ? { item: 'Life Orb' } : {}), defender: mon(some()), move: roll.one(attacks).name, rooms: [room] });
 	// (The fan games' formats have the Terastal Clause.)
-	if (ruleset !== 'fangames') for (const type of dex.types.all().filter(t => !t.isNonstandard && t.name !== 'Stellar')) for (const i of times(4)) {
+	if (ruleset !== 'fangames' && info.gen > 8) for (const type of dex.types.all().filter(t => !t.isNonstandard && t.name !== 'Stellar')) for (const i of times(4)) {
 		const tera = { tera: type.name };
 		add('Tera', type.name, { attacker: mon(some(), tera), defender: mon(some()), move: i % 2 ? 'Tera Blast' : attack({ types: [type.name] }), tera: true });
 	}

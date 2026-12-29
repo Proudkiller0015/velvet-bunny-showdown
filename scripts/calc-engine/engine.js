@@ -30,12 +30,14 @@ function formatOf(mod, doubles) {
 	const id = `calc${mod}${doubles ? 'doubles' : ''}`;
 	if (formats[id]) return formats[id];
 	const { RuleTable } = require('./sim/dex-formats');
-	return formats[id] = { id, name: 'Calculator', effectType: 'Format', mod, gameType: doubles ? 'doubles' : 'singles', playerCount: 2, ruleset: [], banlist: [], ruleTable: new RuleTable(), exists: true, battle: rules[mod] && rules[mod].overflows === false ? { trunc: Math.trunc } : undefined };
+	const ruleTable = new RuleTable();
+	for (const rule of (rules[mod] && rules[mod].rules) || []) ruleTable.set(rule, '');
+	return formats[id] = { id, name: 'Calculator', effectType: 'Format', mod, gameType: doubles ? 'doubles' : 'singles', playerCount: 2, ruleset: [], banlist: [], ruleTable, exists: true, battle: rules[mod] && rules[mod].overflows === false ? { trunc: Math.trunc } : undefined };
 }
 function dexOf(mod) {
 	const { Dex } = require('./sim/dex');
-	// (The dex lists its mods once, and this one's file may have come since.)
-	if (!Dex.dexes[mod]) Dex.dexes[mod] = new Dex.ModdedDex(mod);
+	// (The dex lists its mods once, and this one's file and its parents' may have come since.)
+	if (!Dex.dexes[mod]) for (const here of fs.readdirSync('/data/mods')) if (!Dex.dexes[here]) Dex.dexes[here] = new Dex.ModdedDex(here);
 	return Dex.mod(mod);
 }
 

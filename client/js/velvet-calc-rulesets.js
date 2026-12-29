@@ -8,6 +8,7 @@ window.VELVET_RULESETS = [
 		"id": "rp",
 		"name": "RP",
 		"mod": "gen9rp",
+		"gen": 9,
 		"formats": [
 			"gen9rpbattle",
 			"gen9rpcustomgame",
@@ -33,6 +34,8 @@ window.VELVET_RULESETS = [
 			"gen9rppu",
 			"gen9rpzu"
 		],
+		"past": true,
+		"parts": [],
 		"brings": {
 			"Delta Stream": ["deltastream", ""],
 			"Desolate Land": ["desolateland", ""],
@@ -86,8 +89,10 @@ window.VELVET_RULESETS = [
 	},
 	{
 		"id": "fangames",
-		"name": "Fangames",
+		"name": "All Fangames",
+		"group": "Fangames",
 		"mod": "gen9partner",
+		"gen": 9,
 		"formats": [
 			"gen9rejuvenationreborn",
 			"gen9infinity",
@@ -106,6 +111,8 @@ window.VELVET_RULESETS = [
 			"gen9allfangames",
 			"gen9fields"
 		],
+		"past": true,
+		"parts": [],
 		"brings": {
 			"Delta Stream": ["deltastream", ""],
 			"Desolate Land": ["desolateland", ""],
@@ -193,6 +200,200 @@ window.VELVET_RULESETS = [
 			["soundbarrier", "Sound Barrier"],
 			["on:tarshot", "Tar Shot"],
 			["on:zealousdance", "Zealous Dance"]
+		]
+	},
+	{
+		"id": "gen6infinity",
+		"name": "Infinity OU",
+		"group": "Fangames",
+		"mod": "gen6infinity",
+		"gen": 6,
+		"formats": [
+			"gen6infinityou"
+		],
+		"parts": [
+			"gen6",
+			"gen7",
+			"gen8"
+		],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["snowscape", ""],
+			"Hadron Engine": ["", "electricterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword"
+		],
+		"weathers": [],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
+	},
+	{
+		"id": "gen6uranium",
+		"name": "Uranium OU",
+		"group": "Fangames",
+		"mod": "gen6uranium",
+		"gen": 6,
+		"formats": [
+			"gen6uraniumou"
+		],
+		"parts": [
+			"gen6",
+			"gen7",
+			"gen8"
+		],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["hail", ""],
+			"Hadron Engine": ["", "electricterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Stormbringer": ["thunderstorm", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword",
+			"Petrify"
+		],
+		"weathers": [
+			["fallout", "Fallout"],
+			["thunderstorm", "Thunderstorm"]
+		],
+		"terrains": [
+			["stickyterrain", "Sticky Terrain"]
+		],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
+	},
+	{
+		"id": "gen6insurgence",
+		"name": "Insurgence OU",
+		"group": "Fangames",
+		"mod": "gen6insurgence",
+		"gen": 6,
+		"formats": [
+			"gen6insurgenceou"
+		],
+		"level": 120,
+		"parts": [
+			"gen6",
+			"gen7",
+			"gen8"
+		],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["hail", ""],
+			"Hadron Engine": ["", "electricterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Noctem": ["newmoon", ""],
+			"Sleet": ["hail", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword",
+			"Unleafed",
+			"Chlorofury"
+		],
+		"weathers": [
+			["newmoon", "New Moon"]
+		],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
+	},
+	{
+		"id": "gen6blazingemerald",
+		"name": "Blazing Emerald OU",
+		"group": "Fangames",
+		"mod": "gen6blazingemerald",
+		"gen": 6,
+		"formats": [
+			"gen6blazingemeraldou"
+		],
+		"parts": [
+			"gen6",
+			"gen7",
+			"gen8"
+		],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Forecast": ["sunnyday", ""],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["hail", ""],
+			"Hadron Engine": ["", "electricterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Sky Scourge": ["eclipse", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword"
+		],
+		"weathers": [
+			["eclipse", "Eclipse"]
+		],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
 		]
 	}
 ];

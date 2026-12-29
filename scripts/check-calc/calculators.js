@@ -32,12 +32,12 @@ const ON = { charge: 'isCharge', foresight: 'isForesight', helpinghand: 'isHelpi
 const OFF = ['Flash Fire', 'Minus', 'Plus', 'Unburden', 'Analytic', 'Stakeout', 'Electromorphosis'];
 
 /** One case, as the page would put it. `came` is the weather and terrain the two bring, which the page ticks by itself. */
-function ask({ calc }, c, came) {
-	const gen = calc.Generations.get(9);
-	const table = calc.MOVES[9][c.move];
+function ask({ calc, GEN }, c, came) {
+	const gen = calc.Generations.get(GEN);
+	const table = calc.MOVES[GEN][c.move];
 	if (!table) throw new Error(`no such move: ${c.move}`);
 	const pokemon = (mon, moves) => {
-		if (!calc.SPECIES[9][mon.species] && !gen.species.get(calc.toID(mon.species))) throw new Error(`no such Pokemon: ${mon.species}`);
+		if (!calc.SPECIES[GEN][mon.species] && !gen.species.get(calc.toID(mon.species))) throw new Error(`no such Pokemon: ${mon.species}`);
 		const make = curHP => new calc.Pokemon(gen, mon.species, {
 			level: mon.level || 100, ability: mon.ability, abilityOn: !OFF.includes(mon.ability), item: mon.item || '', nature: mon.nature || 'Serious', gender: mon.gender || undefined,
 			evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, ...mon.evs }, ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31, ...mon.ivs },
@@ -54,7 +54,7 @@ function ask({ calc }, c, came) {
 	};
 	const attacker = pokemon(c.attacker, [new calc.Move(gen, c.move)]);
 	const defender = pokemon(c.defender, []);
-	const several = Array.isArray(table.multihit) ? 3 : table.multihit;
+	const several = Array.isArray(table.multihit) ? (c.attacker.ability === 'Skill Link' ? 5 : c.attacker.item === 'Loaded Dice' ? 4 : 3) : table.multihit;
 	const move = new calc.Move(gen, c.move, {
 		ability: c.attacker.ability, item: c.attacker.item, isCrit: !!(c.crit || table.willCrit), hits: several, isStellarFirstUse: true,
 		overrides: { basePower: table.bp, type: table.type, category: table.category },
@@ -80,19 +80,22 @@ function ask({ calc }, c, came) {
 }
 
 /** Whether everything in a case is in its menus. */
-const knows = calc => c => !!calc.MOVES[9][c.move] && [c.attacker, c.defender].every(mon => calc.SPECIES[9][mon.species] && calc.ABILITIES[9].includes(mon.ability) && (!mon.item || calc.ITEMS[9].includes(mon.item)));
+const knows = ({ calc, GEN }) => c => !!calc.MOVES[GEN][c.move] && [c.attacker, c.defender].every(mon => calc.SPECIES[GEN][mon.species] && calc.ABILITIES[GEN].includes(mon.ability) && (!mon.item || calc.ITEMS[GEN].includes(mon.item)));
 
 /** The page's calculator with one of our rulesets on, or 'official'. */
 exports.page = (ruleset, official = path.join(CLIENT, 'calc', 'official', 'calc')) => {
 	const ours = [path.join(CLIENT, 'js', 'velvet-calc-rulesets.js'), path.join(CLIENT, 'js', 'velvet-calc.js')];
 	const id = ruleset === 'fields' ? 'fangames' : ruleset;
-	if (id !== 'official') ours.push(path.join(CLIENT, 'calc', 'engine.js'), path.join(CLIENT, 'calc', `${id}.js`));
 	const context = load(official, ours);
+	const said = context.VELVET_RULESETS.find(r => r.id === id);
+	if (said) for (const file of ['engine', ...said.parts, id]) vm.runInContext(fs.readFileSync(path.join(CLIENT, 'calc', `${file}.js`), 'utf8'), context, { filename: `${file}.js` });
+	context.GEN = said ? said.gen : 9;
 	context.VelvetCalc.use(id === 'official' ? '' : id);
-	return { calc: context.calc, knows: knows(context.calc), ask: (c, came) => ask(context, c, came) };
+	return { calc: context.calc, knows: knows(context), ask: (c, came) => ask(context, c, came) };
 };
 /** Other files than today's in our own place: for a before and after. */
 exports.older = (official, ...ours) => {
 	const context = load(official, ours);
-	return { calc: context.calc, knows: knows(context.calc), ask: (c, came) => ask(context, c, came) };
+	context.GEN = 9;
+	return { calc: context.calc, knows: knows(context), ask: (c, came) => ask(context, c, came) };
 };
