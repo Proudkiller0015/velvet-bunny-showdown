@@ -72,7 +72,8 @@
 		// An ability with a tick box that is off is given to the calculation as another one.
 		var ability = pokemon.dirtyAbility || pokemon.ability;
 		var off = ability && theirs.ability !== ability;
-		if (off) theirs.ability = ability;
+		// (Protean with its box empty has changed its type already.)
+		if (off && ability !== 'Protean' && ability !== 'Libero') theirs.ability = ability;
 		return off;
 	}
 
@@ -113,6 +114,8 @@
 			});
 		}
 		there.velvet = { place: place };
+		// Showdex has whoever is out on the way out, which only Pursuit would notice.
+		there.attackerSide.isSwitching = there.defenderSide.isSwitching = undefined;
 		[['attackerSide', about.player, about.pokemon], ['defenderSide', about.opponent, about.foe]].forEach(function (one) {
 			var conditions = (battle && one[1] && battle[one[1].sideid] || {}).sideConditions || {};
 			var volatiles = one[2].volatiles || {};
