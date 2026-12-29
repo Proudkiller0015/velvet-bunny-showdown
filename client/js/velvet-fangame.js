@@ -130,7 +130,10 @@
 			for (var id in window.BattleItems) if (stone(id)) items[id] = 1;
 			typed.velvetHidden = Object.assign({}, typed.velvetHidden, { item: items });
 		}
-		typed.getTier = function (species) { return data.tierOf[species.id] || data.tierOf[toID(species.baseSpecies)] || 'Illegal'; };
+		typed.getTier = function (species) {
+			var tier = data.tierOf[species.id] || data.tierOf[toID(species.baseSpecies)] || 'Illegal';
+			return tier.length > 5 && tier !== 'Illegal' ? '' : tier; // no room for a name beside the picture
+		};
 		var strip = function (rows) { return P.strip(rows, typed.velvetHidden); };
 
 		/** The client reads movepools from one table: for as long as it does, the game's are there. */

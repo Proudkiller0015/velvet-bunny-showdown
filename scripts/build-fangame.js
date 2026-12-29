@@ -131,8 +131,11 @@ function build(id) {
 	for (const [table, type, fields] of TABLES) {
 		const come = [], went = [];
 		for (const now of dex[table].all()) {
-			if (/^Hidden Power ./.test(now.name)) continue;
 			const was = plain[table].get(now.id);
+			if (/^Hidden Power ./.test(now.name)) { // (the types say it with the move itself; the lists show each one's power)
+				if (now.basePower !== was.basePower) out[table][now.id] = { basePower: now.basePower };
+				continue;
+			}
 			const legal = there(now) && !ruleTable.isBanned(`${type}:${now.id}`);
 			const official = Dex[table].get(now.id).exists;
 			if (!official) {
