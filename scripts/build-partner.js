@@ -117,6 +117,18 @@ for (const [key, table] of [['move', 'moves'], ['ability', 'abilities']]) for (c
 // What the client says and shows beyond names and descriptions.
 const TEXT = {
 	arenitewall: { start: '  A wall of sand rose around {TEAM}!', end: "  {TEAM}'s wall of sand crumbled!" },
+	fallout: {
+		weatherName: 'Fallout', start: '  Nuclear fallout came down!', end: '  The nuclear fallout cleared.',
+		upkeep: '  (The nuclear fallout goes on.)', damage: '  {POKEMON} is hurt by the nuclear fallout!',
+	},
+	thunderstorm: {
+		weatherName: 'Thunderstorm', start: '  A thunderstorm broke out!', end: '  The thunderstorm passed.',
+		upkeep: '  (The thunderstorm is raging.)', damage: '  {POKEMON} is struck by lightning!',
+	},
+	stickyterrain: {
+		start: '  The battlefield got sticky!', end: '  The stickiness disappeared from the battlefield!',
+		activate: '  {POKEMON} is protected by the Sticky Terrain!',
+	},
 	resuscitation: { activate: '  {POKEMON} came back in its Zombie Form!' },
 	...Object.fromEntries(partner.ITEM_IDS.filter(id => id.endsWith('crest')).map(id => [id, { activate: "  {POKEMON}'s Crest lit up!" }])),
 };
@@ -146,6 +158,18 @@ const LIKE = {
 	omniblast: 'thunder', terraforce: 'eruption', supremecannon: 'blizzard', transcendentsword: 'sunsteelstrike',
 	infinityarrow: 'thunderbolt', nailcrusher: 'metalclaw', dinokick: 'highjumpkick', compostbomber: 'sludgebomb',
 	necromagic: 'drainingkiss', anvilsmash: 'earthquake', vulcanshammer: 'gigatonhammer',
+	// Uranium.
+	atomicpunch: 'plasmafists', expunge: 'gunkshot', fallout: 'poisongas', fissionburst: 'explosion', gammaray: 'signalbeam', halflife: 'naturesmadness',
+	nuclearslash: 'nightslash', nuclearwaste: 'toxic', nuclearwind: 'hurricane', protonbeam: 'hyperbeam', quantumleap: 'phantomforce', radioacid: 'acidspray',
+	causticbreath: 'dragonpulse', coralbreak: 'muddywater', drainlife: 'leechlife', flameimpact: 'firepunch', gemstoneglimmer: 'powergem', getlucky: 'psyshock',
+	goldenfist: 'forcepalm', infernalblade: 'bitterblade', instantcrush: 'extrasensory', laserpulse: 'triattack', metalcruncher: 'behemothbash', metalwhip: 'irontail',
+	skyfall: 'aeroblast', stickyterrain: 'psychicterrain', subduction: 'earthquake', suddenstrike: 'suckerpunch', thunderstorm: 'raindance',
+};
+// How a weather or terrain of theirs looks: an official one's picture in another colour, and the colour of its name.
+const FIELDS = {
+	fallout: ['weather-sandstorm.png', '#8FE36B', '#1E4A12'],
+	thunderstorm: ['weather-raindance.jpg', '#8F8FB8', '#2A2A55'],
+	stickyterrain: ['weather-mistyterrain.png', '#B98AD6', '#3F1257'],
 };
 for (const id of partner.MOVE_IDS) if (!LIKE[id] || !Dex.moves.get(LIKE[id]).exists) throw new Error(`no animation for ${id}`);
 
@@ -168,7 +192,7 @@ for (const [game, { move, ability, item }] of Object.entries(games)) {
 	write(game, {
 		species: only(species, members), moves: only(moves, move), abilities: only(abilities, ability), items: only(items, item),
 		art: Object.fromEntries(Object.entries(art).filter(([key]) => members.includes(key.replace(/-f$/, '')))),
-		anims: only(LIKE, move), text: only(TEXT, [...move, ...ability, ...item]),
+		anims: only(LIKE, move), fields: only(FIELDS, move), text: only(TEXT, [...move, ...ability, ...item]),
 		search: search.filter(row => mine.has(`${row[1]}:${row[0]}`)), aliases: aliases.filter(row => mine.has(`${row[1]}:${row[2]}`)),
 	});
 	const letters = id => {

@@ -4,12 +4,13 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "4a3f2e67",
+	"version": "886ab00b",
 	"formats": {
 		"gen9partnereverything": "",
 		"gen9partnerrejuvenationreborn": "rejuvenationreborn",
 		"gen9partnerinfinity": "infinity",
-		"gen9partnerdigimon": "digimon"
+		"gen9partnerdigimon": "digimon",
+		"gen9partneruranium": "uranium"
 	},
 	"games": {
 		"rejuvenationreborn": {
@@ -279,6 +280,78 @@ window.VelvetPartner = {
 			],
 			"ability": [],
 			"item": []
+		},
+		"uranium": {
+			"name": "Uranium",
+			"short": "Uran",
+			"move": [
+				"atomicpunch",
+				"expunge",
+				"fallout",
+				"fissionburst",
+				"gammaray",
+				"halflife",
+				"nuclearslash",
+				"nuclearwaste",
+				"nuclearwind",
+				"protonbeam",
+				"quantumleap",
+				"radioacid",
+				"causticbreath",
+				"coralbreak",
+				"drainlife",
+				"flameimpact",
+				"gemstoneglimmer",
+				"getlucky",
+				"goldenfist",
+				"infernalblade",
+				"instantcrush",
+				"laserpulse",
+				"metalcruncher",
+				"metalwhip",
+				"skyfall",
+				"stickyterrain",
+				"subduction",
+				"suddenstrike",
+				"thunderstorm"
+			],
+			"ability": [
+				"acceleration",
+				"atomizate",
+				"bloodlust",
+				"deepfreeze",
+				"disenchant",
+				"elementalist",
+				"energizate",
+				"geigersense",
+				"infuriate",
+				"lazy",
+				"leadskin",
+				"petrify",
+				"quickcharge",
+				"rebuild",
+				"sharpcoral",
+				"soundboost",
+				"stormbringer"
+			],
+			"item": [
+				"arbokite",
+				"archillesite",
+				"baariettite",
+				"dramsamite",
+				"drilgannite",
+				"electruxolite",
+				"inflagetite",
+				"kiricornite",
+				"metalynxite",
+				"nuclearbaariettite",
+				"syrentite",
+				"unidentifiedfallenobject",
+				"whimsite"
+			],
+			"type": [
+				"nuclear"
+			]
 		}
 	}
 };

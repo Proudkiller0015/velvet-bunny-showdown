@@ -129,6 +129,7 @@ const PHYSICAL_PROBES = {
 	Ground: 'Earthquake', Flying: 'Brave Bird', Psychic: 'Zen Headbutt', Bug: 'U-turn',
 	Rock: 'Stone Edge', Ghost: 'Poltergeist', Dragon: 'Outrage', Dark: 'Knock Off',
 	Steel: 'Iron Head', Fairy: 'Play Rough',
+	Nuclear: 'Atomic Punch', // the Partner section's (data/velvet/partner-types.js)
 };
 const SPECIAL_PROBES = {
 	Normal: 'Hyper Voice', Fire: 'Flamethrower', Water: 'Surf', Electric: 'Thunderbolt',
@@ -136,6 +137,7 @@ const SPECIAL_PROBES = {
 	Ground: 'Earth Power', Flying: 'Air Slash', Psychic: 'Psychic', Bug: 'Bug Buzz',
 	Rock: 'Power Gem', Ghost: 'Shadow Ball', Dragon: 'Draco Meteor', Dark: 'Dark Pulse',
 	Steel: 'Flash Cannon', Fairy: 'Moonblast',
+	Nuclear: 'Radioacid',
 };
 
 /**
@@ -158,6 +160,7 @@ const FIXED_DAMAGE = {
 	'Seismic Toss': a => a.level,
 	'Night Shade': a => a.level,
 	'Super Fang': (a, d, hp) => Math.floor(hp / 2),
+	'Half-Life': (a, d, hp) => Math.floor(hp / 2), // the Partner section's
 	'Ruination': (a, d, hp) => Math.floor(hp / 2),
 	"Nature's Madness": (a, d, hp) => Math.floor(hp / 2),
 	'Dragon Rage': () => 40,

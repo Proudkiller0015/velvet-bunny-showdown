@@ -61,14 +61,16 @@ const FIX = {
 	togemon: { evos: ['Lillymon'] }, lillymon: { prevo: 'Togemon' }, numemon: { evos: ['Monzaemon'] }, monzaemon: { prevo: 'Numemon' },
 	seadramon: { evos: ['MegaSeadramon'] }, skullgreymon: { evos: ['Machinedramon'] },
 	megakabuterimon: { evoType: 'levelFriendship', evoLevel: undefined },
+	corsoreefnuclear: { prevo: null }, // from Corsola-Nuclear, which is not here
 };
 // The number of a Pokemon whose own is another's.
 const NUMS = {
+	actan: -6361,
 	// Pokemon Infinity's second lot, numbered from where the first one was still going.
 	skulkraken: -7539, viledoom: -7540, mortossum: -7541, shroomage: -7542, girafaraf: -7543, giragira: -7544, orcabyss: -7545, joltalope: -7546, mewthree: -7547,
 };
 // Moves spelled wrongly in a learnset.
-const MOVES = {};
+const MOVES = { transfrom: 'transform', vicegrip: 'visegrip' };
 const KEEP = ['types', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'color', 'eggGroups', 'canHatch',
 	'evoType', 'evoCondition', 'evoItem', 'evoMove', 'evoLevel', 'requiredItem', 'requiredItems', 'requiredAbility'];
 // What a Mega Evolves from where its name does not say.
@@ -77,6 +79,9 @@ const MEGA_OF = { urshifursmegar: 'Urshifu-Rapid-Strike' };
 const games = {};
 const sources = Object.fromEntries(Object.keys(GAMES).map(game => [game, JSON.parse(fs.readFileSync(path.join(ROOT, 'art', 'partner', `${game}.json`), 'utf8'))]));
 const everyone = Object.assign({}, ...Object.keys(GAMES).map(game => (games[game] = read(sources[game], game)).species));
+for (const [game, { species }] of Object.entries(games)) {
+	for (const id of Object.keys(species)) if (everyone[id].game !== game) throw new Error(`${id} is in ${game} and in ${everyone[id].game}`);
+}
 
 function read(source, game) {
 	const species = {};

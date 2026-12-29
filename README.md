@@ -338,3 +338,8 @@ config/              Showdown config, copied into the package before boot
 - Partner: Digimon: Bandai's Digimon (Akiyoshi Hongo, WiZ), as Pokemon by the Pokémon Infinity team; moving
   sprites and cries from Dawn's public sprite repository (Let's Go Digimon: Ashley the Pikachu and
   contributors), Flymon, Okuwamon and Wizardmon from Wikimon.
+- Partner: Uranium: Pokémon Uranium by ~JV~, Involuntary-Twitch and the Uranium team. The sprites the
+  Dawn / Chromatic server does not have, and the real back sprites, are from the
+  [Pokémon Uranium Wiki](https://pokemon-uranium.fandom.com) (CC BY-SA). Abilities, moves and weathers
+  ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown), MIT:
+  `data/velvet/partner-licenses.txt`.

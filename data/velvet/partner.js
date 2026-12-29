@@ -36,6 +36,7 @@ const GAMES = {
 	rejuvenationreborn: { name: 'Rejuvenation / Reborn', short: 'Rejuv' },
 	infinity: { name: 'Infinity', short: 'Infin' },
 	digimon: { name: 'Digimon', short: 'Digi' },
+	uranium: { name: 'Uranium', short: 'Uran' },
 };
 const EVERYTHING = 'Everything';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -173,10 +174,22 @@ exports.formatId = game => toID(`gen9partner${game ? GAMES[game].name : EVERYTHI
  * only: `ladder: false` keeps everyTierLadderable (showdown-config.js) from opening them to the ladder.
  */
 exports.formats = () => {
+	/**
+	 * The Evasion Abilities Clause, but for a Pokemon that has no other ability: Uranium's Pufluff would be
+	 * legal nowhere. (The clause's own ban is lifted by `unbanlist`.)
+	 */
+	const EVASIVE = ['Sand Veil', 'Snow Cloak'];
+	const evasive = (dex, set) => {
+		const species = dex.species.get(set.species);
+		const ability = dex.abilities.get(set.ability).name;
+		if (!EVASIVE.includes(ability) || Object.values(species.abilities).every(name => EVASIVE.includes(name))) return [];
+		return [`${set.name || species.name}'s ability ${ability} is banned by Evasion Abilities Clause.`];
+	};
 	const common = {
 		mod: exports.MOD.id,
 		// National Dex refuses Light of Ruin by name; here Angemon and MagnaAngemon learn it.
 		ruleset: ['Standard NatDex', 'Terastal Clause', '+Light of Ruin'],
+		unbanlist: EVASIVE,
 		ladder: false,
 		searchShow: false,
 		challengeShow: true,
@@ -190,7 +203,7 @@ exports.formats = () => {
 			desc: `Only the custom Pok&eacute;mon of ${game === 'misc' ? 'no fan game in particular' : GAMES[game].name}. Unranked.`,
 			partnerGame: game, // read by the bot's team builder too
 			onValidateSet(set) {
-				const problems = [];
+				const problems = evasive(this.dex, set);
 				const species = this.dex.species.get(set.species);
 				const item = this.dex.items.get(set.item);
 				// An official Pokemon plays here as what it Mega Evolves into with a stone of this game's.
@@ -200,7 +213,14 @@ exports.formats = () => {
 				return problems;
 			},
 		})),
-		{ ...common, name: `[Gen 9] Partner: ${EVERYTHING}`, desc: 'National Dex plus every custom Pok&eacute;mon of the Partner section, of every fan game. Unranked.' },
+		{
+			...common,
+			name: `[Gen 9] Partner: ${EVERYTHING}`,
+			desc: 'National Dex plus every custom Pok&eacute;mon of the Partner section, of every fan game. Unranked.',
+			onValidateSet(set) {
+				return evasive(this.dex, set);
+			},
+		},
 	];
 };
 /** Ids: those that can be picked, and the battle-only ones. */

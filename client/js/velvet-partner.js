@@ -123,6 +123,7 @@
 		whenReady(function () { return rows(window.BattleItems, data.items); });
 		whenReady(function () { return addText(data); });
 		whenReady(function () { return addAnims(data.anims); });
+		addFields(data.fields);
 		whenReady(function () { return addSearch(data.search, data.aliases); });
 	}
 	/**
@@ -209,6 +210,7 @@
 
 	// ---- Text and animations.
 
+	var WEATHERS = {};   // theirs: five turns, and nothing lengthens them
 	function addText(data) {
 		var en = window.BattleText && window.BattleText.en;
 		if (!en || !en.Moves || !en.Abilities || !en.Items) return false;
@@ -220,14 +222,30 @@
 				entry.shortDesc = t[1][id].shortDesc;
 				var lines = data.text && data.text[id];
 				for (var line in lines || {}) entry[line] = lines[line];
+				// A weather's name and its "is hurt by" are looked for among the weathers.
+				if (lines && lines.weatherName && en.Default) { en.Default[id] = lines; WEATHERS[id] = 1; }
 			}
 		});
+	}
+	/** The background of a weather or terrain of theirs: { id: [an official one's picture, its colour, the text's] }. */
+	function addFields(fields) {
+		var css = '';
+		for (var id in fields || {}) {
+			css += '.' + id + 'weather{background:' + fields[id][1] + ' url(' + Dex.resourcePrefix + 'fx/' + fields[id][0] + ') no-repeat scroll left top;' +
+				'background-blend-mode:multiply;color:' + fields[id][2] + '}';
+		}
+		if (css) document.head.appendChild(document.createElement('style')).textContent = css;
 	}
 	/** A move of theirs is animated as an official one like it. */
 	function addAnims(anims) {
 		var table = window.BattleMoveAnims;
 		if (!table || !table.tackle) return false;
-		for (var id in anims || {}) if (!table[id] && table[anims[id]] && table[anims[id]].anim) table[id] = { anim: table[anims[id]].anim };
+		for (var id in anims || {}) {
+			var like = table[anims[id]];
+			if (table[id] || !like || !like.anim) continue;
+			table[id] = { anim: like.anim };
+			if (like.prepareAnim) table[id].prepareAnim = like.prepareAnim;   // the turn it charges
+		}
 	}
 
 	// ---- The teambuilder's search.
@@ -427,6 +445,16 @@
 		proto.runMajor = function (args) {
 			if (args[0] === 'tier' && P.isFormat(args[1])) P.need(P.gameOf(args[1]));
 			return runMajor.apply(this, arguments);
+		};
+		var changeWeather = proto.changeWeather;
+		proto.changeWeather = function (weather, poke, isUpkeep) {
+			if (!isUpkeep && WEATHERS[window.toID(weather)]) {
+				changeWeather.apply(this, arguments);
+				this.weatherTimeLeft = 5;
+				this.weatherMinTimeLeft = 0;
+				return this.scene.updateWeather();
+			}
+			return changeWeather.apply(this, arguments);
 		};
 		// The client takes "0 fnt" as final and would draw the Zombie Form with an empty HP bar.
 		var runMinor = proto.runMinor;
