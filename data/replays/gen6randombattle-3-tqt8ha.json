@@ -1,0 +1,12 @@
+{
+	"id": "gen6randombattle-3-tqt8ha",
+	"format": "[Gen 6] Random Battle",
+	"players": [
+		"Bunny Easy",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆0p9o9i8\n|t:|1798558907\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1000\n|player|p2|0p9o9i8|170|1000\n|gen|6\n|tier|[Gen 6] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798558907\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Audino|Audino, L91, F|100/100\n|switch|p2a: Hypno|Hypno, L96, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798558917\n|move|p2a: Hypno|Thunder Wave|p1a: Audino\n|-status|p1a: Audino|par\n|move|p1a: Audino|Toxic|p2a: Hypno\n|-status|p2a: Hypno|tox\n|\n|-damage|p2a: Hypno|95/100 tox|[from] psn\n|upkeep\n|turn|2\n|\n|t:|1798558927\n|move|p2a: Hypno|Psychic|p1a: Audino\n|-damage|p1a: Audino|74/100 par\n|-unboost|p1a: Audino|spd|1\n|move|p1a: Audino|Knock Off|p2a: Hypno\n|-supereffective|p2a: Hypno\n|-damage|p2a: Hypno|61/100 tox\n|-enditem|p2a: Hypno|Leftovers|[from] move: Knock Off|[of] p1a: Audino\n|\n|-damage|p2a: Hypno|49/100 tox|[from] psn\n|upkeep\n|turn|3\n|\n|t:|1798558931\n|move|p2a: Hypno|Psychic|p1a: Audino\n|-damage|p1a: Audino|29/100 par\n|-unboost|p1a: Audino|spd|1\n|move|p1a: Audino|Knock Off|p2a: Hypno\n|-supereffective|p2a: Hypno\n|-damage|p2a: Hypno|21/100 tox\n|\n|-damage|p2a: Hypno|3/100 tox|[from] psn\n|upkeep\n|turn|4\n|\n|t:|1798558937\n|move|p2a: Hypno|Psychic|p1a: Audino\n|-damage|p1a: Audino|0 fnt\n|faint|p1a: Audino\n|\n|-damage|p2a: Hypno|0 fnt|[from] psn\n|faint|p2a: Hypno\n|upkeep\n|\n|t:|1798558949\n|switch|p2a: Ferrothorn|Ferrothorn, L71, M|100/100\n|switch|p1a: Manectric|Manectric, L78, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798558953
+}
