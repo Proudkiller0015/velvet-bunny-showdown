@@ -149,18 +149,9 @@ const FORMAT = {
 	},
 };
 
-function patch({ Moves, Abilities, Items, Conditions, TypeChart }, change) {
+/** Frostbite in every move that would freeze. Radical Red has it so too. */
+function frostbites(Moves) {
 	const set = (table, id, row) => { table[id] = { ...table[id], ...row }; };
-	const inside = (table, id, key, wrap) => { table[id] = { ...table[id], condition: { ...table[id].condition, [key]: wrap(table[id].condition[key]) } }; };
-
-	TypeChart.fairy = { ...TypeChart.fairy, damageTaken: { ...TypeChart.fairy.damageTaken, Bug: 1 } };
-	TypeChart.ice = { ...TypeChart.ice, damageTaken: { ...TypeChart.ice.damageTaken, Water: 2 } };
-
-	// Statuses.
-	change(Conditions, 'slp', 'onStart', own => function (...args) {
-		own.apply(this, args);
-		this.effectState.startTime = this.effectState.time = 3;
-	});
 	const warm = secondary => (secondary && secondary.status === 'frz' ? { ...secondary, status: 'frb' } : secondary);
 	for (const [id, move] of Object.entries(Moves)) {
 		if (move.status === 'frz') set(Moves, id, { status: 'frb' });
@@ -174,6 +165,21 @@ function patch({ Moves, Abilities, Items, Conditions, TypeChart }, change) {
 		set(Moves, id, says(`${chance}% chance to frostbite the target.${more}`));
 	}
 	set(Moves, 'triattack', { secondary: { chance: 20, onHit(target, source) { target.trySetStatus(this.sample(['brn', 'par', 'frb']), source); } }, ...says('20% chance to paralyze, burn or frostbite the target.') });
+}
+
+function patch({ Moves, Abilities, Items, Conditions, TypeChart }, change) {
+	const set = (table, id, row) => { table[id] = { ...table[id], ...row }; };
+	const inside = (table, id, key, wrap) => { table[id] = { ...table[id], condition: { ...table[id].condition, [key]: wrap(table[id].condition[key]) } }; };
+
+	TypeChart.fairy = { ...TypeChart.fairy, damageTaken: { ...TypeChart.fairy.damageTaken, Bug: 1 } };
+	TypeChart.ice = { ...TypeChart.ice, damageTaken: { ...TypeChart.ice.damageTaken, Water: 2 } };
+
+	// Statuses.
+	change(Conditions, 'slp', 'onStart', own => function (...args) {
+		own.apply(this, args);
+		this.effectState.startTime = this.effectState.time = 3;
+	});
+	frostbites(Moves);
 	// The fangs' flinch is only for the first turn, in which nobody flinches.
 	for (const [id, status, word] of [['icefang', 'frb', 'frostbite'], ['firefang', 'brn', 'burn'], ['thunderfang', 'par', 'paralyze']]) {
 		set(Moves, id, { secondaries: undefined, secondary: { chance: 10, status }, ...says(`10% chance to ${word} the target.`) });
@@ -484,4 +490,4 @@ function patch({ Moves, Abilities, Items, Conditions, TypeChart }, change) {
 	set(Items, 'quickclaw', { onBasePower() { if (this.effectState.quick === this.turn) return this.chainModify([4915, 4096]); }, ...says('Each turn, 20% chance to move first in its priority bracket, with 1.2x power.') });
 }
 
-module.exports = { ABILITIES, ITEMS, FORMAT, patch };
+module.exports = { ABILITIES, ITEMS, FORMAT, patch, frostbites };

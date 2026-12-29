@@ -27,8 +27,13 @@ const path = require('path');
 const partner = require('./partner.js');
 const types = require('./partner-types.js');
 
+const TYPES = ['Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
+const GEMS = TYPES.map(type => `${type} Gem`);
+const CRYSTALS = ['Buginium', 'Darkinium', 'Dragonium', 'Electrium', 'Fairium', 'Fightinium', 'Firium', 'Flyinium', 'Ghostium', 'Grassium', 'Groundium', 'Icium', 'Normalium', 'Poisonium', 'Psychium', 'Rockium', 'Steelium', 'Waterium', 'Cleanium', 'Elastium'].map(name => `${name} Z`);
+
 /**
  * `name` and `gen` make the format and the mod. `from`: the Partner section's games whose code it plays with.
+ * `all`: a movepool there is every move of the generation the Pokemon ever learned, not only in it.
  * `crit`: what a critical hit does, if not the generation's. `types`: theirs that exist in it. `rules`, `bans` and `unbans`: where they are not Dawn's usual ones.
  */
 const GAMES = {
@@ -43,6 +48,19 @@ const GAMES = {
 	untamed: { name: 'Untamed', gen: 8, from: ['untamed'], rules: ['Standard NatDex', 'Terastal Clause', 'Z-Move Clause', 'Dynamax Clause'], unbans: ['Sand Veil', 'Snow Cloak', 'Double Team', 'Minimize'] },
 	// Its own two moves that raise evasion go the way of Double Team, and Shadow Tag goes as in the generation's OU: Yamask and Cofagrigus, who have no other ability, are Uber for it.
 	blazingemerald: { name: 'Blazing Emerald', gen: 6, from: ['blazingemerald'], types: ['Neutral'], bans: ['Uber', 'AG', 'Shadow Tag', 'Audacity', 'Twirlenade'] },
+	// A National Dex: every Pokemon, move and item there ever was. Megas, and the Z-Crystals that are one Pokemon's.
+	sanctified: {
+		name: 'Sanctified', gen: 9, from: ['sanctified'], types: ['Clean', 'Elastic'], rules: ['Standard NatDex', 'Terastal Clause'],
+		bans: ['Uber', 'AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', "King's Rock", 'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Shed Tail', ...CRYSTALS],
+		unbans: ['Light of Ruin', ...GEMS],
+	},
+	// Its own list of Pokemon, with every move of the ninth generation they ever learned (`all`), and its own Megas alone.
+	espionage: {
+		name: 'Espionage', gen: 9, from: ['espionage'], all: true,
+		bans: ['Uber', 'AG', 'Arena Trap', 'Moody', 'Sand Veil', 'Shadow Tag', 'Snow Cloak', "King's Rock", 'Razor Fang', 'Baton Pass', 'Last Respects', 'Shed Tail'],
+	},
+	// There is no Terastallizing in it.
+	radicalred: { name: 'Radical Red', gen: 9, from: ['radicalred'], rules: ['Standard', 'Terastal Clause'] },
 };
 const BANS = ['Uber', 'AG'];
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -52,7 +70,7 @@ const modOf = id => `gen${GAMES[id].gen}${id}`;
 const nameOf = id => GAMES[id].format || `[Gen ${GAMES[id].gen}] ${GAMES[id].name} OU`;
 const FORMATS = Object.fromEntries(Object.keys(GAMES).map(id => [toID(nameOf(id)), id]));
 /** A forme that only plays where it is named: the others come with their Pokemon. */
-const APART = /^(Mega|Primal|Alola|Galar|Hisui|Paldea|Gmax)|-(Mega|Gmax)/;
+const APART = /^(Mega|Primal|Alola|Galar|Hisui|Paldea|Gmax|Totem|Starter|Eternamax)|-(Mega|Gmax|Totem)/;
 /** The server knows the tier above OU as Uber alone. */
 const TIERS = { OUBL: 'Uber' };
 
@@ -60,9 +78,13 @@ const data = id => JSON.parse(fs.readFileSync(path.join(__dirname, `fangame-${id
 /** What of a game is code, if anything. */
 const own = id => (fs.existsSync(path.join(__dirname, `fangame-${id}.js`)) ? require(`./fangame-${id}.js`) : {});
 
+/** Whether a way an official Pokemon learns a move is one here: the ninth generation asks for its own ways, except where `all` or a National Dex takes every one. */
+const counts = (id, how) => +how[0] <= GAMES[id].gen && (GAMES[id].gen < 9 || GAMES[id].all || exports.natdex(id) || +how[0] === 9);
+exports.counts = counts;
+
 /** Lay a game over its generation's tables. They hold the parent's entries by reference: replaced, never edited. */
 function apply(dex, id) {
-	const { gen, from, crit } = GAMES[id];
+	const { gen, from, crit, all } = GAMES[id];
 	const { code, game, list, unpack, change, stoneRow } = partner.parts;
 	const it = data(id);
 	const tables = dex.dataCache;
@@ -115,7 +137,8 @@ function apply(dex, id) {
 	}
 	adopt(Abilities, own(id).ABILITIES || {}, ability);
 	adopt(Moves, own(id).MOVES || {}, move);
-	adopt(Items, own(id).ITEMS || {}, item => ({ ...item, gen }));
+	const { ITEMS = {} } = own(id);
+	adopt(Items, typeof ITEMS === 'function' ? ITEMS(Items) : ITEMS, item => ({ ...item, gen }));
 	// What some of them have from yet another game.
 	for (const [of, what] of Object.entries(it.borrow || {})) {
 		const { ABILITIES = {}, MOVES = {} } = code(of);
@@ -141,9 +164,9 @@ function apply(dex, id) {
 		FormatsData[mon] = row(tierOf[mon] || tierOf[toID(s.battleOnly || s.baseSpecies)] || (s.evos ? (s.prevo ? 'NFE' : 'LC') : 'New'));
 		if (customs.has(mon)) continue;
 		if ((it.species || {})[mon] || dex.gen < 9) Pokedex[mon] = { ...s, ...(it.species || {})[mon], ...(late(s, gen) ? { gen } : {}) };
-		if (!(it.learnsets || {})[mon]) continue;
-		const { learnset = {} } = Learnsets[mon] || {};
-		learns(mon, () => Object.keys(learnset).filter(move => learnset[move].some(how => +how[0] <= gen)));
+		const { learnset } = Learnsets[mon] || {};
+		if (!(it.learnsets || {})[mon] && !(all && learnset)) continue;
+		learns(mon, () => Object.keys(learnset || {}).filter(move => learnset[move].some(how => counts(id, how))));
 	}
 	// The stones of Megas it does not have.
 	for (const [item, stone] of Object.entries(Items)) {
@@ -199,6 +222,8 @@ exports.scripts = id => {
 exports.GAMES = GAMES;
 exports.modOf = modOf;
 exports.nameOf = nameOf;
+/** A National Dex format: what is of the past is legal as well. */
+exports.natdex = id => ((GAMES[id] || {}).rules || []).includes('Standard NatDex');
 /** Which game's format a name or an id is, if it is one. */
 exports.gameOf = format => FORMATS[toID(String(format || '').split('@@@')[0])] || null;
 exports.isFormat = format => !!exports.gameOf(format);
@@ -229,11 +254,13 @@ exports.forget = (playing = [], used = () => false) => {
  */
 exports.draw = (id, turn = 0) => {
 	const { customs, tiers } = data(id);
-	const mine = new Set(words(customs));
+	// Espionage's own are all Megas: whoever has one.
+	const all = words(customs).every(mon => /mega/.test(mon));
+	const mine = new Set(words(customs).map(mon => (all ? mon.replace(/mega.*$/, '') : mon)));
 	const of = wanted => Object.entries(tiers).filter(([tier]) => wanted.test(tier)).flatMap(([, ids]) => words(ids)).filter(mon => !/mega/.test(mon));
 	const good = of(/^(OU|UUBL|UU|RUBL|RU)$/);
 	const official = good.filter(mon => !mine.has(mon));
-	let theirs = good.filter(mon => mine.has(mon));
+	let theirs = all ? [...mine] : good.filter(mon => mine.has(mon));
 	// A game whose own are mostly further down brings those of NU as well.
 	if (theirs.length < 10) theirs = [...theirs, ...of(/^(NUBL|NU)$/).filter(mon => mine.has(mon))];
 	const step = Math.max(1, Math.floor(official.length / Math.max(theirs.length, 30)));

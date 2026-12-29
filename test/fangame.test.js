@@ -431,6 +431,163 @@ const CASES = {
 			is(refused(mon('Hylarmos', [dex.species.getLearnsetData('hylarmos').learnset && Object.keys(dex.species.getLearnsetData('hylarmos').learnset)[0]])), null, 'its strongest are');
 		},
 	},
+	sanctified: {
+		'official moves as it has them': () => {
+			const moves = 'poisontail:tox:20 dragonclaw:atk:20 direclaw:psn:100 highhorsepower:flinch:10'.split(' ').map(row => row.split(':'));
+			for (const [id, what, chance] of moves) {
+				const { secondary } = dex.moves.get(id);
+				is([secondary.status || secondary.volatileStatus || Object.keys(secondary.boosts)[0], secondary.chance], [what, +chance], id);
+			}
+			is([dex.moves.get('acid').type, dex.moves.get('bounce').type, dex.moves.get('xscissor').critRatio, dex.moves.get('airslash').accuracy], ['Clean', 'Elastic', 2, 100], 'and in numbers');
+			const roar = battle(mon('Mew', ['roaroftime', 'splash'], NONE), mon('Snorlax', ['splash'], NONE));
+			turn(roar);
+			ok(roar.me.getMoveRequestData().moves[0].disabled && !roar.me.volatiles.mustrecharge, 'Roar of Time not twice, and no rest');
+			const wall = move => use(mon('Shuckle', [move], NONE), mon('Snorlax', ['splash'], NONE)).damage;
+			ok(wall('behemothbash') > 5 * wall('strength'), 'Behemoth Bash by Defense');
+			const b = battle(mon('Mew', ['aeroblast'], NONE), mon('Snorlax', ['splash'], NONE));
+			b.p1.addSideCondition('spikes', b.foe); b.p2.addSideCondition('reflect', b.foe); b.field.setTerrain('grassyterrain', b.me);
+			turn(b);
+			is([Object.keys(b.p1.sideConditions).length, Object.keys(b.p2.sideConditions).length, b.field.terrain, b.foe.boosts.evasion], [0, 0, '', -1], 'Aeroblast sweeps');
+			const dew = battle(mon('Mew', ['lifedew'], NONE), mon('Snorlax', ['splash'], NONE));
+			dew.me.hp = 1; turn(dew);
+			is(dew.me.hp, 1 + Math.round(dew.me.maxhp / 3), 'Life Dew');
+		},
+		'the moves only official Pokemon have': () => {
+			const at = move => use(mon('Mew', [move], NONE), mon('Snorlax', ['splash'], NONE));
+			for (const move of ['poisonhorn', 'beastrampage', 'emperorvine']) ok(at(move).damage > 0, move);
+			is([at('windchill').b.foe.status, dex.moves.get('windchill').accuracy], ['frz', 75], 'Windchill');
+			is([at('buffup').b.me.boosts.atk, at('emperorvine').b.me.boosts.atk, at('emperorvine').b.me.boosts.spa], [3, -1, 1], 'Buff Up and Emperor Vine');
+			is(at('forestsvoice').b.field.terrain, 'grassyterrain', "Forest's Voice");
+			const shock = battle(mon('Mew', ['lockonshock'], NONE), [mon('Mew', ['splash'], NONE), mon('Snorlax', ['splash'], NONE)]);
+			turn(shock, 'move 1', 'switch 2');
+			const came = shock.dealt[0].damage;
+			turn(shock);
+			near(came / shock.dealt[0].damage, 1.5, 'Lock-on Shock');
+			const pierce = battle(mon('Mew', ['wavepierce'], NONE), mon('Snorlax', ['protect'], NONE));
+			pierce.p2.addSideCondition('lightscreen', pierce.foe); turn(pierce);
+			ok(pierce.dealt[0].damage > 0 && !pierce.p2.sideConditions.lightscreen, 'Wave Pierce');
+		},
+		'its items': () => {
+			const at = (mine, move, foe, theirs = '') => use(mon(mine[0], [move], { ...NONE, item: mine[1] || '' }), mon(foe, ['splash'], { ...NONE, item: theirs })).damage;
+			near(at(['Persian', 'Amulet Coin'], 'strength', 'Snorlax') / at(['Persian'], 'strength', 'Snorlax'), 1.5, 'Amulet Coin', 0.04);
+			is(at(['Mew'], 'darkpulse', 'Grumpig', 'Purity Pearl'), 0, 'Purity Pearl');
+			near(at(['Mew'], 'acid', 'Trubbish', 'Cumber Berry') / at(['Mew'], 'acid', 'Trubbish'), dex.getEffectiveness('Clean', dex.species.get('Trubbish')) > 0 ? 0.5 : 1, 'Cumber Berry', 0.05);
+			near(at(['Mew'], 'closecombat', 'Mew', 'Belue Berry') / at(['Mew'], 'closecombat', 'Mew'), 0.5, 'Belue Berry against a Tough move', 0.04);
+			near(at(['Latios', 'Soul Dew'], 'surf', 'Snorlax') / at(['Latios'], 'surf', 'Snorlax'), 1.5, 'Soul Dew', 0.04);
+			const bell = battle(mon('Mew', ['strength'], { ...NONE, item: 'Shell Bell' }), mon('Snorlax', ['splash'], NONE));
+			bell.me.hp = 1; turn(bell);
+			is(bell.me.hp, 1 + Math.floor(bell.dealt[0].damage / 4), 'Shell Bell');
+			const orb = battle(mon('Mew', ['splash'], { ...NONE, item: 'Frost Orb' }), mon('Snorlax', ['splash'], NONE));
+			turn(orb);
+			is(orb.me.status, 'frb', 'Frost Orb');
+		},
+		'official ones as it has them, and what is legal': () => {
+			is([dex.species.get('Wigglytuff').types, dex.species.get('Luxray').types, dex.species.get('Persian').baseStats.atk, dex.species.get('Glaceon').abilities[0]], [['Elastic', 'Fairy'], ['Electric', 'Dark'], 110, 'Frigid'], 'changed');
+			is([dex.species.get('Absol-Mega-Z').abilities[0], dex.species.get('Tatsugiri-Curly-Mega').abilities[0], dex.abilities.get('Special Order').exists], ['Sharpness', 'Special Order', true], 'the later Megas');
+			is(refused(mon('Luxray', ['lockonshock'], { ability: 'Intimidate' })), null, 'Luxray and its move');
+			is(refused(mon('Wobbuffet', ['counter'], { ability: 'Telepathy', item: 'Fire Gem' })), null, 'Fire Gem');
+			ok(refused(mon('Charizard', ['flamethrower'], { ability: 'Blaze', item: 'Firium Z' })), 'no Firium Z');
+			is(refused(mon('Kommo-o', ['clangingscales'], { ability: 'Overcoat', item: 'Kommonium Z' })), null, 'but Kommonium Z');
+			ok(refused(mon('Milotic-Delta', ['scald'])), 'and no other game\'s');
+		},
+	},
+	espionage: {
+		'its Megas, and no other': () => {
+			for (const [name, item, into] of [['Machamp', 'Machampite Espionage', 'Machamp-Mega'], ['Hatterene', 'Hatterenite', 'Hatterene-Mega'], ['Gengar', 'Gengarite Y', 'Gengar-Mega-Y']]) {
+				is(refused(mon(name, ['protect'], { item })), null, item);
+				const b = battle(mon(name, ['splash'], { item }), mon('Mew'));
+				turn(b, 'move 1 mega');
+				is(b.me.species.name, into, into);
+			}
+			ok(refused(mon('Gengar', ['protect'], { item: 'Gengarite', ability: 'Cursed Body' })), 'not Gengarite');
+		},
+		'who is in it, and with what': () => {
+			is(refused(mon('Aegislash', ['shadowball'], { ability: 'Stance Change' })), null, 'Aegislash is');
+			ok(refused(mon('Beedrill', ['uturn'], { ability: 'Swarm' })), 'Beedrill is not');
+			is(refused(mon('Abomasnow', ['lightscreen'], { ability: 'Snow Warning' })), null, 'a move of an older game');
+			ok(refused(mon('Abomasnow', ['hiddenpower'], { ability: 'Snow Warning' })), 'and none that is gone');
+		},
+	},
+	radicalred: {
+		'its own moves, and those that do something else': () => {
+			const at = (move, options) => use(mon('Mew', [move], NONE), mon('Snorlax', ['splash'], NONE), options);
+			for (const move of ['aquafang', 'sonicslash', 'soulrobbery', 'prismlaser', 'flash', 'beatup']) ok(at(move).damage > 0, move);
+			ok(at('prismlaser').b.me.volatiles.mustrecharge, 'Prism Laser rests');
+			const steal = battle(mon('Mew', ['soulrobbery'], NONE), mon('Snorlax', ['splash'], NONE));
+			steal.boost({ atk: 2 }, steal.foe); turn(steal);
+			is([steal.me.boosts.atk, steal.foe.boosts.atk], [2, 0], 'Soul Robbery');
+			is([at('sandattack').b.foe.boosts, at('smokescreen').b.foe.boosts].map(b => [b.atk, b.accuracy]), [[-1, 0], [-1, 0]], 'Attack, not accuracy');
+			is(at('blastburn').b.me.volatiles.mustrecharge && true, true, 'Blast Burn rests');
+			const last = battle(mon('Mew', ['blastburn'], NONE), [mon('Snorlax', ['splash'], NONE), mon('Mew')]);
+			last.foe.hp = 1; turn(last);
+			ok(!last.me.volatiles.mustrecharge, 'but not if it was enough');
+			is(at('hydrocannon', { lucky: true }).b.foe.status, 'frb', 'Hydro Cannon');
+			const roar = battle(mon('Mew', ['roaroftime'], NONE), [mon('Snorlax', ['splash'], NONE), mon('Shuckle')]);
+			turn(roar);
+			is(roar.p2.active[0].species.name, 'Shuckle', 'Roar of Time');
+			const skull = battle(mon('Mew', ['skullbash'], NONE), mon('Snorlax', ['splash'], NONE));
+			turn(skull);
+			is([skull.me.boosts.atk, skull.me.boosts.def], [1, 1], 'Skull Bash');
+			const wave = who => { const b = battle(mon(who, ['splash'], NONE), mon('Snorlax')); const move = dex.getActiveMove('thunderwave'); move.onModifyMove.call(b, move, b.me); return move.accuracy; };
+			is([wave('Pikachu'), wave('Mew')], [true, 90], "Thunder Wave can't miss for an Electric type");
+		},
+		'frostbite for freezing': () => {
+			is(Object.values(dex.data.Moves).filter(move => [move, move.secondary, ...(move.secondaries || [])].some(row => row && row.status === 'frz')).map(move => move.name), [], 'no move freezes');
+			const b = battle(mon('Mew', ['splash'], NONE), mon('Snorlax', ['splash'], { ability: 'Magma Armor' }));
+			is([b.foe.trySetStatus('frb', b.me), b.foe.status], [false, ''], 'Magma Armor');
+		},
+		'its own abilities': () => {
+			const at = (ability, move, foe = 'Snorlax', theirs = 'No Ability') => use(mon('Mew', [move], { ability }), mon(foe, ['splash'], { ability: theirs })).damage;
+			near(at('Striker', 'blazekick') / at('No Ability', 'blazekick'), 1.3, 'Striker');
+			near(at('Feline Prowess', 'surf') / at('No Ability', 'surf'), 2, 'Feline Prowess');
+			near(at('Sage Power', 'surf') / at('No Ability', 'surf'), 1.5, 'Sage Power');
+			near(at('Cash Splash', 'surf') / at('No Ability', 'surf'), 2, 'Cash Splash');
+			near(at('Bull Rush', 'strength') / at('No Ability', 'strength'), 1.2, 'Bull Rush');
+			near(at('Fatal Precision', 'drainpunch') / at('No Ability', 'drainpunch'), 1.2, 'Fatal Precision');
+			near(at('No Ability', 'surf', 'Snorlax', 'Blubber Defense') / at('No Ability', 'surf'), 0.5, 'Blubber Defense');
+			near(at('Transistor', 'thunderbolt') / at('No Ability', 'thunderbolt'), 1.5, 'Transistor');
+			ok(at('Bone Zone', 'bonerush', 'Pidgeot') > 0 && at('No Ability', 'bonerush', 'Pidgeot') === 0, 'Bone Zone');
+			is(at('No Ability', 'rockslide', 'Snorlax', 'Mountaineer'), 0, 'Mountaineer');
+			const fast = battle(mon('Mew', ['splash'], { ability: 'Quill Rush' }), mon('Snorlax', ['splash'], NONE));
+			const before = fast.me.getStat('spe'); turn(fast);
+			near(before / fast.me.getStat('spe'), 1.5, 'Quill Rush, once');
+			const lock = battle(mon('Mew', ['surf', 'splash'], { ability: 'Sage Power' }), mon('Snorlax', ['splash'], NONE));
+			turn(lock);
+			ok(lock.me.getMoveRequestData().moves[1].disabled, 'Sage Power holds to a move');
+			const bad = battle(mon('Mew', ['overheat', 'doubleedge'], { ability: 'Bad Company' }), mon('Snorlax', ['splash'], NONE));
+			turn(bad); turn(bad, 'move 2');
+			is([bad.me.boosts.spa, bad.me.hp], [0, bad.me.maxhp], 'Bad Company');
+			const rock = battle(mon('Mew', ['splash'], NONE), [mon('Mew'), mon('Snorlax', ['splash'], { ability: 'Frozen Mist' })]);
+			rock.p2.addSideCondition('stealthrock', rock.me); turn(rock, 'move 1', 'switch 2');
+			is(rock.p2.active[0].hp, rock.p2.active[0].maxhp, 'Frozen Mist');
+			const again = battle(mon('Mew', ['strength'], NONE), mon('Snorlax', ['splash'], { ability: 'Phoenix Down' }));
+			again.foe.hp = 1; turn(again);
+			is(again.foe.hp, Math.floor(again.foe.maxhp / 2) + (again.foe.maxhp % 2 ? 0 : 0), 'Phoenix Down', 1);
+			is(battle(mon('Mew', ['splash'], { ability: 'Valiant Shield' }), mon('Snorlax')).me.boosts.def, 1, 'Valiant Shield');
+		},
+		'official abilities as it has them': () => {
+			const protean = battle(mon('Mew', ['surf', 'thunderbolt'], { ability: 'Protean' }), mon('Snorlax', ['splash'], NONE));
+			turn(protean); const first = protean.me.getTypes().join(); turn(protean, 'move 2');
+			is([first, protean.me.getTypes().join()], ['Water', 'Electric'], 'Protean every time');
+			const bond = battle(mon('Greninja', ['surf'], { ability: 'Battle Bond' }), [mon('Snorlax', ['splash'], NONE), mon('Mew')]);
+			bond.foe.hp = 1; turn(bond);
+			is(bond.me.species.name, 'Greninja-Ash', 'Battle Bond');
+			const mimi = battle(mon('Mew', ['shadowball'], NONE), mon('Mimikyu', ['splash'], { ability: 'Disguise' }));
+			turn(mimi);
+			is([mimi.foe.hp, mimi.foe.species.name], [mimi.foe.maxhp, 'Mimikyu-Busted'], 'Disguise');
+			ok(use(mon('Mew', ['sludgebomb'], { ability: 'Corrosion' }), mon('Steelix', ['splash'], NONE)).damage > 0, 'Corrosion');
+		},
+		'official ones as the game has them, with their stones': () => {
+			is([dex.species.get('Luxray').types, dex.species.get('Samurott').types, dex.species.get('Rapidash').abilities[1] || dex.species.get('Rapidash').abilities[0]].flat().slice(0, 4), ['Electric', 'Dark', 'Water', 'Steel'], 'changed');
+			for (const [name, item, into] of [['Garchomp', 'Garchompite', 'Garchomp-Mega'], ['Absol', 'Absolite', 'Absol-Mega']]) {
+				is(refused(mon(name, ['protect'], { item })), null, item);
+				const b = battle(mon(name, ['splash'], { item }), mon('Mew'));
+				turn(b, 'move 1 mega');
+				is(b.me.species.name, into, into);
+			}
+			ok(refused(mon('Charizard', ['flamethrower'], { item: 'Firium Z' })), 'no Z-Moves');
+		},
+	},
 	blazingemerald: {
 		'its own abilities for a kind of move': () => {
 			const at = (ability, move, foe = 'Snorlax') => use(mon('Mew', [move], { ability }), mon(foe, ['splash'], NONE)).damage;
@@ -546,8 +703,9 @@ function mechanics() {
 	c.foe.setStatus('brn', c.me);
 	turn(c);
 	near((c.foe.maxhp - c.foe.hp) / c.foe.maxhp, gen >= 7 ? 1 / 16 : 1 / 8, 'a burn', 0.05);
+	for (const table of ['abilities', 'moves']) is(dex[table].all().filter(row => row.exists && !row.isNonstandard && !row.name).map(row => row.id), [], `${table} without code`);
 	const { p1 } = b;
-	is([!!p1.active[0].canTerastallize, !!p1.canDynamaxNow()], [false, false], 'no Terastallizing or Dynamaxing');
+	is([!!p1.active[0].canTerastallize, !!p1.canDynamaxNow()], [id === 'espionage', false], 'no Terastallizing (but in Espionage) or Dynamaxing');
 }
 
 /** Who is in and who is not. */
@@ -561,7 +719,7 @@ function legality(data, rest) {
 	for (const s of members) {
 		if (!s.exists || s.isNonstandard) { wrong.push(`${s.name} is not there`); continue; }
 		if (s.battleOnly || s.isMega || s.isPrimal || s.requiredItem || s.requiredMove) continue;
-		const move = [...dex.species.getMovePool(s.id)].find(m => !dex.moves.get(m).isNonstandard && !ruleTable.isBanned(`move:${m}`));
+		const move = [...dex.species.getMovePool(s.id, fangame.natdex(id))].find(m => !dex.moves.get(m).isNonstandard && !ruleTable.isBanned(`move:${m}`));
 		if (!move) { wrong.push(`${s.name} has no moves`); continue; }
 		const ability = Object.values(s.abilities).find(a => !dex.abilities.get(a).isNonstandard && !ruleTable.isBanned(`ability:${toID(a)}`));
 		const problems = v.validateSet(mon(s.name, [move], { ability, ...LIVE }), {});
@@ -594,7 +752,7 @@ function changes(data, customs, rest) {
 	const fought = changed.filter(([m], i) => i % every === 0 && !dex.species.get(m).battleOnly && !dex.species.get(m).requiredItem);
 	for (const [m, row] of fought) {
 		const s = dex.species.get(m);
-		const ability = Object.values(row.abilities || s.abilities).pop();
+		const ability = Object.values(row.abilities || s.abilities).filter(name => name !== 'Imposter').pop();
 		const b = battle(mon(s.name, ['splash'], { ability }), mon('Magikarp', ['splash'], NONE));
 		is(b.me.species.name, s.name, 'itself');
 		if (row.types && !/Forecast|Multitype|RKS|Protean|Mimicry/.test(ability)) is(b.me.getTypes(), [...row.types], `${m}'s types in battle`);
@@ -626,7 +784,7 @@ function client(data, customs) {
 	const pool = text => (text.match(/../g) || []).map(two => ids[parseInt(two, 36)]);
 	for (const m of Object.keys(file.learnsets).filter((_, i) => i % 40 === 0)) {
 		const { ruleTable } = new TeamValidator(format);
-		is(pool(file.learnsets[m]), [...dex.species.getMovePool(m)].filter(move => !dex.moves.get(move).isNonstandard && !ruleTable.isBanned(`move:${move}`)).sort(), `the client's movepool of ${m}`);
+		is(pool(file.learnsets[m]), [...dex.species.getMovePool(m, fangame.natdex(id))].filter(move => !dex.moves.get(move).isNonstandard && !ruleTable.isBanned(`move:${move}`)).sort(), `the client's movepool of ${m}`);
 	}
 }
 
@@ -635,14 +793,19 @@ async function bot(customs, rest) {
 	const builder = new TeamBuilder();
 	const v = new TeamValidator(format);
 	const seen = new Set();
+	const megas = new Set();
 	const teams = [];
 	for (let seed = 1; seed <= 8; seed++) {
 		const packed = builder.build(format.id, seed * 7919);
 		is(v.validateTeam(Teams.unpack(packed)), null, `team ${seed} is legal`);
-		for (const set of Teams.unpack(packed)) seen.add(toID(set.species));
+		for (const set of Teams.unpack(packed)) {
+			seen.add(toID(set.species));
+			const { megaStone } = dex.items.get(set.item);
+			if (megaStone && customs.has(toID(Object.values(megaStone)[0]))) megas.add(toID(set.species));
+		}
 		teams.push(packed);
 	}
-	const own = [...seen].filter(s => customs.has(s) || customs.has(toID(dex.species.get(s).baseSpecies))).length;
+	const own = [...seen].filter(s => megas.has(s) || customs.has(s) || customs.has(toID(dex.species.get(s).baseSpecies))).length;
 	ok(own >= 4 && seen.size - own >= 4, `both kinds are in its teams (${own} of ${seen.size} custom)`);
 
 	aiDex.use(format.id);

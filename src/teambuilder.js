@@ -334,7 +334,7 @@ class TeamBuilder {
 		// A fan game of Megas alone (Partner: Espionage): the stone each of its official Pokemon can hold.
 		// So have the rulesets with Megas (ruleset.js); the other formats go on as they did.
 		const { rulesetOf, stonesOf } = require('pokemon-showdown/dist/data/velvet/ruleset.js');
-		const stones = partner.isFormat(key) ? partner.stonesOf(format.partnerGame) : rulesetOf(key) ? stonesOf(key) : null;
+		const stones = partner.isFormat(key) ? partner.stonesOf(format.partnerGame) : rulesetOf(key) ? stonesOf(key) : format.fanGame === 'espionage' ? partner.stonesOf('espionage') : null;
 		const validator = new TeamValidator(format);
 		const dex = validator.dex;
 		const ruleTable = validator.ruleTable;
@@ -953,6 +953,7 @@ class TeamBuilder {
 			const rules = ctx.validator ? ctx.validator.ruleTable : null;
 			const gen = ctx.gen;
 			if (gen === 6 || gen === 7) answer = true;                    // native
+			else if (ctx.format.fanGame) answer = true;                   // Radical Red: what isn't there has no stone
 			else if (rules && (rules.has('standardnatdex') || rules.has('natdexmod'))) answer = true;
 			// A format that does not police formes at all - Custom Game, and RP
 			// Battle, whose whole point is that everything is allowed.
@@ -980,7 +981,8 @@ class TeamBuilder {
 		 * mark left the bot with only the Z-A stones, which are the ones this
 		 * server unmarked, and none of the forty that were there all along.
 		 */
-		const barred = mark => mark && mark !== 'Past';
+		const past = !ctx.format.fanGame || ctx.validator.ruleTable.has('+tag:past');
+		const barred = mark => mark && !(past && mark === 'Past');
 		const mega = ctx.dex.species.get(forme);
 		if (!mega.exists || barred(mega.isNonstandard)) return null;
 

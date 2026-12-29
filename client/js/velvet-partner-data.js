@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "c2003360",
+	"version": "9eaa9370",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -1469,7 +1469,8 @@ window.VelvetPartner = {
 				"OUBL",
 				"Uber",
 				"AG"
-			]
+			],
+			"as": "gen8nationaldex"
 		},
 		"gen6blazingemeraldou": {
 			"id": "blazingemerald",
@@ -1486,6 +1487,89 @@ window.VelvetPartner = {
 				"Shadow Tag",
 				"Audacity",
 				"Twirlenade"
+			]
+		},
+		"gen9sanctifiedou": {
+			"id": "sanctified",
+			"name": "Sanctified",
+			"gen": 9,
+			"mod": "gen9sanctified",
+			"games": [
+				"sanctified"
+			],
+			"banned": [
+				"OUBL",
+				"Uber",
+				"AG",
+				"Arena Trap",
+				"Moody",
+				"Power Construct",
+				"Shadow Tag",
+				"King's Rock",
+				"Quick Claw",
+				"Razor Fang",
+				"Assist",
+				"Baton Pass",
+				"Shed Tail",
+				"Buginium Z",
+				"Darkinium Z",
+				"Dragonium Z",
+				"Electrium Z",
+				"Fairium Z",
+				"Fightinium Z",
+				"Firium Z",
+				"Flyinium Z",
+				"Ghostium Z",
+				"Grassium Z",
+				"Groundium Z",
+				"Icium Z",
+				"Normalium Z",
+				"Poisonium Z",
+				"Psychium Z",
+				"Rockium Z",
+				"Steelium Z",
+				"Waterium Z",
+				"Cleanium Z",
+				"Elastium Z"
+			],
+			"as": "gen9nationaldex"
+		},
+		"gen9espionageou": {
+			"id": "espionage",
+			"name": "Espionage",
+			"gen": 9,
+			"mod": "gen9espionage",
+			"games": [
+				"espionage"
+			],
+			"banned": [
+				"OUBL",
+				"Uber",
+				"AG",
+				"Arena Trap",
+				"Moody",
+				"Sand Veil",
+				"Shadow Tag",
+				"Snow Cloak",
+				"King's Rock",
+				"Razor Fang",
+				"Baton Pass",
+				"Last Respects",
+				"Shed Tail"
+			]
+		},
+		"gen9radicalredou": {
+			"id": "radicalred",
+			"name": "Radical Red",
+			"gen": 9,
+			"mod": "gen9radicalred",
+			"games": [
+				"radicalred"
+			],
+			"banned": [
+				"OUBL",
+				"Uber",
+				"AG"
 			]
 		},
 		"gen9rebalancedou": {

@@ -76,7 +76,7 @@ function build(id) {
 	const customs = new Set(ruleset ? Object.values(tiers).flatMap(ids => ids.split(' ')).filter(mon => official || dex.species.get(mon).game) : theirs.split(' '));
 	const { ruleTable } = ruleset ? { ruleTable: { isBanned: () => false } } : new TeamValidator(fangame.nameOf(id)); // (a ruleset has several, and its formats say which)
 	/** Whether it is legal: in a National Dex ruleset, what is of the past too. */
-	const natdex = !!ruleset && ruleset.learn === 'all';
+	const natdex = ruleset ? ruleset.learn === 'all' : fangame.natdex(id);
 	const there = row => !row.isNonstandard || (natdex && ['Past', 'Unobtainable'].includes(row.isNonstandard));
 	const pool = (from, mon) => new Set(from.species.getMovePool(mon, natdex));
 	const out = { species: {}, moves: {}, abilities: {}, items: {}, learnsets: {}, changes: { pokemon: {}, move: {}, ability: {}, item: {} }, came: {}, gone: {} };
@@ -203,5 +203,5 @@ exports.build = write => Object.fromEntries([...games(write), ...Object.keys(rul
 const games = write => (Object.keys(fangame.GAMES).filter(id => fs.existsSync(path.join(ROOT, 'data', 'velvet', `fangame-${id}.json`))).map(id => {
 	const { name, gen, from, level, bans = ['Uber', 'AG'] } = fangame.GAMES[id];
 	write(`fangame-${id}`, build(id));
-	return [fangame.nameOf(id).toLowerCase().replace(/[^a-z0-9]/g, ''), { id, name, gen, mod: fangame.modOf(id), games: from, banned: ['OUBL', ...bans], ...(level ? { level } : {}) }];
+	return [fangame.nameOf(id).toLowerCase().replace(/[^a-z0-9]/g, ''), { id, name, gen, mod: fangame.modOf(id), games: from, banned: ['OUBL', ...bans], ...(level ? { level } : {}), ...(fangame.natdex(id) ? { as: `gen${gen}nationaldex` } : {}) }];
 }));

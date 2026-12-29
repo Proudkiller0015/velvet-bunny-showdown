@@ -20,7 +20,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const { Dex } = require('pokemon-showdown');
 const { toID } = Dex;
-const { GAMES, own: codeOf } = require(path.join(ROOT, 'data', 'velvet', 'fangame.js'));
+const { GAMES, counts, own: codeOf } = require(path.join(ROOT, 'data', 'velvet', 'fangame.js'));
 const velvet = name => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'velvet', name), 'utf8'));
 const words = text => (text || '').split(' ').filter(Boolean);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -29,22 +29,23 @@ const LISTS = velvet('partner-games.json');
 const SPECIES = Object.assign({}, ...Object.keys(LISTS).map(game => velvet(`partner-${game}.json`).species));
 const LEARNSETS = Object.assign({}, ...Object.keys(LISTS).map(game => velvet(`partner-${game}.json`).learnsets));
 /** The moves, abilities and items of the section, by who has the code. */
-const OWN = { moves: {}, abilities: {}, items: {} };
+const SECTION = { moves: {}, abilities: {}, items: {} };
 const partner = require(path.join(ROOT, 'data', 'velvet', 'partner.js'));
 for (const game of Object.keys(partner.GAMES)) {
 	const { MOVES = {}, ABILITIES = {} } = require(path.join(ROOT, 'data', 'velvet', `partner-${game}.js`));
-	for (const id of Object.keys(MOVES)) OWN.moves[id] = game;
-	for (const id of Object.keys(ABILITIES)) OWN.abilities[id] = game;
-	for (const id of partner.itemsOf(game)) OWN.items[id] = game;
+	for (const id of Object.keys(MOVES)) SECTION.moves[id] = game;
+	for (const id of Object.keys(ABILITIES)) SECTION.abilities[id] = game;
+	for (const id of partner.itemsOf(game)) SECTION.items[id] = game;
 }
 
-for (const [game, { gen, from }] of Object.entries(GAMES)) {
+for (const [game, { gen, from, all }] of Object.entries(GAMES)) {
 	const file = path.join(ROOT, 'art', 'fangame', `${game}.json`);
 	if (!fs.existsSync(file)) { console.log(`${game}: no art/fangame/${game}.json yet`); continue; }
 	const source = JSON.parse(fs.readFileSync(file, 'utf8'));
 	const dex = Dex.mod(`gen${gen}`);
 	const missing = [];
 	// Its own beside the section's (fangame-<game>.js).
+	const OWN = Object.fromEntries(Object.entries(SECTION).map(([table, ids]) => [table, { ...ids }]));
 	for (const id of Object.keys(codeOf(game).MOVES || {})) OWN.moves[id] = game;
 	for (const id of Object.keys(codeOf(game).ABILITIES || {})) OWN.abilities[id] = game;
 	const out = { dex: words(source.dex).map(toID).sort().join(' '), customs: words(source.customs).join(' ') };
@@ -81,7 +82,7 @@ for (const [game, { gen, from }] of Object.entries(GAMES)) {
 	const plain = id => {
 		if (SPECIES[id]) return Object.values(LEARNSETS[id] || {}).flatMap(words);
 		const { learnset } = dex.data.Learnsets[id] || {};
-		return Object.keys(learnset || {}).filter(move => learnset[move].some(how => +how[0] <= gen));
+		return Object.keys(learnset || {}).filter(move => learnset[move].some(how => counts(game, how)) && !(all && dex.moves.get(move).isNonstandard));
 	};
 	for (const [id, moves] of Object.entries(source.learnsets || {})) {
 		const now = words(moves).filter(move => {
@@ -93,7 +94,7 @@ for (const [game, { gen, from }] of Object.entries(GAMES)) {
 		const was = plain(id);
 		const came = now.filter(move => !was.includes(move)), went = was.filter(move => !now.includes(move));
 		// Without a difference, a move only an event has would still ask for the event's Pokemon.
-		const event = !SPECIES[id] && Object.values((dex.data.Learnsets[id] || {}).learnset || {}).some(ways => { const then = ways.filter(how => +how[0] <= gen); return then.length && then.every(how => how[1] === 'S'); });
+		const event = !SPECIES[id] && !all && Object.values((dex.data.Learnsets[id] || {}).learnset || {}).some(ways => { const then = ways.filter(how => +how[0] <= gen); return then.length && then.every(how => how[1] === 'S'); });
 		if (came.length || went.length || event) out.learnsets[id] = [came.join(' '), went.join(' ')];
 	}
 	for (const id of words(out.customs)) for (const moves of Object.values(LEARNSETS[id] || {})) for (const move of words(moves)) learned.add(move);
