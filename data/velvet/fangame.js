@@ -226,6 +226,7 @@ exports.scripts = id => {
 		inherit: `gen${gen}`,
 		// Read when the mod is being loaded, before its parents are: the moment to see who is there already.
 		get init() {
+			require('./partner-older.js').mark();
 			const { dexes } = sim();
 			if (!dexes[modOf(id)].dataCache) {
 				brought[modOf(id)] = [];
@@ -320,6 +321,10 @@ const rulesets = require('./ruleset.js');
 	exports.gameOf = format => gameOf(format) || rulesets.rulesetOf(format);
 	exports.modOf = id => (GAMES[id] ? modOf(id) : rulesets.modOf(id));
 	exports.loaded = () => [...loaded(), ...rulesets.loaded()];
-	exports.forget = (playing = [], used) => [...forget(playing.filter(id => GAMES[id]), used), ...rulesets.forget(playing, used)];
+	exports.forget = (playing = [], used) => {
+		const gone = [...forget(playing.filter(id => GAMES[id]), used), ...rulesets.forget(playing, used)];
+		require('./partner-older.js').release(used);
+		return gone;
+	};
 	exports.draw = (id, turn, format) => (GAMES[id] ? draw(id, turn) : rulesets.draw(format));
 }

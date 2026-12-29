@@ -285,6 +285,7 @@ exports.scripts = id => {
 		...theirs,
 		// Read when the mod is being loaded, before its parents are: the moment to see who is there already.
 		get init() {
+			require('./partner-older.js').mark();
 			broughtBy(id);
 			return function () { if (lay) lay(this, sim(), data(id), change); else (RULESETS[id].official ? applyOfficial : apply)(this, id); };
 		},
@@ -340,8 +341,7 @@ exports.forget = (playing = [], used = () => false) => {
 		for (const gen of brought[id] || []) if (!used(gen)) dexes[gen] = new ModdedDex(gen);
 		if (!RULESETS[id].official) continue;
 		// Showdown lays the generation into the very tables of a mod's files: read anew the next time.
-		const dir = path.join(__dirname, '..', 'mods', modOf(id)) + path.sep;
-		for (const file of Object.keys(require.cache)) if (file.startsWith(dir)) delete require.cache[file];
+		require('./partner-older.js').unload(modOf(id));
 	}
 	return gone;
 };

@@ -64,8 +64,8 @@ aiDex.knowsPartner = () => !!known || fanGames().loaded().length > 0;
 aiDex.partnerIdle = (formats = []) => (!!known && !formats.some(partnerGames().isFormat)) ||
 	fanGames().loaded().some(id => !formats.some(format => fanGames().gameOf(format) === id));
 
-/** No battle of theirs is on but those of `formats`: what was loaded for the others goes, here and in the team builder. */
-aiDex.forgetPartner = (builder, formats = []) => {
+/** No battle of theirs is on but those of `formats`: what was loaded for the others goes, here and in the team builder. `others`: what else is on. */
+aiDex.forgetPartner = (builder, formats = [], others = []) => {
 	const playing = formats.map(fanGames().gameOf).filter(Boolean);
 	const partner = formats.some(partnerGames().isFormat);
 	if (!partner) known = null;
@@ -73,8 +73,9 @@ aiDex.forgetPartner = (builder, formats = []) => {
 	require('./calc-dex').forget();
 	const needed = format => (partnerGames().isFormat(format) ? partner : playing.includes(fanGames().gameOf(format)));
 	if (builder) builder.forget(format => aiDex.isPartner(format) && !needed(format));
-	fanGames().forget(playing);
-	if (!partner) partnerGames().forget();
+	const used = gen => others.some(format => /^gen\d/.test(format) && format.slice(0, 4) <= gen);
+	fanGames().forget(playing, used);
+	if (!partner) partnerGames().forget(used);
 };
 
 module.exports = aiDex;

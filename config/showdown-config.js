@@ -1529,11 +1529,12 @@ function partnerMemory() {
 	const timer = setInterval(() => {
 		try {
 			const on = [...Rooms.rooms.values()].filter(r => r.battle && !r.battle.ended).map(r => r.battle.format);
+			const used = gen => on.some(format => format.slice(0, 4) <= gen && format.slice(0, 3) === 'gen' && !fangame.isFormat(format));
 			const unused = partner.loaded() && !on.some(partner.isFormat);
 			idle = unused ? idle + 1 : 0;
 			if (idle >= 3) {
 				idle = 0;
-				partner.forget();
+				partner.forget(used);
 				console.log('[partner] no battle left: their Pokemon are let go');
 			}
 			// The fan games' own formats, each by itself, with the old generation it stands on if nobody plays that.
@@ -1541,7 +1542,7 @@ function partnerMemory() {
 			idleGames = fangame.loaded().some(game => !playing.includes(game)) ? idleGames + 1 : 0;
 			if (idleGames < 3) return;
 			idleGames = 0;
-			const gone = fangame.forget(playing, gen => on.some(format => format.slice(0, 4) <= gen && format.slice(0, 3) === 'gen' && !fangame.isFormat(format)));
+			const gone = fangame.forget(playing, used);
 			console.log(`[partner] nobody plays ${gone.join(', ')}: let go`);
 		} catch (e) { console.log('[partner] letting go failed:', e.message); }
 	}, 20000);

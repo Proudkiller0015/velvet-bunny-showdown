@@ -71,6 +71,7 @@ const MUSIC = {
 	sanctified: ['ps:spl-elite4', 'ps:bw-subway-trainer', 'ours:events/elite-four-dppt', 'ours:events/champion-cynthia'],
 	misc: ['all'],
 	gen9allfangames: ['all'],
+	gen9worldscollideou: ['all'],
 	...Object.fromEntries(['gen9fields', 'gen9fieldsdoubles', 'gen9fieldsfreeforall', 'gen9randomcrest', 'gen9fieldsmixandmega'].map(id => [id, ['rejuvenation', 'reborn']])),
 };
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -225,10 +226,11 @@ exports.nameNow = format => {
 };
 
 /** Let go of the dex and of all that was read. The next one to ask gets a new one; a battle still on keeps its own. */
-exports.forget = () => {
+exports.forget = used => {
 	const { Dex } = require('../../sim/dex');
 	if (exports.loaded()) Dex.dexes[exports.MOD.id] = new Dex.ModdedDex(exports.MOD.id);
 	read = {};
+	require('./partner-older.js').release(used);
 };
 
 /**
@@ -389,6 +391,7 @@ exports.formats = (above = {}) => {
 				return problems;
 			},
 		}]),
+		...(above.worldscollide || []),
 		{
 			...common,
 			name: nameOf(),

@@ -164,7 +164,7 @@ if (fs.existsSync(dataSrc)) {
 		'exports.Scripts = {',
 		`	gen: ${partner.gen},`,
 		`	inherit: '${partner.inherit}',`,
-		"	init() { require('../../velvet/partner.js').apply(this); },",
+		"	get init() { require('../../velvet/partner-older.js').mark(); return function () { require('../../velvet/partner.js').apply(this); }; },",
 		"	pokemon: require('../../velvet/partner.js').POKEMON,",
 		"	actions: require('../../velvet/partner.js').ACTIONS,",
 		"	...require('../../velvet/partner.js').BATTLE,",
