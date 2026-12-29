@@ -7,8 +7,9 @@
  * Showdex is one sealed file with its calculator inside. There is no way in from outside, so the file is
  * edited, which is fine: we serve it ourselves and rebuild it deliberately (see client/showdex/README.md).
  *
- * Two places are enough. Where it calculates a matchup it asks window.VelvetShowdex instead
- * (client/js/velvet-showdex.js), which hands an official format's straight back to it. And the hook its
+ * Three places are enough. Where it calculates a matchup it asks window.VelvetShowdex instead
+ * (client/js/velvet-showdex.js), which hands an official format's straight back to it. Where it asks for the
+ * Pokemon of a format it gets those of a game's own OU. And the hook its
  * panels are drawn by takes part in being drawn again, for when our files arrive after the first numbers.
  *
  * Until December 2026 this put RP's tables into the calculator's own. They are taken out here: they knew no
@@ -61,9 +62,13 @@ if (source.includes(MARK)) {
 	once('the calculation', /\(0,(\w+)\.calculate\)\((\w,\w\.attacker,\w\.defender,\w\.move,\w,\w)\)/, (all, calc, args) =>
 		`${MARK}(window.VelvetShowdex?window.VelvetShowdex.calculate(${calc},[${args}],{state:${state},move:${move},player:${player},opponent:${opponent},pokemon:${pokemon},foe:${foe}}):${all})`);
 
+	// getDexForFormat(format): a game's own OU has a dex of its own.
+	once('the dex of a format', /if\("number"==typeof (\w)\)return \1>0\?Dex\.forGen\(\1\):Dex;var (\w)=(\w+)\(\1\);(?=if\(\2\.includes\("letsgo"\)\))/, (all, format, id) =>
+		`${all}var V=window.VelvetShowdex&&window.VelvetShowdex.dexOf(${id});if(V)return V;`);
+
 	// useSmogonMatchup(): `var wd=function(e,r){var t=vv();return n.useCallback(function(n){return ld(e,n,...)},[r,t,e])}`
 	once('drawing again', new RegExp(`(=function\\(\\w,\\w\\)\\{var \\w=\\w+\\(\\))(;return (\\w)\\.useCallback\\(function\\(\\w\\)\\{return ${matchup}\\(.{0,900}?\\)\\},\\[\\w,\\w,\\w)\\]\\)\\}`), (all, start, middle, react) =>
-		`${start},V=${react}.useState(0);window.VelvetShowdex&&window.VelvetShowdex.watch(V[1])${middle},V[0]])}`);
+		`${start},V=${react}.useState(0);window.VelvetShowdex&&window.VelvetShowdex.watch(V[1],${matchup})${middle},V[0]])}`);
 }
 
 fs.writeFileSync(FILE, source);

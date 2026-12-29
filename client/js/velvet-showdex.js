@@ -32,7 +32,9 @@
 	function fetchRuleset(ruleset) {
 		if (ruleset.fetching) return;
 		ruleset.fetching = true;
-		load('engine.js').then(function () { return load(ruleset.id + '.js'); }).then(function () {
+		load('engine.js').then(function () {
+			return Promise.all(ruleset.parts.concat(ruleset.id).map(function (part) { return load(part + '.js'); }));
+		}).then(function () {
 			ruleset.ready = true;
 			var again = Array.from(panels);
 			panels.clear();
@@ -52,7 +54,21 @@
 	}
 
 	/** What the panel says of a Pokemon, as the engine wants it. */
-	function side(theirs, pokemon) {
+	function side(mod, theirs, pokemon) {
+		// Its stats and types are the format's own, whatever the panel knows of them, but for what was typed or happened.
+		var dex = window.VelvetEngine.dex(mod);
+		var ours = dex.species.get(pokemon.speciesForme);
+		if (ours.exists) {
+			var known = window.Dex.species.get(pokemon.speciesForme);
+			var plain = !(pokemon.dirtyTypes || []).length && (pokemon.types || []).join() === (window.Dex.forGen(dex.gen).species.get(pokemon.speciesForme).types || known.types).join();
+			var typed = pokemon.dirtyBaseStats || {};
+			var base = {};
+			Object.keys(ours.baseStats).forEach(function (stat) {
+				base[stat] = typed[stat] || (pokemon.transformedForme ? theirs.species.baseStats[stat] : ours.baseStats[stat]);
+			});
+			theirs.species = Object.assign(Object.create(Object.getPrototypeOf(theirs.species)), theirs.species, { name: ours.name, baseStats: base });
+			if (plain) theirs.types = ours.types.slice();
+		}
 		// An ability with a tick box that is off is given to the calculation as another one.
 		var ability = pokemon.dirtyAbility || pokemon.ability;
 		var off = ability && theirs.ability !== ability;
@@ -72,8 +88,8 @@
 
 		var from = attacker.clone(), to = defender.clone();
 		var offs = [];
-		if (side(from, about.pokemon)) offs.push(from.ability);
-		if (side(to, about.foe)) offs.push(to.ability);
+		if (side(ruleset.mod, from, about.pokemon)) offs.push(from.ability);
+		if (side(ruleset.mod, to, about.foe)) offs.push(to.ability);
 
 		// Only what the player typed: what Showdex works out itself (a type, a power) the engine does too.
 		var typed = (about.pokemon.moveOverrides || {})[about.move] || {};
@@ -116,7 +132,13 @@
 
 	window.VelvetShowdex = {
 		calculate: calculate,
+		/** The client's dex of a format that has its own (js/velvet-fangame.js). */
+		dexOf: function (format) { return window.VelvetPartner && window.VelvetPartner.fanDex ? window.VelvetPartner.fanDex(format) : null; },
 		/** A panel's way to be drawn again: kept until there is something new to draw. */
-		watch: function (render) { panels.add(render); },
+		watch: function (render, matchup) {
+			panels.add(render);
+			// Showdex's own way from a battle's state to a number, for scripts/check-calc-panel.js.
+			this.matchup = matchup;
+		},
 	};
 })();
