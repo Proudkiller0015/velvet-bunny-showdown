@@ -1,0 +1,12 @@
+{
+	"id": "gen9allfangames-3-tqsjdz",
+	"format": "[Gen 9] All Fangames",
+	"players": [
+		"Ptestxenove482",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Ptestxenove482\n|j|☆Velvet Bunny\n|t:|1798520840\n|gametype|singles\n|player|p1|Ptestxenove482|265|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] All Fangames\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|clearpoke\n|poke|p1|Bidoof-Xenoversal, F|\n|poke|p1|Pangshi, M|\n|poke|p1|Bellmit, F|\n|poke|p1|Masgot, M|\n|poke|p1|Reginalous, F|\n|poke|p1|Chimaooze, F|\n|poke|p2|Raging Bolt|\n|poke|p2|Corviknight, F|\n|poke|p2|Glimmora, F|\n|poke|p2|Samurott-Hisui, F|\n|poke|p2|Walking Wake|\n|poke|p2|Weezing-Galar, M|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798520843\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Bidoof|Bidoof-Xenoversal, F|100/100\n|switch|p2a: Raging Bolt|Raging Bolt|100/100\n|turn|1\n|\n|t:|1798520844\n|move|p2a: Raging Bolt|Thunderbolt|p1a: Bidoof\n|-damage|p1a: Bidoof|0 fnt\n|faint|p1a: Bidoof\n|\n|upkeep\n|\n|t:|1798520845\n|switch|p1a: Pangshi|Pangshi, M|100/100\n|turn|2\n|\n|t:|1798520846\n|move|p2a: Raging Bolt|Thunderbolt|p1a: Pangshi\n|-damage|p1a: Pangshi|25/100\n|move|p1a: Pangshi|Dream Eater|p2a: Raging Bolt\n|-immune|p2a: Raging Bolt\n|\n|-heal|p1a: Pangshi|31/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798520847\n|move|p2a: Raging Bolt|Thunderbolt|p1a: Pangshi\n|-crit|p1a: Pangshi\n|-damage|p1a: Pangshi|0 fnt\n|faint|p1a: Pangshi\n|\n|upkeep\n|\n|t:|1798520847\n|switch|p1a: Bellmit|Bellmit, F|100/100\n|turn|4\n|\n|t:|1798520848\n|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellmit\n|-resisted|p1a: Bellmit\n|-damage|p1a: Bellmit|61/100\n|move|p1a: Bellmit|Power Whip|p2a: Raging Bolt\n|-resisted|p2a: Raging Bolt\n|-damage|p2a: Raging Bolt|82/100\n|\n|-heal|p1a: Bellmit|67/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798520854
+}
