@@ -85,6 +85,31 @@ const CASES = {
 	},
 };
 
+/** What goes wrong when the client's own script fetches a ruleset's file, with the least of a page around it. */
+function arrives(id) {
+	const root = path.join(__dirname, '..', 'client');
+	const wrong = [];
+	const node = () => ({ appendChild: child => child, style: {} });
+	const page = {
+		location: { pathname: '/' }, toID: text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ''),
+		BattleText: { en: { Default: {}, Moves: {}, Abilities: {}, Items: {} } }, BattleMoveAnims: {}, Dex: { resourcePrefix: '/' },
+	};
+	class Request {
+		open(method, url) { this.file = path.join(root, url.split('?')[0]); }
+		send() { this.status = 200; this.responseText = fs.readFileSync(this.file, 'utf8'); }
+	}
+	const say = { error: (...what) => wrong.push(what.map(String).join(' ')), log() {}, warn() {} };
+	for (const file of ['velvet-partner-data.js', 'velvet-partner.js']) {
+		new Function('window', 'document', 'Dex', 'XMLHttpRequest', 'console', 'setInterval', 'clearInterval', fs.readFileSync(path.join(root, 'js', file), 'utf8'))(
+			page, { head: node(), createElement: node }, page.Dex, Request, say, () => 0, () => {});
+	}
+	let came = '';
+	page.VelvetPartner.takeFan = game => { came = game; };
+	page.VelvetPartner.need(`fangame-${id}`);
+	if (came !== id) wrong.push('it did not arrive');
+	return wrong;
+}
+
 /** The client's file says the same (scripts/build-fangame.js). */
 function client(data) {
 	const file = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'client', 'partner', `fangame-${id}.json`), 'utf8'));
@@ -102,6 +127,7 @@ function client(data) {
 	const { MOVES = {}, ABILITIES = {} } = rules.code(id);
 	for (const move in MOVES) ok(file.moves[move] || file.own.moves[move], `the client has ${move}`);
 	for (const ability in ABILITIES) ok(file.abilities[ability] || file.own.abilities[ability], `the client has ${ability}`);
+	is(arrives(id), [], `${id}: the client takes its file in`);
 	return fs.statSync(path.join(__dirname, '..', 'client', 'partner', `fangame-${id}.json`)).size;
 }
 

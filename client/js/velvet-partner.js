@@ -34,7 +34,7 @@
 	/** The format of the replay this page is, if it is one ("/replay/gen9allfangames-12"). */
 	var REPLAY = (/^\/replay\/([a-z0-9]+)-/.exec(window.location.pathname) || [])[1];
 
-	var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+	var has = function (o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); };
 	var toSet = function (list) { var out = {}; for (var i = 0; i < list.length; i++) out[list[i]] = 1; return out; };
 	P.species = {}; P.moves = {}; P.abilities = {}; P.items = {};
 	/** A format's id; an old one ("gen9partnervega", in replays and teams from when the section was "Partner") as it is today. */
