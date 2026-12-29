@@ -1175,7 +1175,7 @@ class BattleAI {
 			let birdStab = 1;
 			let birdMove = false;
 			// (And so a move of no type at all: MissingNo.-I's HM05, Partner: Infinity.)
-			if (move.type === 'Bird' || (move.type === '???' && move.name !== 'Struggle')) {
+			if (move.type === 'Bird' || (move.type === '???' && move.name !== 'Struggle' && aiDex.isPartner(this.format))) {
 				birdMove = true;
 				move = new calc.Move(gen, moveName, { overrides: { type: 'Normal' } });
 			}
