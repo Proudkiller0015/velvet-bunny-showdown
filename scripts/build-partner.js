@@ -126,6 +126,25 @@ const LIKE = {
 	mudbarrage: 'mudshot', hexingslash: 'shadowclaw', mirrorbeam: 'flashcannon', etherealtempest: 'hurricane',
 	vileassault: 'gunkshot', injection: 'gigadrain', radiantclaw: 'playrough', solarflare: 'flareblitz',
 	hoarfrostmoon: 'moonblast', cauterize: 'mysticalfire',
+	// Infinity's.
+	thornwhip: 'powerwhip', dryneedles: 'pinmissile', barbedtackle: 'poisonjab', cactussmash: 'woodhammer',
+	nostrilflare: 'ember', nailflick: 'slash', dracoblitz: 'dragonrush', cinderbreath: 'incinerate', foggystrike: 'aquajet',
+	nimbusfist: 'machpunch', typhoon: 'hurricane', flashflood: 'watergun', focusedram: 'zenheadbutt', thunderslash: 'spark',
+	searingslashinfinity: 'blazekick', venomswipe: 'poisontail', faengrush: 'crunch', ambush: 'suckerpunch',
+	groomguard: 'cottonguard', tartantrum: 'stoneedge', vanish: 'doubleteam', eevoboost: 'extremeevoboost',
+	bonesweep: 'bonemerang', brainfreezeinfinity: 'psychic', pressurize: 'irondefense', decapattack: 'headsmash',
+	kablow: 'explosion', cosmicray: 'photongeyser', dejavu: 'futuresight', brainstorm: 'psyshock', astralshot: 'swift',
+	cometshower: 'dracometeor', bigbang: 'explosion', hm04: 'gigaimpact', hm05: 'hyperbeam', tm53: 'triattack',
+	pepperbreath: 'ember', boombubble: 'bubble', airslam: 'aerialace', heavensknuckle: 'dazzlinggleam', poisonbubbles: 'acid',
+	fincutter: 'aquacutter', evilwing: 'wingattack', devilsdeed: 'swordsdance', pagefault: 'outrage', cablecrusher: 'wrap',
+	bugblaster: 'sludgebomb', virusskater: 'poisonjab', webwrecker: 'darkpulse', blueblaster: 'icywind', concertcrush: 'snarl',
+	darknetwork: 'sludgewave', novablast: 'fireblast', iceslash: 'icepunch', lionsword: 'sacredsword', deathnail: 'shadowclaw',
+	darkshot: 'shadowball', mugencannon: 'flashcannon', beamshield: 'spikyshield', excalibur: 'sacredsword',
+	hornbuster: 'megahorn', iceblast: 'iciclespear', nuclearpunch: 'meteormash', icewolfclaw: 'iceshard', garurukick: 'uturn',
+	gigadestroyer: 'pyroball', hyperstinkshot: 'gunkshot', yuckytongue: 'lick', doublescissorclaw: 'xscissor',
+	omniblast: 'thunder', terraforce: 'eruption', supremecannon: 'blizzard', transcendentsword: 'sunsteelstrike',
+	infinityarrow: 'thunderbolt', nailcrusher: 'metalclaw', dinokick: 'highjumpkick', compostbomber: 'sludgebomb',
+	necromagic: 'drainingkiss', anvilsmash: 'earthquake', vulcanshammer: 'gigatonhammer',
 };
 for (const id of partner.MOVE_IDS) if (!LIKE[id] || !Dex.moves.get(LIKE[id]).exists) throw new Error(`no animation for ${id}`);
 

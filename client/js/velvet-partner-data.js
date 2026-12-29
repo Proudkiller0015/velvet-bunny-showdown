@@ -4,10 +4,11 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "d8c363c5",
+	"version": "0f7e262d",
 	"formats": {
 		"gen9partnereverything": "",
-		"gen9partnerrejuvenationreborn": "rejuvenationreborn"
+		"gen9partnerrejuvenationreborn": "rejuvenationreborn",
+		"gen9partnerinfinity": "infinity"
 	},
 	"games": {
 		"rejuvenationreborn": {
@@ -165,6 +166,56 @@ window.VelvetPartner = {
 				"zangoosecrest",
 				"zoroarkcrest",
 				"zoruacrest"
+			]
+		},
+		"infinity": {
+			"name": "Infinity",
+			"short": "Infin",
+			"move": [
+				"thornwhip",
+				"dryneedles",
+				"barbedtackle",
+				"cactussmash",
+				"nostrilflare",
+				"nailflick",
+				"dracoblitz",
+				"cinderbreath",
+				"foggystrike",
+				"nimbusfist",
+				"typhoon",
+				"flashflood",
+				"focusedram",
+				"thunderslash",
+				"searingslashinfinity",
+				"venomswipe",
+				"faengrush",
+				"ambush",
+				"groomguard",
+				"tartantrum",
+				"vanish",
+				"eevoboost",
+				"bonesweep",
+				"brainfreezeinfinity",
+				"pressurize",
+				"decapattack",
+				"kablow",
+				"cosmicray",
+				"dejavu",
+				"brainstorm",
+				"astralshot",
+				"cometshower",
+				"bigbang",
+				"hm04",
+				"hm05",
+				"tm53"
+			],
+			"ability": [
+				"purefocus"
+			],
+			"item": [],
+			"type": [
+				"cosmic",
+				"neutral"
 			]
 		}
 	}

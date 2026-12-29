@@ -34,6 +34,7 @@ const types = require('./partner-types.js');
  */
 const GAMES = {
 	rejuvenationreborn: { name: 'Rejuvenation / Reborn', short: 'Rejuv' },
+	infinity: { name: 'Infinity', short: 'Infin' },
 };
 const EVERYTHING = 'Everything';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');

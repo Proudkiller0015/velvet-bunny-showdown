@@ -22,6 +22,13 @@ exports.TYPES = {
 			Ground: 1, Ice: 1, Normal: 1, Poison: 1, Psychic: 1, Rock: 1, Steel: 2, Water: 1,
 		},
 	},
+	// Pokemon Infinity: immune to Fire. What it does to others is from Pokeathlon's chart.
+	Cosmic: {
+		takes: { Fire: 3, Normal: 2, Cosmic: 0 },
+		given: { Fairy: 1, Normal: 1, Psychic: 2 },
+	},
+	// Pokemon Infinity's ??? type under the name Dawn gives it: neutral to everything, both ways.
+	Neutral: { takes: {}, given: {} },
 };
 
 /**

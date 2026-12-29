@@ -82,7 +82,7 @@ const power = (b, id) => {
 		} else {
 			// A fan game's own Pokemon learns the same moves, but as the ninth generation does (import-partner.js).
 			const mine = dex.species.getLearnsetData(id).learnset;
-			if (s.num > 0) same(mine, learnset, `${id}: learnset`);
+			if (s.num > 0 && Object.values(learnset).flat().some(how => how[0] === '9')) same(mine, learnset, `${id}: learnset`);
 			else ok(Object.keys(mine).length >= Object.keys(learnset).length - 1 && Object.values(mine).flat().every(how => /^9[A-RT-Z]/.test(how)), `${id}: learnset`);
 			for (const m of Object.keys(mine)) ok(dex.moves.get(m).exists, `${id}: ${m} exists`);
 		}
@@ -93,16 +93,20 @@ const power = (b, id) => {
 	const rows = key => Object.assign({}, ...Object.values(sources).map(s => s[key]));
 	const theirMoves = rows('moves');
 	const theirAbilities = rows('abilities');
+	// What a game's file says it has otherwise than the source: these keys of a move, or all of it.
+	const differs = Object.assign({}, ...Object.keys(partner.GAMES).map(game => require(`pokemon-showdown/dist/data/velvet/partner-${game}.js`).DIFFERS));
 	for (const id of partner.MOVE_IDS) {
+		if (differs[id] === true) { ok(!theirMoves[id] && dex.moves.get(id).desc, `${id}: they have no entry`); continue; }
+		const but = key => (differs[id] || []).includes(key);
 		const from = theirMoves[id];
 		const m = dex.moves.get(id);
 		// Theirs has another move's row under this name; the manual's is the one Florges-Reborn learns.
 		const row = id === 'cauterize' ? { type: 'Fire', category: 'Special', basePower: 90, accuracy: 100, pp: 15, priority: 0, target: 'normal' } : from;
-		for (const key of ['type', 'category', 'basePower', 'accuracy', 'pp', 'priority', 'target']) ok(m[key] === row[key], `${id}: ${key} ${m[key]} is ${row[key]}`);
+		for (const key of ['type', 'category', 'basePower', 'accuracy', 'pp', 'priority', 'target']) ok(but(key) || m[key] === row[key], `${id}: ${key} ${m[key]} is ${row[key]}`);
 		if (id === 'cauterize') continue;
-		same(m.flags, from.flags, `${id}: flags`);
+		if (!but('flags')) same(m.flags, from.flags, `${id}: flags`);
 		for (const key of ['drain', 'recoil', 'multihit', 'critRatio']) if (from[key]) same(m[key], from[key], `${id}: ${key}`);
-		if (from.secondary) same(m.secondary, from.secondary, `${id}: secondary`);
+		if (from.secondary && !but('secondary')) same(m.secondary, from.secondary, `${id}: secondary`);
 	}
 	for (const id of partner.ABILITY_IDS) ok(dex.abilities.get(id).name === theirAbilities[id].name.trim() && dex.abilities.get(id).shortDesc, `${id}: name and text`);
 	for (const [table, ids] of [['Moves', partner.MOVE_IDS], ['Abilities', partner.ABILITY_IDS], ['Items', partner.ITEM_IDS]]) {
@@ -166,10 +170,11 @@ const power = (b, id) => {
 // ---- Its game's format takes them and nothing else; Everything takes the official ones too.
 for (const id of [GAME, FORMAT]) {
 	const validator = TeamValidator.get(id);
-	for (const id of partner.SPECIES) {
-		const s = dex.species.get(id);
-		const moves = [...dex.species.getMovePool(id, true)].filter(m => !['doubleteam', 'minimize', 'fissure'].includes(m)).slice(0, 4);
-		const problems = validator.validateTeam([mon(s.name, moves, { item: s.requiredItem || '', evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, gender: s.gender, ability: s.id === 'budewaevian' ? 'Technician' : s.abilities[0] })]);
+	// Each game's in its own format, with the first game's; all of them in Everything.
+	for (const [mine, at] of Object.keys(partner.GAMES).flatMap(game => partner.speciesOf(game).map(mine => [mine, id === FORMAT ? FORMAT : partner.formatId(game)]))) {
+		const s = dex.species.get(mine);
+		const moves = [...dex.species.getMovePool(mine, true)].filter(m => !['doubleteam', 'minimize', 'fissure'].includes(m)).slice(0, 4);
+		const problems = TeamValidator.get(at).validateTeam([mon(s.name, moves, { item: s.requiredItem || '', evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, gender: s.gender, ability: s.id === 'budewaevian' ? 'Technician' : s.abilities[0] })]);
 		ok(!problems, `${s.name} is legal: ${problems}`);
 	}
 	const team = [mon('Gyarados-Aevian', ['Magma Drift', 'Dragon Dance']), mon('Parasect-Aevian', ['Stacking Shot']), mon('Bronzong-Aevian', ['Mirror Beam']),
@@ -194,8 +199,8 @@ for (const id of [GAME, FORMAT]) {
 // ---- One format for each game with a Pokemon, and Everything, in a section of their own.
 {
 	const section = Dex.formats.all().filter(f => f.section === 'Partner');
-	same(section.map(f => f.name), ['[Gen 9] Partner: Rejuvenation / Reborn', '[Gen 9] Partner: Everything'], 'the formats');
-	same(section.map(f => f.id), [GAME, FORMAT], 'their ids');
+	same(section.map(f => f.name), [...Object.values(partner.GAMES).map(g => `[Gen 9] Partner: ${g.name}`), '[Gen 9] Partner: Everything'], 'the formats');
+	same([section[0].id, section.at(-1).id], [GAME, FORMAT], 'their ids');
 	for (const format of section) ok(!format.rated && !format.searchShow && format.challengeShow && format.ladder === false, `${format.name}: challenge only, unrated`);
 	// A game's format refuses another's Pokemon and stones: Gyarados-Aevian as if it were a Misc one.
 	for (const game of Object.keys(partner.GAMES)) ok(partner.SPECIES.some(id => dex.species.get(id).game === game), `${game} has a Pokemon`);
@@ -207,9 +212,9 @@ for (const id of [GAME, FORMAT]) {
 	const why = name => [`${name} is not from Rejuvenation / Reborn: only that game's Pokémon are legal here. Partner: Everything takes them all.`];
 	same(rule.call({ dex }, { species: 'Golisopod-Aevian', item: 'Golisopite-A' }), [], 'its own stones too');
 	same(rule.call({ dex }, { species: 'Gyarados', item: '' }), why('Gyarados'), 'an official one is not');
-	same(rule.call({ dex }, { species: 'Gyarados', item: '' }, section[1]), [], 'but is in Everything');
+	same(rule.call({ dex }, { species: 'Gyarados', item: '' }, section.at(-1)), [], 'but is in Everything');
 	same(rule.call(as('misc'), set), why('Gyarados-Aevian'), "another game's is not");
-	same(rule.call(as('misc'), set, section[1]), [], 'but is in Everything');
+	same(rule.call(as('misc'), set, section.at(-1)), [], 'but is in Everything');
 	delete partner.GAMES.misc;
 }
 
@@ -239,12 +244,12 @@ if (!quick) {
 	for (const other of Dex.formats.all()) {
 		if (other.effectType !== 'Format' || other.section === 'Partner') continue;
 		const known = Dex.forFormat(other);
-		for (const id of IDS) assert.ok(!known.species.get(source.pokedex[id].name).exists, `${other.name} has never heard of ${id}`);
+		for (const id of IDS) assert.ok(!known.species.get(dex.species.get(id).name).exists, `${other.name} has never heard of ${id}`);
 		n++;
 		if (other.team) continue; // no team of yours: the generated ones are below
 		const v = TeamValidator.get(other);
 		for (const id of IDS) {
-			const set = { ...mon(source.pokedex[id].name, ['protect']), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } };
+			const set = { ...mon(dex.species.get(id).name, ['protect']), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } };
 			const problems = v.validateSet(set, {});
 			assert.ok(problems && problems.length, `${other.name} refuses ${id}`);
 		}

@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]
 OUT = os.path.join(ROOT, 'partner-pictures')
 CLIENT = os.path.join(ROOT, 'client', 'sprites', 'partner')
-HERE = ['rejuvenationreborn']
+HERE = ['rejuvenationreborn', 'infinity']
 for folder in (OUT, CLIENT):
     os.makedirs(folder, exist_ok=True)
 with open(os.path.join(ROOT, 'data', 'velvet', 'partner-games.json'), encoding='utf8') as f:

@@ -333,3 +333,5 @@ config/              Showdown config, copied into the package before boot
 - Partner formats: Aevian forms, Giga formes and the Crests from Pokémon Rejuvenation (Jan and the
   Rejuvenation team); data and sprites from what the Dawn / Chromatic
   server has public, with its owner's OK. Florges-Reborn is from Pokémon Reborn.
+- Partner: Infinity: Pokémon from Pokémon Infinity (Atomic Reactor and the Pokémon Infinity team), its
+  mechanics ported from Pokéathlon's Showdown (github.com/pokeathlon/pokemon-showdown, MIT).

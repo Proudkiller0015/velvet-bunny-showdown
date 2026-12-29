@@ -25,7 +25,8 @@
  *     written like Basculegion-F.
  *   - Evolutions that named a Pokemon wrongly ("Paras-Aevian-Zombie", Lampent-Aevian into Chandelure).
  *   - Learnsets of a fan game's own Pokemon say "6M", "6E" and so on for how a move is learned: here it is
- *     the ninth generation's, or the validator would look for their fathers and events in the sixth's.
+ *     the ninth generation's, or the validator would look for their fathers and events in the sixth's. So do
+ *     those of its formes of official Pokemon where none of it is the ninth's (the Egho forms).
  *   - Unfezant-Aevian-F gets Unfezant-Aevian's learnset, which it read through its base there.
  *   - Tiers: none of theirs. Each gets the fan game it comes from instead (`game`, GAMES in partner.js).
  *     The first 67 are Pokemon Rejuvenation's: its wiki lists every Aevian form, the two dominant fusions of
@@ -48,7 +49,10 @@ const EVOS = {
 // What an entry says instead, where it names a Pokemon wrongly or one that is not here ({ id: { prevo: null } }).
 const FIX = {};
 // The number of a Pokemon whose own is another's.
-const NUMS = {};
+const NUMS = {
+	// Pokemon Infinity's second lot, numbered from where the first one was still going.
+	skulkraken: -7539, viledoom: -7540, mortossum: -7541, shroomage: -7542, girafaraf: -7543, giragira: -7544, orcabyss: -7545, joltalope: -7546, mewthree: -7547,
+};
 // Moves spelled wrongly in a learnset.
 const MOVES = {};
 const KEEP = ['types', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'color', 'eggGroups', 'canHatch',
@@ -68,7 +72,9 @@ function read(source, game) {
 		// The official Pokemon it is a forme of: the longest official name its own starts with ("Kommo-o-Aevian").
 		const parts = from.name.split(/-Mega\b/)[0].split('-');
 		let base = null;
-		for (let n = parts.length - (parts.join('-') === from.name ? 1 : 0); n > 0 && !base; n--) {
+		// (A negative number and no base named: one of its own, whatever its name starts with. "MissingNo.-I".)
+		const alone = from.num < 0 && !from.baseSpecies;
+		for (let n = parts.length - (parts.join('-') === from.name ? 1 : 0); n > 0 && !base && !alone; n--) {
 			const official = Dex.species.get(parts.slice(0, n).join('-'));
 			if (official.exists && official.name === parts.slice(0, n).join('-')) base = official;
 		}
@@ -102,7 +108,7 @@ function read(source, game) {
 		species[id] = entry;
 	}
 
-	const learnsets = Object.fromEntries(Object.entries(source.learnsets).map(([id, learnset]) => [id, species[id].num > 0 ? learnset : ninth(learnset)]));
+	const learnsets = Object.fromEntries(Object.entries(source.learnsets).map(([id, learnset]) => [id, species[id].num > 0 && recent(learnset) ? learnset : ninth(learnset)]));
 	if (species.unfezantaevianf) learnsets.unfezantaevianf = learnsets.unfezantaevian;
 	for (const [id, s] of Object.entries(species)) if (!s.battleOnly && !learnsets[id]) {
 		// One that is a Pokemon in another form learns what that one does.
@@ -111,9 +117,13 @@ function read(source, game) {
 	}
 	return { species, learnsets };
 }
-/** "6L12" as "9L12"; an event's move as a machine's, for the event itself is not in the data. */
+/** Whether a forme's learnset is of this generation, as Showdown's are; Infinity's are "8M" throughout. */
+function recent(learnset) {
+	return Object.values(learnset).flat().some(how => how[0] === '9');
+}
+/** "6L12" as "9L12"; an event's move as a machine's, for the event itself is not in the data, and one past level 100 (MissingNo.-I). */
 function ninth(learnset) {
-	return Object.fromEntries(Object.entries(learnset).map(([move, from]) => [MOVES[move] || move, [...new Set(from.map(how => (how[1] === 'S' ? '9M' : '9' + how.slice(1))))]]));
+	return Object.fromEntries(Object.entries(learnset).map(([move, from]) => [MOVES[move] || move, [...new Set(from.map(how => (how[1] === 'S' || +how.slice(2) > 100 ? '9M' : '9' + how.slice(1))))]]));
 }
 
 // Everything an evolution names has to exist: here, or among the official Pokemon.
