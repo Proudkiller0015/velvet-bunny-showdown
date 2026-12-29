@@ -44,6 +44,7 @@ official calculator's newest page and files.
 - `scripts/check-calc.js` makes thousands of fights out of everything a ruleset has, plays each on the
   server sixteen times, once for each roll, and asks the calculator. They must agree on every roll of every hit.
 - `scripts/check-calc-page.js` sets the page's own menus and buttons to such fights in a real browser.
+- `scripts/check-calc-panel.js` begins a battle on a server of your own and asks the panel in it about such fights.
 
 What neither can know differs, and is meant to: what a two-turn move changes between its turns (Protean
 turning a Pokemon's type on the first), and what lasted only for the first turn.
