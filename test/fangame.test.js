@@ -83,6 +83,105 @@ const CASES = {
 			is(refused(mon('Garchomp', ['stoneedge'], { item: 'Rock Gem' })), null, 'Rock Gem');
 		},
 	},
+	insurgence: {
+		'level 120': () => {
+			is([refused(mon('Garchomp', ['earthquake'], { level: 120 })), !!refused(mon('Garchomp', ['earthquake'], { level: 121 }))], [null, true], 'allowed, and no more');
+			const set = { ...mon('Garchomp', ['earthquake'], LIVE), level: undefined };
+			is([new TeamValidator(format).validateSet(set, {}), set.level], [null, 120], 'and the usual one');
+		},
+		'its abilities of official Pokemon': () => is(['delibird', 'darkrai', 'zygarde'].map(s => Object.values(dex.species.get(s).abilities).map(toID)).map(a => a.filter(x => /winterjoy|absolution|powerconstruct/.test(x))).flat().length, 3, 'Winter Joy, Absolution, Power Construct'),
+		'the Megas the official game has another of now': () => {
+			const b = battle(mon('Froslass', ['icebeam'], { item: 'Froslassite' }), mon('Mew', ['splash'], NONE));
+			turn(b, 'move 1 mega', 'move 1');
+			is([b.me.species.name, b.me.getAbility().name, b.me.species.baseStats.spa], ['Froslass-Mega', 'Fur Coat', 120], 'its Mega Froslass');
+			ok(refused(mon('Feraligatr', ['crunch'], { item: 'Feraligite' })), 'and Feraligatr\'s is Uber');
+		},
+		'Sheer Cold and Ice types': () => {
+			const at = foe => use(mon('Articuno', ['sheercold'], NONE), mon(foe, ['splash'], NONE), { lucky: true }).b.foe.hp;
+			ok(at('Regice') > 0 && at('Mew') === 0, 'immune, and nobody else');
+		},
+		'No Guard and one-hit KO moves': () => {
+			const miss = move => use(mon('Machamp', [move], { ability: 'No Guard' }), mon('Mew', ['splash'], NONE), { before: b => { b.randomChance = () => false; } }).hits.length;
+			is([miss('fissure'), miss('dynamicpunch')], [0, 1], 'only the other moves are certain');
+		},
+		'Ice Cleats': () => {
+			const b = battle(mon('Scyther-Delta', ['splash'], { ability: 'Ice Cleats' }), mon('Mew'), { weather: 'hail' });
+			near(b.me.getActionSpeed() / b.me.getStat('spe', true, true), 2, 'twice the Speed in hail');
+		},
+		'New Moon in the sixth generation': () => {
+			const b = battle(mon('Mew', ['newmoon', 'darkpulse'], NONE), mon('Mew', ['splash'], NONE));
+			const before = (turn(b, 'move 2'), b.dealt[0].damage);
+			b.foe.hp = b.foe.maxhp;
+			turn(b, 'move 1');
+			turn(b, 'move 2');
+			ok(b.field.weather === 'newmoon' && b.dealt[0].damage > before * 1.2, 'Dark moves are stronger');
+		},
+	},
+	uranium: {
+		'sleep lasts up to six turns': () => {
+			const turns = new Set();
+			for (let seed = 1; seed <= 60; seed++) {
+				const b = battle(mon('Mew'), mon('Mew'), { seed: [seed, 2, 3, 4] });
+				b.foe.setStatus('slp', b.me);
+				turns.add(b.foe.statusState.time - 1);
+			}
+			is([...turns].sort(), [1, 2, 3, 4, 5, 6], 'one to six');
+		},
+		'Rest is two turns, and again by Sleep Talk': () => {
+			const b = battle(mon('Mew', ['rest', 'sleeptalk'], NONE), mon('Mew', ['splash'], NONE));
+			b.me.hp = 50;
+			turn(b, 'move 1');
+			is([b.me.status, b.me.statusState.time, b.me.hp], ['slp', 3, b.me.maxhp], 'asleep and healed');
+			b.me.hp = 50;
+			turn(b, 'move 2');
+			is([b.me.status, b.me.statusState.time, b.me.hp], ['slp', 3, b.me.maxhp], 'and once more');
+		},
+		'Sleep Talk with a Choice item': () => {
+			const b = battle(mon('Mew', ['sleeptalk', 'tackle'], { ...NONE, item: 'Choice Band' }), mon('Mew', ['splash'], NONE));
+			b.me.setStatus('slp', b.me);
+			b.me.statusState.time = 5;
+			turn(b);
+			const first = b.dealt.length;
+			turn(b);
+			is([first, b.dealt.length], [0, 0], 'it fails');
+		},
+		'Aftermath without fainting': () => {
+			const { b } = use(mon('Mew', ['tackle'], NONE), mon('Snorlax', ['splash'], { ability: 'Aftermath' }));
+			near((b.me.maxhp - b.me.hp) / b.me.maxhp, 0.25, 'a quarter');
+		},
+		'Atomizate and Energizate': () => {
+			const at = ability => use(mon('Mew', ['swift'], { ability }), mon('Snorlax', ['splash'], NONE)).hits[0];
+			is([at('Atomizate').type, at('Energizate').type], ['Nuclear', 'Electric'], 'their types');
+			near(at('Energizate').damage / at('No Ability').damage, 1.3, 'and 1.3 times the power');
+		},
+		'Vaporize': () => is(use(mon('Mew', ['vaporize'], NONE), mon('Blastoise', ['splash'], NONE)).hits[0].mod, 1, 'super effective on Water'),
+		'the sea monsters\' moves for one of them only': () => {
+			const team = names => use(names.map(name => mon(name, ['oceanswrath'], NONE)), mon('Snorlax', ['splash'], NONE)).b;
+			ok(team(['Leviathao']).foe.volatiles.partiallytrapped, 'it traps');
+			is(team(['Leviathao', 'Krakanao']).foe.hp, team(['Leviathao', 'Krakanao']).foe.maxhp, 'and fails for two');
+		},
+		'Glacial Spear': () => {
+			const { b, hits } = use(mon('Mew', ['glacialspear'], NONE), mon('Snorlax', ['splash'], NONE), { before: x => x.p2.addSideCondition('reflect', x.foe) });
+			ok(hits[0].crit && !b.p2.sideConditions.reflect, 'a critical hit, and the screen is gone');
+		},
+		'Engulf': () => { const { b } = use(mon('Mew', ['engulf'], NONE), mon('Snorlax', ['splash'], NONE)); is([b.foe.boosts.def, b.foe.boosts.evasion], [-1, -1], 'both one stage lower'); },
+		'Colossal Resilience': () => {
+			const at = ability => use(mon('Mew', ['surf'], NONE), mon('Snorlax', ['splash'], { ability })).damage;
+			near(at('Colossal Resilience') / at('No Ability'), 0.5, 'half');
+		},
+		'Tentacle Snare': () => is(use(mon('Mew', ['tackle'], { ability: 'Tentacle Snare' }), mon('Snorlax', ['splash'], NONE)).b.foe.boosts.spe, -1, 'Speed one stage lower'),
+		'Scale Burst': () => {
+			const { b } = use(mon('Mew', ['tackle'], NONE), mon('Snorlax', ['splash'], { ability: 'Scale Burst' }), { before: x => { x.foe.hp = Math.floor(x.foe.maxhp / 3) + 1; } });
+			is([b.foe.boosts.atk, b.foe.boosts.spe, b.foe.boosts.def], [1, 1, -1], 'it bursts');
+		},
+		'no Plates, and Nuclear moves for Nuclear types alone': () => {
+			ok(refused(mon('Gyarados', ['waterfall'], { item: 'Splash Plate' })), 'no Splash Plate');
+			is(refused(mon('Gyarados', ['waterfall'], { item: 'Flying Gem' })), null, 'a Flying Gem');
+			const wrong = dex.species.all().filter(s => !s.isNonstandard && !s.types.includes('Nuclear') && [...dex.species.getMovePool(s.id)].some(m => dex.moves.get(m).type === 'Nuclear' && !(s.prevo && dex.species.get(s.prevo).types.includes('Nuclear'))));
+			is(wrong.map(s => s.name), [], 'none has one');
+		},
+		'the Stick is Barand\'s': () => is([dex.items.get('stick').onModifyCritRatio(1, { baseSpecies: { baseSpecies: 'Barand' } }), dex.items.get('stick').itemUser], [3, ['Barand', 'Barand-Nuclear']], 'two stages'),
+	},
 };
 
 /** What the generation itself asks for, and a later one would not. */

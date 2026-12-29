@@ -1585,11 +1585,11 @@ class TeamBuilder {
 		/*
 		 * A fan game's own format (Partner: Fangame): nobody's usage and nothing of RP's says
 		 * anything about these Pokemon; the game's own tiers do. Drawn one by one, an OU
-		 * Pokemon four times as likely as an RU one.
+		 * Pokemon four times as likely as an RU one, and the game's own twice as likely as an official one.
 		 */
 		if (ctx.format.fanGame) {
 			const weight = s => ({ OU: 4, UUBL: 3, UU: 2 }[s.tier] || 1);
-			return pool.map(s => [s, Math.pow(rng(), 1 / weight(s))]).sort((a, b) => b[1] - a[1]).map(([s]) => s);
+			return pool.map(s => [s, Math.pow(rng(), 1 / (weight(s) * (s.game ? 2 : 1)))]).sort((a, b) => b[1] - a[1]).map(([s]) => s);
 		}
 		const sets = this.smogon.get(ctx.id);
 		const stats = this.usage.get(ctx.id);

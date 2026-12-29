@@ -75,9 +75,9 @@
 				var text = get.apply(this, arguments);
 				var table = effect && { Move: 'move', Ability: 'ability', Item: 'item' }[effect.effectType];
 				var said = table && data.changes[table][effect.id];
-				if (!said) return text;
-				var ours = { Move: data.moves, Ability: data.abilities, Item: data.items }[effect.effectType][effect.id] || {};
-				var mark = '[' + (said[0] || 'Changed') + '] ';
+				var ours = table && { move: data.moves, ability: data.abilities, item: data.items }[table][effect.id] || {};
+				if (!said && !ours.shortDesc) return text;
+				var mark = said ? '[' + (said[0] || 'Changed') + '] ' : '';
 				return Object.assign({}, text, { shortDesc: mark + (ours.shortDesc || text.shortDesc), desc: mark + (ours.desc || text.desc) });
 			} });
 		}
@@ -260,6 +260,14 @@
 		if (forFormat) dex.forFormat = function (format) { return P.fanDex(format) || forFormat.apply(this, arguments); };
 		return true;
 	}
+	/** A game whose players are at another level than 100 (Insurgence, 120): a Pokemon without one is. */
+	function level(team, set) {
+		var id = team && toID(team.format), format = P.fan[id];
+		if (!format || !format.level) return;
+		if (set && set.species && !set.level) set.level = format.level;
+		// And one picked from the list from now on.
+		if (window.BattleFormats && window.BattleFormats[id]) window.BattleFormats[id].teambuilderLevel = format.level;
+	}
 	function installBuilder() {
 		var room = window.TeambuilderRoom && window.TeambuilderRoom.prototype;
 		if (!room || !room.update || !room.renderSet) return false;
@@ -283,6 +291,7 @@
 		});
 		var renderSet = room.renderSet;
 		room.renderSet = function (set) {
+			level(this.curTeam, set);
 			var html = renderSet.apply(this, arguments);
 			var dex = this.curTeam && this.curTeam.dex;
 			var change = set && set.species && dex && note(dex, dex.species.get(set.species));

@@ -33,6 +33,8 @@ const types = require('./partner-types.js');
  */
 const GAMES = {
 	infinity: { name: 'Infinity', gen: 6, from: ['infinity', 'digimon'], types: ['Cosmic', 'Neutral'] },
+	// Its trainers go up to level 120, and so do its battles between players.
+	insurgence: { name: 'Insurgence', gen: 6, from: ['insurgence'], types: ['Crystal'], level: 120, rules: ['Standard', 'Max Level = 120', 'Default Level = 120', 'Overflow Stat Mod'] },
 };
 const BANS = ['Uber', 'AG'];
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -219,7 +221,7 @@ exports.draw = (id, turn = 0) => {
 	const { customs, tiers } = data(id);
 	const mine = new Set(words(customs));
 	const good = Object.entries(tiers).filter(([tier]) => /^(OU|UUBL|UU|RUBL|RU)$/.test(tier)).flatMap(([, ids]) => words(ids));
-	const [theirs, official] = [good.filter(mon => mine.has(mon)), good.filter(mon => !mine.has(mon))];
+	const [theirs, official] = [good.filter(mon => mine.has(mon) && !/mega/.test(mon)), good.filter(mon => !mine.has(mon) && !/mega/.test(mon))];
 	const step = Math.max(1, Math.floor(official.length / Math.max(theirs.length, 30)));
 	return [...theirs, ...official.filter((_, i) => i % step === turn % step)];
 };

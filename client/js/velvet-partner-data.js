@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "af8487af",
+	"version": "266afadf",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -1356,6 +1356,21 @@ window.VelvetPartner = {
 				"Uber",
 				"AG"
 			]
+		},
+		"gen6insurgenceou": {
+			"id": "insurgence",
+			"name": "Insurgence",
+			"gen": 6,
+			"mod": "gen6insurgence",
+			"games": [
+				"insurgence"
+			],
+			"banned": [
+				"OUBL",
+				"Uber",
+				"AG"
+			],
+			"level": 120
 		}
 	}
 };

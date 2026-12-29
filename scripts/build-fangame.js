@@ -112,7 +112,10 @@ function build(id) {
 			if (!official) {
 				if (!legal) continue;
 				own[table].add(now.id);
-				out[table][now.id] = { gen: dex.gen, isNonstandard: null };
+				// (Where it isn't as in the section, that too.)
+				const there = section[table].get(now.id);
+				const text = there.exists && now.shortDesc !== there.shortDesc ? { shortDesc: now.shortDesc, desc: now.desc } : {};
+				out[table][now.id] = { gen: dex.gen, isNonstandard: null, ...(there.exists ? differ(now, there, fields) : {}), ...text };
 				come.push(now.id);
 				continue;
 			}
@@ -145,7 +148,7 @@ function build(id) {
 
 /** Each game's file (`write(name, data)`); answers what the page has to know before one is there. */
 exports.build = write => Object.fromEntries(Object.keys(fangame.GAMES).filter(id => fs.existsSync(path.join(ROOT, 'data', 'velvet', `fangame-${id}.json`))).map(id => {
-	const { name, gen, from, bans = ['Uber', 'AG'] } = fangame.GAMES[id];
+	const { name, gen, from, level, bans = ['Uber', 'AG'] } = fangame.GAMES[id];
 	write(`fangame-${id}`, build(id));
-	return [fangame.nameOf(id).toLowerCase().replace(/[^a-z0-9]/g, ''), { id, name, gen, mod: fangame.modOf(id), games: from, banned: ['OUBL', ...bans] }];
+	return [fangame.nameOf(id).toLowerCase().replace(/[^a-z0-9]/g, ''), { id, name, gen, mod: fangame.modOf(id), games: from, banned: ['OUBL', ...bans], ...(level ? { level } : {}) }];
 }));
