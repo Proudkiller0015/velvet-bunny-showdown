@@ -22,9 +22,9 @@ const mon = kit.mon = (species, item = '', moves = ['splash'], extra = {}) => ({
 const PLAIN = kit.PLAIN = { ability: 'No Ability' };
 const wall = kit.wall = (moves = ['splash'], extra = {}) => mon('Blissey', '', moves, { ability: 'No Ability', evs: { hp: 252, atk: 0, def: 252, spa: 0, spd: 0, spe: 0 }, ...extra });
 
-const battle = kit.battle = (mine, theirs, { doubles = false, lucky = false, seed = [1, 2, 3, 4], weather } = {}) => {
+const battle = kit.battle = (mine, theirs, { doubles = false, lucky = false, seed = [1, 2, 3, 4], weather, format: id = FORMAT, preview } = {}) => {
 	const list = team => [team].flat();
-	const format = doubles ? Object.assign(Object.create(Dex.formats.get(FORMAT)), { gameType: 'doubles' }) : Dex.formats.get(FORMAT);
+	const format = doubles ? Object.assign(Object.create(Dex.formats.get(id)), { gameType: 'doubles' }) : Dex.formats.get(id);
 	const b = new Battle({ format, formatid: format.id, seed });
 	b.randomizer = damage => damage;
 	b.randomChance = (a, of) => of === 100 || lucky || a >= of;
@@ -39,6 +39,7 @@ const battle = kit.battle = (mine, theirs, { doubles = false, lucky = false, see
 	};
 	b.setPlayer('p1', { team: list(mine) });
 	b.setPlayer('p2', { team: list(theirs) });
+	if (preview) preview(b);
 	b.choose('p1', 'default');
 	b.choose('p2', 'default');
 	if (weather) b.field.setWeather(weather, b.p2.active[0]);

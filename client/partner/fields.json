@@ -1,0 +1,15 @@
+{
+	"junglefield": {
+		"name": "Jungle Field",
+		"scene": "sprites/gen6bgs/bg-forest.jpg"
+	},
+	"eclipsefield": {
+		"name": "Eclipse Field",
+		"scene": "sprites/gen6bgs/bg-darkmeadow.jpg",
+		"filter": "brightness(.5) saturate(.55)"
+	},
+	"dragonsden": {
+		"name": "Dragon's Den",
+		"scene": "sprites/gen6bgs/bg-elite4drake.jpg"
+	}
+}

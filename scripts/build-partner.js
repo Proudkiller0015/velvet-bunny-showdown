@@ -55,7 +55,7 @@ const items = Object.fromEntries(partner.ITEM_IDS.map(id => [id, pick(dex.items.
 
 // Each game's format, and what is only another game's there: its moves and abilities are those its Pokemon have.
 const games = {};
-const formats = { [partner.formatId()]: '' };
+const formats = { [partner.formatId()]: '', [partner.FIELDS_FORMAT]: '' };
 for (const game of Object.keys(partner.GAMES)) {
 	const members = Object.keys(species).filter(id => species[id].game === game);
 	const learned = new Set(members.flatMap(id => Object.keys(learnsets[id] || {})));
@@ -273,6 +273,15 @@ for (const [game, { move, ability, item }] of Object.entries(games)) {
 	};
 	write(`${game}-learnsets`, Object.fromEntries(members.filter(id => learnsets[id]).map(id => [id, letters(id)])));
 }
+// Partner: Fields: where each is fought, an official backdrop (Showdown's sprites/gen6bgs/ and fx/) and a CSS filter.
+const PLACES = require('pokemon-showdown/dist/data/velvet/partner-fields.js').FIELDS;
+const SCENES = {
+	junglefield: ['forest.jpg'], eclipsefield: ['darkmeadow.jpg', 'brightness(.5) saturate(.55)'], dragonsden: ['elite4drake.jpg'],
+};
+write('fields', Object.fromEntries(Object.entries(PLACES).map(([id, { name }]) => {
+	const [picture, filter] = SCENES[id];
+	return [id, { name, scene: `${picture.endsWith('.jpg') ? 'sprites/gen6bgs/' : 'fx/'}bg-${picture}`, ...(filter ? { filter } : {}) }];
+})));
 for (const file of fs.readdirSync(OUT)) if (!written[file.replace(/\.json$/, '')]) fs.unlinkSync(path.join(OUT, file));
 
 const version = require('crypto').createHash('sha1').update(Object.values(written).join('')).digest('hex').slice(0, 8);
@@ -281,7 +290,7 @@ fs.writeFileSync(path.join(ROOT, 'client', 'js', 'velvet-partner-data.js'), `/**
  * data/velvet/partner.js: do not edit by hand. The Pokemon are in partner/<game>.json, which
  * velvet-partner.js fetches when they are wanted.
  */
-window.VelvetPartner = ${JSON.stringify({ version, formats, games }, null, '\t')};
+window.VelvetPartner = ${JSON.stringify({ version, formats, fields: partner.FIELDS_FORMAT, games }, null, '\t')};
 `);
 console.log(`${Object.keys(species).length} species, ${Object.keys(moves).length} moves, ${Object.keys(abilities).length} abilities, ${Object.keys(items).length} items; foreign: ` +
 	Object.entries(foreign).map(([k, v]) => `${v.length} ${k}`).join(', '));

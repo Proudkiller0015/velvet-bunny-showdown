@@ -43,6 +43,7 @@ const GAMES = {
 	xenoverse: { name: 'Xenoverse', short: 'Xeno' },
 };
 const EVERYTHING = 'Everything';
+const FIELDS = 'Fields';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const json = name => JSON.parse(fs.readFileSync(path.join(__dirname, `partner-${name}.json`), 'utf8'));
@@ -209,6 +210,8 @@ exports.MOD = { id: 'gen9partner', gen: 9, inherit: 'gen9' };
 exports.GAMES = GAMES;
 exports.TYPES = types.TYPES;
 exports.formatId = game => toID(`gen9partner${game ? GAMES[game].name : EVERYTHING}`);
+/** The format of the Fields (partner-fields.js, which nothing else reads). */
+exports.FIELDS_FORMAT = toID(`gen9partner${FIELDS}`);
 /**
  * The section's formats, for config/custom-formats.js. National Dex's own rules without its ban list.
  * A game's own format takes that game's Pokemon alone, not even the official ones (the owner, 28 Dec
@@ -277,6 +280,15 @@ exports.formats = () => {
 			onValidateSet(set) {
 				return evasive(this.dex, set);
 			},
+		},
+		{
+			...common, name: `[Gen 9] Partner: ${FIELDS}`,
+			desc: `Partner: ${EVERYTHING}, fought on one of the Fields, which changes what Pok&eacute;mon, abilities and moves do there. Both players may pick the field during team preview. Unranked.`,
+			onValidateSet(set) {
+				return evasive(this.dex, set);
+			},
+			onBegin() { require('./partner-fields.js').begin(this); },
+			onBattleStart() { require('./partner-fields.js').start(this); },
 		},
 	];
 };

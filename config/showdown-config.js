@@ -565,6 +565,37 @@ exports.commands = {
 		if (!answer.ok) throw new Chat.ErrorMessage(String(answer.message || 'The tutorial could not start.').replace(/\*\*/g, ''));
 		this.sendReply('A wild Rattata is about to challenge you. Click Accept (no team needed): you battle with a Lv. 5 Pikachu, 1 Potion and 1 Pokéball. Throw it and use the Potion from the Bag under your moves. Nothing counts, so try everything.');
 	},
+	/**
+	 * Partner: Fields: pick the field, from the buttons of team preview (data/velvet/partner-fields.js).
+	 * The battle waits for nobody to do it, and nobody else sees the pick before the battle starts.
+	 */
+	setfield(target, room, user) {
+		room = this.requireRoom();
+		const game = room.battle;
+		if (!game || game.format !== 'gen9partnerfields') throw new Chat.ErrorMessage('Only a Partner: Fields battle has a field to pick.');
+		const player = game.playerTable[user.id];
+		if (!player) throw new Chat.ErrorMessage("You're watching this battle, not in it.");
+		const F = require('../dist/data/velvet/partner-fields.js');
+		const id = toID(target) === 'none' ? 'none' : F.find(target);
+		if (!id) throw new Chat.ErrorMessage(`There is no field called "${target}". Type /field for the list.`);
+		if (game.turn > 0 || game.ended) throw new Chat.ErrorMessage('The field is picked before the battle starts, and stays.');
+		void game.stream.write(`>${player.slot} field ${id}`);
+		this.sendReply(id === 'none' ? 'You have no pick now.' : `You picked ${F.FIELDS[id].name}. You can change it until the battle starts.`);
+	},
+	setfieldhelp: ['/setfield [field] - Picks the field of a Partner: Fields battle, during team preview. "none" takes the pick back.'],
+
+	/** What a field of Partner: Fields does; in such a battle its own field, elsewhere the list. */
+	field(target, room, user) {
+		this.runBroadcast();
+		const F = require('../dist/data/velvet/partner-fields.js');
+		const now = !target && room && room.battle && room.battle.format === 'gen9partnerfields' && room.log.log.map(line => /^\|-fieldstart\|move: (.+)$/.exec(line)).filter(Boolean).pop();
+		const id = F.find(now ? now[1] : target);
+		if (target && !id) throw new Chat.ErrorMessage(`There is no field called "${target}". Type /field for the list.`);
+		if (id) return this.sendReplyBox(`<strong>${F.FIELDS[id].name}</strong>${F.describe(id)}`);
+		this.sendReplyBox(`<strong>The Fields</strong> ([Gen 9] Partner: Fields)<br />${Object.entries(F.FIELDS).map(([key, { name }]) => `<button class="button" name="send" value="/field ${key}">${name}</button>`).join(' ')}`);
+	},
+	fieldhelp: ['/field [field] - Shows what a field of [Gen 9] Partner: Fields does. Without a name: the one you are fighting on, or the list. !field shows it to everyone.'],
+
 	/*
 	 * The RP Guide saying it can't take an encounter right now (src/rp-bot.js,
 	 * MAX_LIVE). Only the guide's own account, from this machine, is listened

@@ -4,9 +4,10 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "b3f92869",
+	"version": "dc9b8f85",
 	"formats": {
 		"gen9partnereverything": "",
+		"gen9partnerfields": "",
 		"gen9partnerrejuvenationreborn": "rejuvenationreborn",
 		"gen9partnerinfinity": "infinity",
 		"gen9partnerdigimon": "digimon",
@@ -16,6 +17,7 @@ window.VelvetPartner = {
 		"gen9partnervega": "vega",
 		"gen9partnerxenoverse": "xenoverse"
 	},
+	"fields": "gen9partnerfields",
 	"games": {
 		"rejuvenationreborn": {
 			"name": "Rejuvenation / Reborn",

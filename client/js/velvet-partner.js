@@ -52,8 +52,8 @@
 	function whenReady(piece) {
 		if (piece() !== false) return;
 		var tries = 0;
-		// A replay starts its battle as soon as it has the engine: look more often there.
-		var timer = setInterval(function () { if (piece() !== false || ++tries > 1200) clearInterval(timer); }, REPLAY ? 20 : 250);
+		// A page that opens on a battle or a replay plays it as soon as it has the engine: look more often there.
+		var timer = setInterval(function () { if (piece() !== false || ++tries > 1200) clearInterval(timer); }, REPLAY || /^\/battle-/.test(window.location.pathname) ? 20 : 250);
 	}
 
 	/** Ours into one of the client's tables. A replay's player loads its data a second time, a new table over it: again, then. */
@@ -72,6 +72,7 @@
 
 	// ---- Loading.
 
+	var FIELDS = {};      // Partner: Fields: id -> { name, scene, filter }
 	var loaded = {};      // file -> true, or the promise of one on its way
 	function url(file) { return DATA + file + '.json?' + P.version; }
 	function files(game, learnsets) {
@@ -82,6 +83,7 @@
 	function take(file, data) {
 		if (loaded[file] === true) return;
 		loaded[file] = true;
+		if (file === 'fields') { FIELDS = data; return; }
 		if (file === 'foreign') { foreign = data; hidden = {}; takeTypes(data.types); return; }
 		if (/-learnsets$/.test(file)) takeLearnsets(data);
 		else takeGame(file, data);
@@ -90,8 +92,9 @@
 	 * A game's Pokemon, now ('' is every game's). It waits for them: what asked is about to draw one, and
 	 * neither the builder nor a battle can be told to wait. Usually they are here already (`soon`).
 	 */
-	P.need = function (game, learnsets) {
-		files(game, learnsets).forEach(function (file) {
+	P.need = function (game, learnsets) { fetchNow(files(game, learnsets)); };
+	function fetchNow(list) {
+		list.forEach(function (file) {
 			if (loaded[file] === true) return;
 			try {
 				var xhr = new XMLHttpRequest();
@@ -101,7 +104,7 @@
 				else console.error('partner: ' + file + ' answered ' + xhr.status);
 			} catch (e) { console.error('partner: could not load ' + file, e); }
 		});
-	};
+	}
 	/** The same without waiting, for what will be wanted in a moment; `then` runs if anything arrived. */
 	function soon(game, learnsets, then) {
 		var coming = files(game, learnsets).filter(function (file) { return loaded[file] !== true; }).map(function (file) {
@@ -460,6 +463,7 @@
 		var runMajor = proto.runMajor;
 		proto.runMajor = function (args) {
 			if (args[0] === 'tier' && P.isFormat(args[1])) P.need(P.gameOf(args[1]));
+			if (args[0] === 'tier' && window.toID(args[1]) === P.fields) fetchNow(['fields']);
 			return runMajor.apply(this, arguments);
 		};
 		var changeWeather = proto.changeWeather;
@@ -479,6 +483,15 @@
 				var poke = this.getPokemon(args[1]);
 				if (poke) poke.fainted = false;
 			}
+			var field = args[0] === '-fieldstart' && has(FIELDS, window.toID(String(args[1]).replace(/^move: /, ''))) &&
+				FIELDS[window.toID(args[1].replace(/^move: /, ''))];
+			if (field) {
+				// It lasts the whole battle: no turns to count.
+				this.addPseudoWeather(field.name, 0, 0);
+				if (this.scene.$bg) this.scene.$bg.css({ 'background-image': 'url(' + Dex.resourcePrefix + field.scene + ')', filter: field.filter || '' });
+				this.scene.updateWeather();
+				return;
+			}
 			return runMinor.apply(this, arguments);
 		};
 		return true;
@@ -497,6 +510,7 @@
 			var format = (/^battle-([a-z0-9]+)-/.exec(id) || [])[1];
 			if (!battle || !P.isFormat(format)) continue;
 			P.need(P.gameOf(format));
+			if (format === P.fields) fetchNow(['fields']);
 			if (!battle.stepQueue || !battle.stepQueue.length || !battle.resetToCurrentTurn) continue;
 			battle.resetToCurrentTurn();
 			if (!room.updateControls) continue;
@@ -506,7 +520,27 @@
 		return true;
 	}
 
+	/** A Pokemon asked to switch may sometimes stay (Emergency Exit in the Jungle Field): a button for that. */
+	function installStay() {
+		var room = window.BattleRoom && window.BattleRoom.prototype;
+		if (!room || !room.updateSwitchControls) return false;
+		var update = room.updateSwitchControls;
+		room.updateSwitchControls = function () {
+			update.apply(this, arguments);
+			var at = this.choice && this.choice.choices.length;
+			if (!this.request || !this.request.mayStay || !this.request.mayStay[at]) return;
+			this.$controls.find('.whatdo').first().append(' <button name="partnerStay">Stay in</button>');
+		};
+		room.partnerStay = function () {
+			if (!this.choice) return;
+			this.choice.choices.push('pass');
+			this.endChoice();
+		};
+		return true;
+	}
+
 	whenReady(installSearch);
+	whenReady(installStay);
 	whenReady(installBuilder);
 	whenReady(installTeams);
 	whenReady(installBattle);

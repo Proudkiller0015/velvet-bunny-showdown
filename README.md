@@ -355,3 +355,5 @@ config/              Showdown config, copied into the package before boot
 - Partner: Xenoverse: Pokémon Xenoverse by Team WEEDle. The sprites are Dawn's copies, 38 of them from
   the [Pokémon Xenoverse Wiki](https://pokemon-xenoverse.fandom.com) (CC BY-SA). Abilities, moves and
   Acid Rain are written here from Dawn's public descriptions and the game's own data.
+- Partner: Fields: the Fields of the Chromatic League (Dawn), from its public Field Manual; the idea and many of
+  the effects are from Pokémon Reborn and Pokémon Rejuvenation. Backdrops: Pokémon Showdown.

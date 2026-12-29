@@ -163,7 +163,7 @@ const power = (b, id) => {
 	const head = {};
 	new Function('window', fs.readFileSync(path.join(client, 'js', 'velvet-partner-data.js'), 'utf8'))(head);
 	const { formats, games } = head.VelvetPartner;
-	same(formats, Object.fromEntries([['', ''], ...Object.keys(partner.GAMES).map(g => [g, g])].map(([g, v]) => [partner.formatId(g), v])), 'the client knows the formats');
+	same(formats, Object.fromEntries([['', ''], ...Object.keys(partner.GAMES).map(g => [g, g])].map(([g, v]) => [partner.formatId(g), v]).concat([[partner.FIELDS_FORMAT, '']])), 'the client knows the formats');
 	same(Object.keys(games), Object.keys(partner.GAMES), 'and the games');
 	const pictures = !/PICTURES = window\.VELVET_PARTNER_PICTURES \|\| ''/.test(fs.readFileSync(path.join(client, 'js', 'velvet-partner.js'), 'utf8'));
 	const sent = {};
@@ -235,10 +235,9 @@ for (const [game, id] of [...Object.keys(partner.GAMES).map(g => [g, partner.for
 // ---- One format for each game with a Pokemon, and Everything, in a section of their own.
 {
 	const section = Dex.formats.all().filter(f => f.section === 'Partner');
-	same(section.map(f => f.name), [...Object.values(partner.GAMES).map(g => `[Gen 9] Partner: ${g.name}`), '[Gen 9] Partner: Everything'], 'the formats');
-	same(section.map(f => f.id), [...Object.keys(partner.GAMES).map(partner.formatId), FORMAT], 'their ids');
-	same([section[0].id, section[section.length - 1].id], [GAME, FORMAT], 'in their order');
-	const everything = section[section.length - 1];
+	same(section.map(f => f.name), [...Object.values(partner.GAMES).map(g => `[Gen 9] Partner: ${g.name}`), '[Gen 9] Partner: Everything', '[Gen 9] Partner: Fields'], 'the formats');
+	const everything = section.at(-2);
+	same([section[0].id, everything.id, section.at(-1).id], [GAME, FORMAT, partner.FIELDS_FORMAT], 'their ids');
 	for (const format of section) ok(!format.rated && !format.searchShow && format.challengeShow && format.ladder === false, `${format.name}: challenge only, unrated`);
 	// A game's format refuses another's Pokemon and stones: Gyarados-Aevian as if it were a Misc one.
 	for (const game of Object.keys(partner.GAMES)) ok(partner.SPECIES.some(id => dex.species.get(id).game === game), `${game} has a Pokemon`);
