@@ -32,7 +32,8 @@ exports.make = (ruleset, dex, info, { seed = 1, size = 1, only } = {}) => {
 	const cap = thing => ['CAP', ...(ruleset === 'official' ? ['Custom'] : [])].includes(thing.isNonstandard) || (!info.past && (['Past', 'Future', 'LGPE', 'Gigantamax'].includes(thing.isNonstandard) || thing.gen > info.gen));
 	// (In a game's own format the official Pokemon are its own too: it changed them.)
 	const own = thing => (!info.past ? true : ruleset === 'fangames' ? thing.game || thing.num < 0 : ruleset === 'rp' ? thing.num < 0 : false);
-	const species = dex.species.all().filter(s => s.exists && !cap(s) && !s.isCosmeticForme && !/Gmax$/.test(s.forme) && s.baseStats.hp > 1 && !/Totem|Starter|^Pikachu-|Eternamax/.test(s.name));
+	const outside = s => info.past && !['rp', 'fangames', 'official'].includes(ruleset) && s.natDexTier === 'Illegal'; // not in that ruleset, and not on the page
+	const species = dex.species.all().filter(s => s.exists && !cap(s) && !outside(s) && !s.isCosmeticForme && !/Gmax$/.test(s.forme) && s.baseStats.hp > 1 && !/Totem|Starter|^Pikachu-|Eternamax/.test(s.name));
 	const attacks = dex.moves.all().filter(m => m.exists && !cap(m) && m.category !== 'Status' && !m.isZ && !m.isMax && !m.realMove && !NO_ONE_ANSWER.includes(m.id) && !m.ohko);
 	const abilities = dex.abilities.all().filter(a => a.exists && !cap(a) && a.id !== 'noability');
 	const items = dex.items.all().filter(i => i.exists && !cap(i));
@@ -82,8 +83,8 @@ exports.make = (ruleset, dex, info, { seed = 1, size = 1, only } = {}) => {
 	const plain = item => !/ite( [XYZ])?$|ium Z$/.test(item.name) || item.game;
 	for (const item of items) {
 		if (!plain(item) && !own(item)) continue;
-		const users = (item.itemUser || []).map(name => dex.species.get(name)).filter(s => s.exists && !cap(s));
-		const formes = item.megaStone ? Object.values(item.megaStone).map(name => dex.species.get(name)).filter(s => s.exists && !cap(s)) : [];
+		const users = (item.itemUser || []).map(name => dex.species.get(name)).filter(s => s.exists && !cap(s) && !outside(s));
+		const formes = item.megaStone ? Object.values(item.megaStone).map(name => dex.species.get(name)).filter(s => s.exists && !cap(s) && !outside(s)) : [];
 		for (const i of times(own(item) ? 6 : 2)) {
 			const s = formes.length ? roll.one(formes) : users.length ? roll.one(users) : some();
 			if (i % 3 !== 2) add('items', item.name, { attacker: mon(s, { item: item.name, ...state(i) }), defender: mon(some()), move: attack(s), ...around(i) });

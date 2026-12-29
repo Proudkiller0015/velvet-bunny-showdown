@@ -44,11 +44,13 @@
 		const out = { SPECIES: {}, MOVES: {}, ABILITIES: [], ITEMS: [], TYPE_CHART: {}, byId: { Species: {}, Moves: {}, Abilities: {}, Items: {}, Types: {} } };
 		// Of Smogon's own inventions the ones the calculator has, and no costumes. What came later or is gone only where that is played with.
 		const OUT = ['Past', 'Future', 'LGPE', 'Gigantamax'];
+		const ALL = ['rp', 'fangames'];
 		const here = (thing, table) => thing.exists && (thing.isNonstandard !== 'CAP' || (Array.isArray(table) ? table.includes(thing.name) : thing.name in table)) &&
 			(ruleset.past || (!OUT.includes(thing.isNonstandard) && thing.gen <= ruleset.gen));
 		// (What a Pokemon that is here has is here: Infinity's Zygarde brought its Power Construct along.)
 		const theirOwn = new Set();
 		for (const s of dex.species.all()) {
+			if (ruleset.past && !ALL.includes(ruleset.id) && s.natDexTier === 'Illegal') continue; // who isn't in that ruleset (GPT, Touhoumons)
 			if (!here(s, official.SPECIES) || s.isCosmeticForme || /Gmax$/.test(s.forme) || !s.baseStats.hp) continue;
 			const row = { types: s.types.slice(), bs: {}, weightkg: s.weightkg, abilities: { 0: s.abilities[0] } };
 			for (const stat of Object.keys(SHORT)) row.bs[SHORT[stat]] = s.baseStats[stat];
@@ -348,6 +350,9 @@
 
 	/** The page's own controls, once they are there: what they don't know of ours. */
 	$(document).ready(() => {
+		// A ruleset nobody has written a set for (Touhoumons) begins with a blank one.
+		const { getFirstValidSetOption } = window;
+		window.getFirstValidSetOption = () => getFirstValidSetOption() || window.getSetOptions().find(option => option.id);
 		// Our switches go with the field they make.
 		const { createField } = window;
 		window.createField = function () {
