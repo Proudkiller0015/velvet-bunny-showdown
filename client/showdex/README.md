@@ -28,29 +28,12 @@ what it is. `client/index.html` loads `/showdex/main.js` on `window.load` (it
 gives up if the client's own runtime is not ready when it loads) and pulls in
 the two Google fonts it expects.
 
-Version built: v1.4.1. v1.4.2 (looked at in December 2026) brings newer sets, mostly for Champions, a newer
-official calculator, formats with any ability, and Megas told by their stone. Nothing in it touches our own
-formats, which our own rules calculate.
+Version built: v1.4.1.
 
 ## Patched after the build
 
-A rebuild has to be followed by
-
-```
-node scripts/patch-showdex.js
-```
-
-It changes `main.js` in three places, marked `/*velvet*/`, and stops if it does not find one of them:
-
-- where it calculates, it asks `window.VelvetShowdex` (`client/js/velvet-showdex.js`) first, which answers
-  for RP and the Fangames and leaves every other format to Showdex
-- the Pokemon of a game's own OU are that game's
-- its panel is drawn again when our files have arrived
-
-RP's tables and the Bird type, which were once put into its calculator by hand, are gone: the server's own
-simulator knows them. How that works: docs/calculators.md. Whether it is right: `scripts/check-calc-panel.js`.
-
-## Licence
-
-Showdex is AGPL-3.0. Its source is at the address above, and what we change in it is in this repository:
-the script named here and the file it asks.
+`main.js` is edited once after copying, and a rebuild has to redo it: the
+calculator's `TYPE_CHART` gets the server's own **Bird** type (MissingNo.'s, see
+data/velvet/missingno.js), neutral both ways, right after the chart is assigned
+and before the calc builds its type tables. Without it every Bird move -
+Data Corruption - calculates as 0 damage (15 Oct 2026). Search for `.Bird=1`.
