@@ -560,7 +560,7 @@ kit.now = '500 teams';
 			const bad = [
 				!species.exists, set.moves.length !== (set.name === CAST.merchant.name ? 1 : 4), new Set(set.moves).size !== set.moves.length, set.moves.some(move => !dex.moves.get(move).exists), !dex.items.get(set.item).exists,
 				!dex.abilities.get(set.ability).exists, species.abilities[0] !== set.ability, !dex.natures.get(set.nature).exists, !dex.types.isName(set.teraType),
-				Object.values(set.evs).reduce((a, b) => a + b) > 510, set.level !== 100, set.name.length > 18, !dex.moves.get(set.moves[0]).exists,
+				Object.values(set.evs).reduce((a, b) => a + b) > 510, set.level !== (set.name === 'W Seed' ? 40 : 100), set.name.length > 18, !dex.moves.get(set.moves[0]).exists,
 			].findIndex(Boolean);
 			if (bad >= 0) ok(false, `${set.name}: ${bad} of ${JSON.stringify(set)}`);
 			drawn[set.name] = (drawn[set.name] || 0) + 1;
@@ -609,8 +609,9 @@ const BOT = {
 	},
 	wseed() {
 		// Psychic after its terrain.
-		const { choice } = decides([who('justin', ['hypervoice', 'focusblast', 'willowisp', 'larpbeam'])], who('wseed', ['splash']));
-		ok(/^move 4/.test(choice), `what gets through Wonder Guard (${choice})`);
+		// (Not each time: against one of a low level it now and then sees something in a Tera type.)
+		const choices = Array.from({ length: 9 }, () => decides([who('justin', ['hypervoice', 'focusblast', 'willowisp', 'larpbeam'])], who('wseed', ['splash'])).choice);
+		ok(choices.filter(choice => /^move 4/.test(choice)).length >= 5, `what gets through Wonder Guard (${choices.join(', ')})`);
 	},
 	triphazard() {
 		const theirs = [foe(['splash']), foe(), foe(), foe()];

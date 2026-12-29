@@ -57,6 +57,8 @@ const METHODS = proto => {
 
 		decide(request, state) {
 			this.staffState = state;
+			// The log names each of W Seed's abilities as it does something; none of them is the one it has.
+			for (const mon of [state.mine, state.opponent].flatMap(side => Object.values(side || {}))) if (mon && mon.species === 'Ferroseed') mon.ability = 'Every Ability';
 			return proto.decide.call(this, request, state);
 		},
 

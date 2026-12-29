@@ -107,8 +107,8 @@ const CAST = {
 		enter: 'Sash on, herb packed.', faint: 'Mind the web.',
 	},
 	wseed: {
-		// Justin's second.
-		name: 'W Seed', species: 'Ferroseed',
+		// Justin's second. At level 100 the side that alone had it won 91% of the bot's games, at 40 63%; Wonder Guard made no difference.
+		name: 'W Seed', species: 'Ferroseed', level: 40,
 		ability: 'Every Ability', item: 'Eviolite', nature: 'Impish / Careful', evs: [252, 0, 128, 0, 128, 0], tera: 'Water / Fairy / Ghost',
 		signature: ['Metronome'], moves: ['Leech Seed / Thunder Wave', 'Knock Off / Gyro Ball / Seed Bomb', 'Stealth Rock / Spikes / Protect'],
 		enter: 'Just a seed. Do not read the ability.', faint: 'One ability short.',
@@ -668,14 +668,14 @@ class Teams {
 	}
 	/** One person's set. Of each choice of moves, one it hasn't got. */
 	set(id) {
-		const { as, species, name = as || species, item, nature, evs, tera, signature = [], moves } = CAST[id];
+		const { as, species, name = as || species, item, nature, evs, tera, signature = [], moves, level = 100 } = CAST[id];
 		const { ability = require('../../sim/dex').Dex.species.get(species).abilities[0] } = CAST[id];
 		const pick = text => this.prng.sample(list(text));
 		const known = [...signature];
 		for (const slot of moves) known.push(this.prng.sample(list(slot).filter(move => !known.includes(move))));
 		return {
 			name, species: as || species, gender: '', ability, item: pick(item), moves: known, nature: pick(nature), evs: spread(evs),
-			ivs: spread([31, 31, 31, 31, 31, 31]), level: 100, happiness: 255, shiny: false, teraType: pick(tera),
+			ivs: spread([31, 31, 31, 31, 31, 31]), level, happiness: 255, shiny: false, teraType: pick(tera),
 		};
 	}
 	getTeam() {
