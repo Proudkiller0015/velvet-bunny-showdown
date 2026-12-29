@@ -73,6 +73,15 @@ const GAMES = {
 		bans: ['Uber', 'AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', "King's Rock", 'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail'],
 		unbans: ['Roaring Moon', 'Houndstone', 'Shedinja', 'Blaziken', 'Gholdengo', 'Melmetal', 'Regieleki', 'Walking Wake', 'Dragapult', 'Light of Ruin', 'Booster Energy', 'Sand Veil', 'Snow Cloak'],
 	},
+	// All of them together: the National Dex with the custom ones of ten games, as on the Dawn / Chromatic server, with its tiers. Of what it bans, Cursed Sash, Trickster, Enigma Orb and Eden Berry are not here.
+	worldscollide: {
+		name: 'Worlds Collide', gen: 9, from: ['infinity', 'digimon', 'uranium', 'insurgence', 'untamed', 'vega', 'xenoverse', 'radicalred', 'blazingemerald', 'daybreak'], types: ['Cosmic', 'Neutral', 'Nuclear', 'Crystal', 'Sound'],
+		rules: ['Standard NatDex', 'Terastal Clause', 'Z-Move Clause'],
+		bans: [
+			'Uber', 'AG', 'Arena Trap', 'Moody', 'Shadow Tag', "King's Rock", 'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Thousand Arrows', 'Last Respects', 'Veiled Sky', 'Velvet Scales', 'Sketch', 'Trick Rock', 'Shade Trance',
+			'Dark Void', 'Deep Yawn', 'Grass Whistle', 'Hypnosis', 'Sing', 'Sleep Powder', 'Spore', 'Yawn',
+		],
+	},
 	// There is no Terastallizing in it.
 	radicalred: { name: 'Radical Red', gen: 9, from: ['radicalred'], rules: ['Standard', 'Terastal Clause'] },
 };

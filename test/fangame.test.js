@@ -721,6 +721,23 @@ const CASES = {
 		},
 		'Terubim': () => { const b = battle(mon('Terubim', ['raindance']), mon('Mew')); turn(b); is([b.me.species.name, b.me.getTypes()], ['Terubim-Rainy', ['Water']], 'changes with the weather'); },
 	},
+	worldscollide: {
+		'ten games and the National Dex': () => {
+			const in_ = ['syleafid', 'angemon', 'orchynx', 'venusaurdelta', 'garchomp', 'mewtwoxeno', 'parasaevian', 'torterradawn', 'charizardmegaz'].map(m => dex.species.get(m)).map(s => s.exists && s.tier !== 'Illegal');
+			is(in_.slice(3), [true, true, false, false, false, false], 'who is in it and who is not');
+			for (const set of [mon('Torterra-Dawn'), mon('Parasect-Aevian')]) ok(refused(set), `${set.species} is not`);
+			const games = new Set(words(fangame.data(id).customs).map(m => dex.species.get(m).game));
+			is([...games].sort(), [...fangame.GAMES[id].from].sort(), 'the ten games');
+		},
+		'its bans': () => {
+			for (const [m, move] of [['Breloom', 'spore'], ['Zygarde-10%', 'thousandarrows'], ['Smeargle', 'sketch']]) ok(refused(mon(m, [move])), move);
+			ok(refused(mon('Garchomp', ['earthquake'], { item: 'Quick Claw' })), 'Quick Claw');
+			ok(!refused(mon('Garchomp', ['earthquake'], { ability: 'Rough Skin' })), 'and nothing against a Garchomp');
+		},
+		"official Megas as Insurgence and Untamed have them": () => {
+			is([dex.species.get('Meganium-Mega').abilities[0], dex.species.get('Golurk-Mega').types, Dex.species.get('Meganium-Mega').abilities[0] === 'Magic Bounce'], ['Magic Bounce', ['Ground', 'Flying'], false], 'here, and nowhere else');
+		},
+	},
 	blazingemerald: {
 		'its own abilities for a kind of move': () => {
 			const at = (ability, move, foe = 'Snorlax') => use(mon('Mew', [move], { ability }), mon(foe, ['splash'], NONE)).damage;
@@ -857,8 +874,10 @@ function legality(data, rest) {
 		const move = [...dex.species.getMovePool(s.id, fangame.natdex(id))].find(m => !dex.moves.get(m).isNonstandard && !ruleTable.isBanned(`move:${m}`) && !blinds(dex.moves.get(m)));
 		if (!move) { wrong.push(`${s.name} has no moves`); continue; }
 		const ability = Object.values(s.abilities).find(a => !dex.abilities.get(a).isNonstandard && !ruleTable.isBanned(`ability:${toID(a)}`));
-		const problems = v.validateSet(mon(s.name, [move], { ability, ...LIVE }), {});
 		const out = ruleTable.isBannedSpecies(s);
+		let problems = v.validateSet(mon(s.name, [move], { ability, ...LIVE }), {});
+		// (Refused for that move, an old event's or the National Dex's Light of Ruin: any other it learns.)
+		if (problems && !out) for (const other of dex.species.getMovePool(s.id, fangame.natdex(id))) if (!(problems = v.validateSet(mon(s.name, [other], { ability, ...LIVE }), {}))) break;
 		if (out ? !problems : problems) wrong.push(`${s.name} (${s.tier}): ${problems || 'allowed'}`);
 		if (out) banned++; else legal++;
 	}
@@ -986,7 +1005,7 @@ async function bot(customs, rest) {
 		kit.now = id;
 		format = Dex.formats.get(fangame.nameOf(id));
 		is([format.exists, format.section, format.mod, format.rated, !!format.ladder, !!format.challengeShow, !!format.searchShow], [true, 'Fangames', fangame.modOf(id), false, false, true, false], 'its format, unranked, by challenge');
-		is(names[names.indexOf(format.name) + 1], `[Gen 9] ${partner.GAMES[id].name}`, "directly above its game's own format");
+		is(names[names.indexOf(format.name) + 1], `[Gen 9] ${id === 'worldscollide' ? 'All Fangames' : partner.GAMES[id].name}`, "directly above its game's own format");
 		ok(!/partner/i.test(format.name + format.desc) && fangame.isFormat(`${format.id}@@@!Species Clause`) && aiDex.isPartner(format.id) && !partner.isFormat(format.id), 'a name of its own, custom rules or not');
 		const plainBefore = JSON.stringify(['garchomp', 'pelipper', 'luxray', 'butterfree'].map(s => Dex.forGen(fangame.GAMES[id].gen).species.get(s)));
 		dex = Dex.forFormat(format);

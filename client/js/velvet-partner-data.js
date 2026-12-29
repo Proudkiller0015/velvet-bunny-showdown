@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "5011ebae",
+	"version": "75884b67",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -89,6 +89,9 @@ window.VelvetPartner = {
 			"all"
 		],
 		"gen9allfangames": [
+			"all"
+		],
+		"gen9worldscollideou": [
 			"all"
 		],
 		"gen9fields": [
@@ -1642,6 +1645,53 @@ window.VelvetPartner = {
 				"Baton Pass",
 				"Last Respects",
 				"Shed Tail"
+			],
+			"as": "gen9nationaldex"
+		},
+		"gen9worldscollideou": {
+			"id": "worldscollide",
+			"name": "Worlds Collide",
+			"gen": 9,
+			"mod": "gen9worldscollide",
+			"games": [
+				"infinity",
+				"digimon",
+				"uranium",
+				"insurgence",
+				"untamed",
+				"vega",
+				"xenoverse",
+				"radicalred",
+				"blazingemerald",
+				"daybreak"
+			],
+			"banned": [
+				"OUBL",
+				"Uber",
+				"AG",
+				"Arena Trap",
+				"Moody",
+				"Shadow Tag",
+				"King's Rock",
+				"Quick Claw",
+				"Razor Fang",
+				"Assist",
+				"Baton Pass",
+				"Thousand Arrows",
+				"Last Respects",
+				"Veiled Sky",
+				"Velvet Scales",
+				"Sketch",
+				"Trick Rock",
+				"Shade Trance",
+				"Dark Void",
+				"Deep Yawn",
+				"Grass Whistle",
+				"Hypnosis",
+				"Sing",
+				"Sleep Powder",
+				"Spore",
+				"Yawn"
 			],
 			"as": "gen9nationaldex"
 		},

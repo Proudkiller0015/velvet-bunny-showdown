@@ -840,6 +840,69 @@ window.VELVET_RULESETS = [
 		]
 	},
 	{
+		"id": "gen9worldscollide",
+		"name": "Worlds Collide OU",
+		"group": "Fangames",
+		"mod": "gen9worldscollide",
+		"gen": 9,
+		"formats": [
+			"gen9worldscollideou"
+		],
+		"past": true,
+		"parts": [],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Hadron Engine": ["", "electricterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["snowscape", ""],
+			"Stormbringer": ["thunderstorm", ""],
+			"Noctem": ["newmoon", ""],
+			"Sleet": ["hail", ""],
+			"Sky Scourge": ["eclipse", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword",
+			"Petrify",
+			"Unleafed",
+			"Chlorofury",
+			"Grim Tears",
+			"Holy Guard"
+		],
+		"weathers": [
+			["acidrain", "Acid Rain"],
+			["eclipse", "Eclipse"],
+			["fallout", "Fallout"],
+			["hail", "Hail"],
+			["newmoon", "New Moon"],
+			["thunderstorm", "Thunderstorm"]
+		],
+		"terrains": [
+			["stickyterrain", "Sticky Terrain"]
+		],
+		"places": [],
+		"sides": [
+			["dragonendurance", "Dragon Endurance"],
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["magicwall", "Magic Wall"],
+			["on:minimize", "Minimize"],
+			["soundbarrier", "Sound Barrier"],
+			["on:tarshot", "Tar Shot"],
+			["on:zealousdance", "Zealous Dance"]
+		]
+	},
+	{
 		"id": "gen9rebalanced",
 		"name": "Rebalanced",
 		"group": "Fangames",
