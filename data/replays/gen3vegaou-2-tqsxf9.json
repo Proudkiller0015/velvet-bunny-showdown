@@ -1,0 +1,12 @@
+{
+	"id": "gen3vegaou-2-tqsxf9",
+	"format": "[Gen 3] Vega OU",
+	"players": [
+		"Ptestvega135",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Ptestvega135\n|j|☆Velvet Bunny\n|t:|1798538949\n|gametype|singles\n|player|p1|Ptestvega135|266|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|3\n|tier|[Gen 3] Vega OU\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Switch Priority Clause Mod: Faster Pokémon switch first\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|One Boost Passer Clause: Limit one Baton Passer that has a way to boost its stats\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Baton Pass Stat Clause: No Baton Passer may have a way to boost its Speed\n|\n|t:|1798538949\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Lukewran|Lukewran, F|100/100\n|switch|p2a: Cradily|Cradily, F|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798538951\n|move|p1a: Lukewran|Eruption|p2a: Cradily\n|-damage|p2a: Cradily|67/100\n|move|p2a: Cradily|Grand Boulder|p1a: Lukewran\n|-damage|p1a: Lukewran|65/100\n|\n|-heal|p1a: Lukewran|71/100|[from] item: Leftovers\n|-heal|p2a: Cradily|73/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798538954\n|switch|p2a: Correncid|Correncid, F|100/100\n|move|p1a: Lukewran|Eruption|p2a: Correncid\n|-resisted|p2a: Correncid\n|-damage|p2a: Correncid|85/100\n|\n|-heal|p1a: Lukewran|77/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798538957\n|move|p1a: Lukewran|Eruption|p2a: Correncid\n|-resisted|p2a: Correncid\n|-damage|p2a: Correncid|66/100\n|move|p2a: Correncid|Deluge-Vega|p1a: Lukewran\n|-supereffective|p1a: Lukewran\n|-damage|p1a: Lukewran|0 fnt\n|-unboost|p2a: Correncid|spa|2\n|faint|p1a: Lukewran\n|\n|t:|1798538963\n|switch|p1a: Terubim|Terubim, M|100/100\n|\n|upkeep\n|turn|4\n|\n|t:|1798538964\n|switch|p2a: Togekiss|Togekiss, F|100/100\n|move|p1a: Terubim|Deluge-Vega|p2a: Togekiss|[miss]\n|-miss|p1a: Terubim|p2a: Togekiss\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798538965
+}
