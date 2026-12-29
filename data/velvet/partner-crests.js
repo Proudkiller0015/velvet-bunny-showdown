@@ -397,7 +397,7 @@ const CRESTS = {
 		},
 		onBasePower(power, source) { return this.chainModify(1.3 + 0.2 * source.hp / source.maxhp); },
 		onModifyDamage(damage, source, target, move) {
-			if (move.crestSpread && move.spreadHit) return this.chainModify([5461, 4096]);
+			if (move.crestSpread && move.spreadHit) return this.chainModify(this.gameType === 'freeforall' ? 2 : [5461, 4096]);
 		},
 	},
 	fearow: {
@@ -680,7 +680,7 @@ const CRESTS = {
 			if (move.flags['slicing']) move.willCrit = true;
 		},
 		onAfterMoveSecondarySelf(source, target, move) {
-			if (move.id === 'sacredsword' && move.totalDamage) source.side.foe.addSideCondition('spikes', source);
+			if (move.id === 'sacredsword' && move.totalDamage && target && !target.isAlly(source)) target.side.addSideCondition('spikes', source);
 		},
 	},
 	sawsbuck: {
@@ -753,7 +753,7 @@ const CRESTS = {
 	spiritomb: {
 		of: ['Spiritomb'],
 		text: 'Its attacks have 0.2x more power for every fainted foe. Heals 1/32 of its HP each turn for every fainted teammate.',
-		onBasePower(power, source) { return this.chainModify(1 + 0.2 * source.side.foe.pokemon.filter(p => p.fainted).length); },
+		onBasePower(power, source) { return this.chainModify(1 + 0.2 * source.side.foeSidesWithConditions().flatMap(side => side.pokemon).filter(p => p.fainted).length); },
 		onResidualOrder: 5,
 		onResidual(pokemon) {
 			const fallen = pokemon.side.pokemon.filter(p => p.fainted).length;

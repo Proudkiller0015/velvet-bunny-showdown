@@ -7,12 +7,13 @@
  * disagree, the text a player reads there comes first, then what both of its manuals say, then the games.
  * (Except Volcanic Top: Blaze is not always active, by their change notes.)
  *
- * Only [Gen 9] Partner: Fields uses this file, and it is read when the first such battle begins: `begin`
- * then puts the fields among that dex's conditions. No other format can start one.
+ * Only the Fields formats use this file (partner.js: [Gen 9] Fields, two on a side, everybody for themselves,
+ * Mix and Mega, Random Crest), and it is read when the first such battle begins: `begin` then puts the fields
+ * among that dex's conditions. No other format can start one.
  *
  * Choosing: on Dawn a player presses a button before the first turn, no move changes the field, and it
  * lasts the whole battle. Their texts do not say what happens when both players press, so that part is
- * our own decision: both may pick during team preview, one of two different picks is drawn, and with no
+ * our own decision: everyone may pick during team preview, one of the different picks is drawn, and with no
  * pick at all any field may come up. Nobody is waited for.
  *
  * A field (FIELDS):
@@ -44,6 +45,8 @@ const SEED = 'prismscale';
 const { ALL } = require('./partner-hazards.js'); // every hazard, the fan games' too
 
 const others = pokemon => pokemon.adjacentFoes().filter(foe => foe.hp);
+/** The sides against this one: three where everybody fights for themselves. */
+const foeSides = side => side.foeSidesWithConditions();
 /** Any stat stage below zero? */
 const lowered = pokemon => Object.values(pokemon.boosts).some(stage => stage < 0);
 const harshSun = pokemon => ['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather());
@@ -76,10 +79,12 @@ const oneTurn = move => {
 		this.addMove('-anim', source, move.name, target);
 	};
 };
-/** The move used is another one. */
+/** The move used is another one. If it was to hit all foes and now hits one, that is one at random. */
 const becomes = id => move => {
+	const spread = ['allAdjacent', 'allAdjacentFoes'].includes(move.target);
 	move.onTryMove = function (source, target) {
 		this.attrLastMove('[still]');
+		if (spread && others(source).length > 1) target = this.sample(others(source));
 		this.actions.useMove(id, source, { target });
 		return null;
 	};
@@ -217,9 +222,9 @@ const blind = move => {
 /** Glitch Field: the types whose attacks were special, and what is different on whom. */
 const SPECIAL = ['Fire', 'Water', 'Grass', 'Electric', 'Psychic', 'Ice', 'Dragon', 'Dark'];
 const GLITCHES = { 'Bug Poison': 1, 'Poison Bug': 1, 'Ice Fire': 0, 'Ghost Steel': -1, 'Dark Steel': -1 };
-/** Takes every hazard off both sides, and the terrain. `screens` too: what Defog does. */
+/** Takes every hazard off all sides, and the terrain. `screens` too: what Defog does. */
 function sweep(battle, source, screens, foe) {
-	for (const side of [source.side, source.side.foe]) {
+	for (const side of battle.sides) {
 		for (const id of [...ALL, ...(screens && side === foe.side ? ['reflect', 'lightscreen', 'auroraveil', 'safeguard', 'mist', 'arenitewall'] : [])]) {
 			if (side.removeSideCondition(id) && ALL.includes(id)) battle.add('-sideend', side, battle.dex.conditions.get(id).name, '[from] move: Defog', `[of] ${source}`);
 		}
@@ -960,12 +965,14 @@ const FIELDS = {
 				const waiting = this.effectState.waiting?.[pokemon.side.id];
 				if (!waiting) return;
 				delete this.effectState.waiting[pokemon.side.id];
-				if (waiting.hp && waiting.isActive && waiting.volatiles['doom']) doomFalls(this, pokemon, waiting);
+				doomFalls(this, pokemon, waiting.filter(doomed => doomed.hp && doomed.isActive && doomed.volatiles['doom']));
 			},
-			onAfterFaint(length, target, source, effect) {
+			// (For each that faints: one move may knock out several.)
+			onFaint(target, source, effect) {
 				if (effect?.effectType !== 'Move' || !source?.volatiles['doom'] || source.isAlly(target)) return;
 				doomRises(this, target.side);
-				(this.effectState.waiting ||= {})[target.side.id] = source;
+				const waiting = (this.effectState.waiting ||= {})[target.side.id] ||= [];
+				if (!waiting.includes(source)) waiting.push(source);
 			},
 			onModifyPriority(priority, source, target, move) {
 				if (move?.id === 'astonish' && !source.activeMoveActions) return priority + 3;
@@ -1357,10 +1364,7 @@ const FIELDS = {
 				if (move.category !== 'Status' && source.hasAbility('stench') && !move.secondaries?.some(s => s.volatileStatus === 'flinch')) this.effectState.stench = move;
 			},
 			onDamagingHit(damage, target, source, move) {
-				if (this.effectState.stench === move) {
-					this.effectState.stench = null;
-					if (this.randomChance(1, 9)) target.addVolatile('flinch', source, move);
-				}
+				if (this.effectState.stench === move && this.randomChance(1, 9)) target.addVolatile('flinch', source, move);
 				if (!this.checkMoveMakesContact(move, source, target)) return;
 				// What the ability itself has not done yet: 60% together, or 60% from the other of the two.
 				const covered = target.hasAbility('shielddust') || target.hasItem('covertcloak');
@@ -1408,7 +1412,8 @@ const FIELDS = {
 		entry: {
 			anticipation: { spe: 1 }, forewarn: { spe: 1 },
 			prismarmor(pokemon) {
-				const [foe] = others(pokemon);
+				const foes = others(pokemon);
+				const foe = foes.length > 1 ? this.sample(foes) : foes[0];
 				if (foe) this.actions.useMove('reflecttype', pokemon, { target: foe });
 			},
 		},
@@ -1472,8 +1477,8 @@ const FIELDS = {
 			},
 			onTryMove(source, target, move) {
 				if (move.priority <= 0.1 || !target || move.target === 'foeSide' || (move.target === 'all' && !['perishsong', 'flowershield', 'rototiller'].includes(move.id))) return;
-				const holder = source.foes().find(foe => foe.hasAbility(['magician', 'synchronize']));
-				if (!holder || !(target.isAlly(holder) || move.target === 'all')) return;
+				const holder = source.foes().find(foe => foe.hasAbility(['magician', 'synchronize']) && (target.isAlly(foe) || move.target === 'all'));
+				if (!holder) return;
 				this.attrLastMove('[still]');
 				this.add('cant', holder, 'ability: Dazzling', move, `[of] ${source}`);
 				return false;
@@ -1900,7 +1905,8 @@ const FIELDS = {
 			],
 		},
 		seed(pokemon) {
-			const foes = others(pokemon);
+			// (Of several foes, one that has something.)
+			const foes = others(pokemon).filter((foe, i, all) => foe.item || !all.some(other => other.item));
 			if (foes.length) this.actions.useMove('trick', pokemon, { target: this.sample(foes) });
 		},
 		nature: 'strengthsap',
@@ -2017,11 +2023,11 @@ const FIELDS = {
 					digest(this, target);
 					return false;
 				}
-				if (effect?.effectType === 'Move') this.effectState.saved = damage >= target.hp && target.hp === target.maxhp && target.hasAbility('sturdy') ? target : null;
+				if (effect?.effectType === 'Move') target.m.sturdy = damage >= target.hp && target.hp === target.maxhp && target.hasAbility('sturdy');
 			},
 			onDamagingHit(damage, target) {
-				if (this.effectState.saved !== target) return;
-				this.effectState.saved = null;
+				if (!target.m.sturdy) return;
+				target.m.sturdy = false;
 				if (target.hp) this.heal(target.maxhp / 4, target, target, this.dex.abilities.get('sturdy'));
 			},
 			onModifyAtkPriority: 5,
@@ -2214,7 +2220,7 @@ const FIELDS = {
 			},
 			onAfterMove(source, target, move) {
 				if (move.id !== 'corrosivegas' || !source.moveThisTurnResult) return;
-				for (const foe of source.side.foe.pokemon) if (foe.hp) detonate.call(this, foe, source);
+				for (const side of foeSides(source.side)) for (const foe of side.pokemon) if (foe.hp) detonate.call(this, foe, source);
 			},
 			onResidualOrder: 11,
 			onResidual(pokemon) {
@@ -2355,7 +2361,7 @@ const FIELDS = {
 			},
 			swordsdance(move) {
 				move.onHit = function (pokemon) {
-					if (!pokemon.side.foe.faintedLastTurn || pokemon.hasAbility('supremeoverlord')) return;
+					if (!foeSides(pokemon.side).some(side => side.faintedLastTurn) || pokemon.hasAbility('supremeoverlord')) return;
 					this.add('-message', `${pokemon.name} dances for the fallen: it has Supreme Overlord now!`);
 					gains(pokemon, 'supremeoverlord');
 				};
@@ -2493,7 +2499,7 @@ const FIELDS = {
 			onSwitchIn(pokemon) {
 				if (this.effectState.tale === pokemon.side) {
 					this.effectState.tale = null;
-					pokemon.addVolatile('torment', pokemon.side.foe.active.find(foe => foe?.hp) || pokemon);
+					pokemon.addVolatile('torment', pokemon.foes()[0] || pokemon);
 				}
 				if (pokemon.baseSpecies.baseSpecies === 'Meloetta' && pokemon.hasMove('relicsong') && !pokemon.transformed && pokemon.species.id === 'meloetta') pokemon.formeChange('Meloetta-Pirouette', this.dex.getActiveMove('relicsong'), false, '0', '[msg]');
 				if (pokemon.side.pokemon.filter(ally => !ally.fainted).length > 1 || (pokemon.hp === pokemon.maxhp && !pokemon.status)) return;
@@ -2670,24 +2676,26 @@ function doomRises(battle, side) {
 	doom[side.id] = Math.min(5, (doom[side.id] || 0) + 1);
 	battle.add('-message', `Doom rises for ${side.name}'s foes: ${doom[side.id]}!`);
 }
-function doomFalls(battle, pokemon, target) {
+function doomFalls(battle, pokemon, targets) {
 	const level = haunted(battle).doom[pokemon.side.id];
-	battle.add('-message', `Doom comes down on ${target.name}!`);
-	if (!target.getAbility().flags['cantsuppress']) target.addVolatile('gastroacid', pokemon);
-	if (level >= 2) battle.boost({ [target.getBestStat(true, true)]: -1 }, target, pokemon);
-	if (level >= 3) target.addVolatile('doomweight', pokemon);
-	if (level >= 4) {
-		target.addVolatile('curse', pokemon);
-		target.addVolatile('healblock', pokemon);
+	for (const target of targets) {
+		battle.add('-message', `Doom comes down on ${target.name}!`);
+		if (!target.getAbility().flags['cantsuppress']) target.addVolatile('gastroacid', pokemon);
+		if (level >= 2) battle.boost({ [target.getBestStat(true, true)]: -1 }, target, pokemon);
+		if (level >= 3) target.addVolatile('doomweight', pokemon);
+		if (level >= 4) {
+			target.addVolatile('curse', pokemon);
+			target.addVolatile('healblock', pokemon);
+		}
 	}
-	if (level >= 5) battle.boost({ atk: 1, spa: 1, spe: 1, accuracy: 1 }, pokemon, pokemon);
+	if (level >= 5 && targets.length) battle.boost({ atk: 1, spa: 1, spe: 1, accuracy: 1 }, pokemon, pokemon);
 }
 function dooming(move) {
 	const { onHit } = move;
 	move.onHit = function (target, source, ...rest) {
 		onHit.call(this, target, source, ...rest);
 		doomRises(this, source.side);
-		doomFalls(this, source, target);
+		doomFalls(this, source, [target]);
 	};
 }
 
@@ -2825,7 +2833,7 @@ exports.find = text => {
 exports.FIELDS = FIELDS;
 
 /** The battle begins (the format's onBegin): the fields go into its dex, and the players are asked. */
-exports.begin = battle => {
+exports.begin = (battle, { pick = true } = {}) => {
 	const { Conditions } = battle.dex.data;
 	for (const [id, field] of Object.entries(FIELDS)) {
 		for (const [own, make] of [[id, () => condition(id)], ...Object.entries(field.conditions || {}).map(([key, c]) => [key, () => c])]) {
@@ -2834,6 +2842,7 @@ exports.begin = battle => {
 			battle.dex.conditions.conditionCache.delete(own); // asked for too early, it "does not exist"
 		}
 	}
+	if (!pick) return;
 	const { choose } = battle;
 	battle.choose = function (sideid, input) {
 		if (!input.startsWith('field ')) return choose.call(this, sideid, input);
@@ -2841,7 +2850,7 @@ exports.begin = battle => {
 	};
 	const button = (id, name) => `<button class="button" style="margin:1px;padding:2px 5px;font-size:11px" name="send" value="/setfield ${id}">${name}</button>`;
 	battle.add('raw', `<div class="infobox"><details class="readmore" open><summary><strong>Pick a field</strong></summary>` +
-		`<p style="margin:3px 0">Until the battle starts, both players may pick one. Two different picks: one of them is drawn. No pick: any field. Type <code>/field</code> and a name for what it does.</p>` +
+		`<p style="margin:3px 0">Until the battle starts, every player may pick one. Different picks: one of them is drawn. No pick: any field. Type <code>/field</code> and a name for what it does.</p>` +
 		Object.entries(FIELDS).map(([id, { name }]) => button(id, name.replace(/ Field$/, ''))).join('') + `</details></div>`);
 };
 
@@ -2861,7 +2870,7 @@ exports.start = battle => {
 	const choices = [...new Set(picks.map(side => side.pickedField))];
 	const id = battle.sample(choices.length ? choices : Object.keys(FIELDS));
 	const field = FIELDS[id];
-	if (choices.length !== 1) battle.add('-message', choices.length ? `Drawn between them: ${field.name}.` : `Nobody picked a field. Drawn at random: ${field.name}.`);
+	if (choices.length !== 1) battle.add('-message', choices.length ? `Drawn between them: ${field.name}.` : `${battle.format.team ? '' : 'Nobody picked a field. '}Drawn at random: ${field.name}.`);
 	battle.field.addPseudoWeather(id);
 	battle.add('-fieldstart', `move: ${field.name}`);
 	battle.add('-message', field.says);
