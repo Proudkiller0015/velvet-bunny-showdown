@@ -74,6 +74,7 @@ const FORMES = { tatsugirimega: ['tatsugiricurlymega', 'tatsugiridroopymega', 't
 const same = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
 
 for (const id of Object.keys(RULESETS)) {
+	if (RULESETS[id].official) continue; // a mod that is carried whole (scripts/sync-showdown.js)
 	if (only && id !== only) continue;
 	const { learn, leave = [], from = [] } = RULESETS[id];
 	const { abilities: unknown = [], moves: undescribed = [] } = code(id).UNKNOWN || {};

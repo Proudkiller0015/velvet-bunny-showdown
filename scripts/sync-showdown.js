@@ -10,6 +10,8 @@
  *   - data/formats-data.ts         the tiers (the "tier shifted" metas)
  *   - data/mods/champions*         the Champions game's data and rules
  *   - data/random-battles/champions  its random sets
+ *   - data/mods/gen9touhoumons     the Pet Mod Touhoumons and its random sets, for the Fangames section (its
+ *                                  scripts.ts as official.js: data/velvet/ruleset.js makes the mod of it)
  *
  * They are transpiled to plain JS into upstream/ (committed), and scripts/setup-config.js
  * lays them into the package at every boot. Nothing else of the package changes: the base
@@ -19,13 +21,14 @@
  * dex keeps the old tiers, and RP formats build on frozen copies of the official formats
  * they extend. Formats whose mod this package does not have are left out (upstream/SKIPPED).
  *
- * Usage: node scripts/sync-showdown.js [commit]   (default: the pinned one)
+ * Usage: node scripts/sync-showdown.js [commit] [--only=touhoumons]   (default: the pinned one, everything)
  */
 const fs = require('fs');
 const path = require('path');
 const esbuild = require('esbuild');
 
-const COMMIT = process.argv[2] || '567c1cedddeaa2f35576005d3bfd526cf4f8a13e';
+const ONLY = (process.argv.find(arg => arg.startsWith('--only=')) || '').slice(7);
+const COMMIT = process.argv.slice(2).find(arg => !arg.startsWith('--')) || '567c1cedddeaa2f35576005d3bfd526cf4f8a13e';
 const RAW = `https://raw.githubusercontent.com/smogon/pokemon-showdown/${COMMIT}/`;
 const OUT = path.join(__dirname, '..', 'upstream');
 
@@ -37,7 +40,11 @@ const FILES = [
 	'data/random-battles/champions/teams.ts',
 	'data/random-battles/champions/sets.json',
 	'data/random-battles/champions/doubles-sets.json',
+	...['abilities', 'conditions', 'formats-data', 'items', 'learnsets', 'moves', 'pokedex', 'scripts'].map(f => `data/mods/gen9touhoumons/${f}.ts`),
+	'data/random-battles/gen9touhoumons/teams.ts',
+	'data/random-battles/gen9touhoumons/random-sets.json',
 ];
+const RENAMED = { 'data/mods/gen9touhoumons/scripts.ts': 'data/mods/gen9touhoumons/official.ts' };
 
 /*
  * Engine calls current Showdown has and this package's engine does not, rewritten to what it has.
@@ -51,12 +58,12 @@ const COMPAT = [
 ];
 
 async function main() {
-	fs.rmSync(OUT, { recursive: true, force: true });
-	for (const file of FILES) {
+	if (!ONLY) fs.rmSync(OUT, { recursive: true, force: true });
+	for (const file of FILES.filter(name => name.includes(ONLY))) {
 		const res = await fetch(RAW + file);
 		if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
 		const text = await res.text();
-		const dest = path.join(OUT, file.replace(/\.ts$/, '.js'));
+		const dest = path.join(OUT, (RENAMED[file] || file).replace(/\.ts$/, '.js'));
 		fs.mkdirSync(path.dirname(dest), { recursive: true });
 		if (file.endsWith('.json')) {
 			fs.writeFileSync(dest, text);
@@ -65,8 +72,9 @@ async function main() {
 			for (const [from, to] of COMPAT) code = code.replace(from, to);
 			fs.writeFileSync(dest, `// Showdown ${COMMIT.slice(0, 8)}: ${file}, transpiled by scripts/sync-showdown.js. Do not edit.\n${code}`);
 		}
-		console.log(`${file} -> upstream/${file.replace(/\.ts$/, '.js')}`);
+		console.log(`${file} -> upstream/${path.relative(OUT, dest).replace(/\\/g, '/')}`);
 	}
+	if (ONLY) return;
 	await baseAdditions();
 	fs.writeFileSync(path.join(OUT, 'COMMIT'), `${COMMIT}\n`);
 }

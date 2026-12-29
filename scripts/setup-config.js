@@ -284,6 +284,7 @@ const upstreamSrc = path.join(__dirname, '..', 'upstream');
 // Current Showdown formats this package can't build (a rule or feature it predates), found by
 // loading every format's rule table after a sync. These keep the definition the package shipped.
 const UPSTREAM_SKIP = [
+	'[Gen 9] Touhoumons', '[Gen 9] Touhoumons Doubles', '[Gen 9] Touhoumons Random Battle', // in our Fangames section (data/velvet/ruleset.js)
 	'[Gen 9] Metronome Battle', // bans "type:Steel", a rule syntax this package predates
 ];
 {

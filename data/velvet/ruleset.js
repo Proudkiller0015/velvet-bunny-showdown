@@ -16,6 +16,9 @@
  * The tiers are not Showdown's (OUBL, HU, AU, FU), so its ban lists cannot name them: a format has a `cap`, the
  * highest tier that may play, and who is above it is refused below. All Megas are AG; `megas` are those let in.
  *
+ * Touhoumons is another's whole mod, Showdown's own Pet Mod, carried as it is (`official`: upstream/data/mods/,
+ * brought by scripts/sync-showdown.js); ruleset-touhoumons.js has the little that is ours in it.
+ *
  * Memory: a mod is made at the first use of one of its formats and let go after the last battle, like the rest
  * of the section (`forget`). A movepool is put together when it is asked for.
  */
@@ -34,6 +37,7 @@ const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
  * that have moves and abilities of its, for the client.
  *
  * `formats`, by what follows the ruleset's name: `cap`, `ban` and `megas` as above, and Showdown's own rules and bans.
+ * `team`: random teams, by that function of the mod's own generator. `tiers`: the ruleset's own, where they are others than TIERS.
  * A string in `like` starts from another of its formats. All as the partner server's /tier says them.
  */
 const NO_LUCK = ["King's Rock", 'Quick Claw', 'Razor Fang', 'Focus Band', 'Quick Draw'];
@@ -117,14 +121,23 @@ const RULESETS = {
 			RU: { like: 'UU', cap: 'RU' },
 		},
 	},
+	touhoumons: {
+		name: 'Touhoumons', official: true, learn: 'all', tiers: ['Touhoumons'],
+		about: "The characters of the Touhou Project as Pok&eacute;mon: Showdown's Pet Mod of December 2026",
+		formats: {
+			'': { cap: 'Touhoumons', rules: ['Standard NatDex', 'Terastal Clause', '!Evasion Clause', 'Evasion Moves Clause', 'Data Preview', 'Z-Move Clause'], bans: [] },
+			Doubles: { like: '', doubles: true },
+			'Random Battle': { team: 'randomTouhou', rules: ['[Gen 9] Random Battle', 'Terastal Clause', 'Data Preview'], bans: [] },
+		},
+	},
 };
 
 const modOf = id => `gen9${id}`;
-const nameOf = (id, format) => `[Gen 9] ${RULESETS[id].name} ${format}`;
+const nameOf = (id, format) => `[Gen 9] ${RULESETS[id].name} ${format}`.trim();
 /** One of a ruleset's formats, with what it has from the one it is like. */
 const spec = (id, format) => {
 	const own = RULESETS[id].formats[format];
-	if (!own.like) return own;
+	if (own.like === undefined) return own;
 	const from = spec(id, own.like);
 	return { ...from, ...own, rules: [...from.rules, ...(own.rules || [])], bans: [...from.bans, ...(own.bans || [])], ban: [from.ban, own.ban].filter(Boolean).join(' ') };
 };
@@ -132,7 +145,12 @@ const FORMATS = {};
 for (const id of Object.keys(RULESETS)) for (const format of Object.keys(RULESETS[id].formats)) FORMATS[toID(nameOf(id, format))] = [id, format];
 const of = format => FORMATS[toID(String(format || '').split('@@@')[0])] || [];
 
-const data = id => JSON.parse(fs.readFileSync(path.join(__dirname, `ruleset-${id}.json`), 'utf8'));
+/** Who is in a mod that is carried whole: whom the generation itself hasn't got. */
+const newIn = Pokedex => Object.keys(Pokedex).filter(mon => !Object.prototype.hasOwnProperty.call(sim().mod('gen9').data.Pokedex, mon));
+const data = id => {
+	if (!RULESETS[id].official) return JSON.parse(fs.readFileSync(path.join(__dirname, `ruleset-${id}.json`), 'utf8'));
+	return { tiers: { [RULESETS[id].tiers[0]]: newIn(sim().mod(modOf(id)).data.Pokedex).join(' ') }, species: {}, learnsets: {}, moves: {} };
+};
 const code = id => require(`./ruleset-${RULESETS[id].code || id}.js`);
 const sim = () => require('../../sim/dex').Dex;
 
@@ -142,6 +160,16 @@ const change = (table, id, key, wrap) => {
 	table[id] = { ...table[id], [key]: wrap(table[id][key]) };
 };
 const LEARNS = ['9M'];
+const OUT = { tier: 'Illegal', doublesTier: 'Illegal', natDexTier: 'Illegal', isNonstandard: 'Past' };
+
+/** What is ours in a mod that is carried whole: who isn't in it does not exist, and `patch`. */
+function applyOfficial(dex, id) {
+	const { Pokedex, FormatsData } = dex.dataCache;
+	const [tier] = RULESETS[id].tiers;
+	const theirs = new Set(newIn(Pokedex));
+	for (const mon of Object.keys(Pokedex)) FormatsData[mon] = theirs.has(mon) ? { tier, doublesTier: tier, natDexTier: tier } : OUT;
+	code(id).patch(dex.dataCache, change);
+}
 
 /** Lay a ruleset over its mod's tables. They hold the ninth generation's entries by reference: replaced, never edited. */
 function apply(dex, id) {
@@ -169,7 +197,6 @@ function apply(dex, id) {
 		}
 	}
 
-	const OUT = { tier: 'Illegal', doublesTier: 'Illegal', natDexTier: 'Illegal', isNonstandard: 'Past' };
 	for (const mon of Object.keys(Pokedex)) {
 		const s = Pokedex[mon];
 		if (s.isCosmeticForme) continue; // it is its base species, and a row of its own here would take its abilities away
@@ -226,19 +253,24 @@ function apply(dex, id) {
 }
 
 /** A ruleset's mod, for the file scripts/setup-config.js writes. */
-exports.scripts = id => ({
-	gen: 9,
-	inherit: 'gen9',
-	init() { apply(this, id); },
-	pokemon: { ...require('./partner.js').parts.POKEMON },
-	...(code(id).SCRIPTS || {}),
-});
+exports.scripts = id => {
+	const { POKEMON } = require('./partner.js').parts;
+	const theirs = RULESETS[id].official ? require(`../mods/${modOf(id)}/official.js`).Scripts : {};
+	return {
+		gen: 9,
+		inherit: 'gen9',
+		...theirs,
+		init() { (RULESETS[id].official ? applyOfficial : apply)(this, id); },
+		pokemon: { ...theirs.pokemon, ...POKEMON },
+	};
+};
 
-const rank = tier => TIERS.indexOf(tier);
+const tiersOf = id => RULESETS[id].tiers || TIERS;
 /** Why a Pokemon may not play in one of a ruleset's formats, or ''. `as`: what it turns into with what it holds. */
 function refused(id, format, species, as = species) {
 	const { cap, ban = '', megas: allowed = [] } = spec(id, format);
-	const name = `${RULESETS[id].name} ${format}`;
+	const rank = tier => tiersOf(id).indexOf(tier);
+	const name = `${RULESETS[id].name} ${format}`.trim();
 	if (rank(species.tier) < 0) return `${species.name} is not in ${RULESETS[id].name}.`;
 	const out = words(ban);
 	if (out.includes(species.id) || out.includes(toID(species.baseSpecies))) return `${species.name} is banned in ${name}.`;
@@ -262,6 +294,7 @@ exports.nameOf = nameOf;
 exports.spec = spec;
 exports.data = data;
 exports.code = code;
+exports.tiersOf = tiersOf;
 /** Which ruleset a format is of, by its name or id, or null. */
 exports.rulesetOf = format => of(format)[0] || null;
 exports.isFormat = format => !!of(format)[0];
@@ -273,7 +306,13 @@ exports.loaded = () => Object.keys(RULESETS).filter(id => sim().dexes[modOf(id)]
 exports.forget = (playing = []) => {
 	const { dexes, ModdedDex } = sim();
 	const gone = exports.loaded().filter(id => !playing.includes(id));
-	for (const id of gone) dexes[modOf(id)] = new ModdedDex(modOf(id));
+	for (const id of gone) {
+		dexes[modOf(id)] = new ModdedDex(modOf(id));
+		if (!RULESETS[id].official) continue;
+		// Showdown lays the generation into the very tables of a mod's files: read anew the next time.
+		const dir = path.join(__dirname, '..', 'mods', modOf(id)) + path.sep;
+		for (const file of Object.keys(require.cache)) if (file.startsWith(dir)) delete require.cache[file];
+	}
 	return gone;
 };
 
@@ -285,11 +324,12 @@ exports.draw = format => {
 	const [id, name] = of(format);
 	const { cap = 'OU' } = spec(id, name);
 	const { tiers } = data(id);
-	const first = rank(cap);
+	const order = tiersOf(id);
+	const first = order.indexOf(cap);
 	const out = [];
-	for (let i = first; i < TIERS.length && (out.length < 150 || i < first + 3); i++) {
-		if (cap !== 'LC' && TIERS[i] === 'LC') break;
-		out.push(...words(tiers[TIERS[i]]));
+	for (let i = first; i < order.length && (out.length < 150 || i < first + 3); i++) {
+		if (cap !== 'LC' && order[i] === 'LC') break;
+		out.push(...words(tiers[order[i]]));
 	}
 	return out;
 };
@@ -302,7 +342,7 @@ exports.stonesOf = format => {
 	for (const { name: stone, megaStone } of dex.items.all()) {
 		for (const [base, mega] of Object.entries(megaStone || {})) {
 			const into = dex.species.get(mega);
-			if (TIERS.includes(into.tier) && !refused(id, name, dex.species.get(base), into)) out[dex.species.get(base).id] = stone;
+			if (tiersOf(id).includes(into.tier) && !refused(id, name, dex.species.get(base), into)) out[dex.species.get(base).id] = stone;
 		}
 	}
 	return out;
@@ -311,11 +351,14 @@ exports.stonesOf = format => {
 /** The formats, for config/custom-formats.js, at the end of the Fangames section. Challenges and tournaments only, unranked. */
 exports.formats = () => Object.keys(RULESETS).flatMap(id => (
 	Object.keys(RULESETS[id].formats).map(format => {
-		const { rules, bans = [], unbans, doubles, custom, cap = 'OU' } = spec(id, format);
+		const { rules, bans = [], unbans, doubles, custom, team, cap = 'OU' } = spec(id, format);
+		const order = tiersOf(id);
+		const under = n => order[order.indexOf(cap) + n];
 		return {
 			name: nameOf(id, format),
 			mod: modOf(id),
-			desc: `${RULESETS[id].about}, and tiers of its own. Unranked.`,
+			desc: `${RULESETS[id].about}${order === TIERS ? ', and tiers of its own' : ''}. Unranked.`,
+			...(team ? { team } : {}),
 			ruleset: rules,
 			...(bans.length ? { banlist: bans } : {}),
 			...(unbans ? { unbanlist: unbans } : {}),
@@ -327,8 +370,8 @@ exports.formats = () => Object.keys(RULESETS).flatMap(id => (
 			tournamentShow: !custom,
 			rated: false,
 			fanGame: id, // read by the bot's team builder too (fangame.js answers for these as well)
-			tierWeights: { [cap]: 4, [TIERS[rank(cap) + 1]]: 3, [TIERS[rank(cap) + 2]]: 2 }, // how often it draws from which tier
-			...(custom ? {} : {
+			tierWeights: { [cap]: 4, ...(under(1) ? { [under(1)]: 3 } : {}), ...(under(2) ? { [under(2)]: 2 } : {}) }, // how often it draws from which tier
+			...(custom || team ? {} : {
 				onValidateSet(set) {
 					const species = this.dex.species.get(set.species);
 					const item = this.dex.items.get(set.item);
