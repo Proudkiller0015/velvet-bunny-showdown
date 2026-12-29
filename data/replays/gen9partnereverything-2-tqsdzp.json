@@ -1,0 +1,12 @@
+{
+	"id": "gen9partnereverything-2-tqsdzp",
+	"format": "[Gen 9] Partner: Everything",
+	"players": [
+		"Ptestxenove191",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆Ptestxenove191\n|j|☆Velvet Bunny\n|t:|1798513744\n|gametype|singles\n|player|p1|Ptestxenove191|169|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Partner: Everything\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|clearpoke\n|poke|p1|Bidoof-Xenoversal, M|\n|poke|p1|Pangshi, F|\n|poke|p1|Bellmit, M|\n|poke|p1|Masgot, F|\n|poke|p1|Reginalous, M|\n|poke|p1|Chimaooze, M|\n|poke|p2|Kingambit, F|\n|poke|p2|Darkrai|\n|poke|p2|Landorus-Therian, M|\n|poke|p2|Pecharunt|\n|poke|p2|Dragonite, M|\n|poke|p2|Tornadus-Therian, M|\n|teampreview\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798513747\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Bidoof|Bidoof-Xenoversal, M|100/100\n|switch|p2a: Darkrai|Darkrai|100/100\n|turn|1\n|\n|t:|1798513748\n|move|p2a: Darkrai|Dark Pulse|p1a: Bidoof\n|-damage|p1a: Bidoof|0 fnt\n|faint|p1a: Bidoof\n|\n|upkeep\n|\n|t:|1798513749\n|switch|p1a: Pangshi|Pangshi, F|100/100\n|turn|2\n|\n|t:|1798513749\n|move|p2a: Darkrai|Dark Pulse|p1a: Pangshi\n|-supereffective|p1a: Pangshi\n|-damage|p1a: Pangshi|0 fnt\n|faint|p1a: Pangshi\n|\n|upkeep\n|\n|t:|1798513750\n|switch|p1a: Bellmit|Bellmit, M|100/100\n|turn|3\n|\n|t:|1798513751\n|move|p2a: Darkrai|Dark Pulse|p1a: Bellmit\n|-damage|p1a: Bellmit|43/100\n|move|p1a: Bellmit|Power Whip|p2a: Darkrai|[miss]\n|-miss|p1a: Bellmit|p2a: Darkrai\n|\n|-heal|p1a: Bellmit|49/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798513751\n|move|p2a: Darkrai|Dark Pulse|p1a: Bellmit\n|-damage|p1a: Bellmit|0 fnt\n|faint|p1a: Bellmit\n|\n|upkeep\n|\n|t:|1798513758\n|switch|p1a: Masgot|Masgot, F|100/100\n|-ability|p1a: Masgot|Intimidate|boost\n|-unboost|p2a: Darkrai|atk|1\n|turn|5\n|\n|t:|1798513759\n|move|p2a: Darkrai|Dark Pulse|p1a: Masgot\n|-damage|p1a: Masgot|0 fnt\n|faint|p1a: Masgot\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1798513759
+}
