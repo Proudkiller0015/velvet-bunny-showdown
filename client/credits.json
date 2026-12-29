@@ -52,7 +52,7 @@
 			"by": "Project Untamed by the Project Untamed team",
 			"site": [["Project Untamed", "https://github.com/untamed-team/project-untamed"]],
 			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
-			"code": "Ours, written from the game's descriptions and behaviour.",
+			"code": "Ours, written from the game's descriptions and behaviour; [Gen 8] Untamed OU goes by the team's [public files](https://github.com/untamed-team/project-untamed).",
 			"music": ["untamed"]
 		},
 		{
@@ -70,7 +70,7 @@
 			"by": "Pokémon Xenoverse by Team WEEDle",
 			"site": [["Pokémon Xenoverse", "https://xenodb.altervista.org/"]],
 			"pictures": "The sprites are Dawn's copies, 41 of them from the [Pokémon Xenoverse Wiki](https://pokemon-xenoverse.fandom.com) (CC BY-SA), and those of seven Pokémon from the game itself.",
-			"code": "Ours, written from Dawn's public descriptions and the game's own data.",
+			"code": "Ours, written from Dawn's public descriptions and the game's own data, which [Gen 5] Xenoverse OU goes by.",
 			"music": ["xenoverse"]
 		},
 		{
@@ -99,7 +99,7 @@
 			"by": "Pokémon Daybreak by Mizzy and its team",
 			"site": [["Pokémon Daybreak", "https://github.com/MizzyPD/Pokemon-Daybreak"]],
 			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks from the [Pokémon Daybreak Wiki](https://pokemon-daybreak.fandom.com) (CC BY-SA), which also says what its moves do.",
-			"code": "Ours.",
+			"code": "Ours; [Gen 7] Daybreak OU goes by the game's [public data tables](https://github.com/MizzyPD/Pokemon-Daybreak).",
 			"music": ["daybreak"]
 		},
 		{
