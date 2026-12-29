@@ -273,14 +273,25 @@ for (const [game, { move, ability, item }] of Object.entries(games)) {
 	};
 	write(`${game}-learnsets`, Object.fromEntries(members.filter(id => learnsets[id]).map(id => [id, letters(id)])));
 }
-// Partner: Fields: where each is fought, an official backdrop (Showdown's sprites/gen6bgs/ and fx/) and a CSS filter.
+// Partner: Fields: where each is fought: an official backdrop (Showdown's sprites/gen6bgs/ and fx/), a CSS
+// filter, and what lies over it. No two may look alike.
 const PLACES = require('pokemon-showdown/dist/data/velvet/partner-fields.js').FIELDS;
 const SCENES = {
-	junglefield: ['forest.jpg'], eclipsefield: ['darkmeadow.jpg', 'brightness(.5) saturate(.55)'], dragonsden: ['elite4drake.jpg'],
+	junglefield: ['forest.jpg'],
+	eclipsefield: ['darkmeadow.jpg', 'brightness(.5) saturate(.55)'],
+	dragonsden: ['elite4drake.jpg'],
+	thunderingplateau: ['thunderplains.png'],
+	starlightarena: ['darkbeach.jpg', 'hue-rotate(60deg) saturate(1.3)'],
+	ringarena: ['aquacordetown.jpg', '', 'radial-gradient(ellipse at 50% 70%, rgba(255,240,200,.5) 0, rgba(140,0,0,.55) 45%, rgba(40,0,0,.9) 90%)'],
+	volcanictop: ['volcanocave.png'],
+	skyfield: ['skypillar.jpg'],
+	hauntedgraveyard: ['darkcity.jpg', 'grayscale(.85) brightness(.6)'],
+	flowergarden: ['meadow.jpg', '', 'radial-gradient(circle, #ff9ad5 0 5px, transparent 6px) 0 0 / 47px 39px, radial-gradient(circle, #fff27a 0 4px, transparent 5px) 21px 17px / 61px 43px'],
+	desertfield: ['orasdesert.jpg'],
 };
 write('fields', Object.fromEntries(Object.entries(PLACES).map(([id, { name }]) => {
-	const [picture, filter] = SCENES[id];
-	return [id, { name, scene: `${picture.endsWith('.jpg') ? 'sprites/gen6bgs/' : 'fx/'}bg-${picture}`, ...(filter ? { filter } : {}) }];
+	const [picture, filter, over] = SCENES[id];
+	return [id, { name, scene: `${picture.endsWith('.jpg') ? 'sprites/gen6bgs/' : 'fx/'}bg-${picture}`, ...(filter ? { filter } : {}), ...(over ? { over } : {}) }];
 })));
 for (const file of fs.readdirSync(OUT)) if (!written[file.replace(/\.json$/, '')]) fs.unlinkSync(path.join(OUT, file));
 

@@ -72,7 +72,7 @@
 
 	// ---- Loading.
 
-	var FIELDS = {};      // Partner: Fields: id -> { name, scene, filter }
+	var FIELDS = {};      // Partner: Fields: id -> { name, scene, filter, over, lasts }
 	var loaded = {};      // file -> true, or the promise of one on its way
 	function url(file) { return DATA + file + '.json?' + P.version; }
 	function files(game, learnsets) {
@@ -488,7 +488,7 @@
 			if (field) {
 				// It lasts the whole battle: no turns to count.
 				this.addPseudoWeather(field.name, 0, 0);
-				if (this.scene.$bg) this.scene.$bg.css({ 'background-image': 'url(' + Dex.resourcePrefix + field.scene + ')', filter: field.filter || '' });
+				if (this.scene.$bg) this.scene.$bg.css({ background: (field.over ? field.over + ', ' : '') + 'url(' + Dex.resourcePrefix + field.scene + ') center / cover', filter: field.filter || '' });
 				this.scene.updateWeather();
 				return;
 			}

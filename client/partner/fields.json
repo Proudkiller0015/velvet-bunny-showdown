@@ -11,5 +11,41 @@
 	"dragonsden": {
 		"name": "Dragon's Den",
 		"scene": "sprites/gen6bgs/bg-elite4drake.jpg"
+	},
+	"thunderingplateau": {
+		"name": "Thundering Plateau",
+		"scene": "fx/bg-thunderplains.png"
+	},
+	"starlightarena": {
+		"name": "Starlight Arena",
+		"scene": "sprites/gen6bgs/bg-darkbeach.jpg",
+		"filter": "hue-rotate(60deg) saturate(1.3)"
+	},
+	"ringarena": {
+		"name": "Ring Arena",
+		"scene": "sprites/gen6bgs/bg-aquacordetown.jpg",
+		"over": "radial-gradient(ellipse at 50% 70%, rgba(255,240,200,.5) 0, rgba(140,0,0,.55) 45%, rgba(40,0,0,.9) 90%)"
+	},
+	"volcanictop": {
+		"name": "Volcanic Top",
+		"scene": "fx/bg-volcanocave.png"
+	},
+	"skyfield": {
+		"name": "Sky Field",
+		"scene": "sprites/gen6bgs/bg-skypillar.jpg"
+	},
+	"hauntedgraveyard": {
+		"name": "Haunted Graveyard",
+		"scene": "sprites/gen6bgs/bg-darkcity.jpg",
+		"filter": "grayscale(.85) brightness(.6)"
+	},
+	"flowergarden": {
+		"name": "Flower Garden",
+		"scene": "sprites/gen6bgs/bg-meadow.jpg",
+		"over": "radial-gradient(circle, #ff9ad5 0 5px, transparent 6px) 0 0 / 47px 39px, radial-gradient(circle, #fff27a 0 4px, transparent 5px) 21px 17px / 61px 43px"
+	},
+	"desertfield": {
+		"name": "Desert Field",
+		"scene": "sprites/gen6bgs/bg-orasdesert.jpg"
 	}
 }
