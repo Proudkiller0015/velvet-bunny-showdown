@@ -54,7 +54,10 @@ function ownOf(id, dex) {
 	const moves = rows('moves', MOVES, ['num', 'accuracy', 'basePower', 'category', 'name', 'pp', 'priority', 'flags', 'secondary', 'drain', 'recoil', 'multihit', 'critRatio', 'target', 'type', 'desc', 'shortDesc', 'gen']);
 	const abilities = rows('abilities', ABILITIES, ['num', 'name', 'desc', 'shortDesc', 'rating', 'flags', 'gen']);
 	const items = rows('items', ITEMS, ['num', 'name', 'spritenum', 'megaStone', 'itemUser', 'fling', 'isBerry', 'naturalGift', 'desc', 'shortDesc', 'gen']);
-	const species = rows('species', ART, ['num', 'name', 'baseSpecies', 'forme', 'types', 'genderRatio', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'battleOnly', 'gen']);
+	// Its own Pokemon: like one with a picture already (ART), or with their own (Digimon Showdown's).
+	const mine = ruleset ? [] : Object.keys(fangame.data(id).own || {}).filter(mon => !known('species', mon).exists);
+	const art = Object.fromEntries(mine.map(mon => [mon, artOf(mon)]));
+	const species = rows('species', { ...ART, ...art }, ['num', 'name', 'baseSpecies', 'forme', 'types', 'genderRatio', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'battleOnly', 'gen']);
 	if (ruleset) for (const mon of dex.species.all()) if (mon.exists && !mon.isNonstandard && !known('species', mon.id).exists && !species[mon.id]) throw new Error(`no picture for ${mon.name}`);
 	const search = [[species, 'pokemon'], [moves, 'move'], [abilities, 'ability'], [items, 'item']].flatMap(([table, type]) => Object.keys(table).map(what => [what, type, offsetsFor(table[what].name)]));
 	// By its second word too: "seed" for Fiery Seed.
@@ -62,7 +65,14 @@ function ownOf(id, dex) {
 		const parts = { pokemon: species, move: moves, ability: abilities, item: items }[type][what].name.split(/[ -]/).map(Dex.toID);
 		return parts.slice(1).map((part, i) => [parts.slice(i + 1).join(''), type, what, parts.slice(0, i + 1).join('').length]);
 	});
-	return { species, moves, abilities, items, art: {}, ...(Object.keys(ART).length ? { artOf: ART } : {}), anims: LIKE, search, aliases, ...(FIELDS ? { fields: FIELDS } : {}), ...(TEXT ? { text: TEXT } : {}) };
+	return { species, moves, abilities, items, art, ...(Object.keys(ART).length ? { artOf: ART } : {}), anims: LIKE, search, aliases, ...(FIELDS ? { fields: FIELDS } : {}), ...(TEXT ? { text: TEXT } : {}) };
+}
+
+/** A Pokemon's pictures, in the shape scripts/build-partner.js gives them: all of these are 96x96. */
+const PICTURES = JSON.parse(fs.readFileSync(path.join(ROOT, 'art', 'partner', 'pictures.json'), 'utf8'));
+function artOf(mon) {
+	if (!PICTURES[mon]) throw new Error(`no pictures for ${mon}`);
+	return [[`${mon}.png`, 96, 96], [`${mon}-back.png`, 96, 96], PICTURES[mon][2]];
 }
 
 function build(id) {

@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "9eaa9370",
+	"version": "e876a1ee",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -1439,6 +1439,18 @@ window.VelvetPartner = {
 				"AG"
 			],
 			"level": 120
+		},
+		"digimondigimonshowdownsingles": {
+			"id": "digimon",
+			"name": "Digimon Showdown",
+			"gen": 9,
+			"mod": "gen9digimon",
+			"games": [
+				"digimon"
+			],
+			"banned": [
+				"OUBL"
+			]
 		},
 		"gen6uraniumou": {
 			"id": "uranium",

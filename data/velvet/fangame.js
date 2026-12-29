@@ -12,6 +12,7 @@
  *   - fangame-<game>.json, written by scripts/import-fangame.js: who is in the game, the tiers, and what is
  *     different from the plain generation, as differences only;
  *   - fangame-<game>.js where a change is more than a number (`patch`).
+ * Digimon Showdown has its Pokemon there too (`own`), and draws its teams at random.
  * Whoever isn't in the game does not exist in its format.
  *
  * Rules: as on the Dawn / Chromatic server, where these are the games' main formats: "Standard Fan Game" and
@@ -40,6 +41,8 @@ const GAMES = {
 	infinity: { name: 'Infinity', gen: 6, from: ['infinity', 'digimon'], types: ['Cosmic', 'Neutral'] },
 	// Its trainers go up to level 120, and so do its battles between players.
 	insurgence: { name: 'Insurgence', gen: 6, from: ['insurgence'], types: ['Crystal'], level: 120, rules: ['Standard', 'Max Level = 120', 'Default Level = 120', 'Overflow Stat Mod'] },
+	// Let's Go Digimon: random teams of its own Digimon, all of them (`own` in its file); the section has some of the same with other stats.
+	digimon: { name: 'Digimon Showdown', format: '[Digimon] Digimon Showdown Singles', gen: 9, from: ['digimon'], rules: ['Cancel Mod', 'Dynamax Clause', 'HP Percentage Mod', 'Team Preview', 'Terastal Clause'], bans: [] },
 	uranium: { name: 'Uranium', gen: 6, from: ['uranium'], types: ['Nuclear'] },
 	// Its battles between players have critical hits of 1.5 times the damage, not the generation's 2. Regigigas is without its Slow Start by Titan.
 	xenoverse: { name: 'Xenoverse', gen: 5, from: ['xenoverse'], types: ['Sound'], crit: 1.5, bans: ['Uber', 'AG', 'Regigigas + Titan'] },
@@ -104,7 +107,7 @@ function apply(dex, id) {
 	for (const of of from) {
 		const { species } = game(of);
 		for (const mon of Object.keys(species)) {
-			if (!customs.has(mon)) continue;
+			if (!customs.has(mon) || (it.own || {})[mon]) continue;
 			const row = Pokedex[mon] = { ...species[mon], ...(it.species || {})[mon], gen };
 			// Its Hidden Ability is one it has anyway: not hidden then.
 			if (row.abilities.H && row.abilities.H === row.abilities[0]) row.abilities = Object.fromEntries(Object.entries(row.abilities).filter(([slot]) => slot !== 'H'));
@@ -119,6 +122,10 @@ function apply(dex, id) {
 			row.formeOrder = [...(row.formeOrder || [row.name]), ...are];
 			row.otherFormes = [...(row.otherFormes || []), ...are];
 		}
+	}
+	for (const [mon, row] of Object.entries(it.own || {})) {
+		Pokedex[mon] = { ...row, gen, game: id };
+		if ((it.learnsets || {})[mon]) learns(mon, () => []);
 	}
 	const adopt = (table, entries, row) => {
 		for (const [what, entry] of Object.entries(entries)) {

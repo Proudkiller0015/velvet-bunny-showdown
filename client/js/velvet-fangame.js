@@ -340,16 +340,21 @@
 	/**
 	 * A battle, live or a replay, has its dex from its generation: from the format instead, whichever of the two is said last.
 	 * The replay page is without the tables of older generations: they are fetched for such a replay, and its dex is set then.
+	 * Its player loads the client's code a second time, over our hooks, and may draw before they are in again: drawn anew, then.
 	 */
 	var TABLES = 'https://play.pokemonshowdown.com/data/teambuilder-tables.js';
 	var waiting = null;
 	function wait(battle) {
 		if (waiting) { if (waiting.indexOf(battle) < 0) waiting.push(battle); return; }
 		waiting = [battle];
-		if (/^\/replay\//.test(window.location.pathname)) document.head.appendChild(document.createElement('script')).src = TABLES;
+		var replay = /^\/replay\//.test(window.location.pathname);
+		if (replay) document.head.appendChild(document.createElement('script')).src = TABLES;
 		P.whenReady(function () {
-			if (!window.BattleTeambuilderTable) return false;
-			waiting.forEach(function (battle) { battle.dex = P.fanDex(battle.tier) || battle.dex; });
+			if (!window.BattleTeambuilderTable || (replay && !window.Dex.__velvetSprites)) return false;
+			waiting.forEach(function (battle) {
+				battle.dex = P.fanDex(battle.tier) || battle.dex;
+				if (replay && battle.resetToCurrentTurn) battle.resetToCurrentTurn();
+			});
 			waiting = null;
 		});
 	}

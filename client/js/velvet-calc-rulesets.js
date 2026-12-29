@@ -251,6 +251,48 @@ window.VELVET_RULESETS = [
 		]
 	},
 	{
+		"id": "gen9digimon",
+		"name": "[Digimon] Digimon Showdown Singles",
+		"group": "Fangames",
+		"mod": "gen9digimon",
+		"gen": 9,
+		"formats": [
+			"digimondigimonshowdownsingles"
+		],
+		"parts": [],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Hadron Engine": ["", "electricterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["snowscape", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword"
+		],
+		"weathers": [
+			["hail", "Hail"]
+		],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
+	},
+	{
 		"id": "gen6uranium",
 		"name": "Uranium OU",
 		"group": "Fangames",

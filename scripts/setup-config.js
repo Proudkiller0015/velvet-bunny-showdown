@@ -219,7 +219,7 @@ if (fs.existsSync(dataSrc)) {
 		'};',
 		'',
 	].join('\n'));
-	// RP Random Battle is the one generated format: Showdown finds a format's team
+	// RP Random Battle is a generated format: Showdown finds a format's team
 	// generator by its mod's name, so gen9rp points at the ninth generation's.
 	const rbDir = path.join(dataDest, 'random-battles', 'gen9rp');
 	fs.mkdirSync(rbDir, { recursive: true });
@@ -228,6 +228,12 @@ if (fs.existsSync(dataSrc)) {
 	const crestDir = path.join(dataDest, 'random-battles', partner.id);
 	fs.mkdirSync(crestDir, { recursive: true });
 	fs.writeFileSync(path.join(crestDir, 'teams.js'), "'use strict';\n// Written by scripts/setup-config.js.\nmodule.exports = require('../../velvet/partner-random.js');\n");
+	// And a fan game whose teams are drawn has its own.
+	for (const game of fanMods.filter(game => fangame.own(game).Teams)) {
+		const dir = path.join(dataDest, 'random-battles', fangame.modOf(game));
+		fs.mkdirSync(dir, { recursive: true });
+		fs.writeFileSync(path.join(dir, 'teams.js'), `'use strict';\n// Written by scripts/setup-config.js.\nexports.default = require('../../velvet/fangame-${game}.js').Teams;\n`);
+	}
 	console.log(`custom data -> RP mods ${MODS.map(m => m.id).join(', ')}; ${[partner.id, ...fanMods.map(fangame.modOf), ...Object.keys(RULESETS).map(modOf)].join(', ')}`);
 }
 

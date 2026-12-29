@@ -170,6 +170,11 @@
 
 	window.VelvetShowdex = {
 		calculate: calculate,
+		/** The generation of a fan game's format whose id does not say it. */
+		genOf: function (format) {
+			var fan = window.VelvetPartner && window.VelvetPartner.fan || {}, id = toID(format);
+			return Object.prototype.hasOwnProperty.call(fan, id) ? fan[id].gen : 0;
+		},
 		/** The client's dex of a format that has its own (js/velvet-fangame.js). */
 		dexOf: function (format) {
 			rowsOf(format);

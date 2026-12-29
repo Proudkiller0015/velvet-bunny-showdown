@@ -11,6 +11,7 @@
  * differences from the plain generation and nothing else, for the server has 512 MB.
  *
  * `learnsets` there is the whole movepool a Pokemon has in the game; here { id: ["what came", "what went"] }.
+ * `own` are custom Pokemon that only this format has, whole (Digimon Showdown's).
  * `later` are the moves and abilities of a later generation that somebody in the game has: they exist there.
  */
 
@@ -45,12 +46,13 @@ for (const [game, { gen, from, all }] of Object.entries(GAMES)) {
 	const dex = Dex.mod(`gen${gen}`);
 	const missing = [];
 	// Its own beside the section's (fangame-<game>.js).
+	const mine = source.own || {};
 	const OWN = Object.fromEntries(Object.entries(SECTION).map(([table, ids]) => [table, { ...ids }]));
 	for (const id of Object.keys(codeOf(game).MOVES || {})) OWN.moves[id] = game;
 	for (const id of Object.keys(codeOf(game).ABILITIES || {})) OWN.abilities[id] = game;
 	const out = { dex: words(source.dex).map(toID).sort().join(' '), customs: words(source.customs).join(' ') };
 	for (const id of words(out.dex)) if (!Dex.species.get(id).exists) throw new Error(`${game}: no ${id}`);
-	for (const id of words(out.customs)) if (!SPECIES[id]) throw new Error(`${game}: no ${id} in the Partner section`);
+	for (const id of words(out.customs)) if (!SPECIES[id] && !mine[id]) throw new Error(`${game}: no ${id} in the Partner section`);
 	const members = new Set([...words(out.dex), ...words(out.customs)]);
 
 	out.tiers = {};
@@ -77,9 +79,11 @@ for (const [game, { gen, from, all }] of Object.entries(GAMES)) {
 		if (Object.keys(row).length) out.species[id] = row;
 	}
 
+	out.own = mine;
 	out.learnsets = {};
 	const learned = new Set();
 	const plain = id => {
+		if (mine[id]) return [];
 		if (SPECIES[id]) return Object.values(LEARNSETS[id] || {}).flatMap(words);
 		const { learnset } = dex.data.Learnsets[id] || {};
 		return Object.keys(learnset || {}).filter(move => learnset[move].some(how => counts(game, how)) && !(all && dex.moves.get(move).isNonstandard));
@@ -94,10 +98,10 @@ for (const [game, { gen, from, all }] of Object.entries(GAMES)) {
 		const was = plain(id);
 		const came = now.filter(move => !was.includes(move)), went = was.filter(move => !now.includes(move));
 		// Without a difference, a move only an event has would still ask for the event's Pokemon.
-		const event = !SPECIES[id] && !all && Object.values((dex.data.Learnsets[id] || {}).learnset || {}).some(ways => { const then = ways.filter(how => +how[0] <= gen); return then.length && then.every(how => how[1] === 'S'); });
+		const event = !SPECIES[id] && !mine[id] && !all && Object.values((dex.data.Learnsets[id] || {}).learnset || {}).some(ways => { const then = ways.filter(how => +how[0] <= gen); return then.length && then.every(how => how[1] === 'S'); });
 		if (came.length || went.length || event) out.learnsets[id] = [came.join(' '), went.join(' ')];
 	}
-	for (const id of words(out.customs)) for (const moves of Object.values(LEARNSETS[id] || {})) for (const move of words(moves)) learned.add(move);
+	for (const id of words(out.customs)) if (!mine[id]) for (const moves of Object.values(LEARNSETS[id] || {})) for (const move of words(moves)) learned.add(move);
 
 	for (const table of ['moves', 'abilities', 'items']) {
 		out[table] = {};
@@ -110,7 +114,7 @@ for (const [game, { gen, from, all }] of Object.entries(GAMES)) {
 	}
 
 	// Of a later generation, or another fan game's.
-	const abilities = new Set([...words(out.customs).map(id => SPECIES[id]), ...words(out.dex).map(id => out.species[id]?.abilities ? {} : dex.species.get(id)), ...Object.values(out.species)].flatMap(s => Object.values(s.abilities || {})).map(toID));
+	const abilities = new Set([...words(out.customs).map(id => mine[id] || SPECIES[id]), ...words(out.dex).map(id => out.species[id]?.abilities ? {} : dex.species.get(id)), ...Object.values(out.species)].flatMap(s => Object.values(s.abilities || {})).map(toID));
 	const own = new Set([...from, game]);
 	const borrow = {};
 	const later = { moves: [], abilities: [] };
@@ -129,7 +133,7 @@ for (const [game, { gen, from, all }] of Object.entries(GAMES)) {
 	const keep = Object.entries(out).filter(([, value]) => typeof value === 'string' ? value : Object.keys(value).length);
 	fs.writeFileSync(path.join(ROOT, 'data', 'velvet', `fangame-${game}.json`), `{\n${keep.map(([key, value]) => `\t"${key}": ${rows(value)}`).join(',\n')}\n}\n`);
 
-	const loose = words(out.customs).filter(id => !placed.has(id) && !SPECIES[id].battleOnly);
+	const loose = words(out.customs).filter(id => !placed.has(id) && !(mine[id] || SPECIES[id]).battleOnly);
 	console.log(`${GAMES[game].name}: ${words(out.dex).length} official and ${words(out.customs).length} custom Pokemon; changed: ${Object.keys(out.species).length} Pokemon, ` +
 		`${Object.keys(out.learnsets).length} movepools, ${Object.keys(out.moves).length} moves, ${Object.keys(out.abilities).length} abilities, ${Object.keys(out.items).length} items` +
 		(loose.length ? `; without a tier: ${loose.join(' ')}` : '') + (missing.length ? `; NOT KNOWN HERE: ${[...new Set(missing)].join(', ')}` : ''));

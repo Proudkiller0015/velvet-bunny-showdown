@@ -83,6 +83,69 @@ const CASES = {
 			is(refused(mon('Garchomp', ['stoneedge'], { item: 'Rock Gem' })), null, 'Rock Gem');
 		},
 	},
+	digimon: {
+		'the three attributes': () => {
+			const at = (one, other) => use(mon(one, ['ironhead'], NONE), mon(other, ['splash'], NONE)).damage;
+			const on = (one, other) => use(mon(one, ['ironhead']), mon(other)).damage;
+			// Agumon has Vaccine, Betamon Virus, Botamon Data.
+			for (const [one, other, times] of [['Agumon', 'Betamon', 1.2], ['Agumon', 'Botamon', 0.8], ['Betamon', 'Botamon', 1.2], ['Betamon', 'Agumon', 0.8], ['Botamon', 'Agumon', 1.2], ['Botamon', 'Betamon', 0.8], ['Agumon', 'Gabumon-X', 0.8], ['Agumon', 'Greymon', 1]]) {
+				near(on(one, other) / at(one, other), times, `${one} on ${other}`, 0.06);
+			}
+			const b = battle(mon('Agumon'), mon('Betamon'));
+			ok(/\|-ability\|p2a: Betamon\|Virus/.test(b.log.join('\n')) && /typechange\|Water\/Electric\|\[silent\]/.test(b.log.join('\n')), 'said, and the types with it');
+		},
+		'a status heals one turn in three': () => {
+			const { b } = use(mon('Agumon'), mon('Betamon'), { lucky: true, before: b => b.me.setStatus('par') });
+			is(b.me.status, '', 'healed');
+		},
+		'the X-Antibody': () => {
+			const b = battle(mon('Agumon', ['ironhead'], { item: 'X-Antibody' }), mon('Gabumon', ['splash']));
+			b.me.sethp(Math.floor(b.me.maxhp / 2) + 1);
+			turn(b);
+			is(b.me.species.name, 'Agumon', 'above half its HP: not yet');
+			const before = b.dealt.filter(hit => hit.by === 'p1')[0].damage;
+			b.me.sethp(Math.floor(b.me.maxhp / 2));
+			const log = turn(b);
+			is([b.me.species.name, b.me.getAbility().name, b.me.item], ['Agumon-X', 'X-Vaccine', 'xantibody'], 'its X form');
+			ok(/detailschange\|p1a: Agumon\|Agumon-X/.test(String(log)), 'and everybody is told');
+			turn(b);
+			near(b.dealt.filter(hit => hit.by === 'p1')[0].damage / before, 1.3, 'with 1.3x power', 0.06);
+			const c = battle(mon('Agumon'), mon('Gabumon'));
+			c.me.sethp(1);
+			turn(c);
+			is(c.me.species.name, 'Agumon', 'not without it');
+		},
+		'Cross Counter': () => {
+			const b = battle(mon('Leomon', ['crosscounter'], NONE), mon('Agumon', ['ironhead'], NONE));
+			turn(b);
+			const [hit, back] = ['p2', 'p1'].map(by => b.dealt.filter(d => d.by === by)[0].damage);
+			is(back, hit * 2, 'twice the damage');
+			const c = use(mon('Leomon', ['crosscounter'], NONE), mon('Agumon', ['ember'], NONE));
+			is(c.damage, 0, 'for a physical attack alone');
+		},
+		'the teams': () => {
+			const seen = new Set();
+			for (let seed = 1; seed <= 60; seed++) {
+				const team = Teams.getGenerator(format, [seed, 1, 1, 1]).getTeam();
+				const again = Teams.getGenerator(format, [seed, 1, 1, 1]).getTeam();
+				is(again, team, 'the same seed, the same team');
+				is([team.length, new Set(team.map(set => set.species)).size, team.filter(set => set.item).length <= 1], [6, 6, true], 'six, all different, one X-Antibody at most');
+				for (const set of team) {
+					const s = dex.species.get(set.species);
+					seen.add(s.id);
+					const [first, second] = set.moves.map(m => dex.moves.get(m));
+					ok(s.exists && s.game === 'digimon' && new Set(set.moves).size === 4 && set.moves.every(m => dex.moves.get(m).exists && !dex.moves.get(m).isNonstandard), `${s.name}: four moves`);
+					ok(first.category !== 'Status' && s.types.includes(first.type) && second.category !== 'Status', `${s.name}: two attacks, one of its type`);
+					ok(set.level >= 50 && set.level <= 100 && (!set.item || dex.species.get(`${s.name}-X`).exists), `${s.name} at level ${set.level}`);
+				}
+			}
+			ok(seen.size > 120, `most of them are drawn (${seen.size})`);
+		},
+		'the section keeps its own': () => {
+			const section = Dex.mod('gen9partner');
+			is([dex.species.get('agumon').baseStats.atk, section.species.get('agumon').baseStats.atk, section.species.get('dorumon').exists, Dex.species.get('dorumon').exists], [60, 75, false, false], "Infinity's Agumon there");
+		},
+	},
 	insurgence: {
 		'level 120': () => {
 			is([refused(mon('Garchomp', ['earthquake'], { level: 120 })), !!refused(mon('Garchomp', ['earthquake'], { level: 121 }))], [null, true], 'allowed, and no more');
@@ -778,7 +841,7 @@ function client(data, customs) {
 	new Function('window', fs.readFileSync(path.join(__dirname, '..', 'client', 'js', 'velvet-partner-data.js'), 'utf8'))(head);
 	is([head.VelvetPartner.fan[toID(format.name)].mod, file.tiers], [fangame.modOf(id), Object.entries(data.tiers)], 'the client has its format and tiers');
 	for (const [m, row] of Object.entries(data.species || {})) for (const f of ['types', 'baseStats', 'abilities']) if (row[f] && file.species[m] && file.species[m][f]) is(file.species[m][f], row[f], `the client's ${m}`);
-	const known = new Set(Object.keys(file.species));
+	const known = new Set([...Object.keys(file.species), ...Object.keys(file.own.species)]);
 	is([...customs].filter(m => !known.has(m)), [], 'every custom Pokemon has its row');
 	const ids = file.moveIds.split(' ');
 	const pool = text => (text.match(/../g) || []).map(two => ids[parseInt(two, 36)]);
@@ -796,8 +859,9 @@ async function bot(customs, rest) {
 	const megas = new Set();
 	const teams = [];
 	for (let seed = 1; seed <= 8; seed++) {
-		const packed = builder.build(format.id, seed * 7919);
-		is(v.validateTeam(Teams.unpack(packed)), null, `team ${seed} is legal`);
+		// (Where teams are drawn the server does it, and whom it draws is under CASES.)
+		const packed = format.team ? Teams.pack(Teams.getGenerator(format, [seed, 2, 3, 4]).getTeam()) : builder.build(format.id, seed * 7919);
+		if (!format.team) is(v.validateTeam(Teams.unpack(packed)), null, `team ${seed} is legal`);
 		for (const set of Teams.unpack(packed)) {
 			seen.add(toID(set.species));
 			const { megaStone } = dex.items.get(set.item);
@@ -806,7 +870,7 @@ async function bot(customs, rest) {
 		teams.push(packed);
 	}
 	const own = [...seen].filter(s => megas.has(s) || customs.has(s) || customs.has(toID(dex.species.get(s).baseSpecies))).length;
-	ok(own >= 4 && seen.size - own >= 4, `both kinds are in its teams (${own} of ${seen.size} custom)`);
+	ok(format.team ? own === seen.size : own >= 4 && seen.size - own >= 4, `both kinds are in its teams (${own} of ${seen.size} custom)`);
 
 	aiDex.use(format.id);
 	const gen = calcDex.GENS.get(dex.gen);

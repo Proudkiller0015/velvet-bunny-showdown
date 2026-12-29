@@ -25,7 +25,7 @@
 			"by": "Digimon are Bandai's (Akiyoshi Hongo, WiZ); the Pokémon Infinity team made Pokémon of them",
 			"site": [["Official Digimon site", "https://digimon.net/"]],
 			"pictures": "Moving sprites and cries from the public sprites of [Dawn](https://github.com/Dawn-Pokemon-Showdown/Sprites) and [Let's Go Digimon](https://github.com/DieterReinert/Lets-Go-Digimon) (Ashley the Pikachu and contributors); Flymon, Okuwamon and Wizardmon from [Wikimon](https://wikimon.net).",
-			"code": "Together with Infinity's, ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
+			"code": "Together with Infinity's, ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License). [Digimon] Digimon Showdown Singles is ported from [Let's Go Digimon](https://github.com/DieterReinert/Lets-Go-Digimon) (MIT License): its Digimon, their attributes and its random teams.",
 			"music": ["digimonworld"]
 		},
 		{

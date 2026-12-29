@@ -34,7 +34,7 @@ SRC = sys.argv[1]
 ONLY = sys.argv[2:]
 OUT = os.path.join(ROOT, 'partner-pictures')
 CLIENT = os.path.join(ROOT, 'client', 'sprites', 'partner')
-HERE = ['rejuvenationreborn', 'infinity', 'digimon', 'uranium', 'insurgence', 'untamed', 'vega', 'xenoverse', 'radicalred', 'blazingemerald', 'daybreak', 'espionage', 'sanctified', 'misc']
+HERE = ['rejuvenationreborn', 'infinity', 'digimon', 'uranium', 'insurgence', 'untamed', 'vega', 'xenoverse', 'radicalred', 'blazingemerald', 'daybreak', 'espionage', 'sanctified', 'misc', 'fangame-digimon']
 CRIES = os.path.join(ROOT, 'client', 'audio', 'cries', 'partner')
 for folder in (OUT, CLIENT, CRIES):
     os.makedirs(folder, exist_ok=True)
@@ -44,6 +44,12 @@ names = {}
 for game in sorted(set(games.values())):
     with open(os.path.join(ROOT, 'art', 'partner', game + '.json'), encoding='utf8') as f:
         names.update(json.load(f)['sprites'])
+# Those only a fan game's own format has (Digimon Showdown's).
+for name in os.listdir(os.path.join(ROOT, 'art', 'fangame')):
+    with open(os.path.join(ROOT, 'art', 'fangame', name), encoding='utf8') as f:
+        more = json.load(f).get('sprites', {})
+    names.update(more)
+    games.update({id: 'fangame-' + name[:-5] for id in more})
 
 
 def load(folder, name):

@@ -2479,6 +2479,8 @@ class BattleAI {
 		 * awake thirteen turns running in the sampled games, where the endgame tree
 		 * read it as a harmless pass. (24 Sep 2026)
 		 */
+		// Decorate raises whom it is used on, and in Digimon Showdown somebody has it: never on a foe.
+		if (move.id === 'decorate' && aiDex.isPartner(this.format)) return -40;
 		if (move.id === 'sleeptalk' && !this.cfg.naive && this.cfg.sanity !== false) return me.status === 'slp' ? 35 : -30;
 
 		/*

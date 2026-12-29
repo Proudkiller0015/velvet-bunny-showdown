@@ -34,6 +34,15 @@ source = source.replace(/\/\*velvet-calc\*\/try\{var D=window\.__VELVET_CALC_DAT
 source = source.replace(/\(function\(c\)\{for\(var x=0;x<c\.length;x\+\+\)\{.{0,200}?b\.Bird=1;try\{t\.Bird=b\}catch\(q\)\{\}\}\}\)\(e\.TYPE_CHART\);/, '');
 if (source.length !== before) console.log(`  took the old tables out (${before - source.length} characters)`);
 
+// A format's generation, from the "gen9" its id starts with: "[Digimon] Digimon Showdown Singles" has none.
+if (!source.includes('VelvetShowdex.genOf')) {
+	const found = [...source.matchAll(/(if\(!\w+\.test\((\w)\)\)return )(\w)(;var \w=parseInt\(\2\.match\()/g)];
+	if (found.length !== 1) throw new Error(`the generation of a format: expected one place, found ${found.length}`);
+	const [all, start, format, none, end] = found[0];
+	source = source.replace(all, () => `${start}window.VelvetShowdex&&window.VelvetShowdex.genOf(${format})||${none}${end}`);
+	console.log('  the generation of a format: done');
+}
+
 if (source.includes(MARK)) {
 	console.log('already patched; nothing else to do');
 } else {
