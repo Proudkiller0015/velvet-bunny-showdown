@@ -28,7 +28,7 @@ function begin(ruleset, c, roll, reply = 'splash') {
 	const format = c.doubles ? Object.assign(Object.create(Dex.formats.get(id)), { gameType: 'doubles' }) : Dex.formats.get(id);
 	const b = new Battle({ format, formatid: format.id, seed: [1, 2, 3, 4] });
 	b.randomizer = damage => b.trunc(b.trunc(damage * roll) / 100);
-	b.randomChance = (a, of) => (b.effect.id === 'confusion' ? false : of === 100 || a >= of);
+	b.randomChance = (a, of) => (b.effect.id === 'confusion' ? b.gen < 7 : of === 100 || a >= of);
 	b.random = (from, to) => (from === undefined ? 0 : to === undefined ? from - 1 : from);
 	b.sample = list => (list.length === 20 ? 3 : list[0]); // two to five hits: three
 	const beside = c.doubles ? [setOf({ species: 'Chansey' }, ['splash'])] : [];
@@ -56,6 +56,9 @@ function begin(ruleset, c, roll, reply = 'splash') {
 		for (const volatile of mon.volatiles || []) pokemon.addVolatile(volatile, other, b.dex.getActiveMove('tackle'));
 		if (mon.boosts) for (const stat of Object.keys(mon.boosts)) pokemon.boosts[stat] = Math.max(-6, Math.min(6, pokemon.boosts[stat] + mon.boosts[stat]));
 		if (mon.hp) pokemon.hp = Math.max(1, Math.floor(pokemon.maxhp * mon.hp));
+		// A Berry for low HP was eaten when it got low: its stage is among the boosts, or it isn't there.
+		const { eatItem } = pokemon;
+		pokemon.eatItem = function (...how) { return b.event && b.event.id === 'Update' ? false : eatItem.apply(this, how); };
 		if (mon.status) { pokemon.status = mon.status; pokemon.statusState = b.initEffectState({ id: mon.status, target: pokemon, stage: 0 }); }
 	}
 	return b;
@@ -68,6 +71,9 @@ function play(ruleset, c, roll, reply) {
 	const hits = [];
 	// It does nothing with its turn: a Splash would make a Protean Pokemon a Normal type.
 	if (!reply) foe.addVolatile('mustrecharge');
+	// Nor is it the form its Splash would call for (Insurgence's Eevee-Mega).
+	const { willMove } = b.queue;
+	b.queue.willMove = function (pokemon) { return pokemon === foe && b.effect.id === 'proteanmaxima' ? null : willMove.call(this, pokemon); };
 	const { getDamage } = b.actions;
 	b.actions.getDamage = function (source, target, move, ...rest) {
 		// (What a condition of a turn is asked about is there, whoever was faster.)

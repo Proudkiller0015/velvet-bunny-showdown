@@ -256,6 +256,9 @@ exports_.attack = (mod, q) => {
 	const notes = new Map();
 	const out = { moveName: q.move.name, hits, notes, immune: '', type: '', category: '', power: 0, crit: false };
 	const pick = q.move;
+	// What the other one is about to do is ours to say, not its own: it keeps its form (Protean Maxima).
+	const { willMove } = battle.queue;
+	battle.queue.willMove = function (pokemon) { return pokemon === defender && battle.event && battle.event.id === 'Update' ? null : willMove.call(this, pokemon); };
 
 	// The power the formula starts from: BasePower is asked with it.
 	let power = 0;
