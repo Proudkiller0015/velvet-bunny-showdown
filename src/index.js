@@ -34,6 +34,13 @@ function waitForPort(port, timeoutMs = 90000) {
 	});
 }
 
+/*
+ * On Linux, malloc gives threads pools of their own (up to 64 on 8 CPUs), and a pool keeps much of what was
+ * once used in it. V8 compiles and collects on several threads, and both processes hold 30-50 MB outside
+ * their heaps beyond what a bare Node does (28 Dec 2026). Two pools are plenty; the host's own value wins.
+ */
+const MALLOC = { MALLOC_ARENA_MAX: process.env.MALLOC_ARENA_MAX || '2' };
+
 function startServer() {
 	const entry = require.resolve('pokemon-showdown/dist/server/index.js');
 	const child = spawn(process.execPath, [entry, String(PORT)], {
@@ -65,6 +72,7 @@ function startServer() {
 		 */
 		env: {
 			...process.env,
+			...MALLOC,
 			PORT: String(PORT),
 			NODE_OPTIONS: process.env.PS_SERVER_NODE_OPTIONS ||
 				`--max-old-space-size=${Number(process.env.PS_SERVER_HEAP_MB || 256)} ` +
@@ -287,6 +295,7 @@ function startServer() {
 			execArgv: [],
 			env: {
 				...process.env,
+				...MALLOC,
 				NODE_OPTIONS: process.env.PS_BOTS_NODE_OPTIONS ||
 					`--max-old-space-size=${BOTS_HEAP_MB} --max-semi-space-size=${Number(process.env.PS_SEMI_SPACE_MB || 4)}`,
 			},
