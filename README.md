@@ -276,6 +276,7 @@ introduction is the whole beginner tutorial. The lobby is untouched.
 npm test                 # teams for every format, AI behaviour, AI vs random
 npm run test:teams       # build and validate a team for all 283 formats
 npm run test:behaviour   # the specific judgements: setup, tempo, Tera, abilities
+npm run test:calc        # the damage calculators against real battles, roll for roll
 npm run test:ai          # AI vs random-legal-choice in the real simulator
 npm run test:difficulty  # each rung of the ladder against the one below
 npm run test:lobby       # the lobby panel, locally or against a live server
@@ -309,6 +310,7 @@ src/encounter-tables/ per-region encounter tables (kagura.js)
 src/rp-server.js     the signed encounter endpoint, results and replay feed
 src/rp-bot.js        the RP Guide and its per-encounter opponents
 client/              our build of the Showdown client, served at /play/
+client/calc.html     the damage calculator, with RP and the fan games by the server's own rules: docs/calculators.md
 client-build/        scripts that produce it, and why each patch is needed
 server-static/       the stock root page, restored on every boot
 avatars/             custom avatars, copied into the package config
@@ -330,6 +332,8 @@ config/              Showdown config, copied into the package before boot
 
 ## Credits
 
+- Damage calculators: Pokémon Showdown's by Honko and others (MIT), Showdex by doshidak and camdawgboi (AGPL-3.0). See
+  `docs/calculators.md`.
 - Fangames formats: Aevian forms, Giga formes and the Crests from Pokémon Rejuvenation (Jan and the
   Rejuvenation team); data and sprites from what the Dawn / Chromatic
   server has public, with its owner's OK. Florges-Reborn is from Pokémon Reborn.

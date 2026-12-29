@@ -108,6 +108,18 @@ const NOTICE = `/* Written by scripts/build-calc-engine.js. Pokemon Showdown's s
 
 /** What is written, by path. */
 const made = {};
+made[path.join(OUT, 'LICENSE.txt')] = `The files in this folder are Pokemon Showdown's battle simulator and data (https://github.com/smogon/pokemon-showdown),
+packed for a browser together with this server's own data. The folder "official" is the damage calculator by Honko and
+others (https://github.com/smogon/damage-calc), as served at calc.pokemonshowdown.com: see its own LICENSE.txt.
+
+${fs.readFileSync(path.join(DIST, '..', 'LICENSE'), 'utf8').trim()}
+
+----------------------------------------------------------------------------------------------------------------
+
+In the fan games' files, besides:
+
+${fs.readFileSync(path.join(ROOT, 'data', 'velvet', 'partner-licenses.txt'), 'utf8').trim()}
+`;
 const write = (name, code) => {
 	const text = made[path.join(OUT, name)] = NOTICE + (process.env.PLAIN ? code : small(code)); // PLAIN=1: to read it in a debugger
 	if (!CHECK) console.log(`${name}: ${Math.round(Buffer.byteLength(text) / 1024)}KB, ${Math.round(zlib.gzipSync(text).length / 1024)}KB zipped`);

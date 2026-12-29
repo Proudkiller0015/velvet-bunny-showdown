@@ -1,9 +1,6 @@
-The damage calculators on this server are built from two projects, both under the MIT licence:
-
-- engine.js, rp.js and fangames.js: Pokemon Showdown (https://github.com/smogon/pokemon-showdown), its battle simulator and data, together with this server's own data.
-- official/: the damage calculator (https://github.com/smogon/damage-calc), by Honko, Austin, Kris and others, as served at calc.pokemonshowdown.com.
-
------------------------------------------------------------- Pokemon Showdown
+The files in this folder are Pokemon Showdown's battle simulator and data (https://github.com/smogon/pokemon-showdown),
+packed for a browser together with this server's own data. The folder "official" is the damage calculator by Honko and
+others (https://github.com/smogon/damage-calc), as served at calc.pokemonshowdown.com: see its own LICENSE.txt.
 
 The MIT License (MIT)
 
@@ -26,11 +23,21 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
----------------------------------------------------------- damage calculator
+----------------------------------------------------------------------------------------------------------------
+
+In the fan games' files, besides:
+
+Code in the Partner section that is ported from other projects, and their licences.
+
+===============================================================================
+Pokéathlon's Pokémon Showdown server, https://github.com/pokeathlon/pokemon-showdown
+In: partner-infinity.js (its gen9infinity mod), partner-uranium.js, partner-insurgence.js (gen9insurgence),
+fangame-infinity, fangame-insurgence and fangame-uranium, .js and .json (gen6infinity, gen6insurgence, gen6uranium)
+===============================================================================
 
 The MIT License (MIT)
 
-Copyright (c) 2013-2025 Honko and other contributors
+Copyright (c) 2011-2026 Guangcong Luo and other contributors http://pokemonshowdown.com/
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in
