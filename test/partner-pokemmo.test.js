@@ -36,6 +36,7 @@ const data = rules.data('pokemmo');
 	ok(/above PokeMMO UU/.test(problems('Garchomp', 'Rough Skin', ['outrage'], '', new TeamValidator('gen5pokemmouu'))), 'an OU in UU');
 	ok(/not in PokeMMO/.test(problems('Landorus-Therian', 'Intimidate', ['uturn'])) && /not in PokeMMO/.test(problems('Sylveon', 'Pixilate', ['moonblast'])), 'who is not there');
 	ok(/banned/.test(problems('Skarmory', 'Sturdy', ['roost'], 'Heavy-Duty Boots')) && !problems('Tyranitar', 'Sand Stream', ['crunch'], 'Assault Vest'), 'later items, one of them banned');
+	ok(/DUber/.test(problems('Arceus-Water', 'Multitype', ['judgment'], 'Splash Plate', new TeamValidator('gen5pokemmodoublesou'))), 'Arceus with any plate too');
 	ok(/DUber/.test(problems('Jirachi', 'Serene Grace', ['ironhead'], '', new TeamValidator('gen5pokemmodoublesou'))) && !problems('Jirachi', 'Serene Grace', ['ironhead']), 'the Ubers of doubles are others');
 	is(rules.formatIds('pokemmo').map(id => Dex.formats.get(id).section), Array(4).fill('Fangames'), 'four formats, in Fangames');
 	for (const ids of Object.values(data.tiers)) for (const id of ids.split(' ')) {

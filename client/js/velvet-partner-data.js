@@ -2133,7 +2133,7 @@ window.VelvetPartner = {
 			"mod": "gen5pokemmo",
 			"games": [],
 			"banned": [],
-			"out": "mewtwo lugia hooh kyogre groudon rayquaza dialga palkia giratina arceus reshiram zekrom jirachi"
+			"out": "mewtwo lugia hooh kyogre groudon rayquaza dialga palkia giratina arceus arceusbug arceusdark arceusdragon arceuselectric arceusfighting arceusfire arceusflying arceusghost arceusgrass arceusground arceusice arceuspoison arceuspsychic arceusrock arceussteel arceuswater reshiram zekrom jirachi"
 		}
 	}
 };

@@ -41,7 +41,7 @@ for (const [id, mon] of Object.entries(theirs)) {
 	if (!s.exists || s.isNonstandard || s.isCosmeticForme || tier === 'Illegal' || (!tier && s.battleOnly)) { left.push(id); continue; }
 	if (tier) tiers[TIERS.includes(tier) ? tier : 'UT'].push(id); // (a forme without one is where its Pokemon is; the two Nidoran are written LC)
 	else if (s.forme) tiers[TIERS.find(t => tiers[t].includes(Dex.toID(s.baseSpecies)))].push(id);
-	if (doublesTier === 'DUber') doubles.push(id);
+	if (doublesTier === 'DUber' || (!doublesTier && s.forme && doubles.includes(Dex.toID(s.baseSpecies)))) doubles.push(id);
 
 	const row = {};
 	if (!same(mon.baseStats, s.baseStats)) row.baseStats = mon.baseStats;
