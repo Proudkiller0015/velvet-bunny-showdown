@@ -167,6 +167,8 @@ const FIXED_DAMAGE = {
 	'Sonic Boom': () => 20,
 	'Endeavor': (a, d, hp) => Math.max(0, hp - (a.originalCurHP || a.maxHP())),
 };
+// The Partner section's moves without a power of their own (partner-vega.js), and the one the calculator knows that works it out the same way.
+const POWER_LIKE = { 'Gravity Wave': 'Grass Knot', 'Cursed Wrath': 'Flail' };
 // Stat drops the move data does not list, because the move does them in its own code.
 const UNLISTED_DROPS = { partingshot: { atk: -1, spa: -1 }, strengthsap: { atk: -1 }, spicyextract: { def: -2 } };
 const PHAZES = new Set(['roar', 'whirlwind', 'dragontail', 'circlethrow', 'royaldecree', 'yawn', 'encore']);
@@ -1189,6 +1191,7 @@ class BattleAI {
 			 * harmless and took 92%. Power, type and category come from this server's own dex;
 			 * the calculator still applies what it knows by name (Bolt Beak doubling first).
 			 */
+			if (POWER_LIKE[move.name]) move = new calc.Move(gen, POWER_LIKE[move.name], { overrides: { type: move.type, category: move.category, flags: move.flags } });
 			if (!move.bp && !this.cfg.naive && this.cfg.variablePower !== false) {
 				const known = velvetMove(moveName);
 				// Return and Frustration are 102 at the friendship anyone runs them at.

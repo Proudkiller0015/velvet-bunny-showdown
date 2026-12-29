@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "e6f405d6",
+	"version": "b2e2fc26",
 	"formats": {
 		"gen9partnereverything": "",
 		"gen9partnerrejuvenationreborn": "rejuvenationreborn",
@@ -12,7 +12,8 @@ window.VelvetPartner = {
 		"gen9partnerdigimon": "digimon",
 		"gen9partneruranium": "uranium",
 		"gen9partnerinsurgence": "insurgence",
-		"gen9partnerprojectuntamed": "untamed"
+		"gen9partnerprojectuntamed": "untamed",
+		"gen9partnervega": "vega"
 	},
 	"games": {
 		"rejuvenationreborn": {
@@ -577,6 +578,83 @@ window.VelvetPartner = {
 				"xatunite",
 				"beheeyemite"
 			]
+		},
+		"vega": {
+			"name": "Vega",
+			"short": "Vega",
+			"move": [
+				"typhoon",
+				"angryswarm",
+				"aquabolt",
+				"bugnoise",
+				"burrow",
+				"corner",
+				"crashimpact",
+				"cursedwrath",
+				"darkcutter",
+				"darkhand",
+				"darkresolve",
+				"darkroar",
+				"dazzlepowder",
+				"deepyawn",
+				"delugevega",
+				"devastate",
+				"diamondblast",
+				"dizzywhirl",
+				"doubleshot",
+				"doublespin",
+				"dragonbeat",
+				"energize",
+				"frostbitevega",
+				"geoimpact",
+				"gigaspark",
+				"glidevega",
+				"grandboulder",
+				"gravitywave",
+				"guardianleaf",
+				"hypnopulse",
+				"iceboltwave",
+				"iciclepunch",
+				"icykiss",
+				"latentpower",
+				"lifedrain",
+				"machbolt",
+				"magmaring",
+				"magnetforce",
+				"magnumpunch",
+				"megashock",
+				"metalblast",
+				"metalpincer",
+				"novainferno",
+				"paleobreath",
+				"poisonleaf",
+				"possess",
+				"psyburn",
+				"psychopunch",
+				"psygatling",
+				"ragingflame",
+				"raid",
+				"rapidgrowth",
+				"razeearth",
+				"rocktumble",
+				"sandblastvega",
+				"shadowclamp",
+				"sharpshoot",
+				"shinebomb",
+				"smogscreen",
+				"sonicsand",
+				"soulbreak",
+				"spintail",
+				"stardust",
+				"starfreeze",
+				"tonedeaf",
+				"toxinspray",
+				"vengeance",
+				"wavesplash",
+				"wildgrowth"
+			],
+			"ability": [],
+			"item": []
 		}
 	}
 };

@@ -39,6 +39,7 @@ const GAMES = {
 	uranium: { name: 'Uranium', short: 'Uran' },
 	insurgence: { name: 'Insurgence', short: 'Insur' },
 	untamed: { name: 'Project Untamed', short: 'Untam' },
+	vega: { name: 'Vega', short: 'Vega' },
 };
 const EVERYTHING = 'Everything';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');

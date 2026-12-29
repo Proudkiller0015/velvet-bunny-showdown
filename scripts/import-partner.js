@@ -74,6 +74,8 @@ const FIX = {
 		specterzal: 'Wrrazal', tartusk: 'Elegoop', geocoprion: 'Charcopal', mudsmache: 'Mudbray-Mazah', crustang: 'Crabrawler-Mazah', beakraft: 'Beakpeep',
 		nanahi: 'Banagnaw', potassopod: 'Banagnaw', peroxotal: 'Amphibark',
 	}).map(([id, prevo]) => [id, { prevo }])),
+	// Vega. It evolves from either of two there; the first stands.
+	planite: { prevo: 'Lunatone' },
 };
 // The number of a Pokemon whose own is another's.
 const NUMS = {
@@ -82,9 +84,14 @@ const NUMS = {
 	skulkraken: -7539, viledoom: -7540, mortossum: -7541, shroomage: -7542, girafaraf: -7543, giragira: -7544, orcabyss: -7545, joltalope: -7546, mewthree: -7547,
 	// Project Untamed's that have another one's, there or in another game (Burbrawl, Elttar, Metunn, Bidoof-Xenoversal).
 	humbeat: -18032, vladikrab: -18033, phytide: -18034, venorayge: -18035,
+	// Vega's: Kinegasus has the same number.
+	yunesis: -7195,
 };
 // Moves spelled wrongly in a learnset, or by an old name.
-const MOVES = { transfrom: 'transform', vicegrip: 'visegrip', supernova: 'impactevent' };
+const MOVES = {
+	transfrom: 'transform', vicegrip: 'visegrip', supernova: 'impactevent',
+	posionleaf: 'poisonleaf', sharpsoot: 'sharpshoot', metalpincher: 'metalpincer', // Vega's
+};
 const KEEP = ['types', 'gender', 'baseStats', 'abilities', 'heightm', 'weightkg', 'color', 'eggGroups', 'canHatch',
 	'evoType', 'evoCondition', 'evoItem', 'evoMove', 'evoLevel', 'requiredItem', 'requiredItems', 'requiredAbility'];
 // What a Mega Evolves from where its name does not say.

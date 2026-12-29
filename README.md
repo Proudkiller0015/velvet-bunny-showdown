@@ -349,3 +349,6 @@ config/              Showdown config, copied into the package before boot
   Pokéathlon's Showdown server, MIT.
 - Partner: Project Untamed: the Pokémon of the Mazah region from Project Untamed (the Project Untamed team).
   The code is ours, written from the game's descriptions and behaviour.
+- Partner: Vega: Pokémon from the FireRed hacks Pokémon Altair, Sirius and Vega (the Pokémon Vega Team; in English
+  by Dr. Akimbo and others); data and sprites from what Dawn has public, 17 pictures and what some moves do from
+  the Pokémon Vega Wiki.

@@ -191,6 +191,21 @@ const LIKE = {
 	forgebreath: 'flashcannon', geodeburst: 'powergem', frostkick: 'tripleaxel', pepperspray: 'incinerate', impactevent: 'explosion',
 	subzerochill: 'haze', crimsonsurge: 'muddywater', titanswrath: 'hyperbeam', sirensong: 'sparklingaria', rebalancing: 'powersplit',
 	frigidmaw: 'icefang', manadrain: 'dragonpulse', steamburst: 'steameruption', quesoblast: 'pinmissile',
+	// Vega's.
+	angryswarm: 'bugbuzz', aquabolt: 'waterpulse', bugnoise: 'bugbuzz', burrow: 'dig', corner: 'throatchop', crashimpact: 'gigaimpact',
+	cursedwrath: 'hex', darkcutter: 'aircutter', darkhand: 'honeclaws', darkresolve: 'darkpulse', darkroar: 'snarl',
+	dazzlepowder: 'sleeppowder', deepyawn: 'yawn', delugevega: 'hydropump', devastate: 'throatchop', diamondblast: 'powergem',
+	dizzywhirl: 'teeterdance', doubleshot: 'doublekick', doublespin: 'rapidspin', dragonbeat: 'dragonpulse', energize: 'charge',
+	frostbitevega: 'freezedry', geoimpact: 'flashcannon', gigaspark: 'wildcharge', glidevega: 'aerialace', grandboulder: 'rockslide',
+	gravitywave: 'psychic', guardianleaf: 'leafblade', hypnopulse: 'psybeam', iceboltwave: 'dragonpulse', iciclepunch: 'icepunch',
+	icykiss: 'icepunch', latentpower: 'psychic', lifedrain: 'gigadrain', machbolt: 'thundershock', magmaring: 'firespin',
+	magnetforce: 'flashcannon', magnumpunch: 'focuspunch', megashock: 'discharge', metalblast: 'heavyslam', metalpincer: 'metalclaw',
+	novainferno: 'dracometeor', paleobreath: 'ancientpower', poisonleaf: 'poisonjab', possess: 'shadowball', psyburn: 'psychic',
+	psychopunch: 'zenheadbutt', psygatling: 'psyshock', ragingflame: 'flareblitz', raid: 'megahorn', rapidgrowth: 'energyball',
+	razeearth: 'earthpower', rocktumble: 'rollout', sandblastvega: 'mudshot', shadowclamp: 'shadowclaw', sharpshoot: 'nightslash',
+	shinebomb: 'electroball', smogscreen: 'smog', sonicsand: 'mudshot', soulbreak: 'nightshade', spintail: 'tailslap',
+	stardust: 'swift', starfreeze: 'iciclecrash', tonedeaf: 'hypervoice', toxinspray: 'sludgewave', vengeance: 'payback',
+	wavesplash: 'liquidation', wildgrowth: 'powerwhip',
 };
 // How a weather or terrain of theirs looks: an official one's picture (or none) in another colour, and the colour of its name.
 const FIELDS = {
