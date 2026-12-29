@@ -42,7 +42,7 @@ const battle = kit.battle = (mine, theirs, { doubles = false, lucky = false, see
 	// Players 3 and 4, where everybody fights for themselves.
 	more.forEach((team, i) => b.setPlayer(`p${i + 3}`, { team: list(team) }));
 	if (preview) preview(b);
-	for (const side of b.sides) b.choose(side.id, 'default');
+	if (b.requestState === 'teampreview') for (const side of b.sides) b.choose(side.id, 'default'); // (the oldest generations have none)
 	if (weather) b.field.setWeather(weather, b.p2.active[0]);
 	b.me = b.p1.active[0];
 	b.foe = b.p2.active[0];

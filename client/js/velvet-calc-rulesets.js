@@ -516,6 +516,55 @@ window.VELVET_RULESETS = [
 		]
 	},
 	{
+		"id": "gen3vega",
+		"name": "Vega OU",
+		"group": "Fangames",
+		"mod": "gen3vega",
+		"gen": 3,
+		"formats": [
+			"gen3vegaou"
+		],
+		"parts": [
+			"gen3",
+			"gen4",
+			"gen5",
+			"gen6",
+			"gen7",
+			"gen8"
+		],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["hail", ""],
+			"Hadron Engine": ["", "electricterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""]
+		},
+		"enters": [
+			"Intimidate",
+			"Dauntless Shield",
+			"Intrepid Sword"
+		],
+		"weathers": [],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:mudsport", "Mud Sport"],
+			["on:tarshot", "Tar Shot"],
+			["on:watersport", "Water Sport"]
+		]
+	},
+	{
 		"id": "gen5xenoverse",
 		"name": "Xenoverse OU",
 		"group": "Fangames",

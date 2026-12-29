@@ -670,6 +670,57 @@ const CASES = {
 			ok(refused(mon('Charizard', ['flamethrower'], { item: 'Firium Z' })), 'no Z-Moves');
 		},
 	},
+	vega: {
+		'physical or special by the move, not by its type': () => {
+			// Machamp's Attack is twice its Special Attack.
+			const at = move => use(mon('Machu', [move], NONE), mon('Chansey', ['splash'], NONE)).damage;
+			is(['crunch', 'outrage', 'waterfall', 'shadowclaw', 'sludgebomb', 'hypervoice', 'darkpulse'].map(move => dex.moves.get(move).category), ['Physical', 'Physical', 'Physical', 'Physical', 'Special', 'Special', 'Special'], 'as the game has them');
+			ok(at('waterfall') > 3 * at('surf') * 80 / 95, "against Chansey's Defense and not its Special Defense");
+			is(Dex.forGen(3).moves.get('crunch').category, 'Special', 'the generation is as it was');
+			const power = use(mon('Mew', ['hiddenpowerghost'], { ...NONE, ivs: { hp: 31, atk: 31, def: 30, spa: 31, spd: 30, spe: 31 } }), mon('Mew', ['mirrorcoat'], NONE));
+			is([dex.moves.get('hiddenpowerghost').category, power.b.me.hp < power.b.me.maxhp], ['Special', true], 'Hidden Power is special, to Mirror Coat too');
+		},
+		'its own Pokemon and those of later generations': () => {
+			is(['garchomp', 'darkrai', 'heatran', 'gardevoir', 'wobbuffet', 'rayquaza', 'togekiss', 'dialgaorigin'].map(m => dex.species.get(m).tier), ['Uber', 'Uber', 'OU', 'UUBL', 'Illegal', 'Illegal', 'OU', 'Illegal'], 'who is there');
+			is(dex.species.get('Togekiss').types, ['Normal', 'Flying'], 'there is no Fairy');
+			is(!!refused(mon('Syleafid', ['fly'], { item: 'Choice Band' })), false, 'one of its own');
+			ok(refused(mon('Syleafid', ['fly'], { item: 'Choice Scarf' })), 'without the items of later ones');
+			ok(refused(mon('Togekiss', ['dizzywhirl'])) && refused(mon('Skarmory', ['stealthrock'])), 'and no Dizzy Whirl or Stealth Rock');
+		},
+		'Magma Rush': () => {
+			const { b, damage } = use(mon('Heatran', ['magmarush'], NONE), mon('Blissey', ['splash'], NONE), { lucky: true });
+			ok(damage > 0 && !refused(mon('Heatran', ['magmarush'])) && refused(mon('Entei', ['magmarush'])), "Heatran's alone");
+			is(b.me.boosts.spe, 2, 'raises Speed');
+		},
+		'Typhoon and Nova Inferno': () => {
+			const { b } = use(mon('Mew', ['typhoon'], NONE), mon('Blissey', ['splash'], NONE), { lucky: true });
+			is([b.me.boosts.def, b.me.boosts.spa, b.me.boosts.spd, b.me.boosts.spe, b.me.boosts.accuracy, b.foe.boosts.accuracy], [2, -2, 1, -1, -2, 0], 'all five of its effects');
+			ok(use(mon('Mew', ['novainferno'], NONE), mon('Blissey', ['protect'], NONE)).damage > 0, 'through Protect');
+			is(use(mon('Mew', ['iceboltwave'], NONE), mon('Blissey', ['protect'], NONE)).damage, 0, 'as nothing else goes');
+		},
+		'what else is not as the generation or the section has it': () => {
+			const to = (move, lucky = true, theirs = 'Snorlax') => use(mon('Mew', [move], NONE), mon(theirs, ['splash'], NONE), { lucky }).b;
+			is([to('crunch').foe.boosts.def, to('crunch').foe.boosts.spd, to('acid').foe.boosts.spd, to('iciclepunch').foe.boosts.evasion], [-1, 0, -1, -1], 'Crunch, Acid and Icicle Punch');
+			for (const move of ['doubleedge', 'woodhammer', 'bravebird', 'volttackle']) { const { b, damage } = use(mon('Mew', [move], NONE), mon('Snorlax', ['splash'], NONE)); near((b.me.maxhp - b.me.hp) / damage, 0.25, `${move}'s recoil`, 0.05); }
+			const drained = use(mon('Mew', ['lifedrain'], NONE), mon('Mew', ['splash'], NONE), { before: b => { b.me.hp = 50; b.foe.hp = 5; } }).b;
+			is([drained.me.hp, drained.foe.hp], [50, 1], 'Life Drain leaves 1 HP and heals nothing');
+			const hit = lucky => use(mon('Mew', ['sharpshoot'], NONE), mon('Snorlax', ['splash'], NONE), { lucky }).damage;
+			near(hit(true) / hit(false), 3, "Sharpshoot's critical hits", 0.06);
+			is(['sunnyday', 'raindance', 'sandstorm', 'hail'].map(weather => use(mon('Mew', ['raid'], NONE), mon('Snorlax', ['splash'], NONE), { lucky: true, weather }).log.match(/-status\|p2a: \w+\|(\w+)/)[1]), ['brn', 'par', 'psn', 'frz'], 'Raid by the weather');
+		},
+		'Future Sight and Doom Desire': () => {
+			const later = move => {
+				const b = battle(mon('Mew', [move, 'splash'], NONE), mon('Snorlax', ['splash'], NONE));
+				turn(b);
+				is(b.foe.hp, b.foe.maxhp, 'not yet');
+				turn(b, 'move 2'); turn(b, 'move 2');
+				return b.foe.maxhp - b.foe.hp;
+			};
+			const [sight, doom] = [later('futuresight'), later('doomdesire')];
+			near(doom / sight, 1.4, '140 and 100 power, both special and without a type');
+		},
+		'Terubim': () => { const b = battle(mon('Terubim', ['raindance']), mon('Mew')); turn(b); is([b.me.species.name, b.me.getTypes()], ['Terubim-Rainy', ['Water']], 'changes with the weather'); },
+	},
 	blazingemerald: {
 		'its own abilities for a kind of move': () => {
 			const at = (ability, move, foe = 'Snorlax') => use(mon('Mew', [move], { ability }), mon(foe, ['splash'], NONE)).damage;
@@ -790,6 +841,8 @@ function mechanics() {
 	is([!!p1.active[0].canTerastallize, !!p1.canDynamaxNow()], [['espionage', 'rejuvenationreborn'].includes(id), false], 'no Terastallizing (but in two) or Dynamaxing');
 }
 
+/** A sure drop of accuracy is not for who traps (the third generation's Accuracy Trap Clause). */
+const blinds = move => !!(move.boosts && move.boosts.accuracy < 0) || (move.secondaries || []).some(({ chance, boosts }) => chance === 100 && boosts && boosts.accuracy < 0);
 /** Who is in and who is not. */
 function legality(data, rest) {
 	const v = new TeamValidator(format);
@@ -801,7 +854,7 @@ function legality(data, rest) {
 	for (const s of members) {
 		if (!s.exists || s.isNonstandard) { wrong.push(`${s.name} is not there`); continue; }
 		if (s.battleOnly || s.isMega || s.isPrimal || s.requiredItem || s.requiredMove) continue;
-		const move = [...dex.species.getMovePool(s.id, fangame.natdex(id))].find(m => !dex.moves.get(m).isNonstandard && !ruleTable.isBanned(`move:${m}`));
+		const move = [...dex.species.getMovePool(s.id, fangame.natdex(id))].find(m => !dex.moves.get(m).isNonstandard && !ruleTable.isBanned(`move:${m}`) && !blinds(dex.moves.get(m)));
 		if (!move) { wrong.push(`${s.name} has no moves`); continue; }
 		const ability = Object.values(s.abilities).find(a => !dex.abilities.get(a).isNonstandard && !ruleTable.isBanned(`ability:${toID(a)}`));
 		const problems = v.validateSet(mon(s.name, [move], { ability, ...LIVE }), {});

@@ -10,6 +10,7 @@
 const path = require('path');
 const { Battle, Dex } = require(path.join(__dirname, '..', '..', 'node_modules', 'pokemon-showdown'));
 const partner = require(path.join(__dirname, '..', '..', 'data', 'velvet', 'partner.js'));
+require(path.join(__dirname, '..', '..', 'data', 'velvet', 'fangame.js')); // (its Fields formats are among partner.js's)
 const { RULESETS } = require('../calc-engine/rulesets.js');
 
 /** Where a ruleset is played. */
@@ -25,12 +26,14 @@ const setOf = (mon, moves) => ({
 /** The battle after the first Pokemon came out and what the case says is there is there. */
 function begin(ruleset, c, roll, reply = 'splash') {
 	const id = FORMATS[c.place ? 'fields' : ruleset];
-	const format = c.doubles ? Object.assign(Object.create(Dex.formats.get(id)), { gameType: 'doubles' }) : Dex.formats.get(id);
+	const format = Object.assign(Object.create(Dex.formats.get(id)), c.doubles ? { gameType: 'doubles' } : {});
+	// (Asked without a Field, a format fought on them has none.)
+	if (!c.place && partner.FIELDS_FORMATS.includes(id)) format.onBegin = format.onBattleStart = undefined;
 	const b = new Battle({ format, formatid: format.id, seed: [1, 2, 3, 4] });
 	b.randomizer = damage => b.trunc(b.trunc(damage * roll) / 100);
 	b.randomChance = (a, of) => (b.effect.id === 'confusion' ? b.gen < 7 : of === 100 || a >= of);
 	b.random = (from, to) => (from === undefined ? 0 : to === undefined ? from - 1 : from);
-	b.sample = list => (list.length === 20 ? 3 : list[0]); // two to five hits: three
+	b.sample = list => (list.length === 20 || list.length === 8 && list[7] === 5 ? 3 : list[0]); // two to five hits: three
 	const beside = c.doubles ? [setOf({ species: 'Chansey' }, ['splash'])] : [];
 	b.setPlayer('p1', { team: [setOf(c.attacker, [c.move]), ...beside] });
 	b.setPlayer('p2', { team: [setOf(c.defender, [reply]), ...beside] });

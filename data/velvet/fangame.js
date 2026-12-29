@@ -46,6 +46,11 @@ const GAMES = {
 	uranium: { name: 'Uranium', gen: 6, from: ['uranium'], types: ['Nuclear'] },
 	// Its battles between players have critical hits of 1.5 times the damage, not the generation's 2. Regigigas is without its Slow Start by Titan.
 	xenoverse: { name: 'Xenoverse', gen: 5, from: ['xenoverse'], types: ['Sound'], crit: 1.5, bans: ['Uber', 'AG', 'Regigigas + Titan'] },
+	// The rules of the third generation's OU, but nobody is shut out for Soundproof or Sand Veil, the only ability of some of its own; Dizzy Whirl raises evasion.
+	vega: {
+		name: 'Vega', gen: 3, from: ['vega'], rules: ['Standard', 'One Boost Passer Clause', 'Accuracy Trap Clause', 'Freeze Clause Mod', 'Speed Pass Clause'],
+		bans: ['Uber', 'AG', 'Quick Claw', 'Assist', 'Dizzy Whirl', 'Swagger', 'Baton Pass + Block', 'Baton Pass + Mean Look', 'Baton Pass + Spider Web'],
+	},
 	daybreak: { name: 'Daybreak', gen: 7, from: ['daybreak'] },
 	// Nothing there gives evasion, so what is banned for it is not.
 	untamed: { name: 'Untamed', gen: 8, from: ['untamed'], rules: ['Standard NatDex', 'Terastal Clause', 'Z-Move Clause', 'Dynamax Clause'], unbans: ['Sand Veil', 'Snow Cloak', 'Double Team', 'Minimize'] },
@@ -80,7 +85,7 @@ const nameOf = id => GAMES[id].format || `[Gen ${GAMES[id].gen}] ${GAMES[id].nam
 const FORMATS = Object.fromEntries(Object.keys(GAMES).map(id => [toID(nameOf(id)), id]));
 // Whoever asks about a Fields battle (the command to pick one, the client, the calculators) asks partner.js.
 for (const id of Object.keys(GAMES)) if (GAMES[id].fields && !partner.FIELDS_FORMATS.includes(toID(nameOf(id)))) partner.FIELDS_FORMATS.push(toID(nameOf(id)));
-/** A forme that only plays where it is named: the others come with their Pokemon. */
+/** A forme that only plays where it is named: the others come with their Pokemon, if there were any in its generation. */
 const APART = /^(Mega|Primal|Alola|Galar|Hisui|Paldea|Gmax|Totem|Starter|Eternamax)|-(Mega|Gmax|Totem)/;
 /** The server knows the tier above OU as Uber alone. */
 const TIERS = { OUBL: 'Uber' };
@@ -171,7 +176,7 @@ function apply(dex, id) {
 	const row = tier => ({ tier, doublesTier: tier, natDexTier: tier, isNonstandard: null, unreleasedHidden: false });
 	const OUT = { tier: 'Illegal', doublesTier: 'Illegal', natDexTier: 'Illegal', isNonstandard: 'Past' };
 	const inIt = mon => customs.has(mon) || there.has(mon) ||
-		(!!Pokedex[mon].forme && !Pokedex[mon].game && !APART.test(Pokedex[mon].forme) && there.has(toID(Pokedex[mon].baseSpecies)));
+		(!!Pokedex[mon].forme && !Pokedex[mon].game && !APART.test(Pokedex[mon].forme) && !(gen < 9 && Pokedex[mon].gen > gen) && there.has(toID(Pokedex[mon].baseSpecies)));
 	for (const mon of Object.keys(Pokedex)) {
 		if (Pokedex[mon].isCosmeticForme) continue; // it is what its Pokemon is
 		if (!inIt(mon)) { FormatsData[mon] = OUT; continue; }
@@ -276,8 +281,8 @@ exports.draw = (id, turn = 0) => {
 	const good = of(/^(OU|UUBL|UU|RUBL|RU)$/);
 	const official = good.filter(mon => !mine.has(mon));
 	let theirs = all ? [...mine] : good.filter(mon => mine.has(mon));
-	// A game whose own are mostly further down brings those of NU as well.
-	if (theirs.length < 10) theirs = [...theirs, ...of(/^(NUBL|NU)$/).filter(mon => mine.has(mon))];
+	// A game whose own are mostly further down brings those of NU as well, and of PU.
+	for (const tier of [/^(NUBL|NU)$/, /^(PUBL|PU)$/]) if (theirs.length < 10) theirs = [...theirs, ...of(tier).filter(mon => mine.has(mon))];
 	const step = Math.max(1, Math.floor(official.length / Math.max(theirs.length, 30)));
 	return [...theirs, ...official.filter((_, i) => i % step === turn % step)];
 };

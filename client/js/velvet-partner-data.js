@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "36bfbbb0",
+	"version": "105ea2c4",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -1457,6 +1457,27 @@ window.VelvetPartner = {
 				"Uber",
 				"AG",
 				"Regigigas + Titan"
+			]
+		},
+		"gen3vegaou": {
+			"id": "vega",
+			"name": "Vega",
+			"gen": 3,
+			"mod": "gen3vega",
+			"games": [
+				"vega"
+			],
+			"banned": [
+				"OUBL",
+				"Uber",
+				"AG",
+				"Quick Claw",
+				"Assist",
+				"Dizzy Whirl",
+				"Swagger",
+				"Baton Pass + Block",
+				"Baton Pass + Mean Look",
+				"Baton Pass + Spider Web"
 			]
 		},
 		"gen7daybreakou": {
