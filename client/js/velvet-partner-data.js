@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "b2e2fc26",
+	"version": "b3f92869",
 	"formats": {
 		"gen9partnereverything": "",
 		"gen9partnerrejuvenationreborn": "rejuvenationreborn",
@@ -13,7 +13,8 @@ window.VelvetPartner = {
 		"gen9partneruranium": "uranium",
 		"gen9partnerinsurgence": "insurgence",
 		"gen9partnerprojectuntamed": "untamed",
-		"gen9partnervega": "vega"
+		"gen9partnervega": "vega",
+		"gen9partnerxenoverse": "xenoverse"
 	},
 	"games": {
 		"rejuvenationreborn": {
@@ -655,6 +656,77 @@ window.VelvetPartner = {
 			],
 			"ability": [],
 			"item": []
+		},
+		"xenoverse": {
+			"name": "Xenoverse",
+			"short": "Xeno",
+			"move": [
+				"acidrain",
+				"astrallance",
+				"babble",
+				"benevolence",
+				"bluenote",
+				"boomburstx",
+				"cheering",
+				"creamwhip",
+				"darkeningbolt",
+				"discofever",
+				"dragonendurance",
+				"dragonpledge",
+				"electroswing",
+				"fairypledge",
+				"feralclutch",
+				"firekunai",
+				"flavortest",
+				"hawthorns",
+				"hiss",
+				"hotchilipepper",
+				"hypervoicex",
+				"jetstrike",
+				"magicwall",
+				"noiseburst",
+				"papercut",
+				"perfectglare",
+				"primalscream",
+				"revup",
+				"scorchedashes",
+				"soundbarrier",
+				"soundpledge",
+				"starburst",
+				"stingfreeze",
+				"subwoofer",
+				"sugarrush",
+				"thunderstruck",
+				"tidaldragoon",
+				"velvetscales",
+				"voidstar",
+				"wilddance",
+				"xtransform"
+			],
+			"ability": [
+				"cloudburst",
+				"creamshield",
+				"dirtypool",
+				"dragonarmor",
+				"dreadspace",
+				"equalize",
+				"holyguard",
+				"junglespirit",
+				"majesticaura",
+				"mysticwind",
+				"piggybank",
+				"raptor",
+				"scalate",
+				"synthesizer",
+				"voicetuning"
+			],
+			"item": [
+				"terrestrialring",
+				"xenoversering"
+			],
+			"type": [
+				"sound"
+			]
 		}
 	}
 };

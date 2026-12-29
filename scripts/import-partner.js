@@ -76,6 +76,7 @@ const FIX = {
 	}).map(([id, prevo]) => [id, { prevo }])),
 	// Vega. It evolves from either of two there; the first stands.
 	planite: { prevo: 'Lunatone' },
+	bidoofxenoversal: { baseSpecies: 'Bidoof' },
 };
 // The number of a Pokemon whose own is another's.
 const NUMS = {

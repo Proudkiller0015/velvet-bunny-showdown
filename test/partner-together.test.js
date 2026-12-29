@@ -104,6 +104,79 @@ kit.now = 'one battle';
 }
 console.log('  one battle: five of Insurgence\'s and two of Rejuvenation\'s work side by side');
 
+// ---- Project Untamed, Vega and Xenoverse with two older games, where they change the same things.
+kit.now = 'five games';
+{
+	const b = battle([
+		mon('Mew', 'Trick Rock', ['trickroom', 'newmoon', 'acidrain', 'splash'], { ability: 'Trickster' }),
+		mon('Solrock-Fusion', '', ['aquabolt', 'splash'], { ability: 'Solar Idol' }),
+		mon('Snorlax', '', ['bodyslam', 'rapidspin', 'splash'], { ability: 'Equalize' }),
+		plain('Eevee', ['defog', 'transcendentsword']),
+	], [
+		mon('Slowbro', '', ['velvetscales', 'splash', 'bitingcold', 'corner'], { ability: 'Synthesizer' }),
+		mon('Blissey', '', ['splash'], { ability: 'Irrelephant' }),
+	]);
+	turn(b, 'move 1', 'move 1');
+	is(b.field.pseudoWeather.trickroom.duration, 9, "Trick Room lasts 5 turns, 3 more for Insurgence's Trick Rock and 2 for Untamed's Trickster (one is over)");
+	turn(b, 'move 2', 'move 2');
+	is([b.field.weather, lost(b.me)], ['newmoon', 0], "Insurgence's New Moon");
+	const rain = turn(b, 'move 3', 'move 2');
+	is([b.field.weather, lost(b.me), lost(b.foe)], ['acidrain', part(b.me, 1 / 10), 0], "Xenoverse's Acid Rain in its place: a tenth, and none for a Water type");
+	ok(rain.includes('|-weather|AcidRain'), 'and it is said');
+
+	const up = turn(b, 'switch 2', 'move 2');
+	ok(!up.includes('Velvet Scales'), "Velvet Scales are nothing to one that Rejuvenation's Solar Idol keeps off the ground");
+	const { random } = b;
+	b.random = (from, to) => (from === 100 && !to ? 0 : random(from, to));
+	turn(b, 'move 1', 'move 2');
+	is(b.foe.status, 'par', "Vega's Aqua Bolt");
+	b.random = random;
+	b.foe.cureStatus();
+
+	const down = turn(b, 'switch 3', 'move 2');
+	ok(down.includes('|-activate|p1a: Snorlax|move: Velvet Scales'), 'which one on the ground feels');
+	b.foe.sethp(b.foe.maxhp);
+	is([/\|-immune\|p2a: Slowbro\|\[from\] ability: Synthesizer/.test(turn(b, 'move 1', 'move 2')), b.dealt.length], [true, 0], "Equalize's Body Slam is a Sound move, lost on Synthesizer");
+	turn(b, 'move 3', 'move 3');
+	is(b.p1.active[0].status, 'frb', "Untamed's Biting Cold, through the setStatus that Insurgence changes");
+	turn(b, 'move 3', 'move 4');
+	ok(b.p1.active[0].trapped, "Vega's Corner leaves no way out");
+
+	// Every game's hazards, and each move that sweeps the official ones.
+	const all = ['spikes', 'stealthrock', 'permafrost', 'livewire', 'stealthcoal', 'velvetscales', 'scorchedashes'];
+	const lay = side => { for (const id of all) side.addSideCondition(id, side.foe.active[0]); };
+	const left = side => all.filter(id => side.sideConditions[id]);
+	b.p1.active[0].cureStatus();
+	b.p1.active[0].setAbility('noability');
+	b.p1.removeSideCondition('velvetscales');
+	lay(b.p1);
+	is(left(b.p1), all, 'all of them lie there');
+	const swept = turn(b, 'move 2', 'switch 2');
+	is(left(b.p1), [], 'Rapid Spin');
+	is((swept.match(/\|-sideend\|/g) || []).length, all.length, 'each said once');
+	turn(b, 'switch 4', 'move 1'); // free again: who cornered it is gone
+	for (const [move, name] of [['move 1', 'Defog'], ['move 2', "Infinity's Transcendent Sword"]]) {
+		lay(b.p1);
+		lay(b.p2);
+		b.p2.active[0].sethp(b.p2.active[0].maxhp);
+		turn(b, move, 'move 1');
+		is([left(b.p1), left(b.p2)], [[], []], `${name}, on both sides`);
+	}
+}
+{
+	// Forecast, which Insurgence and Vega both add forms to.
+	const b = battle([mon('Castform', '', ['newmoon', 'sandstorm', 'acidrain', 'splash'], { ability: 'Forecast' }), mon('Terubim', '', ['raindance', 'sunnyday', 'snowscape', 'splash'], { ability: 'Forecast' })],
+		[plain('Snorlax', ['splash']), plain('Miltank', ['splash'])], { doubles: true });
+	const forms = (one, two) => { turn(b, `move ${one}, move ${two}`, 'move 1, move 1'); return b.p1.active.map(p => p.species.name); };
+	is(forms(1, 4), ['Castform-Cloudy', 'Terubim'], 'New Moon');
+	is(forms(4, 1), ['Castform-Rainy', 'Terubim-Rainy'], 'rain');
+	is(forms(2, 4), ['Castform-Sandy', 'Terubim'], 'a sandstorm');
+	is(forms(4, 2), ['Castform-Sunny', 'Terubim-Sunny'], 'sun');
+	is(forms(3, 4), ['Castform', 'Terubim'], 'Acid Rain is neither one\'s');
+	is(forms(4, 3), ['Castform-Snowy', 'Terubim-Snowy'], 'snow');
+}
+console.log('  one battle: Untamed, Vega and Xenoverse with Insurgence, Infinity and Rejuvenation; Castform beside Terubim');
+
 // ---- In doubles: what lies on a side meets both that come in, and a weather everybody once.
 const four = moves => [plain('Snorlax', moves), plain('Miltank', moves), plain('Chansey', ['splash']), plain('Blissey', ['splash'])];
 const doubles = (mine, theirs, options) => battle(mine, theirs, { doubles: true, ...options });

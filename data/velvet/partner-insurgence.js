@@ -938,7 +938,7 @@ const items = Items => {
 	Object.entries(ARMORS).forEach(([id, [of, name]], i) => {
 		const desc = `If held by a ${of}, this item changes it to its Armored form.`;
 		out[id] = row(4092 + i, name, 'assaultvest', {
-			...(/-Delta$/.test(of) ? { ownForme: { of, into: `${of}-Armored` } } : { forcedForme: `${of}-Armored` }), itemUser: [of, `${of}-Armored`], desc, shortDesc: desc,
+			...(/-Delta$/.test(of) ? {} : { forcedForme: `${of}-Armored` }), itemUser: [of, `${of}-Armored`], desc, shortDesc: desc,
 			onTakeItem(item, pokemon, source) {
 				return ![pokemon, source].some(who => who && item.itemUser.includes(who.baseSpecies.name));
 			},

@@ -130,6 +130,7 @@ const PHYSICAL_PROBES = {
 	Rock: 'Stone Edge', Ghost: 'Poltergeist', Dragon: 'Outrage', Dark: 'Knock Off',
 	Steel: 'Iron Head', Fairy: 'Play Rough',
 	Nuclear: 'Atomic Punch', // the Partner section's (data/velvet/partner-types.js)
+	Sound: 'Subwoofer',
 };
 const SPECIAL_PROBES = {
 	Normal: 'Hyper Voice', Fire: 'Flamethrower', Water: 'Surf', Electric: 'Thunderbolt',
@@ -138,6 +139,7 @@ const SPECIAL_PROBES = {
 	Rock: 'Power Gem', Ghost: 'Shadow Ball', Dragon: 'Draco Meteor', Dark: 'Dark Pulse',
 	Steel: 'Flash Cannon', Fairy: 'Moonblast',
 	Nuclear: 'Radioacid',
+	Sound: 'Hyper Voice-X',
 };
 
 /**
@@ -152,6 +154,7 @@ const ABILITY_IMMUNITY = {
 	'Sap Sipper': 'Grass',
 	// This server's own absorbers (data/velvet/balance-patch-1.js): Vaporeon, Jolteon, Stunfisk.
 	'Liquid Body': 'Water', 'Static Needles': 'Electric', 'Mudflat Ambush': 'Electric',
+	'Synthesizer': 'Sound', // Partner: Xenoverse
 };
 
 /** Move targets that must be given an explicit slot number in doubles. */
@@ -386,7 +389,38 @@ const CALC_ABILITY = {
 	'Qliphoth Counter': 'Technician',
 	// Sakuya's (data/velvet/touhou.js): Sharpness's 1.5x, plus a priority the calculator has no use for.
 	"Maid's Trick": 'Sharpness',
+	// Partner: Xenoverse.
+	'Jungle Spirit': 'Adaptability', 'Voice Tuning': 'Adaptability', 'Dragon Armor': 'Adaptability',
 };
+/** What Partner: Xenoverse's moves and abilities do that the calculator cannot know (data/velvet/partner-xenoverse.js). */
+const XENOVERSE = /^(Equalize|Scalate|Synthesizer|Cream Shield|Mystic Wind)$/;
+function xenoverse(move, attacker, defender) {
+	let scale = 1;
+	// Into the overrides as well: the calculator clones the move again and reads it from there.
+	const change = to => {
+		move = move.clone();
+		move.overrides = { ...move.overrides, ...to };
+		Object.assign(move, to);
+	};
+	if (move.name === 'Star Burst') {
+		change({ type: attacker.types[1] || attacker.types[0], category: attacker.rawStats.atk > attacker.rawStats.spa ? 'Physical' : 'Special' });
+	}
+	const ate = { Equalize: 'Sound', Scalate: 'Dragon' }[attacker.ability];
+	if (ate && move.type === 'Normal' && !move.isZ && !NO_TYPE_CHANGE.has(move.name)) {
+		change({ type: ate });
+		scale *= 1.2;
+	}
+	if (move.name === 'Flavor Test') {
+		const chart = PkmnDex.forGen(9);
+		for (const type of defender.teraType ? [defender.teraType] : defender.types) scale *= [1, 2, 0.5, 0][chart.types.get(type).damageTaken.Ice || 0];
+	}
+	if (!/^(Mold Breaker|Teravolt|Turboblaze)$/.test(String(attacker.ability || ''))) {
+		if (defender.ability === 'Synthesizer' && move.type === 'Sound') scale = 0;
+		if (defender.ability === 'Cream Shield') scale *= 1 - 0.7 * defender.curHP() / defender.maxHP();
+	}
+	if (defender.ability === 'Mystic Wind' && defender.types.length === 1 && !defender.types.includes('Fairy')) defender = retype(defender, [...defender.types, 'Fairy']);
+	return { move, defender, scale };
+}
 /*
  * Normalize and the -ate abilities are 1.3x here (data/velvet/unnerfs.js); the calculator
  * applies Generation 7's 1.2x. The moves it skips are its own list, so both agree on which.
@@ -1295,6 +1329,11 @@ class BattleAI {
 			// Ice Blast (Partner: Infinity) is super effective on Water: read Water as Grass for it.
 			if (moveName === 'Ice Blast' && defender.types && defender.types.includes('Water')) {
 				defender = retype(defender, defender.types.map(t => (t === 'Water' ? 'Grass' : t)));
+			}
+			if (/^(Star Burst|Flavor Test)$/.test(move.name) || XENOVERSE.test(attacker.ability || '') || XENOVERSE.test(defender.ability || '')) {
+				const read = xenoverse(move, attacker, defender);
+				({ move, defender } = read);
+				scale *= read.scale;
 			}
 			/*
 			 * A move that refuses to be shrugged off - Witch's Snatch landing on

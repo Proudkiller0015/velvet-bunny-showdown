@@ -352,3 +352,6 @@ config/              Showdown config, copied into the package before boot
 - Partner: Vega: Pokémon from the FireRed hacks Pokémon Altair, Sirius and Vega (the Pokémon Vega Team; in English
   by Dr. Akimbo and others); data and sprites from what Dawn has public, 17 pictures and what some moves do from
   the Pokémon Vega Wiki.
+- Partner: Xenoverse: Pokémon Xenoverse by Team WEEDle. The sprites are Dawn's copies, 38 of them from
+  the [Pokémon Xenoverse Wiki](https://pokemon-xenoverse.fandom.com) (CC BY-SA). Abilities, moves and
+  Acid Rain are written here from Dawn's public descriptions and the game's own data.

@@ -134,6 +134,25 @@ const TEXT = {
 	slipperypeel: { activate: '  {POKEMON} left its peel underfoot!' },
 	zealousdance: { start: '  {POKEMON} is fired up by its dance!' },
 	overwrite: { typeChange: "  {POKEMON} overwrote its type: it is now the {TYPE} type!" },
+	acidrain: {
+		weatherName: 'Acid Rain', start: '  Acid rain began to fall!', end: '  The acid rain stopped.',
+		upkeep: '  (The acid rain keeps falling.)', damage: '  {POKEMON} is hurt by the acid rain!',
+	},
+	dragonendurance: { start: '  A dragon shield protects {TEAM}!', end: "  {TEAM}'s Dragon Endurance wore off!" },
+	magicwall: { start: '  A magic wall protects {TEAM}!', end: "  {TEAM}'s Magic Wall wore off!" },
+	soundbarrier: { start: '  A sound barrier protects {TEAM}!', end: "  {TEAM}'s Sound Barrier wore off!" },
+	hawthorns: { start: '  Hawthorns grew around {TEAM}!', heal: '  {POKEMON} was refreshed by the hawthorns!' },
+	velvetscales: {
+		start: '  Velvet scales were scattered around {TEAM}!', end: '  The velvet scales disappeared from around {TEAM}!',
+		activate: '  {POKEMON} was weakened by the velvet scales!',
+	},
+	scorchedashes: {
+		start: '  Scorched ashes covered the ground around {TEAM}!', end: '  The scorched ashes disappeared from around {TEAM}!',
+		activate: '  {POKEMON} was weakened by the scorched ashes!',
+	},
+	benevolence: { start: "  {POKEMON}'s healing moves are strengthened!", end: "  {POKEMON}'s Benevolence wore off!" },
+	cheering: { activate: '  {SOURCE} is cheering for {POKEMON}!' },
+	...Object.fromEntries(['junglespirit', 'voicetuning', 'dragonarmor'].map(id => [id, { activate: '  {POKEMON} reached its Astro Form!' }])),
 	resuscitation: { activate: '  {POKEMON} came back in its Zombie Form!' },
 	newmoon: {
 		weatherName: 'New Moon', start: '  The sky darkened: there is a new moon!', end: '  The new moon passed!',
@@ -206,6 +225,14 @@ const LIKE = {
 	shinebomb: 'electroball', smogscreen: 'smog', sonicsand: 'mudshot', soulbreak: 'nightshade', spintail: 'tailslap',
 	stardust: 'swift', starfreeze: 'iciclecrash', tonedeaf: 'hypervoice', toxinspray: 'sludgewave', vengeance: 'payback',
 	wavesplash: 'liquidation', wildgrowth: 'powerwhip',
+	// Xenoverse.
+	acidrain: 'raindance', astrallance: 'flashcannon', babble: 'echoedvoice', benevolence: 'healpulse', bluenote: 'sing', boomburstx: 'boomburst',
+	cheering: 'helpinghand', creamwhip: 'icepunch', darkeningbolt: 'darkpulse', discofever: 'supersonic', dragonendurance: 'reflect', dragonpledge: 'dragonpulse',
+	electroswing: 'thunderwave', fairypledge: 'dazzlinggleam', feralclutch: 'playrough', firekunai: 'flamecharge', flavortest: 'drainingkiss', hawthorns: 'aromatherapy',
+	hiss: 'screech', hotchilipepper: 'bulletseed', hypervoicex: 'hypervoice', jetstrike: 'machpunch', magicwall: 'lightscreen', noiseburst: 'boomburst',
+	papercut: 'cut', perfectglare: 'glare', primalscream: 'snarl', revup: 'spark', scorchedashes: 'willowisp', soundbarrier: 'safeguard', soundpledge: 'hypervoice',
+	starburst: 'photongeyser', stingfreeze: 'icefang', subwoofer: 'bodypress', sugarrush: 'playrough', thunderstruck: 'volttackle', tidaldragoon: 'dragonpulse',
+	velvetscales: 'spikes', voidstar: 'gigadrain', wilddance: 'thrash', xtransform: 'transform',
 };
 // How a weather or terrain of theirs looks: an official one's picture (or none) in another colour, and the colour of its name.
 const FIELDS = {
@@ -213,6 +240,7 @@ const FIELDS = {
 	thunderstorm: ['weather-raindance.jpg', '#8F8FB8', '#2A2A55'],
 	stickyterrain: ['weather-mistyterrain.png', '#B98AD6', '#3F1257'],
 	newmoon: ['', '#1b1830', '#b9aee0'],
+	acidrain: ['weather-raindance.jpg', '#A6CF5A', '#33470F'],
 };
 for (const id of partner.MOVE_IDS) if (!LIKE[id] || !Dex.moves.get(LIKE[id]).exists) throw new Error(`no animation for ${id}`);
 

@@ -40,6 +40,7 @@ const GAMES = {
 	insurgence: { name: 'Insurgence', short: 'Insur' },
 	untamed: { name: 'Project Untamed', short: 'Untam' },
 	vega: { name: 'Vega', short: 'Vega' },
+	xenoverse: { name: 'Xenoverse', short: 'Xeno' },
 };
 const EVERYTHING = 'Everything';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -236,10 +237,20 @@ exports.formats = () => {
 		challengeShow: true,
 		tournamentShow: true,
 		rated: false,
-		/** `forcedForme` for a Pokemon of a game's own: Showdown's looks at the base species. */
+		/**
+		 * One whose form comes with what it holds is in that form, as Arceus is with a Plate: Shyleon with a
+		 * Terrestrial Ring, Bidoof-Xenoversal with an Insect Plate, Volcarona-Delta with its armor.
+		 * (Showdown's `forcedForme` looks at the base species.)
+		 */
 		onChangeSet(set) {
-			const { ownForme } = this.dex.items.get(set.item);
-			if (ownForme && this.dex.species.get(set.species).name === ownForme.of) set.species = ownForme.into;
+			const species = this.dex.species.get(set.species);
+			const { name } = this.dex.items.get(set.item);
+			if (!species.game || !name) return;
+			const forme = (this.dex.species.get(species.baseSpecies).otherFormes || []).map(other => this.dex.species.get(other))
+				.find(other => !other.battleOnly && other.name.startsWith(`${species.name}-`) && (other.requiredItems || []).includes(name));
+			if (!forme) return;
+			set.species = forme.name;
+			if (!Object.values(forme.abilities).includes(this.dex.abilities.get(set.ability).name)) set.ability = forme.abilities[0];
 		},
 	};
 	return [

@@ -31,6 +31,11 @@ exports.TYPES = {
 	Neutral: { takes: {}, given: {} },
 	// Pokemon Insurgence: neutral to everything, both ways.
 	Crystal: { takes: {}, given: {} },
+	// Pokemon Xenoverse: what it does to others is from the game's own chart (types.txt, where it is "Suono").
+	Sound: {
+		takes: { Dragon: 1, Electric: 1, Fairy: 2, Flying: 2, Water: 2 },
+		given: { Dragon: 2, Electric: 2, Fairy: 1, Flying: 1, Psychic: 2, Water: 1 },
+	},
 };
 
 /**

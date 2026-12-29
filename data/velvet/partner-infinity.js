@@ -45,7 +45,7 @@
 
 const SCREENS = ['reflect', 'lightscreen', 'auroraveil', 'safeguard', 'mist'];
 // With those of other fan games, for Everything.
-const HAZARDS = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'hotcoals', 'permafrost', 'livewire'];
+const HAZARDS = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'hotcoals', 'permafrost', 'livewire', 'stealthcoal', 'velvetscales', 'scorchedashes'];
 /** The moves that are Earthquake to a Pokemon using Dig and to Grassy Terrain. */
 const QUAKES = ['terraforce', 'anvilsmash', 'webwrecker'];
 
