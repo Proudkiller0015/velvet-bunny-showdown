@@ -468,9 +468,32 @@
 		return true;
 	}
 
+	/**
+	 * On a page opened at a battle (a link, a reload) the battle can be here before this file is, drawn
+	 * with Pokemon nobody knew yet: fetch them and have it drawn again, up to where it was.
+	 */
+	function catchUp() {
+		if (REPLAY) return true;
+		if (!ART || document.readyState === 'loading' || !window.app) return false;
+		var rooms = window.app.rooms || {};
+		for (var id in rooms) {
+			var room = rooms[id], battle = room && room.battle;
+			var format = (/^battle-([a-z0-9]+)-/.exec(id) || [])[1];
+			if (!battle || !P.isFormat(format)) continue;
+			P.need(P.gameOf(format));
+			if (!battle.stepQueue || !battle.stepQueue.length || !battle.resetToCurrentTurn) continue;
+			battle.resetToCurrentTurn();
+			if (!room.updateControls) continue;
+			room.controlsShown = false;
+			room.updateControls();
+		}
+		return true;
+	}
+
 	whenReady(installSearch);
 	whenReady(installBuilder);
 	whenReady(installTeams);
 	whenReady(installBattle);
+	whenReady(catchUp);
 	if (REPLAY && P.isFormat(REPLAY)) P.need(P.gameOf(REPLAY));
 })();
