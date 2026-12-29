@@ -802,9 +802,6 @@ const MOVES = {
 	},
 };
 
-/** Spikes and the like that stay until something takes them away. */
-const HAZARDS = { permafrost: 'Permafrost', livewire: 'Livewire', stealthcoal: 'Stealth Coal' };
-
 // What is not learned but happens (New Moon, Stealth Coal, the second half of Periodic Orbit).
 const conditions = Conditions => ({
 	newmoon: {
@@ -972,45 +969,6 @@ function patch({ Moves, Abilities, Items, Conditions }, change) {
 		Moves[id] = { ...Moves[id], condition: { ...condition, [key]: wrap(condition[key]) } };
 	};
 	const add = (table, id, key, fn) => { table[id] = { ...table[id], [key]: table[id][key] ? ((own) => function (...args) { fn.apply(this, args); return own.apply(this, args); })(table[id][key]) : fn }; };
-
-	// ---- The hazards, and what sweeps them.
-	const sweep = (battle, side, ...from) => Object.keys(HAZARDS).filter(id => side.removeSideCondition(id) && (battle.add('-sideend', side, HAZARDS[id], ...from), true)).length > 0;
-	for (const id of ['rapidspin', 'mortalspin']) {
-		const spin = pokemon => ['[from] move: ' + Moves[id].name, `[of] ${pokemon}`];
-		change(Moves, id, 'onAfterHit', own => function (target, pokemon, move) {
-			own.call(this, target, pokemon, move);
-			if (!move.hasSheerForce) sweep(this, pokemon.side, ...spin(pokemon));
-		});
-		change(Moves, id, 'onAfterSubDamage', own => function (damage, target, pokemon, move) {
-			own.call(this, damage, target, pokemon, move);
-			if (!move.hasSheerForce && pokemon.hp) sweep(this, pokemon.side, ...spin(pokemon));
-		});
-	}
-	change(Moves, 'defog', 'onHit', own => function (target, source, ...rest) {
-		const swept = [target.side, source.side].map(side => sweep(this, side, '[from] move: Defog', `[of] ${source}`)).some(Boolean);
-		return own.call(this, target, source, ...rest) || swept;
-	});
-	change(Moves, 'tidyup', 'onHit', own => function (pokemon, ...rest) {
-		const swept = [pokemon.side, ...pokemon.side.foeSidesWithConditions()].map(side => sweep(this, side)).some(Boolean);
-		return own.call(this, pokemon, ...rest) || swept;
-	});
-	change(Moves, 'courtchange', 'onHitField', own => function (target, source, ...rest) {
-		const [mine, theirs] = [source.side, source.side.foe];
-		let moved = false;
-		for (const id of [...Object.keys(HAZARDS), 'jetstream']) {
-			const [a, b] = [mine.sideConditions[id], theirs.sideConditions[id]];
-			if (!a && !b) continue;
-			moved = true;
-			delete mine.sideConditions[id];
-			delete theirs.sideConditions[id];
-			if (a) { theirs.sideConditions[id] = a; a.target = theirs; }
-			if (b) { mine.sideConditions[id] = b; b.target = mine; }
-		}
-		const done = own.call(this, target, source, ...rest);
-		if (done !== false || !moved) return done;
-		this.add('-swapsideconditions');
-		this.add('-activate', source, 'move: Court Change');
-	});
 
 	// ---- Periodic Orbit: nothing more can be sent at a target one is still coming for.
 	for (const id of ['futuresight', 'doomdesire']) {

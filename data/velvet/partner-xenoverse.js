@@ -35,8 +35,6 @@
 /** The four that a ring gives another form. */
 const RINGED = ['Shyleon', 'Trishout', 'Shulong', 'Sabolt'];
 const BIDOOF = /^Bidoof-Xenoversal/;
-/** The hazards here, for what clears those of the official games. */
-const HAZARDS = ['velvetscales', 'scorchedashes'];
 
 /** What X Transform turns into, and the moves it gets with it. */
 const X_POKEMON = {
@@ -732,32 +730,10 @@ const items = () => {
 	};
 };
 
-/** Acid Rain and who it spares, what clears the hazards, and the Plates, which Bidoof-Xenoversal keeps as Arceus does. */
-function patch({ Conditions, TypeChart, Moves, Items }, change) {
+/** Acid Rain and who it spares, and the Plates, which Bidoof-Xenoversal keeps as Arceus does. */
+function patch({ Conditions, TypeChart, Items }, change) {
 	Conditions.acidrain = ACID_RAIN;
 	for (const type of ['water', 'poison']) TypeChart[type] = { ...TypeChart[type], damageTaken: { ...TypeChart[type].damageTaken, acidrain: 3 } };
-	const clear = (battle, side, source, move) => HAZARDS.filter(id => side.removeSideCondition(id))
-		.map(id => battle.add('-sideend', side, battle.dex.conditions.get(id).name, ...(source ? [`[from] move: ${move.name}`, `[of] ${source}`] : []))).length;
-	change(Moves, 'defog', 'onHit', own => function (target, source, move) {
-		const done = own.call(this, target, source, move);
-		const cleared = clear(this, target.side, source, move) + clear(this, source.side, source, move);
-		return done || !!cleared;
-	});
-	for (const id of ['rapidspin', 'mortalspin']) {
-		change(Moves, id, 'onAfterHit', own => function (target, pokemon, move) {
-			own.call(this, target, pokemon, move);
-			if (!move.hasSheerForce) clear(this, pokemon.side, pokemon, move);
-		});
-		change(Moves, id, 'onAfterSubDamage', own => function (damage, target, pokemon, move) {
-			own.call(this, damage, target, pokemon, move);
-			if (!move.hasSheerForce && pokemon.hp) clear(this, pokemon.side, pokemon, move);
-		});
-	}
-	change(Moves, 'tidyup', 'onHit', own => function (pokemon, ...rest) {
-		let cleared = 0;
-		for (const side of [pokemon.side, ...pokemon.side.foeSidesWithConditions()]) cleared += clear(this, side);
-		return own.call(this, pokemon, ...rest) || !!cleared;
-	});
 	for (const [id, item] of Object.entries(Items)) {
 		if (!item.onPlate || typeof item.onTakeItem !== 'function') continue;
 		change(Items, id, 'onTakeItem', own => function (plate, pokemon, source, ...rest) {

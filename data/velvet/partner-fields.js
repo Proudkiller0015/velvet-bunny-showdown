@@ -39,6 +39,7 @@
 
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const SEED = 'prismscale';
+const { ALL } = require('./partner-hazards.js'); // every hazard, the fan games' too
 
 const others = pokemon => pokemon.adjacentFoes().filter(foe => foe.hp);
 /** Any stat stage below zero? */
@@ -215,10 +216,9 @@ const SPECIAL = ['Fire', 'Water', 'Grass', 'Electric', 'Psychic', 'Ice', 'Dragon
 const GLITCHES = { 'Bug Poison': 1, 'Poison Bug': 1, 'Ice Fire': 0, 'Ghost Steel': -1, 'Dark Steel': -1 };
 /** Takes every hazard off both sides, and the terrain. `screens` too: what Defog does. */
 function sweep(battle, source, screens, foe) {
-	const HAZARDS = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
 	for (const side of [source.side, source.side.foe]) {
-		for (const id of [...HAZARDS, ...(screens && side === foe.side ? ['reflect', 'lightscreen', 'auroraveil', 'safeguard', 'mist', 'arenitewall'] : [])]) {
-			if (side.removeSideCondition(id) && HAZARDS.includes(id)) battle.add('-sideend', side, battle.dex.conditions.get(id).name, '[from] move: Defog', `[of] ${source}`);
+		for (const id of [...ALL, ...(screens && side === foe.side ? ['reflect', 'lightscreen', 'auroraveil', 'safeguard', 'mist', 'arenitewall'] : [])]) {
+			if (side.removeSideCondition(id) && ALL.includes(id)) battle.add('-sideend', side, battle.dex.conditions.get(id).name, '[from] move: Defog', `[of] ${source}`);
 		}
 	}
 	battle.field.clearTerrain();

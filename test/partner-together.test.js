@@ -12,6 +12,7 @@ const { Dex, dex, ok, is, near, mon, PLAIN, wall, battle, turn } = kit;
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 const rejuvenation = require('pokemon-showdown/dist/data/velvet/partner-rejuvenationreborn.js');
 const insurgence = require('pokemon-showdown/dist/data/velvet/partner-insurgence.js');
+const hazards = require('pokemon-showdown/dist/data/velvet/partner-hazards.js');
 const digimon = require('pokemon-showdown/dist/data/velvet/partner-digimon.js');
 
 const plain = (species, moves, extra = {}) => mon(species, '', moves, { ...PLAIN, ...extra });
@@ -162,6 +163,13 @@ kit.now = 'five games';
 		turn(b, move, 'move 1');
 		is([left(b.p1), left(b.p2)], [[], []], `${name}, on both sides`);
 	}
+	is(all.slice(2), Object.keys(hazards.HAZARDS), 'and none is missing here');
+	const swap = battle(plain('Cinderace', ['courtchange', 'splash']), plain('Blissey', ['splash']));
+	lay(swap.p1);
+	turn(swap);
+	is([left(swap.p1), left(swap.p2)], [[], all], 'Court Change sends them all over');
+	turn(swap);
+	is([left(swap.p1), left(swap.p2)], [all, []], 'and back');
 }
 {
 	// Forecast, which Insurgence and Vega both add forms to.

@@ -43,9 +43,9 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+const { ALL } = require('./partner-hazards.js'); // with those of other fan games, for Everything
+
 const SCREENS = ['reflect', 'lightscreen', 'auroraveil', 'safeguard', 'mist'];
-// With those of other fan games, for Everything.
-const HAZARDS = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'hotcoals', 'permafrost', 'livewire', 'stealthcoal', 'velvetscales', 'scorchedashes'];
 /** The moves that are Earthquake to a Pokemon using Dig and to Grassy Terrain. */
 const QUAKES = ['terraforce', 'anvilsmash', 'webwrecker'];
 
@@ -643,7 +643,7 @@ const MOVES = {
 			if (!target.volatiles['substitute'] || move.infiltrates) this.boost({ evasion: -1 });
 			for (const screen of SCREENS) target.side.removeSideCondition(screen);
 			for (const side of [target.side, source.side]) {
-				for (const hazard of HAZARDS) {
+				for (const hazard of ALL) {
 					if (side.removeSideCondition(hazard)) this.add('-sideend', side, this.dex.conditions.get(hazard).name, '[from] move: Transcendent Sword', `[of] ${source}`);
 				}
 			}

@@ -537,8 +537,8 @@ const TESTS = {
 		b = use(holder(), 'leaftornado').b;
 		near(lost(b.foe) - b.dealt[0].damage / b.foe.maxhp, 1 / 8, 'Leaf Tornado', 0.05);
 		ok(b.p2.activeRequest && b.foe.volatiles.partiallytrapped, 'traps');
-		b = use(holder(), 'sweetscent', wall(), { before: x => { x.p1.addSideCondition('spikes', x.foe); x.p2.addSideCondition('reflect', x.foe); x.field.setTerrain('mistyterrain', x.me); } }).b;
-		ok(!b.p1.sideConditions.spikes && !b.p2.sideConditions.reflect && !b.field.terrain, 'Sweet Scent');
+		b = use(holder(), 'sweetscent', wall(), { before: x => { x.p1.addSideCondition('spikes', x.foe); x.p1.addSideCondition('permafrost', x.foe); x.p2.addSideCondition('reflect', x.foe); x.field.setTerrain('mistyterrain', x.me); } }).b;
+		ok(!b.p1.sideConditions.spikes && !b.p1.sideConditions.permafrost && !b.p2.sideConditions.reflect && !b.field.terrain, "Sweet Scent, another fan game's hazard too");
 		boosts(b.foe, { evasion: -2 }, 'and what it always does');
 		is(['poisonpowder', 'sleeppowder', 'stunspore'].map(move => accuracyOf(move)), [90, 90, 90], 'powders');
 		is(secret().foe.status, 'slp', 'Secret Power');

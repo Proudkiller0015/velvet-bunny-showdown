@@ -165,6 +165,7 @@ exports.apply = (dex) => {
 		if (![...Object.keys(code(from).ABILITIES || {}), ...Object.keys(code(from).MOVES || {}), ...itemsOf(from)].includes(what)) throw new Error(`partner: ${from} has no ${what} for ${id} to share`);
 	}
 	for (const id of Object.keys(GAMES)) if (code(id).patch) code(id).patch(dex.dataCache, change);
+	require('./partner-hazards.js').patch(dex.dataCache, change);
 	// A name of theirs is not short for an official one here ("Wildfire" for G-Max Wildfire). The other way
 	// round it is: a packed team is read with the official dex, which makes a Wildfire a G-Max Wildfire.
 	const own = new Set([...Object.keys(all('MOVES')), ...Object.keys(all('ABILITIES')), ...exports.ITEM_IDS, ...exports.SPECIES, ...exports.FORMES]);
@@ -270,6 +271,12 @@ exports.formats = () => {
 				const into = exports.has(game, item) && (item.isPrimalOrb ? item.itemUser.includes(species.baseSpecies) : megaOf(item, species));
 				if (species.exists && species.game !== game && !into) problems.push(`${species.name} is not from ${GAMES[game].name}: only that game's Pokémon are legal here. Partner: ${EVERYTHING} takes them all.`);
 				if (item.game && !exports.has(game, item)) problems.push(`${item.name} is not from ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
+				// Sketch learns any move there is: here none that is another fan game's, unless one that is learned as well.
+				for (const name of species.game === game ? set.moves || [] : []) {
+					const move = this.dex.moves.get(name);
+					if (!ownerOf(move.id) || ownerOf(move.id) === game || this.dex.species.getFullLearnset(species.id).some(({ learnset }) => learnset && learnset[move.id])) continue;
+					problems.push(`${species.name}'s move ${move.name} is not from ${GAMES[game].name}. Partner: ${EVERYTHING} takes them all.`);
+				}
 				return problems;
 			},
 		})),
@@ -315,5 +322,7 @@ exports.draw = (id, turn = 0) => {
 late('MOVE_IDS', () => Object.keys(all('MOVES')));
 late('ABILITY_IDS', () => Object.keys(all('ABILITIES')));
 late('ITEM_IDS', () => Object.keys(GAMES).flatMap(itemsOf));
+/** The game that has the code of a move, if one has. */
+const ownerOf = move => Object.keys(GAMES).find(id => (code(id).MOVES || {})[move]);
 /** Whether an item is one of a game's: its own, or one it shares. */
 exports.has = (game, item) => !!item.game && (item.game === game || shared(game)[item.id] === item.game);

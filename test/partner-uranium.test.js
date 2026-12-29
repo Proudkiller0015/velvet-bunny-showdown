@@ -439,4 +439,15 @@ kit.run(MOVE_TESTS, Object.keys(MOVES), 'the moves');
 	ok(team('Actan', 'Actan-Nuclear'), 'not Actan and Actan-Nuclear');
 	ok(team('Baariette', 'Baariette-Nuclear'), 'nor both Baariettes');
 }
+// ---- Sketch: an official move or one of Uranium's here, another fan game's in Everything only.
+{
+	kit.now = 'Sketch';
+	const team = (name, move, format = GAME) => TeamValidator.get(format).validateTeam([{ ...mon(name, '', [move]), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }]);
+	for (const name of ['Ratsy', 'Raffiti']) {
+		is(['spore', 'gammaray', 'sketch'].map(move => team(name, move)), [null, null, null], `${name}: official ones, and the game's own`);
+		is(team(name, 'magmadrift'), [`${name}'s move Magma Drift is not from Uranium. Partner: Everything takes them all.`], `${name}: none of Rejuvenation's`);
+		is(team(name, 'magmadrift', kit.FORMAT), null, `${name}: but in Everything`);
+	}
+	is(TeamValidator.get('gen9partnerdigimon').validateTeam([{ ...mon('Agumon', '', ['pepperbreath']), evs: { hp: 4, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }]), null, 'the Digimon learn theirs, whose code is Infinity\'s');
+}
 kit.done('partner-uranium');
