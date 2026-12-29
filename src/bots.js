@@ -53,6 +53,11 @@ const PRESSURE_MIN_HEAP_MB = Number(process.env.PS_BOTS_PRESSURE_MIN_HEAP_MB || 
 // The ladder queues take ~2 minutes to log in after a start; never sooner than this.
 const PRESSURE_MIN_UPTIME_S = Number(process.env.PS_BOTS_PRESSURE_MIN_UPTIME_S ?? 300);
 
+// 29 Dec 2026: three Partner battles took the container from 320 to 432MB, and letting their
+// Pokemon go gave 45 back: the heap shrinks, the process keeps the pages. So once Partner
+// battles are over and nobody is playing, start fresh above this (a fresh box is at 280-330).
+const PARTNER_PRESSURE_MB = Number(process.env.PS_BOTS_PARTNER_PRESSURE_MB || 370);
+
 /** The container's anon memory in MB, or null where there is no Linux control group. */
 function containerAnonMB() {
 	try {
@@ -118,6 +123,7 @@ let highChecks = 0;
 let pressureChecks = 0;
 let recycling = false;
 let partnerChecks = 0;
+let hadPartner = false;   // this process has loaded the Partner section, and let it go
 
 function check() {
 	const memory = process.memoryUsage();
@@ -134,6 +140,7 @@ function check() {
 		partnerChecks + 1 : 0;
 	if (partnerChecks > 2) {
 		aiDex.forgetPartner(bot.builder);
+		hadPartner = true;
 		console.log('[bots] no Partner battle left: their Pokemon are let go');
 	}
 	try {
@@ -158,7 +165,8 @@ function check() {
 	// Twice in a row, so one garbage-heavy moment is not mistaken for the leak.
 	highChecks = memory.heapUsed > RECYCLE_MB * 1048576 ? highChecks + 1 : 0;
 	const anon = containerAnonMB();
-	pressureChecks = anon !== null && anon > PRESSURE_MB && memory.heapUsed > PRESSURE_MIN_HEAP_MB * 1048576 ?
+	const afterPartner = hadPartner && !aiDex.knowsPartner() && anon > PARTNER_PRESSURE_MB;
+	pressureChecks = anon !== null && (afterPartner || (anon > PRESSURE_MB && memory.heapUsed > PRESSURE_MIN_HEAP_MB * 1048576)) ?
 		pressureChecks + 1 : 0;
 	const heapDue = highChecks >= 2 && process.uptime() >= MIN_UPTIME_S;
 	const pressureDue = pressureChecks >= 2 && process.uptime() >= PRESSURE_MIN_UPTIME_S;
