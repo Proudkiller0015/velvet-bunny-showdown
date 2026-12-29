@@ -748,5 +748,55 @@ window.VELVET_RULESETS = [
 			["on:tarshot", "Tar Shot"],
 			["on:wickedenergy", "Wicked Energy"]
 		]
+	},
+	{
+		"id": "gen5pokemmo",
+		"name": "PokeMMO",
+		"group": "Fangames",
+		"mod": "gen5pokemmo",
+		"gen": 5,
+		"formats": [
+			"gen5pokemmoou",
+			"gen5pokemmouu",
+			"gen5pokemmonu",
+			"gen5pokemmodoublesou"
+		],
+		"parts": [
+			"gen5",
+			"gen6",
+			"gen7",
+			"gen8"
+		],
+		"brings": {
+			"Delta Stream": ["deltastream", ""],
+			"Desolate Land": ["desolateland", ""],
+			"Drizzle": ["raindance", ""],
+			"Drought": ["sunnyday", ""],
+			"Electric Surge": ["", "electricterrain"],
+			"Grassy Surge": ["", "grassyterrain"],
+			"Misty Surge": ["", "mistyterrain"],
+			"Primordial Sea": ["primordialsea", ""],
+			"Psychic Surge": ["", "psychicterrain"],
+			"Sand Stream": ["sandstorm", ""],
+			"Snow Warning": ["snowscape", ""],
+			"Hadron Engine": ["", "electricterrain"],
+			"Orichalcum Pulse": ["sunnyday", ""]
+		},
+		"enters": [
+			"Dauntless Shield",
+			"Intimidate",
+			"Intrepid Sword"
+		],
+		"weathers": [
+			["snowscape", "Snowscape"]
+		],
+		"terrains": [],
+		"places": [],
+		"sides": [
+			["on:electrify", "Electrify"],
+			["on:glaiverush", "Glaive Rush"],
+			["on:minimize", "Minimize"],
+			["on:tarshot", "Tar Shot"]
+		]
 	}
 ];

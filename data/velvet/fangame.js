@@ -273,6 +273,6 @@ const rulesets = require('./ruleset.js');
 	exports.gameOf = format => gameOf(format) || rulesets.rulesetOf(format);
 	exports.modOf = id => (GAMES[id] ? modOf(id) : rulesets.modOf(id));
 	exports.loaded = () => [...loaded(), ...rulesets.loaded()];
-	exports.forget = (playing = [], used) => [...forget(playing.filter(id => GAMES[id]), used), ...rulesets.forget(playing)];
+	exports.forget = (playing = [], used) => [...forget(playing.filter(id => GAMES[id]), used), ...rulesets.forget(playing, used)];
 	exports.draw = (id, turn, format) => (GAMES[id] ? draw(id, turn) : rulesets.draw(format));
 }

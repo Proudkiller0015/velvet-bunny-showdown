@@ -186,7 +186,7 @@ function formatsOf(id) {
 		const banned = Object.keys(tiers).filter(tier => tiers[tier].split(' ').every(not));
 		const out = Object.keys(tiers).filter(tier => !banned.includes(tier)).flatMap(tier => tiers[tier].split(' ').filter(not));
 		return [Dex.toID(rulesets.nameOf(id, format)), {
-			id, name, gen: 9, mod: rulesets.modOf(id), games: [...from, ...also], banned, ...(out.length ? { out: out.join(' ') } : {}),
+			id, name, gen: rulesets.genOf(id), mod: rulesets.modOf(id), games: [...from, ...also], banned, ...(out.length ? { out: out.join(' ') } : {}),
 			...(learn === 'all' ? { as: 'gen9nationaldex' } : {}), ...(!megas && banned.includes('AG') ? { stones: false } : {}),
 		}];
 	});

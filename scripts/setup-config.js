@@ -190,7 +190,7 @@ if (fs.existsSync(dataSrc)) {
 		fs.mkdirSync(path.join(dataDest, 'mods', modOf(id)), { recursive: true });
 		fs.writeFileSync(path.join(dataDest, 'mods', modOf(id), 'scripts.js'), [
 			"'use strict';",
-			`// Written by scripts/setup-config.js: ${RULESETS[id].name} over Gen 9. See data/velvet/ruleset.js.`,
+			`// Written by scripts/setup-config.js: ${RULESETS[id].name}. See data/velvet/ruleset.js.`,
 			`exports.Scripts = require('../../velvet/ruleset.js').scripts('${id}');`,
 			'',
 		].join('\n'));

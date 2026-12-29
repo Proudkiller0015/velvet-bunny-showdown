@@ -224,8 +224,9 @@ const rulesets = Object.entries(RULESETS).map(([id, ruleset]) => {
 	weathers.delete('');
 	terrains.delete('');
 	const places = formats.includes(FIELDS_FORMAT) ? Object.entries(engine.require('./data/velvet/partner-fields.js').FIELDS).map(([place, field]) => [place, field.name]) : [];
-	// (Hail is official, but the ninth generation's page has no button for it.)
-	const named = list => by([...list].filter(condition => isNew(condition) || (condition === 'hail' && dex.gen > 8)).map(condition => [condition, title(condition)]));
+	// (Hail and Snow are official, but the ninth generation's page has no button for the one, nor an older one's for the other.)
+	const noButton = condition => (condition === 'hail' && dex.gen > 8) || (condition === 'snowscape' && dex.gen < 9 && !dex.moves.get(condition).isNonstandard);
+	const named = list => by([...list].filter(condition => isNew(condition) || noButton(condition)).map(condition => [condition, title(condition)]));
 	const { overflows, rules, ...told } = ruleset;
 	return { id, ...told, brings, enters, weathers: named(weathers), terrains: named(terrains), places: by(places), sides: by(sides) };
 });

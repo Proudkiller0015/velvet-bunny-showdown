@@ -151,6 +151,26 @@
 			"code": "Ours; New Moon in GPT is Pokémon Insurgence's.",
 			"music": [],
 			"plays": "Pokémon Showdown's music"
+		},
+		{
+			"id": "touhoumons",
+			"name": "Touhoumons",
+			"by": "The Touhou Project by ZUN (Team Shanghai Alice); the ruleset is Pokémon Showdown's Touhoumons Pet Mod, by those who submitted to it",
+			"site": [["Pokémon Showdown", "https://github.com/smogon/pokemon-showdown"]],
+			"pictures": "The ones RP's Touhou characters have, from [DH2](https://github.com/scoopapa/DH2).",
+			"code": "Pokémon Showdown's (data/mods/gen9touhoumons), MIT, with a few repairs of ours.",
+			"music": [],
+			"plays": "each character's own theme, as in RP"
+		},
+		{
+			"id": "pokemmo",
+			"name": "PokeMMO",
+			"by": "PokeMMO by the PokeMMO team; its Showdown data by luizxd0 and PokeMMO-Showdown",
+			"site": [["PokeMMO", "https://pokemmo.com"]],
+			"pictures": "Pokémon Showdown's. Stats, abilities, tiers and movepools are facts from the public [client](https://github.com/luizxd0/pokemon-showdown-client) (AGPL-3.0), how damage is worked out from the public [calculator](https://github.com/PokeMMO-Showdown/mmoshowdown-damage-calc) (MIT), rules from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public.",
+			"code": "Ours; none of theirs is used.",
+			"music": [],
+			"plays": "Pokémon Showdown's music"
 		}
 	]
 }

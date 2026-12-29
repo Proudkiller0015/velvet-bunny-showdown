@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "ea664a7c",
+	"version": "c5605143",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -2049,6 +2049,48 @@ window.VelvetPartner = {
 			"games": [],
 			"banned": [],
 			"as": "gen9nationaldex"
+		},
+		"gen5pokemmoou": {
+			"id": "pokemmo",
+			"name": "PokeMMO",
+			"gen": 5,
+			"mod": "gen5pokemmo",
+			"games": [],
+			"banned": [
+				"Uber"
+			]
+		},
+		"gen5pokemmouu": {
+			"id": "pokemmo",
+			"name": "PokeMMO",
+			"gen": 5,
+			"mod": "gen5pokemmo",
+			"games": [],
+			"banned": [
+				"Uber",
+				"OU"
+			]
+		},
+		"gen5pokemmonu": {
+			"id": "pokemmo",
+			"name": "PokeMMO",
+			"gen": 5,
+			"mod": "gen5pokemmo",
+			"games": [],
+			"banned": [
+				"Uber",
+				"OU",
+				"UU"
+			]
+		},
+		"gen5pokemmodoublesou": {
+			"id": "pokemmo",
+			"name": "PokeMMO",
+			"gen": 5,
+			"mod": "gen5pokemmo",
+			"games": [],
+			"banned": [],
+			"out": "mewtwo lugia hooh kyogre groudon rayquaza dialga palkia giratina arceus reshiram zekrom jirachi"
 		}
 	}
 };

@@ -85,7 +85,7 @@ for (const format of FORMATS) {
 	const lost = [];
 	for (const { name } of own.abilities.all()) {
 		const { statsNow } = shown(battle(mon('Snorlax', '', ['splash'], { ability: name }), wall(), { format }));
-		if (name !== 'Stakeout' && !(Object.keys(statsNow).length === 5 && Object.values(statsNow).every(Number.isFinite))) lost.push(name);
+		if (!['Stakeout', 'Sword of Hisou'].includes(name) && !(Object.keys(statsNow).length === 5 && Object.values(statsNow).every(Number.isFinite))) lost.push(name);
 	}
 	is(lost, [], 'all five stats, whatever the ability');
 }

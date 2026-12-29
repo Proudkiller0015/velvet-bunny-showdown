@@ -2,8 +2,8 @@
 /**
  * What every ruleset with changed official Pokemon (data/velvet/ruleset.js) is asked: its formats and who plays in
  * which, the Pokemon in a battle as its data has them, the bot's teams in every format and a game of the bot against itself, the
- * client's file, and that it all goes from memory again. What only one of them has is in partner-rebalanced.test.js
- * and partner-gpt.test.js.
+ * client's file, and that it all goes from memory again. What only one of them has is in partner-rebalanced.test.js,
+ * partner-gpt.test.js, partner-touhoumons.test.js and partner-pokemmo.test.js.
  *
  *   npm run setup && node test/partner-rulesets.test.js [ruleset]
  */
@@ -24,7 +24,7 @@ const calcDex = require('../src/calc-dex');
 const toID = Dex.toID;
 const words = text => (text || '').split(' ').filter(Boolean);
 const only = process.argv[2];
-let id, dex;
+let id, dex, first;
 
 const mon = (species, moves = ['splash'], extra = {}) => ({
 	name: '', species, item: '', ability: dex.species.get(species).abilities[0], moves, nature: 'Serious', level: 100, gender: dex.species.get(species).gender || '',
@@ -35,21 +35,28 @@ const mon = (species, moves = ['splash'], extra = {}) => ({
 function members(data) {
 	const all = Object.entries(data.tiers).flatMap(([tier, ids]) => words(ids).map(one => [one, tier]));
 	const wrong = [];
-	const top = new TeamValidator(rules.nameOf(id, 'Ubers'));
+	const none = [];
+	const { Ubers, OU } = rules.RULESETS[id].formats;
+	const top = new TeamValidator(Ubers ? rules.nameOf(id, 'Ubers') : `${first}@@@!${OU ? 'Sleep Moves Clause' : 'Terastal Clause'}`);
+	const [cap] = Ubers ? [''] : [rules.spec(id, OU ? 'OU' : '').cap];
+	const above = Object.keys(data.tiers).slice(0, Math.max(0, Object.keys(data.tiers).indexOf(cap)));
 	for (const [one, tier] of all) {
 		const s = dex.species.get(one);
 		if (!s.exists || s.isNonstandard || s.tier !== tier) { wrong.push(`${one}: ${s.tier}, not ${tier}`); continue; }
 		for (const ability of Object.values(s.abilities)) if (!dex.abilities.get(ability).exists) wrong.push(`${one}: ${ability}`);
-		if (tier === 'AG' || s.battleOnly || s.requiredItem || s.requiredItems || s.requiredMove) continue;
+		if (tier === 'AG' || above.includes(tier) || s.battleOnly || s.requiredItem || s.requiredItems || s.requiredMove) continue;
 		const move = ['protect', ...dex.species.getMovePool(s.id)].filter(m => dex.species.getMovePool(s.id).has(m)).find(m => !dex.moves.get(m).isNonstandard && !top.ruleTable.isBanned(`move:${m}`));
-		const problems = top.validateSet(mon(s.name, [move], { ability: Object.values(s.abilities).find(a => !top.ruleTable.isBanned(`ability:${toID(a)}`)) }), {});
+		const ability = Object.values(s.abilities).find(a => !top.ruleTable.isBanned(`ability:${toID(a)}`));
+		if (!ability) { none.push(one); continue; }
+		const problems = top.validateSet(mon(s.name, [move], { ability }), {});
 		if (problems) wrong.push(`${s.name}: ${problems}`);
 	}
 	is(wrong.slice(0, 10), [], `${wrong.length} are wrong`);
+	is(none, id === 'pokemmo' ? ['cacnea', 'cacturne'] : [], 'who has no ability that is allowed'); // Sand Veil alone
 	const there = new Set(all.map(([one]) => one));
 	const outside = Dex.mod('gen9partner').species.all().filter(s => s.exists && (s.game || s.num > 0) && !s.isCosmeticForme && !/Gmax$/.test(s.forme) && !s.battleOnly && !there.has(s.id));
 	const step = Math.max(1, Math.floor(outside.length / 200));
-	const custom = new TeamValidator(rules.nameOf(id, 'OU'));
+	const custom = new TeamValidator(first);
 	is(outside.filter((s, i) => i % step === 0 && dex.species.get(s.name).id === s.id && !custom.validateSet({ ...mon('Pikachu', ['protect']), species: s.name, ability: s.abilities[0] }, {})).map(s => s.name), [], 'who is not in it is refused');
 	return all.length;
 }
@@ -61,7 +68,7 @@ function changes(data) {
 	for (const [one, row] of list.filter((_, i) => i % every === 0)) {
 		const s = dex.species.get(one);
 		const ability = Object.values(s.abilities).pop();
-		const b = kit.battle(mon(s.name, ['splash'], { ability }), mon('Magikarp', ['splash'], { ability: 'No Ability' }), { format: toID(rules.nameOf(id, 'OU')) });
+		const b = kit.battle(mon(s.name, ['splash'], { ability }), mon('Magikarp', ['splash'], { ability: 'No Ability' }), { format: first });
 		const { p1: { active: [me] } } = b;
 		if (me.species.name === s.name && row.baseStats) is(['atk', 'def', 'spa', 'spd', 'spe'].map(k => me.baseStoredStats[k]), ['atk', 'def', 'spa', 'spd', 'spe'].map(k => 2 * row.baseStats[k] + 36), `${one}'s stats in battle`);
 		if (me.species.name === s.name && row.types && !/Forecast|Multitype|RKS|Protean|Libero|Mimicry/.test(ability)) is(me.getTypes(), [...row.types], `${one}'s types in battle`);
@@ -157,7 +164,7 @@ async function play(format, teams) {
 	await Promise.all([side('p1'), side('p2')]);
 	clearTimeout(stuck);
 	// (In doubles it picks for each of its two by itself, in every format there is, and now and then the two don't go together: then it takes the default.)
-	if (!/doubles$/.test(format)) is(errors, [], `${format}: no choice of its is refused`);
+	if (!/doubles(ou)?$/.test(format)) is(errors, [], `${format}: no choice of its is refused`);
 	ok(over, `${format}: the game ends`);
 	return turns;
 }
@@ -167,6 +174,7 @@ async function play(format, teams) {
 	for (id of Object.keys(rules.RULESETS).filter(one => !only || one === only)) {
 		kit.now = id;
 		dex = Dex.mod(rules.modOf(id));
+		[first] = rules.formatIds(id);
 		const data = rules.data(id);
 		for (const one of rules.formatIds(id)) {
 			const format = Dex.formats.get(one);
@@ -181,6 +189,10 @@ async function play(format, teams) {
 		const builder = new TeamBuilder();
 		const teams = {};
 		for (const one of rules.formatIds(id)) {
+			if (Dex.formats.get(one).team) { // its own random teams, not the bot's
+				teams[one] = [1, 2].map(seed => Teams.pack(Teams.generate(one, { seed: [seed, 2, 3, 4] })));
+				continue;
+			}
 			const v = new TeamValidator(one);
 			teams[one] = [];
 			for (let seed = 1; seed <= (/ou$|megas$|edition$/.test(one) ? 4 : 2); seed++) {
@@ -189,11 +201,11 @@ async function play(format, teams) {
 				teams[one].push(packed);
 			}
 		}
-		aiDex.use(`gen9${id}ou`);
-		is([aiDex().currentMod, calcDex.Dex.forGen(9).currentMod], [dex.currentMod, dex.currentMod], 'the AI thinks with its dex');
+		aiDex.use(first);
+		is([aiDex().currentMod, calcDex.Dex.forGen(dex.gen).currentMod], [dex.currentMod, dex.currentMod], 'the AI thinks with its dex');
 		aiDex.use('');
 		const turns = [];
-		for (const one of rules.formatIds(id).filter(format => /^gen9(rebalanced|gpt|rebalancedclassic)(ou|oumegas|ouhecticedition|doubles)$/.test(format))) turns.push(`${one.slice(4)} ${await play(one, teams[one])}`);
+		for (const one of rules.formatIds(id).filter(format => /^gen\d(rebalanced|gpt|rebalancedclassic|pokemmo|touhoumons)(ou|oumegas|ouhecticedition|doubles|doublesou|randombattle|)$/.test(format))) turns.push(`${one.slice(4)} ${await play(one, teams[one])}`);
 		ok(fangame.loaded().includes(id), 'in memory');
 		aiDex.forgetPartner(builder);
 		ok(!fangame.loaded().includes(id), 'and let go of');

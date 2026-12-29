@@ -16,6 +16,7 @@
  * The tiers are not Showdown's (OUBL, HU, AU, FU), so its ban lists cannot name them: a format has a `cap`, the
  * highest tier that may play, and who is above it is refused below. All Megas are AG; `megas` are those let in.
  *
+ * PokeMMO is over the fifth generation (`gen`) and lays its tables itself (`apply` in ruleset-pokemmo.js).
  * Touhoumons is another's whole mod, Showdown's own Pet Mod, carried as it is (`official`: upstream/data/mods/,
  * brought by scripts/sync-showdown.js); ruleset-touhoumons.js has the little that is ours in it.
  *
@@ -31,7 +32,7 @@ const words = text => (text || '').split(' ').filter(Boolean);
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /**
- * `learn: 'all'`: every move a Pokemon ever learned is one it learns, not
+ * `gen`: the generation it is over, if not the ninth. `learn: 'all'`: every move a Pokemon ever learned is one it learns, not
  * only what the ninth generation gives; `leave`: who is left out (for the importer); `from`: the
  * Fangames section's games whose Pokemon it has; `code`: another ruleset's file, if it has none; `without`: what of that file it has not; `also`: more games
  * that have moves and abilities of its, for the client.
@@ -43,6 +44,7 @@ const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const NO_LUCK = ["King's Rock", 'Quick Claw', 'Razor Fang', 'Focus Band', 'Quick Draw'];
 const REBALANCED = ['Standard', 'Sleep Moves Clause', '!Sleep Clause Mod', 'Terastal Clause'];
 const OU_BANS = ['Arena Trap', 'Moody', 'Sand Veil', 'Shadow Tag', 'Snow Cloak', 'Baton Pass', 'Shed Tail', ...NO_LUCK];
+const POKEMMO_BANS = ['Heavy-Duty Boots', 'Sand Veil', 'Snow Cloak', "King's Rock", 'Razor Fang'];
 const MEGAS = {
 	rebalancedou: 'venusaur charizardx charizardy beedrill pidgeot slowbro gengar pinsir gyarados aerodactyl dragonite ampharos steelix scizor heracross houndoom tyranitar sceptile blaziken swampert gardevoir mawile sableye aggron medicham manectric sharpedo camerupt altaria banette absol glalie metagross latias latios lopunny lucario abomasnow gallade audino diancie clefable victreebel starmie meganium feraligatr emboar skarmory excadrill scolipede scrafty eelektross chandelure chesnaught delphox greninja pyroar malamar dragalge hawlucha barbaracle drampa falinks golisopod absolz',
 	rebalancedubers: 'venusaur charizardx charizardy blastoise beedrill pidgeot alakazam slowbro gengar kangaskhan pinsir gyarados aerodactyl dragonite mewtwox mewtwoy ampharos steelix scizor heracross houndoom tyranitar sceptile blaziken swampert gardevoir mawile sableye aggron medicham manectric sharpedo camerupt altaria banette absol glalie salamence metagross latias latios lopunny garchomp lucario abomasnow gallade audino diancie groudonprimal kyogreprimal rayquaza clefable victreebel starmie meganium feraligatr emboar skarmory excadrill scolipede scrafty eelektross chandelure chesnaught delphox greninja pyroar malamar dragalge hawlucha barbaracle drampa falinks golisopod',
@@ -130,10 +132,21 @@ const RULESETS = {
 			'Random Battle': { team: 'randomTouhou', rules: ['[Gen 9] Random Battle', 'Terastal Clause', 'Data Preview'], bans: [] },
 		},
 	},
+	pokemmo: {
+		name: 'PokeMMO', gen: 5, tiers: ['Uber', 'OU', 'UU', 'NU', 'UT'],
+		about: "The online game of the first five generations: today's stats and moves in the fifth's battles, and abilities and movepools of its own",
+		formats: {
+			OU: { cap: 'OU', rules: ['Standard', 'Sleep Moves Clause'], bans: POKEMMO_BANS },
+			UU: { like: 'OU', cap: 'UU' },
+			NU: { like: 'UU', cap: 'NU' },
+			'Doubles OU': { doubles: true, rules: ['Standard', 'Sleep Moves Clause'], bans: ['DUber', ...POKEMMO_BANS] },
+		},
+	},
 };
 
-const modOf = id => `gen9${id}`;
-const nameOf = (id, format) => `[Gen 9] ${RULESETS[id].name} ${format}`.trim();
+const genOf = id => RULESETS[id].gen || 9;
+const modOf = id => `gen${genOf(id)}${id}`;
+const nameOf = (id, format) => `[Gen ${genOf(id)}] ${RULESETS[id].name} ${format}`.trim();
 /** One of a ruleset's formats, with what it has from the one it is like. */
 const spec = (id, format) => {
 	const own = RULESETS[id].formats[format];
@@ -252,15 +265,30 @@ function apply(dex, id) {
 	if (patch) patch(tables, change);
 }
 
+/** The generations between a ruleset's and the ninth that its mod brought into memory, which go with it: { gen5pokemmo: ['gen5', ...] }. */
+const brought = {};
+const broughtBy = id => {
+	const { dexes } = sim();
+	if (dexes[modOf(id)].dataCache) return;
+	brought[id] = [];
+	for (let gen = genOf(id); gen < 9; gen++) if (!dexes[`gen${gen}`].dataCache) brought[id].push(`gen${gen}`);
+};
+
 /** A ruleset's mod, for the file scripts/setup-config.js writes. */
 exports.scripts = id => {
 	const { POKEMON } = require('./partner.js').parts;
+	const { apply: lay, ACTIONS } = genOf(id) < 9 ? code(id) : {};
 	const theirs = RULESETS[id].official ? require(`../mods/${modOf(id)}/official.js`).Scripts : {};
 	return {
-		gen: 9,
-		inherit: 'gen9',
+		gen: genOf(id),
+		inherit: `gen${genOf(id)}`,
 		...theirs,
-		init() { (RULESETS[id].official ? applyOfficial : apply)(this, id); },
+		// Read when the mod is being loaded, before its parents are: the moment to see who is there already.
+		get init() {
+			broughtBy(id);
+			return function () { if (lay) lay(this, sim(), data(id), change); else (RULESETS[id].official ? applyOfficial : apply)(this, id); };
+		},
+		...(ACTIONS ? { actions: ACTIONS } : {}),
 		pokemon: { ...theirs.pokemon, ...POKEMON },
 	};
 };
@@ -289,6 +317,7 @@ const turnsInto = (dex, species, item) => {
 
 exports.RULESETS = RULESETS;
 exports.TIERS = TIERS;
+exports.genOf = genOf;
 exports.modOf = modOf;
 exports.nameOf = nameOf;
 exports.spec = spec;
@@ -302,12 +331,13 @@ exports.formatIds = id => Object.keys(FORMATS).filter(format => FORMATS[format][
 exports.refused = refused;
 
 exports.loaded = () => Object.keys(RULESETS).filter(id => sim().dexes[modOf(id)] && sim().dexes[modOf(id)].dataCache);
-/** Let go of those nobody plays (`playing`: the ids of those somebody does). A battle still on keeps its own. */
-exports.forget = (playing = []) => {
+/** Let go of those nobody plays (`playing`: the ids of those somebody does), and of the generations that came with them unless `used`. A battle still on keeps its own. */
+exports.forget = (playing = [], used = () => false) => {
 	const { dexes, ModdedDex } = sim();
 	const gone = exports.loaded().filter(id => !playing.includes(id));
 	for (const id of gone) {
 		dexes[modOf(id)] = new ModdedDex(modOf(id));
+		for (const gen of brought[id] || []) if (!used(gen)) dexes[gen] = new ModdedDex(gen);
 		if (!RULESETS[id].official) continue;
 		// Showdown lays the generation into the very tables of a mod's files: read anew the next time.
 		const dir = path.join(__dirname, '..', 'mods', modOf(id)) + path.sep;
