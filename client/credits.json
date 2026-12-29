@@ -1,0 +1,146 @@
+{
+	"note": "One entry per fan game or ruleset, for the page at /credits (client/credits.html). by, pictures and code: [text](https://...) is a link. music: the games of the music's index (Config.velvetMusic + index.json) whose tracks are listed under it; the tracks and their makers come from there. plays: what else is heard in its battles.",
+	"games": [
+		{
+			"id": "rejuvenationreborn",
+			"name": "Rejuvenation / Reborn",
+			"by": "Pokémon Rejuvenation by Jan and the Rejuvenation team; Pokémon Reborn by Amethyst and the Reborn team",
+			"site": [["Pokémon Rejuvenation", "https://www.rebornevo.com/rejuvdown/"], ["Pokémon Reborn", "https://www.rebornevo.com/pr/download/"]],
+			"pictures": "Aevian forms, Giga formes and Crests are Rejuvenation's, Florges-Reborn is Reborn's; data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
+			"code": "Ours, written from what the Pokémon, moves and Crests are said to do.",
+			"music": ["rejuvenation", "reborn"]
+		},
+		{
+			"id": "infinity",
+			"name": "Infinity",
+			"by": "Pokémon Infinity by Atomic Reactor and the Pokémon Infinity team",
+			"site": [["Pokémon Infinity Wiki", "https://p-infinity.fandom.com/wiki/Pokemon_Infinity_Wiki"]],
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
+			"code": "The mechanics are ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
+			"music": ["infinity"]
+		},
+		{
+			"id": "digimon",
+			"name": "Digimon",
+			"by": "Digimon are Bandai's (Akiyoshi Hongo, WiZ); the Pokémon Infinity team made Pokémon of them",
+			"site": [["Official Digimon site", "https://digimon.net/"]],
+			"pictures": "Moving sprites and cries from the public sprites of [Dawn](https://github.com/Dawn-Pokemon-Showdown/Sprites) and [Let's Go Digimon](https://github.com/DieterReinert/Lets-Go-Digimon) (Ashley the Pikachu and contributors); Flymon, Okuwamon and Wizardmon from [Wikimon](https://wikimon.net).",
+			"code": "Together with Infinity's, ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
+			"music": ["digimonworld"]
+		},
+		{
+			"id": "uranium",
+			"name": "Uranium",
+			"by": "Pokémon Uranium by ~JV~, Involuntary-Twitch and the Uranium team",
+			"site": [["Pokémon Uranium", "https://pokemonuranium.co"]],
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks and the real back sprites from the [Pokémon Uranium Wiki](https://pokemon-uranium.fandom.com) (CC BY-SA).",
+			"code": "Abilities, moves and weathers are ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
+			"music": ["uranium"]
+		},
+		{
+			"id": "insurgence",
+			"name": "Insurgence",
+			"by": "Pokémon Insurgence by thesuzerain and the Insurgence team",
+			"site": [["Pokémon Insurgence", "https://p-insurgence.com"]],
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the pictures it lacks from the [Insurgence wiki](https://wiki.p-insurgence.com).",
+			"code": "Ours, with parts of the mechanics ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) (MIT License).",
+			"music": ["insurgence"]
+		},
+		{
+			"id": "untamed",
+			"name": "Project Untamed",
+			"by": "Project Untamed by the Project Untamed team",
+			"site": [["Project Untamed", "https://github.com/untamed-team/project-untamed"]],
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
+			"code": "Ours, written from the game's descriptions and behaviour.",
+			"music": ["untamed"]
+		},
+		{
+			"id": "vega",
+			"name": "Vega",
+			"by": "Pokémon Altair, Sirius and Vega by the Pokémon Vega Team; in English by Dr. Akimbo and others",
+			"site": [["Pokémon Vega Wiki", "https://pokemon-vega.fandom.com/wiki/Pok%C3%A9mon_Vega_Wiki"]],
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; 17 pictures from the Pokémon Vega Wiki, which also says what some moves do.",
+			"code": "Ours.",
+			"music": ["vega"]
+		},
+		{
+			"id": "xenoverse",
+			"name": "Xenoverse",
+			"by": "Pokémon Xenoverse by Team WEEDle",
+			"site": [["Pokémon Xenoverse", "https://xenodb.altervista.org/"]],
+			"pictures": "The sprites are Dawn's copies, 41 of them from the [Pokémon Xenoverse Wiki](https://pokemon-xenoverse.fandom.com) (CC BY-SA), and those of seven Pokémon from the game itself.",
+			"code": "Ours, written from Dawn's public descriptions and the game's own data.",
+			"music": ["xenoverse"]
+		},
+		{
+			"id": "radicalred",
+			"name": "Radical Red",
+			"by": "Pokémon Radical Red by soupercell, koala4 and their team",
+			"site": [["Pokémon Radical Red", "https://www.pokecommunity.com/threads/437688/"]],
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks from the [Radical Red Pokédex](https://github.com/JwowSquared/Radical-Red-Pokedex).",
+			"code": "Ours.",
+			"music": [],
+			"plays": "official HeartGold, SoulSilver, Black 2 and White 2 themes, from Pokémon Showdown"
+		},
+		{
+			"id": "blazingemerald",
+			"name": "Blazing Emerald",
+			"by": "Pokémon Blazing Emerald by Struedelmuffin",
+			"site": [["Pokémon Blazing Emerald", "https://www.pokecommunity.com/threads/pok%C3%A9mon-blazing-emerald-version.412655/"]],
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks from [tpp-progress](https://github.com/thatswhatyouget/tpp-progress) (MIT License).",
+			"code": "Ours.",
+			"music": ["blazingemerald"],
+			"plays": "official Ruby, Sapphire, Omega Ruby and Alpha Sapphire themes"
+		},
+		{
+			"id": "daybreak",
+			"name": "Daybreak",
+			"by": "Pokémon Daybreak by Mizzy and its team",
+			"site": [["Pokémon Daybreak", "https://github.com/MizzyPD/Pokemon-Daybreak"]],
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK; the sprites it lacks from the [Pokémon Daybreak Wiki](https://pokemon-daybreak.fandom.com) (CC BY-SA), which also says what its moves do.",
+			"code": "Ours.",
+			"music": ["daybreak"]
+		},
+		{
+			"id": "espionage",
+			"name": "Espionage",
+			"by": "The makers of the Espionage Megas on the Dawn / Chromatic server",
+			"site": [["Dawn / Chromatic server", "https://play.dawn-ps.com"]],
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
+			"code": "Ours.",
+			"music": [],
+			"plays": "official X, Y, Sun and Moon themes, from Pokémon Showdown"
+		},
+		{
+			"id": "sanctified",
+			"name": "Sanctified",
+			"by": "The Pokémon of the Spiral Sanctum, by the Spiral server's Sanctified project",
+			"site": [],
+			"pictures": "Data and sprites from what the [Dawn / Chromatic server](https://play.dawn-ps.com) has public, with its owner's OK.",
+			"code": "Ours, written from the project's descriptions.",
+			"music": [],
+			"plays": "official themes"
+		},
+		{
+			"id": "misc",
+			"name": "Misc",
+			"by": "Made by the Dawn / Chromatic server for formats of its own. Meta Knight is Nintendo's and HAL Laboratory's (Masahiro Sakurai)",
+			"site": [["Dawn / Chromatic server", "https://play.dawn-ps.com"]],
+			"pictures": "Greendon's sprite is Dawn's, Yellogre's is Pokémon Showdown's Kyogre in yellow; Calyrex-Snail and Meta Knight-Brawl have none of their own.",
+			"code": "Ours.",
+			"music": [],
+			"plays": "all the fan games' music"
+		},
+		{
+			"id": "fields",
+			"name": "Fields",
+			"by": "The Fields of the Chromatic League on the Dawn server; the idea and many of the effects are from Pokémon Reborn and Pokémon Rejuvenation",
+			"site": [["Pokémon Reborn", "https://www.rebornevo.com/pr/download/"], ["Pokémon Rejuvenation", "https://www.rebornevo.com/rejuvdown/"]],
+			"pictures": "Backdrops from Pokémon Showdown.",
+			"code": "Ours, written from the public Field Manual.",
+			"music": [],
+			"plays": "Rejuvenation's and Reborn's music"
+		}
+	]
+}

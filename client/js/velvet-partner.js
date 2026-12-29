@@ -45,6 +45,13 @@
 	// (`fan`: the fan games' own formats, velvet-fangame.js. Theirs is the section's file of the game and one more.)
 	P.fan = P.fan || {};
 	P.isFormat = function (format) { var id = P.idOf(format); return has(P.formats, id) || has(P.fan, id); };
+	/** Whose battle music a format plays (partner.js MUSIC); null for one that is none of these. */
+	P.musicOf = function (format) {
+		var id = P.idOf(format), fan = P.fan && has(P.fan, id) && P.fan[id].id, music = P.music || {};
+		if (!fan && !has(P.formats, id)) return null;
+		var game = fan || P.formats[id];
+		return has(music, id) ? music[id] : has(music, game) ? music[game] : [game];
+	};
 
 	// Never listed, even here: the formes that are turned into, not picked. (A Mega is picked, as in
 	// National Dex: that puts its stone on.)
@@ -717,6 +724,18 @@
 		return true;
 	}
 
+	/** Under the section's name in the list of formats: who made all this. */
+	function installCredits() {
+		var popup = window.FormatPopup && window.FormatPopup.prototype;
+		if (!popup || !popup.renderFormats) return false;
+		var render = popup.renderFormats;
+		popup.renderFormats = function () {
+			return render.apply(this, arguments).replace(/(<strong[^>]*>Fangames<\/strong><\/summary>)/,
+				'$1<li><a href="/credits" target="_blank" style="display:block;padding:2px 6px 4px;font-size:8pt">Who made these: credits</a></li>');
+		};
+		return true;
+	}
+
 	/** The longest of their names ("Venusaur-Swap-Style") reach the types beside them: those are set smaller, to end before. */
 	function installNames() {
 		var rows = window.BattleSearch && window.BattleSearch.prototype;
@@ -744,6 +763,7 @@
 
 	whenReady(installSearch);
 	whenReady(installNames);
+	whenReady(installCredits);
 	whenReady(installPick);
 	whenReady(installStay);
 	whenReady(installBuilder);

@@ -332,58 +332,29 @@ config/              Showdown config, copied into the package before boot
 
 ## Credits
 
-- Damage calculators: Pokémon Showdown's by Honko and others (MIT), Showdex by doshidak and camdawgboi (AGPL-3.0). See
-  `docs/calculators.md`.
-- Fangames formats: Aevian forms, Giga formes and the Crests from Pokémon Rejuvenation (Jan and the
-  Rejuvenation team); data and sprites from what the Dawn / Chromatic
-  server has public, with its owner's OK. Florges-Reborn is from Pokémon Reborn.
-- Fangames: Infinity: Pokémon from Pokémon Infinity (Atomic Reactor and the Pokémon Infinity team), its
-  mechanics ported from Pokéathlon's Showdown (github.com/pokeathlon/pokemon-showdown, MIT).
-- Fangames: Digimon: Bandai's Digimon (Akiyoshi Hongo, WiZ), as Pokemon by the Pokémon Infinity team; moving
-  sprites and cries from Dawn's public sprite repository (Let's Go Digimon: Ashley the Pikachu and
-  contributors), Flymon, Okuwamon and Wizardmon from Wikimon.
-- Fangames: Uranium: Pokémon Uranium by ~JV~, Involuntary-Twitch and the Uranium team. The sprites the
-  Dawn / Chromatic server does not have, and the real back sprites, are from the
-  [Pokémon Uranium Wiki](https://pokemon-uranium.fandom.com) (CC BY-SA). Abilities, moves and weathers
-  ported from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown), MIT:
-  `data/velvet/partner-licenses.txt`.
-- Fangames: Insurgence: the Delta, armored and primal forms and more Megas of Pokémon Insurgence (thesuzerain
-  and the Insurgence team); data and sprites from what the Dawn / Chromatic server has public, the pictures
-  it lacks from the [Insurgence wiki](https://wiki.p-insurgence.com), and parts of the mechanics ported from
-  Pokéathlon's Showdown server, MIT.
-- Fangames: Project Untamed: the Pokémon of the Mazah region from Project Untamed (the Project Untamed team).
-  The code is ours, written from the game's descriptions and behaviour.
-- Fangames: Vega: Pokémon from the FireRed hacks Pokémon Altair, Sirius and Vega (the Pokémon Vega Team; in English
-  by Dr. Akimbo and others); data and sprites from what Dawn has public, 17 pictures and what some moves do from
-  the Pokémon Vega Wiki.
-- Fangames: Xenoverse: Pokémon Xenoverse by Team WEEDle. The sprites are Dawn's copies, 41 of them from
-  the [Pokémon Xenoverse Wiki](https://pokemon-xenoverse.fandom.com) (CC BY-SA), and those of seven
-  Pokémon from the game itself. Abilities, moves and Acid Rain are written here from Dawn's public
-  descriptions and the game's own data.
-- Fangames: Radical Red: Pokémon Radical Red by soupercell, koala4 and their team. The sprites the
-  Dawn / Chromatic server does not have are from the
-  [Radical Red Pokédex](https://github.com/JwowSquared/Radical-Red-Pokedex).
-- Fangames: Blazing Emerald: Pokémon Blazing Emerald by Struedelmuffin. The sprites the Dawn / Chromatic
-  server does not have are from [tpp-progress](https://github.com/thatswhatyouget/tpp-progress), MIT.
-- Fangames: Daybreak: Pokémon Daybreak by Mizzy and its team. The sprites the Dawn / Chromatic server does not
-  have are from the [Pokémon Daybreak Wiki](https://pokemon-daybreak.fandom.com) (CC BY-SA), which also says
-  what its moves do.
-- Fangames: Espionage: data and pictures from what the Dawn / Chromatic server has public, with its owner's OK.
-- Fangames: Sanctified: the Pokémon of the Spiral Sanctum, by the Spiral server's Sanctified project. Data and sprites
-  from what Dawn has public; the code is ours, written from its descriptions.
-- Fangames: Misc: made by the Dawn / Chromatic server for formats of its own. Meta Knight is Nintendo's and
-  HAL Laboratory's (Masahiro Sakurai). Greendon's sprite is Dawn's, Yellogre's is Pokémon Showdown's Kyogre
-  in yellow, and Calyrex-Snail and Meta Knight-Brawl have none of their own.
-- Fangames, "[Gen 6] Infinity OU" and the like: each fan game's own format, with what the game changes in official Pokémon: the games' makers as
-  above, tiers and rules from what the Dawn / Chromatic server has public. The changes, movepools and (but for
-  Infinity) tiers of Infinity, Insurgence and Uranium are from Pokéathlon's Showdown server, MIT:
-  `data/velvet/partner-licenses.txt`; Blazing Emerald's from the game's public spreadsheet by TheWiserLemon and its
-  Fandom wiki.
-- Fangames: Fields: the Fields of the Chromatic League (Dawn), from its public Field Manual; the idea and many of
-  the effects are from Pokémon Reborn and Pokémon Rejuvenation. The pictures of the fields, of Uranium's,
-  Insurgence's, Xenoverse's and Blazing Emerald's weathers and of Livewire (an electric spike "by the folks
-  who make Rejuvenation") are from [Dawn's public client](https://github.com/Volco/Server-Client), AGPL-3.0
-  (`data/velvet/partner-licenses.txt`), and from the Pokémon Reborn and Pokémon Rejuvenation teams.
-- Fangames, Rebalanced, Rebalanced Classic and GPT: rulesets with changed official Pokémon by the Dawn / Chromatic
-  server's community; stats, tiers and movepools from what it has public, Rebalanced's from its public list of
-  changes too. The code is ours; New Moon in GPT is Pokémon Insurgence's.
+This is a free, private, non-profit fan server for a small friend group. Nothing is sold, and all rights stay with the
+makers.
+
+Who made what in the Fangames formats, game by game (the game, its Pokémon and pictures, the code and its licence, and
+every battle track with its composer), is on the page **https://velvet-bunny-showdown.onrender.com/credits**. Its text is
+[client/credits.json](client/credits.json): a new game or ruleset gets its entry there, not here. The music is in
+[velvet-bunny-music](https://github.com/Proudkiller0015/velvet-bunny-music), whose `index.json` names each track's maker
+and source. Data and sprites are from what the Dawn / Chromatic server has public, with its owner's OK, and code ported
+from [Pokéathlon's Showdown server](https://github.com/pokeathlon/pokemon-showdown) is under the MIT License:
+`data/velvet/partner-licenses.txt`.
+
+Damage calculators: Pokémon Showdown's by Honko and others (MIT), Showdex by doshidak and camdawgboi (AGPL-3.0). See
+`docs/calculators.md`.
+
+### Is something here yours?
+
+Game makers, mod makers, composers and artists: if you want something of yours changed, credited differently or taken
+out, tell us which it is, and it will be removed or replaced.
+
+- An issue: https://github.com/Proudkiller0015/velvet-bunny-showdown/issues
+- Discord: sam0015
+- Our Discord server: https://discord.gg/cn3EAGFxGf
+
+To take a track out: delete its entry from `index.json` in velvet-bunny-music (and its file) and push; players stop
+hearing and seeing it within minutes, without a deploy. A whole game's music: delete its folder and every entry with
+`"game": "<its id>"`.
