@@ -124,7 +124,7 @@ exports.POKEMON = {
 	},
 	ignoringAbility() {
 		if (real(this).ignoringAbility.call(this)) return true;
-		if (this.getAbility().flags['cantsuppress'] || this.item === 'abilityshield') return false;
+		if (this.getAbility().flags['cantsuppress'] || this.getAbility().gasproof || this.item === 'abilityshield') return false;
 		return this.battle.getAllActive().some(other => other !== this && has(other, 'neutralizinggas') && !other.abilityState.ending);
 	},
 	setAbility(ability, source, effect, isFromFormeChange, isTransform) {

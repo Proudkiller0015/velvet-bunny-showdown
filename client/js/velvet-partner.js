@@ -161,7 +161,7 @@
 		lay(function () { return window.BattleAbilities; }, function (table) { return rows(table, data.abilities); });
 		lay(function () { return window.BattleItems; }, function (table) { return rows(table, data.items); });
 		lay(function () { return window.BattleText && window.BattleText.en; }, function () { return addText(data); });
-		lay(function () { return window.BattleMoveAnims; }, function () { return addAnims(data.anims); });
+		lay(function () { return window.BattleMoveAnims; }, function () { return addAnims(data.anims, data.bigger); });
 		addFields(data.fields);
 		for (id in data.sounds) SOUNDS[id] = data.sounds[id];
 		for (id in data.hazards) HAZARDS[id] = data.hazards[id];
@@ -304,6 +304,60 @@
 	var SOUNDS = {};
 	lay(function () { return window.Battle; }, installSounds);
 
+	/**
+	 * Somebody who is called something else from a forme on (a format's `called`). The log keeps the first name, by which the
+	 * client, and everybody else who reads it, tells the Pokemon of a team apart; what is shown is the other one.
+	 */
+	function installCalled() {
+		var proto = window.Battle && window.Battle.prototype;
+		if (!proto || !proto.parseDetails || !proto.runMajor || !proto.runMinor) return false;
+		if (proto.velvetCalled) return true;
+		proto.velvetCalled = true;
+		var called = function (battle, forme) {
+			var format = P.fan && P.fan[window.toID(battle.tier)];
+			var id = window.toID(String(forme || '').split(',')[0]);
+			return format && has(format.called, id) ? format.called[id] : '';
+		};
+		var parseDetails = proto.parseDetails;
+		proto.parseDetails = function (name, ident, details, output) {
+			var out = parseDetails.apply(this, arguments);
+			var now = name && called(this, out.speciesForme);
+			// (One of a request is given its first name again by the switch menu.)
+			if (now) Object.defineProperty(out, 'name', { get: function () { return now; }, set: function () {}, enumerable: true, configurable: true });
+			return out;
+		};
+		/** The log's own way to a name (BattleScene gives it one), and past it. */
+		var hearNames = function (battle) {
+			var parser = battle.scene && battle.scene.log && battle.scene.log.battleParser;
+			if (!parser || parser.velvetNames) return;
+			parser.velvetNames = true;
+			var pokemonName = parser.pokemonName;
+			parser.pokemonName = function (id) {
+				var side = /^p[1-4]/.test(id || '') && !battle.velvetEvolving && !battle.ignoreNicks && !battle.ignoreOpponent && battle.sides[id.charAt(1) - 1];
+				var ident = side && id.slice(0, 2) + id.slice(id.indexOf(':'));
+				for (var i = 0; side && i < side.pokemon.length; i++) {
+					var now = side.pokemon[i].ident === ident && called(battle, side.pokemon[i].speciesForme);
+					if (now) return window.BattleTextParser.escapeReplace(now);
+				}
+				return pokemonName.apply(this, arguments);
+			};
+		};
+		var evolves = function (run) {
+			return function (args) {
+				if (args[0] === 'tier') hearNames(this);
+				if (args[0] === 'detailschange') {
+					var now = called(this, args[2]), pokemon = now && this.getPokemon(args[1]);
+					if (pokemon) pokemon.name = now;
+				}
+				this.velvetEvolving = args[0] === '-mega'; // that line still says who does it
+				try { return run.apply(this, arguments); } finally { this.velvetEvolving = false; }
+			};
+		};
+		proto.runMajor = evolves(proto.runMajor);
+		proto.runMinor = evolves(proto.runMinor);
+	}
+	lay(function () { return window.Battle; }, installCalled);
+
 	// ---- Text and animations.
 
 	var WEATHERS = {};   // those of theirs that last five turns, whatever is held (New Moon has its rock, as official ones do)
@@ -338,14 +392,25 @@
 		}
 		if (css) document.head.appendChild(document.createElement('style')).textContent = css;
 	}
+	/** An animation, everything in it so many times as big. */
+	function magnified(anim, times) {
+		return function (scene, participants) {
+			var big = Object.create(scene);
+			var size = function (at) { return at && Object.assign({}, at, { scale: (at.scale === undefined ? 1 : at.scale) * times }); };
+			big.showEffect = function (effect, start, end, transition, after, css) {
+				return scene.showEffect(effect, size(start), end && end.scale === undefined ? end : size(end), transition, after, css);
+			};
+			return anim.call(this, big, participants);
+		};
+	}
 	/** A move of theirs is animated as an official one like it. */
-	function addAnims(anims) {
+	function addAnims(anims, bigger) {
 		var table = window.BattleMoveAnims;
 		if (!table || !table.tackle) return false;
 		for (var id in anims || {}) {
 			var like = table[anims[id]];
 			if (table[id] || !like || !like.anim) continue;
-			table[id] = { anim: like.anim };
+			table[id] = { anim: has(bigger, id) ? magnified(like.anim, bigger[id]) : like.anim };
 			if (like.prepareAnim) table[id].prepareAnim = like.prepareAnim;   // the turn it charges
 		}
 	}

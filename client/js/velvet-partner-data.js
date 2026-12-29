@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "c6879e50",
+	"version": "22e24ebd",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -2366,7 +2366,10 @@ window.VelvetPartner = {
 			"games": [],
 			"banned": [],
 			"as": "gen9nationaldex",
-			"told": true
+			"told": true,
+			"called": {
+				"baxcaliburmega": "Mega Baxshot"
+			}
 		}
 	}
 };

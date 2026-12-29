@@ -10,8 +10,10 @@
  * which nothing else plays on. The way it goes, the name as the nickname, a line on entry and one on fainting,
  * is that of Showdown's own Super Staff Bros (data/mods/gen9ssb, MIT); the code is ours.
  */
+const fs = require('fs');
+const path = require('path');
 const { parts: queen } = require('./abilities.js');
-const rp = require('./moves.js').Moves;
+const rp = { ...require('./moves.js').Moves, ...require('./abilities.js').Abilities, ...require('./items.js').Items, ...require('./pokedex.js').Pokedex };
 const every = require('./every-ability.js');
 
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -21,6 +23,10 @@ const list = text => (text ? text.split(' / ') : []);
  * species   whose stats, types and movepool it has. `as`: a Pokemon of its own by this name, made from that one.
  * stats     base stats (HP, Atk, Def, SpA, SpD, Spe), and `types`, where they aren't the official ones
  * item, tera, nature     one of these, "a / b"
+ * sold      RP's forme that RP's item turns it into
+ * mega      the official Mega its stone (`item`) turns it into, `megaName` what it is called from then on, and `megaMove`
+ *           [the one of its moves that becomes another, that one]. (The new name is what our client shows: in the battle's
+ *           log it stays `name`, by which a client tells one Pokemon from another.)
  * evs       in the order of the stats
  * off       true: not in the draw for now
  * enter, faint   what it says; disguised as somebody else, it says theirs
@@ -107,6 +113,26 @@ const CAST = {
 		signature: ['Metronome'], moves: ['Leech Seed / Thunder Wave', 'Knock Off / Gyro Ball / Seed Bomb', 'Stealth Rock / Spikes / Protect'],
 		enter: 'Just a seed. Do not read the ability.', faint: 'One ability short.',
 	},
+	misery: {
+		// Exactly these four.
+		name: 'Lord Misery', species: 'Baxcalibur', mega: 'Baxcalibur-Mega', megaName: 'Mega Baxshot', megaMove: ['Icicle Spear', 'Baxshot'],
+		ability: 'Thermal Exchange', item: 'Baxcalibrite', nature: 'Adamant / Jolly', evs: [0, 252, 4, 0, 0, 252], tera: 'Dragon / Ice / Ground',
+		signature: ['Glaive Rush', 'Dragon Dance', 'Icicle Spear', 'Earthquake'], moves: [],
+		enter: 'It was always going to end like this.', faint: 'As foretold.',
+	},
+	frubah: {
+		name: 'Fru Bah', species: 'Vaporeon',
+		ability: 'Bubble Bath', item: 'Leftovers', nature: 'Calm / Bold', evs: [252, 0, 128, 0, 128, 0], tera: 'Water / Steel / Fairy',
+		signature: ['Did You Know', 'Acid Armor'], moves: ['Ice Beam / Calm Mind / Wish / Scald', 'Ice Beam / Calm Mind / Wish / Scald'],
+		enter: 'The water is just right.', faint: 'Who pulled the plug?',
+	},
+	merchant: {
+		// Fru Bah's second: RP's Nuzleaf with its Broken Pact, by which it comes back as Nuzleaf-SOLD. HP is what Merchant's Call hits with.
+		name: 'Merchant', species: 'Nuzleaf', sold: 'Nuzleaf-SOLD',
+		ability: 'Merchant Deal', item: 'Broken Pact', nature: 'Jolly', evs: [252, 4, 0, 0, 0, 252], tera: 'Steel / Fairy / Ghost',
+		signature: ["Merchant's Call"], moves: [],
+		enter: 'Psst. I have a deal for you.', faint: 'All sales are final.',
+	},
 };
 /** What Epic turns into: Gouging Fire with 100 more. */
 const MERCHANT = { name: 'Gouging Fire-Merchant', species: 'Gouging Fire', stats: [105, 145, 131, 75, 103, 131], ability: 'Merchantsynthesis' };
@@ -114,16 +140,45 @@ const MERCHANT = { name: 'Gouging Fire-Merchant', species: 'Gouging Fire', stats
 /** What somebody says, in the chat. */
 const say = (battle, name, line) => battle.add('c', `•${name}`, line);
 const personOf = pokemon => Object.values(CAST).find(({ name }) => name && name === pokemon.name);
+/** What somebody is called by now. */
+const nameOf = pokemon => {
+	const { mega, megaName } = personOf(pokemon) || {};
+	return megaName && pokemon.species.name === mega ? megaName : pokemon.name;
+};
+/** One of its moves becomes another for good: in what it knows, what it was about to use, and what holds it to that move. */
+function becomes(battle, pokemon, [from, to]) {
+	const [was, now] = [from, to].map(name => battle.dex.moves.get(name));
+	for (const slot of new Set([...pokemon.moveSlots, ...pokemon.baseMoveSlots])) {
+		if (slot.id !== was.id) continue;
+		slot.id = now.id;
+		slot.move = now.name;
+		slot.pp = slot.maxpp = now.noPPBoosts ? now.pp : now.pp * 8 / 5;
+	}
+	for (const held of Object.values(pokemon.volatiles)) if (held.move === was.id) held.move = now.id;
+	if (pokemon.lastMove && pokemon.lastMove.id === was.id) pokemon.lastMove = battle.dex.getActiveMove(now.id);
+	const queued = battle.queue.willMove(pokemon);
+	if (queued && queued.move && queued.move.id === was.id) {
+		queued.move = battle.dex.getActiveMove(now.id);
+		queued.moveid = now.id;
+	}
+}
 /** What everybody says when they come in and when they faint. A disguise says the line of whom it looks like. */
 const FORMAT = {
 	onSwitchInPriority: 100,
 	onSwitchIn(pokemon) {
-		const person = personOf(pokemon.illusion || pokemon);
-		if (person) say(this, person.name, person.enter);
+		const seen = pokemon.illusion || pokemon;
+		const person = personOf(seen);
+		if (person) say(this, nameOf(seen), person.enter);
 	},
 	onFaint(pokemon) {
 		const person = personOf(pokemon);
-		if (person) say(this, person.name, person.faint);
+		if (person) say(this, nameOf(pokemon), person.faint);
+	},
+	onAfterMega(pokemon) {
+		const { name, megaName, megaMove } = personOf(pokemon) || {};
+		if (!megaMove) return;
+		becomes(this, pokemon, megaMove);
+		this.add('-message', `${name} is now ${megaName}, and its ${megaMove[0]} is now ${megaMove[1]}!`);
 	},
 };
 
@@ -134,7 +189,7 @@ function larp(battle, target, source, effect) {
 	battle.add('-immune', target);
 	if (target.illusion) battle.singleEvent('End', battle.dex.abilities.get('illusion'), target.abilityState, target, source);
 	battle.add('-ability', target, 'Larp Bond');
-	battle.add('-message', `${source.name} fell for the larp!`);
+	battle.add('-message', `${nameOf(source)} fell for the larp!`);
 	source.faint(target, effect);
 	if (!target.m.larped) {
 		target.m.larped = true;
@@ -229,6 +284,40 @@ const ABILITIES = {
 		shortDesc: 'Fairy Aura and Magic Guard: Fairy moves have 1.33x power, and only attacks damage it.',
 		desc: "Fairy Aura and Magic Guard in one. While this Pokemon is active, every Pokemon's Fairy moves have 1.33 times their power (once, however many auras there are). It is only damaged by attacks: no recoil, poison, burn, hazards or weather.",
 	},
+	bubblebath: {
+		name: 'Bubble Bath',
+		onTryHit(target, source, move) {
+			if (target === source || move.type !== 'Water') return;
+			if (!this.heal(target.baseMaxhp / 4)) this.add('-immune', target, '[from] ability: Bubble Bath');
+			return null;
+		},
+		// (When Hydration does it: before a burn or poison hurts.)
+		onResidualOrder: 5,
+		onResidualSubOrder: 3,
+		onResidual(pokemon) {
+			if (pokemon.status) {
+				this.add('-activate', pokemon, 'ability: Bubble Bath');
+				pokemon.cureStatus();
+			}
+			this.heal(pokemon.baseMaxhp / 16);
+		},
+		flags: { breakable: 1 },
+		rating: 5,
+		shortDesc: 'Water moves heal it by 1/4. Each turn: heals 1/16 and cures its status.',
+		desc: "Water moves don't hurt this Pokemon and restore 1/4 of its maximum HP instead. At the end of each turn its burn, poison, paralysis, sleep or freeze is cured, whatever the weather, and it restores 1/16 of its maximum HP.",
+	},
+	// (Mold Breaker's own handlers: `patch`.)
+	merchantdeal: {
+		name: 'Merchant Deal',
+		onStart(pokemon) {
+			this.add('-ability', pokemon, 'Merchant Deal');
+		},
+		gasproof: true, // (every-ability.js: or W Seed's Neutralizing Gas would take it away, and its Wonder Guard would stand)
+		rating: 3,
+		shortDesc: "Mold Breaker: its moves ignore the target's ability.",
+		desc: "This Pokemon's moves and their effects ignore the abilities of other Pokemon that would hinder them, as with Mold Breaker. Neutralizing Gas does not stop it.",
+	},
+	norefunds: rp.norefunds,
 	everyability: every.ABILITY,
 	somethingstinks: {
 		name: 'Something Stinks',
@@ -266,6 +355,47 @@ const ABILITIES = {
 
 /** What Uhh Idk may turn out to be, and how much stronger. */
 const IDK = { moves: ['Draco Meteor', 'Flash Cannon', 'Thunder', 'Stone Edge'], power: 1.5 };
+/**
+ * Did You Know: what is said, from did-you-know.txt, which the owner writes: a message per line; empty lines and those that
+ * begin with # are none. Whatever is in it, a battle's log can take it.
+ */
+const FACTS = {
+	file: path.join(__dirname, 'did-you-know.txt'),
+	otherwise: 'Hey guys, did you know that in terms of- (The microphone has been taken away.)',
+	most: 300, // characters in one line of the chat
+	/** A text as lines of the chat, split at spaces. "|" is what a log is taken apart by; one that begins like a command is none after a space. */
+	split(text) {
+		const lines = [];
+		let rest = text.replace(/\|/g, '¦').replace(/[\s\u0000-\u001f\u007f]+/g, ' ').trim();
+		while (rest) {
+			let end = rest.length;
+			if (end > FACTS.most) end = rest.lastIndexOf(' ', FACTS.most);
+			if (end <= 0) end = FACTS.most - (/[\ud800-\udbff]/.test(rest[FACTS.most - 1]) ? 1 : 0);
+			lines.push(rest.slice(0, end).trim().replace(/^(?=[/!])/, ' '));
+			rest = rest.slice(end).trim();
+		}
+		return lines;
+	},
+	/** The messages in such a text, each in lines of the chat. */
+	read(text) {
+		const rows = text.replace(/^\ufeff/, '').split(/\r\n|\r|\n/).map(row => row.trim()).filter(row => row && !row.startsWith('#'));
+		const messages = rows.map(FACTS.split).filter(lines => lines.length);
+		return messages.length ? messages : [FACTS.split(FACTS.otherwise)];
+	},
+	/** (Read once: a server is started anew with every deploy.) */
+	load(file = FACTS.file) {
+		let text = '';
+		try {
+			text = fs.readFileSync(file, 'utf8');
+		} catch (e) { /* no file: the one line there always is */ }
+		return FACTS.read(text);
+	},
+	get all() {
+		const all = FACTS.load();
+		Object.defineProperty(FACTS, 'all', { value: all, configurable: true });
+		return all;
+	},
+};
 /** Whether somebody is Epic, before or after the Mega Evolution. */
 const isEpic = species => [CAST.epic.species, MERCHANT.name].includes(species.name);
 /**
@@ -346,6 +476,14 @@ const MOVES = {
 		shortDesc: 'Half the time 200 power, half the time 50.',
 		desc: 'This move has 200 power half the time and 50 power the other half.',
 	},
+	// (Icicle Spear, once Lord Misery has Mega Evolved: `megaMove`.)
+	baxshot: {
+		name: 'Baxshot', type: 'Ice', category: 'Physical', basePower: 150, accuracy: 100, pp: 5,
+		flags: { protect: 1, mirror: 1 },
+		secondary: { chance: 10, status: 'frz' },
+		shortDesc: '10% chance to freeze the target.',
+		desc: "Has a 10% chance to freeze the target. Lord Misery's Icicle Spear becomes this move when it Mega Evolves.",
+	},
 	extracheese: {
 		name: 'Extra Cheese', type: 'Grass', category: 'Status', basePower: 0, accuracy: 100, pp: 15,
 		flags: { protect: 1, reflectable: 1, mirror: 1 },
@@ -356,6 +494,15 @@ const MOVES = {
 		},
 		shortDesc: 'Taunt and Leech Seed in one.',
 		desc: "The target can't use status moves for 3 turns, and loses 1/8 of its maximum HP to the user each turn until it leaves. Grass types can't be seeded.",
+	},
+	didyouknow: {
+		name: 'Did You Know', type: 'Water', category: 'Special', basePower: 200, accuracy: 100, pp: 8, noPPBoosts: true,
+		flags: { protect: 1, mirror: 1 },
+		onTryMove(source) {
+			for (const line of this.sample(FACTS.all)) say(this, source.name, line);
+		},
+		shortDesc: 'No additional effect. The user has something to tell you.',
+		desc: 'The user has something to tell you, whether you want to know or not. The attack has no additional effect.',
 	},
 	uhhidk: {
 		name: 'Uhh Idk', type: 'Dragon', category: 'Special', basePower: 157, accuracy: true, pp: 10, // (157: the four's average)
@@ -394,11 +541,12 @@ const MOVES = {
 	},
 };
 
-/** Samantha's own, as they are in RP. */
-const FROM_RP = ['queenbeam', 'queensblitz', 'queensheal'];
-for (const id of FROM_RP) MOVES[id] = rp[id];
+/** Samantha's own, and the Merchant's, as they are in RP. */
+for (const id of ['queenbeam', 'queensblitz', 'queensheal', 'merchantscall']) MOVES[id] = rp[id];
+const FROM_RP = ['queenbeam', 'queensblitz', 'queensheal', 'merchantscall', 'norefunds', 'brokenpact'];
 
 const ITEMS = Items => ({
+	brokenpact: rp.brokenpact,
 	merchantite: {
 		name: 'Merchantite', spritenum: Items.charizarditex.spritenum,
 		megaStone: { Infernape: MERCHANT.name }, itemUser: ['Infernape'],
@@ -425,7 +573,13 @@ function data() {
 		const forme = as.startsWith(`${from}-`) ? as.slice(from.length + 1) : '';
 		own[toID(as)] = [toID(from), { name: as, baseSpecies: forme ? from : as, forme, ...row, ...(as === MERCHANT.name ? { requiredItem: 'Merchantite', battleOnly: CAST.epic.species } : {}) }];
 	}
-	return { tiers: { MTDL: [...Object.keys(own), ...Object.keys(species)].join(' ') }, own, species, learnsets, moves: {} };
+	for (const { species: from, sold } of Object.values(CAST)) {
+		if (!sold) continue;
+		const { isNonstandard, tier, ...forme } = rp[toID(sold)];
+		own[toID(sold)] = [toID(from), { ...forme, evos: undefined }];
+		learnsets[toID(sold)] = learnsets[toID(from)];
+	}
+	return { tiers: { MTDL: [...Object.keys(own), ...Object.keys(species), ...Object.values(CAST).flatMap(one => (one.mega ? [toID(one.mega)] : []))].join(' ') }, own, species, learnsets, moves: {} };
 }
 
 /** Laid over the mod's tables once the rest is in them. */
@@ -437,6 +591,7 @@ function patch({ Abilities, Moves, Pokedex, FormatsData }) {
 	const { onBeforeSwitchIn, onDamagingHit, onEnd, onFaint, flags } = Abilities.illusion;
 	Abilities.larpbond = { ...Abilities.larpbond, onBeforeSwitchIn, onDamagingHit, onEnd, onFaint, flags };
 	Abilities.wanderingspirit = { ...Abilities.wanderingspirit, onDamagingHit: every.wanderingSpirit(Abilities.wanderingspirit.onDamagingHit) };
+	Abilities.merchantdeal = { ...Abilities.moldbreaker, ...Abilities.merchantdeal };
 	// One aura at a time, of whichever ability: each asks whether another one is at work already.
 	const aura = {
 		onAnyBasePowerPriority: Abilities.fairyaura.onAnyBasePowerPriority,
@@ -512,14 +667,20 @@ const SIZES = { swadlooneternal: 64 };
 const LIKE = {
 	weightedswing: 'hammerarm', prog: 'originpulse', larpbeam: 'moongeistbeam', foxmonkey: 'flashcannon', letsmerchant: 'dragondance', houseodds: 'gunkshot',
 	queenbeam: 'moonblast', queensblitz: 'suckerpunch', queensheal: 'moonlight',
-	extracheese: 'leechseed', uhhidk: 'metronome', head: 'headsmash', triphazard: 'stealthrock',
+	extracheese: 'leechseed', didyouknow: 'hydrocannon', baxshot: 'icebeam', uhhidk: 'metronome', head: 'headsmash', triphazard: 'stealthrock',
 };
+/** Those whose animation is so many times as big. */
+const BIGGER = { baxshot: 2 };
+/** Whom the client calls something else than the log does: a forme's id and its name. */
+const NAMES = Object.fromEntries(Object.values(CAST).filter(one => one.megaName).map(one => [toID(one.mega), one.megaName]));
 /** A sound a move is heard with: somebody's cry, or a file of ours ('audio/larpbeam.mp3', under client/). */
 const SOUNDS = { larpbeam: { cry: 'Zoroark-Hisui' } };
 /** What the battle says of them (the client's text files' keys). */
 const TEXT = {
 	eternalaura: { start: '  {POKEMON} is radiating an eternal aura!' },
+	merchantdeal: { start: '  {POKEMON} breaks the mold!' },
+	bubblebath: { activate: '  {POKEMON} washed it all off!' },
 	embodyaspect: { activate: '  {POKEMON} ate its herb and shook it all off!' },
 };
 
-module.exports = { CAST, FROM_RP, MERCHANT, ABILITIES, MOVES, ITEMS, IDK, FORMAT, LOOKS, SIZES, LIKE, SOUNDS, TEXT, Teams, data, patch, address, isEpic, POKEMON: every.POKEMON, FIELD: every.FIELD, BATTLE: every.BATTLE };
+module.exports = { CAST, FROM_RP, MERCHANT, ABILITIES, MOVES, ITEMS, IDK, FACTS, FORMAT, LOOKS, SIZES, LIKE, BIGGER, NAMES, SOUNDS, TEXT, Teams, data, patch, address, isEpic, POKEMON: every.POKEMON, FIELD: every.FIELD, BATTLE: every.BATTLE };

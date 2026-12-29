@@ -12,7 +12,7 @@ const FORMAT = 'gen9mtdlsuperstaffbros';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const HAZARDS = ['Stealth Rock', 'Sticky Web', 'Toxic Spikes', 'Spikes'];
 /** Their abilities, as ones the calculator has. */
-const LIKE = { 'Embody Aspect': 'Water Bubble', 'Queen Wrath at Home': 'Mold Breaker', 'Every Ability': 'Mold Breaker', 'Eternal Aura': 'Fairy Aura' };
+const LIKE = { 'Embody Aspect': 'Water Bubble', 'Queen Wrath at Home': 'Mold Breaker', 'Every Ability': 'Mold Breaker', 'Eternal Aura': 'Fairy Aura', 'Bubble Bath': 'Water Absorb', 'Merchant Deal': 'Mold Breaker' };
 /** What W Seed's Every Ability stops of an attack that doesn't ignore abilities: Wonder Guard, and who is immune to a type, sound, bullets, priority and one-hit KOs. */
 const ABSORBED = ['Fire', 'Water', 'Electric', 'Grass', 'Ground'];
 const stops = (move, effect) => effect <= 1 || ABSORBED.includes(move.type) || move.priority > 0 || !!move.ohko || !!move.flags.sound || !!move.flags.bullet;
@@ -25,12 +25,13 @@ const stage = (mon, stat) => {
 function profile(dex, species) {
 	const { CAST, MERCHANT } = cast();
 	const id = toID(species);
-	const [person] = Object.values(CAST).filter(one => [toID(one.as || one.species), one === CAST.epic && toID(MERCHANT.name)].includes(id));
+	const [person] = Object.values(CAST).filter(one => [toID(one.as || one.species), toID(one.mega), toID(one.sold), one === CAST.epic && toID(MERCHANT.name)].includes(id));
 	if (!person) return [];
 	const choices = person.moves.map(slot => slot.split(' / '));
 	const evs = Object.fromEntries(['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map((stat, i) => [stat, person.evs[i]]));
 	return Array.from({ length: Math.max(1, ...choices.map(slot => slot.length)) }, (_, i) => {
-		const moves = [...person.signature || [], ...choices.map(slot => slot[i % slot.length])].map(name => dex.moves.get(name));
+		const known = name => (person.megaMove && person.megaMove[0] === name ? person.megaMove[1] : name);
+		const moves = [...person.signature || [], ...choices.map(slot => slot[i % slot.length])].map(name => dex.moves.get(known(name)));
 		const attacks = moves.filter(move => move.category !== 'Status');
 		const physical = attacks.filter(move => move.category === 'Physical').length;
 		return {
@@ -45,6 +46,13 @@ const METHODS = proto => {
 	return {
 		foeProfile(species) {
 			return profile(this.staffDex(), species);
+		},
+
+		/** Each has one ability, which everybody knows: not one of the official Pokemon's. */
+		foeVariants(gen, foe) {
+			const species = this.staffDex().species.get(foe.transformed || foe.species);
+			const ability = foe.ability || (profile(this.staffDex(), species.name).length && species.abilities[0]);
+			return proto.foeVariants.call(this, gen, ability ? { ...foe, ability } : foe);
 		},
 
 		decide(request, state) {
@@ -69,6 +77,9 @@ const METHODS = proto => {
 		damagePct(gen, attacker, defender, moveName, field) {
 			const dex = this.staffDex();
 			const move = dex.moves.get(moveName);
+			// It Mega Evolves before it attacks, and the move is another one by then.
+			const [now] = Object.values(cast().CAST).filter(one => one.megaMove && one.megaMove[0] === move.name && one.species === attacker.name);
+			if (now) return this.damagePct(gen, attacker, defender, now.megaMove[1], field);
 			const plain = (name = moveName) => proto.damagePct.call(this, gen, attacker, defender, name, field);
 			const full = !defender.originalCurHP || defender.originalCurHP >= defender.maxHP();
 			const queen = defender.ability === 'Queen Wrath at Home';
@@ -81,6 +92,7 @@ const METHODS = proto => {
 				if (stops(move, effect(dex, move.type, types))) return 0;
 				return 0.15 * proto.damagePct.call(this, gen, attacker, defender, moveName, field); // Fur Coat, Filter, Multiscale and the others
 			}
+			if (move.id === 'merchantscall') return 100 * (attacker.originalCurHP || attacker.maxHP()) / defender.maxHP();
 			if (move.id === 'foxmonkey' && cast().isEpic({ name: defender.name })) return 100;
 
 			let scale = 1;
@@ -130,6 +142,7 @@ const METHODS = proto => {
 			const caught = live.volatiles || new Set();
 			if (move.target === 'normal' && ['Queen Wrath at Home', 'Good as Gold', 'Every Ability'].includes(foe.ability)) return -30;
 			if (move.flags.reflectable && foe.ability === 'Every Ability') return -30;
+			if (move.status && foe.ability === 'Bubble Bath') return -30; // gone by the end of the turn
 			if (move.id === 'metronome') return 25;
 			if (move.id === 'triphazard') {
 				const there = state.hazards[state.theirPlayer] || {};
@@ -182,7 +195,7 @@ const METHODS = proto => {
 		},
 	};
 };
-const NAMES = ['foeProfile', 'decide', 'progs', 'seedTypes', 'damagePct', 'statusScore', 'staffWorth', 'chooseForSlot', 'staffDex', 'staffState'];
+const NAMES = ['foeProfile', 'foeVariants', 'decide', 'progs', 'seedTypes', 'damagePct', 'statusScore', 'staffWorth', 'chooseForSlot', 'staffDex', 'staffState'];
 
 /** A bot (ai.js's BattleAI) is told the format of its battle. */
 exports.know = (ai, format) => {

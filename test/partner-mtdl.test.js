@@ -6,6 +6,9 @@
  *   node test/partner-mtdl.test.js [games]
  */
 
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const kit = require('./partner-kit.js');
 const { ok, is, near, battle, turn, total, Dex, Battle } = kit;
 const { Teams, BattleStream, getPlayerStreams } = require('pokemon-showdown');
@@ -231,6 +234,60 @@ const ABILITIES = {
 		turn(b, 'move 2', 'move 4');
 		is(me().maxhp - me().hp, 100, 'an attack does');
 	},
+	bubblebath() {
+		const b = fight(who('frubah', ['splash'], { item: '' }), foe(['surf', 'toxic', 'willowisp', 'splash']));
+		b.me.sethp(100);
+		const max = b.me.maxhp, tick = Math.floor(max / 16);
+		turn(b, 'move 1', 'move 1');
+		is(b.me.hp, 100 + Math.floor(max / 4) + tick, 'Surf heals it, and so does the turn');
+		for (const move of [2, 3]) {
+			const hp = b.me.hp;
+			const log = turn(b, 'move 1', `move ${move}`);
+			ok(log.includes(`|-status|p1a: ${CAST.frubah.name}|`) && /Bubble Bath/.test(log), 'a status is one for the turn');
+			is([b.me.status, b.me.hp], ['', hp + tick], 'and has not hurt it');
+		}
+		b.me.sethp(max);
+		ok(!/-heal/.test(turn(b, 'move 1', 'move 4')), 'nothing at full HP');
+	},
+	merchantdeal() {
+		const { merchant, wseed } = CAST;
+		const log = [];
+		const sale = (theirs, terrain = false) => {
+			const b = fight([who('merchant'), who('kora', ['splash'])], [{ ...theirs, moves: ['splash'] }, foe()]);
+			if (!terrain) b.field.clearTerrain();
+			log.push(b.log.join('\n'));
+			const hp = b.me.hp;
+			log.push(turn(b));
+			return { b, hp, lost: total(b.dealt) };
+		};
+		// RP's own three, with their own effects.
+		const { b, hp, lost } = sale(foe());
+		is(who('merchant').moves, ["Merchant's Call"], 'one move');
+		ok(/\|-ability\|p1a: Merchant\|Merchant Deal/.test(log[0]), 'said so');
+		is(lost, hp, "Merchant's Call hits with all its HP");
+		const me = b.p1.active[0];
+		is([me.name, me.species.name, Object.values(me.species.baseStats), me.getAbility().name, me.hp, me.item, me.fainted, b.p1.pokemonLeft], ['Merchant', 'Nuzleaf-SOLD', [10, 190, 10, 190, 10, 190], 'No Refunds', me.maxhp, '', false, 2], 'and it comes back as Nuzleaf-SOLD');
+		ok(/\|detailschange\|p1a: Merchant\|Nuzleaf-SOLD/.test(log[1]) && !log[1].includes(merchant.faint), 'under the same name, and not as one that fainted');
+		is(b.p1.activeRequest.active[0].moves.map(move => move.move), ["Merchant's Call"], 'with the move');
+		b.foe.sethp(b.foe.maxhp);
+		ok(turn(b).includes(`|c|•Merchant|${merchant.faint}`), 'the second time is the last');
+		is(b.p1.pokemonLeft, 1, 'then it has fainted');
+		// A Mold Breaker, until it is sold.
+		ok(sale(who('wseed')).lost > 0 && wseed.ability === 'Every Ability', "through W Seed's Wonder Guard");
+		is(sale(who('wseed'), true).lost, 0, 'but no priority move gets through its Psychic Terrain');
+		is(sale(mon('Shedinja', ['splash'], { ability: 'Sturdy' })).b.p2.pokemonLeft, 1, 'and Sturdy');
+		const later = fight([who('merchant'), who('kora', ['splash'])], [foe(), who('wseed', ['splash'])]);
+		turn(later);
+		turn(later, 'move 1', 'switch 2');
+		const seed = later.p2.active[0];
+		is([seed.name, seed.hp], ['W Seed', seed.maxhp], 'not any more after it');
+		// Out of PP.
+		const out = fight([who('merchant'), who('kora', ['splash'])]);
+		out.me.moveSlots[0].pp = 0;
+		out.me.baseMoveSlots[0].pp = 0;
+		turn(out, 'default');
+		ok(/\|move\|p1a: Merchant\|Struggle/.test(turn(out, 'default')), 'without PP it struggles');
+	},
 	shrug() {
 		const b = fight(who('richard', ['splash']), foe(['frostbreath']));
 		turn(b);
@@ -298,6 +355,34 @@ const MOVES = {
 		is(seen.size, 2, 'two outcomes');
 		near(high, low * 4, '200 and 50', 0.05);
 	},
+	baxshot() {
+		const chill = who('toast', ['splash', 'encore']);
+		const b = fight([who('misery'), who('kora', ['splash'])], [chill, foe()]);
+		const names = () => b.p1.pokemon[b.p1.pokemon[0].species.baseSpecies === 'Baxcalibur' ? 0 : 1].moveSlots.map(slot => slot.move);
+		const log = turn(b, 'move 3 mega');
+		ok(/\|move\|p1a: Lord Misery\|Baxshot\|/.test(log) && !/\|move\|p1a: Lord Misery\|Icicle Spear/.test(log), 'the Icicle Spear of the turn it Mega Evolves is one already');
+		is(log.split('\n').filter(line => line === '|-message|Lord Misery is now Mega Baxshot, and its Icicle Spear is now Baxshot!').length, 1, 'said once');
+		is(b.p1.activeRequest.active[0].moves.map(move => [move.move, move.pp]).slice(2, 3), [['Baxshot', 7]], 'and in the list, with PP of its own');
+		is(names(), ['Glaive Rush', 'Dragon Dance', 'Baxshot', 'Earthquake'], 'the other three as they were');
+		turn(b, 'switch 2');
+		const back = turn(b, 'switch 2');
+		is(names(), ['Glaive Rush', 'Dragon Dance', 'Baxshot', 'Earthquake'], 'after a switch too');
+		// One and the same Pokemon to everybody who reads the log.
+		ok(/\|switch\|p1a: Lord Misery\|Baxcalibur-Mega/.test(back) && back.includes('|c|•Mega Baxshot|'), 'the log has its first name, the chat the new one');
+		is(b.p1.pokemon.map(one => one.name).sort(), ['Kora', 'Lord Misery'], 'still two');
+		// Held to its Icicle Spear, it goes on with what that has become.
+		const held = fight(who('misery'), chill);
+		turn(held, 'move 3');
+		turn(held, 'move 3', 'move 2');
+		held.foe.sethp(held.foe.maxhp);
+		const after = turn(held, 'move 3 mega');
+		ok(/\|move\|p1a: Lord Misery\|Baxshot\|/.test(after), 'after Encore as well');
+		is(held.p1.activeRequest.active[0].moves.filter(move => !move.disabled).map(move => move.move), ['Baxshot'], 'and stays held to it');
+		const mega = { ...who('misery'), species: 'Baxcalibur-Mega' };
+		near(hit(mega, 'baxshot'), hit(mega, 'icepunch') * 2, '150 power', 0.03);
+		const flags = dex.moves.get('baxshot');
+		is([flags.category, flags.type, !!flags.flags.contact, flags.secondary], ['Physical', 'Ice', false, { chance: 10, status: 'frz' }], 'Ice, physical, no contact, 10% freeze');
+	},
 	extracheese() {
 		const b = fight(who('cheese', ['extracheese']), foe(['growl']));
 		turn(b);
@@ -308,6 +393,41 @@ const MOVES = {
 		const gold = fight(who('cheese', ['extracheese']), who('toast', ['splash']));
 		turn(gold);
 		is([!!gold.foe.volatiles.taunt, !!gold.foe.volatiles.leechseed], [false, false], 'not Toast');
+	},
+	didyouknow() {
+		// (Files of its own: did-you-know.txt is the owner's, and says what it likes.)
+		const { FACTS } = mtdl;
+		const file = path.join(os.tmpdir(), `did-you-know-${process.pid}.txt`);
+		const load = text => { fs.writeFileSync(file, text); return FACTS.load(file); };
+		const use = seed => turn(fight(who('frubah', ['didyouknow']), foe(), { seed: [seed, 5, 5, 5] })).split('\n');
+		const said = messages => {
+			Object.defineProperty(FACTS, 'all', { value: messages, configurable: true });
+			const heard = new Set(Array.from({ length: 80 }, (_, i) => use(i + 1).filter(line => line.startsWith(`|c|•${CAST.frubah.name}|`)).join('\n')));
+			is([...heard].sort(), messages.map(lines => lines.map(line => `|c|•${CAST.frubah.name}|${line}`).join('\n')).sort(), 'one of them each time, and in time all of them');
+			is(use(1), use(1), "by the battle's own random numbers");
+		};
+		const words = Array.from({ length: 200 }, (_, i) => `word${i}`).join(' ');
+		const was = FACTS.all;
+		try {
+			ok(was.length && was.every(lines => lines.length && lines.every(line => line.length <= 301 && !/[|\r\n]|^[/!]/.test(line))), 'what there is now can be said');
+			const normal = load('# how it works\n\none\ntwo\nthree\n');
+			is(normal, [['one'], ['two'], ['three']], 'a normal file');
+			said(normal);
+			const odd = load(`\ufeff# a comment\r\n\r\n   \r\nplain é😀 [from] here\r\n  # another\r\n/raw <b>x</b> | pipe\r\n!code | \r\n${words}\r\n${'x'.repeat(700)}\r\nlast`);
+			is(odd.length, 6, 'an odd one: comments and empty lines are no messages');
+			is(odd.slice(0, 3), [['plain é😀 [from] here'], [' /raw <b>x</b> ¦ pipe'], [' !code ¦']], 'no commands and no "|"');
+			ok(odd[3].length > 4 && odd[3].every(line => line.length <= 300) && odd[3].join(' ') === words, 'a long one over several lines, all of it, split at spaces');
+			is(odd[4].map(line => line.length), [300, 300, 100], 'a word too long as well');
+			said(odd);
+			const none = load('\r\n# nothing\r\n \r\n');
+			is([none, load(''), FACTS.load(`${file}.none`)], Array(3).fill([[FACTS.otherwise]]), 'an empty one, and none at all');
+			said(none);
+		} finally {
+			Object.defineProperty(FACTS, 'all', { value: was, configurable: true });
+			fs.rmSync(file, { force: true });
+		}
+		const foes = foe(['splash'], { ability: 'No Ability' });
+		near(hit(who('frubah'), 'didyouknow', foes), hit(who('frubah'), 'scald', foes) * 200 / 80, '200 power', 0.03);
 	},
 	uhhidk() {
 		const seen = {};
@@ -350,6 +470,14 @@ kit.now = 'what it is';
 	is(Dex.formats.all().filter(one => one.section === 'Partner').map(one => one.id), [FORMAT], 'the only one of its section');
 	is([dex.species.get('samanthaathome').bst, dex.species.get('samanthaathome').types, dex.species.get('gholdengo').baseStats.spe], [720, ['Dark', 'Fairy'], 111], 'stats');
 	is([dex.species.get('golbat').nfe, dex.species.get('ferroseed').nfe], [true, true], 'Eviolite works for both');
+	{
+		const b = fight(who('misery'));
+		const { canMegaEvo } = b.p1.activeRequest.active[0];
+		turn(b, 'move 2 mega');
+		is([!!canMegaEvo, b.me.species.name, Object.values(b.me.species.baseStats), b.me.getAbility().name, b.me.boosts.atk], [true, 'Baxcalibur-Mega', [115, 175, 117, 105, 101, 87], 'Thermal Exchange', 1], 'Lord Misery Mega Evolves');
+		is(who('misery').moves, ['Glaive Rush', 'Dragon Dance', 'Icicle Spear', 'Earthquake'], 'with exactly these');
+		ok([1, 2, 3, 4, 5].every(seed => ['Did You Know', 'Acid Armor'].every(move => new mtdl.Teams(null, [seed, 2, 3, 4]).set('frubah').moves.includes(move))), 'the Vaporeon always has Acid Armor');
+	}
 	is(JSON.stringify(mtdl.TEXT).match(/\[[A-Z]+\]/), null, "its lines have the client's {POKEMON}");
 	const swadloon = dex.species.get('swadlooneternal');
 	is([swadloon.name, swadloon.baseSpecies, swadloon.types, Object.values(swadloon.baseStats), swadloon.bst], ['Swadloon-Eternal', 'Swadloon', ['Bug', 'Fairy'], [80, 50, 110, 130, 110, 80], 560], "V2's own");
@@ -363,7 +491,7 @@ kit.now = 'what it is';
 		const pool = Dex.species.getMovePool(Dex.toID(person.species), true);
 		for (const move of person.moves.flatMap(slot => slot.split(' / '))) ok(dex.moves.get(move).exists && pool.has(dex.moves.get(move).id), `${id}: ${move} is of its real movepool`);
 		const others = new Set(person.moves.flatMap(slot => slot.split(' / ')));
-		ok(id === 'samantha' || (others.size >= 4 && others.size <= 9), `${id}: ${others.size} moves to choose from`);
+		ok(others.size <= 9 && (person.signature || []).length + person.moves.length === (id === 'merchant' ? 1 : 4), `${id}: its moves, ${others.size} to choose from`);
 		ok(!/@|\d{17}/.test(JSON.stringify(person)), 'nicknames and nothing else');
 	}
 	for (const [table, entries] of [['abilities', mtdl.ABILITIES], ['moves', mtdl.MOVES]]) {
@@ -410,7 +538,7 @@ kit.now = '500 teams';
 		for (const set of team) {
 			const species = dex.species.get(set.species);
 			const bad = [
-				!species.exists, set.moves.length !== 4, new Set(set.moves).size !== 4, set.moves.some(move => !dex.moves.get(move).exists), !dex.items.get(set.item).exists,
+				!species.exists, set.moves.length !== (set.name === CAST.merchant.name ? 1 : 4), new Set(set.moves).size !== set.moves.length, set.moves.some(move => !dex.moves.get(move).exists), !dex.items.get(set.item).exists,
 				!dex.abilities.get(set.ability).exists, species.abilities[0] !== set.ability, !dex.natures.get(set.nature).exists, !dex.types.isName(set.teraType),
 				Object.values(set.evs).reduce((a, b) => a + b) > 510, set.level !== 100, set.name.length > 18, !dex.moves.get(set.moves[0]).exists,
 			].findIndex(Boolean);
@@ -423,8 +551,8 @@ kit.now = '500 teams';
 		}
 	}
 	is(Object.keys(drawn).length, Object.keys(CAST).length, 'everybody is drawn');
-	ok(Math.min(...Object.values(drawn)) > 200, `about as often (${JSON.stringify(drawn)})`);
-	ok(Object.entries(sets).every(([name, all]) => name === CAST.samantha.name || all.size >= 4), 'and not always with the same moves');
+	ok(Math.min(...Object.values(drawn)) > 500 * 6 / Object.keys(CAST).length * 0.8, `about as often (${JSON.stringify(drawn)})`);
+	ok(Object.entries(sets).every(([name, all]) => all.size >= Math.min(4, Object.values(CAST).find(one => one.name === name).moves.reduce((n, slot) => n * slot.split(' / ').length, 1))), 'and not always with the same moves');
 	ok(speeds.toast > speeds.justin, `Toast is faster than Justin (${speeds.toast}, ${speeds.justin})`);
 	is(Math.min(...Array.from({ length: 200 }, (_, i) => Teams.generate(FORMAT, { seed: [i, 1, 1, 1] })).filter(team => team.some(set => set.name === "Toast's Araquanid")).map(team => team.find(set => set.name === "Toast's Araquanid").moves.includes('Sticky Web') ? 1 : 0)), 1, 'Araquanid always has Sticky Web');
 }
@@ -481,6 +609,46 @@ const BOT = {
 		const { choice } = decides(who('cheese', ['thunderwave', 'splash']), who('cuane', ['splash']));
 		ok(/^move 1/.test(choice), 'its Thunder Wave works on a Dark type');
 	},
+	misery() {
+		const { choice } = decides(who('misery'), [foe(['softboiled']), foe(['splash'])]);
+		ok(/ mega$/.test(choice), `it Mega Evolves (${choice})`);
+		const { ai } = decides(who('misery'), foe());
+		is(ai.foeProfile('Baxcalibur-Mega')[0].ids, ['glaiverush', 'dragondance', 'baxshot', 'earthquake'], 'and is known by its Mega');
+		// An Ice move that knocks out, and the others don't: it counts on Baxshot.
+		const { choice: shot } = decides(who('misery'), [mon('Tangrowth', ['splash'], { evs: { hp: 252, atk: 0, def: 252, spa: 0, spd: 0, spe: 0 } }), foe()]);
+		is(shot, 'move 3 mega', 'it knows what Icicle Spear becomes');
+		// The bot on the other side: one Pokemon, whatever it is called.
+		const b = fight([who('misery'), who('kora', ['splash'])], [who('spect', ['splash']), who('cuane', ['splash'])]);
+		turn(b, 'move 2 mega');
+		turn(b, 'switch 2');
+		turn(b, 'switch 2');
+		const state = new BattleState(`battle-${FORMAT}-1`);
+		state.myPlayer = 'p2';
+		for (const line of b.log) if (line.startsWith('|') && !line.startsWith('|split|')) state.line(line.slice(1).split('|'));
+		is([...Object.values(state.opponent).filter(Boolean), ...Object.values(state.theirBench)].map(one => one.species).sort(), ['Baxcalibur-Mega', 'Kyogre'], 'not a second one');
+	},
+	merchant() {
+		const alone = [who('merchant'), who('kora', ['splash'])];
+		is(decides([who('merchant')], foe()).choice.split(' ').slice(0, 2).join(' '), 'move 1', 'its only move');
+		ok(/^move 1/.test(decides(alone, mon('Gengar', ['splash'])).choice), 'a knockout');
+		const { ai, choice } = decides([who('merchant')], foe(), [['move 1', 'move 1']]);
+		ok(/^move 1/.test(choice), `sold, it goes on (${choice})`);
+		is(ai.foeProfile('Nuzleaf-SOLD')[0].ids, ['merchantscall'], 'and is known');
+		const b = fight([who('merchant')]);
+		b.me.moveSlots[0].pp = 0;
+		b.makeRequest('move');
+		const state = new BattleState(`battle-${FORMAT}-1`);
+		state.myPlayer = 'p1';
+		for (const line of b.log) if (line.startsWith('|') && !line.startsWith('|split|')) state.line(line.slice(1).split('|'));
+		const request = JSON.parse(JSON.stringify(b.p1.activeRequest));
+		is(request.active[0].moves.map(move => move.move), ['Struggle'], 'without PP');
+		ok(/^move 1/.test(ai.decide(request, state)), 'Struggle');
+	},
+	bubblebath() {
+		const { choice: kora } = decides(who('kora', ['prog', 'surf', 'icebeam', 'toxic']), who('frubah', ['splash']));
+		ok(/^move 3/.test(kora), `no Water move on it, and no Toxic (${kora})`);
+		ok(/^move 1/.test(decides(who('frubah', ['didyouknow', 'acidarmor', 'icebeam', 'scald']), [who('epic', ['splash']), foe()]).choice), 'Did You Know when it knocks out');
+	},
 	letsmerchant() {
 		const { choice } = decides(who('epic', ['letsmerchant', 'flareblitz', 'closecombat', 'earthquake']), [foe(['softboiled']), foe(['splash']), foe(['splash'])]);
 		ok(/ mega$/.test(choice), `it Mega Evolves (${choice})`);
@@ -517,11 +685,15 @@ const BOT = {
 		compare(who('justin'), 'larpbeam', toast, b => b.foe.setBoost({ spa: 1 }));
 		compare(who('araquanid'), 'liquidation', toast);
 		compare(who('richard'), 'bodypress', kora);
+		compare(who('misery'), 'glaiverush', toast);
+		compare({ ...who('misery'), species: 'Baxcalibur-Mega' }, 'baxshot', kora);
+		compare(who('frubah', null, { item: '' }), 'didyouknow', kora);
+		is(Math.round(ai.damagePct(gen, pokemon(fight(who('merchant')).me), pokemon(fight(kora).me), "Merchant's Call", new calc.Field({}))), Math.round(100 * fight(who('merchant')).me.maxhp / fight(kora).me.maxhp), "Merchant's Call");
 		aiDex.use('');
 	},
 };
 
-kit.run(ABILITIES, Object.keys(mtdl.ABILITIES), 'abilities');
+kit.run(ABILITIES, Object.keys(mtdl.ABILITIES).filter(id => !mtdl.FROM_RP.includes(id)), 'abilities');
 kit.run(MOVES, Object.keys(mtdl.MOVES).filter(id => !mtdl.FROM_RP.includes(id)), 'moves');
 kit.run(BOT, Object.keys(BOT), 'the bot');
 

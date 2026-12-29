@@ -34,10 +34,11 @@ function offsetsFor(name) {
 	return out;
 }
 
-/** What the page knows a custom one of a game's or ruleset's from already: the section's games; for Touhoumons RP too, whose Touhou characters they are. */
+/** What the page knows a custom one of a game's or ruleset's from already: the section's games; for Touhoumons RP too, whose Touhou characters they are, and for a `written` one, which borrows from it. (Said to be this format's, RP's builder would hide it.) */
 const knownTo = id => (table, what) => {
 	const there = Dex.mod(partner.MOD.id)[table].get(what);
-	return there.exists || !(rulesets.RULESETS[id] || {}).official ? there : Dex.mod('gen9rp')[table].get(what);
+	const { official, written } = rulesets.RULESETS[id] || {};
+	return there.exists || !(official || written) ? there : Dex.mod('gen9rp')[table].get(what);
 };
 
 /** What only this format has (fangame-<game>.js), in the shape of a Partner game's file; the page has not got it. */
@@ -45,7 +46,7 @@ function ownOf(id, dex) {
 	const known = knownTo(id);
 	const fresh = (table, entries = {}) => Object.fromEntries(Object.entries(entries).filter(([what]) => dex[table].get(what).exists && !known(table, what).exists));
 	const ruleset = rulesets.RULESETS[id];
-	const { LIKE = {}, ART = {}, FIELDS, TEXT, LOOKS = {}, SIZES = {}, SOUNDS, ...code } = ruleset ? rulesets.code(id) : fangame.own(id);
+	const { LIKE = {}, ART = {}, FIELDS, TEXT, LOOKS = {}, SIZES = {}, SOUNDS, BIGGER, ...code } = ruleset ? rulesets.code(id) : fangame.own(id);
 	if (ruleset && ruleset.official) Object.assign(code, { MOVES: dex.data.Moves, ABILITIES: dex.data.Abilities, ITEMS: () => dex.data.Items });
 	const [MOVES, ABILITIES, ITEMS] = [fresh('moves', code.MOVES), fresh('abilities', code.ABILITIES), fresh('items', typeof code.ITEMS === 'function' ? code.ITEMS(Dex.data.Items) : code.ITEMS)];
 	const pick = (from, keys) => Object.fromEntries(keys.filter(k => from[k] !== undefined && from[k] !== '' && from[k] !== null).map(k => [k, from[k]]));
@@ -66,7 +67,7 @@ function ownOf(id, dex) {
 		const parts = { pokemon: species, move: moves, ability: abilities, item: items }[type][what].name.split(/[ -]/).map(Dex.toID);
 		return parts.slice(1).map((part, i) => [parts.slice(i + 1).join(''), type, what, parts.slice(0, i + 1).join('').length]);
 	});
-	return { species, moves, abilities, items, art, ...(Object.keys(ART).length ? { artOf: ART } : {}), anims: LIKE, search, aliases, ...(FIELDS ? { fields: FIELDS } : {}), ...(TEXT ? { text: TEXT } : {}), ...(SOUNDS ? { sounds: SOUNDS } : {}), ...(Object.keys(LOOKS).length ? { looks: LOOKS } : {}) };
+	return { species, moves, abilities, items, art, ...(Object.keys(ART).length ? { artOf: ART } : {}), anims: LIKE, search, aliases, ...(FIELDS ? { fields: FIELDS } : {}), ...(TEXT ? { text: TEXT } : {}), ...(SOUNDS ? { sounds: SOUNDS } : {}), ...(BIGGER ? { bigger: BIGGER } : {}), ...(Object.keys(LOOKS).length ? { looks: LOOKS } : {}) };
 }
 
 /** A Pokemon's pictures, in the shape scripts/build-partner.js gives them: all of these are 96x96. */
@@ -207,6 +208,7 @@ function formatsOf(id) {
 	const { name, from = [], also = [], learn, written } = rulesets.RULESETS[id];
 	const dex = Dex.mod(rulesets.modOf(id));
 	const { tiers } = rulesets.data(id);
+	const { NAMES: called } = written ? rulesets.code(id) : {};
 	return Object.keys(rulesets.RULESETS[id].formats).map(format => {
 		const { ruleTable } = new TeamValidator(rulesets.nameOf(id, format));
 		const { custom, megas } = rulesets.spec(id, format);
@@ -215,7 +217,7 @@ function formatsOf(id) {
 		const out = Object.keys(tiers).filter(tier => !banned.includes(tier)).flatMap(tier => tiers[tier].split(' ').filter(not));
 		return [Dex.toID(rulesets.nameOf(id, format)), {
 			id, name, gen: rulesets.genOf(id), mod: rulesets.modOf(id), games: [...from, ...also], banned, ...(out.length ? { out: out.join(' ') } : {}),
-			...(learn === 'all' ? { as: 'gen9nationaldex' } : {}), ...(written ? { told: true } : {}), ...(!megas && banned.includes('AG') ? { stones: false } : {}),
+			...(learn === 'all' ? { as: 'gen9nationaldex' } : {}), ...(written ? { told: true } : {}), ...(called ? { called } : {}), ...(!megas && banned.includes('AG') ? { stones: false } : {}),
 		}];
 	});
 }
