@@ -301,6 +301,11 @@ const SCENES = {
 	bewitchedwoods: ['forest.jpg', 'hue-rotate(150deg) saturate(1.5)'],
 	undercolony: ['earthycave.jpg'],
 	ashenbeach: ['beachshore.png', 'grayscale(.85) contrast(1.1) brightness(.8)'],
+	corrosivemist: ['river.png', 'sepia(.6) hue-rotate(45deg) saturate(1.6)', 'linear-gradient(180deg, rgba(150,220,40,.25), rgba(170,230,60,.75))'],
+	tempestfield: ['orassea.jpg', 'grayscale(.8) brightness(.45) contrast(1.3)', 'repeating-linear-gradient(105deg, rgba(200,225,255,.35) 0 1px, transparent 1px 13px)'],
+	forgottenbattlefield: ['desert.jpg', 'grayscale(.8) brightness(.6) contrast(1.1)'],
+	fable: ['library.jpg'],
+	glitchfield: ['darkcity.jpg', '', 'repeating-linear-gradient(0deg, rgba(255,0,200,.45) 0 7px, transparent 7px 31px, rgba(0,255,240,.45) 31px 35px, transparent 35px 64px)'],
 };
 write('fields', Object.fromEntries(Object.entries(PLACES).map(([id, { name }]) => {
 	const [picture, filter, over] = SCENES[id];

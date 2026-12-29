@@ -147,6 +147,71 @@ const EEVEES = {
 };
 /** Inverse Field. */
 const OFFICIAL = ['Normal', 'Fighting', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug', 'Ghost', 'Steel', 'Fire', 'Water', 'Grass', 'Electric', 'Psychic', 'Ice', 'Dragon', 'Dark', 'Fairy'];
+/** Corrosive Mist: whose ability stands for Neutralizing Gas? */
+const isGas = pokemon => ['stench', 'whitesmoke'].includes(pokemon.ability) && pokemon.hp > 0 && !pokemon.volatiles['gastroacid'] && !pokemon.abilityState.ending;
+function clears(battle, pokemon) {
+	if (!['stench', 'whitesmoke'].includes(pokemon.ability) || pokemon.volatiles['gastroacid'] || pokemon.abilityState.ending) return;
+	// (Another one's gas stays.)
+	if (battle.getAllActive().some(each => each !== pokemon && isGas(each))) pokemon.abilityState.ending = true;
+	else battle.dex.abilities.get('neutralizinggas').onEnd.call(battle, pokemon);
+}
+/** A burn or poison goes off. Also on the bench, where the engine's own damage does not reach. */
+function detonate(target, source) {
+	if (!isPoisoned(target) && target.status !== 'brn') return;
+	this.add('-message', `${target.name} detonates!`);
+	target.cureStatus();
+	const damage = target.maxhp / 5;
+	if (target.isActive) {
+		this.damage(damage, target, source);
+	} else {
+		target.hp -= Math.min(target.hp, Math.floor(damage));
+		this.add('-damage', target, target.getHealth);
+		if (!target.hp) target.faint(source);
+	}
+}
+const burnsItem = move => {
+	move.onHit = function (target, source) {
+		const item = target.takeItem(source);
+		if (item) this.add('-enditem', target, item.name, '[from] move: Incinerate');
+	};
+};
+/** Tempest Field: a storm on all foes. */
+const sweeping = move => move.category !== 'Status' && ['Flying', 'Electric', 'Ice'].includes(move.type) && ['allAdjacent', 'allAdjacentFoes'].includes(move.target);
+/** Forgotten Battlefield: the lesser conditions that Hex knows, and those a Grudge can bring. */
+const TROUBLES = ['attract', 'confusion', 'curse', 'disable', 'embargo', 'encore', 'healblock', 'imprison', 'leechseed', 'nightmare', 'noretreat', 'partiallytrapped', 'perishsong', 'saltcure', 'taunt', 'throatchop', 'torment', 'trapped', 'yawn'];
+const GRUDGES = ['confusion', 'curse', 'disable', 'embargo', 'encore', 'healblock', 'perishsong', 'saltcure', 'taunt', 'throatchop', 'torment', 'yawn'];
+function doom3(battle, target) {
+	if (target.volatiles['perishsong'] || !target.addVolatile('perishsong')) return false;
+	battle.add('-start', target, 'perish3');
+	return true;
+}
+/** Fallen Valor: the fourth move of a Ghost for the rest of its team, with one PP for all of them. */
+function bequeath(battle, ghost) {
+	const left = ghost.baseMoveSlots[3];
+	if (!left || !left.pp) return;
+	const move = battle.dex.moves.get(left.id);
+	const raised = [move.boosts, move.self?.boosts, move.selfBoost?.boosts].filter(boosts => boosts && (boosts !== move.boosts || move.target.startsWith('self') || move.target.startsWith('ally') || move.target === 'adjacentAllyOrSelf'))
+		.flatMap(Object.values).reduce((sum, n) => sum + Math.max(0, n), 0);
+	const heirs = ghost.side.pokemon.filter(ally => ally !== ghost && ally.hp && !ally.baseMoveSlots.some(slot => slot.id === left.id));
+	if (raised >= 3 || !heirs.length) return;
+	const pool = { pp: left.pp };
+	for (const ally of heirs) {
+		const slot = { id: left.id, move: left.move, maxpp: left.maxpp, target: left.target, disabled: false, disabledSource: '', used: false };
+		Object.defineProperty(slot, 'pp', { enumerable: true, get: () => pool.pp, set: pp => { pool.pp = pp; } });
+		ally.baseMoveSlots.push(slot);
+		if (!ally.transformed && ally.moveSlots !== ally.baseMoveSlots) ally.moveSlots.push(slot);
+	}
+	battle.add('-message', `${ghost.name}'s valor lives on: its team can use ${left.move} now!`);
+}
+/** Fable: at nobody in particular. */
+const blind = move => {
+	move.ignoreAbility = true;
+	move.flags = { ...move.flags };
+	delete move.flags['contact'];
+};
+/** Glitch Field: the types whose attacks were special, and what is different on whom. */
+const SPECIAL = ['Fire', 'Water', 'Grass', 'Electric', 'Psychic', 'Ice', 'Dragon', 'Dark'];
+const GLITCHES = { 'Bug Poison': 1, 'Poison Bug': 1, 'Ice Fire': 0, 'Ghost Steel': -1, 'Dark Steel': -1 };
 /** Takes every hazard off both sides, and the terrain. `screens` too: what Defog does. */
 function sweep(battle, source, screens, foe) {
 	const HAZARDS = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
@@ -2077,6 +2142,521 @@ const FIELDS = {
 			},
 		},
 	},
+
+	corrosivemist: {
+		name: 'Corrosive Mist', type: ['Poison', 'Fire'], says: 'Corrosive mist settles on the field!',
+		text: {
+			seed: 'Every Pokemon on the field is badly poisoned, a Poison or Steel type poisoned.',
+			unique: [
+				'A poisoned Pokemon loses 1/16 of its max HP as it switches in.',
+				'A burn takes 1/8 of the max HP a turn.',
+				'Fire attacks on a burned or poisoned target hit twice, as with Parental Bond.',
+				'Detonation: a burn or poison is cured, and the Pokemon loses 20% of its max HP.',
+			],
+			ability: [
+				'Corrosion: Poison attacks are super effective on Steel types.',
+				'Toxic Chain, Poison Touch and Flash Fire restore 1/12 of the max HP a turn while poisoned.',
+				'Stench and White Smoke also work as Neutralizing Gas.',
+				'Blaze: attacks may badly poison the target (30%).',
+			],
+			move: [
+				'Gunk Shot, Heat Wave, Magma Storm, Sludge Bomb and Temper Flare detonate what they hit.',
+				'Corrosive Gas detonates all foes, those not on the field too.',
+				'Explosion is Poison and Fire, and hits Steel types as with Corrosion.',
+				'Cross Poison and Flame Burst always land a critical hit.',
+				'Blast Burn sets harsh sunlight as it hits, and the user faints.',
+				"Acid Spray, Fire Spin, Incinerate, Inferno, Poison Gas, Shell Side Arm and Smog burn the target's item.",
+			],
+		},
+		seed(pokemon) {
+			for (const each of this.getAllActive()) if (each.hp) each.setStatus(each.hasType(['Poison', 'Steel']) ? 'psn' : 'tox', pokemon, null, true);
+		},
+		nature: 'explosion',
+		secret: { anim: 'Smog', does: 'burn the target', status: 'brn' },
+		moves: {
+			crosspoison(move) { move.willCrit = true; }, flameburst(move) { move.willCrit = true; },
+			explosion(move, source) {
+				move.type = 'Poison';
+				move.forceSTAB = source.hasType('Fire');
+				move.ignoreImmunity = { Poison: true };
+				move.onEffectiveness = function (typeMod, target, type) { return (type === 'Steel' ? 1 : typeMod) + this.dex.getEffectiveness('Fire', type); };
+			},
+			blastburn(move) {
+				move.onAfterMoveSecondarySelf = function (pokemon) {
+					this.field.setWeather('sunnyday', pokemon);
+					pokemon.faint();
+				};
+			},
+			acidspray: burnsItem, firespin: burnsItem, incinerate: burnsItem, inferno: burnsItem, poisongas: burnsItem, shellsidearm: burnsItem, smog: burnsItem,
+		},
+		after: { gunkshot: detonate, heatwave: detonate, magmastorm: detonate, sludgebomb: detonate, temperflare: detonate },
+		on: {
+			// (Before the seed, which would count otherwise.)
+			onBeforeSwitchIn(pokemon) { pokemon.m.mist = isPoisoned(pokemon); },
+			onSwitchIn(pokemon) {
+				if (pokemon.m.mist && isPoisoned(pokemon)) this.damage(pokemon.maxhp / 16, pokemon, pokemon, this.dex.conditions.get(pokemon.status));
+				if (isGas(pokemon)) this.dex.abilities.get('neutralizinggas').onSwitchIn.call(this, pokemon);
+			},
+			onSwitchOut(pokemon) { clears(this, pokemon); },
+			onFaint(pokemon) { clears(this, pokemon); },
+			onDamage(damage, target, source, effect) {
+				if (effect?.id === 'brn') return damage * 2;
+			},
+			onPrepareHit(source, target, move) {
+				if (move.type !== 'Fire' || move.category === 'Status' || !target || target === source || !(isPoisoned(target) || target.status === 'brn')) return;
+				if (move.multihit || move.flags['noparentalbond'] || move.flags['charge'] || move.flags['futuremove'] || move.spreadHit || move.isZ || move.isMax) return;
+				move.multihit = 2;
+				move.multihitType = 'parentalbond';
+			},
+			onModifyMove(move, source) {
+				if (move.id === 'explosion' || move.type !== 'Poison' || move.category === 'Status' || !source.hasAbility('corrosion')) return;
+				move.corrodes = true;
+				move.ignoreImmunity = { Poison: true };
+			},
+			onEffectiveness(typeMod, target, type, move) {
+				if (move.corrodes && type === 'Steel') return 1;
+			},
+			onDamagingHit(damage, target, source) {
+				if (!source.hasAbility('blaze') || target.hasAbility('shielddust') || target.hasItem('covertcloak')) return;
+				if (this.randomChance(3, 10)) target.trySetStatus('tox', source);
+			},
+			onAfterMove(source, target, move) {
+				if (move.id !== 'corrosivegas' || !source.moveThisTurnResult) return;
+				for (const foe of source.side.foe.pokemon) if (foe.hp) detonate.call(this, foe, source);
+			},
+			onResidualOrder: 11,
+			onResidual(pokemon) {
+				if (isPoisoned(pokemon) && pokemon.hasAbility(['toxicchain', 'poisontouch', 'flashfire'])) this.heal(pokemon.baseMaxhp / 12, pokemon, pokemon);
+			},
+		},
+		/** Neutralizing Gas works by its own name only: here also by that of the two that stand for it. */
+		setup() {
+			for (const pokemon of this.getAllPokemon()) {
+				const { ignoringAbility } = pokemon;
+				pokemon.ignoringAbility = function () {
+					if (ignoringAbility.call(this)) return true;
+					if (this.getAbility().flags['cantsuppress'] || this.hasItem('Ability Shield') || this.ability === 'neutralizinggas' || isGas(this) || this.volatiles['commanding']) return false;
+					return this.battle.getAllActive().some(isGas);
+				};
+			}
+		},
+	},
+
+	tempestfield: {
+		name: 'Tempest Field', type: ['Flying', 'Electric', 'Ice'], says: "You can feel the full force of the sky's fury.",
+		text: {
+			seed: 'Electric Terrain, and Wide Guard for the turn.',
+			unique: [
+				'Flying, Electric and Ice moves that hit all foes: 1.3x power, 25% recoil.',
+				'Rain brings Electric Terrain.',
+			],
+			ability: [
+				'Big Pecks and Gulp Missile: +1 Defense on entry.',
+				'Static also works as Iron Barbs.',
+				"Pressure: the Pokemon's Flying moves ignore abilities.",
+			],
+			move: [
+				'Wild Charge: 1.3x power.',
+				'Air Slash and Thunderbolt: 1.5x power in rain.',
+				"Whirlwind also takes 1/8 of the target's max HP, by how effective Flying is on it.",
+				'Bleakwind Storm, Blizzard, Hurricane, Sandsear Storm, Thunder and Wildbolt Storm: 100% accurate.',
+				'Gust and Twister: +1 priority.',
+				'Supercell Slam does not hurt the user when it misses.',
+				'After Rain Dance, Snowscape or Hail, the user also uses Weather Ball at the end of the next turn, if it is still there.',
+			],
+		},
+		seed(pokemon) {
+			this.field.setTerrain('electricterrain', pokemon);
+			pokemon.side.addSideCondition('wideguard', pokemon);
+		},
+		nature: 'hurricane',
+		secret: { anim: 'Whirlwind', does: "lower the target's Sp. Def", boosts: { spd: -1 } },
+		entry: { bigpecks: { def: 1 }, gulpmissile: { def: 1 } },
+		power: { wildcharge: 1.3 },
+		accuracy: { bleakwindstorm: 100, blizzard: 100, hurricane: 100, sandsearstorm: 100, thunder: 100, wildboltstorm: 100 },
+		moves: {
+			whirlwind(move) { move.onHit = function (target, source) { chip(this, target, source, 'Flying', 1 / 8); }; },
+			supercellslam(move) { delete move.onMoveFail; },
+		},
+		conditions: {
+			fieldforecast: {
+				name: 'Field Forecast',
+				noCopy: true,
+				onStart() { this.effectState.turn = this.turn; },
+				onResidualOrder: 28,
+				onResidual(pokemon) {
+					if (this.turn <= this.effectState.turn) return;
+					pokemon.removeVolatile('fieldforecast');
+					this.actions.useMove('weatherball', pokemon);
+				},
+			},
+		},
+		on: {
+			onWeatherChange(target, source) {
+				if (this.field.isWeather(['raindance', 'primordialsea'])) this.field.setTerrain('electricterrain', source || target);
+			},
+			onModifyMove(move, source) {
+				if (sweeping(move)) move.recoil = [1, 4];
+				if (move.type === 'Flying' && source.hasAbility('pressure')) move.ignoreAbility = true;
+			},
+			onBasePower(power, source, target, move) {
+				if (sweeping(move)) this.chainModify([5325, 4096]);
+				if (['airslash', 'thunderbolt'].includes(move.id) && this.field.isWeather(['raindance', 'primordialsea'])) this.chainModify(1.5);
+			},
+			onModifyPriority(priority, source, target, move) {
+				if (['gust', 'twister'].includes(move?.id)) return priority + 1;
+			},
+			onDamagingHit(damage, target, source, move) {
+				if (target.hasAbility('static') && this.checkMoveMakesContact(move, source, target, true)) this.damage(source.baseMaxhp / 8, source, target, this.dex.abilities.get('static'));
+			},
+			onAfterMove(source, target, move) {
+				if (['raindance', 'snowscape', 'hail'].includes(move.id) && source.moveThisTurnResult) source.addVolatile('fieldforecast');
+			},
+		},
+	},
+
+	forgottenbattlefield: {
+		name: 'Forgotten Battlefield', type: ['Ghost', 'Steel'], says: 'Vengeful spirits roam the battlefield',
+		text: {
+			seed: "+1 Attack and Speed, but the Pokemon's ability becomes Mummy.",
+			unique: [
+				'Fallen Valor: when a Ghost type faints, the rest of its team can use its fourth move too, from one common PP. Not moves that raise stats by 3 or more stages.',
+				"Rusted Sword: the holder ignores raised Defense and Sp. Def of its foes. Rusted Shield: raised Attack and Sp. Atk.",
+			],
+			ability: [
+				'Mummy: 0.5x Attack and Speed.',
+				'Cursed Body: contact also torments the attacker.',
+				"Pressure: taunts the foes on entry, and each of the Pokemon's moves loses 1 PP.",
+				'Stalwart: cannot be forced out, and Intimidate raises its Attack by 1 instead.',
+			],
+			move: [
+				"Spite also restores 25% of the user's HP.",
+				'Smart Strike and Gigaton Hammer: 2x power against Fighting and Steel types.',
+				'Sacred Sword: 120 power for a Steel type.',
+				'Ominous Wind: +10 power for each fainted Pokemon of the team.',
+				'Hex also doubles on a target that is tormented, taunted, confused, seeded, trapped or the like.',
+				'Grudge also puts 3 such conditions on the attacker, at random.',
+				"Retaliate has the user's first type. If a team member fainted last turn, the target also hears a Perish Song.",
+				'Swords Dance gives the user Supreme Overlord if a foe fainted last turn.',
+				"King's Shield turns additional effects back on the attacker.",
+			],
+		},
+		seed(pokemon) {
+			this.boost({ atk: 1, spe: 1 }, pokemon, pokemon);
+			pokemon.setAbility('mummy', pokemon);
+		},
+		nature: 'spite',
+		secret: { anim: 'Secret Sword', does: 'make the target faint in three turns, as Perish Song', onHit(target) { doom3(this, target); } },
+		entry: {
+			pressure(pokemon) {
+				for (const foe of others(pokemon)) foe.addVolatile('taunt', pokemon);
+				for (const slot of pokemon.moveSlots) slot.pp = Math.max(0, slot.pp - 1);
+			},
+		},
+		moves: {
+			// Even when it fails.
+			spite(move) { move.onTryMove = function (source) { this.heal(source.maxhp / 4, source, source); }; },
+			sacredsword(move, source) { if (source.hasType('Steel')) move.basePower = 120; },
+			ominouswind(move, source) { move.basePower += 10 * source.side.pokemon.filter(ally => ally.fainted).length; },
+			hex(move) {
+				move.basePowerCallback = (source, target, m) => m.basePower * (target.status || target.hasAbility('comatose') || TROUBLES.some(id => target.volatiles[id]) ? 2 : 1);
+			},
+			swordsdance(move) {
+				move.onHit = function (pokemon) {
+					if (!pokemon.side.foe.faintedLastTurn || pokemon.hasAbility('supremeoverlord')) return;
+					this.add('-message', `${pokemon.name} dances for the fallen: it has Supreme Overlord now!`);
+					gains(pokemon, 'supremeoverlord');
+				};
+			},
+		},
+		after: {
+			retaliate(target, source) { if (source.side.faintedLastTurn) doom3(this, target); },
+		},
+		on: {
+			onModifyTypePriority: -1,
+			onModifyType(move, source) { if (move.id === 'retaliate') move.type = source.getTypes()[0]; },
+			onModifyMove(move, source) { if (source.hasItem('rustedsword')) move.ignorePositiveDefensive = true; },
+			onModifyBoost(boosts, pokemon) {
+				if (pokemon !== this.activePokemon || pokemon === this.activeTarget || !this.activeTarget?.hasItem('rustedshield')) return;
+				if (boosts.atk > 0) boosts.atk = 0;
+				if (boosts.spa > 0) boosts.spa = 0;
+				return boosts;
+			},
+			onModifyAtkPriority: 5,
+			onModifyAtk(atk, source) { if (source.hasAbility('mummy')) this.chainModify(0.5); },
+			onModifySpe(spe, pokemon) { if (pokemon.hasAbility('mummy')) this.chainModify(0.5); },
+			onBasePower(power, source, target, move) {
+				if (['smartstrike', 'gigatonhammer'].includes(move.id) && target.hasType(['Fighting', 'Steel'])) this.chainModify(2);
+			},
+			onDamagingHit(damage, target, source, move) {
+				if (target.hasAbility('cursedbody') && this.checkMoveMakesContact(move, source, target)) source.addVolatile('torment', target);
+			},
+			onDragOut(pokemon) {
+				if (!pokemon.hasAbility('stalwart')) return;
+				this.add('-activate', pokemon, 'ability: Stalwart');
+				return null;
+			},
+			onTryBoost(boost, target, source, effect) {
+				if (effect?.name !== 'Intimidate' || !boost.atk || !target.hasAbility('stalwart')) return;
+				delete boost.atk;
+				this.boost({ atk: 1 }, target, target, this.dex.abilities.get('stalwart'), false, true);
+			},
+			// Before the shield itself.
+			onTryHitPriority: 4,
+			onTryHit(target, source, move) {
+				if (!target.volatiles['kingsshield'] || !move.secondaries || target === source || !move.flags['protect'] || !this.runEvent('HitProtect', source, target, move)) return;
+				for (const effect of move.secondaries) {
+					const { self, chance, ...rest } = effect;
+					if (!Object.keys(rest).length || (chance && this.random(100) >= chance)) continue;
+					this.add('-message', `${target.name}'s shield turns it back!`);
+					this.actions.moveHit(source, target, move, rest, true);
+				}
+			},
+			onFaint(target, source, effect) {
+				if (target.hasType('Ghost')) bequeath(this, target);
+				if (!target.volatiles['grudge'] || !source || source.fainted || effect?.effectType !== 'Move' || effect.flags['futuremove']) return;
+				let left = 3;
+				const ids = [...GRUDGES];
+				this.prng.shuffle(ids);
+				for (const id of ids) {
+					if (left && !source.volatiles[id] && (id === 'perishsong' ? doom3(this, source) : source.addVolatile(id, target))) left--;
+				}
+			},
+		},
+	},
+
+	fable: {
+		name: 'Fable', type: ['Normal', 'Dragon'], says: 'Let me tell you a story..',
+		text: {
+			seed: 'Every Pokemon on the field gets Heal Block, and has Stakeout until it leaves.',
+			unique: [
+				'Unyielding Frenzy: whoever would be confused is tormented instead.',
+				'Final Boss: the last Pokemon of a team gets a Healing Wish as it comes in.',
+			],
+			ability: [
+				'Frisk torments the foes and the Pokemon itself on entry, but no Pokemon with Klutz.',
+				'Anger Point, Berserk, Hustle, Mold Breaker and Reckless: 1.5x Attack and Sp. Atk, but the Pokemon is taunted on entry and tormented for good.',
+				'Truant: the Pokemon does not loaf around, and is tormented for good.',
+				'Queenly Majesty: 1.5x damage. Rivalry always raises the power.',
+				"Gluttony: a contact move may eat the target's item (1/3) and restore 1/4 of the HP.",
+				'Healer restores 25% as the Pokemon switches out.',
+			],
+			move: [
+				'Outrage and Thrash make no contact and ignore abilities.',
+				'Meloetta with Relic Song changes its form as it comes in.',
+				'After Noble Roar, the user switches out.',
+				'Dragon Claw: 90 power, more critical hits.',
+				'Hyper Beam lowers Sp. Atk by 2 and needs no rest.',
+				'Dragon Rage: no damage, but +1 Speed and Focus Energy for the user, which is tormented.',
+				'Wish also cures the status condition.',
+				'Rage: +20 power for each hit the user has taken, up to 160.',
+				'Dragon Tail also torments the Pokemon that comes in.',
+			],
+		},
+		seed(pokemon) {
+			for (const each of this.getAllActive()) {
+				if (!each.hp) continue;
+				each.addVolatile('healblock', pokemon);
+				if (!each.hasAbility('stakeout')) gains(each, 'stakeout');
+			}
+		},
+		nature: 'nobleroar',
+		secret: {
+			anim: 'Draco Meteor', does: "clear the target's stat boosts",
+			onHit(target, source, move) {
+				if (!target.positiveBoosts()) return;
+				this.add('-clearpositiveboost', target, source, `move: ${move.name}`);
+				for (const stat in target.boosts) if (target.boosts[stat] > 0) target.boosts[stat] = 0;
+			},
+		},
+		entry: {
+			...Object.fromEntries(['angerpoint', 'berserk', 'hustle', 'moldbreaker', 'reckless'].map(id => [id, pokemon => {
+				pokemon.addVolatile('taunt', pokemon);
+				pokemon.addVolatile('torment', pokemon);
+			}])),
+			truant(pokemon) { pokemon.addVolatile('torment', pokemon); },
+			frisk(pokemon) {
+				for (const each of [...pokemon.foes(), pokemon]) if (!each.hasAbility('klutz')) each.addVolatile('torment', pokemon);
+			},
+		},
+		moves: {
+			outrage: blind, thrash: blind,
+			nobleroar(move) { move.selfSwitch = true; },
+			dragonclaw(move) {
+				move.basePower = 90;
+				move.critRatio = 2;
+			},
+			hyperbeam(move) {
+				move.self = { boosts: { spa: -2 } };
+				move.flags = { ...move.flags };
+				delete move.flags['recharge'];
+			},
+			dragonrage(move) {
+				Object.assign(move, { category: 'Status', damage: null, target: 'self', accuracy: true, flags: { snatch: 1, metronome: 1 }, boosts: { spe: 1 }, volatileStatus: 'focusenergy' });
+				move.onHit = pokemon => { pokemon.addVolatile('torment', pokemon); };
+			},
+			rage(move, source) { move.basePower = Math.min(160, 20 + 20 * source.timesAttacked); },
+		},
+		on: {
+			onSwitchIn(pokemon) {
+				if (this.effectState.tale === pokemon.side) {
+					this.effectState.tale = null;
+					pokemon.addVolatile('torment', pokemon.side.foe.active.find(foe => foe?.hp) || pokemon);
+				}
+				if (pokemon.baseSpecies.baseSpecies === 'Meloetta' && pokemon.hasMove('relicsong') && !pokemon.transformed && pokemon.species.id === 'meloetta') pokemon.formeChange('Meloetta-Pirouette', this.dex.getActiveMove('relicsong'), false, '0', '[msg]');
+				if (pokemon.side.pokemon.filter(ally => !ally.fainted).length > 1 || (pokemon.hp === pokemon.maxhp && !pokemon.status)) return;
+				pokemon.heal(pokemon.maxhp);
+				pokemon.clearStatus();
+				this.add('-heal', pokemon, pokemon.getHealth, '[from] move: Healing Wish');
+			},
+			onSwitchOut(pokemon) { if (pokemon.hasAbility('healer')) pokemon.heal(pokemon.maxhp / 4); },
+			// The last to have a say.
+			onDragOutPriority: -10,
+			onDragOut(pokemon, source, move) { if (move?.id === 'dragontail') this.effectState.tale = pokemon.side; },
+			onFieldResidual() { this.effectState.tale = null; },
+			onTryAddVolatilePriority: -1,
+			onTryAddVolatile(status, target, source) {
+				if (status.id === 'truant') return null;
+				if (status.id !== 'confusion') return;
+				if (!target.volatiles['torment']) target.addVolatile('torment', source);
+				return null;
+			},
+			onTryHeal(damage, target, source, effect) { if (effect?.id === 'wish') target.cureStatus(); },
+			onModifyAtkPriority: 5,
+			onModifyAtk(atk, source) { if (source.hasAbility(['angerpoint', 'berserk', 'hustle', 'moldbreaker', 'reckless'])) this.chainModify(1.5); },
+			onModifySpAPriority: 5,
+			onModifySpA(spa, source) { if (source.hasAbility(['angerpoint', 'berserk', 'hustle', 'moldbreaker', 'reckless'])) this.chainModify(1.5); },
+			onModifyDamage(damage, source) { if (source.hasAbility('queenlymajesty')) this.chainModify(1.5); },
+			onBasePower(power, source, target) {
+				if (!source.hasAbility('rivalry')) return;
+				// Together with what the ability does itself: 1.25x.
+				if (!source.gender || !target.gender) this.chainModify(1.25);
+				else if (source.gender !== target.gender) this.chainModify([6827, 4096]);
+			},
+			onDamagingHit(damage, target, source, move) {
+				if (!target.item || !source.hasAbility('gluttony') || !this.checkMoveMakesContact(move, source, target) || !this.randomChance(1, 3)) return;
+				const item = target.takeItem(source);
+				if (!item) return;
+				this.add('-enditem', target, item.name, '[silent]');
+				this.add('-message', `${source.name} devoured ${target.name}'s ${item.name}!`);
+				this.heal(source.maxhp / 4, source, source);
+			},
+		},
+	},
+
+	glitchfield: {
+		name: 'Glitch Field', type: '???', says: '1n!taliz3 .b//////attl3',
+		text: {
+			seed: 'The Pokemon becomes typeless.',
+			unique: [
+				'Whether an attack is physical or special goes by its type, as it once did: Fire, Water, Grass, Electric, Psychic, Ice, Dragon and Dark are special.',
+				'Special attacks use the higher one of Sp. Atk and Sp. Def, of the attacker and of the target.',
+				'What raises Sp. Atk or Sp. Def raises the other too.',
+				'Fairy attacks become Normal. Dragon is neutral on every type.',
+				'Bug is super effective on Poison, and Poison on Bug. Ice is neutral on Fire. Steel resists Ghost and Dark. Ghost attacks do not hit Psychic types.',
+				'More critical hits (+1) for an attacker faster than its target.',
+				'Assault Vest: status moves can be used, but the holder is locked into the move it chose.',
+			],
+			move: [
+				'No recharge turn after a knock out.',
+				'Roar and Whirlwind fail.',
+				'Rest works when called by Sleep Talk, and sleep starts again at 2 turns.',
+				'Rage: the user can use nothing else from then on, and cannot switch.',
+				'Blizzard: 90% accurate.',
+				"Explosion and Self-Destruct halve the target's Defense.",
+				'Metronome only becomes moves of 70 power or more.',
+			],
+		},
+		seed(pokemon) { if (pokemon.setType('???')) this.add('-start', pokemon, 'typechange', '???'); },
+		nature: 'metronome',
+		secret: { anim: 'Metronome', does: 'use Metronome too', uses: 'metronome' },
+		accuracy: { blizzard: 90 },
+		moves: {
+			roar: fails, whirlwind: fails,
+			rest(move, source) {
+				if (source.status !== 'slp' || move.sourceEffect !== 'sleeptalk') return;
+				delete move.onTry;
+				move.onHit = function (pokemon) {
+					pokemon.statusState.time = pokemon.statusState.startTime = 3; // as Rest: two turns more
+					this.heal(pokemon.maxhp);
+				};
+			},
+			rage(move) { move.self = { volatileStatus: 'rage', onHit(pokemon) { pokemon.addVolatile('glitchrage'); } }; },
+			metronome(move) {
+				move.onHit = function (pokemon) {
+					const strong = this.dex.moves.all().filter(m => (!m.isNonstandard || m.isNonstandard === 'Unobtainable') && m.flags['metronome'] && m.basePower >= 70);
+					this.actions.useMove(this.sample(strong.sort((a, b) => a.num - b.num)).id, pokemon);
+				};
+			},
+		},
+		conditions: {
+			glitchrage: {
+				name: 'Glitch Rage',
+				noCopy: true,
+				onStart(pokemon) { this.add('-message', `${pokemon.name} can do nothing but rage now!`); },
+				onLockMove: 'rage',
+			},
+			glitchlock: {
+				name: 'Glitch Lock',
+				noCopy: true,
+				onStart() { this.effectState.move = this.activeMove.id; },
+				onDisableMove(pokemon) {
+					if (!pokemon.hasItem('assaultvest') || !pokemon.hasMove(this.effectState.move)) {
+						pokemon.removeVolatile('glitchlock');
+						return;
+					}
+					for (const { id } of pokemon.moveSlots) if (id !== this.effectState.move) pokemon.disableMove(id);
+				},
+			},
+		},
+		on: {
+			onModifyTypePriority: -99,
+			onModifyType(move) { if (move.type === 'Fairy') move.type = 'Normal'; },
+			onModifyMove(move, source) {
+				if (source.hasItem('assaultvest') && !source.volatiles['glitchlock'] && !move.sourceEffect && source.hasMove(move.id)) source.addVolatile('glitchlock');
+				if (move.category === 'Status') return;
+				if (OFFICIAL.includes(move.type)) move.category = SPECIAL.includes(move.type) ? 'Special' : 'Physical';
+				if (move.type === 'Dragon') move.ignoreImmunity = { Dragon: true };
+			},
+			onEffectiveness(typeMod, target, type, move) {
+				if (move.type === 'Dragon') return 0;
+				const mod = GLITCHES[`${move.type} ${type}`];
+				if (mod !== undefined) return mod;
+			},
+			onTryHit(target, source, move) {
+				if (move.type !== 'Ghost' || move.category === 'Status' || !target.hasType('Psychic')) return;
+				this.add('-immune', target);
+				return null;
+			},
+			onModifySpAPriority: 5,
+			onModifySpA(spa, source, target, move) {
+				const stats = source.storedStats;
+				if (move && !move.overrideOffensiveStat && stats.spd > stats.spa) this.chainModify(stats.spd / stats.spa);
+			},
+			onModifySpDPriority: 5,
+			onModifySpD(spd, pokemon) {
+				const stats = pokemon.storedStats;
+				if (stats.spa > stats.spd) this.chainModify(stats.spa / stats.spd);
+			},
+			onModifyDef(def, target, source, move) { if (['explosion', 'selfdestruct'].includes(move?.id)) this.chainModify(0.5); },
+			onChangeBoostPriority: -10,
+			onChangeBoost(boost) {
+				const up = Math.max(boost.spa || 0, boost.spd || 0);
+				if (up > 0) boost.spa = boost.spd = up;
+			},
+			onModifyCritRatio(ratio, source, target) { if (target && source.getStat('spe') > target.getStat('spe')) return ratio + 1; },
+			// After what may still save the target (Sturdy, a Focus Sash).
+			onDamagePriority: -50,
+			onDamage(damage, target, source, effect) { if (effect?.effectType === 'Move' && source !== target) this.effectState.downed = damage >= target.hp; },
+			onTryAddVolatile(status) { if (status.id === 'mustrecharge' && this.effectState.downed) return null; },
+		},
+		setup() {
+			for (const pokemon of this.getAllPokemon()) {
+				const { disableMove } = pokemon;
+				pokemon.disableMove = function (...args) { if (this.battle.effect?.id !== 'assaultvest') disableMove.apply(this, args); };
+			}
+		},
+	},
 };
 
 /** Ring Arena: more Grit. False when it is at its highest. */
@@ -2167,7 +2747,7 @@ const common = field => ({
 				this.add('-start', pokemon, 'typechange', type);
 			};
 		}
-		if (field.accuracy?.[move.id]) move.accuracy = field.accuracy[move.id];
+		if (field.accuracy?.[move.id] && move.accuracy !== true) move.accuracy = field.accuracy[move.id];
 		const own = field.moves?.[move.id];
 		if (own) own.call(this, move, source, target);
 	},
