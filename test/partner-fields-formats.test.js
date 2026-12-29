@@ -11,7 +11,9 @@ const { PRNG, Teams } = require('pokemon-showdown');
 const partner = require('pokemon-showdown/dist/data/velvet/partner.js');
 const F = require('pokemon-showdown/dist/data/velvet/partner-fields.js');
 const FIELDS = Object.keys(F.FIELDS);
-const [SINGLES, DOUBLES, FFA, CREST, MIX] = partner.FIELDS_FORMATS;
+// (Rejuvenation / Reborn OU is one more, on a mod of its own: fangame.test.js.)
+const FORMATS = partner.FIELDS_FORMATS.filter(partner.isFormat);
+const [SINGLES, DOUBLES, FFA, CREST, MIX] = FORMATS;
 const seeds = +process.argv[2] || 1; // more random battles: node test/partner-fields-formats.test.js 5
 
 const on = (format, field, options = {}) => ({ format, preview: b => ok(b.choose('p1', `field ${field}`), 'picked'), ...options });
@@ -27,11 +29,11 @@ const having = (b, id) => active(b).map(p => (p.volatiles[id] ? p.side.id : ''))
 const TESTS = {
 	formats() {
 		is([SINGLES, DOUBLES, FFA, CREST, MIX], ['gen9fields', 'gen9fieldsdoubles', 'gen9fieldsfreeforall', 'gen9randomcrest', 'gen9fieldsmixandmega'], 'ids');
-		const formats = partner.FIELDS_FORMATS.map(id => Dex.formats.get(id));
+		const formats = FORMATS.map(id => Dex.formats.get(id));
 		is(formats.map(f => f.gameType), ['singles', 'doubles', 'freeforall', 'singles', 'singles'], 'how many play');
 		is([...new Set(formats.map(f => f.mod))], ['gen9partner'], 'one dex, that of the other Fangames formats');
 		ok(formats.every(f => !f.searchShow && f.challengeShow && !f.rated && f.section === 'Fangames'), 'challenges, not the ladder');
-		ok(partner.FIELDS_FORMATS.every(id => partner.MUSIC[id] && partner.isFormat(id)), 'known, with music');
+		ok(FORMATS.every(id => partner.MUSIC[id]), 'with music');
 	},
 
 	seeds() {

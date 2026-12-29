@@ -245,7 +245,7 @@ for (const [game, id] of [...Object.keys(partner.GAMES).map(g => [g, partner.for
 	ok(section.every(f => f.section === 'Fangames'), 'the section');
 	same(section.map(f => f.name), [...Object.values(partner.GAMES).map(g => `[Gen 9] ${g.name}`), '[Gen 9] All Fangames', '[Gen 9] Fields', '[Gen 9] Fields Doubles', '[Gen 9] Fields Free-For-All', '[Gen 9] Random Crest', '[Gen 9] Fields Mix and Mega'], 'the formats');
 	const [everything, ...fields] = section.slice(-6);
-	same([section[0].id, everything.id, ...fields.map(f => f.id)], [GAME, FORMAT, ...partner.FIELDS_FORMATS], 'their ids');
+	same([section[0].id, everything.id, ...fields.map(f => f.id)], [GAME, FORMAT, ...partner.FIELDS_FORMATS.filter(partner.isFormat)], 'their ids');
 	// They were "[Gen 9] Partner: Vega" for a day: replays and teams of then are read by the name of now.
 	same(Object.values(partner.OLD_IDS).sort(), section.slice(0, -4).map(f => f.id).sort(), 'an old id for each of that day');
 	for (const [old, id] of Object.entries(partner.OLD_IDS)) {
