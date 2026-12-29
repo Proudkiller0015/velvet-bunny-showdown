@@ -46,6 +46,8 @@
 		const OUT = ['Past', 'Future', 'LGPE', 'Gigantamax'];
 		const here = (thing, table) => thing.exists && (thing.isNonstandard !== 'CAP' || (Array.isArray(table) ? table.includes(thing.name) : thing.name in table)) &&
 			(ruleset.past || (!OUT.includes(thing.isNonstandard) && thing.gen <= ruleset.gen));
+		// (What a Pokemon that is here has is here: Infinity's Zygarde brought its Power Construct along.)
+		const theirOwn = new Set();
 		for (const s of dex.species.all()) {
 			if (!here(s, official.SPECIES) || s.isCosmeticForme || /Gmax$/.test(s.forme) || !s.baseStats.hp) continue;
 			const row = { types: s.types.slice(), bs: {}, weightkg: s.weightkg, abilities: { 0: s.abilities[0] } };
@@ -55,6 +57,7 @@
 			if (s.canGigantamax) row.canGigantamax = s.canGigantamax;
 			if (s.baseSpecies !== s.name) row.baseSpecies = s.baseSpecies;
 			out.SPECIES[s.name] = row;
+			for (const name of [...Object.values(s.abilities), ...(s.requiredItems || [s.requiredItem])]) theirOwn.add(name);
 		}
 		for (const [name, row] of Object.entries(official.SPECIES)) if (/^Aegislash-/.test(name) && out.SPECIES.Aegislash && !out.SPECIES[name]) out.SPECIES[name] = row;
 		for (const name of Object.keys(out.SPECIES)) {
@@ -88,7 +91,7 @@
 		for (const [name, row] of Object.entries(official.MOVES)) if (row.isZ || row.isMax || name === '(No Move)') out.MOVES[name] = row;
 		for (const [table, from, kind] of [['ABILITIES', 'abilities', 'Abilities'], ['ITEMS', 'items', 'Items']]) {
 			for (const thing of dex[from].all()) {
-				if (!here(thing, official[table]) || thing.id === 'noability') continue;
+				if (!(here(thing, official[table]) || theirOwn.has(thing.name)) || thing.id === 'noability') continue;
 				out[table].push(thing.name);
 				out.byId[kind][thing.id] = { kind: kind === 'Items' ? 'Item' : 'Ability', id: thing.id, name: thing.name };
 			}
