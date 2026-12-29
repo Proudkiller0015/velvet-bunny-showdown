@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-3-tqtgax",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Normal",
+		"Verahs"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆Verahs\n|t:|1798564492\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1247\n|player|p2|Verahs|266|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798564493\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Mienshao|Mienshao, L83, F|244/244\n|switch|p2a: Great Tusk|Great Tusk, L77|304/304\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|-message|Verahs forfeited.\n|l|☆Verahs\n|player|p2|\n|\n|win|Bunny Normal\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,9e7f129c35d93e30bfdac691a19e564c\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Normal\",\"avatar\":\"bunny.png\",\"rating\":1247,\"seed\":\"sodium,bd38be5ffcceab5f27874f4624c13c34\"}\n>player p2 {\"name\":\"Verahs\",\"avatar\":\"266\",\"rating\":1000,\"seed\":\"sodium,87058824440cb1a6cad9c0b07cef70e3\"}\n>chat ☆Bunny Normal|Good luck! Playing on **normal**.\n>forcelose p2",
+	"uploadtime": 1798564503
+}
