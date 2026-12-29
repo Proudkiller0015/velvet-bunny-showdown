@@ -8,6 +8,10 @@ window.VelvetPartner = {
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
+		"gen9fieldsdoubles": "",
+		"gen9fieldsfreeforall": "",
+		"gen9randomcrest": "",
+		"gen9fieldsmixandmega": "",
 		"gen9rejuvenationrebornou": "",
 		"gen9rejuvenationreborn": "rejuvenationreborn",
 		"gen9infinity": "infinity",
@@ -44,6 +48,10 @@ window.VelvetPartner = {
 	},
 	"fields": [
 		"gen9fields",
+		"gen9fieldsdoubles",
+		"gen9fieldsfreeforall",
+		"gen9randomcrest",
+		"gen9fieldsmixandmega",
 		"gen9rejuvenationrebornou"
 	],
 	"music": {
@@ -84,6 +92,22 @@ window.VelvetPartner = {
 			"all"
 		],
 		"gen9fields": [
+			"rejuvenation",
+			"reborn"
+		],
+		"gen9fieldsdoubles": [
+			"rejuvenation",
+			"reborn"
+		],
+		"gen9fieldsfreeforall": [
+			"rejuvenation",
+			"reborn"
+		],
+		"gen9randomcrest": [
+			"rejuvenation",
+			"reborn"
+		],
+		"gen9fieldsmixandmega": [
 			"rejuvenation",
 			"reborn"
 		]
