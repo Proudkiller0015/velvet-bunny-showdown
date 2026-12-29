@@ -76,7 +76,8 @@ function benchMon(species, moves, opts = {}) {
 
 console.log('\n--- locked into nothing (the Stockfish stall game, 24 Oct 2026) ---');
 for (const difficulty of ['stockfish', 'champion', 'hard']) {
-	const ai = new BattleAI({ difficulty });
+	// (Hard picks at random now and then, by its cfg.blunder: not here.)
+	const ai = new BattleAI({ difficulty, cfg: { blunder: 0 } });
 	const lockedInto = (name, opts = {}) => {
 		const s = scenario({ me: 'Blissey', myMoves: ['Calm Mind', 'Soft-Boiled', 'Seismic Toss', 'Toxic'], myItem: 'choicescarf', foe: 'Gholdengo', foeMoves: ['Make It Rain', 'Focus Blast'], myHp: opts.hp || 100,
 			bench: [benchMon('Clodsire', ['Earthquake', 'Recover', 'Spikes', 'Poison Jab'])] });
