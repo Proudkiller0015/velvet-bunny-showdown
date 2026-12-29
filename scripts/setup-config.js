@@ -71,6 +71,8 @@ fs.mkdirSync(staticDir, { recursive: true });
 // The copy at /play/ from when this was the alternative. It would shadow the
 // redirect and serve a second, stale client, so it goes.
 fs.rmSync(path.join(staticDir, 'play'), { recursive: true, force: true });
+// Render keeps node_modules from one build to the next, so a page of ours that is gone has to be taken out by name.
+for (const gone of ['credits.html', 'credits.json']) fs.rmSync(path.join(staticDir, gone), { force: true });
 
 if (!stock && fs.existsSync(clientSrc)) {
 	fs.cpSync(clientSrc, staticDir, { recursive: true, force: true });
