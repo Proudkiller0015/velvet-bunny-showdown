@@ -812,6 +812,17 @@
    ]
   },
   {
+   "name": "Raging Bolt",
+   "id": "ragingbolt",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ragingbolt.png",
+   "types": [
+    "Electric",
+    "Dragon"
+   ]
+  },
+  {
    "name": "Scizor-Mega",
    "id": "scizormega",
    "price": 65,
@@ -1365,17 +1376,6 @@
    "types": [
     "Poison",
     "Ground"
-   ]
-  },
-  {
-   "name": "Raging Bolt",
-   "id": "ragingbolt",
-   "price": 50,
-   "tier": "B+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ragingbolt.png",
-   "types": [
-    "Electric",
-    "Dragon"
    ]
   },
   {

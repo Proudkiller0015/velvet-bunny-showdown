@@ -540,6 +540,17 @@ for (const id of Object.keys(OFFICIAL_MOVES)) {
 	const now = rpMoves[id];
 	if (now && now.shortDesc && !OFFICIAL_MOVES[id].shortDesc) changedMoves[id] = now.shortDesc;
 }
+/* And those whose numbers changed: [was, is] for each. Green, and the number itself too, as with stats. */
+const buffedMoves = {};
+for (const [id, was] of Object.entries(OFFICIAL_MOVES)) {
+	const now = rpMoves[id];
+	if (!now || was.isZ || was.isMax) continue;
+	const row = {};
+	for (const key of ['basePower', 'accuracy', 'pp', 'priority']) if (now[key] !== was[key]) row[key] = [was[key], now[key]];
+	const chance = m => (m.secondary && m.secondary.chance) || 0;
+	if (chance(now) !== chance(was)) row.chance = [chance(was), chance(now)];
+	if (Object.keys(row).length) buffedMoves[id] = row;
+}
 
 const file = `/**
  * The buffs, for the client.
@@ -573,6 +584,7 @@ window.VelvetBuffs = {
 \tawakened: ${JSON.stringify(awakened)},
 \trpTms: ${JSON.stringify(rpTms)},
 \tchangedMoves: ${JSON.stringify(changedMoves)},
+\tbuffedMoves: ${JSON.stringify(buffedMoves)},
 \tevents: ${JSON.stringify(events)},
 \tsearchAliases: ${JSON.stringify(searchAliases)},
 \tnewSpecies: ${JSON.stringify(newSpecies)},
@@ -587,7 +599,7 @@ window.VelvetBuffs = {
 
 fs.writeFileSync(OUT, file);
 
-console.log(`${rpTms.length} RP TMs, ${Object.keys(changedMoves).length} moves that work differently`);
+console.log(`${rpTms.length} RP TMs, ${Object.keys(changedMoves).length} moves that work differently, ${Object.keys(buffedMoves).length} with other numbers`);
 console.log(`${Object.keys(bySpecies).length} buffed Pokemon, ${Object.keys(moves).length} moves, ` +
 	`${Object.keys(abilities).length} abilities, ${Object.keys(items).length} items, ` +
 	`${Object.keys(overrides.moves).length + Object.keys(overrides.abilities).length} corrected rows, ` +

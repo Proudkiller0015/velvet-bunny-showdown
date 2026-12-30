@@ -1974,6 +1974,7 @@ const SMALL = {
 	farigiraf: ['teleport'],
 	suicune: ['recover'],
 	lanturn: ['recover'], // the owner, 30 Dec 2026
+	ragingbolt: ['scald'], // the owner, 30 Dec 2026
 	unown: ['hypnowhirl'],
 	// Aura Resonance: Lucario's signature, and Mew's and Mewtwo's (the owner, 28 Oct 2026).
 	lucario: ['auraresonance'],

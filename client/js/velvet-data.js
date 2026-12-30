@@ -3391,16 +3391,33 @@
 			return ((change && change.fresh) || []).concat(awakenedAbilitiesOf(species)).map(window.toID);
 		}, /(<span class="col namecol">)([\s\S]*?)(<\/span>)/, function () { return 'rpability'; });
 
-		// Official moves that work differently here, for whoever learns them, with what they do when hovered.
+		// Official moves we changed, for whoever learns them, with what changed when hovered: yellow if one works
+		// differently, green if only its numbers went up, and those numbers green too, as with stats (the owner, 30 Dec 2026).
+		var NUMBERS = [['basePower', 'Power', 'Power'], ['accuracy', 'Accuracy', 'Accuracy'], ['pp', 'PP', 'PP'], ['priority', 'Priority', ''], ['chance', 'Effect chance', '']];
 		var moveRow = S.prototype.renderMoveRow;
 		S.prototype.renderMoveRow = function (move) {
 			var html = moveRow.apply(this, arguments);
-			var now = RP.on && move && ((window.VelvetBuffs && window.VelvetBuffs.changedMoves) || {})[move.id];
-			if (!now || (this && this.engine && this.engine.dex && this.engine.dex.velvetFan)) return html;
+			var buffs = window.VelvetBuffs || {};
+			if (!RP.on || !move || (this && this.engine && this.engine.dex && this.engine.dex.velvetFan)) return html;
+			var now = (buffs.changedMoves || {})[move.id], numbers = (buffs.buffedMoves || {})[move.id];
+			if (!now && !numbers) return html;
+			var lines = [], worse = false;
+			NUMBERS.forEach(function (n) {
+				var pair = numbers && numbers[n[0]];
+				if (!pair) return;
+				var size = function (v) { return v === true ? 101 : v; };
+				var show = function (v) { return v === true ? 'never misses' : n[0] === 'accuracy' || n[0] === 'chance' ? v + '%' : n[0] === 'pp' ? Math.floor(v * 8 / 5) : v; };
+				var up = size(pair[1]) > size(pair[0]);
+				if (!up) worse = true;
+				lines.push(n[1] + ' ' + show(pair[0]) + ' → ' + show(pair[1]));
+				if (n[2]) html = html.replace(new RegExp('(<em>' + n[2] + '</em><br />)([^<]+)'), function (all, label, value) { return label + '<span class="' + (up ? 'fanup' : 'fandown') + '">' + value + '</span>'; });
+			});
+			if (now) lines.push(now);
+			var kind = now ? 'rpchanged' : worse ? 'fandown' : 'fanup';
 			return html.replace(/<span class="col movenamecol">([\s\S]*?)(?=<\/span>)/, function (all, name) {
-				var title = 'title="Changed in RP: ' + escText(now) + '"';
+				var title = 'title="Changed in RP: ' + escText(lines.join('. ')) + '"';
 				if (/^<span class="rp(?:move|tm)">/.test(name)) return all.replace('<span class="rp', '<span ' + title + ' class="rp');
-				return '<span class="col movenamecol"><span class="rpchanged" ' + title + '>' + name + '</span>';
+				return '<span class="col movenamecol"><span class="' + kind + '" ' + title + '>' + name + '</span>';
 			});
 		};
 
