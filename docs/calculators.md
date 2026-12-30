@@ -22,6 +22,7 @@ its descriptions and knock-out chances work as ever.
 | `client/calc/engine.js` | the simulator and the official data | `scripts/build-calc-engine.js` |
 | `client/calc/<ruleset>.js` | a ruleset's mod and data | the same |
 | `client/calc/gen8.js`, `gen7.js` ... | the older generations a ruleset is laid over | the same |
+| `client/calc/rp-sets.js` | sets for the Pokemon RP changed, before Smogon's on the page and in the panel | the same (`scripts/calc-engine/rp-sets.js`) |
 | `client/js/velvet-calc-rulesets.js` | which there are, and what the page shows for each | the same |
 | `client/calc/official/` and `client/calc.html` | Showdown's calculator | `scripts/build-calc-page.js` |
 

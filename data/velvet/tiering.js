@@ -484,7 +484,7 @@ const TIERS = {
 	 */
 	kyurem: 'UUber',
 	kingambit: 'UUber',
-	gholdengo: 'UUber',
+	gholdengo: 'OU', // back in OU the same day (the owner); still banned from the draft
 	arceusbug: 'UUber',
 	arceuselectric: 'UUber',
 	arceusfighting: 'UUber',

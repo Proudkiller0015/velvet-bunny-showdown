@@ -52,7 +52,9 @@
 		for (const s of dex.species.all()) {
 			if (ruleset.past && !ALL.includes(ruleset.id) && s.natDexTier === 'Illegal') continue; // who isn't in that ruleset (GPT, Touhoumons)
 			if (!here(s, official.SPECIES) || s.isCosmeticForme || /Gmax$/.test(s.forme) || !s.baseStats.hp) continue;
-			const row = { types: s.types.slice(), bs: {}, weightkg: s.weightkg, abilities: { 0: s.abilities[0] } };
+			// (A blank set has this ability: in RP the one RP gave it, if it did.)
+			const given = ruleset.id === 'rp' && Object.values(s.abilities).find(name => name && dex.abilities.get(name).num < 0);
+			const row = { types: s.types.slice(), bs: {}, weightkg: s.weightkg, abilities: { 0: given || s.abilities[0] } };
 			for (const stat of Object.keys(SHORT)) row.bs[SHORT[stat]] = s.baseStats[stat];
 			if (s.nfe || s.evos.length) row.nfe = true;
 			if (s.gender) row.gender = s.gender;
@@ -203,8 +205,27 @@
 		if (now) for (const name of TABLES) calc[name][now.gen] = theirTables[now.gen][name];
 		now = ruleset || null;
 		if (now) for (const name of TABLES) calc[name][now.gen] = now.tables[name];
+		rpSets(id === 'rp');
 	}
-	const fetchRuleset = id => load('engine.js').then(() => Promise.all([id, ...RULESETS.find(r => r.id === id).parts].map(file => load(`${file}.js`))));
+
+	/** The sets of the Pokemon RP changed (calc/rp-sets.js) before Smogon's, while RP is on: theirs know the official one. */
+	const OURS = /^RP /;
+	function rpSets(on) {
+		const lists = window.SETDEX && window.SETDEX[9];
+		if (!lists || !window.VELVET_RP_SETS) return;
+		for (const [name, sets] of Object.entries(window.VELVET_RP_SETS)) {
+			if (!(name in calc.SPECIES[9]) && !lists[name]) continue;
+			const theirs = Object.entries(lists[name] || {}).filter(([set]) => !OURS.test(set));
+			const ours = on ? sets.map(set => [set.name, {
+				level: 100, ability: set.ability, item: set.item, nature: set.nature, teraType: set.tera, moves: set.moves.slice(),
+				evs: Object.fromEntries(Object.entries(set.evs).map(([stat, value]) => [SHORT[stat], value])),
+				...(set.ivs ? { ivs: Object.fromEntries(Object.entries(set.ivs).map(([stat, value]) => [SHORT[stat], value])) } : {}),
+			}]) : [];
+			if (ours.length || theirs.length) lists[name] = Object.fromEntries([...ours, ...theirs]);
+			else delete lists[name];
+		}
+	}
+	const fetchRuleset = id => load('engine.js').then(() => Promise.all([id, ...RULESETS.find(r => r.id === id).parts].concat(id === 'rp' ? 'rp-sets' : []).map(file => load(`${file}.js`))));
 
 	window.VelvetCalc = { use, fetch: fetchRuleset, answer, get ruleset() { return now && now.id; } };
 

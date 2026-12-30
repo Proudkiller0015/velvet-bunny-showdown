@@ -44,6 +44,8 @@ const Frostbite = require('./frostbite.js');
 const Gems = require('./gems.js');
 // Corrosive Gas: poisons too, legal again in RP.
 const CorrosiveGas = require('./corrosive-gas.js');
+// Wrap holds its target as in the first generation.
+const Gen1Wrap = require('./gen1-wrap.js');
 // Pokemon Champions' first balance update, its buffs only (accuracy, Flash Fire, Stalwart, new learners).
 const ChampionsUpdate = require('./champions-update.js');
 // New items for every Pokemon (Ultra Shard).
@@ -113,7 +115,7 @@ exports.pokedex = data => {
 exports.abilities = data => ChampionsUpdate.abilities(Minior.abilities(Touhou.abilities(Collab.abilities(Gourgeist.abilities(CreationTrio.abilities(Stall.abilities(AbyssShrine.abilities(Missingno.abilities(Christmas.abilities(Halloween.abilities(require('./balance-patch-1.js').patchAbsorbers(patchAbilities(unnerfAbilities(Object.assign(data, Abilities)))))))))))))));
 let moveTable = null;
 exports.moves = data => {
-	moveTable = ChampionsUpdate.moves(CorrosiveGas.moves(Touhou.moves(Collab.moves(Gourgeist.moves(CreationTrio.moves(Classic.moves(Frostbite.moves(AbyssShrine.moves(Missingno.moves(Christmas.moves(Halloween.moves(patchMoves(unnerfMoves(Object.assign(data, Moves)))))))))))))));
+	moveTable = ChampionsUpdate.moves(Gen1Wrap.moves(CorrosiveGas.moves(Touhou.moves(Collab.moves(Gourgeist.moves(CreationTrio.moves(Classic.moves(Frostbite.moves(AbyssShrine.moves(Missingno.moves(Christmas.moves(Halloween.moves(patchMoves(unnerfMoves(Object.assign(data, Moves))))))))))))))));
 	teachHerEverything();
 	return moveTable;
 };
@@ -193,7 +195,7 @@ exports.items = data => {
 };
 
 // Field conditions: the Abyss's and the Shrine's terrains (a table no other file here touches).
-exports.conditions = data => Touhou.conditions(Gems.conditions(Frostbite.conditions(AbyssShrine.conditions(data))));
+exports.conditions = data => Gen1Wrap.conditions(Touhou.conditions(Gems.conditions(Frostbite.conditions(AbyssShrine.conditions(data)))));
 
 // The tables are worked on by several hooks, and are done with once all of them have run (rp-mod.js):
 // holding on to them kept a second copy of the whole dex, 8 MB in every process.

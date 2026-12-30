@@ -24,6 +24,18 @@ const calculators = require('../scripts/check-calc/calculators.js');
 const { RULESETS } = require('../scripts/calc-engine/rulesets.js');
 const { dexOf } = require('../scripts/check-calc/battle.js');
 
+// The sets for the Pokemon RP changed: the abilities, items and moves are that Pokemon's.
+{
+	const sets = require('../scripts/calc-engine/rp-sets.js').make();
+	const dex = dexOf('rp');
+	const all = Object.entries(sets).flatMap(([mon, list]) => list.map(set => [mon, set]));
+	const wrong = all.filter(([mon, set]) => {
+		const { abilities } = dex.species.get(mon);
+		return !Object.values(abilities).includes(set.ability) || (set.item && !dex.items.get(set.item).exists) || !set.moves.every(move => dex.moves.get(move).exists) || new Set(set.moves).size !== set.moves.length;
+	});
+	ok(`${all.length} sets for the ${Object.keys(sets).length} Pokemon RP changed`, all.length > 200 && !wrong.length, JSON.stringify(wrong.slice(0, 2)));
+	ok('Torterra has World Turtle', (sets.Torterra || []).length > 0 && sets.Torterra.every(set => set.ability === 'World Turtle'));
+}
 for (const [id, { name, gen }] of Object.entries(RULESETS)) {
 	const calculator = calculators.page(id);
 	// Every Pokemon in the menus, with the stats and types it has in a battle.

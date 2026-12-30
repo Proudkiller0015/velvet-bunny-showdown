@@ -120,6 +120,12 @@ const ABILITIES = {
 		is([b.field.weather, b.me.item, b.me.volatiles.merchantsynthesis.bestStat], ['', 'merchantite', 'atk'], 'without sun or an item');
 		const strong = b.runEvent('ModifyAtk', b.me, b.foe, dex.getActiveMove('dragonclaw'), 1000);
 		is(strong, 1300, '1.3x');
+		// A Mold Breaker besides, and W Seed's gas doesn't stop it.
+		const quake = against => { const f = fight(who('epic', ['splash', 'earthquake'], { nature: 'Adamant' }), against); turn(f, 'move 1 mega'); turn(f, 'move 2'); return f; };
+		const levitating = quake(foe(['splash'], { ability: 'Levitate' }));
+		ok(levitating.foe.hp < levitating.foe.maxhp, 'through Levitate');
+		const seeded = quake(who('wseed', ['splash'], { item: '' }));
+		ok(!seeded.me.ignoringAbility() && seeded.foe.hp < seeded.foe.maxhp, "through W Seed's Wonder Guard");
 		const fast = fight(who('epic', ['splash'], { nature: 'Jolly', evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 252 } }));
 		turn(fast, 'move 1 mega');
 		is([fast.me.volatiles.merchantsynthesis.bestStat, fast.me.getStat('spe')], ['spe', Math.floor(fast.me.getStat('spe', false, true) * 1.5)], 'or 1.5x Speed');
@@ -151,7 +157,7 @@ const ABILITIES = {
 		const at = b.log.findIndex(line => /abilities start at once/.test(line));
 		const entry = b.log.slice(at);
 		ok(at > 0 && entry.length < 20, `${entry.length} lines for all of it`);
-		is([b.me.illusion.name, b.field.weather, b.field.terrain, b.me.getTypes()], ['Cuane', 'primordialsea', 'psychicterrain', ['Psychic']], 'a disguise, a weather, a terrain and its type');
+		is([b.me.illusion.name, b.field.weather, b.field.terrain, b.me.getTypes()], ['Cuane', 'desolateland', 'psychicterrain', ['Psychic']], 'a disguise, a weather, a terrain and its type');
 		is(real.every(id => b.me.hasAbility(id)), true, 'all of them are on');
 		is([b.foe.ignoringAbility(), b.me.ignoringAbility(), b.me.ignoringItem()], [true, false, true], 'its gas is not for itself; Klutz is');
 		turn(b, 'move 1', 'move 2');

@@ -268,7 +268,7 @@ const ABILITIES = {
 		shortDesc: 'Illusion. A foe whose attack has no effect on it faints; the first time, +1 Atk, Sp. Atk and Speed.',
 		desc: 'This Pokemon looks like the last healthy Pokemon of its team until an attack hits it. If a foe uses an attack that has no effect on it because of its type (Normal, Fighting or Ghost), that foe faints, whether this Pokemon is disguised or not. The first time that happens in a battle, its Attack, Special Attack and Speed rise by 1 stage.',
 	},
-	// (Protosynthesis's own effect, always on: `patch`.)
+	// (Protosynthesis's own effect, always on: `patch`. And a Mold Breaker, the owner, 30 Dec 2026.)
 	merchantsynthesis: {
 		name: 'Merchantsynthesis',
 		onStart(pokemon) {
@@ -277,10 +277,14 @@ const ABILITIES = {
 		onEnd(pokemon) {
 			pokemon.removeVolatile('merchantsynthesis');
 		},
+		onModifyMove(move) {
+			move.ignoreAbility = true;
+		},
+		gasproof: true, // (as Merchant Deal: it wouldn't get through W Seed otherwise)
 		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, notransform: 1 },
 		rating: 4,
-		shortDesc: 'Protosynthesis that is always on: its highest stat is 1.3x, or 1.5x if it is Speed.',
-		desc: "This Pokemon's highest stat, stat changes included, is 1.3 times as high, or 1.5 times if it is Speed. It needs neither sun nor Booster Energy.",
+		shortDesc: 'Always-on Protosynthesis (highest stat 1.3x, Speed 1.5x) and Mold Breaker.',
+		desc: "This Pokemon's highest stat, stat changes included, is 1.3 times as high, or 1.5 times if it is Speed. It needs neither sun nor Booster Energy. Its moves and their effects ignore the abilities of other Pokemon that would hinder them, as with Mold Breaker. Neutralizing Gas does not stop it.",
 	},
 	// (Water Bubble's own handlers: `patch`. None of Ogerpon's four, which are "Embody Aspect (Teal)" and so on.)
 	embodyaspect: {

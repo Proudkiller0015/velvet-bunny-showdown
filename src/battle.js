@@ -484,6 +484,14 @@ class BattleState {
 			break;
 		}
 		case '-crit': this.critOn = args[0]; break;
+		// RP's Wrap (data/velvet/gen1-wrap.js): held, it can't move, but it may leave.
+		case 'cant': {
+			if (args[1] !== 'partiallytrapped') break;
+			const id = this.slotOf(args[0]);
+			const mon = id && (id.side === this.myPlayer ? this.mine : this.opponent)[id.slot];
+			if (mon) mon.heldAt = this.turn;
+			break;
+		}
 		// Mean Look, Block, Spider Web: it can't leave while the one that did it stays in.
 		case '-activate': {
 			if (!/trapped/i.test(String(args[1] || ''))) break;

@@ -203,6 +203,8 @@ function apply(dex) {
 		const mine = data[table];
 		if (!mine) continue;
 		for (const [id, change] of Object.entries(d[table])) {
+			// Gen 1 has the real Wrap, which gen1-wrap.js is after.
+			if (table === 'Moves' && id === 'wrap' && dex.currentMod === 'gen1rp') continue;
 			if (change.deleted) { delete mine[id]; continue; }
 			if (change.added) { if (!(id in mine)) mine[id] = change.added; continue; }
 			const entry = mine[id];

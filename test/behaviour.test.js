@@ -91,6 +91,18 @@ for (const difficulty of ['stockfish', 'champion', 'hard']) {
 	check(`${difficulty}: locked into Soft-Boiled at 40%, it heals`, lockedInto('Soft-Boiled', { hp: 40 }), c => /^move 2/.test(c));
 }
 
+console.log('\n--- held by Wrap (data/velvet/gen1-wrap.js) ---');
+{
+	const ai = new BattleAI({ difficulty: 'champion', cfg: { blunder: 0 } });
+	const held = bench => {
+		const s = scenario({ me: 'Snorlax', myMoves: ['Body Slam', 'Earthquake'], foe: 'Serperior', foeMoves: ['Wrap'], bench });
+		s.state.turn = 5;
+		s.state.line(['cant', 'p2a: Snorlax', 'partiallytrapped']);
+		return ai.decide(s.request, s.state);
+	};
+	check('the Ghost comes in', held([benchMon('Clodsire', ['Earthquake']), benchMon('Gengar', ['Shadow Ball'])]), c => /^switch 3/.test(c));
+}
+
 console.log('\n--- setup gating ---');
 {
 	const ai = new BattleAI({ difficulty: 'champion' });

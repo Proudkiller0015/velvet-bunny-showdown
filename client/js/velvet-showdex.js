@@ -168,8 +168,52 @@
 		rp.set(!rp.isOn(), format);
 	}
 
+	/**
+	 * The sets of the Pokemon RP changed (calc/rp-sets.js), as Showdex has its own: Smogon's know only the official one,
+	 * and guess Overgrow for a Torterra with World Turtle. Null while they are on their way; `render` is told.
+	 */
+	var NONE = [];
+	var setsOf = {}, waiting = new Set(), fetching = false, failed = false;
+	function setsFor(format, render) {
+		var id = toID(format);
+		var ruleset = RULESETS.find(function (r) { return r.id === 'rp'; });
+		if (!ruleset || failed || ruleset.formats.indexOf(id) < 0 || /random/.test(id)) return NONE;
+		if (window.VELVET_RP_SETS) return setsOf[id] = setsOf[id] || made(id);
+		waiting.add(render);
+		if (!fetching) {
+			fetching = true;
+			var tell = function () {
+				var all = Array.from(waiting);
+				waiting.clear();
+				all.forEach(function (again) { again(function (n) { return n + 1; }); });
+			};
+			load('rp-sets.js').then(tell, function (error) {
+				failed = true; // Smogon's alone, then
+				console.error('velvet-showdex:', error);
+				tell();
+			});
+		}
+		return null;
+	}
+	function made(id) {
+		var all = function (value, set) { return Object.assign({ hp: value, atk: value, def: value, spa: value, spd: value, spe: value }, set); };
+		var list = [];
+		Object.keys(window.VELVET_RP_SETS).forEach(function (species) {
+			window.VELVET_RP_SETS[species].forEach(function (set) {
+				var key = 'velvet-' + id + '-' + toID(species + set.name);
+				list.push({
+					calcdexId: key, id: key, source: 'smogon', name: set.name, gen: 9, format: id.replace(/^gen9/, ''), speciesForme: species,
+					level: /lc$/.test(id) ? 5 : 100, ability: set.ability, altAbilities: set.abilities.slice(), item: set.item, altItems: [], nature: set.nature,
+					ivs: all(31, set.ivs), evs: all(0, set.evs), moves: set.moves.slice(), altMoves: set.pool.slice(), teraTypes: [set.tera],
+				});
+			});
+		});
+		return list;
+	}
+
 	window.VelvetShowdex = {
 		calculate: calculate,
+		setsFor: setsFor,
 		/** The generation of a fan game's format whose id does not say it. */
 		genOf: function (format) {
 			var fan = window.VelvetPartner && window.VelvetPartner.fan || {}, id = toID(format);

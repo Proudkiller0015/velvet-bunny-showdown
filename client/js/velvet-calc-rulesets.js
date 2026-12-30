@@ -1193,7 +1193,7 @@ window.VELVET_RULESETS = [
 			"Sand Stream": ["sandstorm", ""],
 			"Snow Warning": ["snowscape", ""],
 			"High Tide": ["raindance", ""],
-			"Every Ability": ["primordialsea", "psychicterrain"]
+			"Every Ability": ["desolateland", "psychicterrain"]
 		},
 		"enters": [
 			"Dauntless Shield",

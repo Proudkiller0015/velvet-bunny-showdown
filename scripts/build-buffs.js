@@ -343,6 +343,8 @@ for (const id of require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'classic-m
 // Corrosive Gas poisons too, and RP made it legal again (data/velvet/corrosive-gas.js): an empty isNonstandard,
 // as for Shadow Strike, so the builder stops hiding it as unobtainable.
 for (const id of require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'corrosive-gas.js')).CHANGED_MOVES) overrides.moves[id] = { ...moveRow(Dex.moves.get(id)), isNonstandard: '' };
+// Wrap as in the first generation (data/velvet/gen1-wrap.js).
+for (const id of require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'gen1-wrap.js')).CHANGED_MOVES) overrides.moves[id] = moveRow(Dex.moves.get(id));
 // The creation trio's Shadow Force (data/velvet/creation-trio.js).
 for (const id of require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'creation-trio.js')).CHANGED_MOVES) overrides.moves[id] = moveRow(Dex.moves.get(id));
 // Will-O-Wisp and Thunder Wave never miss for their own type (data/velvet/frostbite.js).

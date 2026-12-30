@@ -4195,6 +4195,28 @@ class BattleAI {
 		}
 
 		/*
+		 * Held by RP's Wrap (data/velvet/gen1-wrap.js): the foe is locked into a Normal move and this
+		 * Pokemon can't act. A Ghost comes in for free and ends it.
+		 */
+		if (!this.cfg.naive && this.cfg.switching && gen.num > 1 && !active.trapped && !active.maybeTrapped) {
+			const held = (state.mine && state.mine['abc'[index]]) || {};
+			if (held.heldAt && held.heldAt >= state.turn - 1) {
+				let ghost = null;
+				for (const [i, p] of request.side.pokemon.entries()) {
+					if (p.active || /fnt/.test(p.condition)) continue;
+					const { types } = PkmnDex.forGen(gen.num).species.get(p.details.split(',')[0]);
+					if (!(types || []).includes('Ghost')) continue;
+					const score = this.benchScore(gen, p, state, field, request, true);
+					if (!ghost || score > ghost.score) ghost = { score, i: i + 1 };
+				}
+				if (ghost) {
+					this.log(`held by Wrap -> the Ghost, switch ${ghost.i}`);
+					return `switch ${ghost.i}`;
+				}
+			}
+		}
+
+		/*
 		 * Locked into one move that does nothing (24 Oct 2026, the owner's game against Stockfish):
 		 * a Blissey holding a Tricked Choice Scarf stayed in clicking Calm Mind, then Soft-Boiled at
 		 * full HP, then Struggled itself to death - stall's own rules kept it in, so this comes first.

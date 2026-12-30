@@ -65,6 +65,20 @@ if (!source.includes('VelvetShowdex.drawn')) {
 	}
 }
 
+// The sets it guesses with: in RP, those of the Pokemon RP changed come before Smogon's, and it waits for them.
+if (!source.includes('VelvetShowdex.setsFor')) {
+	for (const [what, place, instead] of [
+		['the sets of a format', '$=Mv(),y="number"==typeof h&&h>0?{days:h}:null,', '$=Mv(),y="number"==typeof h&&h>0?{days:h}:null,VS=n.useState(0),VL=window.VelvetShowdex&&window.VelvetShowdex.setsFor?window.VelvetShowdex.setsFor(t,VS[1]):[],'],
+		['their place', 'var n=z$((w||[]).filter(function(n){return nf(x,n)}))', 'var n=z$(VL||[]).concat(z$((w||[]).filter(function(n){return nf(x,n)})))'],
+		['when they change', '},[F,I,_,x,f,s,v,H,S,P,w]),X=', '},[F,I,_,x,f,s,v,H,S,P,w,VL]),X='],
+		['waiting for them', 'on=S&&C&&P&&O&&E||!rn&&!tn;', 'on=!!VL&&(S&&C&&P&&O&&E||!rn&&!tn);'],
+	]) {
+		if (source.split(place).length !== 2) throw new Error(`${what}: not found, or more than once`);
+		source = source.replace(place, () => instead);
+		console.log(`  ${what}: done`);
+	}
+}
+
 if (source.includes(MARK)) {
 	console.log('already patched; nothing else to do');
 } else {

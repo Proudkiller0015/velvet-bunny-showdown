@@ -21,8 +21,8 @@ const NOT = ['imposter'];
 let all = null;
 /** Those of the main games: numbered in Showdown's own list. (No Ability is 0, and what CAP made up is below it.) */
 const list = () => (all ||= Object.keys(Dex.data.Abilities).filter(id => Dex.data.Abilities[id].num > 0 && Dex.data.Abilities[id].isNonstandard !== 'CAP' && !NOT.includes(id)));
-/** The order they start in: whoever takes the weather or the terrain last has it. */
-const LAST = ['deltastream', 'desolateland', 'primordialsea', 'neutralizinggas', 'trace'];
+/** The order they start in: whoever takes the weather or the terrain last has it. (Desolate Land's sun: the owner, 30 Dec 2026. Primordial Sea's rain until then.) */
+const LAST = ['deltastream', 'primordialsea', 'desolateland', 'neutralizinggas', 'trace'];
 const order = () => [...list().filter(id => !LAST.includes(id)), ...LAST];
 /** Those of them that have an answer to what the battle asks (a callback's name). */
 const answers = {};

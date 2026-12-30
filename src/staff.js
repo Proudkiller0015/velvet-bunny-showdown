@@ -12,7 +12,7 @@ const FORMAT = 'gen9mtdlsuperstaffbros';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const HAZARDS = ['Stealth Rock', 'Sticky Web', 'Toxic Spikes', 'Spikes'];
 /** Their abilities, as ones the calculator has. */
-const LIKE = { 'Embody Aspect': 'Water Bubble', 'Queen Wrath at Home': 'Mold Breaker', 'Every Ability': 'Mold Breaker', 'Eternal Aura': 'Fairy Aura', 'Bubble Bath': 'Water Absorb', 'Merchant Deal': 'Mold Breaker', 'Golden Web': 'Good as Gold' };
+const LIKE = { 'Embody Aspect': 'Water Bubble', 'Queen Wrath at Home': 'Mold Breaker', 'Every Ability': 'Mold Breaker', 'Eternal Aura': 'Fairy Aura', 'Bubble Bath': 'Water Absorb', 'Merchant Deal': 'Mold Breaker', 'Merchantsynthesis': 'Mold Breaker', 'Golden Web': 'Good as Gold' };
 /** What W Seed's Every Ability stops of an attack that doesn't ignore abilities: Wonder Guard, and who is immune to a type, sound, bullets, priority and one-hit KOs. */
 const ABSORBED = ['Fire', 'Water', 'Electric', 'Grass', 'Ground'];
 const stops = (move, effect) => effect <= 1 || ABSORBED.includes(move.type) || move.priority > 0 || !!move.ohko || !!move.flags.sound || !!move.flags.bullet;
