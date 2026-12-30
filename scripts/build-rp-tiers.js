@@ -54,6 +54,13 @@ for (const s of dex.species.all()) {
 	const tier = currentTier(dex, s);
 	if (!['NFE', 'LC'].includes(tier)) forms[s.id] = tier;
 }
+// And the pre-evolutions strong enough for a tier of their own: the ladder already kept Duraludon and Scyther in NU,
+// Bisharp in UU, but the builder listed them under NFE and LC (the owner, 30 Dec 2026).
+for (const s of dex.species.all()) {
+	if (!s.exists || !s.nfe || out[s.id] || s.num <= 0 || s.battleOnly || /Totem|Gmax|Starter/.test(s.forme) || s.natDexTier === 'Illegal') continue;
+	const tier = currentTier(dex, s);
+	if (!['NFE', 'LC'].includes(tier)) forms[s.id] = tier;
+}
 // The items each RP format bans, so the builder leaves them out of its item list (the owner, 30 Dec 2026).
 // Read from the installed formats, like the rest: run `npm run setup` first.
 const { Dex } = require('pokemon-showdown');

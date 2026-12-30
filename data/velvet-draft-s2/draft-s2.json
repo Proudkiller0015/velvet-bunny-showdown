@@ -536,17 +536,6 @@
    ]
   },
   {
-   "name": "Ursaluna",
-   "id": "ursaluna",
-   "price": 80,
-   "tier": "A+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ursaluna.png",
-   "types": [
-    "Ground",
-    "Normal"
-   ]
-  },
-  {
    "name": "Iron Hands",
    "id": "ironhands",
    "price": 80,
@@ -555,6 +544,17 @@
    "types": [
     "Fighting",
     "Electric"
+   ]
+  },
+  {
+   "name": "Ursaluna",
+   "id": "ursaluna",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ursaluna.png",
+   "types": [
+    "Ground",
+    "Normal"
    ]
   },
   {
@@ -930,16 +930,6 @@
    ]
   },
   {
-   "name": "Clefable",
-   "id": "clefable",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/clefable.png",
-   "types": [
-    "Fairy"
-   ]
-  },
-  {
    "name": "Goodra-Hisui",
    "id": "goodrahisui",
    "price": 65,
@@ -948,6 +938,16 @@
    "types": [
     "Steel",
     "Dragon"
+   ]
+  },
+  {
+   "name": "Clefable",
+   "id": "clefable",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/clefable.png",
+   "types": [
+    "Fairy"
    ]
   },
   {
@@ -1004,17 +1004,6 @@
    ]
   },
   {
-   "name": "Steelix-Mega",
-   "id": "steelixmega",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/steelix-mega.png",
-   "types": [
-    "Steel",
-    "Ground"
-   ]
-  },
-  {
    "name": "Slowking-Galar",
    "id": "slowkinggalar",
    "price": 65,
@@ -1023,6 +1012,17 @@
    "types": [
     "Poison",
     "Psychic"
+   ]
+  },
+  {
+   "name": "Steelix-Mega",
+   "id": "steelixmega",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/steelix-mega.png",
+   "types": [
+    "Steel",
+    "Ground"
    ]
   },
   {
@@ -1668,16 +1668,6 @@
    ]
   },
   {
-   "name": "Mienshao",
-   "id": "mienshao",
-   "price": 40,
-   "tier": "B",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/mienshao.png",
-   "types": [
-    "Fighting"
-   ]
-  },
-  {
    "name": "Sharpedo-Mega",
    "id": "sharpedomega",
    "price": 40,
@@ -1686,6 +1676,16 @@
    "types": [
     "Water",
     "Dark"
+   ]
+  },
+  {
+   "name": "Mienshao",
+   "id": "mienshao",
+   "price": 40,
+   "tier": "B",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/mienshao.png",
+   "types": [
+    "Fighting"
    ]
   },
   {
@@ -2531,6 +2531,17 @@
    ]
   },
   {
+   "name": "Heracross-Mega",
+   "id": "heracrossmega",
+   "price": 30,
+   "tier": "C+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/heracross-mega.png",
+   "types": [
+    "Bug",
+    "Fighting"
+   ]
+  },
+  {
    "name": "Toxtricity",
    "id": "toxtricity",
    "price": 30,
@@ -2550,17 +2561,6 @@
    "types": [
     "Electric",
     "Poison"
-   ]
-  },
-  {
-   "name": "Heracross-Mega",
-   "id": "heracrossmega",
-   "price": 30,
-   "tier": "C+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/heracross-mega.png",
-   "types": [
-    "Bug",
-    "Fighting"
    ]
   },
   {
@@ -2614,6 +2614,17 @@
    "types": [
     "Grass",
     "Ghost"
+   ]
+  },
+  {
+   "name": "Bisharp",
+   "id": "bisharp",
+   "price": 30,
+   "tier": "C+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/bisharp.png",
+   "types": [
+    "Dark",
+    "Steel"
    ]
   },
   {
@@ -3609,16 +3620,6 @@
    ]
   },
   {
-   "name": "Cinccino",
-   "id": "cinccino",
-   "price": 15,
-   "tier": "D",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cinccino.png",
-   "types": [
-    "Normal"
-   ]
-  },
-  {
    "name": "Starmie",
    "id": "starmie",
    "price": 15,
@@ -3627,6 +3628,16 @@
    "types": [
     "Water",
     "Psychic"
+   ]
+  },
+  {
+   "name": "Cinccino",
+   "id": "cinccino",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cinccino.png",
+   "types": [
+    "Normal"
    ]
   },
   {
@@ -3691,6 +3702,17 @@
    "types": [
     "Poison",
     "Psychic"
+   ]
+  },
+  {
+   "name": "Scyther",
+   "id": "scyther",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/scyther.png",
+   "types": [
+    "Bug",
+    "Flying"
    ]
   },
   {
@@ -3993,6 +4015,28 @@
    ]
   },
   {
+   "name": "Duraludon",
+   "id": "duraludon",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/duraludon.png",
+   "types": [
+    "Steel",
+    "Dragon"
+   ]
+  },
+  {
+   "name": "Gligar",
+   "id": "gligar",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gligar.png",
+   "types": [
+    "Ground",
+    "Flying"
+   ]
+  },
+  {
    "name": "Bombirdier",
    "id": "bombirdier",
    "price": 15,
@@ -4198,6 +4242,16 @@
    ]
   },
   {
+   "name": "Porygon2",
+   "id": "porygon2",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/porygon2.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Abomasnow",
    "id": "abomasnow",
    "price": 15,
@@ -4239,6 +4293,16 @@
    "types": [
     "Grass",
     "Psychic"
+   ]
+  },
+  {
+   "name": "Ursaring",
+   "id": "ursaring",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ursaring.png",
+   "types": [
+    "Normal"
    ]
   },
   {
@@ -4292,17 +4356,6 @@
    ]
   },
   {
-   "name": "Aggron",
-   "id": "aggron",
-   "price": 15,
-   "tier": "D",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/aggron.png",
-   "types": [
-    "Steel",
-    "Rock"
-   ]
-  },
-  {
    "name": "Vileplume",
    "id": "vileplume",
    "price": 15,
@@ -4311,6 +4364,17 @@
    "types": [
     "Grass",
     "Poison"
+   ]
+  },
+  {
+   "name": "Aggron",
+   "id": "aggron",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/aggron.png",
+   "types": [
+    "Steel",
+    "Rock"
    ]
   },
   {
@@ -4430,6 +4494,27 @@
    ]
   },
   {
+   "name": "Gurdurr",
+   "id": "gurdurr",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gurdurr.png",
+   "types": [
+    "Fighting"
+   ]
+  },
+  {
+   "name": "Rhydon",
+   "id": "rhydon",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/rhydon.png",
+   "types": [
+    "Ground",
+    "Rock"
+   ]
+  },
+  {
    "name": "Drampa",
    "id": "drampa",
    "price": 15,
@@ -4546,6 +4631,16 @@
    ]
   },
   {
+   "name": "Pikachu",
+   "id": "pikachu",
+   "price": 10,
+   "tier": "E",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/pikachu.png",
+   "types": [
+    "Electric"
+   ]
+  },
+  {
    "name": "Wugtrio",
    "id": "wugtrio",
    "price": 10,
@@ -4629,17 +4724,6 @@
    ]
   },
   {
-   "name": "Dugtrio-Alola",
-   "id": "dugtrioalola",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dugtrio-alola.png",
-   "types": [
-    "Ground",
-    "Steel"
-   ]
-  },
-  {
    "name": "Archeops",
    "id": "archeops",
    "price": 10,
@@ -4648,6 +4732,17 @@
    "types": [
     "Rock",
     "Flying"
+   ]
+  },
+  {
+   "name": "Dugtrio-Alola",
+   "id": "dugtrioalola",
+   "price": 10,
+   "tier": "E",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dugtrio-alola.png",
+   "types": [
+    "Ground",
+    "Steel"
    ]
   },
   {
@@ -4693,16 +4788,6 @@
    ]
   },
   {
-   "name": "Rapidash",
-   "id": "rapidash",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/rapidash.png",
-   "types": [
-    "Fire"
-   ]
-  },
-  {
    "name": "Rapidash-Galar",
    "id": "rapidashgalar",
    "price": 10,
@@ -4711,6 +4796,16 @@
    "types": [
     "Psychic",
     "Fairy"
+   ]
+  },
+  {
+   "name": "Rapidash",
+   "id": "rapidash",
+   "price": 10,
+   "tier": "E",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/rapidash.png",
+   "types": [
+    "Fire"
    ]
   },
   {
@@ -4773,6 +4868,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/typhlosion.png",
    "types": [
     "Fire"
+   ]
+  },
+  {
+   "name": "Basculin-White-Striped",
+   "id": "basculinwhitestriped",
+   "price": 10,
+   "tier": "E",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/basculin-whitestriped.png",
+   "types": [
+    "Water"
    ]
   },
   {
@@ -4839,6 +4944,16 @@
    ]
   },
   {
+   "name": "Primeape",
+   "id": "primeape",
+   "price": 10,
+   "tier": "E",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/primeape.png",
+   "types": [
+    "Fighting"
+   ]
+  },
+  {
    "name": "Jynx",
    "id": "jynx",
    "price": 10,
@@ -4901,6 +5016,17 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/mabosstiff.png",
    "types": [
     "Dark"
+   ]
+  },
+  {
+   "name": "Qwilfish-Hisui",
+   "id": "qwilfishhisui",
+   "price": 10,
+   "tier": "E",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/qwilfish-hisui.png",
+   "types": [
+    "Dark",
+    "Poison"
    ]
   },
   {
@@ -5127,16 +5253,6 @@
    ]
   },
   {
-   "name": "Samurott",
-   "id": "samurott",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/samurott.png",
-   "types": [
-    "Water"
-   ]
-  },
-  {
    "name": "Flapple",
    "id": "flapple",
    "price": 10,
@@ -5145,6 +5261,16 @@
    "types": [
     "Grass",
     "Dragon"
+   ]
+  },
+  {
+   "name": "Samurott",
+   "id": "samurott",
+   "price": 10,
+   "tier": "E",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/samurott.png",
+   "types": [
+    "Water"
    ]
   },
   {
@@ -5528,6 +5654,17 @@
    ]
   },
   {
+   "name": "Doublade",
+   "id": "doublade",
+   "price": 10,
+   "tier": "E",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/doublade.png",
+   "types": [
+    "Steel",
+    "Ghost"
+   ]
+  },
+  {
    "name": "Sunflora",
    "id": "sunflora",
    "price": 10,
@@ -5620,6 +5757,28 @@
    ]
   },
   {
+   "name": "Sneasel-Hisui",
+   "id": "sneaselhisui",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sneasel-hisui.png",
+   "types": [
+    "Fighting",
+    "Poison"
+   ]
+  },
+  {
+   "name": "Sneasel",
+   "id": "sneasel",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sneasel.png",
+   "types": [
+    "Dark",
+    "Ice"
+   ]
+  },
+  {
    "name": "Persian-Alola",
    "id": "persianalola",
    "price": 5,
@@ -5680,6 +5839,16 @@
    "types": [
     "Grass",
     "Fighting"
+   ]
+  },
+  {
+   "name": "Electabuzz",
+   "id": "electabuzz",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/electabuzz.png",
+   "types": [
+    "Electric"
    ]
   },
   {
@@ -5764,6 +5933,17 @@
    "types": [
     "Normal",
     "Flying"
+   ]
+  },
+  {
+   "name": "Mr. Mime-Galar",
+   "id": "mrmimegalar",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/mrmime-galar.png",
+   "types": [
+    "Ice",
+    "Psychic"
    ]
   },
   {
@@ -5856,6 +6036,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/pachirisu.png",
    "types": [
     "Electric"
+   ]
+  },
+  {
+   "name": "Magmar",
+   "id": "magmar",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/magmar.png",
+   "types": [
+    "Fire"
    ]
   },
   {
@@ -5976,6 +6166,27 @@
    ]
   },
   {
+   "name": "Golbat",
+   "id": "golbat",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/golbat.png",
+   "types": [
+    "Poison",
+    "Flying"
+   ]
+  },
+  {
+   "name": "Vigoroth",
+   "id": "vigoroth",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/vigoroth.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Furret",
    "id": "furret",
    "price": 5,
@@ -6060,6 +6271,36 @@
    ]
   },
   {
+   "name": "Seadra",
+   "id": "seadra",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/seadra.png",
+   "types": [
+    "Water"
+   ]
+  },
+  {
+   "name": "Misdreavus",
+   "id": "misdreavus",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/misdreavus.png",
+   "types": [
+    "Ghost"
+   ]
+  },
+  {
+   "name": "Stantler",
+   "id": "stantler",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/stantler.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Cherrim",
    "id": "cherrim",
    "price": 5,
@@ -6102,6 +6343,16 @@
    ]
   },
   {
+   "name": "Passimian",
+   "id": "passimian",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/passimian.png",
+   "types": [
+    "Fighting"
+   ]
+  },
+  {
    "name": "Drifblim",
    "id": "drifblim",
    "price": 5,
@@ -6110,16 +6361,6 @@
    "types": [
     "Ghost",
     "Flying"
-   ]
-  },
-  {
-   "name": "Passimian",
-   "id": "passimian",
-   "price": 5,
-   "tier": "F",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/passimian.png",
-   "types": [
-    "Fighting"
    ]
   },
   {
@@ -6175,16 +6416,6 @@
    ]
   },
   {
-   "name": "Glalie",
-   "id": "glalie",
-   "price": 5,
-   "tier": "F",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/glalie.png",
-   "types": [
-    "Ice"
-   ]
-  },
-  {
    "name": "Phione",
    "id": "phione",
    "price": 5,
@@ -6192,6 +6423,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/phione.png",
    "types": [
     "Water"
+   ]
+  },
+  {
+   "name": "Glalie",
+   "id": "glalie",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/glalie.png",
+   "types": [
+    "Ice"
    ]
   },
   {
@@ -6375,6 +6616,17 @@
    ]
   },
   {
+   "name": "Magneton",
+   "id": "magneton",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/magneton.png",
+   "types": [
+    "Electric",
+    "Steel"
+   ]
+  },
+  {
    "name": "Butterfree",
    "id": "butterfree",
    "price": 5,
@@ -6499,16 +6751,6 @@
    ]
   },
   {
-   "name": "Oinkologne-F",
-   "id": "oinkolognef",
-   "price": 5,
-   "tier": "F",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/oinkologne-f.png",
-   "types": [
-    "Normal"
-   ]
-  },
-  {
    "name": "Beautifly",
    "id": "beautifly",
    "price": 5,
@@ -6530,6 +6772,16 @@
    ]
   },
   {
+   "name": "Oinkologne-F",
+   "id": "oinkolognef",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/oinkologne-f.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Dustox",
    "id": "dustox",
    "price": 5,
@@ -6548,6 +6800,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/weezing.png",
    "types": [
     "Poison"
+   ]
+  },
+  {
+   "name": "Tangela",
+   "id": "tangela",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/tangela.png",
+   "types": [
+    "Grass"
    ]
   },
   {
@@ -6614,6 +6876,16 @@
    ]
   },
   {
+   "name": "Type: Null",
+   "id": "typenull",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/typenull.png",
+   "types": [
+    "Normal"
+   ]
+  },
+  {
    "name": "Clawitzer",
    "id": "clawitzer",
    "price": 5,
@@ -6653,6 +6925,17 @@
    "types": [
     "Grass",
     "Flying"
+   ]
+  },
+  {
+   "name": "Piloswine",
+   "id": "piloswine",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/piloswine.png",
+   "types": [
+    "Ice",
+    "Ground"
    ]
   },
   {
@@ -6974,17 +7257,6 @@
    ]
   },
   {
-   "name": "Bastiodon",
-   "id": "bastiodon",
-   "price": 5,
-   "tier": "F",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/bastiodon.png",
-   "types": [
-    "Rock",
-    "Steel"
-   ]
-  },
-  {
    "name": "Shiinotic",
    "id": "shiinotic",
    "price": 5,
@@ -6996,6 +7268,27 @@
    ]
   },
   {
+   "name": "Bastiodon",
+   "id": "bastiodon",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/bastiodon.png",
+   "types": [
+    "Rock",
+    "Steel"
+   ]
+  },
+  {
+   "name": "Dusclops",
+   "id": "dusclops",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dusclops.png",
+   "types": [
+    "Ghost"
+   ]
+  },
+  {
    "name": "Greedent",
    "id": "greedent",
    "price": 5,
@@ -7003,6 +7296,17 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/greedent.png",
    "types": [
     "Normal"
+   ]
+  },
+  {
+   "name": "Ferroseed",
+   "id": "ferroseed",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ferroseed.png",
+   "types": [
+    "Grass",
+    "Steel"
    ]
   },
   {
@@ -7017,16 +7321,6 @@
    ]
   },
   {
-   "name": "Pikachu",
-   "id": "pikachu",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/pikachu.png",
-   "types": [
-    "Electric"
-   ]
-  },
-  {
    "name": "Kadabra",
    "id": "kadabra",
    "price": 2,
@@ -7034,16 +7328,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/kadabra.png",
    "types": [
     "Psychic"
-   ]
-  },
-  {
-   "name": "Electabuzz",
-   "id": "electabuzz",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/electabuzz.png",
-   "types": [
-    "Electric"
    ]
   },
   {
@@ -7055,17 +7339,6 @@
    "types": [
     "Dragon",
     "Ghost"
-   ]
-  },
-  {
-   "name": "Mr. Mime-Galar",
-   "id": "mrmimegalar",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/mrmime-galar.png",
-   "types": [
-    "Ice",
-    "Psychic"
    ]
   },
   {
@@ -7101,16 +7374,6 @@
    ]
   },
   {
-   "name": "Primeape",
-   "id": "primeape",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/primeape.png",
-   "types": [
-    "Fighting"
-   ]
-  },
-  {
    "name": "Grovyle",
    "id": "grovyle",
    "price": 2,
@@ -7131,13 +7394,13 @@
    ]
   },
   {
-   "name": "Magmar",
-   "id": "magmar",
+   "name": "Drizzile",
+   "id": "drizzile",
    "price": 2,
    "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/magmar.png",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/drizzile.png",
    "types": [
-    "Fire"
+    "Water"
    ]
   },
   {
@@ -7151,52 +7414,11 @@
    ]
   },
   {
-   "name": "Drizzile",
-   "id": "drizzile",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/drizzile.png",
-   "types": [
-    "Water"
-   ]
-  },
-  {
-   "name": "Vigoroth",
-   "id": "vigoroth",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/vigoroth.png",
-   "types": [
-    "Normal"
-   ]
-  },
-  {
-   "name": "Golbat",
-   "id": "golbat",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/golbat.png",
-   "types": [
-    "Poison",
-    "Flying"
-   ]
-  },
-  {
    "name": "Poliwhirl",
    "id": "poliwhirl",
    "price": 2,
    "tier": "NFE",
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/poliwhirl.png",
-   "types": [
-    "Water"
-   ]
-  },
-  {
-   "name": "Seadra",
-   "id": "seadra",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/seadra.png",
    "types": [
     "Water"
    ]
@@ -7276,16 +7498,6 @@
    ]
   },
   {
-   "name": "Quilava",
-   "id": "quilava",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/quilava.png",
-   "types": [
-    "Fire"
-   ]
-  },
-  {
    "name": "Skiploom",
    "id": "skiploom",
    "price": 2,
@@ -7294,6 +7506,16 @@
    "types": [
     "Grass",
     "Flying"
+   ]
+  },
+  {
+   "name": "Quilava",
+   "id": "quilava",
+   "price": 2,
+   "tier": "NFE",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/quilava.png",
+   "types": [
+    "Fire"
    ]
   },
   {
@@ -7379,28 +7601,6 @@
    "types": [
     "Normal",
     "Flying"
-   ]
-  },
-  {
-   "name": "Bisharp",
-   "id": "bisharp",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/bisharp.png",
-   "types": [
-    "Dark",
-    "Steel"
-   ]
-  },
-  {
-   "name": "Magneton",
-   "id": "magneton",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/magneton.png",
-   "types": [
-    "Electric",
-    "Steel"
    ]
   },
   {
@@ -7520,16 +7720,6 @@
    ]
   },
   {
-   "name": "Porygon2",
-   "id": "porygon2",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/porygon2.png",
-   "types": [
-    "Normal"
-   ]
-  },
-  {
    "name": "Luxio",
    "id": "luxio",
    "price": 2,
@@ -7540,16 +7730,6 @@
    ]
   },
   {
-   "name": "Dewott",
-   "id": "dewott",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dewott.png",
-   "types": [
-    "Water"
-   ]
-  },
-  {
    "name": "Sliggoo",
    "id": "sliggoo",
    "price": 2,
@@ -7557,6 +7737,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sliggoo.png",
    "types": [
     "Dragon"
+   ]
+  },
+  {
+   "name": "Dewott",
+   "id": "dewott",
+   "price": 2,
+   "tier": "NFE",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dewott.png",
+   "types": [
+    "Water"
    ]
   },
   {
@@ -7663,16 +7853,6 @@
    ]
   },
   {
-   "name": "Ursaring",
-   "id": "ursaring",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ursaring.png",
-   "types": [
-    "Normal"
-   ]
-  },
-  {
    "name": "Weepinbell",
    "id": "weepinbell",
    "price": 2,
@@ -7738,17 +7918,6 @@
    ]
   },
   {
-   "name": "Piloswine",
-   "id": "piloswine",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/piloswine.png",
-   "types": [
-    "Ice",
-    "Ground"
-   ]
-  },
-  {
    "name": "Brionne",
    "id": "brionne",
    "price": 2,
@@ -7790,16 +7959,6 @@
    ]
   },
   {
-   "name": "Klang",
-   "id": "klang",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/klang.png",
-   "types": [
-    "Steel"
-   ]
-  },
-  {
    "name": "Kirlia",
    "id": "kirlia",
    "price": 2,
@@ -7819,6 +7978,16 @@
    "types": [
     "Water",
     "Grass"
+   ]
+  },
+  {
+   "name": "Klang",
+   "id": "klang",
+   "price": 2,
+   "tier": "NFE",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/klang.png",
+   "types": [
+    "Steel"
    ]
   },
   {
@@ -7927,27 +8096,6 @@
    ]
   },
   {
-   "name": "Gurdurr",
-   "id": "gurdurr",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gurdurr.png",
-   "types": [
-    "Fighting"
-   ]
-  },
-  {
-   "name": "Rhydon",
-   "id": "rhydon",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/rhydon.png",
-   "types": [
-    "Ground",
-    "Rock"
-   ]
-  },
-  {
    "name": "Gloom",
    "id": "gloom",
    "price": 2,
@@ -7966,17 +8114,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/eelektrik.png",
    "types": [
     "Electric"
-   ]
-  },
-  {
-   "name": "Lairon",
-   "id": "lairon",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/lairon.png",
-   "types": [
-    "Steel",
-    "Rock"
    ]
   },
   {
@@ -7999,6 +8136,17 @@
    "types": [
     "Steel",
     "Dragon"
+   ]
+  },
+  {
+   "name": "Lairon",
+   "id": "lairon",
+   "price": 2,
+   "tier": "NFE",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/lairon.png",
+   "types": [
+    "Steel",
+    "Rock"
    ]
   },
   {
@@ -8052,17 +8200,6 @@
    "types": [
     "Bug",
     "Electric"
-   ]
-  },
-  {
-   "name": "Doublade",
-   "id": "doublade",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/doublade.png",
-   "types": [
-    "Steel",
-    "Ghost"
    ]
   },
   {
@@ -8160,16 +8297,6 @@
    ]
   },
   {
-   "name": "Dusclops",
-   "id": "dusclops",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dusclops.png",
-   "types": [
-    "Ghost"
-   ]
-  },
-  {
    "name": "Boldore",
    "id": "boldore",
    "price": 2,
@@ -8211,39 +8338,6 @@
    ]
   },
   {
-   "name": "Sneasel-Hisui",
-   "id": "sneaselhisui",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sneasel-hisui.png",
-   "types": [
-    "Fighting",
-    "Poison"
-   ]
-  },
-  {
-   "name": "Sneasel",
-   "id": "sneasel",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sneasel.png",
-   "types": [
-    "Dark",
-    "Ice"
-   ]
-  },
-  {
-   "name": "Scyther",
-   "id": "scyther",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/scyther.png",
-   "types": [
-    "Bug",
-    "Flying"
-   ]
-  },
-  {
    "name": "Voltorb",
    "id": "voltorb",
    "price": 1,
@@ -8262,16 +8356,6 @@
    "types": [
     "Electric",
     "Grass"
-   ]
-  },
-  {
-   "name": "Basculin-White-Striped",
-   "id": "basculinwhitestriped",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/basculin-whitestriped.png",
-   "types": [
-    "Water"
    ]
   },
   {
@@ -8377,48 +8461,6 @@
    ]
   },
   {
-   "name": "Qwilfish-Hisui",
-   "id": "qwilfishhisui",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/qwilfish-hisui.png",
-   "types": [
-    "Dark",
-    "Poison"
-   ]
-  },
-  {
-   "name": "Misdreavus",
-   "id": "misdreavus",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/misdreavus.png",
-   "types": [
-    "Ghost"
-   ]
-  },
-  {
-   "name": "Stantler",
-   "id": "stantler",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/stantler.png",
-   "types": [
-    "Normal"
-   ]
-  },
-  {
-   "name": "Duraludon",
-   "id": "duraludon",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/duraludon.png",
-   "types": [
-    "Steel",
-    "Dragon"
-   ]
-  },
-  {
    "name": "Buneary",
    "id": "buneary",
    "price": 1,
@@ -8426,17 +8468,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/buneary.png",
    "types": [
     "Normal"
-   ]
-  },
-  {
-   "name": "Gligar",
-   "id": "gligar",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gligar.png",
-   "types": [
-    "Ground",
-    "Flying"
    ]
   },
   {
@@ -8892,17 +8923,6 @@
    ]
   },
   {
-   "name": "Onix",
-   "id": "onix",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/onix.png",
-   "types": [
-    "Rock",
-    "Ground"
-   ]
-  },
-  {
    "name": "Helioptile",
    "id": "helioptile",
    "price": 1,
@@ -8911,6 +8931,17 @@
    "types": [
     "Electric",
     "Normal"
+   ]
+  },
+  {
+   "name": "Onix",
+   "id": "onix",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/onix.png",
+   "types": [
+    "Rock",
+    "Ground"
    ]
   },
   {
@@ -9276,16 +9307,6 @@
    ]
   },
   {
-   "name": "Tangela",
-   "id": "tangela",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/tangela.png",
-   "types": [
-    "Grass"
-   ]
-  },
-  {
    "name": "Pawniard",
    "id": "pawniard",
    "price": 1,
@@ -9534,16 +9555,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/riolu.png",
    "types": [
     "Fighting"
-   ]
-  },
-  {
-   "name": "Type: Null",
-   "id": "typenull",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/typenull.png",
-   "types": [
-    "Normal"
    ]
   },
   {
@@ -10578,16 +10589,6 @@
    ]
   },
   {
-   "name": "Cufant",
-   "id": "cufant",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cufant.png",
-   "types": [
-    "Steel"
-   ]
-  },
-  {
    "name": "Ralts",
    "id": "ralts",
    "price": 1,
@@ -10596,6 +10597,16 @@
    "types": [
     "Psychic",
     "Fairy"
+   ]
+  },
+  {
+   "name": "Cufant",
+   "id": "cufant",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/cufant.png",
+   "types": [
+    "Steel"
    ]
   },
   {
@@ -11122,16 +11133,6 @@
    ]
   },
   {
-   "name": "Klink",
-   "id": "klink",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/klink.png",
-   "types": [
-    "Steel"
-   ]
-  },
-  {
    "name": "Spinarak",
    "id": "spinarak",
    "price": 1,
@@ -11163,13 +11164,13 @@
    ]
   },
   {
-   "name": "Nosepass",
-   "id": "nosepass",
+   "name": "Klink",
+   "id": "klink",
    "price": 1,
    "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/nosepass.png",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/klink.png",
    "types": [
-    "Rock"
+    "Steel"
    ]
   },
   {
@@ -11214,6 +11215,16 @@
    ]
   },
   {
+   "name": "Nosepass",
+   "id": "nosepass",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/nosepass.png",
+   "types": [
+    "Rock"
+   ]
+  },
+  {
    "name": "Beldum",
    "id": "beldum",
    "price": 1,
@@ -11246,17 +11257,6 @@
    ]
   },
   {
-   "name": "Aron",
-   "id": "aron",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/aron.png",
-   "types": [
-    "Steel",
-    "Rock"
-   ]
-  },
-  {
    "name": "Shieldon",
    "id": "shieldon",
    "price": 1,
@@ -11286,6 +11286,17 @@
    "types": [
     "Grass",
     "Normal"
+   ]
+  },
+  {
+   "name": "Aron",
+   "id": "aron",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/aron.png",
+   "types": [
+    "Steel",
+    "Rock"
    ]
   },
   {
@@ -11760,17 +11771,6 @@
    ]
   },
   {
-   "name": "Ferroseed",
-   "id": "ferroseed",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ferroseed.png",
-   "types": [
-    "Grass",
-    "Steel"
-   ]
-  },
-  {
    "name": "Gossifleur",
    "id": "gossifleur",
    "price": 1,
@@ -11868,13 +11868,13 @@
    "why": "Mythical"
   },
   {
-   "name": "Sneasler",
-   "id": "sneasler",
+   "name": "Starmie-Mega",
+   "id": "starmiemega",
    "why": "Banned by the league"
   },
   {
-   "name": "Starmie-Mega",
-   "id": "starmiemega",
+   "name": "Sneasler",
+   "id": "sneasler",
    "why": "Banned by the league"
   },
   {
@@ -11943,13 +11943,13 @@
    "why": "Banned by the league"
   },
   {
-   "name": "Blaziken-Mega",
-   "id": "blazikenmega",
+   "name": "Volcarona",
+   "id": "volcarona",
    "why": "Banned by the league"
   },
   {
-   "name": "Volcarona",
-   "id": "volcarona",
+   "name": "Blaziken-Mega",
+   "id": "blazikenmega",
    "why": "Banned by the league"
   },
   {
