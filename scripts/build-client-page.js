@@ -125,7 +125,8 @@ function build(upstream) {
 <script src="js/velvet-matchmaking.js"></script>
 <script src="js/velvet-roster.js"></script>`);
 
-	// What this server is, in the panel their news would have been in.
+	// What this server is, in the panel their news would have been in. (As many </div> as are taken out: with one more, the
+	// menu and the footer fall out of the wrapper, and on a phone the footer's links lie across the battle form.)
 	html = html.replace(
 		/<div class="pm-log" style="max-height:none">[\s\S]*?<\/div>\s*<\/div>/,
 		`<div class="pm-log" style="max-height:none">
@@ -138,8 +139,7 @@ function build(upstream) {
 						without one.</p>
 						<p>The damage calculator is at <a href="/calc">/calc</a> - Showdown's own,
 						with this server's Pok&eacute;mon, moves, abilities and items in it.</p></div>
-					</div>
-				</div>`
+					</div>`
 	);
 
 	// Showdex and the service worker, last: both want the client to exist first.
