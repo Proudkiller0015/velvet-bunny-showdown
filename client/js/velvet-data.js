@@ -754,7 +754,7 @@
 		var caughtIn = installCaughtMark();
 		var ppIn = installTouhouPP();
 		var trIn = installTrickRoomTurns();
-		var moemonIn = trIn && installMoemonDetails() && installMoemonPicker() && installMoemonSetting() && installAwakenedColumn();
+		var moemonIn = trIn && installMoemonDetails() && installMoemonPicker() && installMoemonSetting() && installAwakenedColumn() && installChangeMarks();
 		return moemonIn && ppIn && caughtIn && switchIn && tableIn && orderIn && spritesIn && iconIn && builderIn && tipsIn && rpIn &&
 			cutIn && listIn && buffsIn && abilitiesIn && itemIn && sigItemIn && powerIn && dmaxIn && awakenedIn && textIn && zMaxIn && eternaIn && defaultIn && bagIn && usefulIn && frbIn && sureIn && gemIn;
 	}
@@ -2795,6 +2795,9 @@
 					// their real entries stop at '...9pq' and a buff written without
 					// the 'a' is listed in National Dex and invisible everywhere else.
 					if (!learnset[added[k]] || learnset[added[k]] === '9a') rpSet(learnset, added[k], '9a', false, lateMoves.indexOf(added[k]) >= 0);
+					// Known from an older game that can't bring it along (Rock Climb, a Gen 4 HM): the server
+					// has it from generation 9 as well, and the builder listed it for none of its 43 Pokemon.
+					else if (learnset[added[k]].indexOf('9') < 0) rpSet(learnset, added[k], learnset[added[k]] + '9a', false, lateMoves.indexOf(added[k]) >= 0);
 				}
 			}
 			// Paired moves: every Hard Press learner also gets Anvil Drop, and only the
@@ -3081,6 +3084,183 @@
 				}
 			} catch (e) { /* the row draws as it was */ }
 			return original.apply(this, arguments);
+		};
+		return true;
+	}
+
+	/*
+	 * What RP changed about a Pokemon, seen the way the Rebalanced formats show theirs
+	 * (velvet-fangame.js, whose classes these are): changed stats green or red, a changed type
+	 * outlined, Awakened abilities and moves green, and a star that says it in a line, with only
+	 * how many moves are new (the owner, 30 Dec 2026). What it was before is what rpSet put aside,
+	 * so nothing here has to be kept up to date by hand.
+	 */
+	var STAT_NAMES = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
+	function escText(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+	function abilityNames(slots) {
+		var out = [];
+		for (var slot in slots || {}) if (slots[slot] && out.indexOf(slots[slot]) < 0) out.push(slots[slot]);
+		return out;
+	}
+	/** The Awakened abilities a list shows for it: its own, or for a Mega without any its base's. */
+	function awakenedAbilitiesOf(species) {
+		var buffs = window.VelvetBuffs;
+		if (!buffs || !buffs.get || !species) return [];
+		var record = buffs.get(species.id);
+		if (!record || !record.abilities.length) record = buffs.get(baseFormOf(species.id));
+		return (record && record.abilities) || [];
+	}
+	/** The row whose fields rpSet changed for this Pokemon, by id. */
+	var changedRows = null, changedRowsSeen = 0;
+	function changedRow(id) {
+		if (!changedRows || changedRowsSeen !== RP.rows.length) {
+			changedRows = {};
+			changedRowsSeen = RP.rows.length;
+			for (var i = 0; i < RP.rows.length; i++) if (RP.rows[i][0] === 'BattlePokedex') changedRows[RP.rows[i][1]] = RP.rows[i][2];
+		}
+		return changedRows[id];
+	}
+	/** Its Awakened moves it can be given; the draft has none of those that came after it was frozen. */
+	function newMovesOf(species) {
+		var tables = (window.BattleTeambuilderTable && window.BattleTeambuilderTable.learnsets) || {}, rows = [];
+		for (var at = species.id, steps = 0; at && steps < 6; steps++) {
+			if (tables[at]) rows.push(tables[at]);
+			at = baseFormOf(at) || prevoOf(at) || (steps ? '' : window.toID(species.baseSpecies));
+		}
+		// (Hard Press became Anvil Drop for most: no longer theirs.)
+		var moves = buffedMovesFor(species.id).filter(function (move) { return rows.some(function (row) { return row[move]; }); });
+		if (!RP.draft) return moves;
+		var buffs = window.VelvetBuffs, late = {};
+		for (var id = species.id, guard = 0; id && guard < 5; guard++, id = baseFormOf(id) || prevoOf(id)) {
+			var record = buffs.get(id);
+			((record && record.late) || []).forEach(function (move) { late[move] = true; });
+		}
+		return moves.filter(function (move) { return !late[move]; });
+	}
+	/** { types: [was, is], stats: { spa: [was, is] }, abilities: [was, is], awakened: [names] }, or null for nothing. */
+	function rpChange(species) {
+		if (!RP.on || !species || !species.exists || !patchIndex) return null;
+		var id = species.isCosmeticForme ? window.toID(species.baseSpecies) : species.id;
+		var row = changedRow(id), patches = row && patchIndex.get(row);
+		var out = { stats: {}, awakened: [] }, any = false;
+		// What the page shows is what counts: an older generation's own number is not one of ours.
+		var types = patches && patches.types && patches.types.old;
+		if (types && species.types && types.join('/') !== species.types.join('/')) { out.types = [types.join('/'), species.types.join('/')]; any = true; }
+		var stats = patches && patches.baseStats && patches.baseStats.old;
+		for (var stat in STAT_NAMES) {
+			if (!stats || !species.baseStats || !stats[stat] || stats[stat] === species.baseStats[stat]) continue;
+			out.stats[stat] = [stats[stat], species.baseStats[stat]];
+			any = true;
+		}
+		if (patches && patches.abilities && patches.abilities.had) {
+			var was = abilityNames(patches.abilities.old), is = abilityNames(species.abilities);
+			var gone = was.filter(function (name) { return is.indexOf(name) < 0; });
+			var came = is.filter(function (name) { return was.indexOf(name) < 0; });
+			if (gone.length) out.abilities = [was.join(' / '), is.join(' / ')];
+			else out.awakened = came;
+			if (gone.length || came.length) any = true;
+			out.fresh = came;
+		}
+		return any ? out : null;
+	}
+	/** In a line: "Type Electric → Electric/Dark, Awakened ability Prankster, +14 new moves". */
+	function rpChangeLine(species, change, withMoves) {
+		var out = [];
+		if (change && change.types) out.push('Type ' + change.types.join(' → '));
+		for (var stat in (change && change.stats) || {}) out.push(STAT_NAMES[stat] + ' ' + change.stats[stat].join(' → '));
+		if (change && change.abilities) out.push((/ \/ /.test(change.abilities.join()) ? 'Abilities ' : 'Ability ') + change.abilities.join(' → '));
+		if (change && change.awakened.length) out.push('Awakened ' + (change.awakened.length > 1 ? 'abilities ' : 'ability ') + change.awakened.join(', '));
+		var moves = withMoves && RP.on && species && species.exists ? newMovesOf(species).length : 0;
+		if (moves) out.push('+' + moves + ' new move' + (moves > 1 ? 's' : ''));
+		return out.join(', ');
+	}
+	function rpNote(species) {
+		var line = rpChangeLine(species, rpChange(species), true);
+		var html = escText(line).replace(/Awakened abilit(?:y|ies) [^,]+(?:, (?!\+)[^,]+)*/, function (all) { return '<span class="fanup">' + all + '</span>'; });
+		return line && '<p class="fanchange" title="' + escText(line) + '"><strong>' + escText(species.name) + ' in RP:</strong> ' + html + '</p>';
+	}
+	function installChangeMarks() {
+		var S = window.BattleSearch, T = window.BattleTypedSearch, B = window.TeambuilderRoom, tips = window.BattleTooltips;
+		if (!S || !S.prototype.renderPokemonRow || !T || !B || !tips || !window.Dex) return false;
+		// Over the Awakened column, which moves those abilities to where they are drawn.
+		if (!S.prototype.__velvetAwakenedCol) return false;
+		if (S.prototype.__velvetChangeMarks) return true;
+		S.prototype.__velvetChangeMarks = true;
+		var green = function (text) { return '<span class="fanup">' + text + '</span>'; };
+
+		var pokemonRow = S.prototype.renderPokemonRow;
+		S.prototype.renderPokemonRow = function (pokemon) {
+			var html = pokemonRow.apply(this, arguments);
+			var dex = this && this.engine && this.engine.dex;
+			if (!RP.on || !pokemon || !pokemon.id || (dex && (dex.velvetFan))) return html;
+			try {
+				var change = rpChange(pokemon);
+				var line = rpChangeLine(pokemon, change, true);
+				if (line) html = html.replace('<a', function () { return '<a title="' + escText(line) + '"'; });
+				if (change) html = html.replace(/(<span class="col pokemonnamecol"[^>]*>)([\s\S]*?)(<\/span>)/, '$1$2<sup class="fanmark">*</sup>$3');
+				for (var stat in (change && change.stats) || {}) {
+					var name = '<em>' + STAT_NAMES[stat] + '</em><br />', was = change.stats[stat][0], is = change.stats[stat][1];
+					html = html.replace(name + is + '<', name + '<span class="' + (is > was ? 'fanup' : 'fandown') + '">' + is + '</span><');
+				}
+				if (change && change.types) html = html.replace('class="col typecol"', 'class="col typecol fannew"');
+				var fresh = ((change && change.fresh) || []).concat(awakenedAbilitiesOf(pokemon));
+				if (fresh.length) {
+					html = html.replace(/(<span class="col (?:two)?abilitycol[^>]*>)([\s\S]*?)(<\/span>)/g, function (all, open, text, close) {
+						return open + text.split(/(<br \/>|\(|\)| \/ )/).map(function (part) { return part && fresh.indexOf(part) >= 0 ? green(part) : part; }).join('') + close;
+					});
+				}
+			} catch (e) { /* the row draws as it was */ }
+			return html;
+		};
+
+		// The Awakened ones of the Pokemon being edited, in its moves and its abilities.
+		var mark = function (method, listOf, column) {
+			var original = S.prototype[method];
+			if (!original) return;
+			S.prototype[method] = function (row) {
+				var html = original.apply(this, arguments);
+				var typed = RP.on && row && this && this.engine && this.engine.typedSearch;
+				if (!typed || !typed.species || (typed.dex && (typed.dex.velvetFan))) return html;
+				try {
+					var species = window.Dex.species.get(typed.species);
+					if (listOf(species).indexOf(row.id) < 0) return html;
+					return html.replace(column, function (all, open, name, close) { return open + green(name) + close; });
+				} catch (e) { return html; }
+			};
+		};
+		mark('renderMoveRow', newMovesOf, /(<span class="col movenamecol">)([\s\S]*?)(<\/span>)/);
+		mark('renderAbilityRow', function (species) {
+			var change = rpChange(species);
+			return ((change && change.fresh) || []).concat(awakenedAbilitiesOf(species)).map(window.toID);
+		}, /(<span class="col namecol">)([\s\S]*?)(<\/span>)/);
+
+		// A line over the moves, items and abilities of the one being edited, and under its set.
+		var getResults = T.prototype.getResults;
+		T.prototype.getResults = function () {
+			var rows = getResults.apply(this, arguments);
+			if (!RP.on || !rows || this.searchType === 'pokemon' || !this.species || (this.dex && (this.dex.velvetFan))) return rows;
+			var note = rpNote(window.Dex.species.get(this.species));
+			return note ? [['html', note]].concat(rows) : rows;
+		};
+		var renderSet = B.prototype.renderSet;
+		B.prototype.renderSet = function (set) {
+			var html = renderSet.apply(this, arguments);
+			var format = this.curTeam && this.curTeam.format;
+			if (!isRpFormat(format) || !set || !set.species) return html;
+			setRpMode(true, format); // a team just opened is drawn before the switch
+			var note = rpNote(window.Dex.species.get(set.species));
+			return note ? html.replace(/<\/li>$/, function () { return note + '</li>'; }) : html;
+		};
+
+		// In battle, under its name when the mouse is on it. (The mode is the battle's by then.)
+		var tooltip = tips.prototype.showPokemonTooltip;
+		tips.prototype.showPokemonTooltip = function (clientPokemon, serverPokemon) {
+			var html = tooltip.apply(this, arguments);
+			var battle = this.battle, poke = clientPokemon || serverPokemon;
+			if (!html || !poke || !battle || !isRpFormat(battle.id || battle.roomid || battle.tier)) return html;
+			var species = (battle.dex || window.Dex).species.get(poke.speciesForme || poke.name);
+			var line = rpChangeLine(species, rpChange(species), false);
+			return line ? html + '<p class="tooltip-section"><small>In RP:</small> ' + escText(line) + '</p>' : html;
 		};
 		return true;
 	}
