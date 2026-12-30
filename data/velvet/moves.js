@@ -496,7 +496,7 @@ exports.Moves = {
 		onModifyPriority(priority, source, target, move) {
 			// effectiveWeather(), not the field's: under Air Lock the sun is still
 			// nominally up and doing nothing, and this should be nothing too.
-			if (['sunnyday', 'desolateland'].includes(source.effectiveWeather())) return priority + 1;
+			if (['sunnyday', 'desolateland'].includes(source.effectiveWeather(move))) return priority + 1;
 		},
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
 		secondary: null,

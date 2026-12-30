@@ -4746,8 +4746,8 @@
 				// Solar Nectar: 135 power in harsh sunlight (Balance Patch 1).
 				var moveId = move && (move.id || window.toID(move.name || ''));
 				var weather = this.battle && window.toID(this.battle.weather || '');
-				if (moveId === 'solarnectar' && (weather === 'sunnyday' || weather === 'desolateland') && out && out.modify) {
-					out.modify(135 / 80, 'Sunlight');
+				if (moveId === 'solarnectar' && (ability === 'megasol' || weather === 'sunnyday' || weather === 'desolateland') && out && out.modify) {
+					out.modify(135 / 80, ability === 'megasol' ? 'Mega Sol' : 'Sunlight');
 				}
 				// Makuro's, Raishin's and Chimai's terrains: 1.3x for their two types, grounded or not.
 				var has = this.battle && this.battle.hasPseudoWeather ? this.battle.hasPseudoWeather.bind(this.battle) : null;

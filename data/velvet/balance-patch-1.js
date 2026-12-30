@@ -185,7 +185,7 @@ exports.EVOLUTIONS = {
  */
 function drainIn(sunDrain, normalDrain) {
 	return function (move, pokemon) {
-		const sun = ['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather());
+		const sun = ['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather(move));
 		move.drain = sun ? sunDrain : normalDrain;
 	};
 }
@@ -350,8 +350,9 @@ exports.MOVES = {
 		drain: [1, 4],
 		onModifyMove: drainIn([1, 2], [1, 4]),
 		// 135 in harsh sunlight. The user's effective weather, so Air Lock and Utility Umbrella turn it off.
+		// (Asked for this move: Mega Meganium's Mega Sol is sun for a move only, and this isn't a move's event.)
 		basePowerCallback(pokemon, target, move) {
-			if (['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather())) return 135;
+			if (['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather(move))) return 135;
 			return move.basePower;
 		},
 		flags: { protect: 1, mirror: 1, metronome: 1 },

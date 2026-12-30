@@ -136,6 +136,16 @@ check(Dex.species.get('regigigas').natDexTier === 'UUber', 'Regigigas is UUber')
 	check(move.basePowerCallback.call(b, gigas, b.p2.active[0], move) === 80, 'Solar Nectar is 80 power without sun');
 	b.makeChoices('move 1', 'move 1');
 	check(move.basePowerCallback.call(b, gigas, b.p2.active[0], move) === 135, 'and 135 in harsh sunlight');
+	// Mega Meganium has its own sun (Mega Sol).
+	const hit = choice => {
+		const c = battle([{ species: 'Meganium', ability: 'Overgrow', item: 'Meganiumite', moves: ['solarnectar'] }], [{ species: 'Blissey', ability: 'Natural Cure', moves: ['splash'] }]);
+		let power = 0;
+		const { runEvent } = c;
+		c.runEvent = function (name, target, source, effect, relay, ...rest) { if (name === 'BasePower' && effect && effect.id === 'solarnectar') power = relay; return runEvent.call(this, name, target, source, effect, relay, ...rest); };
+		c.makeChoices(choice, 'move 1');
+		return power;
+	};
+	check(hit('move 1') === 80 && hit('move 1 mega') === 135, `Meganium's is 80, Mega Meganium's 135 (${hit('move 1')}, ${hit('move 1 mega')})`);
 }
 check(Dex.moves.get('craghammer').accuracy === 100 && Dex.moves.get('craghammer').basePower === 90, 'Crag Hammer: 90 power, 100% accurate');
 

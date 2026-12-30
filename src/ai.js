@@ -1410,6 +1410,8 @@ class BattleAI {
 			if (moveName === 'Oxidize' && defender.types && defender.types.includes('Steel')) {
 				defender = retype(defender, defender.types.map(t => (t === 'Steel' ? 'Grass' : t)));
 			}
+			// Solar Nectar (Balance Patch 1): 135 power in sun, and Mega Meganium's Mega Sol is its own.
+			if (moveName === 'Solar Nectar' && (attacker.ability === 'Mega Sol' || /^(Sun|Harsh Sunshine)$/.test(String((field && field.weather) || '')))) scale *= 135 / 80;
 			// Ice Blast (Partner: Infinity) is super effective on Water: read Water as Grass for it.
 			if (moveName === 'Ice Blast' && defender.types && defender.types.includes('Water')) {
 				defender = retype(defender, defender.types.map(t => (t === 'Water' ? 'Grass' : t)));
