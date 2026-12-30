@@ -48,12 +48,15 @@ const PATCHES = [
 	['updates-22', '2.2.1'], ['updates-23', '2.2.2'], ['updates-24', '2.3'], ['updates-24-complete', '2.3'],
 	['updates-25', '2.4'], ['updates-26', '2.4.1'], ['updates-27', '2.4.2'], ['updates-28', '2.5'], ['updates-28b', '2.5b'],
 	['updates-29', '2.6'], ['updates-29b', '2.6b'], ['updates-29c', '2.6c'], ['updates-29d', '2.6d'], ['updates-29e', '2.6e'],
-	['updates-29f', '2.6f'], ['updates-29g', '2.6g'], ['updates-29h', '2.6h'], ['updates-29i', '2.6i'], ['updates-31', '3.0'], ['updates-31a', '3.0a'], ['updates-31b', '3.0b'], ['updates-31c', '3.0c'], ['updates-31d', '3.1'], ['updates-31e', '3.1a'], ['updates-31g', '3.1c'], ['updates-31h', '3.1d'], ['updates-32', '3.2'],
-].map(([file, label]) => {
+	['updates-29f', '2.6f'], ['updates-29g', '2.6g'], ['updates-29h', '2.6h'], ['updates-29i', '2.6i'], ['updates-31', '3.0'], ['updates-31a', '3.0a'], ['updates-31b', '3.0b'], ['updates-31c', '3.0c'], ['updates-31d', '3.1'], ['updates-31e', '3.1a'], ['updates-31g', '3.1c'], ['updates-31h', '3.1d'], ['updates-32', '3.2', '2026-12-30T08:45:00Z'], ['updates-33', '3.3'],
+	// (a third value: until when a patch note was still being added to, after it was posted)
+].map(([file, label, until]) => {
+	if (until) return { label, at: Date.parse(until) };
 	const id = BigInt(JSON.parse(fs.readFileSync(path.join(GUIDES, `${file}.ids.json`), 'utf8'))[0]);
 	return { label, at: Number((id >> 22n) + 1420070400000n) };
 }).sort((a, b) => a.at - b.at);
 const LATEST = PATCHES[PATCHES.length - 1].label;
+const UNTRACED = '3.2';
 const patchAt = ms => (PATCHES.find(p => p.at >= ms) || { label: LATEST }).label;
 
 // A word on what a grant is for, where the list alone would not say.
@@ -97,8 +100,8 @@ function tagFor(token, files = ['data/velvet']) {
 	if (firstSeen.has(key)) return firstSeen.get(key);
 	const hit = HISTORY.find(h => files.some(f => h.file === f || h.file.startsWith(f + '/')) &&
 		(h.added.includes(token) || h.removed.includes(token)) && count(h.added, token) !== count(h.removed, token));
-	// Not committed yet: newest.
-	const out = hit ? patchAt(hit.at) : LATEST;
+	// Not to be found by its name (a pre-evolution's, granted through a list): what these have shown since 3.2.
+	const out = hit ? patchAt(hit.at) : UNTRACED;
 	firstSeen.set(key, out);
 	return out;
 }
@@ -174,7 +177,7 @@ for (const id of allSpecies) {
 	const had = new Set(Object.values(theirs.abilities || {}));
 	const gained = Object.values(ours.abilities || {}).filter(a => !had.has(a));
 	// One of ours carries its own tag, unless it was handed to this line later; a vanilla ability, the grant's.
-	if (gained.length) parts.push('new ability: ' + gained.map(a => `**${a}** ${tag(Dex.abilities.get(a).num < 0 ? grantTag(id, a) || tagFor(Dex.abilities.get(a).id) : tagFor(id, GRANT_FILES))}`).join(', '));
+	if (gained.length) parts.push('new ability: ' + gained.map(a => `**${a}** ${tag(grantTag(id, a) || (Dex.abilities.get(a).num < 0 ? tagFor(Dex.abilities.get(a).id) : tagFor(id, GRANT_FILES)))}`).join(', '));
 	const lost = [...had].filter(a => a && !Object.values(ours.abilities || {}).includes(a));
 	if (lost.length) parts.push(`no longer has ${lost.join(', ')}${t(GRANT_FILES)}`);
 	if ((ours.evoLevel || null) !== (theirs.evoLevel || null) || (ours.evoItem || null) !== (theirs.evoItem || null)) {
