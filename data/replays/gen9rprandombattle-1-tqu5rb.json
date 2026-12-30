@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-1-tqu5rb",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"omnistoned"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆omnistoned\n|t:|1798596546\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1234\n|player|p2|omnistoned|omnistoned.png|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798596546\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Charizard|Charizard, L85, M|100/100\n|switch|p2a: Goodra|Goodra, L85, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798596556\n|move|p1a: Charizard|Flare Blitz|p2a: Goodra\n|-resisted|p2a: Goodra\n|-damage|p2a: Goodra|75/100\n|-damage|p1a: Charizard|92/100|[from] Recoil\n|move|p2a: Goodra|Scald|p1a: Charizard\n|-supereffective|p1a: Charizard\n|-damage|p1a: Charizard|44/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798596566\n|-terastallize|p1a: Charizard|Dragon\n|move|p1a: Charizard|Flare Blitz|p2a: Goodra\n|-resisted|p2a: Goodra\n|-damage|p2a: Goodra|50/100\n|-damage|p1a: Charizard|36/100|[from] Recoil\n|move|p2a: Goodra|Scald|p1a: Charizard\n|-resisted|p1a: Charizard\n|-damage|p1a: Charizard|24/100\n|-status|p1a: Charizard|brn\n|\n|-damage|p1a: Charizard|18/100 brn|[from] brn\n|upkeep\n|turn|3\n|\n|t:|1798596581\n|move|p1a: Charizard|Flare Blitz|p2a: Goodra\n|-resisted|p2a: Goodra\n|-damage|p2a: Goodra|32/100\n|-damage|p1a: Charizard|11/100 brn|[from] Recoil\n|move|p2a: Goodra|Earthquake|p1a: Charizard\n|-damage|p1a: Charizard|0 fnt\n|faint|p1a: Charizard\n|\n|upkeep\n|\n|t:|1798596582\n|switch|p1a: Bruxish|Bruxish, L85, M|100/100\n|turn|4\n|\n|t:|1798596597\n|switch|p2a: Kingambit|Kingambit, L74, M|100/100\n|move|p1a: Bruxish|Wave Crash|p2a: Kingambit\n|-damage|p2a: Kingambit|42/100\n|-damage|p1a: Bruxish|80/100|[from] Recoil\n|-damage|p1a: Bruxish|70/100|[from] item: Life Orb\n|\n|-heal|p2a: Kingambit|48/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798596604
+}
