@@ -9351,6 +9351,16 @@
    ]
   },
   {
+   "name": "Growlithe",
+   "id": "growlithe",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/growlithe.png",
+   "types": [
+    "Fire"
+   ]
+  },
+  {
    "name": "Pawmi",
    "id": "pawmi",
    "price": 1,
@@ -9399,16 +9409,6 @@
    "types": [
     "Fighting",
     "Psychic"
-   ]
-  },
-  {
-   "name": "Growlithe",
-   "id": "growlithe",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/growlithe.png",
-   "types": [
-    "Fire"
    ]
   },
   {
@@ -9726,17 +9726,6 @@
    ]
   },
   {
-   "name": "Noibat",
-   "id": "noibat",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/noibat.png",
-   "types": [
-    "Flying",
-    "Dragon"
-   ]
-  },
-  {
    "name": "Growlithe-Hisui",
    "id": "growlithehisui",
    "price": 1,
@@ -9745,6 +9734,17 @@
    "types": [
     "Fire",
     "Rock"
+   ]
+  },
+  {
+   "name": "Noibat",
+   "id": "noibat",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/noibat.png",
+   "types": [
+    "Flying",
+    "Dragon"
    ]
   },
   {

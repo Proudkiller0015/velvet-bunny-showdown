@@ -3505,6 +3505,39 @@ window.VelvetBuffs = {
 				"V0": "Sharpness"
 			}
 		},
+		"grimmsnarl": {
+			"moves": [
+				"snarl",
+				"twilightexit",
+				"carrionfeast",
+				"chillingmist",
+				"penance",
+				"punishment",
+				"velvetpress",
+				"velvetguard",
+				"auraresonance"
+			],
+			"abilities": [],
+			"late": [
+				"auraresonance"
+			]
+		},
+		"growlithe": {
+			"moves": [
+				"growl",
+				"fierysting",
+				"auraresonance"
+			],
+			"abilities": []
+		},
+		"growlithehisui": {
+			"moves": [
+				"growl",
+				"fierysting",
+				"auraresonance"
+			],
+			"abilities": []
+		},
 		"girafarig": {
 			"moves": [
 				"teleport",
@@ -4974,13 +5007,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": []
 		},
-		"growlithe": {
-			"moves": [
-				"fierysting",
-				"auraresonance"
-			],
-			"abilities": []
-		},
 		"arcanine": {
 			"moves": [
 				"fierysting",
@@ -6149,6 +6175,7 @@ window.VelvetBuffs = {
 			],
 			"abilities": [],
 			"late": [
+				"fierysting",
 				"auraresonance"
 			]
 		},
@@ -6921,22 +6948,6 @@ window.VelvetBuffs = {
 				"punishment"
 			],
 			"abilities": []
-		},
-		"grimmsnarl": {
-			"moves": [
-				"twilightexit",
-				"carrionfeast",
-				"chillingmist",
-				"penance",
-				"punishment",
-				"velvetpress",
-				"velvetguard",
-				"auraresonance"
-			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
 		},
 		"hoopa": {
 			"moves": [
@@ -8605,6 +8616,33 @@ window.VelvetBuffs = {
 				"V0": "Sharpness"
 			}
 		},
+		"morgrem": {
+			"moves": [
+				"twilightexit",
+				"carrionfeast",
+				"chillingmist",
+				"penance",
+				"velvetpress",
+				"velvetguard",
+				"auraresonance"
+			],
+			"abilities": [],
+			"late": [
+				"auraresonance"
+			]
+		},
+		"impidimp": {
+			"moves": [
+				"twilightexit",
+				"carrionfeast",
+				"chillingmist",
+				"penance",
+				"velvetpress",
+				"velvetguard",
+				"auraresonance"
+			],
+			"abilities": []
+		},
 		"riolu": {
 			"moves": [
 				"auraresonance",
@@ -9255,13 +9293,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": []
 		},
-		"growlithehisui": {
-			"moves": [
-				"fierysting",
-				"auraresonance"
-			],
-			"abilities": []
-		},
 		"crocalor": {
 			"moves": [
 				"chillingmist",
@@ -9668,33 +9699,6 @@ window.VelvetBuffs = {
 				"twilightexit",
 				"carrionfeast",
 				"chillingmist"
-			],
-			"abilities": []
-		},
-		"morgrem": {
-			"moves": [
-				"twilightexit",
-				"carrionfeast",
-				"chillingmist",
-				"penance",
-				"velvetpress",
-				"velvetguard",
-				"auraresonance"
-			],
-			"abilities": [],
-			"late": [
-				"auraresonance"
-			]
-		},
-		"impidimp": {
-			"moves": [
-				"twilightexit",
-				"carrionfeast",
-				"chillingmist",
-				"penance",
-				"velvetpress",
-				"velvetguard",
-				"auraresonance"
 			],
 			"abilities": []
 		},

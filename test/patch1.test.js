@@ -430,6 +430,8 @@ for (const [base, mega] of [['Meowstic', 'meowsticmmega'], ['Meowstic-F', 'meows
 check(['walrein', 'sealeo', 'spheal'].every(id => Object.values(Dex.species.get(id).abilities).includes('Unaware') && Object.values(Dex.species.get(id).abilities).includes('Thick Fat')), 'Walrein, Sealeo and Spheal: Unaware beside Thick Fat');
 for (const [id, tier] of [['meowsticmmega', 'UU'], ['meowsticfmega', 'UU'], ['swampert', 'UU'], ['flygon', 'RU'], ['walrein', 'PU']]) check(require('../src/rp-tiers.json')[id] === tier, `${id} is ${tier} in RP`);
 
+check(learns('grimmsnarl', 'snarl') && learns('growlithe', 'growl') && learns('growlithehisui', 'growl'), 'Grimmsnarl learns Snarl, Growlithe learns Growl');
+
 // Leavanny (the owner, 30 Dec 2026): Sharpness, 125 Attack and 111 Speed.
 {
 	const s = Dex.species.get('leavanny');

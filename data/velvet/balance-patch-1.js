@@ -1961,6 +1961,10 @@ const SMALL = {
 	seviper: ['viperstrike', 'superpower', 'playrough', 'fierysting', 'firelash', 'earthpower', 'icebeam', 'fireblast'],
 	zangoose: ['earthquake', 'playrough', 'stoneedge'],
 	leavanny: ['silkslice', 'victorydance', 'uturn', 'sacredsword'], // the owner, 30 Dec 2026
+	// It is in their names (the owner, 30 Dec 2026).
+	grimmsnarl: ['snarl'],
+	growlithe: ['growl'],
+	growlithehisui: ['growl'],
 	girafarig: ['teleport'],
 	farigiraf: ['teleport'],
 	suicune: ['recover'],
