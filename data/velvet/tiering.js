@@ -346,7 +346,7 @@ const TIERS = {
 	blaziken: 'UU', // the owner, 30 Sep 2026
 	hoopaunbound: 'OU',
 	kartana: 'OU',
-	meowscarada: 'UU', // the owner, 30 Sep 2026
+	meowscarada: 'OU', // traded places with Zarude (the owner, 30 Dec 2026)
 	kommoo: 'OU', // tier shift, 30 Dec 2026
 
 	/*
@@ -493,7 +493,7 @@ const TIERS = {
 	ironbundle: 'UUber',
 	blastoisemega: 'UUber',
 	zeraora: 'OU',
-	zarude: 'OU',
+	zarude: 'UU', // traded places with Meowscarada (the owner, 30 Dec 2026)
 
 	// Raised by eye in the same shift: buffed here and never moved up for it, or better off with the bans in OU.
 	clefable: 'OU',
