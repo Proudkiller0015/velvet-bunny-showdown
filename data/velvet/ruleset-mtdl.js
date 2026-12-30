@@ -704,6 +704,11 @@ class Teams {
  */
 const LOOKS = { samanthaathome: 'Grimmsnarl', gougingfiremerchant: 'Gouging Fire', swadlooneternal: 'Swadloon', liepardmega: 'Liepard' };
 const SIZES = { swadlooneternal: 64, liepardmega: 110 };
+/**
+ * Official Pokemon that look otherwise in this format only, in a battle: [file, width, height, how much lower it is drawn, for the feet to be where the animated one's are].
+ * The files are <file>.png and <file>-back.png, in client/sprites/partner/. Justin's Zoroark has a balloon.
+ */
+const SKINS = { zoroarkhisui: ['mtdl-justin', 128, 108, 20] };
 /** Official moves whose animations they have. */
 const LIKE = {
 	weightedswing: 'hammerarm', prog: 'originpulse', larpbeam: 'moongeistbeam', foxmonkey: 'flashcannon', letsmerchant: 'dragondance', houseodds: 'gunkshot',
@@ -724,4 +729,4 @@ const TEXT = {
 	embodyaspect: { activate: '  {POKEMON} ate its herb and shook it all off!' },
 };
 
-module.exports = { CAST, FROM_RP, MERCHANT, BIG_CHEESE, ACTIONS, ABILITIES, MOVES, ITEMS, IDK, FACTS, FORMAT, LOOKS, SIZES, LIKE, BIGGER, NAMES, SOUNDS, TEXT, Teams, data, patch, address, isEpic, POKEMON: every.POKEMON, FIELD: every.FIELD, BATTLE: every.BATTLE };
+module.exports = { CAST, FROM_RP, MERCHANT, BIG_CHEESE, ACTIONS, ABILITIES, MOVES, ITEMS, IDK, FACTS, FORMAT, LOOKS, SIZES, SKINS, LIKE, BIGGER, NAMES, SOUNDS, TEXT, Teams, data, patch, address, isEpic, POKEMON: every.POKEMON, FIELD: every.FIELD, BATTLE: every.BATTLE };

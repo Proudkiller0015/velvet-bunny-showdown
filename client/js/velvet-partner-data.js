@@ -4,7 +4,7 @@
  * velvet-partner.js fetches when they are wanted.
  */
 window.VelvetPartner = {
-	"version": "a0959a31",
+	"version": "557d7890",
 	"formats": {
 		"gen9allfangames": "",
 		"gen9fields": "",
@@ -2369,6 +2369,14 @@ window.VelvetPartner = {
 			"told": true,
 			"called": {
 				"baxcaliburmega": "Mega Baxshot"
+			},
+			"skins": {
+				"zoroarkhisui": [
+					"mtdl-justin",
+					128,
+					108,
+					20
+				]
 			}
 		}
 	}

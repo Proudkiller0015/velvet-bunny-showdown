@@ -269,7 +269,17 @@
 		dex.getSpriteData = function (pokemon, isFront, options) {
 			var as = look(pokemon);
 			if (as && pokemon.getSpeciesForme) options = Object.assign({ gen: 9 }, options, { shiny: pokemon.shiny, gender: pokemon.gender });
-			return getSpriteData.call(this, as || pokemon, isFront, options);
+			var data = getSpriteData.call(this, as || pokemon, isFront, options);
+			// Somebody official who looks otherwise in this format (`skins`): whoever is seen, so a disguise gives nothing away.
+			var battle = pokemon && pokemon.side && pokemon.side.battle, format = battle && P.fan && P.fan[window.toID(battle.tier)];
+			var id = format && format.skins && window.toID(pokemon.speciesForme);
+			var skin = id && has(format.skins, id) && !(pokemon.volatiles && pokemon.volatiles.transform) && format.skins[id];
+			if (skin) {
+				data.url = (PICTURES || '/sprites/partner/') + skin[0] + (isFront ? '' : '-back') + '.png';
+				data.w = skin[1]; data.h = skin[2]; data.y = skin[3];
+				data.pixelated = true;
+			}
+			return data;
 		};
 		var getPokemonIcon = dex.getPokemonIcon;
 		dex.getPokemonIcon = function (pokemon, facingLeft) {

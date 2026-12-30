@@ -208,7 +208,8 @@ function formatsOf(id) {
 	const { name, from = [], also = [], learn, written } = rulesets.RULESETS[id];
 	const dex = Dex.mod(rulesets.modOf(id));
 	const { tiers } = rulesets.data(id);
-	const { NAMES: called } = written ? rulesets.code(id) : {};
+	const { NAMES: called, SKINS: skins } = written ? rulesets.code(id) : {};
+	for (const [file] of Object.values(skins || {})) for (const side of ['', '-back']) if (!fs.existsSync(path.join(ROOT, 'client', 'sprites', 'partner', `${file}${side}.png`))) throw new Error(`no picture ${file}${side}.png`);
 	return Object.keys(rulesets.RULESETS[id].formats).map(format => {
 		const { ruleTable } = new TeamValidator(rulesets.nameOf(id, format));
 		const { custom, megas } = rulesets.spec(id, format);
@@ -217,7 +218,7 @@ function formatsOf(id) {
 		const out = Object.keys(tiers).filter(tier => !banned.includes(tier)).flatMap(tier => tiers[tier].split(' ').filter(not));
 		return [Dex.toID(rulesets.nameOf(id, format)), {
 			id, name, gen: rulesets.genOf(id), mod: rulesets.modOf(id), games: [...from, ...also], banned, ...(out.length ? { out: out.join(' ') } : {}),
-			...(learn === 'all' ? { as: 'gen9nationaldex' } : {}), ...(written ? { told: true } : {}), ...(called ? { called } : {}), ...(!megas && banned.includes('AG') ? { stones: false } : {}),
+			...(learn === 'all' ? { as: 'gen9nationaldex' } : {}), ...(written ? { told: true } : {}), ...(called ? { called } : {}), ...(skins ? { skins } : {}), ...(!megas && banned.includes('AG') ? { stones: false } : {}),
 		}];
 	});
 }
