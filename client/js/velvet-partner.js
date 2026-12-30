@@ -351,6 +351,11 @@
 				}
 				return pokemonName.apply(this, arguments);
 			};
+			var template = parser.template;
+			parser.template = function (type) {
+				var text = template.apply(this, arguments), word = type === 'transformMega' && megaWord(battle);
+				return word ? text.replace('Mega Evolved', word[1]) : text;
+			};
 		};
 		var evolves = function (run) {
 			return function (args) {
@@ -825,6 +830,29 @@
 		return true;
 	}
 
+	/** What a format calls Mega Evolution (its `mega`): the button's word, and the log's. */
+	function megaWord(battle) {
+		var format = battle && P.fan && P.fan[window.toID(battle.tier)];
+		return format && format.mega;
+	}
+	function installMegaWord() {
+		var room = window.BattleRoom && window.BattleRoom.prototype;
+		if (!room || !room.updateMoveControls || !room.getPlayerChoicesHTML) return false;
+		var update = room.updateMoveControls, chosen = room.getPlayerChoicesHTML;
+		room.updateMoveControls = function () {
+			var out = update.apply(this, arguments), word = megaWord(this.battle);
+			if (word) this.$controls.find('input[name=megaevo]').each(function () {
+				if (this.nextSibling) this.nextSibling.nodeValue = ' ' + word[0];
+			});
+			return out;
+		};
+		room.getPlayerChoicesHTML = function () {
+			var html = chosen.apply(this, arguments), word = megaWord(this.battle);
+			return word && html ? html.replace(/Mega Evolve, then/g, word[0] + ', then') : html;
+		};
+		return true;
+	}
+
 	/** Picking a field among the controls too: on a phone the chat, where the buttons are, is out of sight. */
 	function installPick() {
 		var room = window.BattleRoom && window.BattleRoom.prototype;
@@ -883,6 +911,7 @@
 	whenReady(installSearch);
 	whenReady(installNames);
 	whenReady(installPick);
+	whenReady(installMegaWord);
 	whenReady(installStay);
 	whenReady(installBuilder);
 	whenReady(installTeams);

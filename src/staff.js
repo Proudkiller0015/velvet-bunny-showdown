@@ -12,7 +12,7 @@ const FORMAT = 'gen9mtdlsuperstaffbros';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const HAZARDS = ['Stealth Rock', 'Sticky Web', 'Toxic Spikes', 'Spikes'];
 /** Their abilities, as ones the calculator has. */
-const LIKE = { 'Embody Aspect': 'Water Bubble', 'Queen Wrath at Home': 'Mold Breaker', 'Every Ability': 'Mold Breaker', 'Eternal Aura': 'Fairy Aura', 'Bubble Bath': 'Water Absorb', 'Merchant Deal': 'Mold Breaker' };
+const LIKE = { 'Embody Aspect': 'Water Bubble', 'Queen Wrath at Home': 'Mold Breaker', 'Every Ability': 'Mold Breaker', 'Eternal Aura': 'Fairy Aura', 'Bubble Bath': 'Water Absorb', 'Merchant Deal': 'Mold Breaker', 'Golden Web': 'Good as Gold' };
 /** What W Seed's Every Ability stops of an attack that doesn't ignore abilities: Wonder Guard, and who is immune to a type, sound, bullets, priority and one-hit KOs. */
 const ABSORBED = ['Fire', 'Water', 'Electric', 'Grass', 'Ground'];
 const stops = (move, effect) => effect <= 1 || ABSORBED.includes(move.type) || move.priority > 0 || !!move.ohko || !!move.flags.sound || !!move.flags.bullet;
@@ -56,20 +56,20 @@ const METHODS = proto => {
 		},
 
 		/**
-		 * What somebody Mega Evolves into before their next move, or null: a side has one Mega Evolution, and who holds a stone
-		 * needs it. The bot takes it at once, so whoever can is reckoned with as the Mega they are about to be.
+		 * What somebody Mega Evolves into before their next move, or null. There is no limit to a side's Mega Evolutions, but
+		 * who has a stone needs it. The bot takes it at once, so whoever can is reckoned with as the Mega they are about to be.
 		 */
-		evolved(species, item, side) {
+		evolved(species, item) {
 			const { CAST, MERCHANT, BIG_CHEESE } = cast();
 			const into = species === CAST.epic.species ? MERCHANT.name : (Object.values(CAST).find(one => one.mega && one.species === species) || {}).mega;
-			if (!into || this.megaSpent && this.megaSpent[side]) return null;
+			if (!into) return null;
 			if (into !== BIG_CHEESE.name && !this.staffDex().items.get(item).megaStone) return null;
 			return this.staffDex().species.get(into);
 		},
 
 		myPokemon(gen, entry, state) {
 			const species = String(entry.details || '').split(',')[0];
-			const mega = this.evolved(species, entry.item, 'mine');
+			const mega = this.evolved(species, entry.item);
 			if (!mega) return proto.myPokemon.call(this, gen, entry, state);
 			const was = this.staffDex().species.get(species).baseStats;
 			const { evs } = Object.values(cast().CAST).find(one => one.species === species);
@@ -85,17 +85,12 @@ const METHODS = proto => {
 
 		foePokemon(gen, foe, ...rest) {
 			const person = Object.values(cast().CAST).find(one => one.species === foe.species);
-			const mega = !foe.transformed && this.evolved(foe.species, foe.item || (person && !foe.itemGone ? person.item : ''), 'theirs');
+			const mega = !foe.transformed && this.evolved(foe.species, foe.item || (person && !foe.itemGone ? person.item : ''));
 			return proto.foePokemon.call(this, gen, mega ? { ...foe, species: mega.name, ability: mega.abilities[0] } : foe, ...rest);
 		},
 
 		decide(request, state) {
 			this.staffState = state;
-			const isMega = name => name === cast().MERCHANT.name || /-Mega$/.test(name || '');
-			this.megaSpent = {
-				mine: request.side.pokemon.some(one => isMega(String(one.details).split(',')[0])),
-				theirs: [...Object.values(state.opponent || {}), ...Object.values(state.theirBench || {})].some(one => one && isMega(one.species)) || [...state.theirSeen || []].some(isMega),
-			};
 			// The log names each of W Seed's abilities as it does something; none of them is the one it has.
 			for (const mon of [state.mine, state.opponent].flatMap(side => Object.values(side || {}))) if (mon && mon.species === 'Ferroseed') mon.ability = 'Every Ability';
 			return proto.decide.call(this, request, state);
@@ -181,7 +176,7 @@ const METHODS = proto => {
 			const hp = (me.originalCurHP / me.maxHP()) * 100;
 			const live = (ctx.foes || [])[0] || {};
 			const caught = live.volatiles || new Set();
-			if (move.target === 'normal' && ['Queen Wrath at Home', 'Good as Gold', 'Every Ability'].includes(foe.ability)) return -30;
+			if (move.target === 'normal' && ['Queen Wrath at Home', 'Golden Web', 'Every Ability'].includes(foe.ability)) return -30;
 			if (move.flags.reflectable && foe.ability === 'Every Ability') return -30;
 			if (move.status && foe.ability === 'Bubble Bath') return -30; // gone by the end of the turn
 			if (move.id === 'metronome') return 25;
@@ -236,7 +231,7 @@ const METHODS = proto => {
 		},
 	};
 };
-const NAMES = ['foeProfile', 'foeVariants', 'evolved', 'myPokemon', 'foePokemon', 'megaSpent', 'decide', 'progs', 'seedTypes', 'damagePct', 'statusScore', 'staffWorth', 'chooseForSlot', 'staffDex', 'staffState'];
+const NAMES = ['foeProfile', 'foeVariants', 'evolved', 'myPokemon', 'foePokemon', 'decide', 'progs', 'seedTypes', 'damagePct', 'statusScore', 'staffWorth', 'chooseForSlot', 'staffDex', 'staffState'];
 
 /** A bot (ai.js's BattleAI) is told the format of its battle. */
 exports.know = (ai, format) => {

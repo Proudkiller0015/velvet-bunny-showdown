@@ -236,6 +236,18 @@ const ABILITIES = {
 		turn(b, 'move 2', 'move 4');
 		is(me().maxhp - me().hp, 100, 'an attack does');
 	},
+	goldenweb() {
+		const b = fight([who('toast', ['splash']), who('kora', ['splash'])], [foe(['thunderwave', 'splash']), who('cuane', ['splash'])]);
+		is(Object.keys(b.p2.sideConditions), ['stickyweb'], 'Sticky Web on entry');
+		is(Object.keys(b.p1.sideConditions), [], 'not on its own side');
+		turn(b, 'move 1', 'move 1');
+		is(b.me.status, '', 'no status move works on it');
+		turn(b, 'move 1', 'switch 2');
+		is(b.p2.active[0].boosts.spe, -1, 'who comes in is slower');
+		turn(b, 'switch 2');
+		const log = turn(b, 'switch 2');
+		ok(!/Golden Web/.test(log), 'nothing to say when it is there already');
+	},
 	bubblebath() {
 		const b = fight(who('frubah', ['splash'], { item: '' }), foe(['surf', 'toxic', 'willowisp', 'splash']));
 		b.me.sethp(100);
@@ -362,6 +374,12 @@ const MOVES = {
 		const zoroark = fight(who('toast', ['foxmonkey']), [who('justin', ['splash']), who('epic')]);
 		turn(zoroark);
 		ok(total(zoroark.dealt) > 0 && total(zoroark.dealt) !== zoroark.foe.maxhp, 'and on somebody who only looks like Epic');
+	},
+	soggytoast() {
+		const b = fight(who('araquanid', ['soggytoast']), who('toast', ['thunderbolt']));
+		const log = turn(b);
+		ok(log.indexOf('|move|p1a') < log.indexOf('|move|p2a'), 'before a faster one');
+		near(hit(who('araquanid'), 'soggytoast'), hit(who('araquanid'), 'liquidation') * 70 / 85, '70 power, doubled like its other Water moves', 0.03);
 	},
 	letsmerchant() {
 		const b = fight(who('epic', ['letsmerchant']));
@@ -507,14 +525,20 @@ kit.now = 'what it is';
 		const log = turn(b, 'move 1 mega');
 		is(mega(b), big, 'Cheese Mega Evolves');
 		ok(/\|-mega\|p1a: Cheese\|Liepard\|(\n|$)/.test(log), 'without a stone in the log');
-		for (const slot of [2, 3]) {
+		// No limit: everybody who can, but each only once.
+		for (const [slot, move, into] of [[2, 1, 'Gouging Fire-Merchant'], [3, 2, 'Baxcalibur-Mega']]) {
+			is(b.p1.activeRequest.active[0].canMegaEvo, undefined, `${b.p1.active[0].name} only once`);
 			turn(b, `switch ${slot}`);
-			is([b.p1.active[0].name === 'Cheese', b.p1.activeRequest.active[0].canMegaEvo], [false, undefined], `one Mega a side: not ${b.p1.active[0].name} as well`);
+			turn(b, `move ${move} mega`);
+			is(b.p1.active[0].species.name, into, `${b.p1.active[0].name} as well`);
 		}
+		is(b.p1.pokemon.map(one => one.species.name).sort(), ['Baxcalibur-Mega', 'Gouging Fire-Merchant', 'Liepard-Mega'], 'three Megas on one side');
+		is(b.p2.pokemon.some(one => one.canMegaEvo), false, 'and nothing for who has none');
 		const first = fight([who('epic', ['splash']), who('cheese', ['splash'])]);
 		turn(first, 'move 1 mega');
 		turn(first, 'switch 2');
-		is(first.p1.activeRequest.active[0].canMegaEvo, undefined, 'nor the other way round');
+		turn(first, 'move 1 mega');
+		is(first.p1.active[0].species.name, 'Liepard-Mega', 'the other way round too');
 		// Whatever happens to its item.
 		for (const [move, item] of [['knockoff', 'Leftovers'], ['trick', 'Leftovers'], ['splash', '']]) {
 			const lost = fight(who('cheese', ['splash'], { item }), mon('Mew', [move], { item: 'Choice Scarf' }));
@@ -670,8 +694,6 @@ const BOT = {
 		is([mega.name, mega.ability, mega.types], ['Liepard-Mega', 'Adaptability', ['Dark', 'Fairy']], 'with Adaptability');
 		near(mega.rawStats.atk, fight({ ...who('cheese'), species: 'Liepard-Mega' }).me.getStat('atk'), 'and its Attack', 0.03);
 		is(mine(epic).name, 'Gouging Fire-Merchant', 'so does Epic');
-		ai.megaSpent = { mine: true };
-		is([mine(cheese).name, mine(epic).name], ['Liepard', 'Infernape'], 'but not once a side has had its Mega');
 		is(ai.foePokemon(GENS.get(9), { species: 'Liepard', hp: 100, maxhp: 100, level: 100, boosts: {} }).name, 'Liepard-Mega', "a foe's as well");
 		is(ai.foeProfile('Liepard-Mega')[0].ids[0], 'extracheese', 'and is known');
 		require('../src/ai-dex').use('');

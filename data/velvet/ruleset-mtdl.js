@@ -58,7 +58,7 @@ const CAST = {
 	toast: {
 		// One point faster than Zoroark-Hisui (110), so that something is.
 		name: 'Toast', species: 'Gholdengo', stats: [87, 60, 95, 133, 91, 111],
-		ability: 'Good as Gold', item: 'Leftovers / Air Balloon', nature: 'Timid', evs: [0, 0, 4, 252, 0, 252], tera: 'Steel / Ghost / Fighting',
+		ability: 'Golden Web', item: 'Leftovers / Air Balloon', nature: 'Timid', evs: [0, 0, 4, 252, 0, 252], tera: 'Steel / Ghost / Fighting',
 		signature: ['Fox Monkey'], moves: ['Make It Rain', 'Shadow Ball', 'Nasty Plot / Recover / Thunder Wave / Focus Blast / Thunderbolt / Psyshock'],
 		enter: 'Golden brown, both sides.', faint: 'Burnt.',
 	},
@@ -102,9 +102,9 @@ const CAST = {
 	},
 	araquanid: {
 		// Toast's second. The Focus Sash and the herb are there for Sticky Web.
-		name: "Toast's Araquanid", species: 'Araquanid',
+		name: "Toast's Araquanid", species: 'Araquanid', stats: [88, 110, 102, 50, 142, 52],
 		ability: 'Embody Aspect', item: 'Focus Sash', nature: 'Adamant', evs: [252, 252, 0, 0, 4, 0], tera: 'Water / Steel / Fairy',
-		moves: ['Sticky Web', 'Liquidation', 'Leech Life / Lunge', 'Mirror Coat / Crunch / Poison Jab / Toxic'],
+		signature: ['Soggy Toast'], moves: ['Sticky Web', 'Liquidation', 'Leech Life / Lunge / Mirror Coat / Crunch'],
 		enter: 'Sash on, herb packed.', faint: 'Mind the web.',
 	},
 	wseed: {
@@ -140,11 +140,17 @@ const MERCHANT = { name: 'Gouging Fire-Merchant', species: 'Gouging Fire', stats
 
 /** Cheese's Mega Liepard, to Cheese's own spec and drawing: 100 more, and `stoneless`. */
 const BIG_CHEESE = { name: 'Liepard-Mega', species: 'Liepard', types: ['Dark', 'Fairy'], stats: [64, 160, 60, 91, 60, 111], ability: 'Adaptability' };
-/** The engine's own, but for who needs no stone (as Rayquaza; whatever it holds or has lost). One Mega Evolution a side is still all there is. */
+/** The engine's own, but for who needs no stone (as Rayquaza; whatever it holds or has lost), and a side may Mega Evolve everybody who can: the engine takes it from the others after the first. */
 const ACTIONS = {
 	canMegaEvo(pokemon) {
 		if (pokemon.baseSpecies.name === BIG_CHEESE.species) return BIG_CHEESE.name;
 		return Object.getPrototypeOf(this).canMegaEvo.call(this, pokemon);
+	},
+	runMegaEvo(pokemon) {
+		const others = pokemon.side.pokemon.filter(ally => ally !== pokemon).map(ally => [ally, ally.canMegaEvo]);
+		const done = Object.getPrototypeOf(this).runMegaEvo.call(this, pokemon);
+		for (const [ally, can] of others) ally.canMegaEvo = can;
+		return done;
 	},
 };
 
@@ -316,6 +322,24 @@ const ABILITIES = {
 		shortDesc: 'Water moves heal it by 1/4. Each turn: heals 1/16 and cures its status.',
 		desc: "Water moves don't hurt this Pokemon and restore 1/4 of its maximum HP instead. At the end of each turn its burn, poison, paralysis, sleep or freeze is cured, whatever the weather, and it restores 1/16 of its maximum HP.",
 	},
+	goldenweb: {
+		name: 'Golden Web',
+		onStart(pokemon) {
+			const sides = pokemon.side.foeSidesWithConditions().filter(side => !side.sideConditions.stickyweb);
+			if (!sides.length) return;
+			this.add('-ability', pokemon, 'Golden Web');
+			for (const side of sides) side.addSideCondition('stickyweb', pokemon);
+		},
+		onTryHit(target, source, move) {
+			if (move.category !== 'Status' || target === source) return;
+			this.add('-immune', target, '[from] ability: Golden Web');
+			return null;
+		},
+		flags: { breakable: 1 },
+		rating: 5,
+		shortDesc: "Good as Gold, and sets Sticky Web on the foe's side on entry.",
+		desc: "This Pokemon is immune to other Pokemon's Status moves (Good as Gold). When it comes in, it sets Sticky Web on the foe's side, unless it is there already.",
+	},
 	// (Mold Breaker's own handlers: `patch`.)
 	merchantdeal: {
 		name: 'Merchant Deal',
@@ -462,6 +486,12 @@ const MOVES = {
 		self: { boosts: { atk: 1, def: 1, spa: 1, spd: 1, spe: 1 } },
 		shortDesc: 'Once per battle. +1 to all stats but accuracy and evasion. Always knocks out Epic.',
 		desc: "Can be used once per battle. If it hits, the user's Attack, Defense, Special Attack, Special Defense and Speed rise by 1 stage. An Infernape or Gouging Fire-Merchant always faints.",
+	},
+	soggytoast: {
+		name: 'Soggy Toast', type: 'Water', category: 'Physical', basePower: 70, accuracy: 100, pp: 10, priority: 1,
+		flags: { contact: 1, protect: 1, mirror: 1 },
+		shortDesc: 'Usually goes first.',
+		desc: 'This move has +1 priority.',
 	},
 	letsmerchant: {
 		name: "Let's Merchant", type: 'Dragon', category: 'Status', basePower: 0, accuracy: true, pp: 10,
@@ -711,7 +741,7 @@ const SIZES = { swadlooneternal: 64, liepardmega: 110 };
 const SKINS = { zoroarkhisui: ['mtdl-justin', 128, 108, 20] };
 /** Official moves whose animations they have. */
 const LIKE = {
-	weightedswing: 'hammerarm', prog: 'originpulse', larpbeam: 'moongeistbeam', foxmonkey: 'flashcannon', letsmerchant: 'dragondance', houseodds: 'gunkshot',
+	weightedswing: 'hammerarm', prog: 'originpulse', larpbeam: 'moongeistbeam', foxmonkey: 'flashcannon', letsmerchant: 'dragondance', soggytoast: 'aquajet', houseodds: 'gunkshot',
 	queenbeamathome: 'moonblast', queensblitzathome: 'suckerpunch', queenshealathome: 'moonlight',
 	extracheese: 'leechseed', didyouknow: 'hydrocannon', baxshot: 'icebeam', uhhidk: 'metronome', head: 'headsmash', triphazard: 'stealthrock',
 };
@@ -719,6 +749,8 @@ const LIKE = {
 const BIGGER = { baxshot: 2 };
 /** Whom the client calls something else than the log does: a forme's id and its name. */
 const NAMES = Object.fromEntries(Object.values(CAST).filter(one => one.megaName).map(one => [toID(one.mega), one.megaName]));
+/** What Mega Evolution is called here: on the button, and in the battle's log. */
+const MEGA = ['Rank Up', 'ranked up'];
 /** A sound a move is heard with: somebody's cry, or a file of ours ('audio/larpbeam.mp3', under client/). */
 const SOUNDS = { larpbeam: { cry: 'Zoroark-Hisui' } };
 /** What the battle says of them (the client's text files' keys). */
@@ -729,4 +761,4 @@ const TEXT = {
 	embodyaspect: { activate: '  {POKEMON} ate its herb and shook it all off!' },
 };
 
-module.exports = { CAST, FROM_RP, MERCHANT, BIG_CHEESE, ACTIONS, ABILITIES, MOVES, ITEMS, IDK, FACTS, FORMAT, LOOKS, SIZES, SKINS, LIKE, BIGGER, NAMES, SOUNDS, TEXT, Teams, data, patch, address, isEpic, POKEMON: every.POKEMON, FIELD: every.FIELD, BATTLE: every.BATTLE };
+module.exports = { CAST, FROM_RP, MERCHANT, BIG_CHEESE, ACTIONS, ABILITIES, MOVES, ITEMS, IDK, FACTS, FORMAT, LOOKS, SIZES, SKINS, LIKE, BIGGER, NAMES, MEGA, SOUNDS, TEXT, Teams, data, patch, address, isEpic, POKEMON: every.POKEMON, FIELD: every.FIELD, BATTLE: every.BATTLE };
