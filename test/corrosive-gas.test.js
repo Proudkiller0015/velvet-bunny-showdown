@@ -1,7 +1,7 @@
 'use strict';
 /**
- * Corrosive Gas (the owner, 13 Nov 2026): it poisons as well as taking the item, Steel types included but not
- * Poison types, never fails for want of an item, and is legal again in RP (data/velvet/corrosive-gas.js).
+ * Corrosive Gas (the owner, 13 Nov 2026): it poisons as well as taking the item (Steel and Poison types only
+ * lose the item), never fails for want of an item, and is legal again in RP (data/velvet/corrosive-gas.js).
  *
  *   node test/corrosive-gas.test.js
  */
@@ -24,12 +24,13 @@ function gas(foe, before) {
 }
 
 const move = Dex.moves.get('corrosivegas');
-check(/poison/i.test(move.shortDesc) && /Steel/.test(move.desc), `the move says it poisons, Steel types too (${move.shortDesc})`);
+check(/poison/i.test(move.shortDesc) && !/Steel/.test(move.shortDesc) && /Steel- and Poison-type/.test(move.desc), `the move says it poisons, and who is immune (${move.shortDesc})`);
 
 {
 	const { mon, log } = gas({ species: 'Skarmory', ability: 'Sturdy', item: 'Leftovers' });
 	check(!mon.item && /-enditem\|p2a: Skarmory\|Leftovers/.test(log), "a Steel type loses its item");
-	check(mon.status === 'psn', `and is poisoned, through its immunity (${mon.status})`);
+	check(mon.status === '' && !/\|-fail\|/.test(log), `but is not poisoned, and the move does not fail ("${mon.status}")`);
+	console.log(log.split('\n').filter((l) => /^\|-/.test(l)).join('\n'));
 }
 {
 	const { mon } = gas({ species: 'Toxapex', ability: 'Regenerator', item: 'Black Sludge' });

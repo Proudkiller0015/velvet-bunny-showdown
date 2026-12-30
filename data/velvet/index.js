@@ -42,7 +42,7 @@ const AbyssShrine = require('./abyss-shrine.js');
 const Frostbite = require('./frostbite.js');
 // Type Gems, legal again.
 const Gems = require('./gems.js');
-// Corrosive Gas: poisons too (Steel types included), legal again in RP.
+// Corrosive Gas: poisons too, legal again in RP.
 const CorrosiveGas = require('./corrosive-gas.js');
 // Pokemon Champions' first balance update, its buffs only (accuracy, Flash Fire, Stalwart, new learners).
 const ChampionsUpdate = require('./champions-update.js');

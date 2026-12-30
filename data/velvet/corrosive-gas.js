@@ -3,8 +3,8 @@
  * Corrosive Gas (the owner, 13 Nov 2026).
  *
  *   Poison    every Pokemon it hits is poisoned (regular poison), as well as losing its item.
- *             The gas eats through Steel types' immunity to poison; Poison types stay immune,
- *             and so does anything already statused or protected by Safeguard, Misty Terrain,
+ *             Steel and Poison types only lose the item: they stay immune to the poison (Steel
+ *             types were poisoned too until 30 Dec 2026), and so does anything already statused or protected by Safeguard, Misty Terrain,
  *             Immunity and the like (those run on the SetStatus event, which still runs).
  *   No fail   it no longer fails on a Pokemon holding no item: that one is still poisoned.
  *   Legal     Scarlet and Violet made it unobtainable. Every RP tier unbans it
@@ -27,11 +27,11 @@ exports.moves = (data) => {
 			}
 			// setStatus would replace a status the target already has, so a statused target is left alone.
 			if (target.status) return;
-			// Steel types too: their immunity is skipped. Poison types keep theirs (checked as usual).
-			target.setStatus('psn', source, this.effect, !target.hasType('Poison'));
+			// Steel and Poison types are immune, as usual.
+			target.setStatus('psn', source, this.effect);
 		},
-		shortDesc: "Removes adjacent Pokemon's items and poisons them, Steel types too.",
-		desc: "Each adjacent Pokemon loses its held item and is poisoned. Steel-type Pokemon can be poisoned by this move; Poison-type Pokemon cannot. The move does not fail when a target holds no item.",
+		shortDesc: "Removes adjacent Pokemon's items and poisons them.",
+		desc: "Each adjacent Pokemon loses its held item and is poisoned. Steel- and Poison-type Pokemon lose the item but cannot be poisoned. The move does not fail when a target holds no item.",
 	};
 	return data;
 };
