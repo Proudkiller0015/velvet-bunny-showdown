@@ -41,9 +41,9 @@ ok(!check({ species: 'Landorus-Therian', item: 'Leftovers', ability: 'Intimidate
 ok(!check({ species: 'Gothitelle', item: 'Leftovers', ability: 'Shadow Tag', moves: ['Psychic'] }), 'Shadow Tag is legal');
 for (const name of ['Dugtrio', 'Diglett', 'Trapinch']) ok(!check({ species: name, item: 'Leftovers', ability: 'Arena Trap', moves: ['Earthquake'] }), `Arena Trap ${name} is legal`);
 for (const name of ['Meowstic', 'Meowstic-F']) ok(!check({ species: name, item: 'Meowsticite', ability: 'Infiltrator', moves: ['Expanding Force'] }), `Mega Meowstic is legal: ${name}`);
-ok(require('../data/velvet/draft-s2.json').pokemon.filter(p => /^meowstic.*mega$/.test(p.id)).map(p => p.name).join() === 'Meowstic-Mega', 'and one pick for both');
+ok(require('../data/velvet-draft-s2/draft-s2.json').pokemon.filter(p => /^meowstic.*mega$/.test(p.id)).map(p => p.name).join() === 'Meowstic-Mega', 'and one pick for both');
 ok(!check({ species: 'Chandelure', item: 'Chandelurite', ability: 'Shadow Tag', moves: ['Shadow Ball'] }), 'Mega Chandelure is legal');
-ok(format.mod === 'gen9rp', 'plays on live RP data, not the Season 1 freeze');
+ok(format.mod === 'gen9drafts2rp', "plays on Season 2's frozen data");
 ok(!check({ species: 'Leavanny', item: 'Leftovers', ability: 'Swarm', moves: ['Fiery Sting'] }), 'a move added after the freeze is legal');
 ok(/Baton Pass/.test(String(check({ species: 'Scolipede', item: 'Focus Sash', ability: 'Speed Boost', moves: ['Baton Pass', 'Swords Dance'] }))), 'Baton Pass banned');
 ok(!check({ species: 'Scolipede', item: 'Focus Sash', ability: 'Speed Boost', moves: ['Megahorn', 'Swords Dance'] }), 'Scolipede is fine without it');

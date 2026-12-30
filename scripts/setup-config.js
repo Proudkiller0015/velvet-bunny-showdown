@@ -197,30 +197,33 @@ if (fs.existsSync(dataSrc)) {
 			'',
 		].join('\n'));
 	}
-	// The draft's data, frozen when its auction opened (data/velvet-draft-s1/FROZEN.md):
-	// the same RP layer, worked out from the frozen copy, as a mod of its own.
-	const frozenSrc = path.join(__dirname, '..', 'data', 'velvet-draft-s1');
-	const frozenDir = path.join(dataDest, 'velvet-draft-s1');
-	fs.mkdirSync(frozenDir, { recursive: true });
-	for (const file of fs.readdirSync(frozenSrc)) fs.copyFileSync(path.join(frozenSrc, file), path.join(frozenDir, file));
-	fs.mkdirSync(path.join(dataDest, 'mods', 'gen9draftrp'), { recursive: true });
-	fs.writeFileSync(path.join(dataDest, 'mods', 'gen9draftrp', 'scripts.js'), [
-		"'use strict';",
-		'// Written by scripts/setup-config.js: the Season 1 draft, on RP data frozen over Gen 9. See data/velvet-draft-s1/FROZEN.md.',
-		'exports.Scripts = {',
-		'	gen: 9,',
-		"	inherit: 'gen9',",
-		// Its own files never change (FROZEN.md); the tiers it was built on are kept from outside them, as RP's are.
-		"	init() {",
-		"		const rp = require('../../velvet/rp-mod.js');",
-		"		if (rp.pinFrozenTiers) rp.pinFrozenTiers(this);",
-		"		const frozen = () => require('../../velvet-draft-s1/rp-mod.js').apply(this);",
-		"		if (rp.withFrozenBase) rp.withFrozenBase(frozen); else frozen();",
-		"	},",
-		"	pokemon: require('../../velvet/rp-mod.js').POKEMON,",
-		'};',
-		'',
-	].join('\n'));
+	// Each draft season's data, frozen when its picks started (FROZEN.md in its folder): the same RP
+	// layer, worked out from the frozen copy, as a mod of its own. [Gen 9] RP Draft plays on the last.
+	const DRAFTS = { gen9draftrp: 'velvet-draft-s1', gen9drafts2rp: 'velvet-draft-s2' };
+	for (const [mod, folder] of Object.entries(DRAFTS)) {
+		const frozenSrc = path.join(__dirname, '..', 'data', folder);
+		const frozenDir = path.join(dataDest, folder);
+		fs.mkdirSync(frozenDir, { recursive: true });
+		for (const file of fs.readdirSync(frozenSrc)) fs.copyFileSync(path.join(frozenSrc, file), path.join(frozenDir, file));
+		fs.mkdirSync(path.join(dataDest, 'mods', mod), { recursive: true });
+		fs.writeFileSync(path.join(dataDest, 'mods', mod, 'scripts.js'), [
+			"'use strict';",
+			`// Written by scripts/setup-config.js: a draft season, on RP data frozen over Gen 9. See data/${folder}/FROZEN.md.`,
+			'exports.Scripts = {',
+			'	gen: 9,',
+			"	inherit: 'gen9',",
+			// Its own files never change (FROZEN.md); the tiers it was built on are kept from outside them, as RP's are.
+			"	init() {",
+			"		const rp = require('../../velvet/rp-mod.js');",
+			"		if (rp.pinFrozenTiers) rp.pinFrozenTiers(this);",
+			`		const frozen = () => require('../../${folder}/rp-mod.js').apply(this);`,
+			"		if (rp.withFrozenBase) rp.withFrozenBase(frozen); else frozen();",
+			"	},",
+			"	pokemon: require('../../velvet/rp-mod.js').POKEMON,",
+			'};',
+			'',
+		].join('\n'));
+	}
 	// RP Random Battle is a generated format: Showdown finds a format's team
 	// generator by its mod's name, so gen9rp points at the ninth generation's.
 	const rbDir = path.join(dataDest, 'random-battles', 'gen9rp');

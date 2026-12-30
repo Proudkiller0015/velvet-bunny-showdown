@@ -28,6 +28,9 @@ const KNOWN = {
 	gen9partner: { id: 'fangames', name: 'All Fangames' },
 };
 
+/** The draft's season is RP frozen on a day (data/velvet-draft-s2): it is RP's calculator, not one more. */
+const DRAFT = 'gen9drafts2rp';
+
 const played = Dex.formats.all().filter(format => format.effectType === 'Format');
 const mods = ['gen9rp', ...new Set(played.filter(format => SECTIONS.includes(format.section)).map(format => format.mod))];
 /** What the names of a ruleset's formats have in common: "Rebalanced" of "Rebalanced OU" and "Rebalanced Ubers". */
@@ -39,7 +42,7 @@ const common = names => {
 
 exports.RULESETS = Object.fromEntries(mods.map(mod => {
 	const { id = mod, ...known } = KNOWN[mod] || {};
-	const formats = played.filter(format => format.mod === mod);
+	const formats = played.filter(format => format.mod === mod || (mod === 'gen9rp' && format.mod === DRAFT));
 	const table = Dex.formats.getRuleTable(formats[0]);
 	return [id, {
 		name: common(formats.map(format => format.name)), ...(mod === 'gen9rp' ? {} : { group: formats[0].section }), mod, gen: Dex.mod(mod).gen, formats: formats.map(format => format.id),

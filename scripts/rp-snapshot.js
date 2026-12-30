@@ -24,7 +24,7 @@ if (process.argv[2] === '--compare') {
 
 const { Dex, TeamValidator } = require('pokemon-showdown');
 const out = { species: {}, rules: {}, legal: {} };
-const mods = ['gen9rp', 'gen8rp', 'gen7rp', 'gen6rp', 'gen5rp', 'gen4rp', 'gen3rp', 'gen2rp', 'gen1rp', 'gen9draftrp'];
+const mods = ['gen9rp', 'gen8rp', 'gen7rp', 'gen6rp', 'gen5rp', 'gen4rp', 'gen3rp', 'gen2rp', 'gen1rp', 'gen9draftrp', 'gen9drafts2rp'];
 for (const mod of mods) {
 	const dex = Dex.mod(mod);
 	for (const s of dex.species.all()) {

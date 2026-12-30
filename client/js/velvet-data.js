@@ -42,7 +42,7 @@
 	var RP = { on: true, patches: [], rows: [] };
 	var patchIndex = typeof WeakMap === 'function' ? new WeakMap() : null;
 	/*
-	 * `late`: a change made after the Season 1 draft froze its data (data/velvet-draft-s1). It is
+	 * `late`: a change made after the draft's season froze its data (data/velvet-draft-s2). It is
 	 * RP's, but not the draft's, so the builder leaves it out while a draft format is picked. A late
 	 * change over an earlier one keeps the earlier for the draft (a Hard Press RP gave Steelix
 	 * before the freeze, taken out after it).

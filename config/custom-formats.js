@@ -554,16 +554,16 @@ function encounters() {
 	throw new Error('src/encounters.js not found');
 }
 
-/** The draft pool the RP Draft format allows, loaded once (data/velvet/draft-s2.json). */
+/** The draft pool the RP Draft format allows, loaded once (data/velvet-draft-s2/draft-s2.json). */
 let draftPoolCache = null;
 function draftPool() {
 	if (draftPoolCache) return draftPoolCache;
 	const path = require('path');
 	let data = null;
-	for (const up of ['../../../../data/velvet/draft-s2.json', '../data/velvet/draft-s2.json']) {
+	for (const up of ['../../../../data/velvet-draft-s2/draft-s2.json', '../data/velvet-draft-s2/draft-s2.json']) {
 		try { data = require(path.join(__dirname, up)); break; } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
 	}
-	if (!data) throw new Error('data/velvet/draft-s2.json not found');
+	if (!data) throw new Error('data/velvet-draft-s2/draft-s2.json not found');
 	draftPoolCache = {
 		ids: new Set(data.pokemon.map(p => p.id)),
 		banned: new Map(data.bans.map(b => [b.id, b.why])),
@@ -1787,7 +1787,7 @@ exports.Formats = [
 	 * The Kagura Draft League's own format (the owner, 12 Oct 2026).
 	 *
 	 * Its own thing, listed with the RP formats only for convenience. What is
-	 * legal is the Season 2 draft pool and nothing else (data/velvet/draft-s2.json,
+	 * legal is the Season 2 draft pool and nothing else (data/velvet-draft-s2/draft-s2.json,
 	 * written by the draft sheet's generator), so it does not move with the RP
 	 * tier table: the pool is frozen for the season. A Mega is legal only as its
 	 * own pool entry, holding its stone.
@@ -1800,10 +1800,9 @@ exports.Formats = [
 	{
 		name: "[Gen 9] RP Draft",
 		desc: "Kagura Draft League: the Season 2 draft pool only. No Z-Moves, Tera or Baton Pass.",
-		// Unfrozen (the owner, 27 Dec 2026: Season 1 is over): RP's own live data, as every RP format.
-		// Season 1 played on a frozen copy, mod 'gen9draft' (data/velvet-draft-s1/FROZEN.md); once Season 2's
-		// picks are done, copy data/velvet into a new folder and freeze it the same way.
-		mod: 'gen9',
+		// Becomes gen9drafts2rp below: RP's data as it was when Season 2's picks started (the owner, 30 Dec 2026:
+		// "picks started lock draft format"). See data/velvet-draft-s2/FROZEN.md. Season 1 had its own.
+		mod: 'gen9drafts2',
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Z-Move Clause', ...RP_RULES, ...RP_GEMS],
 		// Shadow Tag and Arena Trap are legal from Season 2 (the owner, 27 Dec 2026); the pool bans Wobbuffet and prices the rest.
 		banlist: ['Moody', 'Power Construct', "King's Rock", 'Quick Claw', 'Razor Fang', 'Warped Hourglass', 'Broken Pact', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail'],
@@ -2050,11 +2049,11 @@ function witchStoneRule(set) {
 const velvetData = (file, dir = 'velvet') => require(require('path').join(__dirname, '..', 'data', dir, file));
 const GUEST_TIERS = [
 	{
-		guests: velvetData('collab.js'), frozen: velvetData('collab.js', 'velvet-draft-s1'), allows: 'allowsCollab',
+		guests: velvetData('collab.js'), frozen: velvetData('collab.js', 'velvet-draft-s2'), allows: 'allowsCollab',
 		why: name => `${name} is a Collab Pokémon: crossover Pokémon are legal only in [Gen 9] RP Collab and the RP Battle formats.`,
 	},
 	{
-		guests: velvetData('touhou.js'), frozen: velvetData('touhou.js', 'velvet-draft-s1'), allows: 'allowsTouhou',
+		guests: velvetData('touhou.js'), frozen: velvetData('touhou.js', 'velvet-draft-s2'), allows: 'allowsTouhou',
 		why: name => `${name} is a Touhou Pokémon: legal only in [Gen 9] RP Touhou and the RP Battle formats.`,
 	},
 ];
@@ -2064,8 +2063,8 @@ for (const format of exports.Formats) {
 	// refuses any custom ban, and it never hands out a guest anyway.
 	if (!format.name || !isRpFormat(format) || format.team) continue;
 	for (const { guests, frozen, allows } of GUEST_TIERS) {
-		// The Season 1 draft plays on its frozen copy, which never heard of later guests.
-		if (!format[allows]) format.banlist = [...(format.banlist || []), ...(format.mod === 'gen9draftrp' ? frozen : guests).NAMES];
+		// The draft plays on its season's frozen copy, which never heard of later guests.
+		if (!format[allows]) format.banlist = [...(format.banlist || []), ...(format.mod === 'gen9drafts2rp' ? frozen : guests).NAMES];
 	}
 }
 function guestRule(set) {
