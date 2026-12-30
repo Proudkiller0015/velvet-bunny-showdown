@@ -204,6 +204,8 @@ const TIERS = {
 	zygarde: 'UUber', // tier shift, 30 Dec 2026
 	// Mega Garchomp Z, unbanned by the owner's call (Patch 1.5).
 	garchompmegaz: 'OU',
+	// Smogon's 'OU by technicality', which our table read as UU (the owner, 30 Dec 2026).
+	garchompmega: 'OU',
 
 	// Spiritomb, rebuilt with Keystone Legion, Strength Sap and Parting Shot (Patch 1.5).
 	// Raised to OU by the owner's call once it had shown what the keystone does.

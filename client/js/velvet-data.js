@@ -2409,6 +2409,10 @@
 					rpTable.overrideTier[formId] = formTiers[formId];
 					placeSpecies(rpTable, formId, { NUBL: 'RU', PUBL: 'NU', ZUBL: 'PU' }[formTiers[formId]] || formTiers[formId]);
 				}
+				// OU only because Garchomp is: both its Megas, under Smogon's own heading for that (the owner, 30 Dec 2026).
+				['garchompmega', 'garchompmegaz'].forEach(function (techId) {
+					if (rpTiers[techId] === 'OU' && placeSpecies(rpTable, techId, 'OU by technicality')) rpTable.overrideTier[techId] = '(OU)';
+				});
 			}
 		}
 
