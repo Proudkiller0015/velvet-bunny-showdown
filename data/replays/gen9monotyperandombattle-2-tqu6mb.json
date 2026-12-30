@@ -1,0 +1,12 @@
+{
+	"id": "gen9monotyperandombattle-2-tqu6mb",
+	"format": "[Gen 9] Monotype Random Battle",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1798597824\n|gametype|singles\n|player|p1|GospelBillie|170|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Monotype Random Battle\n|rule|Same Type Clause: Pokémon in a team must share a type\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798597824\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Arceus|Arceus-Water, L71|100/100\n|switch|p2a: Miraidon|Miraidon, L65|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Miraidon\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798597886\n|-terastallize|p1a: Arceus|Steel\n|move|p2a: Miraidon|Electro Drift|p1a: Arceus\n|-damage|p1a: Arceus|43/100\n|-damage|p2a: Miraidon|91/100|[from] item: Life Orb\n|move|p1a: Arceus|Calm Mind|p1a: Arceus\n|-boost|p1a: Arceus|spa|1\n|-boost|p1a: Arceus|spd|1\n|\n|upkeep\n|turn|2\n|\n|t:|1798597888\n|move|p2a: Miraidon|Calm Mind|p2a: Miraidon\n|-boost|p2a: Miraidon|spa|1\n|-boost|p2a: Miraidon|spd|1\n|move|p1a: Arceus|Recover|p1a: Arceus\n|-heal|p1a: Arceus|93/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798597890\n|move|p2a: Miraidon|Calm Mind|p2a: Miraidon\n|-boost|p2a: Miraidon|spa|1\n|-boost|p2a: Miraidon|spd|1\n|move|p1a: Arceus|Calm Mind|p1a: Arceus\n|-boost|p1a: Arceus|spa|1\n|-boost|p1a: Arceus|spd|1\n|\n|upkeep\n|turn|4\n|\n|t:|1798597890\n|-terastallize|p2a: Miraidon|Electric\n|move|p2a: Miraidon|Electro Drift|p1a: Arceus\n|-damage|p1a: Arceus|15/100\n|-damage|p2a: Miraidon|81/100|[from] item: Life Orb\n|move|p1a: Arceus|Calm Mind|p1a: Arceus\n|-boost|p1a: Arceus|spa|1\n|-boost|p1a: Arceus|spd|1\n|\n|upkeep\n|turn|5\n|\n|t:|1798597892\n|move|p2a: Miraidon|Electro Drift|p1a: Arceus\n|-damage|p1a: Arceus|0 fnt\n|faint|p1a: Arceus\n|-damage|p2a: Miraidon|72/100|[from] item: Life Orb\n|\n|-fieldend|move: Electric Terrain\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1798597898
+}
