@@ -390,6 +390,34 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 	check(!/Pursuit/.test(require('pokemon-showdown').Dex.items.get('shedshell').desc), 'Shed Shell: the official one is unchanged');
 }
 
+// Reinvigorated Fleece (Mega Ampharos): Mold Breaker and Fluffy in one.
+{
+	const m = Dex.species.get('ampharosmega');
+	check(JSON.stringify(Object.values(m.abilities)) === '["Reinvigorated Fleece"]', "Mega Ampharos has Reinvigorated Fleece");
+	// The middle of many hits on a Mega Ampharos, by a move and with which ability.
+	const hit = (ability, move, by = 'Inner Focus') => {
+		let sum = 0;
+		for (let i = 0; i < 24; i++) {
+			const b = battle([{ species: 'Ampharos-Mega', ability, moves: ['splash'], evs: { hp: 252 } }], [{ species: 'Lucario', ability: by, moves: [move] }]);
+			const p = b.p1.active[0];
+			b.makeChoices('move 1', 'move 1');
+			sum += p.maxhp - p.hp;
+		}
+		return sum / 24;
+	};
+	const near = (a, b) => a > b * 0.85 && a < b * 1.15;
+	check(near(hit("Reinvigorated Fleece", 'xscissor'), hit('Static', 'xscissor') / 2), "Reinvigorated Fleece: half from contact");
+	check(near(hit("Reinvigorated Fleece", 'ember'), hit('Static', 'ember') * 2), "Reinvigorated Fleece: double from Fire");
+	check(near(hit("Reinvigorated Fleece", 'aurasphere'), hit('Static', 'aurasphere')), "Reinvigorated Fleece: nothing else changes");
+	check(near(hit("Reinvigorated Fleece", 'xscissor', 'Mold Breaker'), hit('Static', 'xscissor')), "Reinvigorated Fleece: Mold Breaker ignores it");
+	const ground = ability => {
+		const b = battle([{ species: 'Ampharos-Mega', ability, moves: ['thunderbolt'] }], [{ species: 'Lanturn', ability: 'Volt Absorb', moves: ['splash'] }]);
+		b.makeChoices('move 1', 'move 1');
+		return b.p2.active[0].maxhp - b.p2.active[0].hp;
+	};
+	check(ground("Reinvigorated Fleece") > 0 && ground('Static') === 0, "Reinvigorated Fleece: its moves ignore Volt Absorb");
+}
+
 // Fiery Sting: 75 power Fire, 30% to burn, 1.5x on whoever has just switched in; and Beedrill's Ice Spinner.
 {
 	const m = Dex.moves.get('fierysting');
@@ -1045,6 +1073,7 @@ check(['dragapult', 'dragonitemega', 'lucariomegaz', 'greninjabond', 'magearna',
 	const learns = id => Object.keys(Dex.species.getLearnsetData(id).learnset || {});
 	for (const [id, moves] of Object.entries(ZU_MOVES)) check(moves.every(m => learns(id).includes(m)), `${Dex.species.get(id).name} learns ${moves.join(', ')}`);
 	check(!learns('jigglypuff').includes('boomburst'), 'Jigglypuff does not get Wigglytuff\'s buff');
+	check(['tailglow', 'thunderclap', 'slackoff'].every(m => learns('ampharos').includes(m)) && !['thunderclap', 'slackoff'].some(m => learns('flaaffy').includes(m)), 'Ampharos has Thunderclap and Slack Off, Flaaffy does not');
 	check(!learns('finneon').includes('tailglow'), 'nor Finneon Lumineon\'s');
 	check(JSON.stringify(Dex.species.get('ampharos').abilities) === '{"0":"Static","H":"Plus"}', 'abilities untouched (Ampharos)');
 }

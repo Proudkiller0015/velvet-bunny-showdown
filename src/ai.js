@@ -384,6 +384,7 @@ const CALC_ABILITY = {
 	'Kindled Fury': 'Guts', 'Diamond Dust': 'Slush Rush', 'Solstice': 'Chlorophyll',
 	'Prescience': 'Magic Guard', 'Liquid Body': 'Water Absorb', 'Static Needles': 'Volt Absorb', 'Ribbon Hymn': 'Pixilate',
 	'Mudflat Ambush': 'Volt Absorb',
+	"Reinvigorated Fleece": 'Mold Breaker', // and Fluffy: CALC_ABILITY_HIT
 	// Funerfly's (data/velvet/collab.js): the counter is no damage, its Technician is.
 	'Qliphoth Counter': 'Technician',
 	// Sakuya's (data/velvet/touhou.js): Sharpness's 1.5x, plus a priority the calculator has no use for.
@@ -394,6 +395,8 @@ const CALC_ABILITY = {
 	// Partner: Sanctified.
 	'Null Space': 'Unaware',
 };
+/** The same for one that is two in one: what the calculator is told about the Pokemon that is hit. */
+const CALC_ABILITY_HIT = { "Reinvigorated Fleece": 'Fluffy' };
 /** What Partner: Xenoverse's moves and abilities do that the calculator cannot know (data/velvet/partner-xenoverse.js). */
 const XENOVERSE = /^(Equalize|Scalate|Synthesizer|Cream Shield|Mystic Wind|Solar Prominence|Water Stream)$/;
 function xenoverse(move, attacker, defender) {
@@ -1388,7 +1391,7 @@ class BattleAI {
 			}
 			if (CALC_ABILITY[String(defender.ability || '')]) {
 				defender = defender.clone();
-				defender.ability = CALC_ABILITY[String(defender.ability)];
+				defender.ability = CALC_ABILITY_HIT[String(defender.ability)] || CALC_ABILITY[String(defender.ability)];
 			}
 			// The lake trio's signature abilities (Balance Patch 1) let Psychic moves hit Dark types;
 			// the calculator only knows the chart, so Dark comes off a copy of the defender for them.
@@ -4014,7 +4017,7 @@ class BattleAI {
 						const foeAbility = String(foe.ability || '').toLowerCase().replace(/[^a-z]/g, '');
 						const holder = foeAbility === 'keystonelegion' || (!foe.ability && /^spiritomb$/i.test(String(foe.species || '')));
 						const spent = state.legionCracked && state.legionCracked[`${state.theirPlayer}|${String(foe.species || '').split(',')[0]}`];
-						const breaker = /^(moldbreaker|teravolt|turboblaze)$/.test(String(me.ability || '').toLowerCase().replace(/[^a-z]/g, ''));
+						const breaker = /^(moldbreaker|reinvigoratedfleece|teravolt|turboblaze)$/.test(String(me.ability || '').toLowerCase().replace(/[^a-z]/g, ''));
 						if (holder && !spent && !breaker) {
 							const myHp = (me.originalCurHP / me.maxHP()) * 100;
 							// It lives at 1 HP; the curse costs a quarter of our HP a turn until we leave.

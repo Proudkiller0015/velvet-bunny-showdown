@@ -997,6 +997,31 @@ function psychicHitsDark(move) {
 
 exports.ABILITIES = {
 	/*
+	 * Reinvigorated Fleece - Mega Ampharos's (the owner, 30 Dec 2026): Mold Breaker, which it had, and Fluffy in one.
+	 */
+	reinvigoratedfleece: {
+		name: "Reinvigorated Fleece",
+		num: -258,
+		gen: 9,
+		rating: 4.5,
+		onStart(pokemon) {
+			this.add('-ability', pokemon, "Reinvigorated Fleece");
+		},
+		onModifyMove(move) {
+			move.ignoreAbility = true;
+		},
+		onSourceModifyDamage(damage, source, target, move) {
+			let mod = 1;
+			if (move.type === 'Fire') mod *= 2;
+			if (move.flags['contact']) mod /= 2;
+			return this.chainModify(mod);
+		},
+		flags: { breakable: 1 },
+		flavor: "Soft wool on the outside, a dragon underneath.",
+		shortDesc: "Mold Breaker + Fluffy.",
+		desc: "This Pokemon's moves and their effects ignore the Abilities of other Pokemon. It takes half damage from contact moves, but double damage from Fire moves.",
+	},
+	/*
 	 * Volcanic Core - Entei's Awakened ability (the owner, 27 Dec 2026): no entry hazard touches it,
 	 * and its Fire moves hit 1.2x. Toxic Spikes and Sticky Web are skipped in data/velvet/touhou.js,
 	 * beside Dexterity.
@@ -2100,7 +2125,7 @@ const DEWGONG = ['slackoff', 'wish', 'roar', 'chillyreception', 'auroraveil', 'f
  * owner can watch these eleven and take any back.
  */
 const ZU_MOVES = {
-  ampharos: ['tailglow'],                        // its tail's light is a beacon seen from far away
+  ampharos: ['tailglow', 'thunderclap', 'slackoff'], // its tail's light is a beacon seen from far away; the other two for its Mega (the owner, 30 Dec 2026)
   ariados: ['silktrap', 'firstimpression'],      // spins webs, strikes from ambush
   bibarel: ['woodhammer', 'shoreup'],            // gnaws trees, builds dams
   beartic: ['mountaingale'],                     // the frozen north; swings slabs of ice

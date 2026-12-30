@@ -214,6 +214,8 @@ const MEGA_ABILITIES = {
 	gallademega: { abilities: ['Sharpness'], sole: true },
 	// Sheer Force instead of Sand Force (the owner, 27 Dec 2026).
 	steelixmega: { abilities: ['Sheer Force'], sole: true },
+	// Mold Breaker and Fluffy in one (the owner, 30 Dec 2026).
+	ampharosmega: { abilities: ["Reinvigorated Fleece"], sole: true },
 };
 
 exports.Buffs = {

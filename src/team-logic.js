@@ -47,7 +47,7 @@ const ABILITIES = {
 	removal: ['magicbounce', 'prescience'],
 	recovery: ['regenerator', 'poisonheal', 'prescience'],
 	setupAnswer: ['unaware', 'masquerade', 'keystonelegion'],
-	stallbreak: ['masquerade', 'moldbreaker', 'colossusunbound'],
+	stallbreak: ['masquerade', 'moldbreaker', 'colossusunbound', 'reinvigoratedfleece'],
 	statusAbsorb: ['guts', 'poisonheal', 'magicguard', 'naturalcure', 'purifyingsalt', 'goodasgold', 'comatose',
 		'kindledfury', 'moonlitvenom', 'prescience', 'toxicboost', 'flareboost'],
 };

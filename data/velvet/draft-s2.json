@@ -1454,6 +1454,17 @@
    ]
   },
   {
+   "name": "Ampharos-Mega",
+   "id": "ampharosmega",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ampharos-mega.png",
+   "types": [
+    "Electric",
+    "Dragon"
+   ]
+  },
+  {
    "name": "Beheeyem",
    "id": "beheeyem",
    "price": 50,
@@ -2044,17 +2055,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/regirock.png",
    "types": [
     "Rock"
-   ]
-  },
-  {
-   "name": "Ampharos-Mega",
-   "id": "ampharosmega",
-   "price": 40,
-   "tier": "B",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ampharos-mega.png",
-   "types": [
-    "Electric",
-    "Dragon"
    ]
   },
   {
@@ -4230,6 +4230,16 @@
    ]
   },
   {
+   "name": "Ampharos",
+   "id": "ampharos",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ampharos.png",
+   "types": [
+    "Electric"
+   ]
+  },
+  {
    "name": "Gorebyss",
    "id": "gorebyss",
    "price": 15,
@@ -5293,16 +5303,6 @@
    "types": [
     "Grass",
     "Dark"
-   ]
-  },
-  {
-   "name": "Ampharos",
-   "id": "ampharos",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ampharos.png",
-   "types": [
-    "Electric"
    ]
   },
   {

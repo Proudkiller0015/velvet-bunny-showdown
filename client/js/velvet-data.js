@@ -3224,7 +3224,11 @@
 				try {
 					var species = window.Dex.species.get(typed.species);
 					if (listOf(species).indexOf(row.id) < 0) return html;
-					return html.replace(column, function (all, open, name, close) { return open + green(name) + close; });
+					return html.replace(column, function (all, open, name, close) {
+						// (Reinvigorated Fleece: longer than the column is wide, and cut off on its second line.)
+						if (name.replace(/<[^>]*>/g, '').length > 17) name = '<span style="font-size:7.5pt;white-space:nowrap">' + name + '</span>';
+						return open + green(name) + close;
+					});
 				} catch (e) { return html; }
 			};
 		};
