@@ -25,7 +25,7 @@ ok(!check({ species: 'Lucario', item: 'Life Orb', ability: 'Justified', moves: [
 ok(/not in the Season 2/.test(String(check({ species: 'Arceus', item: 'Leftovers', ability: 'Multitype', moves: ['Judgment'] }))), 'Arceus is not in the pool');
 // Season 2's new bans (the owner, 27 Dec 2026), each by its pool id, and the Hourglass.
 for (const name of ['Slaking', 'Glaceon', 'Leafeon', 'Tapu Koko', 'Tapu Lele', 'Tapu Bulu', 'Tapu Fini', 'Urshifu', 'Urshifu-Rapid-Strike', 'Gouging Fire',
-	'Roaring Moon', 'Melmetal', 'Zygarde', 'Dragonite', 'Kingambit', 'Gholdengo', 'Landorus', 'Sneasler', 'Darmanitan-Galar', 'Nuzleaf', 'Annihilape', 'Spectrier', 'Espathra', 'Wobbuffet', 'Kyurem', 'Volcarona', 'Palafin']) {
+	'Roaring Moon', 'Melmetal', 'Zygarde', 'Dragonite', 'Kingambit', 'Gholdengo', 'Landorus', 'Sneasler', 'Darmanitan-Galar', 'Guzzlord', 'Annihilape', 'Spectrier', 'Espathra', 'Wobbuffet', 'Kyurem', 'Volcarona', 'Palafin']) {
 	const s = Dex.forFormat(format).species.get(name);
 	ok(/banned in the draft/.test(String(check({ species: name, item: 'Leftovers', ability: s.abilities[0], moves: ['Protect'] }))), `${name} banned`);
 }
@@ -34,6 +34,8 @@ for (const name of ['Dragonite-Mega', 'Golisopod-Mega', 'Kangaskhan-Mega', 'Heat
 	ok(/banned in the draft/.test(String(check({ species: base.name, item: mega.requiredItem, ability: base.abilities[0], moves: ['Protect'] }))), `${name} banned`);
 }
 ok(/Warped Hourglass/.test(String(check({ species: 'Dusknoir', item: 'Warped Hourglass', ability: 'Pressure', moves: ['Trick Room'] }))), 'Warped Hourglass banned');
+ok(/Broken Pact/.test(String(check({ species: 'Nuzleaf', item: 'Broken Pact', ability: 'Early Bird', moves: ['Fake Out'] }))), 'Broken Pact banned');
+ok(!check({ species: 'Nuzleaf', item: 'Eviolite', ability: 'Early Bird', moves: ['Fake Out'] }), 'Nuzleaf itself is legal');
 ok(!check({ species: 'Dusknoir', item: 'Leftovers', ability: 'Pressure', moves: ['Trick Room', 'Twilight Exit'] }), 'Trick Room and Twilight Exit stay legal');
 ok(!check({ species: 'Landorus-Therian', item: 'Leftovers', ability: 'Intimidate', moves: ['Earthquake'] }), 'Landorus-Therian is fine');
 ok(!check({ species: 'Gothitelle', item: 'Leftovers', ability: 'Shadow Tag', moves: ['Psychic'] }), 'Shadow Tag is legal');

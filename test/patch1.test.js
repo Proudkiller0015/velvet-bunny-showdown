@@ -428,7 +428,7 @@ for (const [base, mega] of [['Meowstic', 'meowsticmmega'], ['Meowstic-F', 'meows
 }
 
 check(['walrein', 'sealeo', 'spheal'].every(id => Object.values(Dex.species.get(id).abilities).includes('Unaware') && Object.values(Dex.species.get(id).abilities).includes('Thick Fat')), 'Walrein, Sealeo and Spheal: Unaware beside Thick Fat');
-for (const [id, tier] of [['meowsticmmega', 'UU'], ['meowsticfmega', 'UU'], ['swampert', 'UU'], ['flygon', 'RU'], ['walrein', 'PU']]) check(require('../src/rp-tiers.json')[id] === tier, `${id} is ${tier} in RP`);
+for (const [id, tier] of [['meowsticmmega', 'OU'], ['meowsticfmega', 'OU'], ['swampert', 'UU'], ['flygon', 'RU'], ['walrein', 'PU']]) check(require('../src/rp-tiers.json')[id] === tier, `${id} is ${tier} in RP`);
 
 check(learns('grimmsnarl', 'snarl') && learns('growlithe', 'growl') && learns('growlithehisui', 'growl'), 'Grimmsnarl learns Snarl, Growlithe learns Growl');
 
@@ -645,7 +645,7 @@ check(!Dex.moves.get('undertow').flags.nosketch, 'the other ten can be Sketched'
 check(learns('glaceon', 'earthpower') && learns('flareon', 'closecombat') && learns('leafeon', 'stoneedge') && learns('leafeon', 'solarblade') && learns('flareon', 'facade'), 'Eeveelution coverage: Glaceon Earth Power, Flareon Close Combat, Leafeon Stone Edge');
 check(!learns('eevee', 'closecombat') && !Object.values(Dex.species.get('eevee').abilities).includes('Kindled Fury'), 'Eevee is not given any of it');
 check(['Leafeon:Solstice', 'Flareon:Kindled Fury', 'Glaceon:Diamond Dust'].every(x => Object.values(Dex.species.get(x.split(':')[0]).abilities).includes(x.split(':')[1])), 'each keeps its old abilities and gains its signature');
-check(['flareon', 'vaporeon', 'espeon', 'luxray'].every(id => Dex.species.get(id).natDexTier === 'UU') && ['umbreon', 'weavile'].every(id => Dex.species.get(id).natDexTier === 'OU') && ['leafeon', 'glaceon', 'melmetal', 'urshifu', 'urshifurapidstrike'].every(id => Dex.species.get(id).natDexTier === 'UUber'), 'Eeveelutions: Flareon, Vaporeon and Espeon UU, Umbreon OU, Leafeon and Glaceon UUber; Luxray UU, Weavile OU, both Urshifu and Melmetal UUber');
+check(['vaporeon', 'espeon', 'weavile'].every(id => Dex.species.get(id).natDexTier === 'UU') && ['flareon', 'luxray'].every(id => Dex.species.get(id).natDexTier === 'UUBL') && Dex.species.get('umbreon').natDexTier === 'OU' && ['leafeon', 'glaceon', 'melmetal', 'urshifu', 'urshifurapidstrike'].every(id => Dex.species.get(id).natDexTier === 'UUber'), 'Eeveelutions: Vaporeon and Espeon UU, Flareon UUBL, Umbreon OU, Leafeon and Glaceon UUber; Luxray UUBL, Weavile UU, both Urshifu and Melmetal UUber');
 
 // Umbreon: Moonlit Venom.
 {
@@ -950,7 +950,17 @@ check(learns('luxray', 'gleamstalk') && !learns('luxio', 'gleamstalk') && !learn
 	const client = require('fs').readFileSync(require('path').join(__dirname, '..', 'client', 'js', 'velvet-data.js'), 'utf8');
 	check(/installDescriptions\(\)/.test(client) && /BattleText/.test(client), 'and the client writes them into its language table');
 }
-check(['dragapult', 'dragonitemega', 'dragonite', 'volcarona', 'zamazenta', 'hoopaunbound', 'greninjabond', 'gliscor', 'garchompmegaz'].every(id => Dex.species.get(id).natDexTier === 'OU'), 'Dragapult, both Dragonite, Volcarona, Zamazenta, Hoopa-Unbound, Ash-Greninja, Gliscor and Mega Garchomp Z stay OU');
+check(['dragapult', 'dragonitemega', 'dragonite', 'volcarona', 'zamazenta', 'greninjabond', 'gliscor', 'garchompmegaz', 'garchompmega'].every(id => Dex.species.get(id).natDexTier === 'OU'), 'Dragapult, both Dragonite, Volcarona, Zamazenta, Ash-Greninja, Gliscor and both Mega Garchomp stay OU');
+// The second round of the tier shift, the owner's calls on 30 Dec 2026.
+for (const [tier, ids] of Object.entries({
+	UUber: ['guzzlord', 'raichumegay'], OU: ['whimsicott', 'ursaluna', 'dragalgemega', 'meganiummega', 'tatsugiricurlymega', 'meowscarada'],
+	UUBL: ['ceruledge', 'talonflame', 'charizardmegax', 'grimmsnarl', 'raichumegax', 'hoopaunbound'], UU: ['clefable', 'gengar', 'kommoo', 'zarude'],
+})) check(ids.every(id => Dex.species.get(id).natDexTier === tier), tier + ': ' + ids.join(', '));
+{
+	const rules = id => Dex.formats.getRuleTable(Dex.formats.get(id));
+	check(['gen9rpuuber', 'gen9rpou', 'gen9rpzu', 'gen9rplc'].every(f => rules(f).check('item:warpedhourglass') && rules(f).check('item:brokenpact')) && !rules('gen9rpubers').check('item:warpedhourglass'), 'Warped Hourglass and Broken Pact: banned below Ubers, not in Ubers');
+	check(!rules('gen9rpou').check('ability:arenatrap') && !rules('gen9rpuuber').check('ability:arenatrap') && rules('gen9rpuu').check('ability:arenatrap'), 'Arena Trap suspect test: allowed in OU and UUber, banned in UU');
+}
 check(['lucariomegaz', 'magearna', 'magearnaoriginal', 'roaringmoon', 'ursalunabloodmoon', 'heatranmega', 'blazikenmega', 'pheromosa', 'genesect', 'genesectdouse', 'genesectshock', 'genesectburn', 'genesectchill', 'slaking', 'zeraoramega', 'simisear', 'arceusbug', 'shedinja', 'tapukoko', 'tapulele', 'tapubulu', 'tapufini', 'zygarde'].every(id => Dex.species.get(id).natDexTier === 'UUber') && ['zygardemega', 'arceus', 'arceuswater'].every(id => Dex.species.get(id).natDexTier === 'Uber') && ['makuro', 'raishin', 'chimai'].every(id => Dex.species.get(id).natDexTier === 'AG' && require('../src/rp-tiers.json')[id] === 'AG') && Dex.species.get('absolmegaz').natDexTier === 'UUBL' && Dex.species.get('zeraora').natDexTier === 'OU', 'the tier shift of 30 Dec 2026: UUber with the Tapus and Zygarde in it, Arceus and Mega Zygarde Uber, Mega Absol Z UUBL, Zeraora OU');
 {
 	const vm = require('vm');

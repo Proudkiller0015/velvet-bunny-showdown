@@ -122,7 +122,6 @@ window.VelvetDraft = {
 				"tangrowth",
 				"hippowdon",
 				"tinglu",
-				"guzzlord",
 				"steelixmega",
 				"slowkinggalar",
 				"torkoal"
@@ -793,6 +792,7 @@ window.VelvetDraft = {
 				"sliggoo",
 				"ivysaur",
 				"herdier",
+				"nuzleaf",
 				"bayleef",
 				"vanillish",
 				"zweilous",

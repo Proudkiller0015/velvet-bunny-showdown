@@ -1448,7 +1448,8 @@ function throwBall(battle, pokemon, ballId, sure = false, fail = false) {
  * validator refuses an item from a later generation than the format's on its
  * own, so the past-gen RP tiers are already covered.
  */
-const UBERS_ONLY_ITEM = { banlist: ['Broken Pact'] };
+// The Warped Hourglass (8 turns of Trick Room) too: banned under Ubers (the owner, 30 Dec 2026).
+const UBERS_ONLY_ITEM = { banlist: ['Broken Pact', 'Warped Hourglass'] };
 
 /* Assigned inside the list below; RP Wild Double Encounter borrows its handlers. */
 let WILD;
@@ -1805,7 +1806,7 @@ exports.Formats = [
 		mod: 'gen9',
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Z-Move Clause', ...RP_RULES, ...RP_GEMS],
 		// Shadow Tag and Arena Trap are legal from Season 2 (the owner, 27 Dec 2026); the pool bans Wobbuffet and prices the rest.
-		banlist: ['Moody', 'Power Construct', "King's Rock", 'Quick Claw', 'Razor Fang', 'Warped Hourglass', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail'],
+		banlist: ['Moody', 'Power Construct', "King's Rock", 'Quick Claw', 'Razor Fang', 'Warped Hourglass', 'Broken Pact', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail'],
 		checkCanLearn: levelFreeMoves,
 		onValidateSet(set) {
 			const pool = draftPool();
@@ -1892,12 +1893,13 @@ exports.Formats = [
 	// Light of Ruin is a past-generation move, so National Dex refuses it; Floette-Eternal is OU
 	// here and its signature comes with it (the owner, 15 Oct 2026).
 	rpTier('Ubers', '[Gen 9] National Dex Ubers', { rules: ['+Shedinja', '+Light of Ruin'], onValidateSet: lowTierRule('Uber') }),
+	// Suspect test (the owner, 30 Dec 2026): Arena Trap is allowed in UUber and OU, and still banned from UU down.
 	// Between the two (the owner, 30 Dec 2026): OU's rules, plus the Pokemon too strong for OU and too weak for Ubers.
 	rpTier('UUber', '[Gen 9] National Dex', {
 		desc: "Between Ubers and OU: too strong for OU, not strong enough for Ubers. No Tera, no Dynamax.",
-		rules: [...UNDER_UBER, '+Light of Ruin'], onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('UUber'),
+		rules: [...UNDER_UBER, '+Light of Ruin', '+Arena Trap'], onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('UUber'),
 	}),
-	rpTier('OU', '[Gen 9] National Dex', { rules: [...UNDER_UBER, '+Light of Ruin'], onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('OU') }),
+	rpTier('OU', '[Gen 9] National Dex', { rules: [...UNDER_UBER, '+Light of Ruin', '+Arena Trap'], onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('OU') }),
 	rpTier('UU', '[Gen 9] National Dex UU', { rules: UNDER_UBER, onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('UU') }),
 	rpTier('RU', '[Gen 9] National Dex RU', { rules: UNDER_UBER, onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('RU') }),
 

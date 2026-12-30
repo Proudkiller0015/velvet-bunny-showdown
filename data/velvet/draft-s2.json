@@ -971,17 +971,6 @@
    ]
   },
   {
-   "name": "Guzzlord",
-   "id": "guzzlord",
-   "price": 65,
-   "tier": "A",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/guzzlord.png",
-   "types": [
-    "Dark",
-    "Dragon"
-   ]
-  },
-  {
    "name": "Steelix-Mega",
    "id": "steelixmega",
    "price": 65,
@@ -7581,6 +7570,17 @@
    ]
   },
   {
+   "name": "Nuzleaf",
+   "id": "nuzleaf",
+   "price": 2,
+   "tier": "NFE",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/nuzleaf.png",
+   "types": [
+    "Grass",
+    "Dark"
+   ]
+  },
+  {
    "name": "Bayleef",
    "id": "bayleef",
    "price": 2,
@@ -12067,11 +12067,6 @@
    "why": "Banned by the league"
   },
   {
-   "name": "Nuzleaf",
-   "id": "nuzleaf",
-   "why": "Banned by the league"
-  },
-  {
    "name": "Ursaluna-Bloodmoon",
    "id": "ursalunabloodmoon",
    "why": "Banned by the league"
@@ -12079,6 +12074,11 @@
   {
    "name": "Kingambit",
    "id": "kingambit",
+   "why": "Banned by the league"
+  },
+  {
+   "name": "Guzzlord",
+   "id": "guzzlord",
    "why": "Banned by the league"
   },
   {

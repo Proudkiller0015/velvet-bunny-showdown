@@ -1687,6 +1687,21 @@
 		if (search.__velvetRpTiers) return true;
 		search.__velvetRpTiers = true;
 
+		// An item the format bans is not listed at all, not even under "Illegal results" (the owner, 30 Dec 2026).
+		var find = search.prototype.find;
+		search.prototype.find = function () {
+			var changed = find.apply(this, arguments);
+			var typed = this.typedSearch;
+			var banned = typed && typed.searchType === 'item' && (window.VelvetBannedItems || {})[typed.velvetFormat];
+			if (!banned || !this.results) return changed;
+			var rows = this.results.filter(function (row) { return row[0] !== 'item' || banned.indexOf(row[1]) < 0; });
+			// And no heading left with nothing under it.
+			if (rows.length !== this.results.length) this.results = rows.filter(function (row, i) {
+				return row[0] !== 'header' || (rows[i + 1] && rows[i + 1][0] !== 'header');
+			});
+			return changed;
+		};
+
 		var original = search.prototype.getTypedSearch;
 		search.prototype.getTypedSearch = function (searchType, format, speciesOrSet) {
 			var asked = window.toID(format || '');

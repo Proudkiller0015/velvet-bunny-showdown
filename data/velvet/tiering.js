@@ -44,7 +44,7 @@ const TIERS = {
 
 	// Gale Wings is back to Generation 6 (unnerfs.js): a Brave Bird that always goes first,
 	// which is what made Talonflame OU in X and Y. Up from UU with it (the owner, 21 Oct 2026).
-	talonflame: 'OU',
+	talonflame: 'UUBL', // the owner, 30 Dec 2026
 
 	/*
 	 * The two that National Dex tiered under a Terastal ban this server does
@@ -150,8 +150,15 @@ const TIERS = {
 	cresselia: 'RUBL',
 	leavanny: 'OU', // the owner, 30 Dec 2026
 	// By eye for now, each with its new ability (30 Dec 2026).
-	meowsticmmega: 'UU', // Psychic Surge
-	meowsticfmega: 'UU',
+	meowsticmmega: 'OU', // Psychic Surge; UU to OU on a player's feedback (the owner, 30 Dec 2026)
+	meowsticfmega: 'OU',
+	// The rest of that feedback ("all mons she pointed OU go OU"): up for their coverage, power and staying power,
+	// and further down Ursaluna up, Clefable (Unaware is common now) and Gengar down.
+	dragalgemega: 'OU',
+	meganiummega: 'OU',
+	tatsugiricurlymega: 'OU',
+	tatsugiridroopymega: 'OU',
+	tatsugiristretchymega: 'OU',
 	flygon: 'RU', // Dragonize
 	walrein: 'PU', // Unaware
 	mudsdale: 'UU', // the owner, 30 Sep 2026
@@ -159,7 +166,7 @@ const TIERS = {
 	primarina: 'OU', // tier shift, 30 Dec 2026
 	enamorus: 'UU',
 	metagrossmega: 'UUber', // tier shift, 30 Dec 2026
-	charizardmegax: 'UU',
+	charizardmegax: 'UUBL', // the owner, 30 Dec 2026
 	pinsirmega: 'UU',
 	gyarados: 'UU',
 	gyaradosmega: 'OU', // tier shift, 30 Dec 2026
@@ -295,7 +302,7 @@ const TIERS = {
 	azelf: 'UU',
 
 	// Guzzlord's buff (29 Sep 2026: Grand Feast, Devour, Endless Hunger): RU to UU, then UUBL in the tier review.
-	guzzlord: 'OU', // tier shift, 30 Dec 2026
+	guzzlord: 'UUber', // the owner, 30 Dec 2026; banned from the draft too
 
 	/*
 	 * Balance Patch 1's tier review: the few that the patch lifted out of the tier
@@ -320,14 +327,14 @@ const TIERS = {
 	// Glaceon sets its own snow with Diamond Dust and doubles its Speed in it: an OU sweeper
 	// in practice, raised by the owner's call.
 	glaceon: 'UUber', // tier shift, 30 Dec 2026
-	flareon: 'UU',
+	flareon: 'UUBL', // the owner, 30 Dec 2026
 	umbreon: 'OU', // the owner, 30 Sep 2026
 	vaporeon: 'UU',
 
 	// Luxray, Electric/Dark with Prankster and Gleamstalk: a Prankster paralysis
 	// that also gives +2 Speed and a Charge. The charged Life Orb Supercell Slam
 	// after it removes a full-health physically defensive Toxapex. Tested in OU.
-	luxray: 'UU', // the owner, 30 Sep 2026
+	luxray: 'UUBL', // the owner, 30 Dec 2026
 
 	// Pikachu with its Let's Go partner stats (45/80/50/75/60/120): a Light Ball
 	// doubles both attacks on 120 Speed, which is not ZU. Eevee keeps its LC tier
@@ -344,12 +351,12 @@ const TIERS = {
 	 * Kartana, Latios, Galarian Zapdos, Meowscarada - plus Kommo-o and Hawlucha,
 	 * which this patch gave Shuffle Jab. The niche UUBL Pokemon stay UUBL.
 	 */
-	weavile: 'OU', // tier shift, 30 Dec 2026
+	weavile: 'UU', // the owner, 30 Dec 2026
 	blaziken: 'UU', // the owner, 30 Sep 2026
-	hoopaunbound: 'OU',
+	hoopaunbound: 'UUBL', // the owner, 30 Dec 2026
 	kartana: 'OU',
 	meowscarada: 'OU', // traded places with Zarude (the owner, 30 Dec 2026)
-	kommoo: 'OU', // tier shift, 30 Dec 2026
+	kommoo: 'UU', // the owner, 30 Dec 2026
 
 	/*
 	 * And back down again, by the owner's call, after they had been played with:
@@ -358,7 +365,10 @@ const TIERS = {
 	 * tier the Mega really plays in).
 	 */
 	latios: 'UU', // the owner, 30 Sep 2026
-	ceruledge: 'OU', // tier shift, 30 Dec 2026
+	absolmega: 'NU', // the owner, 30 Dec 2026
+	raichumegax: 'UUBL', // the owner, 30 Dec 2026
+	dugtrio: 'NU', // the owner, 30 Dec 2026
+	ceruledge: 'UUBL', // the owner, 30 Dec 2026 (OU for a few hours in the tier shift)
 	// Archaludon: Uber in the ninth generation's own tiers, brought back to UU by the owner's call,
 	// then up to OU (29 Sep 2026).
 	archaludon: 'OU',
@@ -394,11 +404,11 @@ const TIERS = {
 	gourgeistlarge: 'NU',
 	gourgeistsuper: 'NU',
 	alakazam: 'UU',
-	gengar: 'OU', // tier shift, 30 Dec 2026
+	gengar: 'UU', // OU for a few hours on 30 Dec 2026, back on a player's feedback (the owner)
 	regidrago: 'RUBL',
 	reuniclus: 'RU',
 	milotic: 'NU',
-	grimmsnarl: 'RU', // tier shift, 30 Dec 2026
+	grimmsnarl: 'UUBL', // the owner, 30 Dec 2026
 	pawmot: 'RU', // tier shift, 30 Dec 2026
 	kingdra: 'PU',
 	venomoth: 'PU',
@@ -462,11 +472,9 @@ const TIERS = {
 	annihilape: 'UUber', // tier shift, 30 Dec 2026
 
 	// The owner's calls, 30 Sep 2026: unbanned to OU, and OU Pokemon dropped to UU.
-	whimsicott: 'UU',
+	whimsicott: 'OU', // the owner, 30 Dec 2026
 
-	// The owner, 15 Oct 2026: Broken Pact is a second life as Nuzleaf-SOLD (190 Atk/SpA/Spe), and
-	// Merchant's Call trades the first one at +1 priority. Far too much for NFE.
-	nuzleaf: 'UU',
+	// Nuzleaf was UU for its Broken Pact (15 Oct 2026). With the item banned under Ubers it is an NFE again (the owner, 30 Dec 2026).
 
 	/*
 	 * The tier shift of 30 Dec 2026 (the owner): UUber holds what was unbanned from Ubers to OU, the
@@ -498,10 +506,10 @@ const TIERS = {
 	zarude: 'UU', // traded places with Meowscarada (the owner, 30 Dec 2026)
 
 	// Raised by eye in the same shift: buffed here and never moved up for it, or better off with the bans in OU.
-	clefable: 'OU',
+	clefable: 'UU', // the same
 	excadrill: 'OU',
 	volcanion: 'UU',
-	ursaluna: 'UU',
+	ursaluna: 'OU', // the same: Guts under Trick Room
 	mamoswine: 'UU',
 	azumarill: 'UU',
 	togekiss: 'UU',
@@ -509,7 +517,7 @@ const TIERS = {
 	mimikyu: 'UU',
 	ampharosmega: 'UU',
 	barbaraclemega: 'UU',
-	raichumegay: 'UU',
+	raichumegay: 'UUber', // the owner, 30 Dec 2026
 	cetitan: 'RU',
 	pangoro: 'RU',
 	lucario: 'RU',
@@ -524,7 +532,7 @@ const TIERS = {
 	ninetalesalola: 'NU',
 	emboar: 'PU',
 	electrodehisui: 'PU',
-	jolteon: 'PU',
+	jolteon: 'RU', // the owner, 30 Dec 2026
 	dewgong: 'PU',
 	beheeyem: 'PU',
 	farigiraf: 'PU',
