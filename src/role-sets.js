@@ -625,6 +625,10 @@ function itemFor(dex, species, set, moves, stat, allowed = null, { oneUse = true
 		else if (ability === 'guts') wants.push(burnable ? 'Flame Orb' : poisonable ? 'Toxic Orb' : null);
 	}
 	if (nfe) wants.push('Eviolite');
+	// The Assault Vest feeds Velvet Press (1.5x, the owner, 30 Dec 2026): as strong as Specs, bulkier, and no lock.
+	const vestPress = allAttacks && !nfe && moveData.some(m => m.id === 'velvetpress') && (BULKY_ROLES.includes(set.role) || species.baseStats.spe < 80) &&
+		species.baseStats.spd * 1.5 > species.baseStats.spa;
+	if (vestPress) wants.push('Assault Vest');
 	if (rockWeak) wants.push('Heavy-Duty Boots');
 	// Trick is for handing over a Choice item.
 	if (moveData.some(m => m.id === 'trick' || m.id === 'switcheroo')) wants.unshift(stat === 'Physical' ? 'Choice Band' : 'Choice Scarf');
@@ -1123,12 +1127,16 @@ function repairSet(dex, set, options = {}) {
 			{ id: 'bodypress', stat: 'def', against: 'atk', boosts: ['irondefense', 'cottonguard', 'cosmicpower', 'bulkup', 'stockpile', 'acidarmor', 'barrier', 'shelter'] },
 		];
 		for (const p of presses) {
-			if (has(p.id) || !pool.has(p.id) || b[p.stat] <= b[p.against]) continue;
-			if (!p.boosts.some(has)) continue;
+			if (has(p.id) || !pool.has(p.id)) continue;
+			// In an Assault Vest Velvet Press hits with 1.5x Sp. Def, no boosting move needed.
+			const vest = p.id === 'velvetpress' && itemId() === 'assaultvest' && b.spd * 1.5 >= 1.2 * Math.max(b.atk, b.spa);
+			if (!vest && (b[p.stat] <= b[p.against] || !p.boosts.some(has))) continue;
 			const press = dex.moves.get(p.id);
 			if (!learns(press)) continue;
 			const moves = set.moves.map(n => dex.moves.get(n));
-			const swap = moves.map((m, i) => ({ m, i })).filter(x => (x.m.category === press.category || ['seismictoss', 'nightshade'].includes(x.m.id)) && !PIVOTS.includes(x.m.id) && !(x.m.num < 0 && !x.m.velvetShared));
+			const swap = moves.map((m, i) => ({ m, i })).filter(x => (x.m.category === press.category || (vest && x.m.category !== 'Status' && !isStab(species, x.m, ability) && x.m.id !== 'knockoff') || ['seismictoss', 'nightshade'].includes(x.m.id)) && !PIVOTS.includes(x.m.id) && !(x.m.num < 0 && !x.m.velvetShared) &&
+				// The vest's press is coverage: it never takes the only attack of the user's own type.
+				!(vest && isStab(species, x.m, ability) && moves.filter(m => m.category !== 'Status' && m.type === x.m.type).length < 2));
 			if (!swap.length) continue;
 			const pick = swap.find(x => x.m.type === press.type) || swap.find(x => x.m.damage) || swap.sort((x, y) => attackValue(species, x.m, x.m.category) - attackValue(species, y.m, y.m.category))[0];
 			set.moves[pick.i] = press.name;

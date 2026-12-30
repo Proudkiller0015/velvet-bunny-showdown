@@ -355,6 +355,26 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 	check(e.species.id === 'entei' && e.hp === e.maxhp && !e.status && !e.boosts.spe, 'Volcanic Core: no entry hazard touches it');
 }
 
+// Velvet Press: the Assault Vest's Sp. Def counts (the owner, 30 Dec 2026).
+{
+	const dealt = (item, move) => {
+		let most = 0;
+		for (let k = 0; k < 40; k++) {
+			const b = battle([{ species: 'Goodra', ability: 'Gooey', item, moves: [move] }], [{ species: 'Blissey', ability: 'Healer', moves: ['splash'] }]);
+			b.makeChoices('move 1', 'move 1');
+			const p = b.p2.active[0];
+			if (!b.log.some(l => l.startsWith('|-crit'))) most = Math.max(most, p.maxhp - p.hp);
+		}
+		return most;
+	};
+	const plain = dealt('', 'velvetpress'), vest = dealt('Assault Vest', 'velvetpress');
+	check(vest > plain * 1.4 && vest < plain * 1.6, `Velvet Press: 1.5x in an Assault Vest (${plain}, ${vest})`);
+	check(Math.abs(dealt('Assault Vest', 'dragonpulse') - dealt('', 'dragonpulse')) <= 3, 'and only Velvet Press');
+	const RS = require('../src/role-sets'), rp = require('../src/rp-dex')();
+	const set = RS.repairSet(rp, { species: 'Goodra', ability: 'Sap Sipper', item: 'Assault Vest', moves: ['Draco Meteor', 'Flamethrower', 'Thunderbolt', 'Ice Beam'], nature: 'Modest', evs: { hp: 252, spa: 252 } }, {});
+	check([].concat((set && set.moves) || []).some(m => /velvet ?press/i.test(m)), 'the bots put Velvet Press on an Assault Vest Goodra: ' + JSON.stringify(set && set.moves));
+}
+
 // Shed Shell: only Trick and Switcheroo take it, Knock Off keeps its power, and Pursuit misses the holder.
 {
 	const against = (item, move, foe = 'Weavile') => {

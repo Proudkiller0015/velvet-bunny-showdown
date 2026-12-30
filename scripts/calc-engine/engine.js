@@ -283,7 +283,9 @@ exports_.attack = (mod, q) => {
 	battle.chainModify = function (numerator, denominator = 1) {
 		if (noting && this.effect && this.effect.name) {
 			const by = Array.isArray(numerator) ? numerator[0] / numerator[1] : numerator / denominator;
-			if (by !== 1) notes.set(this.effect.id, { name: this.effect.name, type: this.effect.effectType, by, of: this.effectState && this.effectState.target === attacker ? 'attacker' : this.effectState && this.effectState.target === defender ? 'defender' : '' });
+			// Velvet Press gives the Assault Vest its 1.5x itself: the description names the item.
+			if (by !== 1 && this.effect.id === 'velvetpress' && attacker.hasItem('assaultvest')) notes.set('assaultvest', { name: 'Assault Vest', type: 'Item', by, of: 'attacker' });
+			else if (by !== 1) notes.set(this.effect.id, { name: this.effect.name, type: this.effect.effectType, by, of: this.effectState && this.effectState.target === attacker ? 'attacker' : this.effectState && this.effectState.target === defender ? 'defender' : '' });
 		}
 		return chainModify.call(this, numerator, denominator);
 	};

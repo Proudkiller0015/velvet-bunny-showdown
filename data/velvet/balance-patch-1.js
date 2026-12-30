@@ -669,12 +669,17 @@ exports.MOVES = {
 		num: -51, gen: 9, name: "Velvet Press", type: "Fairy", category: "Special",
 		basePower: 80, accuracy: 100, pp: 10, priority: 0,
 		overrideOffensiveStat: 'spd',
+		// The Assault Vest's 1.5x Sp. Def counts (the owner, 30 Dec 2026: "it SHOULD"). The engine only asks for
+		// what changes Sp. Atk, so it is given here, to the power. The calculator runs this same move.
+		onBasePower(basePower, pokemon) {
+			if (pokemon.hasItem('assaultvest')) return this.chainModify(1.5);
+		},
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		secondary: null,
 		target: "normal", contestType: "Tough", velvetShared: true,
 		flavor: "The user presses its soft, unyielding bulk against the target.",
-		shortDesc: "Uses user's Sp. Def stat as Sp. Atk in damage calculation.",
-		desc: "Damage is calculated using the user's Special Defense stat as its Special Attack, including stat stage changes. Other effects that modify the Special Attack stat are used as normal. The special counterpart of Body Press.",
+		shortDesc: "Uses user's Sp. Def stat as Sp. Atk in damage calculation. Assault Vest: 1.5x.",
+		desc: "Damage is calculated using the user's Special Defense stat as its Special Attack, including stat stage changes. Other effects that modify the Special Attack stat are used as normal, and the Assault Vest's Special Defense counts: its holder deals 1.5x damage. The special counterpart of Body Press.",
 	},
 	/*
 	 * Penance - Punishment for the Fairy side (the owner, 29 Sep 2026): special, 75

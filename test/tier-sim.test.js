@@ -137,7 +137,7 @@ console.log('\n--- drafting ---');
 	check('no Illegal, CAP or AG in the pool', !pool.some(e => ['Samantha', 'Syclant', 'Nuzleaf-SOLD'].includes(e.name) || e.tier === 'AG'));
 	check('Megas are entries of their own, holding their stone', by('Scizor-Mega') && by('Scizor-Mega').species === 'Scizor' && by('Scizor-Mega').item === 'Scizorite');
 	check('viable NFEs are in, first stages are not', !!by('Porygon2') && !!by('Dusclops') && !by('Bulbasaur'));
-	check('current tiers match the RP ladders (Clefable and Gliscor OU, Slaking UUber)', by('Clefable').tier === 'OU' && by('Slaking').tier === 'UUber' && by('Gliscor').tier === 'OU');
+	check('current tiers match the RP ladders (Clefable UU, Gliscor OU, Slaking UUber)', by('Clefable').tier === 'UU' && by('Slaking').tier === 'UUber' && by('Gliscor').tier === 'OU');
 
 	const legal = legalCandidates([by('Rotom-Wash'), by('Rotom-Heat'), by('Scizor-Mega'), by('Garchomp-Mega'), by('Scizor')]);
 	check('one per dex number, one Mega', legal.map(e => e.name).join() === 'Rotom-Wash,Scizor-Mega,Garchomp-Mega'.split(',').filter(n => n !== 'Garchomp-Mega').join(), legal.map(e => e.name).join());

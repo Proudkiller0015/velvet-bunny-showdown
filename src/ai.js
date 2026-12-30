@@ -1370,6 +1370,12 @@ class BattleAI {
 				 * higher, as Photon Geyser (which the calculator knows only by name), and takes two
 				 * turns to land except from Hatrequeen-Hatred: half its hit a turn.
 				 */
+				// Velvet Press goes by Sp. Def, the Assault Vest's 1.5x included; the calculator took Sp. Atk for it (30 Dec 2026).
+				if (move.name === 'Velvet Press' && attacker.rawStats) {
+					const unaware = String(defender.ability || '') === 'Unaware';
+					const stat = id => attacker.rawStats[id] * (unaware ? 1 : (2 + Math.max(0, attacker.boosts[id] || 0)) / (2 - Math.min(0, attacker.boosts[id] || 0)));
+					scale *= stat('spd') / stat('spa') * (attacker.item === 'Assault Vest' ? 1.5 : 1);
+				}
 				if (move.name === 'Peck of Sin' && attacker.name === 'Punibird-Angry') scale *= 6;
 				if (String(attacker.ability || '') === 'Dear Friends' && defender.velvetGift) scale *= 1.3;
 				if (move.name === 'Arcana Slave') {
