@@ -151,15 +151,15 @@ const ABILITIES = {
 		const seed = (moves = ['splash'], extra) => who('wseed', moves, { item: '', ...extra });
 		const real = every.list();
 		const official = Dex.mod('gen9').abilities.all().filter(ability => ability.num > 0 && ability.isNonstandard !== 'CAP').map(ability => ability.id);
-		is([real.length, official.filter(id => !real.includes(id))], [official.length - 1, ['imposter']], 'every one but Imposter');
-		ok(['wonderguard', 'truant', 'slowstart', 'defeatist', 'klutz', 'neutralizinggas', 'illusion', 'trace', 'drizzle', 'drought'].every(id => real.includes(id)), 'the bad ones too');
+		is([real.length, official.filter(id => !real.includes(id))], [official.length - 2, ['imposter', 'klutz']], 'every one but Imposter and Klutz');
+		ok(['wonderguard', 'truant', 'slowstart', 'defeatist', 'neutralizinggas', 'illusion', 'trace', 'drizzle', 'drought'].every(id => real.includes(id)), 'the bad ones too');
 		const b = fight([seed(), who('cuane', ['splash'])], [who('araquanid', ['liquidation', 'closecombat', 'thunderwave', 'splash']), foe(['bugbuzz', 'splash'])]);
 		const at = b.log.findIndex(line => /abilities start at once/.test(line));
 		const entry = b.log.slice(at);
 		ok(at > 0 && entry.length < 20, `${entry.length} lines for all of it`);
 		is([b.me.illusion.name, b.field.weather, b.field.terrain, b.me.getTypes()], ['Cuane', 'desolateland', 'psychicterrain', ['Psychic']], 'a disguise, a weather, a terrain and its type');
 		is(real.every(id => b.me.hasAbility(id)), true, 'all of them are on');
-		is([b.foe.ignoringAbility(), b.me.ignoringAbility(), b.me.ignoringItem()], [true, false, true], 'its gas is not for itself; Klutz is');
+		is([b.foe.ignoringAbility(), b.me.ignoringAbility(), b.me.ignoringItem()], [true, false, false], 'its gas is not for itself, and it can use its item');
 		turn(b, 'move 1', 'move 2');
 		is(b.me.hp, b.me.maxhp, 'Wonder Guard: not Fighting on Psychic');
 		turn(b, 'move 1', 'move 3');
@@ -171,6 +171,31 @@ const ABILITIES = {
 		is([left.m.every, Object.keys(left.volatiles), b.foe.ignoringAbility(), b.field.weather], [null, [], false, ''], 'nothing stays behind');
 		turn(b, 'switch 2');
 		is(b.p1.active[0].hasAbility('hugepower'), true, 'and back again');
+		// The berry comes back every time, by Mega Sol, for Cloud Nine takes the sun out of the weather: a hit, a full bar, a new berry.
+		// (Splash makes it Normal, Protean; each hit makes it the hit's type, Color Change. So the same move never lands twice.)
+		const sun = fight(who('wseed', ['splash']), foe(['closecombat', 'aerialace', 'smackdown', 'splash']));
+		is([sun.me.level, sun.me.maxhp, sun.me.item, sun.field.weather, sun.field.effectiveWeather()], [1, 12, 'oranberry', 'desolateland', ''], 'level 1, its berry, and a sun that Cloud Nine hides');
+		for (let i = 0; i < 5; i++) {
+			sun.me.hp = 1;
+			sun.me.eatItem();
+			is([sun.me.hp, sun.me.item], [12, ''], 'berry ' + (i + 1) + ': eaten and full again');
+			turn(sun, 'default', 'move 4');
+			is([sun.me.hp, sun.me.item], [12, 'oranberry'], 'and harvested');
+		}
+		// A real hit: Sturdy, the berry, Harvest. (Its type is the last thing it did or was hit by, so not every one lands.)
+		let landed = 0;
+		for (let i = 0; i < 40 && !landed && !sun.ended; i++) if (/-damage\|p1a/.test(turn(sun, 'default', 'move ' + (i % 3 + 1)))) landed++;
+		is([landed, sun.me.hp, sun.me.item], [1, 12, 'oranberry'], 'hit: full and with a berry again at the end of the turn');
+		// So do the others at the end of a turn.
+		ok(sun.me.boosts.spe || sun.log.some(line => /Speed Boost|Moody/.test(line)), 'Speed Boost and Moody');
+		// Whatever else is there or comes later, the sky is Desolate Land's.
+		ok(real.includes('primordialsea'), 'Primordial Sea too');
+		for (const ability of ['Drizzle', 'Primordial Sea', 'Delta Stream', 'Desolate Land', 'Trace', 'Cloud Nine']) {
+			const sky = fight([seed(), who('cuane', ['splash'])], [foe(['raindance', 'splash'], { ability, item: 'Shed Shell' }), who('kora', ['splash'], { item: 'Shed Shell' })]);
+			const seen = [sky.field.weather];
+			for (const [mine, theirs] of [['move 1', 'move 1'], ['move 1', 'switch 2'], ['move 1', 'switch 2'], ['switch 2', 'move 2'], ['switch 2', 'move 2']]) { turn(sky, mine, theirs); if (sky.p1.active[0].name === 'W Seed') seen.push(sky.field.weather); }
+			is(seen, Array(5).fill('desolateland'), 'the sun, against ' + ability);
+		}
 		// Baton Pass takes none along.
 		const pass = fight([seed(['batonpass']), who('cuane', ['splash'])], foe());
 		pass.choose('p1', 'move 1'); pass.choose('p2', 'move 1');
@@ -351,7 +376,7 @@ const MOVES = {
 		heal();
 		turn(b, 'move 2');
 		turn(b, 'move 1');
-		is(powers, [80, 120, 160, 200, 240, 240, 240], 'the power of each, whatever is in between');
+		is(powers, [95, 135, 175, 215, 240, 240, 240], 'the power of each, whatever is in between');
 		const back = fight([who('kora', ['prog']), who('cuane', ['splash'])], foe(['recover', 'splash']));
 		turn(back);
 		turn(back);
@@ -654,7 +679,7 @@ kit.now = '500 teams';
 			const bad = [
 				!species.exists, set.moves.length !== (set.name === CAST.merchant.name ? 1 : 4), new Set(set.moves).size !== set.moves.length, set.moves.some(move => !dex.moves.get(move).exists), !dex.items.get(set.item).exists,
 				!dex.abilities.get(set.ability).exists, species.abilities[0] !== set.ability, !dex.natures.get(set.nature).exists, !dex.types.isName(set.teraType),
-				Object.values(set.evs).reduce((a, b) => a + b) > 510, set.level !== (set.name === 'W Seed' ? 40 : 100), set.name.length > 18, !dex.moves.get(set.moves[0]).exists,
+				Object.values(set.evs).reduce((a, b) => a + b) > 510, set.level !== (set.name === 'W Seed' ? 1 : 100), set.name.length > 18, !dex.moves.get(set.moves[0]).exists,
 			].findIndex(Boolean);
 			if (bad >= 0) ok(false, `${set.name}: ${bad} of ${JSON.stringify(set)}`);
 			drawn[set.name] = (drawn[set.name] || 0) + 1;

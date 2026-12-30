@@ -16,8 +16,11 @@ const { Dex } = require('../../sim/dex');
 const HOLDER = 'everyability';
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
-/** The ones it hasn't got after all. Imposter: it would turn into the foe on entry and never be a Ferroseed. */
-const NOT = ['imposter'];
+/**
+ * The ones it hasn't got after all. Imposter: it would turn into the foe on entry and never be a Ferroseed. Klutz: it
+ * couldn't use its item (the owner, 30 Dec 2026).
+ */
+const NOT = ['imposter', 'klutz'];
 let all = null;
 /** Those of the main games: numbered in Showdown's own list. (No Ability is 0, and what CAP made up is below it.) */
 const list = () => (all ||= Object.keys(Dex.data.Abilities).filter(id => Dex.data.Abilities[id].num > 0 && Dex.data.Abilities[id].isNonstandard !== 'CAP' && !NOT.includes(id)));
@@ -102,6 +105,10 @@ exports.ABILITY = {
 			}
 		});
 	},
+	// Desolate Land's sun, once it's out, is there for as long as this is: no Primordial Sea or Delta Stream takes its place.
+	onAnySetWeather(target, source, weather) {
+		if (this.field.weather === 'desolateland' && weather.id !== 'desolateland') return false;
+	},
 	onEnd(pokemon) {
 		if (!pokemon.m.every) return;
 		quietly(this, pokemon, () => {
@@ -112,7 +119,7 @@ exports.ABILITY = {
 	flags: { cantsuppress: 1, failskillswap: 1, failroleplay: 1, noentrain: 1, noreceiver: 1, notrace: 1 },
 	rating: 5,
 	shortDesc: 'It has every ability of the main games at once, the bad ones too.',
-	desc: 'This Pokemon has every ability of the main games at the same time: Wonder Guard, Huge Power and Magic Guard, and Truant, Slow Start and Klutz as well. Of several weathers or terrains the last one stays. Those made for one Pokemon do nothing. What it copies or is given, such as with Trace, comes on top. Moves that ignore abilities ignore most of it.',
+	desc: 'This Pokemon has every ability of the main games at the same time: Wonder Guard, Huge Power and Magic Guard, and Truant, Slow Start and Defeatist as well. Of its weathers it is always the extremely harsh sun that stays, and of its terrains Psychic Terrain. Those made for one Pokemon do nothing. What it copies or is given, such as with Trace, comes on top. Moves that ignore abilities ignore most of it.',
 };
 
 /** The engine's functions as they are in this mod. `this` is a Pokemon, and `real` has the engine's own. */
@@ -155,7 +162,14 @@ exports.BATTLE = {
 		for (const id of [...answering(this.dex, callbackName), ...pokemon.m.given]) {
 			const effect = condition(this.dex, id);
 			const callback = this.getCallback(pokemon, effect, callbackName);
-			if (callback !== undefined) handlers.push(this.resolvePriority({ effect, callback, state: every[id], end: null, effectHolder: pokemon }, callbackName));
+			if (callback === undefined) continue;
+			// At the end of a turn the battle passes over what it doesn't find among the volatile conditions (`fieldEvent`): there the state comes with the callback.
+			const residual = callbackName === 'onResidual' && function (...args) {
+				if (pokemon.m.every !== every) return;
+				this.effectState = every[id];
+				return callback.apply(this, args);
+			};
+			handlers.push(this.resolvePriority({ effect, callback: residual || callback, state: residual ? undefined : every[id], end: null, effectHolder: pokemon }, callbackName));
 		}
 		return handlers;
 	},

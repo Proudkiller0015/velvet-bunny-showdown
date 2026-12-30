@@ -140,7 +140,7 @@ const METHODS = proto => {
 			let scale = 1;
 			// (Its own Fairy moves the calculator does; everybody else's are stronger too.)
 			if (defender.ability === 'Eternal Aura' && move.type === 'Fairy' && !['Eternal Aura', 'Every Ability'].includes(attacker.ability)) scale = 5448 / 4096;
-			if (move.id === 'prog') scale = Math.min(240, 80 + 40 * this.progs(!!attacker.velvetFoe)) / 80;
+			if (move.id === 'prog') scale = Math.min(240, 95 + 40 * this.progs(!!attacker.velvetFoe)) / 95;
 			if (move.id === 'weightedswing' && field.isGravity) scale = 1.5;
 			// (What the type chart does to these two, the calculator takes from the move's one type.)
 			if (move.id === 'queenbeamathome') scale = effect(dex, 'Dark', types);

@@ -108,9 +108,9 @@ const CAST = {
 		enter: 'Sash on, herb packed.', faint: 'Mind the web.',
 	},
 	wseed: {
-		// Justin's second. At level 100 the side that alone had it won 91% of the bot's games, at 40 63%; Wonder Guard made no difference.
-		name: 'W Seed', species: 'Ferroseed', level: 40,
-		ability: 'Every Ability', item: 'Eviolite', nature: 'Impish / Careful', evs: [252, 0, 128, 0, 128, 0], tera: 'Water / Fairy / Ghost',
+		// Justin's second. At level 100 the side that alone had it won 91% of the bot's games, at 40 63%; Wonder Guard made no difference. Since 31 Dec 2026 (the owner) level 1 with an Oran Berry, which fills it up and which Harvest always brings back (Mega Sol, below).
+		name: 'W Seed', species: 'Ferroseed', level: 1,
+		ability: 'Every Ability', item: 'Oran Berry', nature: 'Impish / Careful', evs: [252, 0, 128, 0, 128, 0], tera: 'Water / Fairy / Ghost',
 		signature: ['Metronome'], moves: ['Leech Seed / Thunder Wave', 'Knock Off / Gyro Ball / Seed Bomb', 'Stealth Rock / Spikes / Protect'],
 		enter: 'Just a seed. Do not read the ability.', faint: 'One ability short.',
 	},
@@ -129,7 +129,7 @@ const CAST = {
 	},
 	merchant: {
 		// Fru Bah's second: RP's Nuzleaf with its Broken Pact, by which it comes back as Nuzleaf-SOLD. HP is what Merchant's Call hits with.
-		name: 'Merchant', species: 'Nuzleaf', sold: 'Nuzleaf-SOLD',
+		name: 'Merchant', species: 'Nuzleaf', sold: 'Nuzleaf-SOLD', stats: [90, 70, 40, 60, 40, 60], // 70 HP until 31 Dec 2026 (the owner)
 		ability: 'Merchant Deal', item: 'Broken Pact', nature: 'Jolly', evs: [252, 4, 0, 0, 0, 252], tera: 'Steel / Fairy / Ghost',
 		signature: ["Merchant's Call"], moves: [],
 		enter: 'Psst. I have a deal for you.', faint: 'All sales are final.',
@@ -453,7 +453,7 @@ const MOVES = {
 		desc: 'This move has +1 priority. Under Gravity its power is multiplied by 1.5.',
 	},
 	prog: {
-		name: 'Prog?', type: 'Water', category: 'Special', basePower: 80, accuracy: 100, pp: 15,
+		name: 'Prog?', type: 'Water', category: 'Special', basePower: 95, accuracy: 100, pp: 15,
 		flags: { protect: 1, mirror: 1 },
 		basePowerCallback(pokemon, target, move) {
 			pokemon.addVolatile('prog');
@@ -468,8 +468,8 @@ const MOVES = {
 				this.effectState.uses++;
 			},
 		},
-		shortDesc: 'Power 80, and 40 more each time it hits, up to 240, until the user leaves.',
-		desc: 'This move has 80 power, and 40 more for each time the user has hit with it since it came in, up to 240. Other moves in between change nothing; leaving the field does.',
+		shortDesc: 'Power 95, and 40 more each time it hits, up to 240, until the user leaves.',
+		desc: 'This move has 95 power, and 40 more for each time the user has hit with it since it came in, up to 240. Other moves in between change nothing; leaving the field does.',
 	},
 	larpbeam: {
 		name: 'Larp Beam', type: 'Ghost', category: 'Special', basePower: 120, accuracy: 100, pp: 10,
@@ -688,6 +688,18 @@ function patch({ Abilities, Moves, Pokedex, FormatsData }) {
 	Abilities.larpbond = { ...Abilities.larpbond, onBeforeSwitchIn, onDamagingHit, onEnd, onFaint, flags };
 	Abilities.wanderingspirit = { ...Abilities.wanderingspirit, onDamagingHit: every.wanderingSpirit(Abilities.wanderingspirit.onDamagingHit) };
 	Abilities.merchantdeal = { ...Abilities.moldbreaker, ...Abilities.merchantdeal };
+	// Mega Sol is sun enough for Harvest, whatever W Seed's own Cloud Nine makes of the weather (the owner, 31 Dec 2026).
+	const { onResidual: harvest } = Abilities.harvest;
+	Abilities.harvest = {
+		...Abilities.harvest,
+		onResidual(pokemon) {
+			if (!pokemon.hasAbility('megasol')) return harvest.call(this, pokemon);
+			if (!pokemon.hp || pokemon.item || !this.dex.items.get(pokemon.lastItem).isBerry) return;
+			pokemon.setItem(pokemon.lastItem);
+			pokemon.lastItem = '';
+			this.add('-item', pokemon, pokemon.getItem(), '[from] ability: Harvest');
+		},
+	};
 	// One aura at a time, of whichever ability: each asks whether another one is at work already.
 	const aura = {
 		onAnyBasePowerPriority: Abilities.fairyaura.onAnyBasePowerPriority,
