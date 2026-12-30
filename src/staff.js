@@ -55,8 +55,47 @@ const METHODS = proto => {
 			return proto.foeVariants.call(this, gen, ability ? { ...foe, ability } : foe);
 		},
 
+		/**
+		 * What somebody Mega Evolves into before their next move, or null: a side has one Mega Evolution, and who holds a stone
+		 * needs it. The bot takes it at once, so whoever can is reckoned with as the Mega they are about to be.
+		 */
+		evolved(species, item, side) {
+			const { CAST, MERCHANT, BIG_CHEESE } = cast();
+			const into = species === CAST.epic.species ? MERCHANT.name : (Object.values(CAST).find(one => one.mega && one.species === species) || {}).mega;
+			if (!into || this.megaSpent && this.megaSpent[side]) return null;
+			if (into !== BIG_CHEESE.name && !this.staffDex().items.get(item).megaStone) return null;
+			return this.staffDex().species.get(into);
+		},
+
+		myPokemon(gen, entry, state) {
+			const species = String(entry.details || '').split(',')[0];
+			const mega = this.evolved(species, entry.item, 'mine');
+			if (!mega) return proto.myPokemon.call(this, gen, entry, state);
+			const was = this.staffDex().species.get(species).baseStats;
+			const { evs } = Object.values(cast().CAST).find(one => one.species === species);
+			const nature = (stat, n) => Math.round(10 * n / (2 * was[stat] + 36 + Math.floor(evs[['hp', 'atk', 'def', 'spa', 'spd', 'spe'].indexOf(stat)] / 4))) / 10;
+			const stats = entry.stats && Object.fromEntries(Object.entries(entry.stats).map(([stat, n]) => {
+				const more = 2 * (mega.baseStats[stat] - was[stat]); // (at level 100)
+				return [stat, n + Math.floor(more * nature(stat, n))];
+			}));
+			const mine = Object.fromEntries(Object.entries((state && state.mine) || {}).map(([slot, mon]) => [slot, mon && mon.species === species ? { ...mon, species: mega.name } : mon]));
+			return proto.myPokemon.call(this, gen, { ...entry, details: entry.details.replace(species, mega.name), ability: toID(mega.abilities[0]), baseAbility: toID(mega.abilities[0]), stats },
+				state && Object.create(state, { mine: { value: mine } }));
+		},
+
+		foePokemon(gen, foe, ...rest) {
+			const person = Object.values(cast().CAST).find(one => one.species === foe.species);
+			const mega = !foe.transformed && this.evolved(foe.species, foe.item || (person && !foe.itemGone ? person.item : ''), 'theirs');
+			return proto.foePokemon.call(this, gen, mega ? { ...foe, species: mega.name, ability: mega.abilities[0] } : foe, ...rest);
+		},
+
 		decide(request, state) {
 			this.staffState = state;
+			const isMega = name => name === cast().MERCHANT.name || /-Mega$/.test(name || '');
+			this.megaSpent = {
+				mine: request.side.pokemon.some(one => isMega(String(one.details).split(',')[0])),
+				theirs: [...Object.values(state.opponent || {}), ...Object.values(state.theirBench || {})].some(one => one && isMega(one.species)) || [...state.theirSeen || []].some(isMega),
+			};
 			// The log names each of W Seed's abilities as it does something; none of them is the one it has.
 			for (const mon of [state.mine, state.opponent].flatMap(side => Object.values(side || {}))) if (mon && mon.species === 'Ferroseed') mon.ability = 'Every Ability';
 			return proto.decide.call(this, request, state);
@@ -79,8 +118,8 @@ const METHODS = proto => {
 		damagePct(gen, attacker, defender, moveName, field) {
 			const dex = this.staffDex();
 			const move = dex.moves.get(moveName);
-			// It Mega Evolves before it attacks, and the move is another one by then.
-			const [now] = Object.values(cast().CAST).filter(one => one.megaMove && one.megaMove[0] === move.name && one.species === attacker.name);
+			// (`evolved`.) It Mega Evolves before it attacks, and the move is another one by then.
+			const [now] = Object.values(cast().CAST).filter(one => one.megaMove && one.megaMove[0] === move.name && one.mega === attacker.name);
 			if (now) return this.damagePct(gen, attacker, defender, now.megaMove[1], field);
 			const plain = (name = moveName) => proto.damagePct.call(this, gen, attacker, defender, name, field);
 			const full = !defender.originalCurHP || defender.originalCurHP >= defender.maxHP();
@@ -197,7 +236,7 @@ const METHODS = proto => {
 		},
 	};
 };
-const NAMES = ['foeProfile', 'foeVariants', 'decide', 'progs', 'seedTypes', 'damagePct', 'statusScore', 'staffWorth', 'chooseForSlot', 'staffDex', 'staffState'];
+const NAMES = ['foeProfile', 'foeVariants', 'evolved', 'myPokemon', 'foePokemon', 'megaSpent', 'decide', 'progs', 'seedTypes', 'damagePct', 'statusScore', 'staffWorth', 'chooseForSlot', 'staffDex', 'staffState'];
 
 /** A bot (ai.js's BattleAI) is told the format of its battle. */
 exports.know = (ai, format) => {

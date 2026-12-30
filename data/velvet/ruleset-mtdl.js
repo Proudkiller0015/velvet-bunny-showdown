@@ -24,7 +24,7 @@ const list = text => (text ? text.split(' / ') : []);
  * stats     base stats (HP, Atk, Def, SpA, SpD, Spe), and `types`, where they aren't the official ones
  * item, tera, nature     one of these, "a / b"
  * sold      RP's forme that RP's item turns it into
- * mega      the official Mega its stone (`item`) turns it into, `megaName` what it is called from then on, and `megaMove`
+ * mega      the Mega its stone (`item`) turns it into, or that it turns into without one (ACTIONS); `megaName` what it is called from then on, and `megaMove`
  *           [the one of its moves that becomes another, that one]. (The new name is what our client shows: in the battle's
  *           log it stays `name`, by which a client tells one Pokemon from another.)
  * evs       in the order of the stats
@@ -75,9 +75,10 @@ const CAST = {
 		enter: 'Place your bets.', faint: 'The house always wins. Eventually.',
 	},
 	cheese: {
-		name: 'Cheese', species: 'Liepard',
-		ability: 'Cheese Strat', item: 'Leftovers', nature: 'Jolly', evs: [252, 0, 4, 0, 0, 252], tera: 'Steel / Poison / Ghost',
-		signature: ['Extra Cheese'], moves: ['Knock Off / Foul Play', 'Substitute / Thunder Wave', 'Encore / U-turn / Play Rough'],
+		// It Mega Evolves without a stone (BIG_CHEESE).
+		name: 'Cheese', species: 'Liepard', mega: 'Liepard-Mega',
+		ability: 'Cheese Strat', item: 'Life Orb / Focus Sash / Black Glasses', nature: 'Jolly / Adamant', evs: [0, 252, 4, 0, 0, 252], tera: 'Dark / Fairy',
+		signature: ['Extra Cheese'], moves: ['Play Rough', 'Knock Off / Throat Chop', 'Sucker Punch / Fake Out / U-turn / Encore'],
 		enter: 'It is not cheese, it is a strategy.', faint: 'Fine. It was cheese.',
 	},
 	v2: {
@@ -136,6 +137,16 @@ const CAST = {
 };
 /** What Epic turns into: Gouging Fire with 100 more. */
 const MERCHANT = { name: 'Gouging Fire-Merchant', species: 'Gouging Fire', stats: [105, 145, 131, 75, 103, 131], ability: 'Merchantsynthesis' };
+
+/** Cheese's Mega Liepard, to Cheese's own spec and drawing: 100 more, and `stoneless`. */
+const BIG_CHEESE = { name: 'Liepard-Mega', species: 'Liepard', types: ['Dark', 'Fairy'], stats: [64, 160, 60, 91, 60, 111], ability: 'Adaptability' };
+/** The engine's own, but for who needs no stone (as Rayquaza; whatever it holds or has lost). One Mega Evolution a side is still all there is. */
+const ACTIONS = {
+	canMegaEvo(pokemon) {
+		if (pokemon.baseSpecies.name === BIG_CHEESE.species) return BIG_CHEESE.name;
+		return Object.getPrototypeOf(this).canMegaEvo.call(this, pokemon);
+	},
+};
 
 /** What somebody says, in the chat. */
 const say = (battle, name, line) => battle.add('c', `•${name}`, line);
@@ -595,7 +606,7 @@ const spread = numbers => Object.fromEntries(STATS.map((stat, i) => [stat, numbe
  */
 function data() {
 	const own = {}, species = {}, learnsets = {};
-	for (const { as, species: from, types, stats, ability, signature = [] } of [...Object.values(CAST), { ...MERCHANT, as: MERCHANT.name }]) {
+	for (const { as, species: from, types, stats, ability, signature = [] } of [...Object.values(CAST), ...[MERCHANT, BIG_CHEESE].map(mega => ({ ...mega, as: mega.name }))]) {
 		const row = { ...(types ? { types } : {}), ...(stats ? { baseStats: spread(stats) } : {}), ...(ability ? { abilities: { 0: ability } } : {}) };
 		learnsets[toID(as || from)] = [signature.map(toID).join(' ')];
 		if (!as) { species[toID(from)] = row; continue; }
@@ -608,7 +619,8 @@ function data() {
 		own[toID(sold)] = [toID(from), { ...forme, evos: undefined }];
 		learnsets[toID(sold)] = learnsets[toID(from)];
 	}
-	return { tiers: { MTDL: [...Object.keys(own), ...Object.keys(species), ...Object.values(CAST).flatMap(one => (one.mega ? [toID(one.mega)] : []))].join(' ') }, own, species, learnsets, moves: {} };
+	const megas = Object.values(CAST).flatMap(one => (one.mega ? [toID(one.mega)] : []));
+	return { tiers: { MTDL: [...new Set([...Object.keys(own), ...Object.keys(species), ...megas])].join(' ') }, own, species, learnsets, moves: {} };
 }
 
 /** Laid over the mod's tables once the rest is in them. */
@@ -690,8 +702,8 @@ class Teams {
  * into client/sprites/partner/ and run scripts/build-partner.js: <id>.png, <id>-back.png and <id>-icon.png (40x30).
  * SIZES: how wide the first two are drawn in a battle, in pixels, if not at 96 (Showdown's own small ones are about 60).
  */
-const LOOKS = { samanthaathome: 'Grimmsnarl', gougingfiremerchant: 'Gouging Fire', swadlooneternal: 'Swadloon' };
-const SIZES = { swadlooneternal: 64 };
+const LOOKS = { samanthaathome: 'Grimmsnarl', gougingfiremerchant: 'Gouging Fire', swadlooneternal: 'Swadloon', liepardmega: 'Liepard' };
+const SIZES = { swadlooneternal: 64, liepardmega: 110 };
 /** Official moves whose animations they have. */
 const LIKE = {
 	weightedswing: 'hammerarm', prog: 'originpulse', larpbeam: 'moongeistbeam', foxmonkey: 'flashcannon', letsmerchant: 'dragondance', houseodds: 'gunkshot',
@@ -712,4 +724,4 @@ const TEXT = {
 	embodyaspect: { activate: '  {POKEMON} ate its herb and shook it all off!' },
 };
 
-module.exports = { CAST, FROM_RP, MERCHANT, ABILITIES, MOVES, ITEMS, IDK, FACTS, FORMAT, LOOKS, SIZES, LIKE, BIGGER, NAMES, SOUNDS, TEXT, Teams, data, patch, address, isEpic, POKEMON: every.POKEMON, FIELD: every.FIELD, BATTLE: every.BATTLE };
+module.exports = { CAST, FROM_RP, MERCHANT, BIG_CHEESE, ACTIONS, ABILITIES, MOVES, ITEMS, IDK, FACTS, FORMAT, LOOKS, SIZES, LIKE, BIGGER, NAMES, SOUNDS, TEXT, Teams, data, patch, address, isEpic, POKEMON: every.POKEMON, FIELD: every.FIELD, BATTLE: every.BATTLE };

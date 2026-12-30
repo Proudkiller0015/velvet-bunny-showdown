@@ -498,6 +498,35 @@ kit.now = 'what it is';
 		is(who('misery').moves, ['Glaive Rush', 'Dragon Dance', 'Icicle Spear', 'Earthquake'], 'with exactly these');
 		ok([1, 2, 3, 4, 5].every(seed => ['Did You Know', 'Acid Armor'].every(move => new mtdl.Teams(null, [seed, 2, 3, 4]).set('frubah').moves.includes(move))), 'the Vaporeon always has Acid Armor');
 	}
+	{
+		// Cheese's Mega, without a stone.
+		const mega = b => [b.me.species.name, Object.values(b.me.species.baseStats), b.me.species.types, b.me.getAbility().name];
+		const big = ['Liepard-Mega', [64, 160, 60, 91, 60, 111], ['Dark', 'Fairy'], 'Adaptability'];
+		const b = fight([who('cheese', ['splash']), who('epic', ['splash']), who('misery')]);
+		is(b.me.getAbility().name, 'Cheese Strat', 'before it');
+		const log = turn(b, 'move 1 mega');
+		is(mega(b), big, 'Cheese Mega Evolves');
+		ok(/\|-mega\|p1a: Cheese\|Liepard\|(\n|$)/.test(log), 'without a stone in the log');
+		for (const slot of [2, 3]) {
+			turn(b, `switch ${slot}`);
+			is([b.p1.active[0].name === 'Cheese', b.p1.activeRequest.active[0].canMegaEvo], [false, undefined], `one Mega a side: not ${b.p1.active[0].name} as well`);
+		}
+		const first = fight([who('epic', ['splash']), who('cheese', ['splash'])]);
+		turn(first, 'move 1 mega');
+		turn(first, 'switch 2');
+		is(first.p1.activeRequest.active[0].canMegaEvo, undefined, 'nor the other way round');
+		// Whatever happens to its item.
+		for (const [move, item] of [['knockoff', 'Leftovers'], ['trick', 'Leftovers'], ['splash', '']]) {
+			const lost = fight(who('cheese', ['splash'], { item }), mon('Mew', [move], { item: 'Choice Scarf' }));
+			lost.me.sethp(lost.me.maxhp);
+			turn(lost);
+			ok(lost.p1.activeRequest.active[0].canMegaEvo, `it still can after ${move}`);
+			turn(lost, 'move 1 mega');
+			is(mega(lost), big, `and does after ${move}`);
+		}
+		const attacker = { ...who('cheese', ['playrough'], { item: '' }), species: 'Liepard-Mega', ability: 'Adaptability' };
+		near(hit(attacker, 'playrough'), hit({ ...attacker, ability: 'Honey Gather' }, 'playrough') * 4 / 3, 'Adaptability', 0.03);
+	}
 	is(JSON.stringify(mtdl.TEXT).match(/\[[A-Z]+\]/), null, "its lines have the client's {POKEMON}");
 	const swadloon = dex.species.get('swadlooneternal');
 	is([swadloon.name, swadloon.baseSpecies, swadloon.types, Object.values(swadloon.baseStats), swadloon.bst], ['Swadloon-Eternal', 'Swadloon', ['Bug', 'Fairy'], [80, 50, 110, 130, 110, 80], 560], "V2's own");
@@ -622,13 +651,30 @@ const BOT = {
 		ok(/^move 1/.test(decides(who('toast', ['foxmonkey', 'thunderbolt', 'shadowball']), who('epic', ['splash'])).choice), 'on Epic');
 	},
 	extracheese() {
-		ok(/^move 1/.test(decides(who('cheese', ['extracheese', 'uturn']), foe(['softboiled'])).choice), 'on a wall');
+		ok(/^move 1/.test(decides(who('cheese', ['extracheese', 'uturn']), mon('Skarmory', ['roost'])).choice), 'on a wall');
 		ok(!/^move 1/.test(decides(who('cheese', ['extracheese', 'uturn']), foe(['softboiled']), [['move 1', 'move 1']]).choice), 'not again');
 		ok(!/^move 1/.test(decides(who('cheese', ['extracheese', 'foulplay']), who('toast', ['splash'])).choice), 'not on Toast');
 	},
 	cheesestrat() {
 		const { choice } = decides(who('cheese', ['thunderwave', 'splash']), who('cuane', ['splash']));
 		ok(/^move 1/.test(choice), 'its Thunder Wave works on a Dark type');
+	},
+	cheese() {
+		const { choice, ai, b } = decides([who('cheese', ['playrough', 'knockoff', 'suckerpunch', 'extracheese']), who('epic')], [foe(['splash']), foe()]);
+		ok(/^move 1 mega$/.test(choice), `it Mega Evolves, and hits as what it will be (${choice})`);
+		const { GENS } = require('../src/calc-dex');
+		require('../src/ai-dex').use(FORMAT);
+		const [cheese, epic] = b.p1.activeRequest.side.pokemon;
+		const mine = entry => ai.myPokemon(GENS.get(9), JSON.parse(JSON.stringify(entry)), null);
+		const mega = mine(cheese);
+		is([mega.name, mega.ability, mega.types], ['Liepard-Mega', 'Adaptability', ['Dark', 'Fairy']], 'with Adaptability');
+		near(mega.rawStats.atk, fight({ ...who('cheese'), species: 'Liepard-Mega' }).me.getStat('atk'), 'and its Attack', 0.03);
+		is(mine(epic).name, 'Gouging Fire-Merchant', 'so does Epic');
+		ai.megaSpent = { mine: true };
+		is([mine(cheese).name, mine(epic).name], ['Liepard', 'Infernape'], 'but not once a side has had its Mega');
+		is(ai.foePokemon(GENS.get(9), { species: 'Liepard', hp: 100, maxhp: 100, level: 100, boosts: {} }).name, 'Liepard-Mega', "a foe's as well");
+		is(ai.foeProfile('Liepard-Mega')[0].ids[0], 'extracheese', 'and is known');
+		require('../src/ai-dex').use('');
 	},
 	misery() {
 		const { choice } = decides(who('misery'), [foe(['softboiled']), foe(['splash'])]);
