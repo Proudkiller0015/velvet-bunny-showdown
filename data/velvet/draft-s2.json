@@ -5200,6 +5200,17 @@
    ]
   },
   {
+   "name": "Lanturn",
+   "id": "lanturn",
+   "price": 10,
+   "tier": "E",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/lanturn.png",
+   "types": [
+    "Water",
+    "Electric"
+   ]
+  },
+  {
    "name": "Cottonee",
    "id": "cottonee",
    "price": 10,
@@ -6381,17 +6392,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/gogoat.png",
    "types": [
     "Grass"
-   ]
-  },
-  {
-   "name": "Lanturn",
-   "id": "lanturn",
-   "price": 5,
-   "tier": "F",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/lanturn.png",
-   "types": [
-    "Water",
-    "Electric"
    ]
   },
   {

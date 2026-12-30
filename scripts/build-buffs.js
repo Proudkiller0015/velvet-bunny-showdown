@@ -520,6 +520,18 @@ for (const { moves: list } of Object.values(bySpecies)) for (const move of list)
 const rpTms = Object.keys(givenTo).filter(move => TM_DISTRIBUTION[move] || NEWER_MOVES[move] || (LEARNS[move] || []).length >= 10 ||
 	(Dex.moves.get(move).velvetShared && givenTo[move] >= 10)).sort();
 
+/*
+ * Official moves that work differently here (Explosion halves Defense), with what they do now: yellow in the builder's
+ * move list (the owner, 30 Dec 2026). One we rewrote carries its own description; Showdown's live in a text file.
+ */
+const OFFICIAL_MOVES = require(path.join(PACKAGE, 'dist', 'data', 'moves.js')).Moves;
+const rpMoves = require(path.join(__dirname, '..', 'src', 'rp-dex'))().data.Moves;
+const changedMoves = {};
+for (const id of Object.keys(OFFICIAL_MOVES)) {
+	const now = rpMoves[id];
+	if (now && now.shortDesc && !OFFICIAL_MOVES[id].shortDesc) changedMoves[id] = now.shortDesc;
+}
+
 const file = `/**
  * The buffs, for the client.
  *
@@ -551,6 +563,7 @@ window.VelvetBuffs = {
 \tevoAlso: ${JSON.stringify(evoAlso)},
 \tawakened: ${JSON.stringify(awakened)},
 \trpTms: ${JSON.stringify(rpTms)},
+\tchangedMoves: ${JSON.stringify(changedMoves)},
 \tevents: ${JSON.stringify(events)},
 \tsearchAliases: ${JSON.stringify(searchAliases)},
 \tnewSpecies: ${JSON.stringify(newSpecies)},
@@ -565,7 +578,7 @@ window.VelvetBuffs = {
 
 fs.writeFileSync(OUT, file);
 
-console.log(`${rpTms.length} RP TMs`);
+console.log(`${rpTms.length} RP TMs, ${Object.keys(changedMoves).length} moves that work differently`);
 console.log(`${Object.keys(bySpecies).length} buffed Pokemon, ${Object.keys(moves).length} moves, ` +
 	`${Object.keys(abilities).length} abilities, ${Object.keys(items).length} items, ` +
 	`${Object.keys(overrides.moves).length + Object.keys(overrides.abilities).length} corrected rows, ` +

@@ -1505,9 +1505,9 @@
 			var tms = (buffs && buffs.rpTms) || [];
 			var given = gained.filter(function (id) { return tms.indexOf(id) < 0; });
 			var wide = gained.filter(function (id) { return tms.indexOf(id) >= 0; });
-			if (given.length) hoisted.push(['header', label + (given.length === 1 ? ' move' : ' moves')]);
+			if (given.length) hoisted.push(['header', coloured('rpmove', label + (given.length === 1 ? ' move' : ' moves'))]);
 			for (var b = 0; b < given.length; b++) hoisted.push(['move', given[b]]);
-			if (wide.length) hoisted.push(['header', wide.length === 1 ? 'RP TM' : 'RP TMs']);
+			if (wide.length) hoisted.push(['header', coloured('rptm', wide.length === 1 ? 'RP TM' : 'RP TMs')]);
 			for (var w = 0; w < wide.length; w++) hoisted.push(['move', wide[w]]);
 
 			var taken = hoist.concat(gained);
@@ -3052,7 +3052,7 @@
 			}
 			if (!hoist.length) return results;
 
-			var header = [['header', buffs.label + (hoist.length === 1 ? ' ability' : ' abilities')]];
+			var header = [['header', coloured('rpability', buffs.label + (hoist.length === 1 ? ' ability' : ' abilities'))]];
 			var rows = [];
 			for (var n = 0; n < hoist.length; n++) rows.push(['ability', hoist[n]]);
 			return header.concat(rows, rest);
@@ -3178,12 +3178,14 @@
 	/*
 	 * What RP changed about a Pokemon, seen the way the Rebalanced formats show theirs
 	 * (velvet-fangame.js, whose classes these are): changed stats green or red, a changed type
-	 * outlined, Awakened abilities and moves green, and a star that says it in a line, with only
-	 * how many moves are new (the owner, 30 Dec 2026). What it was before is what rpSet put aside,
+	 * outlined, Awakened abilities red, Awakened moves green, RP TMs blue and
+	 * official moves that work differently here yellow. In the Pokemon list a *
+	 * of each colour says it has some, and which ones when hovered (the owner, 30 Dec 2026). What it was before is what rpSet put aside,
 	 * so nothing here has to be kept up to date by hand.
 	 */
 	var STAT_NAMES = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
 	function escText(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+	function coloured(kind, html) { return '<span class="' + kind + '">' + html + '</span>'; }
 	function abilityNames(slots) {
 		var out = [];
 		for (var slot in slots || {}) if (slots[slot] && out.indexOf(slots[slot]) < 0) out.push(slots[slot]);
@@ -3224,6 +3226,12 @@
 		}
 		return moves.filter(function (move) { return !late[move]; });
 	}
+	/** The same moves in two: what it was given specifically, and the RP TMs, handed out widely. */
+	function newMovesSplit(species) {
+		var tms = (window.VelvetBuffs && window.VelvetBuffs.rpTms) || [], out = { given: [], wide: [] };
+		newMovesOf(species).forEach(function (id) { (tms.indexOf(id) < 0 ? out.given : out.wide).push(id); });
+		return out;
+	}
 	/** { types: [was, is], stats: { spa: [was, is] }, abilities: [was, is], awakened: [names] }, or null for nothing. */
 	function rpChange(species) {
 		if (!RP.on || !species || !species.exists || !patchIndex) return null;
@@ -3250,21 +3258,38 @@
 		}
 		return any ? out : null;
 	}
-	/** In a line: "Type Electric → Electric/Dark, Awakened ability Prankster, +14 new moves". */
+	/** In a line: "Type Electric → Electric/Dark, Awakened ability Prankster, +3 Awakened moves, +11 RP TMs". */
 	function rpChangeLine(species, change, withMoves) {
 		var out = [];
 		if (change && change.types) out.push('Type ' + change.types.join(' → '));
 		for (var stat in (change && change.stats) || {}) out.push(STAT_NAMES[stat] + ' ' + change.stats[stat].join(' → '));
 		if (change && change.abilities) out.push((/ \/ /.test(change.abilities.join()) ? 'Abilities ' : 'Ability ') + change.abilities.join(' → '));
 		if (change && change.awakened.length) out.push('Awakened ' + (change.awakened.length > 1 ? 'abilities ' : 'ability ') + change.awakened.join(', '));
-		var moves = withMoves && RP.on && species && species.exists ? newMovesOf(species).length : 0;
-		if (moves) out.push('+' + moves + ' new move' + (moves > 1 ? 's' : ''));
+		if (withMoves && RP.on && species && species.exists) {
+			var moves = newMovesSplit(species);
+			if (moves.given.length) out.push('+' + moves.given.length + ' Awakened move' + (moves.given.length > 1 ? 's' : ''));
+			if (moves.wide.length) out.push('+' + moves.wide.length + ' RP TM' + (moves.wide.length > 1 ? 's' : ''));
+		}
 		return out.join(', ');
 	}
 	function rpNote(species) {
 		var line = rpChangeLine(species, rpChange(species), true);
-		var html = escText(line).replace(/Awakened abilit(?:y|ies) [^,]+(?:, (?!\+)[^,]+)*/, function (all) { return '<span class="fanup">' + all + '</span>'; });
+		var html = escText(line).replace(/Awakened abilit(?:y|ies) [^,]+(?:, (?!\+)[^,]+)*/, function (all) { return coloured('rpability', all); })
+			.replace(/\+\d+ Awakened moves?/, function (all) { return coloured('rpmove', all); })
+			.replace(/\+\d+ RP TMs?/, function (all) { return coloured('rptm', all); });
 		return line && '<p class="fanchange" title="' + escText(line) + '"><strong>' + escText(species.name) + ' in RP:</strong> ' + html + '</p>';
+	}
+	/** A * for each kind it has: red its Awakened abilities, green its Awakened moves, blue its RP TMs. */
+	function rpStars(species, abilities) {
+		var moves = newMovesSplit(species);
+		var star = function (kind, one, many, names) {
+			if (!names.length) return '';
+			return '<sup class="rpstar ' + kind + '" title="' + escText((names.length > 1 ? many : one) + ': ' + names.join(', ')) + '">*</sup>';
+		};
+		var nameOf = function (id) { return window.Dex.moves.get(id).name; };
+		return star('rpability', 'Awakened ability', 'Awakened abilities', abilities.filter(function (name, at) { return abilities.indexOf(name) === at; })) +
+			star('rpmove', 'Awakened move', 'Awakened moves', moves.given.map(nameOf)) +
+			star('rptm', 'RP TM', 'RP TMs', moves.wide.map(nameOf));
 	}
 	function installChangeMarks() {
 		var S = window.BattleSearch, T = window.BattleTypedSearch, B = window.TeambuilderRoom, tips = window.BattleTooltips;
@@ -3273,7 +3298,11 @@
 		if (!S.prototype.__velvetAwakenedCol) return false;
 		if (S.prototype.__velvetChangeMarks) return true;
 		S.prototype.__velvetChangeMarks = true;
-		var green = function (text) { return '<span class="fanup">' + text + '</span>'; };
+		var style = document.createElement('style');
+		style.textContent = '.rpability,.rpmove,.rptm,.rpchanged{font-weight:bold}.rpchanged{color:#a87900}.dark .rpchanged{color:#ffd84d}.rpability{color:#c0392b}.rpmove{color:#1e8449}.rptm{color:#1f5fbf}' +
+			'.dark .rpability{color:#ff8a7a}.dark .rpmove{color:#5fd38d}.dark .rptm{color:#7db4ff}' +
+			'.rpstar{font-size:10pt;line-height:0;padding:0 1px;cursor:help}';
+		document.head.appendChild(style);
 
 		var pokemonRow = S.prototype.renderPokemonRow;
 		S.prototype.renderPokemonRow = function (pokemon) {
@@ -3284,16 +3313,22 @@
 				var change = rpChange(pokemon);
 				var line = rpChangeLine(pokemon, change, true);
 				if (line) html = html.replace('<a', function () { return '<a title="' + escText(line) + '"'; });
-				if (change) html = html.replace(/(<span class="col pokemonnamecol"[^>]*>)([\s\S]*?)(<\/span>)/, '$1$2<sup class="fanmark">*</sup>$3');
+				var fresh = ((change && change.fresh) || []).concat(awakenedAbilitiesOf(pokemon));
+				var stars = rpStars(pokemon, fresh);
+				if (stars) html = html.replace(/(<span class="col pokemonnamecol"[^>]*>)([\s\S]*?)(<\/span>)/, function (all, open, name, close) {
+					// (Pumpkaboo-Super: with three of them it would reach into the type beside it.)
+					var width = name.replace(/<[^>]*>/g, '').length + 1.5 * stars.split('<sup').length;
+					if (width > 16) name = '<span style="white-space:nowrap;font-size:' + Math.max(62, Math.round(1480 / width)) + '%">' + name + '</span>';
+					return open + name + stars + close;
+				});
 				for (var stat in (change && change.stats) || {}) {
 					var name = '<em>' + STAT_NAMES[stat] + '</em><br />', was = change.stats[stat][0], is = change.stats[stat][1];
 					html = html.replace(name + is + '<', name + '<span class="' + (is > was ? 'fanup' : 'fandown') + '">' + is + '</span><');
 				}
 				if (change && change.types) html = html.replace('class="col typecol"', 'class="col typecol fannew"');
-				var fresh = ((change && change.fresh) || []).concat(awakenedAbilitiesOf(pokemon));
 				if (fresh.length) {
 					html = html.replace(/(<span class="col (?:two)?abilitycol[^>]*>)([\s\S]*?)(<\/span>)/g, function (all, open, text, close) {
-						return open + text.split(/(<br \/>|\(|\)| \/ )/).map(function (part) { return part && fresh.indexOf(part) >= 0 ? green(part) : part; }).join('') + close;
+						return open + text.split(/(<br \/>|\(|\)| \/ )/).map(function (part) { return part && fresh.indexOf(part) >= 0 ? coloured('rpability', part) : part; }).join('') + close;
 					});
 				}
 			} catch (e) { /* the row draws as it was */ }
@@ -3301,7 +3336,7 @@
 		};
 
 		// The Awakened ones of the Pokemon being edited, in its moves and its abilities.
-		var mark = function (method, listOf, column) {
+		var mark = function (method, listOf, column, kindOf) {
 			var original = S.prototype[method];
 			if (!original) return;
 			S.prototype[method] = function (row) {
@@ -3314,16 +3349,31 @@
 					return html.replace(column, function (all, open, name, close) {
 						// (Reinvigorated Fleece: longer than the column is wide, and cut off on its second line.)
 						if (name.replace(/<[^>]*>/g, '').length > 17) name = '<span style="font-size:7.5pt;white-space:nowrap">' + name + '</span>';
-						return open + green(name) + close;
+						return open + coloured(kindOf(row.id), name) + close;
 					});
 				} catch (e) { return html; }
 			};
 		};
-		mark('renderMoveRow', newMovesOf, /(<span class="col movenamecol">)([\s\S]*?)(<\/span>)/);
+		mark('renderMoveRow', newMovesOf, /(<span class="col movenamecol">)([\s\S]*?)(<\/span>)/, function (id) {
+			return ((window.VelvetBuffs && window.VelvetBuffs.rpTms) || []).indexOf(id) < 0 ? 'rpmove' : 'rptm';
+		});
 		mark('renderAbilityRow', function (species) {
 			var change = rpChange(species);
 			return ((change && change.fresh) || []).concat(awakenedAbilitiesOf(species)).map(window.toID);
-		}, /(<span class="col namecol">)([\s\S]*?)(<\/span>)/);
+		}, /(<span class="col namecol">)([\s\S]*?)(<\/span>)/, function () { return 'rpability'; });
+
+		// Official moves that work differently here, for whoever learns them, with what they do when hovered.
+		var moveRow = S.prototype.renderMoveRow;
+		S.prototype.renderMoveRow = function (move) {
+			var html = moveRow.apply(this, arguments);
+			var now = RP.on && move && ((window.VelvetBuffs && window.VelvetBuffs.changedMoves) || {})[move.id];
+			if (!now || (this && this.engine && this.engine.dex && this.engine.dex.velvetFan)) return html;
+			return html.replace(/<span class="col movenamecol">([\s\S]*?)(?=<\/span>)/, function (all, name) {
+				var title = 'title="Changed in RP: ' + escText(now) + '"';
+				if (/^<span class="rp(?:move|tm)">/.test(name)) return all.replace('<span class="rp', '<span ' + title + ' class="rp');
+				return '<span class="col movenamecol"><span class="rpchanged" ' + title + '>' + name + '</span>';
+			});
+		};
 
 		// A line over the moves, items and abilities of the one being edited, and under its set.
 		var getResults = T.prototype.getResults;
