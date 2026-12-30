@@ -269,17 +269,6 @@
    ]
   },
   {
-   "name": "Ampharos-Mega",
-   "id": "ampharosmega",
-   "price": 100,
-   "tier": "S",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ampharos-mega.png",
-   "types": [
-    "Electric",
-    "Dragon"
-   ]
-  },
-  {
    "name": "Absol-Mega-Z",
    "id": "absolmegaz",
    "price": 80,
@@ -565,6 +554,17 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/chansey.png",
    "types": [
     "Normal"
+   ]
+  },
+  {
+   "name": "Ampharos-Mega",
+   "id": "ampharosmega",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ampharos-mega.png",
+   "types": [
+    "Electric",
+    "Dragon"
    ]
   },
   {
