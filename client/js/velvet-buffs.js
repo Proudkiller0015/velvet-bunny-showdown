@@ -3774,6 +3774,18 @@ window.VelvetBuffs = {
 				"H": "Infiltrator"
 			}
 		},
+		"tyranitar": {
+			"moves": [
+				"shoreup",
+				"carrionfeast",
+				"punishment"
+			],
+			"abilities": [],
+			"late": [
+				"shoreup",
+				"carrionfeast"
+			]
+		},
 		"farfetchd": {
 			"moves": [
 				"hustleup",
@@ -3838,6 +3850,22 @@ window.VelvetBuffs = {
 			},
 			"late": [
 				"auraresonance"
+			]
+		},
+		"gengar": {
+			"moves": [
+				"twilightexit",
+				"chillingmist"
+			],
+			"abilities": [
+				"Levitate"
+			],
+			"slots": {
+				"0": "Cursed Body",
+				"1": "Levitate"
+			},
+			"lateAbilities": [
+				"levitate"
 			]
 		},
 		"flygon": {
@@ -6913,13 +6941,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": []
 		},
-		"gengar": {
-			"moves": [
-				"twilightexit",
-				"chillingmist"
-			],
-			"abilities": []
-		},
 		"dusknoir": {
 			"moves": [
 				"twilightexit",
@@ -7923,12 +7944,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": []
 		},
-		"tyranitar": {
-			"moves": [
-				"punishment"
-			],
-			"abilities": []
-		},
 		"guzzlord": {
 			"moves": [
 				"punishment",
@@ -8657,6 +8672,24 @@ window.VelvetBuffs = {
 			],
 			"abilities": []
 		},
+		"pupitar": {
+			"moves": [
+				"carrionfeast"
+			],
+			"abilities": [],
+			"late": [
+				"carrionfeast"
+			]
+		},
+		"larvitar": {
+			"moves": [
+				"carrionfeast"
+			],
+			"abilities": [],
+			"late": [
+				"carrionfeast"
+			]
+		},
 		"kricketot": {
 			"moves": [
 				"hivefrenzy",
@@ -8715,6 +8748,20 @@ window.VelvetBuffs = {
 				"H": "Analytic",
 				"V0": "Twisted Dimensions"
 			}
+		},
+		"haunter": {
+			"moves": [
+				"twilightexit",
+				"chillingmist"
+			],
+			"abilities": []
+		},
+		"gastly": {
+			"moves": [
+				"twilightexit",
+				"chillingmist"
+			],
+			"abilities": []
 		},
 		"vibrava": {
 			"moves": [
@@ -9656,20 +9703,6 @@ window.VelvetBuffs = {
 			],
 			"abilities": []
 		},
-		"haunter": {
-			"moves": [
-				"twilightexit",
-				"chillingmist"
-			],
-			"abilities": []
-		},
-		"gastly": {
-			"moves": [
-				"twilightexit",
-				"chillingmist"
-			],
-			"abilities": []
-		},
 		"dusclops": {
 			"moves": [
 				"twilightexit",
@@ -10112,14 +10145,6 @@ window.VelvetBuffs = {
 				"velvetguard",
 				"auraresonance"
 			],
-			"abilities": []
-		},
-		"pupitar": {
-			"moves": [],
-			"abilities": []
-		},
-		"larvitar": {
-			"moves": [],
 			"abilities": []
 		},
 		"wooperpaldea": {

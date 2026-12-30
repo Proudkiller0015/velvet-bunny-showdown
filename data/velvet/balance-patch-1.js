@@ -2001,6 +2001,7 @@ const SMALL = {
 	florges: ['mysticalfire'],
 	// Swords Dance to power up Soul Toll (the owner, 12 Oct 2026).
 	spiritomb: ['swordsdance'],
+	tyranitar: ['shoreup'], // and Carrion Feast below (the owner, 30 Dec 2026)
 	farfetchd: ['hustleup'],
 	spinda: ['shufflejab'],
 	kricketune: ['hivefrenzy'],
@@ -2029,6 +2030,7 @@ const ABILITY_GRANTS = {
 	entei: 'Volcanic Core', // the owner, 27 Dec 2026
 	leavanny: 'Sharpness', // the owner, 30 Dec 2026
 	swampert: 'Regenerator', // the owner, 30 Dec 2026
+	gengar: 'Levitate', // as it had before Generation 7 (the owner, 30 Dec 2026)
 	flygon: 'Dragonize', // a Dragon-type Boomburst (the owner, 30 Dec 2026)
 	darmanitan: 'Zen Sanctum',
 	plusle: 'Motor Drive',
@@ -2233,7 +2235,7 @@ const TM_DISTRIBUTION = {
 		// And what they evolve into, so the move is listed on the whole line (the owner).
 		'nidoqueen', 'nidoking', 'octillery', 'vespiquen', 'darmanitan', 'darmanitangalar', 'braviary', 'braviaryhisui', 'hydreigon'],
 	// Scavengers and predators. Not Kingambit, Weavile or Crawdaunt: a draining Dark move is too much of a gift to all three.
-	carrionfeast: ['mightyena', 'liepard', 'thievul', 'persianalola', 'raticatealola', 'cacturne', 'sharpedo', 'mawile', 'banette', 'seviper', 'arbok', 'sableye', 'absol', 'mandibuzz', 'honchkrow', 'krookodile', 'houndoom', 'bisharp', 'zoroark', 'skuntank', 'drapion', 'scrafty', 'grimmsnarl', 'mabosstiff', 'shiftry', 'spiritomb', 'malamar', 'houndstone'],
+	carrionfeast: ['tyranitar', 'mightyena', 'liepard', 'thievul', 'persianalola', 'raticatealola', 'cacturne', 'sharpedo', 'mawile', 'banette', 'seviper', 'arbok', 'sableye', 'absol', 'mandibuzz', 'honchkrow', 'krookodile', 'houndoom', 'bisharp', 'zoroark', 'skuntank', 'drapion', 'scrafty', 'grimmsnarl', 'mabosstiff', 'shiftry', 'spiritomb', 'malamar', 'houndstone'],
 	// Small, quick electric critters.
 	sparkscamper: ['pikachu', 'raichu', 'raichualola', 'pachirisu', 'plusle', 'minun', 'emolga', 'dedenne', 'togedemaru', 'manectric', 'stunfisk', 'pincurchin', 'jolteon', 'morpeko', 'pawmot', 'luxray', 'zebstrika', 'electrode', 'electrodehisui'],
 	// Currents, reefs and the deep. Not Starmie or Palafin: strong special Water with a 50% Speed drop is too much on either.
