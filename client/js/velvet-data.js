@@ -216,6 +216,14 @@
 		builder: 'background-image:url(#SPRITES#delibird-mega.png);background-size:96px 99px;background-position:10px 2px;background-repeat:no-repeat;image-rendering:pixelated;',
 		shinyBuilder: 'background-image:url(#SPRITES#delibird-mega-shiny.png);background-size:96px 99px;background-position:10px 2px;background-repeat:no-repeat;image-rendering:pixelated;',
 	};
+	// Mega Minior (30 Dec 2026): the designer's own 128px pictures, ring of stars and all. The back is
+	// the front turned round, without the face.
+	ART.miniormega = {
+		still: { front: ['minior-mega.png', 128, 128], back: ['minior-mega-back.png', 128, 128] },
+		shiny: { still: { front: ['minior-mega-shiny.png', 128, 128], back: ['minior-mega-back-shiny.png', 128, 128] } },
+		builder: 'background-image:url(#SPRITES#minior-mega.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
+		shinyBuilder: 'background-image:url(#SPRITES#minior-mega-shiny.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
+	};
 	// Makuro and Raishin (data/velvet/abyss-shrine.js): pixelized from the owner's art
 	// onto standard 96x96 canvases, standing where a gen 5 sprite stands. The back is
 	// the front turned round until a real back view is drawn.
@@ -521,6 +529,26 @@
 			tier: "Uber",
 		},
 
+		// Mega Minior (data/velvet/minior.js), from the Miniorite.
+		miniormega: {
+			num: 774,
+			name: "Minior-Mega",
+			baseSpecies: "Minior",
+			forme: "Mega",
+			gender: "N",
+			types: ["Rock", "Psychic"],
+			baseStats: { hp: 60, atk: 90, def: 80, spa: 155, spd: 80, spe: 135 },
+			abilities: { 0: "Meteor Storm" },
+			heightm: 0.6,
+			weightkg: 0.6,
+			color: "Black",
+			eggGroups: ["Mineral"],
+			requiredItem: "Miniorite",
+			isMega: true,
+			battleOnly: "Minior",
+			tier: "UUBL",
+		},
+
 		// Reachable only by a Nuzleaf fainting with a Broken Pact, so the
 		// teambuilder should never offer it: Custom keeps it out of every legal
 		// list, exactly as it does for Samantha. It is here at all because the
@@ -698,7 +726,7 @@
 		for (var ns in fresh) if (window.BattlePokedex[ns] !== fresh[ns]) window.BattlePokedex[ns] = fresh[ns];
 		// Mini icons: a forme with no icon of its own borrows the one it is a skin of
 		// (the witch Mega Banette shows Mega Banette's, not plain Banette's).
-		var ICON_OF = { banettemegahalloween: 'banettemega', delibirdmega: 'delibird' };
+		var ICON_OF = { banettemegahalloween: 'banettemega', delibirdmega: 'delibird', miniormega: 'minior' };
 		var icons = window.BattlePokemonIconIndexes;
 		if (icons) for (var ic in ICON_OF) if (icons[ic] === undefined && icons[ICON_OF[ic]] !== undefined) icons[ic] = icons[ICON_OF[ic]];
 		if (window.BattleMovedex) {

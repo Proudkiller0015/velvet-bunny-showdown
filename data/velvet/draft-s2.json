@@ -599,6 +599,17 @@
    ]
   },
   {
+   "name": "Minior-Mega",
+   "id": "miniormega",
+   "price": 65,
+   "tier": "A",
+   "sprite": "https://velvet-bunny-showdown.onrender.com/sprites/minior-mega.png",
+   "types": [
+    "Rock",
+    "Psychic"
+   ]
+  },
+  {
    "name": "Talonflame",
    "id": "talonflame",
    "price": 65,

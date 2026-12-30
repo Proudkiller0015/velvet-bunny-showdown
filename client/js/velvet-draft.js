@@ -87,6 +87,7 @@ window.VelvetDraft = {
 			"price": 65,
 			"ids": [
 				"garchompmegaz",
+				"miniormega",
 				"talonflame",
 				"meowscarada",
 				"tornadustherian",

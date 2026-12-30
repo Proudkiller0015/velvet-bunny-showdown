@@ -80,6 +80,16 @@ const FIXED = {
 		nature: 'Jolly',
 		evs: { hp: 252, atk: 0, def: 4, spa: 0, spd: 0, spe: 252 },
 	}],
+	// Special, and Meteor Beam needs no charge turn under Meteor Storm: its base form's physical Shell Smash set is not its own.
+	miniormega: [{
+		role: 'Setup Sweeper',
+		core: ['Meteor Beam', 'Psychic', 'Earth Power'],
+		movepool: ['Meteor Beam', 'Psychic', 'Earth Power', 'Dazzling Gleam', 'Calm Mind', 'Stealth Rock', 'Protect'],
+		abilities: ['Meteor Storm'],
+		item: 'Miniorite',
+		nature: 'Timid',
+		evs: { hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 252 },
+	}],
 };
 
 /** Every move a species can learn, prevolutions and base forme included. */

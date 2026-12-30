@@ -50,6 +50,8 @@ const ChampionsUpdate = require('./champions-update.js');
 const NewItems = require('./new-items.js');
 // The Reveal Glass: Meloetta's Pirouette Forme, held.
 const RevealGlass = require('./reveal-glass.js');
+// Mega Minior, the Miniorite and Meteor Storm.
+const Minior = require('./minior.js');
 // Old-generation Belly Drum and recharge rules.
 const Classic = require('./classic-mechanics.js');
 // Help for stall: Caretaker.
@@ -104,10 +106,11 @@ exports.pokedex = data => {
 	Touhou.pokedex(data);
 	ChampionsUpdate.pokedex(data);
 	RevealGlass.pokedex(data);
+	Minior.pokedex(data);
 	buffedPokedex = data;
 	buffWhatWeHave();
 };
-exports.abilities = data => ChampionsUpdate.abilities(Touhou.abilities(Collab.abilities(Gourgeist.abilities(CreationTrio.abilities(Stall.abilities(AbyssShrine.abilities(Missingno.abilities(Christmas.abilities(Halloween.abilities(require('./balance-patch-1.js').patchAbsorbers(patchAbilities(unnerfAbilities(Object.assign(data, Abilities))))))))))))));
+exports.abilities = data => ChampionsUpdate.abilities(Minior.abilities(Touhou.abilities(Collab.abilities(Gourgeist.abilities(CreationTrio.abilities(Stall.abilities(AbyssShrine.abilities(Missingno.abilities(Christmas.abilities(Halloween.abilities(require('./balance-patch-1.js').patchAbsorbers(patchAbilities(unnerfAbilities(Object.assign(data, Abilities)))))))))))))));
 let moveTable = null;
 exports.moves = data => {
 	moveTable = ChampionsUpdate.moves(CorrosiveGas.moves(Touhou.moves(Collab.moves(Gourgeist.moves(CreationTrio.moves(Classic.moves(Frostbite.moves(AbyssShrine.moves(Missingno.moves(Christmas.moves(Halloween.moves(patchMoves(unnerfMoves(Object.assign(data, Moves)))))))))))))));
@@ -118,6 +121,7 @@ exports.formatsData = data => {
 	Object.assign(data, FormatsData);
 	Halloween.formatsData(data);
 	Christmas.formatsData(data);
+	Minior.formatsData(data);
 	Missingno.formatsData(data);
 	AbyssShrine.formatsData(data);
 	Collab.formatsData(data);
@@ -183,6 +187,7 @@ exports.items = data => {
 	Gems.items(data);
 	NewItems.items(data);
 	RevealGlass.items(data);
+	Minior.items(data);
 	Touhou.items(data);
 	return data;
 };
