@@ -86,6 +86,7 @@ const TOUHOU = new Set([...touhou.SPECIES, ...touhou.FORMES]);
 // Whole Pokemon the client has no usable row for: shipped from here (newSpecies below).
 const NEW_SPECIES = [...abyssShrine.SPECIES, ...missingno.SPECIES, ...collab.SPECIES, ...collab.FORMES, ...touhou.SPECIES, ...touhou.FORMES];
 OUR_ITEMS.push(...require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'new-items.js')).ITEM_IDS);
+OUR_ITEMS.push(...require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'reveal-glass.js')).ITEM_IDS);
 for (const buff of Object.values(Buffs)) {
 	for (const name of buff.moves || []) {
 		const move = Dex.moves.get(name);
@@ -353,6 +354,8 @@ for (const id of Object.keys(require(path.join(PACKAGE, 'dist', 'data', 'velvet'
 		overrides.species[id] = { baseStats: Object.assign({}, s.baseStats), types: s.types.slice(), abilities: Object.assign({}, s.abilities) };
 	}
 }
+// Pirouette Meloetta is picked with the Reveal Glass, not only danced into (data/velvet/reveal-glass.js). `false`: correct() skips null, and Showdown reads any string as a forme's name.
+overrides.species.meloettapirouette = { battleOnly: false, requiredMove: false, requiredItem: 'Reveal Glass', changesFrom: 'Meloetta' };
 for (const id of CHANGED.abilities) overrides.abilities[id] = abilityRow(Dex.abilities.get(id));
 const items = {};
 for (const id of OUR_ITEMS) items[id] = itemRow(Dex.items.get(id));

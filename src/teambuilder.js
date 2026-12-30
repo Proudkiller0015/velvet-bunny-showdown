@@ -347,7 +347,8 @@ class TeamBuilder {
 		for (const species of draw ? draw.map(id => dex.species.get(id)) : dex.species.all()) {
 			if (species.battleOnly || species.isNonstandard === 'Custom') continue;
 			if (species.forme && species.forme.startsWith('Mega')) continue;
-			if (species.requiredItem || species.requiredMove) continue;
+			// (Pirouette Meloetta with its Reveal Glass is one of ours, and the bots play it.)
+			if ((species.requiredItem && species.id !== 'meloettapirouette') || species.requiredMove) continue;
 			if (ruleTable.isBannedSpecies(species)) continue;
 			// Collab and Touhou Pokemon are legal in the RP Battle formats too, but the bot only brings
 			// them to their own tier: Collab to RP Collab, Touhou to RP Touhou.

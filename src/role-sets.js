@@ -596,6 +596,8 @@ const ONE_USE = ['focussash', 'sitrusberry', 'lumberry', 'oranberry', 'boosteren
  * when nothing else fits.
  */
 function itemFor(dex, species, set, moves, stat, allowed = null, { oneUse = true, threats = null } = {}) {
+	// A forme that is only itself with its item (Pirouette Meloetta's Reveal Glass).
+	if (species.requiredItem && !species.battleOnly && !species.isMega) return species.requiredItem;
 	if (!oneUse) {
 		return itemFor(dex, species, set, moves, stat, allowed ? new Set([...allowed].filter(id => !ONE_USE.includes(toID(id)))) : null, { oneUse: 'never', threats }) ||
 			(allowed ? itemFor(dex, species, set, moves, stat, allowed, { threats }) : '');

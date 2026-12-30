@@ -48,6 +48,8 @@ const CorrosiveGas = require('./corrosive-gas.js');
 const ChampionsUpdate = require('./champions-update.js');
 // New items for every Pokemon (Ultra Shard).
 const NewItems = require('./new-items.js');
+// The Reveal Glass: Meloetta's Pirouette Forme, held.
+const RevealGlass = require('./reveal-glass.js');
 // Old-generation Belly Drum and recharge rules.
 const Classic = require('./classic-mechanics.js');
 // Help for stall: Caretaker.
@@ -101,6 +103,7 @@ exports.pokedex = data => {
 	Collab.pokedex(data);
 	Touhou.pokedex(data);
 	ChampionsUpdate.pokedex(data);
+	RevealGlass.pokedex(data);
 	buffedPokedex = data;
 	buffWhatWeHave();
 };
@@ -179,6 +182,7 @@ exports.items = data => {
 	Frostbite.items(data);
 	Gems.items(data);
 	NewItems.items(data);
+	RevealGlass.items(data);
 	Touhou.items(data);
 	return data;
 };

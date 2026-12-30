@@ -1808,6 +1808,7 @@
 		var more = (row.cosmeticFormes || []).slice();
 		if (DRAFT_ONE_PICK.indexOf(id) >= 0) more = more.concat(row.otherFormes || []);
 		if (id === 'greninja') more.push('Greninja-Bond'); // Battle Bond comes with it; draftRows lists the two as one
+		if (id === 'meloetta') more.push('Meloetta-Pirouette'); // held with the Reveal Glass, and drafted together
 		if (id === 'meowsticmmega' && dex.meowsticfmega) out.push('meowsticfmega'); // one Mega, for either (the owner, 30 Dec 2026)
 		for (var i = 0; i < more.length; i++) {
 			var fid = window.toID(more[i]);
@@ -4891,6 +4892,7 @@
 		warpedhourglass: 'items/warpedhourglass.png',
 		ultrashard: 'items/ultrashard.png',
 		chillingorb: 'items/chillingorb.png',
+		revealglass: 'items/revealglass.png',
 		bloodlust: 'items/bloodlust.png',
 		summerbackdoor: 'items/summerbackdoor.png',
 		jeweledpagoda: 'items/jeweledpagoda.png',

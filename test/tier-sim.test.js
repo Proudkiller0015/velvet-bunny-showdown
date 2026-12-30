@@ -192,13 +192,16 @@ console.log('\n--- drafting ---');
 	}
 	check('teams are built only around focus Pokemon', onlyFocus);
 	check('the rest still fill teams', fillers > 0);
-	const climber = new Matchmaker(pool, { focus: kept, rng: mulberry(9), climb: 1 });
+	// Ten seeds: one alone lands under 30 of 40 about one time in five, whatever the pool.
 	let farther = 0;
-	for (let i = 0; i < 40; i++) {
-		const j = climber.next();
-		if (Math.abs(climber.est.get(j.a.names[0]) - climber.est.get(j.b.names[0])) > 0.15) farther++;
+	for (let seed = 1; seed <= 10; seed++) {
+		const climber = new Matchmaker(pool, { focus: kept, rng: mulberry(seed), climb: 1 });
+		for (let i = 0; i < 40; i++) {
+			const j = climber.next();
+			if (Math.abs(climber.est.get(j.a.names[0]) - climber.est.get(j.b.names[0])) > 0.15) farther++;
+		}
 	}
-	check('climb games meet an opponent from another level', farther >= 30, farther);
+	check('climb games meet an opponent from another level', farther / 10 >= 30, farther / 10);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

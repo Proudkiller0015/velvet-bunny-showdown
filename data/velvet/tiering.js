@@ -368,6 +368,7 @@ const TIERS = {
 	absolmega: 'NU', // the owner, 30 Dec 2026
 	raichumegax: 'UUBL', // the owner, 30 Dec 2026
 	dugtrio: 'OU', // the owner, 30 Dec 2026
+	meloettapirouette: 'NU', // with the Reveal Glass, as Meloetta (both to RU in February, the owner)
 	ceruledge: 'UUBL', // the owner, 30 Dec 2026 (OU for a few hours in the tier shift)
 	// Archaludon: Uber in the ninth generation's own tiers, brought back to UU by the owner's call,
 	// then up to OU (29 Sep 2026).

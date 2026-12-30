@@ -1831,6 +1831,17 @@
    ]
   },
   {
+   "name": "Meloetta",
+   "id": "meloetta",
+   "price": 40,
+   "tier": "B",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/meloetta.png",
+   "types": [
+    "Normal",
+    "Psychic"
+   ]
+  },
+  {
    "name": "Glimmora",
    "id": "glimmora",
    "price": 40,
@@ -3883,17 +3894,6 @@
    "types": [
     "Ghost",
     "Flying"
-   ]
-  },
-  {
-   "name": "Meloetta",
-   "id": "meloetta",
-   "price": 15,
-   "tier": "D",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/meloetta.png",
-   "types": [
-    "Normal",
-    "Psychic"
    ]
   },
   {

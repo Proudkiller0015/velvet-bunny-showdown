@@ -1822,7 +1822,8 @@ exports.Formats = [
 			const base = this.dex.species.get(entry.baseSpecies);
 			// So is every size of Gourgeist and Pumpkaboo: Harvest Lantern resizes it mid-battle (the owner, 28 Oct 2026).
 			const asBase = (base.cosmeticFormes || []).includes(entry.name) || ['silvally', 'gourgeist', 'pumpkaboo'].includes(base.id) ||
-				entry.id === 'greninjabond'; // Battle Bond comes with Greninja (the owner, 27 Dec 2026)
+				entry.id === 'greninjabond' || // Battle Bond comes with Greninja (the owner, 27 Dec 2026)
+				entry.id === 'meloettapirouette'; // and Pirouette, held with the Reveal Glass, with Meloetta (30 Dec 2026)
 			const id = pool.ids.has(entry.id) ? entry.id : asBase ? base.id : entry.id;
 			if (pool.banned.has(id)) return [`${entry.name} is banned in the draft (${pool.banned.get(id)}).`];
 			if (!pool.ids.has(id)) return [`${entry.name} is not in the Season 2 draft pool.`];
