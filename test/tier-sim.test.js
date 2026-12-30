@@ -137,7 +137,7 @@ console.log('\n--- drafting ---');
 	check('no Illegal, CAP or AG in the pool', !pool.some(e => ['Samantha', 'Syclant', 'Nuzleaf-SOLD'].includes(e.name) || e.tier === 'AG'));
 	check('Megas are entries of their own, holding their stone', by('Scizor-Mega') && by('Scizor-Mega').species === 'Scizor' && by('Scizor-Mega').item === 'Scizorite');
 	check('viable NFEs are in, first stages are not', !!by('Porygon2') && !!by('Dusclops') && !by('Bulbasaur'));
-	check('current tiers match the RP ladders (Clefable UU, Gliscor OU)', by('Clefable').tier === 'UU' && by('Gliscor').tier === 'OU');
+	check('current tiers match the RP ladders (Clefable and Gliscor OU, Slaking UUber)', by('Clefable').tier === 'OU' && by('Slaking').tier === 'UUber' && by('Gliscor').tier === 'OU');
 
 	const legal = legalCandidates([by('Rotom-Wash'), by('Rotom-Heat'), by('Scizor-Mega'), by('Garchomp-Mega'), by('Scizor')]);
 	check('one per dex number, one Mega', legal.map(e => e.name).join() === 'Rotom-Wash,Scizor-Mega,Garchomp-Mega'.split(',').filter(n => n !== 'Garchomp-Mega').join(), legal.map(e => e.name).join());
@@ -171,7 +171,7 @@ console.log('\n--- drafting ---');
 		{ name: 'Unsure', played: 'OU', theta: 1.0, sd: 1 },     // no evidence
 		{ name: 'Top', played: 'Uber', theta: 5, sd: 0.1 },      // Uber has no ceiling
 	];
-	const p = Object.fromEntries(R.outsideChance(rows, means).map(x => [x.name, x.p]));
+	const p = Object.fromEntries(R.outsideChance(rows, means, R.TIER_ORDER.filter(t => t !== 'UUber')).map(x => [x.name, x.p]));
 	check('normal CDF is right at 0 and 1.645', Math.abs(R.normalCdf(0) - 0.5) < 1e-6 && Math.abs(R.normalCdf(1.645) - 0.95) < 1e-3);
 	check('a sure mid-tier Pokemon has ~0 chance to move', p.Mid < 1e-6, p.Mid);
 	check('ordered: Riser > Unsure/Edge > Mid', p.Riser > 0.95 && p.Edge > p.Mid && p.Unsure > p.Mid && p.Riser > p.Edge, JSON.stringify(p));

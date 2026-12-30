@@ -39,9 +39,10 @@ async function replayPositions(id, opts = {}) {
 	const side = opts.side || 'p1';
 	const upTo = opts.upTo || Infinity;
 	const lines = String(replay.inputlog).split('\n').filter(Boolean);
-	const start = lines.find(l => l.startsWith('>start '));
+	// The recorded RP OU games are from when it had Tera and Dynamax (until 30 Dec 2026): RP Ubers still does.
+	const start = lines.find(l => l.startsWith('>start ')).replace('"gen9rpou"', '"gen9rpubers"');
 	const players = lines.filter(l => l.startsWith('>player '));
-	const format = JSON.parse(start.slice(7)).formatid;
+	const format = JSON.parse(lines.find(l => l.startsWith('>start ')).slice(7)).formatid;
 	// Each side's choices, in order.
 	const choices = { p1: [], p2: [] };
 	for (const l of lines) {

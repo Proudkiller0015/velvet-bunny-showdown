@@ -642,6 +642,12 @@ class TeamBuilder {
 			oneUse, gameType: ctx.gameType, avoid: this.refused.get(set) || null,
 			canLearn: name => { if (!cache.has(name)) cache.set(name, this.canLearn(ctx, species, name)); return cache.get(name); },
 		});
+		// The repair can trade one status move for another (Guzzlord's Grand Feast for Toxic): then the vest goes, not the move.
+		if (!noItems && toID(set.item) === 'assaultvest' && set.moves.some(m => ctx.dex.moves.get(m).category === 'Status')) {
+			const allowed = new Set([...this.itemIds(ctx)].filter(id => id !== 'assaultvest'));
+			set.item = RS.itemFor(ctx.dex, species, { role: RS.inferRole(ctx.dex, { ...set, item: '' }), ability: set.ability }, set.moves, RS.sideOf(ctx.dex, set), allowed, { oneUse, threats: this.threats(ctx) }) ||
+				(allowed.has('leftovers') ? 'Leftovers' : '');
+		}
 		// 0 Attack on a set with no physical attack, 0 Speed on a slow Trick Room user, for the moves it ended with.
 		if (this.ownIvs.has(set) && !constraints.noEVs) {
 			const ivs = RS.ivsFor(ctx.dex, species, set.moves);
