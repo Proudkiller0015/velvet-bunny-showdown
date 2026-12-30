@@ -953,7 +953,7 @@ check(learns('luxray', 'gleamstalk') && !learns('luxio', 'gleamstalk') && !learn
 check(['dragapult', 'dragonitemega', 'dragonite', 'volcarona', 'zamazenta', 'greninjabond', 'gliscor', 'garchompmegaz', 'garchompmega'].every(id => Dex.species.get(id).natDexTier === 'OU'), 'Dragapult, both Dragonite, Volcarona, Zamazenta, Ash-Greninja, Gliscor and both Mega Garchomp stay OU');
 // The second round of the tier shift, the owner's calls on 30 Dec 2026.
 for (const [tier, ids] of Object.entries({
-	UUber: ['guzzlord', 'raichumegay'], OU: ['whimsicott', 'ursaluna', 'dragalgemega', 'meganiummega', 'tatsugiricurlymega', 'meowscarada'],
+	UUber: ['guzzlord', 'raichumegay'], OU: ['dugtrio', 'whimsicott', 'ursaluna', 'dragalgemega', 'meganiummega', 'tatsugiricurlymega', 'meowscarada'],
 	UUBL: ['ceruledge', 'talonflame', 'charizardmegax', 'grimmsnarl', 'raichumegax', 'hoopaunbound'], UU: ['clefable', 'gengar', 'kommoo', 'zarude'],
 })) check(ids.every(id => Dex.species.get(id).natDexTier === tier), tier + ': ' + ids.join(', '));
 {

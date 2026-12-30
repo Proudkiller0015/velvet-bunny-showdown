@@ -367,7 +367,7 @@ const TIERS = {
 	latios: 'UU', // the owner, 30 Sep 2026
 	absolmega: 'NU', // the owner, 30 Dec 2026
 	raichumegax: 'UUBL', // the owner, 30 Dec 2026
-	dugtrio: 'NU', // the owner, 30 Dec 2026
+	dugtrio: 'OU', // the owner, 30 Dec 2026
 	ceruledge: 'UUBL', // the owner, 30 Dec 2026 (OU for a few hours in the tier shift)
 	// Archaludon: Uber in the ninth generation's own tiers, brought back to UU by the owner's call,
 	// then up to OU (29 Sep 2026).
