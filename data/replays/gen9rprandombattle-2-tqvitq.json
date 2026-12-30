@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-2-tqvitq",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Hard",
+		"Verahs"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆Verahs\n|t:|1798660230\n|gametype|singles\n|player|p1|Bunny Hard|bunny.png|1288\n|player|p2|Verahs|verahs.png|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798660231\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Zapdos|Zapdos-Galar, L77|265/265\n|switch|p2a: Emboar|Emboar, L84, F|322/322\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|-message|Verahs forfeited.\n|\n|win|Bunny Hard\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,c9e9c0cd12dbae7ee6e848a65d3cbb50\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Hard\",\"avatar\":\"bunny.png\",\"rating\":1288,\"seed\":\"sodium,11c1d40a99fb72b323f4189835ee3577\"}\n>player p2 {\"name\":\"Verahs\",\"avatar\":\"verahs.png\",\"rating\":1000,\"seed\":\"sodium,dd46fa8402b3a2791c1baa2e8a09c31c\"}\n>chat ☆Bunny Hard|Good luck! Playing on **hard**.\n>forcelose p2",
+	"uploadtime": 1798660240
+}
