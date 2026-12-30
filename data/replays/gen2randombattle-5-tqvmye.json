@@ -1,0 +1,12 @@
+{
+	"id": "gen2randombattle-5-tqvmye",
+	"format": "[Gen 2] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1798667576\n|gametype|singles\n|badge|p1|gold|gen2randombattle|1-1\n|badge|p2|silver|gen2randombattle|2-2\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|0p9o9i8|265|1172\n|gen|2\n|tier|[Gen 2] Random Battle\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Freeze Clause Mod: Limit one foe frozen\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|\n|t:|1798667576\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Entei|Entei, L67|100/100\n|switch|p2a: Poliwrath|Poliwrath, L71, M|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798667586\n|move|p1a: Entei|Flamethrower|p2a: Poliwrath\n|-resisted|p2a: Poliwrath\n|-damage|p2a: Poliwrath|87/100\n|move|p2a: Poliwrath|Surf|p1a: Entei\n|-supereffective|p1a: Entei\n|-damage|p1a: Entei|45/100\n|\n|-heal|p1a: Entei|51/100|[from] item: Leftovers\n|-heal|p2a: Poliwrath|93/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798667593\n|switch|p1a: Celebi|Celebi, L61|100/100\n|move|p2a: Poliwrath|Surf|p1a: Celebi\n|-resisted|p1a: Celebi\n|-damage|p1a: Celebi|86/100\n|\n|-heal|p1a: Celebi|92/100|[from] item: Leftovers\n|-heal|p2a: Poliwrath|99/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798667609\n|switch|p2a: Murkrow|Murkrow, L77, M|100/100\n|move|p1a: Celebi|Psychic|p2a: Murkrow\n|-immune|p2a: Murkrow\n|\n|-heal|p1a: Celebi|98/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798667617\n|switch|p1a: Zapdos|Zapdos, L65|100/100\n|move|p2a: Murkrow|Thief|p1a: Zapdos\n|-damage|p1a: Zapdos|84/100\n|-item|p2a: Murkrow|Leftovers|[from] move: Thief|[of] p1a: Zapdos\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798667626
+}
