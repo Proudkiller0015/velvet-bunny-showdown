@@ -436,6 +436,7 @@ const avatarRights = {
 	thegloriousfemboy: ['thegloriousfemboy.png'],
 	stormzone: ['stormzone.png'],
 	verahs: ['verahs.png'],
+	omnistoned: ['omnistoned.png'],
 };
 // Every rung of the ladder wears the same face - they are all the same bot.
 const botIds = botAccountIds(botBase, ladderQueues(botBase));
