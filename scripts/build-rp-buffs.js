@@ -140,12 +140,14 @@ for (const [file, ids] of [
 
 // ---- helpers ----------------------------------------------------------------
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+const STAT_NAMES = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
 const statLine = s => STATS.map(k => s[k]).join('/');
 const bst = s => STATS.reduce((n, k) => n + s[k], 0);
 const moveName = id => (Dex.moves.get(id).exists ? Dex.moves.get(id).name : id);
 const speciesName = id => Dex.species.get(id).name;
 const learners = {};   // move id -> species ids that gained it
 const speciesLines = [];
+const channelSpecies = [];   // the same, in pieces, for the channel (scripts/rp-buffs-channel.js)
 
 function describeMove(m) {
 	const bits = [m.type, m.category];
@@ -167,22 +169,24 @@ for (const id of allSpecies) {
 	const ours = D.Pokedex[id];
 	const theirs = V.pokedex[id];
 	if (!theirs) { newSpecies.push(id); continue; }
-	const parts = [];
+	const parts = [], bits = [];
 	const t = files => ' ' + tag(tagFor(id, files));
-	if (JSON.stringify(ours.types) !== JSON.stringify(theirs.types)) parts.push(`type ${theirs.types.join('/')} → **${ours.types.join('/')}**${t(STAT_FILES)}`);
+	if (JSON.stringify(ours.types) !== JSON.stringify(theirs.types)) parts.push(`type ${theirs.types.join('/')} → **${ours.types.join('/')}**${t(STAT_FILES)}`), bits.push(`🏷️ ${theirs.types.join('/')} → ${ours.types.join('/')}${t(STAT_FILES)}`);
 	if (theirs.baseStats && JSON.stringify(ours.baseStats) !== JSON.stringify(theirs.baseStats)) {
 		const diff = bst(ours.baseStats) - bst(theirs.baseStats);
 		parts.push(`stats ${statLine(theirs.baseStats)} → **${statLine(ours.baseStats)}**${diff ? ` (BST ${diff > 0 ? '+' : ''}${diff})` : ''}${t(STAT_FILES)}`);
+		bits.push(`📊 ${STATS.filter(k => ours.baseStats[k] !== theirs.baseStats[k]).map(k => `${STAT_NAMES[k]} ${theirs.baseStats[k]} → ${ours.baseStats[k]}`).join(', ')}${diff ? ` (${diff > 0 ? '+' : ''}${diff})` : ''}${t(STAT_FILES)}`);
 	}
 	const had = new Set(Object.values(theirs.abilities || {}));
 	const gained = Object.values(ours.abilities || {}).filter(a => !had.has(a));
 	// One of ours carries its own tag, unless it was handed to this line later; a vanilla ability, the grant's.
-	if (gained.length) parts.push('new ability: ' + gained.map(a => `**${a}** ${tag(grantTag(id, a) || (Dex.abilities.get(a).num < 0 ? tagFor(Dex.abilities.get(a).id) : tagFor(id, GRANT_FILES)))}`).join(', '));
+	if (gained.length) parts.push('new ability: ' + gained.map(a => `**${a}** ${tag(grantTag(id, a) || (Dex.abilities.get(a).num < 0 ? tagFor(Dex.abilities.get(a).id) : tagFor(id, GRANT_FILES)))}`).join(', ')), bits.push('✨ ' + parts[parts.length - 1].replace('new ability: ', '').replace(/\*\*/g, ''));
 	const lost = [...had].filter(a => a && !Object.values(ours.abilities || {}).includes(a));
-	if (lost.length) parts.push(`no longer has ${lost.join(', ')}${t(GRANT_FILES)}`);
+	if (lost.length) parts.push(`no longer has ${lost.join(', ')}${t(GRANT_FILES)}`), bits.push(`✨ loses ${lost.join(', ')}${t(GRANT_FILES)}`);
 	if ((ours.evoLevel || null) !== (theirs.evoLevel || null) || (ours.evoItem || null) !== (theirs.evoItem || null)) {
 		const how = s => [s.evoLevel ? `Lv ${s.evoLevel}` : '', s.evoItem || '', s.evoType && !s.evoLevel && !s.evoItem ? s.evoType : ''].filter(Boolean).join(' or ') || '—';
 		parts.push(`evolves from ${ours.prevo} at **${how(ours)}** (was ${how(theirs)})${t(EVO_FILES)}`);
+		bits.push(`🔼 evolves at ${how(ours)} (was ${how(theirs)})${t(EVO_FILES)}`);
 	}
 	// A form with no learnset of its own (Gourgeist-Small) learns through its base form.
 	const vLearn = ((V.learnsets[id] || V.learnsets[String(ours.baseSpecies || '').toLowerCase().replace(/[^a-z0-9]+/g, '')] || {}).learnset) || {};
@@ -200,6 +204,8 @@ for (const id of allSpecies) {
 		const rest = newMoves.filter(m => !mew[m]);
 		parts.push(`learns **every TM Mew does**${rest.length ? `, and ${rest.map(moveName).sort().join(', ')}` : ''} ${tag(tagFor('LIKE_MEW', V_(['legend-kits.js'])))}`);
 	} else if (newMoves.length) parts.push(`learns ${newMoves.map(moveName).sort().join(', ')}`);
+	channelSpecies.push({ id, num: ours.num, parts: bits, note: NOTES[id] || '', likeMew: LIKE_MEW.includes(id),
+		moves: LIKE_MEW.includes(id) ? newMoves.filter(m => !(((D.Learnsets.mew || {}).learnset) || {})[m]) : newMoves });
 	if (NOTES[id]) parts.push(NOTES[id]);
 	if (!parts.length) continue;
 	speciesLines.push({ num: ours.num, name: speciesName(id), text: `• **${speciesName(id)}**: ${parts.join(' · ')}` });
@@ -208,12 +214,14 @@ speciesLines.sort((a, b) => a.num - b.num || a.name.localeCompare(b.name));
 
 // ---- Moves ----------------------------------------------------------------------
 const newMoveLines = [], changedMoveLines = [];
+const channelNewMoves = {}, channelChangedMoves = [];
 for (const [id, m] of Object.entries(D.Moves)) {
 	if (HIDDEN_MOVES.includes(id) || m.isZ || m.isMax) continue;
 	const v = V.moves[id];
 	if (!v) {
 		const who = (learners[id] || []).filter(s => !HIDDEN_SPECIES.includes(s));
 		const list = who.length <= 12 ? who.map(speciesName).join(', ') : `${who.length} Pokémon (each listed under Pokémon)`;
+		channelNewMoves[id] = tagFor(id);
 		newMoveLines.push(`• **${m.name}** (${describeMove(Dex.moves.get(id))}): ${shortOf('moves', id)}${who.length ? ` Learned by: ${list}.` : ''} ${tag(tagFor(id))}`);
 		continue;
 	}
@@ -230,7 +238,13 @@ for (const [id, m] of Object.entries(D.Moves)) {
 	// A move we rewrote carries its own description in the data; Showdown's live in a text file.
 	const rewritten = m.shortDesc && !v.shortDesc;
 	if (!diffs.length && !rewritten) continue;
-	changedMoveLines.push(`• **${m.name}**: ${[...diffs, rewritten ? `now: ${m.shortDesc}` : ''].filter(Boolean).join(' · ')} ${tag(tagFor(id, MOVE_SOURCE[id] ? [MOVE_SOURCE[id]] : MOVE_FILES))}`);
+	const moveTag = tagFor(id, MOVE_SOURCE[id] ? [MOVE_SOURCE[id]] : MOVE_FILES);
+	const KIND = { power: 'power', accuracy: 'accuracy', PP: 'pp' };
+	channelChangedMoves.push({ name: m.name, tag: moveTag, diffs: [
+		...diffs.map(d => ({ kind: KIND[d.split(' ')[0]] || (/usable again/.test(d) ? 'text' : 'other'), text: KIND[d.split(' ')[0]] ? d.slice(d.indexOf(' ') + 1).replace(/\*\*/g, '') : d.replace(/\*\*/g, '') })),
+		...(rewritten ? [{ kind: 'text', text: m.shortDesc }] : []),
+	] });
+	changedMoveLines.push(`• **${m.name}**: ${[...diffs, rewritten ? `now: ${m.shortDesc}` : ''].filter(Boolean).join(' · ')} ${tag(moveTag)}`);
 }
 
 // ---- Abilities --------------------------------------------------------------------
@@ -239,12 +253,14 @@ for (const id of allSpecies) {
 	for (const a of Object.values(D.Pokedex[id].abilities || {})) (abilityHolders[Dex.abilities.get(a).id] = abilityHolders[Dex.abilities.get(a).id] || []).push(id);
 }
 const newAbilityLines = [], changedAbilityLines = [];
+const channelAbilities = [];
 for (const [id, a] of Object.entries(D.Abilities)) {
 	if (HIDDEN_ABILITIES.includes(id)) continue;
 	const v = V.abilities[id];
 	if (!v) {
 		const who = (abilityHolders[id] || []);
 		const list = who.length <= 12 ? who.map(speciesName).join(', ') : `${who.length} Pokémon`;
+		channelAbilities.push({ name: a.name, who, text: shortOf('abilities', id), tag: tagFor(id) });
 		newAbilityLines.push(`• **${a.name}**: ${shortOf('abilities', id)}${who.length ? ` Who: ${list}.` : ''} ${tag(tagFor(id))}`);
 		continue;
 	}
@@ -273,22 +289,10 @@ const newSpeciesLines = newSpecies.map(id => {
 	const abil = Object.values(s.abilities).join(' / ');
 	const how = id === 'nuzleafsold' ? ' A Nuzleaf holding a Broken Pact turns into it when it faints.'
 		: s.requiredItem ? ` Mega Evolves from ${s.baseSpecies} with the ${s.requiredItem}.` : '';
-	return `• **${s.name}**: ${s.types.join('/')} · ${statLine(s.baseStats)} (BST ${bst(s.baseStats)}) · ${abil}.${how} ${tag(tagFor(id))}`;
+	return `• **${s.name}**: ${s.types.join('/')} · ${statLine(s.baseStats)} = ${bst(s.baseStats)} · ${abil}.${how} ${tag(tagFor(id))}`;
 });
 
 // ---- write ----------------------------------------------------------------------
-const MAX = 1900;
-function section(title, intro, lines) {
-	const parts = [];
-	let cur = `${title}\n${intro ? intro + '\n' : ''}`;
-	for (const line of lines) {
-		if (line.length > MAX - 40) throw new Error('line too long: ' + line.slice(0, 80));
-		if ((cur + line + '\n').length > MAX) { parts.push(cur.trimEnd()); cur = `${title} (cont.)\n`; }
-		cur += line + '\n';
-	}
-	parts.push(cur.trimEnd());
-	return parts;
-}
 /*
  * One line per change, not per Pokemon (the owner: "theres redundancy in rp buffs
  * channel"). Lines that say the same thing - a whole family learning Solar Nectar, the
@@ -321,19 +325,18 @@ function merge(lines) {
 const mergedSpecies = merge(speciesLines.map(l => l.text));
 const mergedChangedMoves = merge(changedMoveLines);
 
-const out = [
-	...section('## 🐾 New Pokémon & forms', null, newSpeciesLines),
-	...section('## 🧬 Pokémon changes', '-# In Pokédex order. "learns" lists moves it gets here that the main games never gave it; Pokémon given the same thing share a line. Tags are the patch the change came in.', mergedSpecies),
-	...section('## ⚔️ New moves', null, newMoveLines),
-	...section('## 🔧 Changed moves', null, mergedChangedMoves),
-	...section('## ✨ New abilities', null, newAbilityLines),
-	...section('## 🔧 Changed abilities', null, changedAbilityLines),
-	...section('## 🎒 New items', null, newItemLines),
-	...section('## 🔧 Changed items', null, changedItemLines),
-];
+// Moves handed out as a list: the builder's own "RP TMs" (scripts/build-buffs.js), read from what it wrote.
+const rpTms = JSON.parse(fs.readFileSync(path.join(ROOT, 'client', 'js', 'velvet-buffs.js'), 'utf8').match(/rpTms: (\[.*?\])/)[1]);
+const plain = lines => lines.map(l => l.replace(': now: ', ': '));
+const text = require('./rp-buffs-channel')({
+	Dex, rpTms, learners, species: channelSpecies, short: shortOf,
+	newSpecies: newSpecies.map((id, i) => ({ id, line: newSpeciesLines[i] })),
+	newMoves: channelNewMoves, changedMoves: channelChangedMoves, newAbilities: channelAbilities,
+	changedAbilities: plain(changedAbilityLines), newItems: newItemLines, changedItems: plain(changedItemLines),
+});
 const file = path.join(GUIDES, 'rp-buffs-data.md');
-fs.writeFileSync(file, out.join('\n---\n') + '\n');
-console.log(`${out.length} parts, ${speciesLines.length} Pokemon, ${newMoveLines.length} new moves, ${changedMoveLines.length} changed, ${newAbilityLines.length} new abilities, ${changedAbilityLines.length} changed, ${newItemLines.length} new items, ${changedItemLines.length} changed -> ${file}`);
+fs.writeFileSync(file, text);
+console.log(`${text.split(/\n(?:---|=====)\n/).length} messages, ${rpTms.length} RP TMs, ${speciesLines.length} Pokemon, ${newMoveLines.length} new moves, ${changedMoveLines.length} changed, ${newAbilityLines.length} new abilities, ${changedAbilityLines.length} changed, ${newItemLines.length} new items, ${changedItemLines.length} changed -> ${file}`);
 
 /*
  * The same lines for the Showdown "RP Buffs" room (the owner, 10 Oct 2026: "a public room
