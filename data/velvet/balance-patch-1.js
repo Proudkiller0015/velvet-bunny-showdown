@@ -233,6 +233,25 @@ exports.MOVES = {
 		shortDesc: "+1 priority. Uses the higher attack stat. 2x on a poisoned target. 50% to poison.",
 		desc: "Usually goes first. This move is physical, or special if the user's Special Attack is higher than its Attack, including stat stage changes. Power doubles if the target is already poisoned. Has a 50% chance to poison the target.",
 	},
+	/* Silk Slice (the owner, 30 Dec 2026): Leavanny's own, what Stone Axe is to Kleavor, with its web. */
+	silkslice: {
+		num: -323, gen: 9, name: "Silk Slice", type: "Bug", category: "Physical",
+		basePower: 65, accuracy: 95, pp: 15, priority: 0,
+		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
+		onAfterHit(target, source, move) {
+			if (move.hasSheerForce || !source.hp) return;
+			for (const side of source.side.foeSidesWithConditions()) side.addSideCondition('stickyweb');
+		},
+		onAfterSubDamage(damage, target, source, move) {
+			if (move.hasSheerForce || !source.hp) return;
+			for (const side of source.side.foeSidesWithConditions()) side.addSideCondition('stickyweb');
+		},
+		secondary: {}, // Sheer Force-boosted, as Stone Axe is
+		target: "normal", contestType: "Beautiful",
+		flavor: "Leavanny cuts with the edge of its arms and leaves the thread behind, strung across the ground.",
+		shortDesc: "Sets Sticky Web on the target's side.",
+		desc: "If this move is successful, it sets up Sticky Web on the opposing side of the field, lowering the Speed of each grounded opposing Pokemon that switches in by 1 stage.",
+	},
 	hivefrenzy: {
 		num: -10, gen: 9, name: "Hive Frenzy", type: "Bug", category: "Physical",
 		basePower: 80, accuracy: 100, pp: 15, priority: 0,
@@ -1941,6 +1960,7 @@ const SMALL = {
 	// Seviper is mixed (100/100), so it gets both sides.
 	seviper: ['viperstrike', 'superpower', 'playrough', 'fierysting', 'firelash', 'earthpower', 'icebeam', 'fireblast'],
 	zangoose: ['earthquake', 'playrough', 'stoneedge'],
+	leavanny: ['silkslice', 'victorydance', 'uturn', 'sacredsword'], // the owner, 30 Dec 2026
 	girafarig: ['teleport'],
 	farigiraf: ['teleport'],
 	suicune: ['recover'],
@@ -1994,6 +2014,7 @@ const ABILITY_GRANTS = {
 	farigiraf: 'Twisted Dimensions', // and Girafarig (the owner, 27 Dec 2026)
 	beheeyem: 'Twisted Dimensions', // and Elgyem (the owner, 27 Dec 2026)
 	entei: 'Volcanic Core', // the owner, 27 Dec 2026
+	leavanny: 'Sharpness', // the owner, 30 Dec 2026
 	darmanitan: 'Zen Sanctum',
 	plusle: 'Motor Drive',
 	minun: 'Motor Drive',
@@ -2730,7 +2751,7 @@ exports.buildBuffs = (Pokedex) => {
 	}
 
 	// Pre-evolutions: the new move (not the coverage) and the ability.
-	const SIGNATURES = ['viperstrike', 'continentalheave', 'aurorasquall', 'memorywipe', 'soulresonance', 'resolutestrike', 'gleamstalk', 'greatsagestrike', 'pyrestrike', 'eldertimber', 'tectonicshell', 'imperialtorrent', 'royaldecree', 'soultoll', 'thornedbouquet', 'bulldogmaul', 'uilasurge', 'manapierce', 'nahelerush', 'ohuwave', 'grandfeast', 'devour', 'endlesshunger'];
+	const SIGNATURES = ['viperstrike', 'silkslice', 'continentalheave', 'aurorasquall', 'memorywipe', 'soulresonance', 'resolutestrike', 'gleamstalk', 'greatsagestrike', 'pyrestrike', 'eldertimber', 'tectonicshell', 'imperialtorrent', 'royaldecree', 'soultoll', 'thornedbouquet', 'bulldogmaul', 'uilasurge', 'manapierce', 'nahelerush', 'ohuwave', 'grandfeast', 'devour', 'endlesshunger'];
 	const newMove = m => exports.MOVES[m] && !SIGNATURES.includes(m);
 	for (const id of Object.keys(out)) {
 		let species = Pokedex[id];

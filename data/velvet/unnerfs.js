@@ -275,6 +275,8 @@ const SPECIES_STATS = {
 	// Seviper: Speed 65 to 98. Both: HP 73 to 88.
 	zangoose: { hp: 88, spe: 123 },
 	seviper: { hp: 88, spe: 98 },
+	// Leavanny (30 Dec 2026, the owner): Attack 103 to 125 and Speed 92 to 111, with Sharpness (balance-patch-1.js).
+	leavanny: { atk: 125, spe: 111 },
 };
 
 /*

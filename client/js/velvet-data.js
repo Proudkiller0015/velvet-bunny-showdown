@@ -4820,6 +4820,7 @@
 		anvildrop: ['heavyslam', 'gigatonhammer', 'ironhead'],
 		oxidize: ['sludgewave', 'acid', 'sludgebomb'],
 		viperstrike: ['suckerpunch', 'poisonfang', 'poisonjab'],
+		silkslice: ['xscissor', 'furycutter', 'leafblade'],
 		venomslip: ['acidspray', 'sludgebomb', 'acid'],
 		memorywipe: ['psychic', 'confusion'],
 		soulresonance: ['heartstamp', 'drainingkiss', 'psyshock'],

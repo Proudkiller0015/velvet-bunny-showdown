@@ -333,6 +333,17 @@
    ]
   },
   {
+   "name": "Leavanny",
+   "id": "leavanny",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/leavanny.png",
+   "types": [
+    "Bug",
+    "Grass"
+   ]
+  },
+  {
    "name": "Ogerpon-Wellspring",
    "id": "ogerponwellspring",
    "price": 80,
@@ -4836,17 +4847,6 @@
    "types": [
     "Water",
     "Psychic"
-   ]
-  },
-  {
-   "name": "Leavanny",
-   "id": "leavanny",
-   "price": 10,
-   "tier": "E",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/leavanny.png",
-   "types": [
-    "Bug",
-    "Grass"
    ]
   },
   {
@@ -10442,6 +10442,17 @@
    ]
   },
   {
+   "name": "Sewaddle",
+   "id": "sewaddle",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sewaddle.png",
+   "types": [
+    "Bug",
+    "Grass"
+   ]
+  },
+  {
    "name": "Patrat",
    "id": "patrat",
    "price": 1,
@@ -10460,17 +10471,6 @@
    "types": [
     "Grass",
     "Flying"
-   ]
-  },
-  {
-   "name": "Sewaddle",
-   "id": "sewaddle",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/sewaddle.png",
-   "types": [
-    "Bug",
-    "Grass"
    ]
   },
   {

@@ -31,6 +31,7 @@ const halloween = require(require.resolve('pokemon-showdown/dist/data/velvet/hal
 const ADDED_BY_US = { banette: new Set(halloween.DARK_MOVES), banettemegahalloween: new Set(['witchssnatch']) };
 // Thunderclap is Raging Bolt's; Ampharos was given it for its Mega (the owner, 30 Dec 2026).
 ADDED_BY_US.ampharos = new Set(['thunderclap']);
+ADDED_BY_US.leavanny = new Set(['victorydance']); // Lilligant's
 // MissingNo.: its whole modern movepool is ours, and so are its Gen 1 leftovers that no
 // longer exist elsewhere; only Data Corruption is its signature.
 const missingno = require(require.resolve('pokemon-showdown/dist/data/velvet/missingno.js'));

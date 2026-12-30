@@ -390,6 +390,39 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 	check(!/Pursuit/.test(require('pokemon-showdown').Dex.items.get('shedshell').desc), 'Shed Shell: the official one is unchanged');
 }
 
+// Leavanny (the owner, 30 Dec 2026): Sharpness, 125 Attack and 111 Speed.
+{
+	const s = Dex.species.get('leavanny');
+	check(s.baseStats.spe === 111 && s.baseStats.atk === 125 && Object.values(s.abilities).includes('Sharpness') && Object.values(s.abilities).includes('Chlorophyll'), 'Leavanny: 125 Attack, 111 Speed, Sharpness beside its own abilities');
+	const hit = ability => {
+		let sum = 0;
+		for (let i = 0; i < 24; i++) {
+			const b = battle([{ species: 'Leavanny', ability, moves: ['leafblade'] }], [{ species: 'Snorlax', ability: 'Immunity', moves: ['splash'] }]);
+			b.makeChoices('move 1', 'move 1');
+			sum += b.p2.active[0].maxhp - b.p2.active[0].hp;
+		}
+		return sum;
+	};
+	const ratio = hit('Sharpness') / hit('Overcoat');
+	check(learns('leavanny', 'silkslice') && learns('leavanny', 'victorydance') && learns('leavanny', 'uturn') && learns('leavanny', 'sacredsword') && !learns('swadloon', 'silkslice') && !learns('swadloon', 'victorydance'), 'Leavanny: Silk Slice, Victory Dance, U-turn and Sacred Sword, the first two not on Swadloon');
+	const m = Dex.moves.get('silkslice');
+	check(s.tier === 'OU', 'Leavanny is OU in RP');
+	check(m.type === 'Bug' && m.basePower === 65 && m.accuracy === 95 && m.flags.slicing === 1, 'Silk Slice: Bug, 65 power, 95%, a slicing move');
+	const webs = (foe, foeMove) => {
+		for (let i = 1; i < 20; i++) { // until it doesn't miss
+			const b = battle([{ species: 'Leavanny', ability: 'Overcoat', moves: ['silkslice'] }], [{ species: foe, ability: 'Immunity', moves: [foeMove] }, { species: 'Blissey', ability: 'Healer', moves: ['splash'] }], [i, 2, 3, 4]);
+			b.makeChoices('move 1', 'move 1');
+			if (!b.log.some(l => l.startsWith('|-miss'))) return b;
+		}
+	};
+	const web = webs('Snorlax', 'splash');
+	check(!!web.p2.sideConditions.stickyweb && !web.p1.sideConditions.stickyweb, "Silk Slice: Sticky Web on the foe's side only");
+	web.makeChoices('move 1', 'switch 2');
+	check(web.p2.active[0].species.id === 'blissey' && web.log.some(l => l.includes('Sticky Web')), 'Silk Slice: the web catches what switches in');
+	check(!webs('Snorlax', 'protect').p2.sideConditions.stickyweb, 'Silk Slice: nothing through Protect');
+	check(ratio > 1.35 && ratio < 1.65, `Leavanny: Leaf Blade 1.5x with Sharpness (${ratio.toFixed(2)})`);
+}
+
 // Reinvigorated Fleece (Mega Ampharos): Mold Breaker and Fluffy in one.
 {
 	const m = Dex.species.get('ampharosmega');

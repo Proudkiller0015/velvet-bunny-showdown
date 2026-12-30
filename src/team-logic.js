@@ -31,7 +31,7 @@ const ABILITY_RESIST = { thickfat: ['Fire', 'Ice'], heatproof: ['Fire'], waterbu
 
 const MOVES = {
 	stealthRock: ['stealthrock', 'tectonicshell'],
-	spikes: ['spikes', 'toxicspikes', 'stickyweb', 'royaldecree', 'ceaselessedge', 'stoneaxe'],
+	spikes: ['spikes', 'toxicspikes', 'stickyweb', 'royaldecree', 'ceaselessedge', 'stoneaxe', 'silkslice'],
 	removal: ['rapidspin', 'defog', 'mortalspin', 'tidyup', 'courtchange'],
 	pivot: ['uturn', 'voltswitch', 'flipturn', 'teleport', 'partingshot', 'chillyreception', 'shedtail'],
 	recovery: ['recover', 'roost', 'softboiled', 'slackoff', 'synthesis', 'moonlight', 'morningsun', 'strengthsap',

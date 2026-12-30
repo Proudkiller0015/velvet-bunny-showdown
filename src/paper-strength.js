@@ -70,7 +70,7 @@ const ABILITIES = {
 /** Moves whose presence says something about what a Pokemon can do. */
 const RECOVERY = /^(recover|roost|softboiled|slackoff|moonlight|morningsun|synthesis|shoreup|milkdrink|rest|strengthsap|junglehealing|lunarblessing|queensheal)$/;
 const SETUP = /^(swordsdance|nastyplot|dragondance|calmmind|quiverdance|shellsmash|bulkup|curse|irondefense|agility|rockpolish|autotomize|growth|workup|victorydance|tidyup|queensdance|clangoroussoul|noretreat|bellydrum)$/;
-const HAZARDS = /^(stealthrock|spikes|toxicspikes|stickyweb|ceaselessedge|stoneaxe)$/;
+const HAZARDS = /^(stealthrock|spikes|toxicspikes|stickyweb|ceaselessedge|stoneaxe|silkslice)$/;
 const PIVOT = /^(uturn|voltswitch|flipturn|partingshot|batonpass|teleport|shedtail|chillyreception)$/;
 
 /**

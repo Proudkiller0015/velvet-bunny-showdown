@@ -144,6 +144,7 @@ const TIERS = {
 	registeel: 'OU', // straight to OU (the owner, 30 Sep 2026)
 	suicune: 'UUBL', // the owner, 30 Sep 2026
 	cresselia: 'RUBL',
+	leavanny: 'OU', // the owner, 30 Dec 2026
 	mudsdale: 'UU', // the owner, 30 Sep 2026
 	sylveon: 'UU',
 	primarina: 'UU',

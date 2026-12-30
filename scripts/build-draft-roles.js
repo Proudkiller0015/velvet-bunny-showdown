@@ -16,7 +16,7 @@ const pool = require('../data/velvet-draft-s1/draft-s1.json').pokemon;
 const out = process.argv[2] || path.join(__dirname, '..', '..', 'rp-bot', 'data', 'draft-roles.json');
 
 const MOVES = {
-	hazards: ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb', 'stoneaxe', 'ceaselessedge'],
+	hazards: ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb', 'stoneaxe', 'ceaselessedge', 'silkslice'],
 	removal: ['defog', 'rapidspin', 'mortalspin', 'tidyup', 'courtchange'],
 	pivot: ['uturn', 'voltswitch', 'flipturn', 'partingshot', 'teleport', 'shedtail', 'chillyreception'],
 	priority: ['suckerpunch', 'extremespeed', 'jetpunch', 'grassyglide', 'firstimpression'],
