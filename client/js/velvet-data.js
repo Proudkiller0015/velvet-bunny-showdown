@@ -2401,6 +2401,21 @@
 					var heading = { NUBL: 'RU', PUBL: 'NU', ZUBL: 'PU' }[rpTier] || rpTier;
 					placeSpecies(rpTable, rpId, heading);
 				}
+				/*
+				 * And the forms the table does not name, which go where the server has them: its own tier for the
+				 * form if there is one (Terapagos-Stellar, Uber), otherwise its Pokemon's. Terapagos-Terastal sat
+				 * in OU after Terapagos became UUber (the owner, 30 Dec 2026).
+				 */
+				var formTiers = (buffs && buffs.natdexTiers) || {};
+				(rpTable.tiers || []).slice().forEach(function (id) {
+					if (typeof id !== 'string' || rpTiers[id]) return;
+					var form = window.Dex && window.Dex.species.get(id);
+					if (!form || !form.exists || !form.forme || form.isMega || (buffs && buffs.megaTiers && buffs.megaTiers[id])) return;
+					var tier = formTiers[id] || rpTiers[window.toID(form.baseSpecies)];
+					if (!tier || RP_LADDER.indexOf(tier) < 0) return;
+					rpTable.overrideTier[id] = tier;
+					placeSpecies(rpTable, id, { NUBL: 'RU', PUBL: 'NU', ZUBL: 'PU' }[tier] || tier);
+				});
 			}
 		}
 
