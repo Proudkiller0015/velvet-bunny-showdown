@@ -44,7 +44,8 @@ window.VelvetDraft = {
 				"chandelure",
 				"ragingbolt",
 				"gothitelle",
-				"blissey"
+				"blissey",
+				"ampharosmega"
 			]
 		},
 		{
@@ -176,7 +177,6 @@ window.VelvetDraft = {
 				"sableye",
 				"enamorustherian",
 				"conkeldurr",
-				"ampharosmega",
 				"beheeyem",
 				"garganacl",
 				"mudsdale",
