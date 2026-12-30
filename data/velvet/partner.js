@@ -325,8 +325,8 @@ exports.OLD_IDS = {
 /**
  * The section's formats, for config/custom-formats.js. National Dex's own rules without its ban list.
  * A game's own format takes that game's Pokemon alone, not even the official ones (the owner, 28 Dec
- * 2026); All Fangames takes every one of them and all that National Dex has. Challenges and tournaments
- * only: `ladder: false` keeps everyTierLadderable (showdown-config.js) from opening them to the ladder.
+ * 2026); All Fangames takes every one of them and all that National Dex has. On the ladder
+ * (the owner, 30 Dec), but for Free-For-All: `ladder: false` keeps everyTierLadderable (showdown-config.js) from opening it.
  * `above`: formats that go directly above a game's own, by its id: { infinity: [{ name: '[Gen 6] Infinity OU', ... }] }.
  */
 exports.formats = (above = {}) => {
@@ -346,11 +346,10 @@ exports.formats = (above = {}) => {
 		// National Dex refuses Light of Ruin by name; here Angemon and MagnaAngemon learn it.
 		ruleset: ['Standard NatDex', 'Terastal Clause', '+Light of Ruin'],
 		unbanlist: EVASIVE,
-		ladder: false,
-		searchShow: false,
+		searchShow: true,
 		challengeShow: true,
 		tournamentShow: true,
-		rated: false,
+		rated: true,
 		onChangeSet: formeByItem,
 	};
 	const fields = {
@@ -366,7 +365,7 @@ exports.formats = (above = {}) => {
 		...Object.keys(GAMES).flatMap(game => [...(above[game] || []), {
 			...common,
 			name: nameOf(game),
-			desc: GAMES[game].megasOnly ? `The official Pok&eacute;mon that have a Mega in ${GAMES[game].name}, with its stone or without. Unranked.` : `Only the custom Pok&eacute;mon of ${game === 'misc' ? 'no fan game in particular' : GAMES[game].name}. Unranked.`,
+			desc: GAMES[game].megasOnly ? `The official Pok&eacute;mon that have a Mega in ${GAMES[game].name}, with its stone or without.` : `Only the custom Pok&eacute;mon of ${game === 'misc' ? 'no fan game in particular' : GAMES[game].name}.`,
 			ruleset: [...common.ruleset, ...(GAMES[game].size ? [`Max Team Size = ${GAMES[game].size}`] : [])],
 			partnerGame: game, // read by the bot's team builder too
 			onValidateSet(set) {
@@ -395,35 +394,35 @@ exports.formats = (above = {}) => {
 		{
 			...common,
 			name: nameOf(),
-			desc: 'National Dex plus every custom Pok&eacute;mon of every fan game. Unranked.',
+			desc: 'National Dex plus every custom Pok&eacute;mon of every fan game.',
 			onValidateSet(set) {
 				return evasive(this.dex, set);
 			},
 		},
 		{
 			...fields, name: singles,
-			desc: `${EVERYTHING}, fought on one of the Fields, which changes what Pok&eacute;mon, abilities and moves do there. Both players may pick the field during team preview. Unranked.`,
+			desc: `${EVERYTHING}, fought on one of the Fields, which changes what Pok&eacute;mon, abilities and moves do there. Both players may pick the field during team preview.`,
 		},
 		{
 			...fields, name: doubles, gameType: 'doubles',
-			desc: `[Gen 9] ${FIELDS} with two Pok&eacute;mon on each side. Unranked.`,
+			desc: `[Gen 9] ${FIELDS} with two Pok&eacute;mon on each side.`,
 			ruleset: [...common.ruleset, 'Gravity Sleep Clause'],
 		},
 		{
-			...fields, name: freeForAll, gameType: 'freeforall', tournamentShow: false,
+			...fields, name: freeForAll, gameType: 'freeforall', tournamentShow: false, ladder: false, searchShow: false, rated: false,
 			desc: `[Gen 9] ${FIELDS} for four players, everybody against everybody. Challenge one, then <code>/addplayer</code> the other two. Unranked.`,
 		},
 		{
 			name: randomCrest, mod: common.mod, team: 'random',
-			desc: 'Randomized teams of Pok&eacute;mon that have a Crest, each with its own, on a random field. Unranked.',
+			desc: 'Randomized teams of Pok&eacute;mon that have a Crest, each with its own, on a random field.',
 			ruleset: ['Obtainable', 'Species Clause', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Freeze Clause Mod', 'Endless Battle Clause', 'Illusion Level Mod', 'Terastal Clause'],
-			ladder: false, searchShow: false, challengeShow: true, tournamentShow: true, rated: false,
+			searchShow: true, challengeShow: true, tournamentShow: true, rated: true,
 			onBegin() { require('./partner-fields.js').begin(this, { pick: false }); },
 			onBattleStart: fields.onBattleStart,
 		},
 		{
 			...fields, name: mixAndMega,
-			desc: `[Gen 9] ${FIELDS} where any Pok&eacute;mon can hold any Mega Stone, the fan games' too, or any item that brings a forme, and takes what the forme changes. Unranked.`,
+			desc: `[Gen 9] ${FIELDS} where any Pok&eacute;mon can hold any Mega Stone, the fan games' too, or any item that brings a forme, and takes what the forme changes.`,
 			ruleset: [...common.ruleset, 'Overflow Stat Mod', 'Sleep Moves Clause'],
 			banlist: mix.BANS,
 			restricted: mix.RESTRICTED,

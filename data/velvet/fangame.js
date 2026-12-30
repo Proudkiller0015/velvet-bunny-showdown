@@ -303,15 +303,14 @@ exports.draw = (id, turn = 0) => {
 exports.formats = () => Object.fromEntries(Object.entries(GAMES).map(([id, { name, gen, rules, bans, unbans }]) => [id, [{
 	name: nameOf(id),
 	mod: modOf(id),
-	desc: `Pok&eacute;mon ${name} as it is played: its custom Pok&eacute;mon and the official ones that are in the game, with the game's changes and tiers. Unranked.`,
+	desc: `Pok&eacute;mon ${name} as it is played: its custom Pok&eacute;mon and the official ones that are in the game, with the game's changes and tiers.`,
 	ruleset: rules || ['Standard'],
 	banlist: bans || BANS,
 	...(unbans ? { unbanlist: unbans } : {}),
-	ladder: false, // unranked for good, as the rest of the section
-	searchShow: false,
+	searchShow: true,
 	challengeShow: true,
 	tournamentShow: true,
-	rated: false,
+	rated: true,
 	fanGame: id, // read by the bot's team builder too
 	onChangeSet: partner.parts.formeByItem,
 	...own(id).FORMAT,

@@ -1725,7 +1725,7 @@ function everyTierLadderable() {
 		if (format.section) section = format.section;
 		if (!format.name || RP_SECTIONS.includes(section)) continue;
 		if (format.searchShow || !format.challengeShow) continue;
-		// Unranked for good: the Fangames section (config/custom-formats.js).
+		// Unranked for good: what says so itself (Fangames' Free-For-All and Custom Game).
 		if (format.ladder === false) continue;
 		if ((format.playerCount || 2) !== 2 || /multi|freeforall/i.test(format.gameType || '')) continue;
 		format.searchShow = true;

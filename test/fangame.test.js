@@ -1004,7 +1004,7 @@ async function bot(customs, rest) {
 	for (id of games) {
 		kit.now = id;
 		format = Dex.formats.get(fangame.nameOf(id));
-		is([format.exists, format.section, format.mod, format.rated, !!format.ladder, !!format.challengeShow, !!format.searchShow], [true, 'Fangames', fangame.modOf(id), false, false, true, false], 'its format, unranked, by challenge');
+		is([format.exists, format.section, format.mod, !!format.rated, format.ladder !== false, !!format.challengeShow, !!format.searchShow], [true, 'Fangames', fangame.modOf(id), true, true, true, true], 'its format, by challenge and on the ladder');
 		is(names[names.indexOf(format.name) + 1], `[Gen 9] ${id === 'worldscollide' ? 'All Fangames' : partner.GAMES[id].name}`, "directly above its game's own format");
 		ok(!/partner/i.test(format.name + format.desc) && fangame.isFormat(`${format.id}@@@!Species Clause`) && aiDex.isPartner(format.id) && !partner.isFormat(format.id), 'a name of its own, custom rules or not');
 		const plainBefore = JSON.stringify(['garchomp', 'pelipper', 'luxray', 'butterfree'].map(s => Dex.forGen(fangame.GAMES[id].gen).species.get(s)));

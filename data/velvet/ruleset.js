@@ -150,7 +150,7 @@ const RULESETS = {
 		name: 'MTDL Super Staff Bros', section: 'Partner', written: true, learn: 'all', tiers: ['MTDL'],
 		about: "Random teams of the MTDL server's staff, each with an ability and moves of their own",
 		formats: {
-			'': { cap: 'MTDL', team: 'randomStaff', ladder: true, rules: ['Team Preview', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Endless Battle Clause'], bans: [] },
+			'': { cap: 'MTDL', team: 'randomStaff', rules: ['Team Preview', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Endless Battle Clause'], bans: [] },
 		},
 	},
 };
@@ -400,16 +400,16 @@ exports.stonesOf = format => {
 	return out;
 };
 
-/** A section's formats, for config/custom-formats.js: at the end of Fangames, and Partner. Challenges and tournaments only, unranked, unless it says `ladder`. */
+/** A section's formats, for config/custom-formats.js: at the end of Fangames, and Partner. On the ladder, but for a Custom Game. */
 exports.formats = (section = 'Fangames') => Object.keys(RULESETS).filter(id => (RULESETS[id].section || 'Fangames') === section).flatMap(id => (
 	Object.keys(RULESETS[id].formats).map(format => {
-		const { rules, bans = [], unbans, doubles, custom, team, ladder, cap = 'OU' } = spec(id, format);
+		const { rules, bans = [], unbans, doubles, custom, team, cap = 'OU' } = spec(id, format);
 		const order = tiersOf(id);
 		const under = n => order[order.indexOf(cap) + n];
 		return {
 			name: nameOf(id, format),
 			mod: modOf(id),
-			desc: `${RULESETS[id].about}${order === TIERS ? ', and tiers of its own' : ''}.${ladder ? '' : ' Unranked.'}`,
+			desc: `${RULESETS[id].about}${order === TIERS ? ', and tiers of its own' : ''}.${custom ? ' Unranked.' : ''}`,
 			...(RULESETS[id].written ? code(id).FORMAT : {}),
 			...(team ? { team } : {}),
 			ruleset: rules,
@@ -417,7 +417,7 @@ exports.formats = (section = 'Fangames') => Object.keys(RULESETS).filter(id => (
 			...(unbans ? { unbanlist: unbans } : {}),
 			...(doubles ? { gameType: 'doubles' } : {}),
 			...(custom ? { debug: true, battle: { trunc: Math.trunc } } : {}),
-			...(ladder ? { searchShow: true, rated: true } : { ladder: false, searchShow: false, rated: false }), // unranked for good, but for those with `ladder`
+			...(custom ? { ladder: false, searchShow: false, rated: false } : { searchShow: true, rated: true }),
 			challengeShow: true,
 			tournamentShow: !custom,
 			fanGame: id, // read by the bot's team builder too (fangame.js answers for these as well)

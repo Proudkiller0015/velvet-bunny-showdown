@@ -256,7 +256,10 @@ for (const [game, id] of [...Object.keys(partner.GAMES).map(g => [g, partner.for
 	ok(!/partner/i.test(JSON.stringify(section.map(f => [f.name, f.section, f.desc]))), 'and no player reads "Partner"');
 	const under = partner.formats({ infinity: [{ name: '[Gen 6] Infinity OU' }] }).map(f => f.name);
 	same(under[under.indexOf('[Gen 9] Infinity') - 1], '[Gen 6] Infinity OU', "a fan game's own OU goes directly above");
-	for (const format of section) ok(!format.rated && !format.searchShow && format.challengeShow && format.ladder === false, `${format.name}: challenge only, unrated`);
+	for (const format of section) {
+		const ranked = format.gameType !== 'freeforall';
+		ok(!!format.rated === ranked && !!format.searchShow === ranked && (format.ladder !== false) === ranked && format.challengeShow, `${format.name}: ${ranked ? 'on the ladder' : 'by challenge only, unrated'}`);
+	}
 	// A game's format refuses another's Pokemon and stones: Gyarados-Aevian as if it were a Misc one.
 	for (const game of Object.keys(partner.GAMES)) ok(!partner.speciesOf(game).length === !!partner.GAMES[game].megasOnly, `${game}: megasOnly if it has no Pokemon of its own, and only then`);
 	for (const game of Object.keys(partner.GAMES)) ok([...partner.SPECIES, ...partner.MEGAS].some(id => dex.species.get(id).game === game), `${game} has a Pokemon`);

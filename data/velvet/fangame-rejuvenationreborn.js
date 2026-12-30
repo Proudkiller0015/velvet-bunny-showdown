@@ -8,7 +8,7 @@
  * Not in: that server's Hail Clause Mod, which nothing public explains.
  */
 const FORMAT = {
-	desc: 'National Dex OU with the custom Pok&eacute;mon, Megas and Crests of Rejuvenation and Reborn, fought on one of their Fields. Both players may pick the field during team preview. Unranked.',
+	desc: 'National Dex OU with the custom Pok&eacute;mon, Megas and Crests of Rejuvenation and Reborn, fought on one of their Fields. Both players may pick the field during team preview.',
 	onBegin() { require('./partner-fields.js').begin(this); },
 	onBattleStart() { require('./partner-fields.js').start(this); },
 };

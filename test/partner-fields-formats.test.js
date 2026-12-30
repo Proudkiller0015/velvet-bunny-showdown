@@ -32,7 +32,9 @@ const TESTS = {
 		const formats = FORMATS.map(id => Dex.formats.get(id));
 		is(formats.map(f => f.gameType), ['singles', 'doubles', 'freeforall', 'singles', 'singles'], 'how many play');
 		is([...new Set(formats.map(f => f.mod))], ['gen9partner'], 'one dex, that of the other Fangames formats');
-		ok(formats.every(f => !f.searchShow && f.challengeShow && !f.rated && f.section === 'Fangames'), 'challenges, not the ladder');
+		ok(formats.every(f => f.challengeShow && f.section === 'Fangames'), 'by challenge');
+		is(formats.filter(f => !f.searchShow || !f.rated || f.ladder === false).map(f => f.id), [FFA], 'and on the ladder, but for Free-For-All');
+		is(formats.filter(f => /Unranked/.test(f.desc)).map(f => f.id), [FFA], 'which says so');
 		ok(FORMATS.every(id => partner.MUSIC[id]), 'with music');
 	},
 

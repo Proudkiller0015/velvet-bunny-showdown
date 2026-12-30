@@ -178,7 +178,8 @@ async function play(format, teams) {
 		const data = rules.data(id);
 		for (const one of rules.formatIds(id)) {
 			const format = Dex.formats.get(one);
-			is([format.exists, format.section, format.mod, format.rated, format.ladder, !!format.challengeShow, !!format.searchShow], [true, 'Fangames', rules.modOf(id), false, false, true, false], `${one}: unranked, by challenge`);
+			const ranked = !/customgame$/.test(one);
+			is([format.exists, format.section, format.mod, !!format.rated, format.ladder !== false, !!format.challengeShow, !!format.searchShow, !/Unranked/.test(format.desc)], [true, 'Fangames', rules.modOf(id), ranked, ranked, true, ranked, ranked], `${one}: by challenge, and on the ladder unless it is a Custom Game`);
 			ok(!/partner|dawn/i.test(`${format.name} ${format.desc}`), `${one}: nobody else is named`);
 			is([fangame.gameOf(one), aiDex.isPartner(one)], [id, true], `${one}: known to the bot`);
 		}

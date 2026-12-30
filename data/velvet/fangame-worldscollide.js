@@ -7,7 +7,7 @@
 const { meleevest } = require('./fangame-untamed.js').ITEMS;
 
 const FORMAT = {
-	desc: 'National Dex OU with the custom Pok&eacute;mon of ten fan games: Infinity, Digimon, Uranium, Insurgence, Untamed, Vega, Xenoverse, Radical Red, Blazing Emerald and Daybreak. Unranked.',
+	desc: 'National Dex OU with the custom Pok&eacute;mon of ten fan games: Infinity, Digimon, Uranium, Insurgence, Untamed, Vega, Xenoverse, Radical Red, Blazing Emerald and Daybreak.',
 };
 
 module.exports = { ITEMS: { meleevest }, FORMAT };

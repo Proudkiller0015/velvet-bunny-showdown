@@ -122,7 +122,7 @@ function level(stats) {
 }
 
 const FORMAT = {
-	desc: 'Random teams of Digimon, by their attributes: Data beats Vaccine, Vaccine beats Virus, Virus beats Data. Unranked.',
+	desc: 'Random teams of Digimon, by their attributes: Data beats Vaccine, Vaccine beats Virus, Virus beats Data.',
 	team: 'random',
 	onBegin() {
 		this.add('raw', "<div class=\"infobox\"><strong>Let's Go Digimon!</strong><br />Vaccine beats Virus, Virus beats Data, Data beats Vaccine: 1.2x damage one way, 0.8x the other.<br />" +
