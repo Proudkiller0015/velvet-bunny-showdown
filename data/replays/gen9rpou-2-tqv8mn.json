@@ -1,0 +1,12 @@
+{
+	"id": "gen9rpou-2-tqv8mn",
+	"format": "[Gen 9] RP OU",
+	"players": [
+		"Bunny Easy",
+		"Verahs"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆Verahs\n|t:|1798646993\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1162\n|player|p2|Verahs|verahs.png|1068\n|gen|9\n|tier|[Gen 9] RP OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Empoleon|\n|poke|p1|Flareon|\n|poke|p1|Dragonite|\n|poke|p1|Roserade|\n|poke|p1|Iron Valiant|\n|poke|p1|Hatterene|\n|poke|p2|Minior|\n|poke|p2|Leavanny|\n|teampreview\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798647099\n|teamsize|p1|6\n|teamsize|p2|2\n|start\n|switch|p1a: Iron Valiant|Iron Valiant|100/100\n|switch|p2a: Leavanny|Leavanny|100/100\n|turn|1\n|\n|t:|1798647104\n|move|p1a: Iron Valiant|Future Sight|p2a: Leavanny\n|-start|p1a: Iron Valiant|move: Future Sight\n|move|p2a: Leavanny|Silk Slice|p1a: Iron Valiant\n|-resisted|p1a: Iron Valiant\n|-damage|p1a: Iron Valiant|84/100\n|-sidestart|p1: Bunny Easy|move: Sticky Web\n|\n|upkeep\n|turn|2\n|\n|t:|1798647115\n|move|p1a: Iron Valiant|Future Sight||[still]\n|-fail|p1a: Iron Valiant\n|move|p2a: Leavanny|Sacred Sword|p1a: Iron Valiant\n|-resisted|p1a: Iron Valiant\n|-damage|p1a: Iron Valiant|54/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798647129\n|move|p1a: Iron Valiant|Future Sight||[still]\n|-fail|p1a: Iron Valiant\n|move|p2a: Leavanny|Sacred Sword|p1a: Iron Valiant\n|-resisted|p1a: Iron Valiant\n|-damage|p1a: Iron Valiant|23/100\n|\n|-end|p2a: Leavanny|move: Future Sight\n|-damage|p2a: Leavanny|24/100\n|upkeep\n|turn|4\n|\n|t:|1798647138\n|switch|p2a: Minior|Minior|100/100\n|-formechange|p2a: Minior|Minior-Meteor||[from] ability: Shields Down\n|move|p1a: Iron Valiant|Future Sight|p2a: Minior\n|-start|p1a: Iron Valiant|move: Future Sight\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798647140
+}
