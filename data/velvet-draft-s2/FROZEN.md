@@ -11,4 +11,4 @@ For Season 3, copy `data/velvet` again into a new folder and add it to DRAFTS in
 
 Agreed changes:
 - 30 Dec 2026: Meloetta from B (40) to A+ (80), by the owner. It was already drafted, so its coach was offered a switch.
-- 30 Dec 2026: 29 strong pre-evolutions (Bisharp, Scyther, Duraludon, Porygon2...) got real prices instead of the flat 1-2, by the owner. Prices only; none was drafted.
+- 30 Dec 2026: 33 strong pre-evolutions (Bisharp, Scyther, Duraludon, Porygon2, Haunter...) got real prices instead of the flat 1-2, by the owner. Prices only; none was drafted.

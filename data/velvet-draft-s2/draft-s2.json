@@ -5999,6 +5999,17 @@
    ]
   },
   {
+   "name": "Haunter",
+   "id": "haunter",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/haunter.png",
+   "types": [
+    "Ghost",
+    "Poison"
+   ]
+  },
+  {
    "name": "Plusle",
    "id": "plusle",
    "price": 5,
@@ -6907,6 +6918,17 @@
    ]
   },
   {
+   "name": "Combusken",
+   "id": "combusken",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/combusken.png",
+   "types": [
+    "Fire",
+    "Fighting"
+   ]
+  },
+  {
    "name": "Swalot",
    "id": "swalot",
    "price": 5,
@@ -7071,6 +7093,17 @@
    "types": [
     "Bug",
     "Poison"
+   ]
+  },
+  {
+   "name": "Dipplin",
+   "id": "dipplin",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dipplin.png",
+   "types": [
+    "Grass",
+    "Dragon"
    ]
   },
   {
@@ -7257,6 +7290,16 @@
    ]
   },
   {
+   "name": "Corsola-Galar",
+   "id": "corsolagalar",
+   "price": 5,
+   "tier": "F",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/corsola-galar.png",
+   "types": [
+    "Ghost"
+   ]
+  },
+  {
    "name": "Shiinotic",
    "id": "shiinotic",
    "price": 5,
@@ -7360,17 +7403,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/frogadier.png",
    "types": [
     "Water"
-   ]
-  },
-  {
-   "name": "Haunter",
-   "id": "haunter",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/haunter.png",
-   "types": [
-    "Ghost",
-    "Poison"
    ]
   },
   {
@@ -7875,17 +7907,6 @@
    ]
   },
   {
-   "name": "Combusken",
-   "id": "combusken",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/combusken.png",
-   "types": [
-    "Fire",
-    "Fighting"
-   ]
-  },
-  {
    "name": "Floette",
    "id": "floette",
    "price": 2,
@@ -8114,17 +8135,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/eelektrik.png",
    "types": [
     "Electric"
-   ]
-  },
-  {
-   "name": "Dipplin",
-   "id": "dipplin",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dipplin.png",
-   "types": [
-    "Grass",
-    "Dragon"
    ]
   },
   {
@@ -11088,16 +11098,6 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/turtwig.png",
    "types": [
     "Grass"
-   ]
-  },
-  {
-   "name": "Corsola-Galar",
-   "id": "corsolagalar",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/corsola-galar.png",
-   "types": [
-    "Ghost"
    ]
   },
   {
