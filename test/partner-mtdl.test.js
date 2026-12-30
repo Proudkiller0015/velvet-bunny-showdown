@@ -425,12 +425,39 @@ const MOVES = {
 		const b = fight(who('cheese', ['extracheese']), foe(['growl']));
 		turn(b);
 		is([!!b.foe.volatiles.taunt, !!b.foe.volatiles.leechseed], [true, true], 'both');
+		is(b.log.filter(line => /^\|move\|p1a/.test(line)).map(line => line.split('|')[3]), ['Extra Cheese', 'Taunt', 'Leech Seed'], 'one after the other');
+		is(b.me.moveSlots[0].pp, b.me.moveSlots[0].maxpp - 1, 'for one PP');
+		turn(b, 'move 1', 'move 1');
+		ok(b.foe.volatiles.leechseed, 'still there after another one');
 		const grass = fight(who('cheese', ['extracheese']), mon('Venusaur', ['growl']));
 		turn(grass);
 		is([!!grass.foe.volatiles.taunt, !!grass.foe.volatiles.leechseed], [true, false], 'a Grass type is taunted alone');
 		const gold = fight(who('cheese', ['extracheese']), who('toast', ['splash']));
 		turn(gold);
 		is([!!gold.foe.volatiles.taunt, !!gold.foe.volatiles.leechseed], [false, false], 'not Toast');
+		// It drains when Cheese is gone as well, and then feeds whoever comes in.
+		const last = fight([who('cheese', ['extracheese'], { item: '' }), who('kora', ['splash'], { item: '' })], mon('Snorlax', ['closecombat', 'splash'], { evs: { hp: 252, atk: 252, def: 0, spa: 0, spd: 0, spe: 0 } }));
+		turn(last);
+		is([last.p1.pokemon.some(one => one.fainted), last.foe.maxhp - last.foe.hp], [true, Math.floor(last.foe.maxhp / 8)], 'the turn it faints');
+		last.choose('p1', 'switch 2');
+		turn(last, 'move 1', 'move 1');
+		is(last.foe.maxhp - last.foe.hp, 2 * Math.floor(last.foe.maxhp / 8), 'and after');
+	},
+	cheeserind() {
+		const b = fight(who('cheese', ['cheeserind'], { item: '' }), foe(['tackle']));
+		const log = turn(b);
+		is([b.me.maxhp - b.me.hp, !!b.me.volatiles.substitute], [Math.floor(b.me.maxhp / 4), true], 'a substitute, and no other damage');
+		ok(/\|-activate\|p1a: Cheese\|(move: )?Protect/.test(log), 'and protected');
+		const low = fight(who('cheese', ['cheeserind'], { item: '' }), foe(['tackle']));
+		low.me.sethp(Math.floor(low.me.maxhp / 4));
+		turn(low);
+		is([low.me.hp, !!low.me.volatiles.substitute], [Math.floor(low.me.maxhp / 4), false], 'without the HP it only protects');
+		const slow = fight(who('cheese', ['cheeserind'], { item: '' }), mon('Regieleki', ['extremespeed']));
+		turn(slow);
+		is(slow.me.maxhp - slow.me.hp, Math.floor(slow.me.maxhp / 4), 'before Extreme Speed');
+		const taunted = fight(who('cheese', ['cheeserind', 'playrough']), foe(['taunt']));
+		turn(taunted, 'move 2', 'move 1');
+		ok(taunted.p1.activeRequest.active[0].moves[0].disabled, 'not under Taunt');
 	},
 	didyouknow() {
 		// (Files of its own: did-you-know.txt is the owner's, and says what it likes.)
@@ -678,6 +705,8 @@ const BOT = {
 		ok(/^move 1/.test(decides(who('cheese', ['extracheese', 'uturn']), mon('Skarmory', ['roost'])).choice), 'on a wall');
 		ok(!/^move 1/.test(decides(who('cheese', ['extracheese', 'uturn']), foe(['softboiled']), [['move 1', 'move 1']]).choice), 'not again');
 		ok(!/^move 1/.test(decides(who('cheese', ['extracheese', 'foulplay']), who('toast', ['splash'])).choice), 'not on Toast');
+		ok(/^move 2/.test(decides(who('cheese', ['extracheese', 'cheeserind']), foe(['softboiled', 'tackle']), [['move 1', 'move 2']]).choice), 'then it sits behind its rind');
+		ok(!/^move 2/.test(decides(who('cheese', ['extracheese', 'cheeserind', 'playrough']), foe(['softboiled', 'tackle']), [['move 1', 'move 2'], ['move 2', 'move 2']]).choice), 'not twice in a row');
 	},
 	cheesestrat() {
 		const { choice } = decides(who('cheese', ['thunderwave', 'splash']), who('cuane', ['splash']));

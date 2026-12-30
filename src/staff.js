@@ -190,6 +190,14 @@ const METHODS = proto => {
 				const seed = !(foe.types || []).includes('Grass') && !caught.has('leechseed');
 				return seed ? 48 : caught.has('taunt') ? -30 : 15;
 			}
+			if (move.id === 'cheeserind') {
+				// Turn about: it fails too often in a row, and a seed or a poison works meanwhile.
+				const [mine] = Object.values(state.mine || {}).filter(mon => mon && /^Liepard/.test(mon.species));
+				if (mine && mine.lastMove === move.name && mine.lastMoveTurn === state.turn - 1) return -30;
+				const paid = caught.has('leechseed') || !!foe.status;
+				if (mine && mine.volatiles && mine.volatiles.has && mine.volatiles.has('substitute')) return paid ? 25 : -30;
+				return hp <= 30 ? (paid ? 15 : -30) : paid ? 50 : 22;
+			}
 			if (move.id === 'queenshealathome') {
 				if (hp > 99 && !me.status) return -30;
 				// Half of it back: worth what they can't take off again at once.

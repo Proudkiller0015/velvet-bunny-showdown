@@ -78,7 +78,7 @@ const CAST = {
 		// It Mega Evolves without a stone (BIG_CHEESE).
 		name: 'Cheese', species: 'Liepard', mega: 'Liepard-Mega',
 		ability: 'Cheese Strat', item: 'Life Orb / Focus Sash / Black Glasses', nature: 'Jolly / Adamant', evs: [0, 252, 4, 0, 0, 252], tera: 'Dark / Fairy',
-		signature: ['Extra Cheese'], moves: ['Play Rough', 'Knock Off / Throat Chop', 'Sucker Punch / Fake Out / U-turn / Encore'],
+		signature: ['Extra Cheese', 'Cheese Rind'], moves: ['Play Rough', 'Knock Off / Throat Chop'],
 		enter: 'It is not cheese, it is a strategy.', faint: 'Fine. It was cheese.',
 	},
 	v2: {
@@ -527,13 +527,35 @@ const MOVES = {
 	extracheese: {
 		name: 'Extra Cheese', type: 'Grass', category: 'Status', basePower: 0, accuracy: 100, pp: 15,
 		flags: { protect: 1, reflectable: 1, mirror: 1 },
+		// Both are used, one after the other, so that each says for itself what came of it. (It has hit by now: neither can miss.)
 		onHit(target, source, move) {
-			const taunted = target.addVolatile('taunt', source, move);
-			const seeded = !target.hasType('Grass') && target.addVolatile('leechseed', source, move);
-			return taunted || seeded ? undefined : false;
+			for (const id of ['taunt', 'leechseed']) {
+				if (!target.hp || !source.hp) return;
+				const one = this.dex.getActiveMove(id);
+				one.accuracy = true;
+				this.actions.useMove(one, source, { target, sourceEffect: move });
+			}
 		},
-		shortDesc: 'Taunt and Leech Seed in one.',
-		desc: "The target can't use status moves for 3 turns, and loses 1/8 of its maximum HP to the user each turn until it leaves. Grass types can't be seeded.",
+		shortDesc: 'Uses Taunt, then Leech Seed.',
+		desc: "The user uses Taunt and then Leech Seed, neither of which can miss. The target can't use status moves for 3 turns, and loses 1/8 of its maximum HP to the user each turn until it leaves, on a turn the user has fainted as well. Grass types can't be seeded.",
+	},
+	cheeserind: {
+		name: 'Cheese Rind', type: 'Normal', category: 'Status', basePower: 0, accuracy: true, pp: 10, priority: 4,
+		flags: { noassist: 1, failcopycat: 1 },
+		stallingMove: true,
+		volatileStatus: 'protect',
+		onPrepareHit(pokemon) {
+			return !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
+		},
+		// (What Substitute asks for: more than the 1/4 it costs, and none there yet. If not, it is a Protect.)
+		onHit(pokemon) {
+			pokemon.addVolatile('stall');
+			if (pokemon.volatiles['substitute'] || pokemon.hp <= pokemon.maxhp / 4 || pokemon.maxhp === 1) return;
+			if (pokemon.addVolatile('substitute')) this.directDamage(pokemon.maxhp / 4);
+		},
+		target: 'self',
+		shortDesc: 'Protect and Substitute in one.',
+		desc: 'The user is protected from most moves this turn, and puts up a substitute for 1/4 of its maximum HP. With a substitute already up, or without the HP for one, it only protects. As with Protect, it is less likely to work when used in a row.',
 	},
 	didyouknow: {
 		name: 'Did You Know', type: 'Water', category: 'Special', basePower: 200, accuracy: 100, pp: 8, noPPBoosts: true,
@@ -695,6 +717,13 @@ function patch({ Abilities, Moves, Pokedex, FormatsData }) {
 			this.add('-end', pokemon, 'Protosynthesis', '[silent]');
 		},
 	} };
+	// Whoever is seeded pays even if there is nobody left to get it, as when Cheese fell that turn.
+	const seed = Moves.leechseed.condition;
+	Moves.leechseed = { ...Moves.leechseed, condition: { ...seed, onResidual(pokemon) {
+		const eater = this.getAtSlot(pokemon.volatiles['leechseed'].sourceSlot);
+		if (eater && !eater.fainted && eater.hp > 0) return seed.onResidual.call(this, pokemon);
+		this.damage(pokemon.baseMaxhp / 8, pokemon, this.effectState.source);
+	} } };
 	Moves.makeitrain = { ...Moves.makeitrain, onTryMove(source) {
 		if (personOf(source) === CAST.toast) say(this, source.name, `${address(this)}, is that you?`);
 	} };
@@ -743,7 +772,7 @@ const SKINS = { zoroarkhisui: ['mtdl-justin', 128, 108, 20] };
 const LIKE = {
 	weightedswing: 'hammerarm', prog: 'originpulse', larpbeam: 'moongeistbeam', foxmonkey: 'flashcannon', letsmerchant: 'dragondance', soggytoast: 'aquajet', houseodds: 'gunkshot',
 	queenbeamathome: 'moonblast', queensblitzathome: 'suckerpunch', queenshealathome: 'moonlight',
-	extracheese: 'leechseed', didyouknow: 'hydrocannon', baxshot: 'icebeam', uhhidk: 'metronome', head: 'headsmash', triphazard: 'stealthrock',
+	extracheese: 'leechseed', cheeserind: 'protect', didyouknow: 'hydrocannon', baxshot: 'icebeam', uhhidk: 'metronome', head: 'headsmash', triphazard: 'stealthrock',
 };
 /** Those whose animation is so many times as big. */
 const BIGGER = { baxshot: 2 };
