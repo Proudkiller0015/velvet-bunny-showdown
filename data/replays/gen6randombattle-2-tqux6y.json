@@ -1,0 +1,12 @@
+{
+	"id": "gen6randombattle-2-tqux6y",
+	"format": "[Gen 6] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1798632944\n|gametype|singles\n|badge|p2|gold|gen6randombattle|1-1\n|player|p1|Bunny Normal|bunny.png|1000\n|player|p2|0p9o9i8|102|1119\n|gen|6\n|tier|[Gen 6] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798632945\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Swalot|Swalot, L90, F|100/100\n|switch|p2a: Feraligatr|Feraligatr, L79, M|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798632954\n|move|p2a: Feraligatr|Dragon Dance|p2a: Feraligatr\n|-boost|p2a: Feraligatr|atk|1\n|-boost|p2a: Feraligatr|spe|1\n|move|p1a: Swalot|Sludge Bomb|p2a: Feraligatr\n|-damage|p2a: Feraligatr|61/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798632962\n|move|p2a: Feraligatr|Earthquake|p1a: Swalot\n|-supereffective|p1a: Swalot\n|-damage|p1a: Swalot|22/100\n|-damage|p2a: Feraligatr|52/100|[from] item: Life Orb\n|move|p1a: Swalot|Earthquake|p2a: Feraligatr\n|-damage|p2a: Feraligatr|26/100\n|\n|-heal|p1a: Swalot|28/100|[from] item: Black Sludge\n|upkeep\n|turn|3\n|\n|t:|1798632967\n|move|p2a: Feraligatr|Earthquake|p1a: Swalot\n|-supereffective|p1a: Swalot\n|-damage|p1a: Swalot|0 fnt\n|faint|p1a: Swalot\n|-damage|p2a: Feraligatr|16/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1798632967\n|switch|p1a: Crawdaunt|Crawdaunt, L83, F|100/100\n|turn|4\n|\n|t:|1798632972\n|move|p2a: Feraligatr|Earthquake|p1a: Crawdaunt\n|-damage|p1a: Crawdaunt|41/100\n|-damage|p2a: Feraligatr|7/100|[from] item: Life Orb\n|move|p1a: Crawdaunt|Knock Off|p2a: Feraligatr\n|-damage|p2a: Feraligatr|0 fnt\n|-enditem|p2a: Feraligatr|Life Orb|[from] move: Knock Off|[of] p1a: Crawdaunt\n|faint|p2a: Feraligatr\n|\n|upkeep\n|\n|t:|1798632996\n|switch|p2a: Seviper|Seviper, L91, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798632997
+}
