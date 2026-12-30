@@ -244,11 +244,23 @@ try {
  *
  * The server's dex is right about this, and this script runs on the server.
  */
+/*
+ * And the coverage every starter line was given (scripts/build-rp-moves.js): legal since Patch 1.4, and the
+ * builder had never heard of it. Both are official TMs somebody missed, so the builder files them under RP TMs
+ * (the owner, 30 Dec 2026: "mons that got real tm arent showing, like hidden power on eleki").
+ */
+for (const [id, list] of Object.entries(require(path.join(__dirname, '..', 'data', 'velvet', 'rp-moves.json')))) {
+	cutMoves[id] = [...new Set([...(cutMoves[id] || []), ...list])];
+}
+const realTms = [...new Set(Object.values(cutMoves).flat())].sort();
 // Quiet grants are listed the same way: ordinary moves in the builder, not Awakened.
 try {
 	const quiet = require(path.join(__dirname, '..', 'data', 'velvet', 'quiet-moves.json'));
-	for (const [id, list] of Object.entries(quiet)) if (Array.isArray(list)) cutMoves[id] = [...new Set([...(cutMoves[id] || []), ...list])];
-} catch (e) { /* none */ }
+	for (const [id, list] of Object.entries(quiet)) if (Array.isArray(list)) {
+		if (list.some(move => realTms.includes(move))) throw new Error('a quiet move is one of the RP TMs: the builder would point at it');
+		cutMoves[id] = [...new Set([...(cutMoves[id] || []), ...list])];
+	}
+} catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
 const cutMoveSources = {};
 for (const list of Object.values(cutMoves)) {
 	for (const id of list) {
@@ -260,7 +272,7 @@ for (const list of Object.values(cutMoves)) {
 		 * carries every source it has, and so does this one.
 		 */
 		const from = Dex.moves.get(id).gen;
-		cutMoveSources[id] = [9, 8].filter(gen => gen >= from).map(gen => `${gen}M`).join('');
+		cutMoveSources[id] = [9, 8, 7, 6, 5, 4, 3, 2, 1].filter(gen => gen >= from).map(gen => `${gen}M`).join('');
 	}
 }
 
@@ -580,6 +592,7 @@ window.VelvetBuffs = {
 \tpairedMoves: ${JSON.stringify(require(path.join(__dirname, '..', 'data', 'velvet', 'balance-patch-1.js')).pairedMoves())},
 \tcutMoves: ${JSON.stringify(cutMoves)},
 \tcutMoveSources: ${JSON.stringify(cutMoveSources)},
+\trealTms: ${JSON.stringify(realTms)},
 \tunlocked: ${JSON.stringify(unlocked)},
 \tevoLevels: ${JSON.stringify(evoLevels)},
 \tevoAlso: ${JSON.stringify(evoAlso)},

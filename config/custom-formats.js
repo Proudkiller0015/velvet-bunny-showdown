@@ -292,8 +292,32 @@ function grantedToCut(dex, species, move) {
 	return list.includes(move.id);
 }
 
+/*
+ * Forms that differ from their base in looks only. Officially the first two have no movepool of their own and use
+ * the base's; RP handing them Wave Charge gave them one with that single move in it, and every other move was refused
+ * (30 Dec 2026). The rest missed the odd move their base was given here.
+ */
+const SAME_BUT_LOOKS = {
+	basculinbluestriped: 'basculin', tatsugiridroopy: 'tatsugiri', tatsugiristretchy: 'tatsugiri',
+	sinisteaantique: 'sinistea', polteageistantique: 'polteageist',
+};
 /**
- * The learn check every RP tier uses, and the two things it forgives.
+ * One of our own moves, known by something this evolved from (or by plain Kyurem, for the fusions). The games refuse
+ * an Alolan Marowak what its Cubone learned elsewhere, as no Cubone could be brought to Alola: our moves come from no game.
+ */
+function ourMoveInTheLine(dex, species, move) {
+	if (move.num >= 0) return false;
+	const knows = s => !!((dex.data.Learnsets[s.id] || {}).learnset || {})[move.id];
+	if (species.baseSpecies === 'Kyurem' && knows(dex.species.get('Kyurem'))) return true;
+	for (let at = species; at.prevo;) {
+		at = dex.species.get(at.prevo);
+		if (knows(at)) return true;
+	}
+	return false;
+}
+
+/**
+ * The learn check every RP tier uses, and the things it forgives.
  *
  * The level is the first: RP does not care that Charizard learns Flamethrower
  * at 41 when the set is level 50, so the check is asked at 100 and the real
@@ -315,6 +339,9 @@ function levelFreeMoves(move, species, setSources, set) {
 		const problem = this.checkCanLearn(move, species, setSources, set);
 		if (!problem) return null;
 		if (grantedToCut(this.dex, species, move)) return null;
+		// Another look of the same Pokemon learns what it learns.
+		if (SAME_BUT_LOOKS[species.id]) return this.checkCanLearn(move, this.dex.species.get(SAME_BUT_LOOKS[species.id]), setSources, set);
+		if (ourMoveInTheLine(this.dex, species, move)) return null;
 		return problem;
 	} finally {
 		set.level = level;

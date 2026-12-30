@@ -63,7 +63,7 @@ function shared(entries, line) {
 	return [...by].flatMap(([body, who]) => names(who, 1200).map(some => line(some.replace(/,$/, ''), body)));
 }
 
-module.exports = function channel({ Dex, rpTms, learners, species, newSpecies, newMoves, changedMoves, newAbilities, changedAbilities, newItems, changedItems, short }) {
+module.exports = function channel({ Dex, rpTms, realTms, learners, species, newSpecies, newMoves, changedMoves, newAbilities, changedAbilities, newItems, changedItems, short }) {
 	const D = Dex.data;
 	const get = id => Dex.species.get(id);
 	const id = s => Dex.toID(s);
@@ -83,7 +83,13 @@ module.exports = function channel({ Dex, rpTms, learners, species, newSpecies, n
 	};
 
 	// ---- RP TMs ----
-	const tm = rpTms.map(m => ({ m: Dex.moves.get(m), who: learners[m] || [] })).filter(x => x.who.length)
+	/** Given to so many that the rule is shorter than the names, with whoever it leaves out. */
+	const everyone = {
+		hiddenpower: ['Every official Pokémon from Gen 8 on', s => s.num > 0 && s.gen >= 8 && !s.forme && !['Touhou', 'Collab', 'AG'].includes(s.tier)],
+		terablast: ['Every Pokémon cut from Scarlet and Violet', s => s.num > 0 && !s.forme && s.gen < 9 && !!realTms.terablast && Dex.mod('gen9').species.get(s.id).isNonstandard === 'Past'],
+	};
+	const tm = [...new Set([...rpTms, ...Object.keys(realTms)])]
+		.map(m => ({ m: Dex.moves.get(m), who: [...new Set([...(rpTms.includes(m) ? learners[m] || [] : []), ...(realTms[m] || [])])] })).filter(x => x.who.length)
 		.sort((a, b) => TYPES.indexOf(a.m.type) - TYPES.indexOf(b.m.type) || byName(a.m.name, b.m.name));
 	const stats = m => [m.type, m.category, m.category === 'Status' ? '' : m.basePower ? `${m.basePower} power` : 'power varies',
 		m.accuracy === true || m.accuracy === 100 ? '' : `${m.accuracy}% accurate`, m.priority ? `priority ${m.priority > 0 ? '+' : ''}${m.priority}` : ''].filter(Boolean).join(' · ');
@@ -93,7 +99,10 @@ module.exports = function channel({ Dex, rpTms, learners, species, newSpecies, n
 		...tm.map(({ m, who }, i) => {
 			const list = shortList(who);
 			const mark = i && tm[i - 1].m.type === m.type ? '' : `{{key:tm-${m.type}}}`;
-			const lines = names(list);
+			const rule = everyone[m.id];
+			const learns = s => who.includes(s.id) || who.includes(id(s.baseSpecies)) || !!((D.Learnsets[s.id] || {}).learnset || {})[m.id] || (s.prevo && learns(get(s.prevo)));
+			const without = rule ? Dex.species.all().filter(s => rule[1](s) && !learns(s)).map(s => s.name).sort(byName) : [];
+			const lines = rule ? [`**${rule[0]}**${without.length ? `, except ${without.join(', ')}` : ''}.`] : names(list);
 			return { head: `### ${mark}${ICON[m.type]} ${m.name}`, lines: [`-# ${stats(m)}${m.num < 0 ? tagged(newMoves[m.id]) : ' · official move'}\n> ${short('moves', m.id)}\n${lines[0]}`, ...lines.slice(1)] };
 		}),
 	]);

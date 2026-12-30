@@ -326,10 +326,22 @@ const mergedSpecies = merge(speciesLines.map(l => l.text));
 const mergedChangedMoves = merge(changedMoveLines);
 
 // Moves handed out as a list: the builder's own "RP TMs" (scripts/build-buffs.js), read from what it wrote.
-const rpTms = JSON.parse(fs.readFileSync(path.join(ROOT, 'client', 'js', 'velvet-buffs.js'), 'utf8').match(/rpTms: (\[.*?\])/)[1]);
+const builder = fs.readFileSync(path.join(ROOT, 'client', 'js', 'velvet-buffs.js'), 'utf8');
+const rpTms = JSON.parse(builder.match(/rpTms: (\[.*?\])/)[1]);
+/*
+ * And the official TMs somebody missed, which are in no learnset (config/custom-formats.js reads them from their
+ * tables): Hidden Power from Gen 8 on, Tera Blast for the Pokemon cut from Scarlet and Violet, Earth Power for starters.
+ */
+const realTms = {};
+for (const table of ['cut-moves.json', 'rp-moves.json']) {
+	for (const [id, list] of Object.entries(require(path.join(ROOT, 'data', 'velvet', table)))) {
+		if (!Dex.species.get(id).exists || HIDDEN_SPECIES.includes(id)) continue;
+		for (const move of list) if (!(realTms[move] = realTms[move] || []).includes(id)) realTms[move].push(id);
+	}
+}
 const plain = lines => lines.map(l => l.replace(': now: ', ': '));
 const text = require('./rp-buffs-channel')({
-	Dex, rpTms, learners, species: channelSpecies, short: shortOf,
+	Dex, rpTms, realTms, learners, species: channelSpecies, short: shortOf,
 	newSpecies: newSpecies.map((id, i) => ({ id, line: newSpeciesLines[i] })),
 	newMoves: channelNewMoves, changedMoves: channelChangedMoves, newAbilities: channelAbilities,
 	changedAbilities: plain(changedAbilityLines), newItems: newItemLines, changedItems: plain(changedItemLines),
@@ -376,6 +388,11 @@ for (const [id, who] of Object.entries(learners)) {
 	}
 }
 for (const [alias, of] of Object.entries(FAQ_ALIASES)) if (!faqs[alias] && faqs[of]) faqs[alias] = faqs[of];
+// The official moves among the RP TMs: who got each here.
+addList('Official moves as RP TMs', [...new Set([...rpTms.filter(m => Dex.moves.get(m).num > 0), ...Object.keys(realTms)])].map(m => Dex.moves.get(m)).sort((a, b) => a.name.localeCompare(b.name)).map(m => {
+	const who = [...new Set([...(rpTms.includes(m.id) ? learners[m.id] || [] : []), ...(realTms[m.id] || [])])].map(speciesName).sort();
+	return `• **${m.name}** (${describeMove(m)}): ${shortOf('moves', m.id)} Given in RP to (${who.length}): ${who.join(', ')}.`;
+}));
 addList('New abilities', newAbilityLines);
 addList('New items', newItemLines);
 addList('Changed moves', mergedChangedMoves);

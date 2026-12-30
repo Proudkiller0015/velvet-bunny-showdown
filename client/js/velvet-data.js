@@ -84,6 +84,7 @@
 	function setRpMode(on, format) {
 		on = !!on;
 		var draft = on && /gen\d+rpdraft/.test(String(format || '').toLowerCase());
+		RP.gen = Number((/^gen(\d)rp/.exec(String(format || '').toLowerCase()) || [])[1]) || 9;
 		if (RP.on === on && !!RP.draft === draft) return;
 		RP.on = on;
 		RP.draft = draft;
@@ -1500,15 +1501,24 @@
 			if (species && typeof species !== 'string') species = species.species || species.name || '';
 			var speciesid = window.toID(species || '');
 			var own = signatureMovesFor(speciesid);
-			var buffed = buffedMovesFor(speciesid);
+			var real = RP.on ? realTmsOf(window.Dex.species.get(speciesid)) : [];
+			var buffed = buffedMovesFor(speciesid).concat(real);
 			if (!own.length && !buffed.length) return results;
 
 			// Only the ones this list actually offers: a signature move the format
 			// has banned, or that this forme cannot use, should not be conjured up.
 			var offered = {};
+			var useful = true;
 			for (var i = 0; i < results.length; i++) {
-				if (results[i][0] === 'move') offered[results[i][1]] = true;
+				if (results[i][0] === 'header') useful = !/useless/i.test(results[i][1]);
+				if (results[i][0] !== 'move') continue;
+				offered[results[i][1]] = true;
+				// Its types worth using go up with it; the rest stay among the useless ones, in the same colour.
+				if (useful && real.indexOf('hiddenpower') >= 0 && results[i][1] !== 'hiddenpower' && tmOfRow(results[i][1]) === 'hiddenpower') {
+					buffed.push(results[i][1]);
+				}
 			}
+			if (real.indexOf('hiddenpower') >= 0) delete offered.hiddenpower;
 
 			var hoist = [];
 			for (var j = 0; j < own.length; j++) {
@@ -1531,8 +1541,9 @@
 			}
 			// What it was given specifically, then what was handed out widely, as RP TMs (the owner, 30 Dec 2026).
 			var tms = (buffs && buffs.rpTms) || [];
-			var given = gained.filter(function (id) { return tms.indexOf(id) < 0; });
-			var wide = gained.filter(function (id) { return tms.indexOf(id) >= 0; });
+			var isWide = function (id) { return tms.indexOf(id) >= 0 || real.indexOf(tmOfRow(id)) >= 0; };
+			var given = gained.filter(function (id) { return !isWide(id); });
+			var wide = gained.filter(isWide);
 			if (given.length) hoisted.push(['header', coloured('rpmove', label + (given.length === 1 ? ' move' : ' moves'))]);
 			for (var b = 0; b < given.length; b++) hoisted.push(['move', given[b]]);
 			if (wide.length) hoisted.push(['header', coloured('rptm', wide.length === 1 ? 'RP TM' : 'RP TMs')]);
@@ -1587,8 +1598,42 @@
 				give_back();
 			}
 		};
+		/*
+		 * And for the question the other way round, which Pokemon learn a move: they were lent to one Pokemon's
+		 * list only, so filtering by Hidden Power left Dragapult out (the owner, 30 Dec 2026). Nor does the client
+		 * know that Hidden Power Ice is learned by whoever learns Hidden Power.
+		 */
+		var typed = window.BattleTypedSearch;
+		if (typed && typed.prototype.canLearn) {
+			var canLearn = typed.prototype.canLearn;
+			typed.prototype.canLearn = function (speciesid, moveid) {
+				if (canLearn.apply(this, arguments)) return true;
+				if (!RP.on || (this.dex && this.dex.velvetFan)) return false;
+				var tm = tmOfRow(moveid);
+				if (tm !== moveid && canLearn.call(this, speciesid, tm)) return true;
+				var species = window.Dex.species.get(speciesid);
+				return !!species.exists && cutMovesOf(species).indexOf(tm) >= 0;
+			};
+		}
 		return true;
 	}
+
+	/** Its base form's, where the measurement was made, and its own: a regional form has a row too. As the server reads it. */
+	function cutMovesOf(species) {
+		var cuts = (window.VelvetBuffs && window.VelvetBuffs.cutMoves) || {};
+		var base = window.toID(species.baseSpecies || species.name), sources = (window.VelvetBuffs && window.VelvetBuffs.cutMoveSources) || {};
+		return (cuts[base] || []).concat(base === species.id ? [] : cuts[species.id] || [])
+			.filter(function (id) { return (sources[id] || '9M').indexOf(String(RP.gen || 9)) >= 0; });
+	}
+	/** Of those, the official TMs RP handed out, which are shown as RP TMs: not what it was Awakened with already. */
+	function realTmsOf(species) {
+		var tms = (window.VelvetBuffs && window.VelvetBuffs.realTms) || [];
+		if (!species || !species.exists || !tms.length) return [];
+		var had = buffedMovesFor(species.id);
+		return cutMovesOf(species).filter(function (id, at, all) { return tms.indexOf(id) >= 0 && had.indexOf(id) < 0 && all.indexOf(id) === at; });
+	}
+	/** Hidden Power is one TM and seventeen rows. */
+	function tmOfRow(id) { return id.indexOf('hiddenpower') === 0 ? 'hiddenpower' : id; }
 
 	function lendCutMoves(search) {
 		var nothing = function () {};
@@ -1602,10 +1647,8 @@
 
 		var species = window.Dex.species.get(search.species);
 		if (!species || !species.exists) return nothing;
-		// Keyed by base form, because that is where the measurement was made and
-		// because a forme has no movepool of its own.
-		var list = cuts[window.toID(species.baseSpecies || species.name)] || cuts[species.id];
-		if (!list || !list.length) return nothing;
+		var list = cutMovesOf(species);
+		if (!list.length) return nothing;
 
 		var key = typeof search.firstLearnsetid === 'function' ?
 			search.firstLearnsetid(species.id) : species.id;
@@ -1615,7 +1658,9 @@
 		var sources = buffs.cutMoveSources || {};
 		var lent = [];
 		for (var i = 0; i < list.length; i++) {
-			if (learnset[list[i]]) continue;
+			var had = learnset[list[i]];
+			// Given to it since in the ninth generation only: the older ones have it from here.
+			if (had && had.indexOf(String(RP.gen || 9)) >= 0) continue;
 			/*
 			 * The generation comes from the server, not from here.
 			 *
@@ -1626,12 +1671,15 @@
 			 * the wrong way round, and silent. scripts/build-buffs.js writes these
 			 * out against the real dex.
 			 */
-			learnset[list[i]] = sources[list[i]] || '9M';
-			lent.push(list[i]);
+			learnset[list[i]] = (had || '') + (sources[list[i]] || '9M');
+			lent.push([list[i], had]);
 		}
 		if (!lent.length) return nothing;
 		return function () {
-			for (var j = 0; j < lent.length; j++) delete learnset[lent[j]];
+			for (var j = 0; j < lent.length; j++) {
+				if (lent[j][1]) learnset[lent[j][0]] = lent[j][1];
+				else delete learnset[lent[j][0]];
+			}
 		};
 	}
 
@@ -3247,6 +3295,8 @@
 		}
 		// (Hard Press became Anvil Drop for most: no longer theirs.)
 		var moves = buffedMovesFor(species.id).filter(function (move) { return rows.some(function (row) { return row[move]; }); });
+		// Lent only while the move list is searched, so not in any table.
+		moves = moves.concat(realTmsOf(species));
 		if (!RP.draft) return moves;
 		var buffs = window.VelvetBuffs, late = {};
 		for (var id = species.id, guard = 0; id && guard < 5; guard++, id = baseFormOf(id) || prevoOf(id)) {
@@ -3257,7 +3307,7 @@
 	}
 	/** The same moves in two: what it was given specifically, and the RP TMs, handed out widely. */
 	function newMovesSplit(species) {
-		var tms = (window.VelvetBuffs && window.VelvetBuffs.rpTms) || [], out = { given: [], wide: [] };
+		var tms = ((window.VelvetBuffs && window.VelvetBuffs.rpTms) || []).concat(realTmsOf(species)), out = { given: [], wide: [] };
 		newMovesOf(species).forEach(function (id) { (tms.indexOf(id) < 0 ? out.given : out.wide).push(id); });
 		return out;
 	}
@@ -3374,17 +3424,17 @@
 				if (!typed || !typed.species || (typed.dex && (typed.dex.velvetFan))) return html;
 				try {
 					var species = window.Dex.species.get(typed.species);
-					if (listOf(species).indexOf(row.id) < 0) return html;
+					if (listOf(species).indexOf(method === 'renderMoveRow' ? tmOfRow(row.id) : row.id) < 0) return html;
 					return html.replace(column, function (all, open, name, close) {
 						// (Reinvigorated Fleece: longer than the column is wide, and cut off on its second line.)
 						if (name.replace(/<[^>]*>/g, '').length > 17) name = '<span style="font-size:7.5pt;white-space:nowrap">' + name + '</span>';
-						return open + coloured(kindOf(row.id), name) + close;
+						return open + coloured(kindOf(row.id, species), name) + close;
 					});
 				} catch (e) { return html; }
 			};
 		};
-		mark('renderMoveRow', newMovesOf, /(<span class="col movenamecol">)([\s\S]*?)(<\/span>)/, function (id) {
-			return ((window.VelvetBuffs && window.VelvetBuffs.rpTms) || []).indexOf(id) < 0 ? 'rpmove' : 'rptm';
+		mark('renderMoveRow', newMovesOf, /(<span class="col movenamecol">)([\s\S]*?)(<\/span>)/, function (id, species) {
+			return ((window.VelvetBuffs && window.VelvetBuffs.rpTms) || []).concat(realTmsOf(species)).indexOf(tmOfRow(id)) < 0 ? 'rpmove' : 'rptm';
 		});
 		mark('renderAbilityRow', function (species) {
 			var change = rpChange(species);
