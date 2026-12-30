@@ -1501,10 +1501,14 @@
 				hoisted.push(['header', hoist.length === 1 ? 'Signature move' : 'Signature moves']);
 				for (var k = 0; k < hoist.length; k++) hoisted.push(['move', hoist[k]]);
 			}
-			if (gained.length) {
-				hoisted.push(['header', label + (gained.length === 1 ? ' move' : ' moves')]);
-				for (var b = 0; b < gained.length; b++) hoisted.push(['move', gained[b]]);
-			}
+			// What it was given specifically, then what was handed out widely, as RP TMs (the owner, 30 Dec 2026).
+			var tms = (buffs && buffs.rpTms) || [];
+			var given = gained.filter(function (id) { return tms.indexOf(id) < 0; });
+			var wide = gained.filter(function (id) { return tms.indexOf(id) >= 0; });
+			if (given.length) hoisted.push(['header', label + (given.length === 1 ? ' move' : ' moves')]);
+			for (var b = 0; b < given.length; b++) hoisted.push(['move', given[b]]);
+			if (wide.length) hoisted.push(['header', wide.length === 1 ? 'RP TM' : 'RP TMs']);
+			for (var w = 0; w < wide.length; w++) hoisted.push(['move', wide[w]]);
 
 			var taken = hoist.concat(gained);
 			var rest = [];

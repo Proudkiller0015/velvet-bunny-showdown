@@ -508,6 +508,18 @@ bySpecies.banettemegahalloween = { moves: ['witchssnatch'], abilities: [] };
 	for (const id of halloween.DARK_MOVES || []) if (!entry.moves.includes(id)) entry.moves.push(id);
 }
 
+/*
+ * Moves handed out as a list, to every Pokemon they suit, are "RP TMs" in the builder: the shared moves of ours, the
+ * newer moves older Pokemon missed, and Pokemon Champions' long lists. "Awakened" keeps what was given to a Pokemon
+ * specifically, however many got the same move that way (the owner, 30 Dec 2026).
+ */
+const { TM_DISTRIBUTION, NEWER_MOVES } = require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'balance-patch-1.js'));
+const { LEARNS } = require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'champions-update.js'));
+const givenTo = {};
+for (const { moves: list } of Object.values(bySpecies)) for (const move of list) givenTo[move] = (givenTo[move] || 0) + 1;
+const rpTms = Object.keys(givenTo).filter(move => TM_DISTRIBUTION[move] || NEWER_MOVES[move] || (LEARNS[move] || []).length >= 10 ||
+	(Dex.moves.get(move).velvetShared && givenTo[move] >= 10)).sort();
+
 const file = `/**
  * The buffs, for the client.
  *
@@ -538,6 +550,7 @@ window.VelvetBuffs = {
 \tevoLevels: ${JSON.stringify(evoLevels)},
 \tevoAlso: ${JSON.stringify(evoAlso)},
 \tawakened: ${JSON.stringify(awakened)},
+\trpTms: ${JSON.stringify(rpTms)},
 \tevents: ${JSON.stringify(events)},
 \tsearchAliases: ${JSON.stringify(searchAliases)},
 \tnewSpecies: ${JSON.stringify(newSpecies)},
@@ -552,6 +565,7 @@ window.VelvetBuffs = {
 
 fs.writeFileSync(OUT, file);
 
+console.log(`${rpTms.length} RP TMs`);
 console.log(`${Object.keys(bySpecies).length} buffed Pokemon, ${Object.keys(moves).length} moves, ` +
 	`${Object.keys(abilities).length} abilities, ${Object.keys(items).length} items, ` +
 	`${Object.keys(overrides.moves).length + Object.keys(overrides.abilities).length} corrected rows, ` +
