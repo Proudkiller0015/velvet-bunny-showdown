@@ -81,7 +81,7 @@ async function menus(format, turns) {
 }
 
 (async () => {
-	const rp = await menus('gen9rpou', 4);
+	const rp = await menus('gen9rpubers', 4);
 	check(rp.length >= 3, `three turns of menus (got ${rp.length})`);
 
 	check(rp[0] && rp[0].canDynamax, 'turn 1 offers Dynamax');
@@ -94,6 +94,10 @@ async function menus(format, turns) {
 	check(!!(rp[2] && rp[2].maxMoves && rp[2].maxMoves.length === 4), 'turn 3, last Dynamax turn, still shows Max moves');
 	// ...and it must not offer a second one.
 	check(!(rp[1] && rp[1].canDynamax) && !(rp[2] && rp[2].canDynamax), 'Dynamax is not offered twice');
+
+	// No tier under Ubers has it (the owner, 30 Dec 2026).
+	const under = await menus('gen9rpou', 1);
+	check(under[0] && !under[0].canDynamax && !under[0].maxMoves, 'RP OU does not offer Dynamax');
 
 	// Generations that never had it are not handed the buttons.
 	const old = await menus('gen4rpou', 1).catch(() => []);

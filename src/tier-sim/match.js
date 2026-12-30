@@ -43,7 +43,7 @@ function statsDirs(root) {
 const STATS_FILES = [
 	'gen9nationaldexubers', 'gen9nationaldex', 'gen9nationaldexuu', 'gen9nationaldexru',
 	'gen9ubers', 'gen9ou', 'gen9uu', 'gen9ru', 'gen9nu', 'gen9pu', 'gen9zu', 'gen9nfe', 'gen9lc',
-	'gen9rpubers', 'gen9rpou', 'gen9rpuu', 'gen9rpru', 'gen9rpnu', 'gen9rppu', 'gen9rpzu',
+	'gen9rpubers', 'gen9rpuuber', 'gen9rpou', 'gen9rpuu', 'gen9rpru', 'gen9rpnu', 'gen9rppu', 'gen9rpzu',
 ];
 
 /**

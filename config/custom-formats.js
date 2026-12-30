@@ -43,8 +43,13 @@ try {
  * crossover, and it is patched onto the battle in hand rather than onto the
  * classes, so no other format on this server sees any of it.
  */
-function allGimmicks() {
-	const battle = this;
+function allGimmicks() { gimmicks(this, true); }
+/**
+ * The tiers under Ubers have Mega Evolution and Z-Moves, but no Terastallization and no Dynamax
+ * (the owner, 30 Dec 2026).
+ */
+function underUberGimmicks() { gimmicks(this, false); }
+function gimmicks(battle, teraAndDynamax) {
 
 	/** One gimmick to a Pokemon: using any of them uses up the others. */
 	const spend = pokemon => {
@@ -66,8 +71,8 @@ function allGimmicks() {
 	 * Terastallization in 9, and each block below is gated on its own.
 	 */
 	const hasMega = battle.gen >= 6;
-	const hasDynamax = battle.gen >= 8;
-	const hasTera = battle.gen >= 9;
+	const hasDynamax = teraAndDynamax && battle.gen >= 8;
+	const hasTera = teraAndDynamax && battle.gen >= 9;
 	const hasZMove = battle.gen >= 7;
 
 	for (const side of battle.sides) {
@@ -358,7 +363,7 @@ const RP_UNBANNED_MOVES = ['+move:corrosivegas', '+move:burnup', '+move:powershi
  */
 // The guest tiers top it: Touhou, then Collab, each banned everywhere but its own format
 // and the RP Battle ones (see GUEST_TIERS below).
-const LOW_LADDER = ['Touhou', 'Collab', 'AG', 'Uber', 'OU', 'UUBL', 'UU', 'RUBL', 'RU', 'NUBL', 'NU', 'PUBL', 'PU', 'ZUBL', 'ZU', 'NFE', 'LC'];
+const LOW_LADDER = ['Touhou', 'Collab', 'AG', 'Uber', 'UUber', 'OU', 'UUBL', 'UU', 'RUBL', 'RU', 'NUBL', 'NU', 'PUBL', 'PU', 'ZUBL', 'ZU', 'NFE', 'LC'];
 function lowTierOf(dex, species) {
 	const nd = LOW_LADDER.indexOf(species.natDexTier);
 	if (nd >= 0 && nd < LOW_LADDER.indexOf('RU')) return species.natDexTier;
@@ -423,7 +428,8 @@ function rpTier(name, base, { gen = 9, rules = [], ...extra } = {}) {
 }
 
 /**
- * Terastallization, handed back where the tier took it away.
+ * Terastallization, handed back where the tier took it away. No tier does it any more: since 30 Dec 2026
+ * everything under Ubers keeps the clause (UNDER_UBER below), and Ubers and up never carried it.
  *
  * RP offers all three gimmicks, and this is the one that needs help: National
  * Dex bans Terastallization outright, and its clause is not a validator rule
@@ -446,7 +452,9 @@ function rpTier(name, base, { gen = 9, rules = [], ...extra } = {}) {
  * The check that every format builds its rule table runs before each deploy and
  * is what would catch this changing upstream.
  */
-const UNBAN_TERA = ['!Terastal Clause'];
+// Under Ubers there is no Dynamax and no Tera. National Dex, UU and RU already carry the Terastal Clause, and
+// naming a rule twice throws as well; only LC, whose base lacks it, adds it itself.
+const UNDER_UBER = ['Dynamax Clause'];
 
 /**
  * And the same argument for Dynamax, in the eighth generation.
@@ -456,7 +464,7 @@ const UNBAN_TERA = ['!Terastal Clause'];
  * defining decision is the opposite one, so the clause comes off.
  *
  * Measured as well: both Gen 8 National Dex and Gen 8 National Dex Ubers carry
- * it, so both Gen 8 RP tiers remove it and nothing else does.
+ * it. RP Ubers removes it; RP OU keeps it since 30 Dec 2026, like every tier under Ubers.
  */
 const UNBAN_DYNAMAX = ['!Dynamax Clause'];
 
@@ -1884,9 +1892,14 @@ exports.Formats = [
 	// Light of Ruin is a past-generation move, so National Dex refuses it; Floette-Eternal is OU
 	// here and its signature comes with it (the owner, 15 Oct 2026).
 	rpTier('Ubers', '[Gen 9] National Dex Ubers', { rules: ['+Shedinja', '+Light of Ruin'], onValidateSet: lowTierRule('Uber') }),
-	rpTier('OU', '[Gen 9] National Dex', { rules: [...UNBAN_TERA, '+Light of Ruin'], ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('OU') }),
-	rpTier('UU', '[Gen 9] National Dex UU', { rules: UNBAN_TERA, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('UU') }),
-	rpTier('RU', '[Gen 9] National Dex RU', { rules: UNBAN_TERA, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('RU') }),
+	// Between the two (the owner, 30 Dec 2026): OU's rules, plus the Pokemon too strong for OU and too weak for Ubers.
+	rpTier('UUber', '[Gen 9] National Dex', {
+		desc: "Between Ubers and OU: too strong for OU, not strong enough for Ubers. No Tera, no Dynamax.",
+		rules: [...UNDER_UBER, '+Light of Ruin'], onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('UUber'),
+	}),
+	rpTier('OU', '[Gen 9] National Dex', { rules: [...UNDER_UBER, '+Light of Ruin'], onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('OU') }),
+	rpTier('UU', '[Gen 9] National Dex UU', { rules: UNDER_UBER, onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('UU') }),
+	rpTier('RU', '[Gen 9] National Dex RU', { rules: UNDER_UBER, onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('RU') }),
 
 	/**
 	 * Below RU, where National Dex stops.
@@ -1914,11 +1927,11 @@ exports.Formats = [
 	 * format does not have is an error thrown while building the list every
 	 * connecting client asks for. One of those took the whole server down once.
 	 */
-	rpTier('LC', '[Gen 9] National Dex LC', UBERS_ONLY_ITEM),
+	rpTier('LC', '[Gen 9] National Dex LC', { rules: ['Terastal Clause', ...UNDER_UBER], onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM }),
 
-	rpTier('NU', '[Gen 9] National Dex RU', { rules: UNBAN_TERA, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('NU') }),
-	rpTier('PU', '[Gen 9] National Dex RU', { rules: UNBAN_TERA, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('PU') }),
-	rpTier('ZU', '[Gen 9] National Dex RU', { rules: UNBAN_TERA, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('ZU') }),
+	rpTier('NU', '[Gen 9] National Dex RU', { rules: UNDER_UBER, onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('NU') }),
+	rpTier('PU', '[Gen 9] National Dex RU', { rules: UNDER_UBER, onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('PU') }),
+	rpTier('ZU', '[Gen 9] National Dex RU', { rules: UNDER_UBER, onBegin: underUberGimmicks, ...UBERS_ONLY_ITEM, onValidateSet: lowTierRule('ZU') }),
 
 	/**
 	 * The same idea, in the generations that came before.
@@ -1944,7 +1957,7 @@ exports.Formats = [
 		column: 1,
 	},
 	rpTier('Ubers', '[Gen 8] National Dex Ubers', { gen: 8, rules: UNBAN_DYNAMAX }),
-	rpTier('OU', '[Gen 8] National Dex', { gen: 8, rules: UNBAN_DYNAMAX }),
+	rpTier('OU', '[Gen 8] National Dex', { gen: 8, onBegin: underUberGimmicks }),
 	rpTier('Ubers', '[Gen 7] Ubers', { gen: 7 }),
 	rpTier('OU', '[Gen 7] OU', { gen: 7 }),
 	rpTier('Ubers', '[Gen 6] Ubers', { gen: 6 }),

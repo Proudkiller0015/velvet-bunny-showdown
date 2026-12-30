@@ -1647,6 +1647,8 @@
 		gen9rpdraft: 'gen9nationaldexag',
 		gen9rpou: 'gen9nationaldex',
 		gen9rpubers: 'gen9nationaldexubers',
+		// Our tier between Ubers and OU: the Ubers list, cut at its own heading (uuberRows).
+		gen9rpuuber: 'gen9nationaldexubers',
 		gen9rpuu: 'gen9nationaldexuu',
 		gen9rpru: 'gen9nationaldexru',
 		// Little Cup has a National Dex list of its own, which is the one this
@@ -1727,6 +1729,10 @@
 					return rows.slice(0, top).concat(guests, rows.slice(top));
 				};
 			}
+			if (typed && searchType === 'pokemon' && asked === 'gen9rpuuber') {
+				var uberBase = typed.getBaseResults;
+				typed.getBaseResults = function () { return uuberRows(uberBase.apply(this, arguments) || []); };
+			}
 			if (typed && searchType === 'pokemon' && draftFor(asked)) {
 				typed.getBaseResults = function () { return draftRows(asked); };
 				// And the tier column says the draft letter, not the Pokemon's usual tier.
@@ -1755,6 +1761,13 @@
 	}
 	function collabRows() { return guestRows('Collab', 'Collab'); }
 	function touhouRows() { return guestRows('Touhou', 'TOUHOU'); }
+
+	/** The Ubers list from the UUber heading down, with the Dev heading (Samantha) left on top. */
+	function uuberRows(rows) {
+		var top = rows.length > 1 && rows[0][0] === 'header' && rows[0][1] === 'Dev' ? 2 : 0;
+		for (var i = top; i < rows.length; i++) if (rows[i][0] === 'header' && rows[i][1] === 'UUber') return rows.slice(0, top).concat(rows.slice(i));
+		return rows;
+	}
 
 	function draftFor(format) {
 		var draft = window.VelvetDraft;
@@ -2222,6 +2235,7 @@
 	function installTeambuilder() {
 		var table = window.BattleTeambuilderTable;
 		if (!table) return false;
+		if (table.__velvetTwoLists) return true;
 
 		// The current generation's list sits at the top level; older ones are
 		// nested under their own key. Both shapes get her.
@@ -2254,6 +2268,13 @@
 		// Custom Game browse list; above AG, the reverse. installPokemonOrder()
 		// puts her at the top of the results instead, which is one place that is
 		// inside every tier.
+
+		// Smogon's own lists, kept as they were for the official formats (splitTierLists).
+		var smogon = [];
+		targets.concat(natdexTargets).forEach(function (t) {
+			if (!t.tiers || !t.formatSlices || smogon.some(function (k) { return k.table === t; })) return;
+			smogon.push({ table: t, tiers: t.tiers.slice(), slices: Object.assign({}, t.formatSlices), over: t.overrideTier && Object.assign({}, t.overrideTier) });
+		});
 
 		var landed = false;
 		var buffs = window.VelvetBuffs;
@@ -2352,12 +2373,19 @@
 		 * one of them right (240 were not, 15 Oct 2026 - MissingNo. read RU as an Uber).
 		 */
 		var rpTiers = window.VelvetRpTiers;
-		var RP_LADDER = ['AG', 'Uber', 'OU', 'UUBL', 'UU', 'RUBL', 'RU', 'NUBL', 'NU', 'PUBL', 'PU', 'ZUBL', 'ZU'];
+		var RP_LADDER = ['AG', 'Uber', 'UUber', 'OU', 'UUBL', 'UU', 'RUBL', 'RU', 'NUBL', 'NU', 'PUBL', 'PU', 'ZUBL', 'ZU'];
 		if (rpTiers) {
 			for (var q = 0; q < natdexTargets.length; q++) {
 				var rpTable = natdexTargets[q];
 				if (rpTable === table.gen8natdex) continue;
 				if (!rpTable.overrideTier) rpTable.overrideTier = {};
+				// Smogon has no UUber: its heading goes right above OU's.
+				if (rpTable.tiers && rpTable.formatSlices && headerIndex(rpTable, 'UUber') < 0 && headerIndex(rpTable, 'OU') >= 0) {
+					var uuberAt = headerIndex(rpTable, 'OU');
+					rpTable.tiers.splice(uuberAt, 0, ['header', 'UUber']);
+					for (var sliceKey in rpTable.formatSlices) if (rpTable.formatSlices[sliceKey] >= uuberAt) rpTable.formatSlices[sliceKey]++;
+					rpTable.formatSlices.UUber = uuberAt;
+				}
 				for (var rpId in rpTiers) {
 					var rpTier = rpTiers[rpId];
 					// A Mega is its base Pokemon holding the stone, and the server checks both
@@ -2378,7 +2406,37 @@
 
 		installLearnset(table);
 		if (!landed) return false;
+		if (buffs && rpTiers) {
+			table.__velvetTwoLists = true;
+			splitTierLists(smogon);
+		}
 		return true;
+	}
+
+	/**
+	 * Our tiers for RP, Smogon's for the official formats.
+	 *
+	 * Both read the same tables, so after the tier shift of 30 Dec 2026 the official National Dex list
+	 * lost Kingambit, the Tapus and everything else that is UUber here. The list, its indexes and its
+	 * labels now go through rpSet, which swaps them with the mode. The list is stored the way the search
+	 * keeps it (`tierSet`), because it builds that once and never looks at `tiers` again.
+	 */
+	function splitTierLists(smogon) {
+		var rows = function (tiers) {
+			return tiers.map(function (r) { return typeof r === 'string' ? ['pokemon', r] : [r[0], r[1]]; });
+		};
+		smogon.forEach(function (own) {
+			var t = own.table;
+			if (!t.tiers) return;
+			var ours = { set: rows(t.tiers), slices: t.formatSlices, over: t.overrideTier };
+			t.tiers = own.tiers;
+			t.tierSet = rows(own.tiers);
+			t.formatSlices = own.slices;
+			if (own.over) t.overrideTier = own.over; else delete t.overrideTier;
+			rpSet(t, 'tierSet', ours.set);
+			rpSet(t, 'formatSlices', ours.slices);
+			if (ours.over) rpSet(t, 'overrideTier', ours.over);
+		});
 	}
 
 	/**
@@ -2536,13 +2594,10 @@
 			 * battle and showing none of it in the tooltip, which is worse than
 			 * showing nothing: the number was confidently wrong.
 			 *
-			 * The family check matches the item's own, and the ripened multiplier
-			 * matches too - 1.5x once this Pokemon has Terastallized or Dynamaxed.
+			 * The family check matches the item's own.
 			 */
 			if (item === 'elementalbanana' && BANANA_FAMILY[speciesid]) {
-				var tera = !!(clientPokemon && (clientPokemon.terastallized || clientPokemon.teraType && clientPokemon.terastallized));
-				var maxed = !!(clientPokemon && clientPokemon.volatiles && clientPokemon.volatiles.dynamax);
-				var ripe = tera || maxed ? 1.5 : 1.3;
+				var ripe = 1.3;
 				stats.atk = Math.floor(stats.atk * ripe);
 				stats.spa = Math.floor(stats.spa * ripe);
 				stats.spe = Math.floor(stats.spe * ripe);

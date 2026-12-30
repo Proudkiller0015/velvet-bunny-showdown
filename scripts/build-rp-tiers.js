@@ -26,6 +26,10 @@ for (const id of require('pokemon-showdown/dist/data/velvet/collab.js').SPECIES)
 	const touhou = require('pokemon-showdown/dist/data/velvet/touhou.js');
 	for (const id of [...touhou.SPECIES, ...touhou.FORMES]) if (!dex.species.get(id).battleOnly) out[id] = 'Touhou';
 }
+// Our own trio is AG, which the pool leaves out. The RP bot has no other way to know its tier.
+for (const id of ['makuro', 'raishin', 'chimai']) out[id] = dex.species.get(id).natDexTier;
+// The pool lists one Arceus, but its types are tiered one by one (the owner, 30 Dec 2026).
+for (const forme of dex.species.get('arceus').otherFormes) out[dex.species.get(forme).id] = dex.species.get(forme).natDexTier;
 // The pool lists one of the two Mega Meowstic; they are the same Mega.
 out.meowsticfmega = out.meowsticmmega;
 const json = JSON.stringify(out, Object.keys(out).sort(), 0);

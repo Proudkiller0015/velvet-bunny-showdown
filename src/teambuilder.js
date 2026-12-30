@@ -87,7 +87,7 @@ const STAT_ORDER = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
  * The RP tier of a Pokemon, as the RP ladders enforce it (config/custom-formats.js
  * lowTierOf): our own tier table, not National Dex's opinion (the owner, 30 Sep 2026).
  */
-const RP_RANK = { AG: 8, Uber: 7, OU: 6, UUBL: 5.5, UU: 5, RUBL: 4.5, RU: 4, NUBL: 3.5, NU: 3, PUBL: 2.5, PU: 2, ZUBL: 1.5, ZU: 1, NFE: 0, LC: 0 };
+const RP_RANK = { AG: 8, Uber: 7, UUber: 6.5, OU: 6, UUBL: 5.5, UU: 5, RUBL: 4.5, RU: 4, NUBL: 3.5, NU: 3, PUBL: 2.5, PU: 2, ZUBL: 1.5, ZU: 1, NFE: 0, LC: 0 };
 const PLAYED_IN = { UUBL: 'OU', RUBL: 'UU', NUBL: 'RU', PUBL: 'NU', ZUBL: 'PU' };
 function rpTierOf(species) {
 	const nd = String(species.natDexTier || '').replace(/[()]/g, '');
@@ -98,8 +98,8 @@ function rpTierOf(species) {
 }
 /** The tier an RP format id plays ("gen9rpuu" -> "UU"), or null for anything else. */
 function formatTierOf(id) {
-	const m = /rp(ubers|ou|uu|ru|nu|pu|zu)$/.exec(String(id || ''));
-	return m ? (m[1] === 'ubers' ? 'Uber' : m[1].toUpperCase()) : null;
+	const m = /rp(ubers|uuber|ou|uu|ru|nu|pu|zu)$/.exec(String(id || ''));
+	return m ? ({ ubers: 'Uber', uuber: 'UUber' }[m[1]] || m[1].toUpperCase()) : null;
 }
 // Who our tier table moved (data/velvet/tiering.js): their usage was measured in another tier.
 let MOVED = null;
@@ -1025,8 +1025,8 @@ class TeamBuilder {
 		 * format. Those take the stone nine times in ten.
 		 */
 		const RANK = RP_RANK;
-		const m = /(ubers|ou|uu|ru|nu|pu|zu)$/.exec(String(ctx.id || ''));
-		const formatRank = m ? RANK[m[1] === 'ubers' ? 'Uber' : m[1].toUpperCase()] : RANK.OU;
+		const m = /(ubers|uuber|ou|uu|ru|nu|pu|zu)$/.exec(String(ctx.id || ''));
+		const formatRank = m ? RANK[{ ubers: 'Uber', uuber: 'UUber' }[m[1]] || m[1].toUpperCase()] : RANK.OU;
 		// The RP tier, not Scarlet/Violet's: that is the tier this server plays it in.
 		const baseRank = RANK[rpTierOf(species)];
 		const onlyForTheMega = baseRank !== undefined && baseRank <= formatRank - 2;

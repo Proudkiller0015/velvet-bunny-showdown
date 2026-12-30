@@ -63,7 +63,7 @@ const log = b => b.log.join('\n');
 // Colossus Unbound is the default; Slow Start is kept, behind it.
 check(Dex.species.get('regigigas').abilities[0] === 'Colossus Unbound', 'Regigigas starts on Colossus Unbound');
 check(Object.values(Dex.species.get('regigigas').abilities).includes('Slow Start'), 'and can still pick Slow Start');
-check(Dex.species.get('regigigas').natDexTier === 'Uber', 'Regigigas is Uber');
+check(Dex.species.get('regigigas').natDexTier === 'UUber', 'Regigigas is UUber');
 
 // Spark Scamper goes first; Shuffle Jab and Hustle Up raise Speed.
 {
@@ -645,7 +645,7 @@ check(!Dex.moves.get('undertow').flags.nosketch, 'the other ten can be Sketched'
 check(learns('glaceon', 'earthpower') && learns('flareon', 'closecombat') && learns('leafeon', 'stoneedge') && learns('leafeon', 'solarblade') && learns('flareon', 'facade'), 'Eeveelution coverage: Glaceon Earth Power, Flareon Close Combat, Leafeon Stone Edge');
 check(!learns('eevee', 'closecombat') && !Object.values(Dex.species.get('eevee').abilities).includes('Kindled Fury'), 'Eevee is not given any of it');
 check(['Leafeon:Solstice', 'Flareon:Kindled Fury', 'Glaceon:Diamond Dust'].every(x => Object.values(Dex.species.get(x.split(':')[0]).abilities).includes(x.split(':')[1])), 'each keeps its old abilities and gains its signature');
-check(['leafeon', 'flareon', 'vaporeon'].every(id => Dex.species.get(id).natDexTier === 'UU') && Dex.species.get('umbreon').natDexTier === 'OU' && Dex.species.get('glaceon').natDexTier === 'OU' && Dex.species.get('espeon').natDexTier === 'UU' && Dex.species.get('melmetal').natDexTier === 'OU' && Dex.species.get('weavile').natDexTier === 'UUBL' && Dex.species.get('luxray').natDexTier === 'UU' && Dex.species.get('urshifu').natDexTier === 'OU' && Dex.species.get('urshifurapidstrike').natDexTier === 'OU', 'Tier review: three eeveelutions UU, Umbreon and Glaceon OU, Luxray UU, Weavile UUBL, Espeon UU, both Urshifu and Melmetal OU');
+check(['flareon', 'vaporeon', 'espeon', 'luxray'].every(id => Dex.species.get(id).natDexTier === 'UU') && ['umbreon', 'weavile'].every(id => Dex.species.get(id).natDexTier === 'OU') && ['leafeon', 'glaceon', 'melmetal', 'urshifu', 'urshifurapidstrike'].every(id => Dex.species.get(id).natDexTier === 'UUber'), 'Eeveelutions: Flareon, Vaporeon and Espeon UU, Umbreon OU, Leafeon and Glaceon UUber; Luxray UU, Weavile OU, both Urshifu and Melmetal UUber');
 
 // Umbreon: Moonlit Venom.
 {
@@ -950,13 +950,14 @@ check(learns('luxray', 'gleamstalk') && !learns('luxio', 'gleamstalk') && !learn
 	const client = require('fs').readFileSync(require('path').join(__dirname, '..', 'client', 'js', 'velvet-data.js'), 'utf8');
 	check(/installDescriptions\(\)/.test(client) && /BattleText/.test(client), 'and the client writes them into its language table');
 }
-check(['dragapult', 'dragonitemega', 'lucariomegaz', 'greninjabond', 'magearna', 'magearnaoriginal', 'roaringmoon', 'ursalunabloodmoon', 'heatranmega', 'blazikenmega', 'gliscor', 'pheromosa', 'genesect', 'genesectdouse', 'genesectshock', 'genesectburn', 'genesectchill', 'zygarde', 'garchompmegaz', 'absolmegaz'].every(id => Dex.species.get(id).natDexTier === 'OU'), 'Dragapult, Mega Dragonite, Mega Lucario Z, Ash-Greninja, Magearna, Roaring Moon, Bloodmoon Ursaluna, Mega Heatran, Mega Blaziken, Gliscor, Pheromosa, Genesect, Zygarde-50%, Mega Garchomp Z and Mega Absol Z are unbanned (OU)');
+check(['dragapult', 'dragonitemega', 'dragonite', 'volcarona', 'zamazenta', 'hoopaunbound', 'greninjabond', 'gliscor', 'garchompmegaz'].every(id => Dex.species.get(id).natDexTier === 'OU'), 'Dragapult, both Dragonite, Volcarona, Zamazenta, Hoopa-Unbound, Ash-Greninja, Gliscor and Mega Garchomp Z stay OU');
+check(['lucariomegaz', 'magearna', 'magearnaoriginal', 'roaringmoon', 'ursalunabloodmoon', 'heatranmega', 'blazikenmega', 'pheromosa', 'genesect', 'genesectdouse', 'genesectshock', 'genesectburn', 'genesectchill', 'slaking', 'zeraoramega', 'simisear', 'arceusbug', 'shedinja', 'tapukoko', 'tapulele', 'tapubulu', 'tapufini', 'zygarde'].every(id => Dex.species.get(id).natDexTier === 'UUber') && ['zygardemega', 'arceus', 'arceuswater'].every(id => Dex.species.get(id).natDexTier === 'Uber') && ['makuro', 'raishin', 'chimai'].every(id => Dex.species.get(id).natDexTier === 'AG' && require('../src/rp-tiers.json')[id] === 'AG') && Dex.species.get('absolmegaz').natDexTier === 'UUBL' && Dex.species.get('zeraora').natDexTier === 'OU', 'the tier shift of 30 Dec 2026: UUber with the Tapus and Zygarde in it, Arceus and Mega Zygarde Uber, Mega Absol Z UUBL, Zeraora OU');
 {
 	const vm = require('vm');
 	const ctx = { window: {} };
 	vm.runInNewContext(require('fs').readFileSync(require('path').join(__dirname, '..', 'client', 'js', 'velvet-buffs.js'), 'utf8'), ctx);
 	const nd = ctx.window.VelvetBuffs.natdexTiers;
-	check(['terapagos', 'terapagosterastal', 'terapagosstellar'].every(id => nd[id] === 'Uber'), 'the client labels every Terapagos forme Uber in National Dex, as the server does');
+	check(['terapagos', 'terapagosterastal', 'terapagosstellar'].every(id => nd[id] === Dex.species.get(id).natDexTier) && nd.terapagos === 'UUber', 'the client labels every Terapagos forme as the server does');
 }
 
 // Spiritomb: Keystone Legion survives one KO hit per battle and curses the attacker.
@@ -977,8 +978,8 @@ check(['dragapult', 'dragonitemega', 'lucariomegaz', 'greninjabond', 'magearna',
 	check(!!foe.volatiles['curse'] && foe.hp < foeHp, `and the attacker is cursed and loses HP (${foeHp} -> ${foe.hp})`);
 	b.makeChoices('move 1', 'move 1');
 	check(tomb.fainted || tomb.hp === 0, 'spent: the next KO hit lands while nothing has fainted');
-	check(['strengthsap', 'partingshot', 'knockoff'].every(m => learns('spiritomb', m)) && !['ragefist', 'bittermalice', 'infernalparade', 'lastrespects'].some(m => learns('spiritomb', m)) && Dex.species.get('spiritomb').natDexTier === 'OU' && Dex.species.get('spiritomb').baseStats.hp === 85 && Dex.species.get('spiritomb').baseStats.def === 118 && Dex.species.get('spiritomb').baseStats.spd === 118,
-		'Spiritomb: 85 HP, 118/118 defences, learns Strength Sap, Parting Shot and Knock Off (no other Pokemon signature moves), and is OU');
+	check(['strengthsap', 'partingshot', 'knockoff'].every(m => learns('spiritomb', m)) && !['ragefist', 'bittermalice', 'infernalparade', 'lastrespects'].some(m => learns('spiritomb', m)) && Dex.species.get('spiritomb').natDexTier === 'UUber' && Dex.species.get('spiritomb').baseStats.hp === 85 && Dex.species.get('spiritomb').baseStats.def === 118 && Dex.species.get('spiritomb').baseStats.spd === 118,
+		'Spiritomb: 85 HP, 118/118 defences, learns Strength Sap, Parting Shot and Knock Off (no other Pokemon signature moves), and is UUber');
 }
 // Soul Toll: doubled and draining against a cursed target; physical or special by the higher stat.
 {
@@ -1197,6 +1198,22 @@ console.log('\n--- Anvil Drop next to Hard Press (24-25 Oct 2026) ---');
 		return b.actions.getDamage(b.p1.active[0], target, move, true);
 	};
 	check(hit(6) === hit(0) && hit(0) > 0, `it ignores +6 Defense (${hit(6)} vs ${hit(0)})`);
+}
+
+// The tier shift (30 Dec 2026): the Elemental Banana is 1.3x whatever happens, and no tier under Ubers has Tera or Dynamax.
+{
+	const b = battle([{ species: 'Simisear', item: 'Elemental Banana', ability: 'Solar Surge', teraType: 'Fire', moves: ['flamethrower'] }], [{ species: 'Blissey', ability: 'Natural Cure', moves: ['splash'] }]);
+	const mon = b.p1.active[0], spa = () => mon.getStat('spa', true) / mon.storedStats.spa;
+	const before = spa();
+	b.makeChoices('move 1 terastallize', 'move 1');
+	check(mon.terastallized === 'Fire' && Math.abs(before - 1.3) < 0.01 && Math.abs(spa() - 1.3) < 0.01, `Elemental Banana: 1.3x before and after Tera (${before.toFixed(2)}, ${spa().toFixed(2)})`);
+	for (const [id, open] of [['ubers', true], ['ag', true], ['uuber', false], ['ou', false], ['uu', false], ['ru', false], ['nu', false], ['pu', false], ['zu', false], ['lc', false]]) {
+		const game = new Battle({ formatid: 'gen9rp' + id });
+		for (const side of ['p1', 'p2']) game.setPlayer(side, { team: [{ species: 'Blissey', ability: 'Natural Cure', teraType: 'Water', moves: ['tackle'], level: 100, evs: {}, ivs: {}, nature: 'Hardy', item: '' }] });
+		if (game.requestState === 'teampreview') game.makeChoices('team 1', 'team 1');
+		const active = game.p1.activeRequest.active[0];
+		check(!!active.canTerastallize === open && !!active.canDynamax === open, `RP ${id}: Tera and Dynamax ${open ? 'allowed' : 'gone'}`);
+	}
 }
 
 console.log(failed ? `\n${failed} failed` : '\nall passed');

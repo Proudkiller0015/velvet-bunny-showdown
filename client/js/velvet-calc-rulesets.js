@@ -26,6 +26,7 @@ window.VELVET_RULESETS = [
 			"gen9rptouhou",
 			"gen9rpcollab",
 			"gen9rpubers",
+			"gen9rpuuber",
 			"gen9rpou",
 			"gen9rpuu",
 			"gen9rpru",

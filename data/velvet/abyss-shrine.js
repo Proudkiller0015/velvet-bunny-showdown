@@ -85,9 +85,9 @@ exports.pokedex = (data) => {
 };
 
 exports.formatsData = (data) => {
-	// Legal from RP Ubers up (the owner's call); refused in RP OU and below.
+	// AG since 30 Dec 2026 (the owner): legal in RP AG and up, refused from RP Ubers down.
 	for (const id of ['makuro', 'raishin', 'chimai']) {
-		data[id] = { isNonstandard: null, tier: 'Uber', doublesTier: 'DUber', natDexTier: 'Uber' };
+		data[id] = { isNonstandard: null, tier: 'AG', doublesTier: 'DUber', natDexTier: 'AG' };
 	}
 	return data;
 };

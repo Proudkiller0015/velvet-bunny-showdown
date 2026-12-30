@@ -31,7 +31,7 @@
 
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
-const LOW_LADDER = ['Touhou', 'Collab', 'AG', 'Uber', 'OU', 'UUBL', 'UU', 'RUBL', 'RU', 'NUBL', 'NU', 'PUBL', 'PU', 'ZUBL', 'ZU', 'NFE', 'LC'];
+const LOW_LADDER = ['Touhou', 'Collab', 'AG', 'Uber', 'UUber', 'OU', 'UUBL', 'UU', 'RUBL', 'RU', 'NUBL', 'NU', 'PUBL', 'PU', 'ZUBL', 'ZU', 'NFE', 'LC'];
 
 /** "(PU)" means ranked below PU: two rungs down, as lowTierOf() does it. */
 function unparen(tier) {
@@ -60,9 +60,9 @@ function currentTier(dex, species) {
  * "current" place is compared - but its prior sits between the two, because
  * being the weakest of the OU Pokemon is exactly what UUBL says.
  */
-const MAIN_TIERS = ['Uber', 'OU', 'UU', 'RU', 'NU', 'PU', 'ZU', 'NFE'];
+const MAIN_TIERS = ['Uber', 'UUber', 'OU', 'UU', 'RU', 'NU', 'PU', 'ZU', 'NFE'];
 const PLAYED_IN = { UUBL: 'OU', RUBL: 'UU', NUBL: 'RU', PUBL: 'NU', ZUBL: 'PU', LC: 'NFE' };
-const RANK = { Uber: 7, OU: 6, UUBL: 5.5, UU: 5, RUBL: 4.5, RU: 4, NUBL: 3.5, NU: 3, PUBL: 2.5, PU: 2, ZUBL: 1.5, ZU: 1, NFE: 0, LC: 0 };
+const RANK = { Uber: 7, UUber: 6.5, OU: 6, UUBL: 5.5, UU: 5, RUBL: 4.5, RU: 4, NUBL: 3.5, NU: 3, PUBL: 2.5, PU: 2, ZUBL: 1.5, ZU: 1, NFE: 0, LC: 0 };
 const playedIn = tier => PLAYED_IN[tier] || tier;
 
 const EXCLUDED_NONSTANDARD = new Set(['CAP', 'LGPE', 'Gigantamax', 'Custom', 'Future', 'Unobtainable']);

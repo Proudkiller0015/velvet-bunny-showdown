@@ -19,12 +19,12 @@
  */
 
 /**
- * Smogon's tiers, strongest first. Shared shape with data/velvet/za-megas.js -
+ * Smogon's tiers, strongest first, with one of ours: UUber, between Ubers and OU (the owner, 30 Dec 2026). Shared shape with data/velvet/za-megas.js -
  * the two files disagreeing about what "above RU" means is a bug waiting to
  * happen.
  */
 const LADDER = [
-	'AG', 'Uber', 'OU', 'UUBL', 'UU', 'RUBL', 'RU',
+	'AG', 'Uber', 'UUber', 'OU', 'UUBL', 'UU', 'RUBL', 'RU',
 	'NUBL', 'NU', 'PUBL', 'PU', 'ZUBL', 'ZU',
 ];
 
@@ -64,7 +64,7 @@ const TIERS = {
 	// handed back that forme is one turn away, and it is Uber in every format
 	// that can actually reach it - including Smogon's own ninth-generation OU,
 	// which bans the base Pokemon outright.
-	terapagos: 'Uber',
+	terapagos: 'UUber', // tier shift, 30 Dec 2026
 
 	// Wonder Guard says only super-effective moves land, and National Dex tiered
 	// that at RU on the assumption that the typing deciding "super-effective" is
@@ -72,7 +72,7 @@ const TIERS = {
 	// defending type is chosen after the other player has committed to their
 	// coverage, so the four moves they brought to answer a Bug/Ghost are
 	// answering something else by the time they are used.
-	shedinja: 'Uber',
+	shedinja: 'UUber', // tier shift, 30 Dec 2026
 
 	/*
 	 * The three monkeys, which this server rebuilt.
@@ -94,9 +94,9 @@ const TIERS = {
 	// And then to OU, by the owner's call (Patch 1.5): with the Elemental Banana,
 	// their terrain and the Rush moves they are built to be played with the best,
 	// and OU is where people will actually meet them.
-	simisage: 'OU',
-	simisear: 'OU',
-	simipour: 'OU',
+	simisage: 'UUber', // tier shift, 30 Dec 2026
+	simisear: 'UUber', // tier shift, 30 Dec 2026
+	simipour: 'UUber', // tier shift, 30 Dec 2026
 
 	// Infernape, with Crown of Flame (Patch 1.5): up from RU beside the monkey it
 	// was being measured against.
@@ -106,9 +106,9 @@ const TIERS = {
 	empoleon: 'OU',
 
 	// Walking Wake, unbanned by the owner's call (Patch 1.5) "for the funny".
-	walkingwake: 'UUBL', // the owner, 30 Sep 2026
+	walkingwake: 'OU', // tier shift, 30 Dec 2026
 	// Slaking with Comatose (no more Truant turns): "Raise straight to uubl" (the owner, 8 Dec 2026).
-	slaking: 'UUBL',
+	slaking: 'UUber', // tier shift, 30 Dec 2026
 	// The rivals after their rework (Patch 3.2), both from ZU (the owner, 27 Dec 2026).
 	seviper: 'RU',
 	zangoose: 'RU',
@@ -117,11 +117,11 @@ const TIERS = {
 	// Derived Uber from its 700 base stats; unbanned by the owner's call (Patch 1.5).
 	dragonitemega: 'OU',
 	// Deoxys-Speed, unbanned by the owner's call (Patch 1.5).
-	deoxysspeed: 'UU', // the owner, 30 Sep 2026
+	deoxysspeed: 'OU', // tier shift, 30 Dec 2026
 	// Regular Deoxys, unbanned from Ubers to OU (the owner, 29 Sep 2026). Attack Forme stays Uber.
-	deoxys: 'OU',
+	deoxys: 'UUber', // tier shift, 30 Dec 2026
 	// Sneasler too, Ubers to OU (the owner, same day).
-	sneasler: 'OU',
+	sneasler: 'UUber', // tier shift, 30 Dec 2026
 
 	/*
 	 * 29 Sep 2026, the owner's calls:
@@ -129,9 +129,9 @@ const TIERS = {
 	 *   Unbanned to OU: Mega Metagross (Melmetal and Rapid Strike Urshifu above).
 	 *   Every UUBL dropped to UU.
 	 */
-	reshiram: 'OU',
-	solgaleo: 'OU',
-	lugia: 'OU',
+	reshiram: 'UUber', // tier shift, 30 Dec 2026
+	solgaleo: 'UUber', // tier shift, 30 Dec 2026
+	lugia: 'UUber', // tier shift, 30 Dec 2026
 	// And from AG down to Ubers, as suspects (the owner, same day).
 	xerneas: 'Uber',
 	koraidon: 'Uber',
@@ -139,10 +139,14 @@ const TIERS = {
 	// The owner's confirmed tier review (29 Sep 2026, on paper).
 	blissey: 'OU',
 	mew: 'OU',
-	tapufini: 'OU',
+	// All four Tapus are UUber (the owner, 30 Dec 2026).
+	tapukoko: 'UUber',
+	tapulele: 'UUber',
+	tapubulu: 'UUber',
+	tapufini: 'UUber',
 	regirock: 'UU',
 	registeel: 'OU', // straight to OU (the owner, 30 Sep 2026)
-	suicune: 'UUBL', // the owner, 30 Sep 2026
+	suicune: 'OU', // tier shift, 30 Dec 2026
 	cresselia: 'RUBL',
 	leavanny: 'OU', // the owner, 30 Dec 2026
 	// By eye for now, each with its new ability (30 Dec 2026).
@@ -152,58 +156,58 @@ const TIERS = {
 	walrein: 'PU', // Unaware
 	mudsdale: 'UU', // the owner, 30 Sep 2026
 	sylveon: 'UU',
-	primarina: 'UU',
+	primarina: 'OU', // tier shift, 30 Dec 2026
 	enamorus: 'UU',
-	metagrossmega: 'OU',
+	metagrossmega: 'UUber', // tier shift, 30 Dec 2026
 	charizardmegax: 'UU',
 	pinsirmega: 'UU',
 	gyarados: 'UU',
-	gyaradosmega: 'UUBL',
+	gyaradosmega: 'OU', // tier shift, 30 Dec 2026
 	mawilemega: 'UU',
 	medichammega: 'UU',
-	latiosmega: 'UUBL', // the owner, 30 Sep 2026
+	latiosmega: 'OU', // tier shift, 30 Dec 2026
 	gallademega: 'UU',
 	manaphy: 'UU',
 	thundurustherian: 'UU',
-	greninja: 'UUBL',
+	greninja: 'OU', // tier shift, 30 Dec 2026
 	xurkitree: 'UU',
-	dondozo: 'UU', // the owner, 30 Sep 2026
+	dondozo: 'OU', // tier shift, 30 Dec 2026
 	ironhands: 'UU',
-	ironmoth: 'UUBL',
+	ironmoth: 'OU', // tier shift, 30 Dec 2026
 	okidogi: 'UU',
 	ogerponcornerstone: 'UU',
 	ogerponcornerstonetera: 'UU',
 	ironcrown: 'UU',
-	pecharunt: 'UUBL',
+	pecharunt: 'OU', // tier shift, 30 Dec 2026
 	// Magearna, both colours, unbanned by the owner's call (Patch 1.5). Its Mega stays Uber.
-	magearna: 'OU',
-	magearnaoriginal: 'OU',
+	magearna: 'UUber', // tier shift, 30 Dec 2026
+	magearnaoriginal: 'UUber', // tier shift, 30 Dec 2026
 	// Roaring Moon, unbanned by the owner's call (Patch 1.5).
-	roaringmoon: 'OU',
+	roaringmoon: 'UUber', // tier shift, 30 Dec 2026
 	// Bloodmoon Ursaluna too (Patch 1.5).
-	ursalunabloodmoon: 'OU',
+	ursalunabloodmoon: 'UUber', // tier shift, 30 Dec 2026
 	// Mega Zeraora (base Zeraora was already UU), unbanned by the owner's call (Patch 1.5).
-	zeraoramega: 'UUBL', // the owner, 30 Sep 2026
+	zeraoramega: 'UUber', // tier shift, 30 Dec 2026
 	// Mega Heatran, now with Water Compaction (unnerfs.js), unbanned by the owner's call (Patch 1.5).
-	heatranmega: 'OU',
+	heatranmega: 'UUber', // tier shift, 30 Dec 2026
 	// Mega Blaziken, unbanned by the owner's call (Patch 1.5).
-	blazikenmega: 'OU',
+	blazikenmega: 'UUber', // tier shift, 30 Dec 2026
 	// Pheromosa, unbanned by the owner's call (Patch 1.5).
-	pheromosa: 'OU',
+	pheromosa: 'UUber', // tier shift, 30 Dec 2026
 	// Genesect, every Drive, unbanned by the owner's call (Patch 1.5).
-	genesect: 'OU',
-	genesectdouse: 'OU',
-	genesectshock: 'OU',
-	genesectburn: 'OU',
-	genesectchill: 'OU',
+	genesect: 'UUber', // tier shift, 30 Dec 2026
+	genesectdouse: 'UUber', // tier shift, 30 Dec 2026
+	genesectshock: 'UUber', // tier shift, 30 Dec 2026
+	genesectburn: 'UUber', // tier shift, 30 Dec 2026
+	genesectchill: 'UUber', // tier shift, 30 Dec 2026
 	// Zygarde (50%), unbanned by the owner's call (Patch 1.5). Its Mega stays Uber.
-	zygarde: 'OU',
+	zygarde: 'UUber', // tier shift, 30 Dec 2026
 	// Mega Garchomp Z, unbanned by the owner's call (Patch 1.5).
 	garchompmegaz: 'OU',
 
 	// Spiritomb, rebuilt with Keystone Legion, Strength Sap and Parting Shot (Patch 1.5).
 	// Raised to OU by the owner's call once it had shown what the keystone does.
-	spiritomb: 'OU',
+	spiritomb: 'UUber', // tier shift, 30 Dec 2026
 	// Roserade, rebuilt with Venom Garden and Thorned Bouquet (Patch 1.5).
 	roserade: 'UU',
 
@@ -229,21 +233,21 @@ const TIERS = {
 	floettemega: 'Uber',
 	// Not in SV, so it had no tier at all and was legal everywhere, RU and below included.
 	// OU (the owner, 15 Oct 2026), and banned from the Kagura Draft League.
-	floetteeternal: 'OU',
+	floetteeternal: 'UUber', // tier shift, 30 Dec 2026
 
 	// Huge Power. That is the ability that put Mega Mawile in Ubers, on 120
 	// Speed rather than 50.
-	starmiemega: 'OU', // the owner, 30 Sep 2026
+	starmiemega: 'UUber', // tier shift, 30 Dec 2026
 
 	// Adaptability on 164 Special Attack at 151 Speed. It was Uber for that; the
 	// owner unbanned it (Patch 1.5), along with Mega Dragonite below.
-	lucariomegaz: 'OU',
+	lucariomegaz: 'UUber', // tier shift, 30 Dec 2026
 
 	// 154 Attack at 151 Speed behind Magic Bounce, so the hazards and status
 	// that would otherwise wear it down bounce back at whoever tried.
 	// ...which it no longer has: released with Sharpness (unnerfs.js), and unbanned by
 	// the owner's call (Patch 1.5).
-	absolmegaz: 'OU',
+	absolmegaz: 'UUBL', // tier shift, 30 Dec 2026
 
 	/*
 	 * And two that are our fault rather than Game Freak's.
@@ -255,7 +259,7 @@ const TIERS = {
 	// Protean, un-nerfed back to changing type on every move, on 630 base stats
 	// at 142 Speed. The OU tier it was derived into assumed the Generation 9
 	// once-per-switch-in version.
-	greninjamega: 'OU', // the owner, 30 Sep 2026
+	greninjamega: 'UUber', // tier shift, 30 Dec 2026
 
 	// Battle Bond, un-nerfed back to becoming Ash-Greninja: 640 base stats, 153
 	// Special Attack, 132 Speed and a Water Shuriken that hits three times.
@@ -268,7 +272,7 @@ const TIERS = {
 	// Breaker, Clear Body, 1.2x Attack above half HP) and Continental Heave, a
 	// 110 power move that ignores Protect and shatters screens. 160 base Attack
 	// with all of that is not a ZU Pokemon any more; it is an Ubers one.
-	regigigas: 'Uber',
+	regigigas: 'UUber', // tier shift, 30 Dec 2026
 
 	// Patch 1.7: Extreme Speed on a Guts Obstagoon with Obstruct and Knock Off is a
 	// priority wallbreaker - UU, the owner's call.
@@ -289,7 +293,7 @@ const TIERS = {
 	azelf: 'UU',
 
 	// Guzzlord's buff (29 Sep 2026: Grand Feast, Devour, Endless Hunger): RU to UU, then UUBL in the tier review.
-	guzzlord: 'UUBL',
+	guzzlord: 'OU', // tier shift, 30 Dec 2026
 
 	/*
 	 * Balance Patch 1's tier review: the few that the patch lifted out of the tier
@@ -310,10 +314,10 @@ const TIERS = {
 	 * strong, not unanswerable. Jolteon and Sylveon gained less and stay put.
 	 * To be revisited with real usage.
 	 */
-	leafeon: 'UU',
+	leafeon: 'UUber', // tier shift, 30 Dec 2026
 	// Glaceon sets its own snow with Diamond Dust and doubles its Speed in it: an OU sweeper
 	// in practice, raised by the owner's call.
-	glaceon: 'OU',
+	glaceon: 'UUber', // tier shift, 30 Dec 2026
 	flareon: 'UU',
 	umbreon: 'OU', // the owner, 30 Sep 2026
 	vaporeon: 'UU',
@@ -338,12 +342,12 @@ const TIERS = {
 	 * Kartana, Latios, Galarian Zapdos, Meowscarada - plus Kommo-o and Hawlucha,
 	 * which this patch gave Shuffle Jab. The niche UUBL Pokemon stay UUBL.
 	 */
-	weavile: 'UUBL', // back to UUBL in the second tier review (29 Sep 2026)
+	weavile: 'OU', // tier shift, 30 Dec 2026
 	blaziken: 'UU', // the owner, 30 Sep 2026
 	hoopaunbound: 'OU',
 	kartana: 'OU',
 	meowscarada: 'UU', // the owner, 30 Sep 2026
-	kommoo: 'UUBL', // the owner, 30 Sep 2026
+	kommoo: 'OU', // tier shift, 30 Dec 2026
 
 	/*
 	 * And back down again, by the owner's call, after they had been played with:
@@ -352,7 +356,7 @@ const TIERS = {
 	 * tier the Mega really plays in).
 	 */
 	latios: 'UU', // the owner, 30 Sep 2026
-	ceruledge: 'UU',
+	ceruledge: 'OU', // tier shift, 30 Dec 2026
 	// Archaludon: Uber in the ninth generation's own tiers, brought back to UU by the owner's call,
 	// then up to OU (29 Sep 2026).
 	archaludon: 'OU',
@@ -363,12 +367,12 @@ const TIERS = {
 	hawluchamega: 'UU',
 
 	// Melmetal: banned to Ubers at the owner's call, then unbanned to OU (29 Sep 2026).
-	melmetal: 'OU',
+	melmetal: 'UUber', // tier shift, 30 Dec 2026
 
 	// Urshifu, both styles: banned to Ubers at the owner's call. Rapid Strike (the
 	// Water one) unbanned to OU on 29 Sep 2026; Single Strike stays Uber.
-	urshifu: 'OU', // Single Strike unbanned to OU with its Gen 9 nerf undone (the owner, 30 Sep 2026)
-	urshifurapidstrike: 'OU',
+	urshifu: 'UUber', // tier shift, 30 Dec 2026
+	urshifurapidstrike: 'UUber', // tier shift, 30 Dec 2026
 
 	// Reckless Brave Bird and Double-Edge on 110 Speed, and now Hustle Up and
 	// U-turn beside them.
@@ -378,7 +382,7 @@ const TIERS = {
 	lilligant: 'PU',
 
 	// The owner's confirmed second tier review (29 Sep 2026, on paper).
-	hatterene: 'UU',
+	hatterene: 'OU', // tier shift, 30 Dec 2026
 	latias: 'UU', // the owner, 30 Sep 2026
 	donphan: 'RU',
 	swampert: 'UU', // with Regenerator, by eye for now (30 Dec 2026)
@@ -388,18 +392,18 @@ const TIERS = {
 	gourgeistlarge: 'NU',
 	gourgeistsuper: 'NU',
 	alakazam: 'UU',
-	gengar: 'UU',
+	gengar: 'OU', // tier shift, 30 Dec 2026
 	regidrago: 'RUBL',
 	reuniclus: 'RU',
 	milotic: 'NU',
-	grimmsnarl: 'NU',
-	pawmot: 'NU',
+	grimmsnarl: 'RU', // tier shift, 30 Dec 2026
+	pawmot: 'RU', // tier shift, 30 Dec 2026
 	kingdra: 'PU',
 	venomoth: 'PU',
 	bellossom: 'PU',
 	lapras: 'PU',
-	banette: 'PU',
-	granbull: 'PU',
+	banette: 'NU', // tier shift, 30 Dec 2026
+	granbull: 'NU', // tier shift, 30 Dec 2026
 	venusaur: 'PU',
 
 	// The owner's confirmed RU tier simulation (29 Sep 2026, 1,617 bot games), then the
@@ -415,29 +419,29 @@ const TIERS = {
 	drednaw: 'NU',
 
 	// The owner's calls, 30 Sep 2026: unbanned to OU, and OU Pokemon dropped to UU.
-	lucariomega: 'OU',
-	shayminsky: 'OU',
-	palafin: 'OU',
-	palafinhero: 'OU',
-	ogerponhearthflame: 'OU',
-	kangaskhanmega: 'OU',
-	darmanitangalar: 'OU',
-	darmanitangalarzen: 'OU',
+	lucariomega: 'UUber', // tier shift, 30 Dec 2026
+	shayminsky: 'UUber', // tier shift, 30 Dec 2026
+	palafin: 'UUber', // tier shift, 30 Dec 2026
+	palafinhero: 'UUber', // tier shift, 30 Dec 2026
+	ogerponhearthflame: 'UUber', // tier shift, 30 Dec 2026
+	kangaskhanmega: 'UUber', // tier shift, 30 Dec 2026
+	darmanitangalar: 'UUber', // tier shift, 30 Dec 2026
+	darmanitangalarzen: 'UUber', // tier shift, 30 Dec 2026
 	alakazammega: 'OU',
-	landorus: 'OU',
-	espathra: 'OU',
-	slowkinggalar: 'UU',
-	zapdos: 'UU',
-	tyranitarmega: 'UU',
-	tornadustherian: 'UU',
-	rillaboom: 'UU',
-	moltres: 'UU',
+	landorus: 'UUber', // tier shift, 30 Dec 2026
+	espathra: 'UUber', // tier shift, 30 Dec 2026
+	slowkinggalar: 'OU', // tier shift, 30 Dec 2026
+	zapdos: 'OU', // tier shift, 30 Dec 2026
+	tyranitarmega: 'OU', // tier shift, 30 Dec 2026
+	tornadustherian: 'OU', // tier shift, 30 Dec 2026
+	rillaboom: 'OU', // tier shift, 30 Dec 2026
+	moltres: 'OU', // tier shift, 30 Dec 2026
 
 	// The owner's calls, 30 Sep 2026: unbanned to OU, and OU Pokemon dropped to UU.
 	froslassmega: 'UU',
 	porygonz: 'UU',
-	scizormega: 'UUBL',
-	latiasmega: 'UUBL',
+	scizormega: 'OU', // tier shift, 30 Dec 2026
+	latiasmega: 'OU', // tier shift, 30 Dec 2026
 	swampertmega: 'RU',
 
 	// The owner's calls, 30 Sep 2026: unbanned to OU, and OU Pokemon dropped to UU.
@@ -447,21 +451,87 @@ const TIERS = {
 	weezinggalar: 'UU',
 
 	// The owner's calls, 30 Sep 2026: unbanned to OU, and OU Pokemon dropped to UU.
-	darkrai: 'OU',
-	darkraimega: 'OU',
-	spectrier: 'OU',
-	gougingfire: 'OU',
+	darkrai: 'UUber', // tier shift, 30 Dec 2026
+	darkraimega: 'UUber', // tier shift, 30 Dec 2026
+	spectrier: 'UUber', // tier shift, 30 Dec 2026
+	gougingfire: 'UUber', // tier shift, 30 Dec 2026
 
 	// The owner's calls, 30 Sep 2026: unbanned to OU, and OU Pokemon dropped to UU.
-	annihilape: 'OU',
+	annihilape: 'UUber', // tier shift, 30 Dec 2026
 
 	// The owner's calls, 30 Sep 2026: unbanned to OU, and OU Pokemon dropped to UU.
-	tapubulu: 'OU',
 	whimsicott: 'UU',
 
 	// The owner, 15 Oct 2026: Broken Pact is a second life as Nuzleaf-SOLD (190 Atk/SpA/Spe), and
 	// Merchant's Call trades the first one at +1 priority. Far too much for NFE.
 	nuzleaf: 'UU',
+
+	/*
+	 * The tier shift of 30 Dec 2026 (the owner): UUber holds what was unbanned from Ubers to OU, the
+	 * Season 2 draft bans, and the Ubers that are weak there. Shedinja and Terapagos are only Uber for
+	 * what Terastallization does for them, and no tier under Ubers has it any more.
+	 */
+	kyurem: 'UUber',
+	kingambit: 'UUber',
+	gholdengo: 'UUber',
+	arceusbug: 'UUber',
+	arceuselectric: 'UUber',
+	arceusfighting: 'UUber',
+	arceusfire: 'UUber',
+	arceusflying: 'UUber',
+	arceusgrass: 'UUber',
+	arceusice: 'UUber',
+	arceuspsychic: 'UUber',
+	arceusrock: 'UUber',
+	deoxysattack: 'UUber',
+	kyuremblack: 'UUber',
+	kyuremwhite: 'UUber',
+	zekrom: 'UUber',
+	naganadel: 'UUber',
+	dracovish: 'UUber',
+	baxcalibur: 'UUber',
+	ironbundle: 'UUber',
+	blastoisemega: 'UUber',
+	zeraora: 'OU',
+	zarude: 'OU',
+
+	// Raised by eye in the same shift: buffed here and never moved up for it, or better off with the bans in OU.
+	clefable: 'OU',
+	excadrill: 'OU',
+	volcanion: 'UU',
+	ursaluna: 'UU',
+	mamoswine: 'UU',
+	azumarill: 'UU',
+	togekiss: 'UU',
+	entei: 'UU',
+	mimikyu: 'UU',
+	ampharosmega: 'UU',
+	barbaraclemega: 'UU',
+	raichumegay: 'UU',
+	cetitan: 'RU',
+	pangoro: 'RU',
+	lucario: 'RU',
+	raikou: 'RU',
+	goodra: 'RU',
+	rhyperior: 'RU',
+	arcanine: 'NU',
+	florges: 'NU',
+	snorlax: 'NU',
+	hoopa: 'NU',
+	tentacruel: 'NU',
+	ninetalesalola: 'NU',
+	emboar: 'PU',
+	electrodehisui: 'PU',
+	jolteon: 'PU',
+	dewgong: 'PU',
+	beheeyem: 'PU',
+	farigiraf: 'PU',
+	ampharos: 'PU',
+	froslass: 'PU',
+	stunfisk: 'PU',
+	liepard: 'PU',
+	sableye: 'PU',
+	honchkrow: 'PU',
 };
 
 /**

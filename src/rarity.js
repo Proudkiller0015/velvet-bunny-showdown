@@ -104,7 +104,7 @@ const MEDIUM_FROM = 430;
 /** Smogon tiers as numbers. */
 const TIER_VALUE = {
 	LC: 0, NFE: 0, ZU: 0, ZUBL: 0.5, PU: 1, PUBL: 1.5, NU: 2, NUBL: 2.5, RU: 3, RUBL: 3.5,
-	UU: 4, UUBL: 4.5, OU: 5, UBER: 6, AG: 6,
+	UU: 4, UUBL: 4.5, OU: 5, UUBER: 5.5, UBER: 6, AG: 6,
 	// The Touhou tier tops the RP ladder (Touhou > Collab > AG > Uber); usage among Boneka is flat.
 	TOUHOU: 6,
 };

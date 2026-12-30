@@ -284,10 +284,10 @@ function rate(pool, records, { tau = 0.3, step = 0.18, rounds = 3, weights = UTI
  * wide interval once sent NU Pokemon "to Uber" when the evidence only showed
  * "too strong for NU".
  */
-const TIER_ORDER = ['Uber', 'OU', 'UU', 'RU', 'NU', 'PU', 'ZU', 'NFE'];
+const TIER_ORDER = ['Uber', 'UUber', 'OU', 'UU', 'RU', 'NU', 'PU', 'ZU', 'NFE'];
 // Tiers the owner keeps as they are (24 Sep 2026: "im not moving em down" - Ubers).
 // Never proposed to move and never built around; they still fill teams.
-const LOCKED_TIERS = new Set(['Uber']);
+const LOCKED_TIERS = new Set(['Uber', 'UUber']);
 // Same for these, by name: the Simi monkeys are Uber-worthy on purpose and stay put.
 const LOCKED_NAMES = new Set(['Simisage', 'Simipour', 'Simisear']);
 const isLocked = r => LOCKED_TIERS.has(r.played) || LOCKED_NAMES.has(r.name);

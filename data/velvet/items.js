@@ -54,17 +54,13 @@ function itsTheirs(pokemon) {
 }
 
 /**
- * 1.3x normally, 1.5x once they have Terastallized or Dynamaxed.
+ * Always 1.3x. It used to become 1.5x after Terastallizing or Dynamaxing (until the owner, 30 Dec 2026).
  *
  * Written as fractions over 4096 because that is how the games chain damage
- * modifiers and how the rest of the engine is written: 5324/4096 is 1.3 and
- * 6144/4096 is 1.5, and going through chainModify keeps the rounding identical
+ * modifiers and how the rest of the engine is written: 5324/4096 is 1.3, and going through chainModify keeps the rounding identical
  * to every other item's.
  */
-function ripeness(pokemon) {
-	const unleashed = pokemon.terastallized || pokemon.volatiles['dynamax'];
-	return unleashed ? [6144, 4096] : [5324, 4096];
-}
+const BANANA_BOOST = [5324, 4096];
 
 /**
  * Bring a Nuzleaf back as the thing its trainer made of it.
@@ -205,14 +201,14 @@ const Items = {
 
 		onModifyAtkPriority: 1,
 		onModifyAtk(atk, pokemon) {
-			if (itsTheirs(pokemon)) return this.chainModify(ripeness(pokemon));
+			if (itsTheirs(pokemon)) return this.chainModify(BANANA_BOOST);
 		},
 		onModifySpAPriority: 1,
 		onModifySpA(spa, pokemon) {
-			if (itsTheirs(pokemon)) return this.chainModify(ripeness(pokemon));
+			if (itsTheirs(pokemon)) return this.chainModify(BANANA_BOOST);
 		},
 		onModifySpe(spe, pokemon) {
-			if (itsTheirs(pokemon)) return this.chainModify(ripeness(pokemon));
+			if (itsTheirs(pokemon)) return this.chainModify(BANANA_BOOST);
 		},
 
 		/**
@@ -235,9 +231,7 @@ const Items = {
 		/**
 		 * Terastallizing or Dynamaxing ripens it.
 		 *
-		 * Two things happen at that moment: the boost goes from 1.3x to 1.5x,
-		 * which ripeness() handles wherever a stat is read, and the holder's
-		 * weather goes back up. The second one is the reason to bring it - four
+		 * The holder's weather goes back up at that moment, which is the reason to bring it - four
 		 * turns of sun is most of a Simisear, and by the time the fight is worth
 		 * Terastallizing for, that sun is usually long gone.
 		 *
@@ -261,8 +255,8 @@ const Items = {
 		// it has to pass the same legality check every RP tier enforces.
 		// `isNonstandard: 'Custom'` is what keeps Samantha out of everything, and
 		// wearing it here made this illegal in RP OU alongside her.
-		shortDesc: "Simi family: 1.3x Atk, SpA and Speed, and cannot be removed. 1.5x after Tera/Dynamax, which also re-sets their weather.",
-		desc: "If held by a Pansage, Pansear, Panpour, Simisage, Simisear or Simipour, that Pokemon's Attack, Special Attack and Speed are multiplied by 1.3, and the item cannot be removed by Knock Off, Trick, Thief or anything else. Once that Pokemon Terastallizes or Dynamaxes the multiplier becomes 1.5, and its weather- or terrain-setting Ability activates again.",
+		shortDesc: "Simi family: 1.3x Atk, SpA and Speed, and cannot be removed. Tera/Dynamax re-sets their weather.",
+		desc: "If held by a Pansage, Pansear, Panpour, Simisage, Simisear or Simipour, that Pokemon's Attack, Special Attack and Speed are multiplied by 1.3, and the item cannot be removed by Knock Off, Trick, Thief or anything else. Once it Terastallizes or Dynamaxes, its weather- or terrain-setting Ability activates again.",
 	},
 };
 
