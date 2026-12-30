@@ -678,8 +678,8 @@ exports.MOVES = {
 		secondary: null,
 		target: "normal", contestType: "Tough", velvetShared: true,
 		flavor: "The user presses its soft, unyielding bulk against the target.",
-		shortDesc: "Uses user's Sp. Def stat as Sp. Atk in damage calculation. Assault Vest: 1.5x.",
-		desc: "Damage is calculated using the user's Special Defense stat as its Special Attack, including stat stage changes. Other effects that modify the Special Attack stat are used as normal, and the Assault Vest's Special Defense counts: its holder deals 1.5x damage. The special counterpart of Body Press.",
+		shortDesc: "Uses user's Sp. Def stat as Sp. Atk in damage calculation.",
+		desc: "Damage is calculated using the user's Special Defense stat as its Special Attack, including stat stage changes. Other effects that modify the Special Attack stat are used as normal. The special counterpart of Body Press.",
 	},
 	/*
 	 * Penance - Punishment for the Fairy side (the owner, 29 Sep 2026): special, 75
