@@ -216,6 +216,9 @@ const MEGA_ABILITIES = {
 	steelixmega: { abilities: ['Sheer Force'], sole: true },
 	// Mold Breaker and Fluffy in one (the owner, 30 Dec 2026).
 	ampharosmega: { abilities: ["Reinvigorated Fleece"], sole: true },
+	// Trace made both a weaker Mega Alakazam (the owner, 30 Dec 2026).
+	meowsticmmega: { abilities: ['Psychic Surge'], sole: true },
+	meowsticfmega: { abilities: ['Psychic Surge'], sole: true },
 };
 
 exports.Buffs = {

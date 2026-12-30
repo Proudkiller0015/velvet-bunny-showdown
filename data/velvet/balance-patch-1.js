@@ -2007,7 +2007,8 @@ const SMALL = {
  * isn't a Pokemon born with Unaware. The walls that check sweepers, mostly RU-UU.
  * Not Blissey or Chansey: Unaware on those is a tier review, not a buff.
  */
-const UNAWARE = ['snorlax', 'florges', 'goodra', 'goodrahisui', 'registeel', 'bronzong', 'hippowdon', 'mandibuzz', 'alomomola', 'slowking', 'slowkinggalar', 'mudsdale', 'avalugg', 'avalugghisui', 'cetitan', 'lapras', 'milotic', 'steelix', 'carbink', 'tangrowth', 'amoonguss', 'gastrodon', 'hariyama', 'cresselia', 'suicune'];
+const UNAWARE = ['snorlax', 'florges', 'goodra', 'goodrahisui', 'registeel', 'bronzong', 'hippowdon', 'mandibuzz', 'alomomola', 'slowking', 'slowkinggalar', 'mudsdale', 'avalugg', 'avalugghisui', 'cetitan', 'lapras', 'milotic', 'steelix', 'carbink', 'tangrowth', 'amoonguss', 'gastrodon', 'hariyama', 'cresselia', 'suicune',
+	'walrein']; // the owner, 30 Dec 2026
 
 const ABILITY_GRANTS = {
 	orbeetle: 'Twisted Dimensions',
@@ -2015,6 +2016,8 @@ const ABILITY_GRANTS = {
 	beheeyem: 'Twisted Dimensions', // and Elgyem (the owner, 27 Dec 2026)
 	entei: 'Volcanic Core', // the owner, 27 Dec 2026
 	leavanny: 'Sharpness', // the owner, 30 Dec 2026
+	swampert: 'Regenerator', // the owner, 30 Dec 2026
+	flygon: 'Dragonize', // a Dragon-type Boomburst (the owner, 30 Dec 2026)
 	darmanitan: 'Zen Sanctum',
 	plusle: 'Motor Drive',
 	minun: 'Motor Drive',

@@ -1046,6 +1046,16 @@
    ]
   },
   {
+   "name": "Meowstic-Mega",
+   "id": "meowsticmmega",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/gen5/meowstic-mmega.png",
+   "types": [
+    "Psychic"
+   ]
+  },
+  {
    "name": "Alakazam",
    "id": "alakazam",
    "price": 50,
@@ -1398,6 +1408,17 @@
    "types": [
     "Water",
     "Fairy"
+   ]
+  },
+  {
+   "name": "Swampert",
+   "id": "swampert",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/swampert.png",
+   "types": [
+    "Water",
+    "Ground"
    ]
   },
   {
@@ -2165,16 +2186,6 @@
    ]
   },
   {
-   "name": "Meowstic-M-Mega",
-   "id": "meowsticmmega",
-   "price": 30,
-   "tier": "C+",
-   "sprite": "https://play.pokemonshowdown.com/sprites/gen5/meowstic-mmega.png",
-   "types": [
-    "Psychic"
-   ]
-  },
-  {
    "name": "Pidgeot-Mega",
    "id": "pidgeotmega",
    "price": 30,
@@ -2315,6 +2326,17 @@
    "types": [
     "Electric",
     "Ground"
+   ]
+  },
+  {
+   "name": "Flygon",
+   "id": "flygon",
+   "price": 30,
+   "tier": "C+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/flygon.png",
+   "types": [
+    "Ground",
+    "Dragon"
    ]
   },
   {
@@ -3330,17 +3352,6 @@
    ]
   },
   {
-   "name": "Swampert",
-   "id": "swampert",
-   "price": 22,
-   "tier": "C",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/swampert.png",
-   "types": [
-    "Water",
-    "Ground"
-   ]
-  },
-  {
    "name": "Incineroar",
    "id": "incineroar",
    "price": 22,
@@ -3721,17 +3732,6 @@
    "types": [
     "Fighting",
     "Water"
-   ]
-  },
-  {
-   "name": "Flygon",
-   "id": "flygon",
-   "price": 15,
-   "tier": "D",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/flygon.png",
-   "types": [
-    "Ground",
-    "Dragon"
    ]
   },
   {
@@ -4129,6 +4129,17 @@
    "types": [
     "Fire",
     "Fighting"
+   ]
+  },
+  {
+   "name": "Walrein",
+   "id": "walrein",
+   "price": 15,
+   "tier": "D",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/walrein.png",
+   "types": [
+    "Ice",
+    "Water"
    ]
   },
   {
@@ -6519,17 +6530,6 @@
    ]
   },
   {
-   "name": "Walrein",
-   "id": "walrein",
-   "price": 5,
-   "tier": "F",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/walrein.png",
-   "types": [
-    "Ice",
-    "Water"
-   ]
-  },
-  {
    "name": "Dustox",
    "id": "dustox",
    "price": 5,
@@ -7404,16 +7404,6 @@
    ]
   },
   {
-   "name": "Dragonair",
-   "id": "dragonair",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dragonair.png",
-   "types": [
-    "Dragon"
-   ]
-  },
-  {
    "name": "Vibrava",
    "id": "vibrava",
    "price": 2,
@@ -7421,6 +7411,16 @@
    "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/vibrava.png",
    "types": [
     "Ground",
+    "Dragon"
+   ]
+  },
+  {
+   "name": "Dragonair",
+   "id": "dragonair",
+   "price": 2,
+   "tier": "NFE",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/dragonair.png",
+   "types": [
     "Dragon"
    ]
   },
@@ -7748,16 +7748,6 @@
    ]
   },
   {
-   "name": "Shelgon",
-   "id": "shelgon",
-   "price": 2,
-   "tier": "NFE",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/shelgon.png",
-   "types": [
-    "Dragon"
-   ]
-  },
-  {
    "name": "Marshtomp",
    "id": "marshtomp",
    "price": 2,
@@ -7766,6 +7756,16 @@
    "types": [
     "Water",
     "Ground"
+   ]
+  },
+  {
+   "name": "Shelgon",
+   "id": "shelgon",
+   "price": 2,
+   "tier": "NFE",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/shelgon.png",
+   "types": [
+    "Dragon"
    ]
   },
   {
@@ -10609,6 +10609,16 @@
    ]
   },
   {
+   "name": "Mudkip",
+   "id": "mudkip",
+   "price": 1,
+   "tier": "LC",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/mudkip.png",
+   "types": [
+    "Water"
+   ]
+  },
+  {
    "name": "Shellder",
    "id": "shellder",
    "price": 1,
@@ -10700,16 +10710,6 @@
    "types": [
     "Ice",
     "Steel"
-   ]
-  },
-  {
-   "name": "Mudkip",
-   "id": "mudkip",
-   "price": 1,
-   "tier": "LC",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/mudkip.png",
-   "types": [
-    "Water"
    ]
   },
   {

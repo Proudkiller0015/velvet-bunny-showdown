@@ -1776,6 +1776,7 @@
 		var more = (row.cosmeticFormes || []).slice();
 		if (DRAFT_ONE_PICK.indexOf(id) >= 0) more = more.concat(row.otherFormes || []);
 		if (id === 'greninja') more.push('Greninja-Bond'); // Battle Bond comes with it; draftRows lists the two as one
+		if (id === 'meowsticmmega' && dex.meowsticfmega) out.push('meowsticfmega'); // one Mega, for either (the owner, 30 Dec 2026)
 		for (var i = 0; i < more.length; i++) {
 			var fid = window.toID(more[i]);
 			if (dex[fid] && !dex[fid].battleOnly && out.indexOf(fid) < 0) out.push(fid);

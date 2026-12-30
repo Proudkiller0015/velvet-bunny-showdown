@@ -390,6 +390,46 @@ check(!['memorywipe', 'soulresonance', 'resolutestrike', 'aurorasquall'].some(mv
 	check(!/Pursuit/.test(require('pokemon-showdown').Dex.items.get('shedshell').desc), 'Shed Shell: the official one is unchanged');
 }
 
+// Mega Meowstic (the owner, 30 Dec 2026): Psychic Surge in place of Trace, for both.
+for (const [base, mega] of [['Meowstic', 'meowsticmmega'], ['Meowstic-F', 'meowsticfmega']]) {
+	check(JSON.stringify(Object.values(Dex.species.get(mega).abilities)) === '["Psychic Surge"]', `${mega}: Psychic Surge`);
+	const b = battle([{ species: base, ability: 'Keen Eye', item: 'Meowsticite', moves: ['expandingforce'] }], [{ species: 'Snorlax', ability: 'Immunity', moves: ['splash'] }]);
+	b.makeChoices('move 1 mega', 'move 1');
+	check(b.p1.active[0].species.id === mega && b.field.isTerrain('psychicterrain'), `${mega}: Psychic Terrain on the turn it Mega Evolves`);
+}
+
+// Swampert (the owner, 30 Dec 2026): Regenerator; its Mega keeps Swift Swim.
+{
+	const of = id => Object.values(Dex.species.get(id).abilities);
+	check(['swampert', 'marshtomp', 'mudkip'].every(id => of(id).includes('Regenerator') && of(id).includes('Torrent')), 'Swampert, Marshtomp and Mudkip: Regenerator beside their own');
+	check(of('swampertmega').join() === 'Swift Swim', 'Mega Swampert keeps Swift Swim');
+	const b = battle([{ species: 'Swampert', ability: 'Regenerator', moves: ['splash'] }, { species: 'Blissey', ability: 'Healer', moves: ['splash'] }], [{ species: 'Snorlax', ability: 'Immunity', moves: ['doubleedge', 'splash'] }]);
+	b.makeChoices('move 1', 'move 1');
+	const mon = b.p1.active[0], hurt = mon.hp;
+	b.makeChoices('switch 2', 'move 2');
+	check(hurt < mon.maxhp && mon.hp === Math.min(mon.maxhp, hurt + Math.floor(mon.maxhp / 3)), 'Swampert heals a third when it switches out');
+}
+
+// Flygon (the owner, 30 Dec 2026): Dragonize, for a Boomburst that is Dragon-type with STAB.
+{
+	check(Object.values(Dex.species.get('flygon').abilities).includes('Dragonize') && Object.values(Dex.species.get('flygon').abilities).includes('Levitate') && ['trapinch', 'vibrava', 'flygon'].some(id => learns(id, 'boomburst')), 'Flygon: Dragonize beside Levitate, and Boomburst');
+	const boom = (ability, foe) => {
+		let sum = 0;
+		for (let i = 0; i < 16; i++) {
+			const b = battle([{ species: 'Flygon', ability, moves: ['boomburst'] }], [{ species: foe, ability: 'Pressure', moves: ['splash'] }]);
+			b.makeChoices('move 1', 'move 1');
+			sum += b.p2.active[0].maxhp - b.p2.active[0].hp;
+		}
+		return sum;
+	};
+	const ratio = boom('Dragonize', 'Snorlax') / boom('Levitate', 'Snorlax');
+	check(ratio > 1.8 && ratio < 2.1, `Flygon: Boomburst 1.3x and STAB with Dragonize (${ratio.toFixed(2)})`);
+	check(boom('Dragonize', 'Clefable') === 0 && boom('Dragonize', 'Gengar') > 0, 'nothing to a Fairy, but it hits a Ghost');
+}
+
+check(['walrein', 'sealeo', 'spheal'].every(id => Object.values(Dex.species.get(id).abilities).includes('Unaware') && Object.values(Dex.species.get(id).abilities).includes('Thick Fat')), 'Walrein, Sealeo and Spheal: Unaware beside Thick Fat');
+for (const [id, tier] of [['meowsticmmega', 'UU'], ['meowsticfmega', 'UU'], ['swampert', 'UU'], ['flygon', 'RU'], ['walrein', 'PU']]) check(require('../src/rp-tiers.json')[id] === tier, `${id} is ${tier} in RP`);
+
 // Leavanny (the owner, 30 Dec 2026): Sharpness, 125 Attack and 111 Speed.
 {
 	const s = Dex.species.get('leavanny');

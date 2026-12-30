@@ -26,6 +26,8 @@ for (const id of require('pokemon-showdown/dist/data/velvet/collab.js').SPECIES)
 	const touhou = require('pokemon-showdown/dist/data/velvet/touhou.js');
 	for (const id of [...touhou.SPECIES, ...touhou.FORMES]) if (!dex.species.get(id).battleOnly) out[id] = 'Touhou';
 }
+// The pool lists one of the two Mega Meowstic; they are the same Mega.
+out.meowsticfmega = out.meowsticmmega;
 const json = JSON.stringify(out, Object.keys(out).sort(), 0);
 const here = path.join(__dirname, '..', 'src', 'rp-tiers.json');
 fs.writeFileSync(here, json + '\n');

@@ -145,6 +145,11 @@ const TIERS = {
 	suicune: 'UUBL', // the owner, 30 Sep 2026
 	cresselia: 'RUBL',
 	leavanny: 'OU', // the owner, 30 Dec 2026
+	// By eye for now, each with its new ability (30 Dec 2026).
+	meowsticmmega: 'UU', // Psychic Surge
+	meowsticfmega: 'UU',
+	flygon: 'RU', // Dragonize
+	walrein: 'PU', // Unaware
 	mudsdale: 'UU', // the owner, 30 Sep 2026
 	sylveon: 'UU',
 	primarina: 'UU',
@@ -376,7 +381,7 @@ const TIERS = {
 	hatterene: 'UU',
 	latias: 'UU', // the owner, 30 Sep 2026
 	donphan: 'RU',
-	swampert: 'NU', // the owner, 30 Sep 2026
+	swampert: 'UU', // with Regenerator, by eye for now (30 Dec 2026)
 	// The owner, 28 Oct 2026, with Harvest Lantern: every size.
 	gourgeist: 'NU',
 	gourgeistsmall: 'NU',
