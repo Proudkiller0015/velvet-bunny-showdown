@@ -1,0 +1,12 @@
+{
+	"id": "gen9babyrandombattle-3-tqvfxc",
+	"format": "[Gen 9] Baby Random Battle",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1798656919\n|gametype|singles\n|player|p1|GospelBillie|101|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Baby Random Battle\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798656919\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dratini|Dratini, L7, F|100/100\n|switch|p2a: Scorbunny|Scorbunny, L6, M|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798656923\n|move|p2a: Scorbunny|High Jump Kick|p1a: Dratini\n|-start|p2a: Scorbunny|typechange|Fighting|[from] ability: Libero\n|-damage|p1a: Dratini|54/100\n|move|p1a: Dratini|Dragon Dance|p1a: Dratini\n|-boost|p1a: Dratini|atk|1\n|-boost|p1a: Dratini|spe|1\n|\n|upkeep\n|turn|2\n|\n|t:|1798656924\n|move|p2a: Scorbunny|High Jump Kick|p1a: Dratini\n|-damage|p1a: Dratini|8/100\n|move|p1a: Dratini|Outrage|p2a: Scorbunny\n|-damage|p2a: Scorbunny|0 fnt\n|faint|p2a: Scorbunny\n|\n|upkeep\n|\n|t:|1798656924\n|switch|p2a: Bagon|Bagon, L6, F|100/100\n|turn|3\n|\n|t:|1798656926\n|-terastallize|p2a: Bagon|Steel\n|move|p1a: Dratini|Outrage|p2a: Bagon|[from] lockedmove\n|-resisted|p2a: Bagon\n|-damage|p2a: Bagon|50/100\n|move|p2a: Bagon|Dragon Claw|p1a: Dratini\n|-supereffective|p1a: Dratini\n|-damage|p1a: Dratini|0 fnt\n|faint|p1a: Dratini\n|-damage|p2a: Bagon|42/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1798656939\n|switch|p1a: Rolycoly|Rolycoly, L8, M|100/100\n|turn|4\n|\n|t:|1798656941\n|move|p2a: Bagon|Iron Head|p1a: Rolycoly\n|-supereffective|p1a: Rolycoly\n|-damage|p1a: Rolycoly|12/100\n|move|p1a: Rolycoly|Temper Flare|p2a: Bagon\n|-supereffective|p2a: Bagon\n|-damage|p2a: Bagon|0 fnt\n|faint|p2a: Bagon\n|\n|upkeep\n|\n|t:|1798656941\n|switch|p2a: Shieldon|Shieldon, L7, M|100/100\n|turn|5\n|\n|t:|1798656944\n|move|p1a: Rolycoly|Temper Flare|p2a: Shieldon\n|-damage|p2a: Shieldon|84/100\n|move|p2a: Shieldon|Flash Cannon|p1a: Rolycoly\n|-supereffective|p1a: Rolycoly\n|-damage|p1a: Rolycoly|0 fnt\n|faint|p1a: Rolycoly\n|\n|upkeep\n|\n|t:|1798656948\n|switch|p1a: Cufant|Cufant, L7, M|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798656954
+}
