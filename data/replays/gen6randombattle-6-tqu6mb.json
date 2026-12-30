@@ -1,0 +1,12 @@
+{
+	"id": "gen6randombattle-6-tqu6mb",
+	"format": "[Gen 6] Random Battle",
+	"players": [
+		"Bunny Easy",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆0p9o9i8\n|t:|1798598484\n|gametype|singles\n|badge|p1|silver|gen6randombattle|2-2\n|badge|p2|gold|gen6randombattle|1-1\n|player|p1|Bunny Easy|bunny.png|1026\n|player|p2|0p9o9i8|1|1089\n|gen|6\n|tier|[Gen 6] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798598484\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Electrode|Electrode, L88|100/100\n|switch|p2a: Glalie|Glalie, L91, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798598511\n|move|p1a: Electrode|Thunderbolt|p2a: Glalie\n|-crit|p2a: Glalie\n|-damage|p2a: Glalie|54/100\n|move|p2a: Glalie|Spikes|p1a: Electrode\n|-sidestart|p1: Bunny Easy|Spikes\n|\n|-heal|p2a: Glalie|61/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798598515\n|move|p1a: Electrode|Thunderbolt|p2a: Glalie\n|-damage|p2a: Glalie|29/100\n|move|p2a: Glalie|Spikes|p1a: Electrode\n|-sidestart|p1: Bunny Easy|Spikes\n|\n|-heal|p2a: Glalie|35/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798598519\n|move|p1a: Electrode|Thunderbolt|p2a: Glalie\n|-damage|p2a: Glalie|5/100\n|move|p2a: Glalie|Spikes|p1a: Electrode\n|-sidestart|p1: Bunny Easy|Spikes\n|\n|-heal|p2a: Glalie|11/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798598527\n|move|p1a: Electrode|Thunderbolt|p2a: Glalie\n|-damage|p2a: Glalie|0 fnt\n|faint|p2a: Glalie\n|\n|upkeep\n|\n|t:|1798598547\n|switch|p2a: Breloom|Breloom, L82, F|100/100\n|turn|5\n|\n|t:|1798598556\n|move|p1a: Electrode|Volt Switch|p2a: Breloom\n|-resisted|p2a: Breloom\n|-damage|p2a: Breloom|79/100\n|\n|t:|1798598556\n|switch|p1a: Yanmega|Yanmega, L82, M|100/100|[from] Volt Switch\n|move|p2a: Breloom|Bullet Seed|p1a: Yanmega\n|-resisted|p1a: Yanmega\n|-damage|p1a: Yanmega|95/100\n|-resisted|p1a: Yanmega\n|-damage|p1a: Yanmega|89/100\n|-resisted|p1a: Yanmega\n|-damage|p1a: Yanmega|83/100\n|-hitcount|p1a: Yanmega|3\n|-damage|p2a: Breloom|69/100|[from] item: Life Orb\n|\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798598559
+}
