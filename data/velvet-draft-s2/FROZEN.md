@@ -8,3 +8,6 @@ The pool with its prices and bans (`draft-s2.json`) is the one here too.
 Never edit these files without the owner's word. `test/draft-frozen.test.js` fails if anything
 here changes; an agreed change goes in this list, with the new hash in the test.
 For Season 3, copy `data/velvet` again into a new folder and add it to DRAFTS in scripts/setup-config.js.
+
+Agreed changes:
+- 30 Dec 2026: Meloetta from B (40) to A+ (80), by the owner. It was already drafted, so its coach was offered a switch.

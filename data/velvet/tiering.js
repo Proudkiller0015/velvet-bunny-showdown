@@ -281,7 +281,7 @@ const TIERS = {
 	// Breaker, Clear Body, 1.2x Attack above half HP) and Continental Heave, a
 	// 110 power move that ignores Protect and shatters screens. 160 base Attack
 	// with all of that is not a ZU Pokemon any more; it is an Ubers one.
-	regigigas: 'UUber', // tier shift, 30 Dec 2026
+	regigigas: 'Uber', // UUber for a few hours on 30 Dec 2026, then back here: the owner's call
 
 	// Patch 1.7: Extreme Speed on a Guts Obstagoon with Obstruct and Knock Off is a
 	// priority wallbreaker - UU, the owner's call.

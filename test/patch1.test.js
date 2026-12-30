@@ -63,7 +63,7 @@ const log = b => b.log.join('\n');
 // Colossus Unbound is the default; Slow Start is kept, behind it.
 check(Dex.species.get('regigigas').abilities[0] === 'Colossus Unbound', 'Regigigas starts on Colossus Unbound');
 check(Object.values(Dex.species.get('regigigas').abilities).includes('Slow Start'), 'and can still pick Slow Start');
-check(Dex.species.get('regigigas').natDexTier === 'UUber', 'Regigigas is UUber');
+check(Dex.species.get('regigigas').natDexTier === 'Uber', 'Regigigas is Uber');
 
 // Spark Scamper goes first; Shuffle Jab and Hustle Up raise Speed.
 {

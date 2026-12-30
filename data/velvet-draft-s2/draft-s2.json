@@ -431,6 +431,17 @@
    ]
   },
   {
+   "name": "Meloetta",
+   "id": "meloetta",
+   "price": 80,
+   "tier": "A+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/meloetta.png",
+   "types": [
+    "Normal",
+    "Psychic"
+   ]
+  },
+  {
    "name": "Pecharunt",
    "id": "pecharunt",
    "price": 80,
@@ -1839,17 +1850,6 @@
    "types": [
     "Fire",
     "Flying"
-   ]
-  },
-  {
-   "name": "Meloetta",
-   "id": "meloetta",
-   "price": 40,
-   "tier": "B",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/meloetta.png",
-   "types": [
-    "Normal",
-    "Psychic"
    ]
   },
   {

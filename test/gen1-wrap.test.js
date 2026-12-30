@@ -89,7 +89,7 @@ const SLOW = () => mon('Shuckle', ['wrap', 'splash']);
 // Where it is, and what is left alone.
 const row = (mod, id) => { const m = Dex.mod(mod).moves.get(id); return [m.volatileStatus, m.accuracy, m.basePower].join(); };
 check(row('gen9rp', 'wrap') === 'wraphold,85,15', 'RP has it');
-check(Dex.formats.get('gen9rpdraft').mod === 'gen9rp', 'so has the draft');
+check(row(Dex.formats.get('gen9rpdraft').mod, 'wrap') === 'wraphold,85,15', 'so has the draft');
 check(row('gen9', 'wrap') === 'partiallytrapped,90,15', 'the official games keep theirs');
 check(['bind', 'clamp', 'firespin', 'whirlpool', 'infestation', 'sandtomb'].every(id => row('gen9rp', id) === row('gen9', id)), 'Fire Spin and the others are as they were');
 check(row('gen1rp', 'wrap') === row('gen1', 'wrap'), "Gen 1's own is its own");
