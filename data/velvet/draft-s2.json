@@ -249,17 +249,6 @@
    ]
   },
   {
-   "name": "Raging Bolt",
-   "id": "ragingbolt",
-   "price": 100,
-   "tier": "S",
-   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ragingbolt.png",
-   "types": [
-    "Electric",
-    "Dragon"
-   ]
-  },
-  {
    "name": "Gothitelle",
    "id": "gothitelle",
    "price": 100,
@@ -1376,6 +1365,17 @@
    "types": [
     "Poison",
     "Ground"
+   ]
+  },
+  {
+   "name": "Raging Bolt",
+   "id": "ragingbolt",
+   "price": 50,
+   "tier": "B+",
+   "sprite": "https://play.pokemonshowdown.com/sprites/home-centered/ragingbolt.png",
+   "types": [
+    "Electric",
+    "Dragon"
    ]
   },
   {

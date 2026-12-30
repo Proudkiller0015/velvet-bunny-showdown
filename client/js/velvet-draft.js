@@ -42,7 +42,6 @@ window.VelvetDraft = {
 				"greattusk",
 				"samurotthisui",
 				"chandelure",
-				"ragingbolt",
 				"gothitelle",
 				"blissey",
 				"ampharosmega"
@@ -166,6 +165,7 @@ window.VelvetDraft = {
 				"buzzwole",
 				"heatran",
 				"nidoqueen",
+				"ragingbolt",
 				"metagross",
 				"clefablemega",
 				"banette",
