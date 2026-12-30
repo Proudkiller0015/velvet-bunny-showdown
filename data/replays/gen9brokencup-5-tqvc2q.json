@@ -1,0 +1,12 @@
+{
+	"id": "gen9brokencup-5-tqvc2q",
+	"format": "[Gen 9] Broken Cup",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1798652028\n|gametype|singles\n|player|p1|GospelBillie|265|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Broken Cup\n|rule|HP Percentage Mod: HP is shown in percentages\n|\n|t:|1798652028\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Archeops|Archeops, L71, M|100/100\n|switch|p2a: Gogoat|Gogoat, L72, M|100/100\n|-ability|p2a: Gogoat|Comatose\n|-item|p2a: Gogoat|Air Balloon\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798652036\n|-terastallize|p2a: Gogoat|Flying\n|move|p1a: Archeops|Mist Ball|p2a: Gogoat\n|-damage|p2a: Gogoat|76/100\n|-enditem|p2a: Gogoat|Air Balloon\n|move|p2a: Gogoat|Zing Zap|p1a: Archeops\n|-supereffective|p1a: Archeops\n|-damage|p1a: Archeops|70/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798652051\n|switch|p1a: Electivire|Electivire, L72, F|100/100\n|move|p2a: Gogoat|Zing Zap|p1a: Electivire\n|-resisted|p1a: Electivire\n|-damage|p1a: Electivire|88/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798652055\n|switch|p2a: Sandy Shocks|Sandy Shocks, L70|100/100\n|move|p1a: Electivire|Waterfall|p2a: Sandy Shocks\n|-supereffective|p2a: Sandy Shocks\n|-damage|p2a: Sandy Shocks|55/100\n|-damage|p1a: Electivire|72/100|[from] item: Rocky Helmet|[of] p2a: Sandy Shocks\n|\n|upkeep\n|turn|4\n|\n|t:|1798652060\n|move|p1a: Electivire|Power Whip|p2a: Sandy Shocks\n|-supereffective|p2a: Sandy Shocks\n|-damage|p2a: Sandy Shocks|0 fnt\n|-damage|p1a: Electivire|55/100|[from] item: Rocky Helmet|[of] p2a: Sandy Shocks\n|faint|p2a: Sandy Shocks\n|\n|upkeep\n|\n|t:|1798652061\n|switch|p2a: Haxorus|Haxorus, L72, M|100/100\n|turn|5\n|\n|t:|1798652063\n|move|p1a: Electivire|Nature's Madness|p2a: Haxorus\n|-damage|p2a: Haxorus|50/100\n|move|p2a: Haxorus|Explosion|p1a: Electivire\n|-damage|p1a: Electivire|0 fnt\n|faint|p2a: Haxorus\n|faint|p1a: Electivire\n|\n|upkeep\n|\n|t:|1798652068\n|switch|p1a: Sharpedo|Sharpedo-Mega, L71, F|100/100\n|switch|p2a: Genesect|Genesect-Shock, L69|100/100\n|-ability|p2a: Genesect|Intimidate|boost\n|-unboost|p1a: Sharpedo|atk|1\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798652068
+}
