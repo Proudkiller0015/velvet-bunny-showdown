@@ -340,10 +340,18 @@ const MOVES = {
 			if (id === 'BasePower' && effect.id === 'prog') powers.push(relay);
 			return read.call(this, id, target, source, effect, relay, ...rest);
 		};
-		for (let i = 0; i < 6; i++) turn(b);
+		const heal = () => b.foe.sethp(b.foe.maxhp);
+		for (let i = 0; i < 6; i++) { heal(); turn(b); }
+		heal();
 		turn(b, 'move 2');
 		turn(b, 'move 1');
-		is(powers, [40, 80, 120, 160, 200, 200, 40], 'the power of each');
+		is(powers, [80, 120, 160, 200, 240, 240, 240], 'the power of each, whatever is in between');
+		const back = fight([who('kora', ['prog']), who('cuane', ['splash'])], foe(['recover', 'splash']));
+		turn(back);
+		turn(back);
+		turn(back, 'switch 2');
+		turn(back, 'switch 2');
+		is(back.p1.active[0].volatiles.prog, undefined, 'from the start again when it has left');
 	},
 	larpbeam() {
 		const b = fight(who('justin', ['larpbeam']), mon('Registeel', ['calmmind', 'splash'], { evs: { hp: 252, atk: 0, def: 0, spa: 0, spd: 252, spe: 0 } }));

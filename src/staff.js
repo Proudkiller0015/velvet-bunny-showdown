@@ -93,14 +93,20 @@ const METHODS = proto => {
 			this.staffState = state;
 			// The log names each of W Seed's abilities as it does something; none of them is the one it has.
 			for (const mon of [state.mine, state.opponent].flatMap(side => Object.values(side || {}))) if (mon && mon.species === 'Ferroseed') mon.ability = 'Every Ability';
+			// How often Prog? has been used since it came in. (Whoever comes in is a new one to the state.)
+			for (const mon of [state.mine, state.opponent].flatMap(side => Object.values(side || {}))) {
+				if (!mon || mon.lastMove !== 'Prog?' || mon.progTurn === mon.lastMoveTurn) continue;
+				mon.progs = (mon.progs || 0) + 1;
+				mon.progTurn = mon.lastMoveTurn;
+			}
 			return proto.decide.call(this, request, state);
 		},
 
-		/** How often in a row Prog? has been used up to now. */
+		/** How often Prog? has been used up to now, by whoever is there. */
 		progs(theirs) {
 			const state = this.staffState;
-			const [kora] = Object.values((state && (theirs ? state.opponent : state.mine)) || {}).filter(mon => mon && mon.lastMove === 'Prog?' && mon.lastMoveTurn === state.turn - 1);
-			return kora ? kora.repeat || 1 : 0;
+			const [kora] = Object.values((state && (theirs ? state.opponent : state.mine)) || {}).filter(mon => mon && mon.progs);
+			return kora ? kora.progs : 0;
 		},
 
 		/** What type W Seed is by now: terrain, its own moves and hits change it, which everybody sees. */
@@ -134,7 +140,7 @@ const METHODS = proto => {
 			let scale = 1;
 			// (Its own Fairy moves the calculator does; everybody else's are stronger too.)
 			if (defender.ability === 'Eternal Aura' && move.type === 'Fairy' && !['Eternal Aura', 'Every Ability'].includes(attacker.ability)) scale = 5448 / 4096;
-			if (move.id === 'prog') scale = Math.min(5, this.progs(!!attacker.velvetFoe) + 1);
+			if (move.id === 'prog') scale = Math.min(240, 80 + 40 * this.progs(!!attacker.velvetFoe)) / 80;
 			if (move.id === 'weightedswing' && field.isGravity) scale = 1.5;
 			// (What the type chart does to these two, the calculator takes from the move's one type.)
 			if (move.id === 'queenbeamathome') scale = effect(dex, 'Dark', types);

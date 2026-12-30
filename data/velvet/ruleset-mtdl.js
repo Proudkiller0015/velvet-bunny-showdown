@@ -449,24 +449,23 @@ const MOVES = {
 		desc: 'This move has +1 priority. Under Gravity its power is multiplied by 1.5.',
 	},
 	prog: {
-		name: 'Prog?', type: 'Water', category: 'Special', basePower: 40, accuracy: 100, pp: 15,
+		name: 'Prog?', type: 'Water', category: 'Special', basePower: 80, accuracy: 100, pp: 15,
 		flags: { protect: 1, mirror: 1 },
 		basePowerCallback(pokemon, target, move) {
 			pokemon.addVolatile('prog');
-			return Math.min(200, move.basePower * pokemon.volatiles['prog'].uses);
+			return Math.min(240, move.basePower + 40 * (pokemon.volatiles['prog'].uses - 1));
 		},
 		condition: {
-			duration: 2,
+			noCopy: true,
 			onStart() {
 				this.effectState.uses = 1;
 			},
 			onRestart() {
 				this.effectState.uses++;
-				this.effectState.duration = 2;
 			},
 		},
-		shortDesc: 'Power 40, then 80, 120, 160 and 200 when used several turns in a row.',
-		desc: 'This move has 40 power, and 40 more for each turn in a row in which the user has hit with it, up to 200.',
+		shortDesc: 'Power 80, and 40 more each time it hits, up to 240, until the user leaves.',
+		desc: 'This move has 80 power, and 40 more for each time the user has hit with it since it came in, up to 240. Other moves in between change nothing; leaving the field does.',
 	},
 	larpbeam: {
 		name: 'Larp Beam', type: 'Ghost', category: 'Special', basePower: 120, accuracy: 100, pp: 10,
