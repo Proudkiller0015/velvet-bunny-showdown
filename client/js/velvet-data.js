@@ -742,10 +742,37 @@
 		if (!installClientTag() && tries < 120) setTimeout(function () { tagWhenReady(tries + 1); }, 500);
 	})(0);
 
+	/*
+	 * Whether a table still lacks a row of ours. Looking up something the client does not know leaves a
+	 * row behind that says so (`exists: false`), and a saved team is drawn while the scripts are still
+	 * coming in. "Is there a row" then skipped ours for good: Mega Flygon X had no stats, its stone and
+	 * Azelf's Resolute Strike were raw ids, and Showdex closed when it Mega Evolved (31 Dec 2026).
+	 */
+	var stale = false;
+	function missing(table, id) {
+		if (table[id] && table[id].exists === false) stale = true;
+		return !table[id] || table[id].exists === false;
+	}
+	/** Forget what was answered from those rows, and draw an open team again. */
+	function forgetStale() {
+		if (!stale) return;
+		stale = false;
+		window.BattlePokedexAltForms = {};
+		var room = window.app && window.app.rooms && window.app.rooms.teambuilder;
+		var dexes = [];
+		for (var id in (window.Dex && window.Dex.moddedDexes) || {}) dexes.push(window.Dex.moddedDexes[id]);
+		if (room && room.curTeam && room.curTeam.dex) dexes.push(room.curTeam.dex);
+		dexes.forEach(function (dex) {
+			if (dex && dex.cache) dex.cache = { Moves: {}, Items: {}, Abilities: {}, Species: {}, Types: {} };
+		});
+		// (Not while somebody is typing in it.)
+		try { if (room && room.curTeam && !room.curSet && room.update) room.update(); } catch (e) { /* the next click draws it */ }
+	}
+
 	function install() {
 		if (typeof window.BattlePokedex === 'undefined') return false;
 
-		for (var id in SPECIES) if (!window.BattlePokedex[id]) window.BattlePokedex[id] = SPECIES[id];
+		for (var id in SPECIES) if (missing(window.BattlePokedex, id)) window.BattlePokedex[id] = SPECIES[id];
 		// Whole new Pokemon (Makuro, Raishin): their rows are generated from the server's
 		// dex by scripts/build-buffs.js, like everything else that is ours.
 		var fresh = (window.VelvetBuffs && window.VelvetBuffs.newSpecies) || {};
@@ -758,10 +785,10 @@
 		var icons = window.BattlePokemonIconIndexes;
 		if (icons) for (var ic in ICON_OF) if (icons[ic] === undefined && icons[ICON_OF[ic]] !== undefined) icons[ic] = icons[ICON_OF[ic]];
 		if (window.BattleMovedex) {
-			for (var m in MOVES) if (!window.BattleMovedex[m]) window.BattleMovedex[m] = MOVES[m];
+			for (var m in MOVES) if (missing(window.BattleMovedex, m)) window.BattleMovedex[m] = MOVES[m];
 		}
 		if (window.BattleAbilities) {
-			for (var a in ABILITIES) if (!window.BattleAbilities[a]) window.BattleAbilities[a] = ABILITIES[a];
+			for (var a in ABILITIES) if (missing(window.BattleAbilities, a)) window.BattleAbilities[a] = ABILITIES[a];
 		}
 
 		// Light Ball works on her too, and the builder floats an item to the top of
@@ -791,6 +818,7 @@
 		var cutIn = installCutMoves();
 		var listIn = installPokemonOrder();
 		var buffsIn = installBuffs();
+		forgetStale();
 		var abilitiesIn = installBuffedAbilities();
 		var itemIn = installItemIcon();
 		var sigItemIn = installSignatureItem();
@@ -2913,15 +2941,15 @@
 
 		// The rows the CDN has no idea about.
 		if (window.BattleMovedex) {
-			for (var m in buffs.moves) if (!window.BattleMovedex[m]) window.BattleMovedex[m] = buffs.moves[m];
+			for (var m in buffs.moves) if (missing(window.BattleMovedex, m)) window.BattleMovedex[m] = buffs.moves[m];
 			correct(window.BattleMovedex, buffs.overrides && buffs.overrides.moves, 'BattleMovedex');
 		} else ready = false;
 		if (window.BattleAbilities) {
-			for (var a in buffs.abilities) if (!window.BattleAbilities[a]) window.BattleAbilities[a] = buffs.abilities[a];
+			for (var a in buffs.abilities) if (missing(window.BattleAbilities, a)) window.BattleAbilities[a] = buffs.abilities[a];
 			correct(window.BattleAbilities, buffs.overrides && buffs.overrides.abilities, 'BattleAbilities');
 		} else ready = false;
 		if (window.BattleItems) {
-			for (var i in buffs.items) if (!window.BattleItems[i]) window.BattleItems[i] = buffs.items[i];
+			for (var i in buffs.items) if (missing(window.BattleItems, i)) window.BattleItems[i] = buffs.items[i];
 		} else ready = false;
 
 		// Base stats this server restored (Cresselia's Generation 8 defences).
