@@ -91,6 +91,10 @@ OUR_ITEMS.push(...require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'reveal-g
 const minior = require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'minior.js'));
 OUR_ITEMS.push(...minior.ITEM_IDS);
 OUR_ABILITIES.push(...minior.ABILITY_IDS);
+// Mega Flygon X and Y (data/velvet/flygon.js).
+const flygon = require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'flygon.js'));
+OUR_ITEMS.push(...flygon.ITEM_IDS);
+OUR_ABILITIES.push(...flygon.ABILITY_IDS);
 for (const buff of Object.values(Buffs)) {
 	for (const name of buff.moves || []) {
 		const move = Dex.moves.get(name);
@@ -288,6 +292,7 @@ const OUR_MEGAS = {
 	[Dex.species.get(halloween.FORME).id]: Dex.species.get(halloween.FORME).tier,
 	[Dex.species.get(christmas.FORME).id]: Dex.species.get(christmas.FORME).tier,
 	[Dex.species.get(minior.FORME).id]: Dex.species.get(minior.FORME).tier,
+	...Object.fromEntries(flygon.FORMES.map(f => [f.id, Dex.species.get(f.id).tier])),
 };
 // Species this server made legal and tiered in its own formats-data (Eternamax: AG).
 const OUR_FORMATS = require(path.join(PACKAGE, 'dist', 'data', 'velvet', 'formats-data.js')).FormatsData;
@@ -419,6 +424,7 @@ for (const id of Object.keys(OUR_MEGAS)) search.push([id, 'pokemon', offsetsFor(
 const searchAliases = [];
 for (const [alias, at] of halloween.SEARCH_ALIASES || []) searchAliases.push([alias, 'pokemon', Dex.species.get(halloween.FORME).id, at]);
 searchAliases.push(['megaminior', 'pokemon', 'miniormega', 0]);
+for (const f of flygon.FORMES) searchAliases.push(['megaflygon' + f.id.slice(-1), 'pokemon', f.id, 0]);
 for (const [alias, at] of christmas.SEARCH_ALIASES || []) searchAliases.push([alias, 'pokemon', Dex.species.get(christmas.FORME).id, at]);
 for (const [alias, at] of missingno.SEARCH_ALIASES || []) searchAliases.push([alias, 'pokemon', missingno.ID, at]);
 for (const [alias, target, at] of collab.SEARCH_ALIASES || []) searchAliases.push([alias, 'pokemon', target, at]);

@@ -54,6 +54,8 @@ const NewItems = require('./new-items.js');
 const RevealGlass = require('./reveal-glass.js');
 // Mega Minior, the Miniorite and Meteor Storm.
 const Minior = require('./minior.js');
+// Mega Flygon X (Arena Trap) and, once it has a sprite, Mega Flygon Y (Desert Song).
+const Flygon = require('./flygon.js');
 // Old-generation Belly Drum and recharge rules.
 const Classic = require('./classic-mechanics.js');
 // Help for stall: Caretaker.
@@ -109,10 +111,11 @@ exports.pokedex = data => {
 	ChampionsUpdate.pokedex(data);
 	RevealGlass.pokedex(data);
 	Minior.pokedex(data);
+	Flygon.pokedex(data);
 	buffedPokedex = data;
 	buffWhatWeHave();
 };
-exports.abilities = data => ChampionsUpdate.abilities(Minior.abilities(Touhou.abilities(Collab.abilities(Gourgeist.abilities(CreationTrio.abilities(Stall.abilities(AbyssShrine.abilities(Missingno.abilities(Christmas.abilities(Halloween.abilities(require('./balance-patch-1.js').patchAbsorbers(patchAbilities(unnerfAbilities(Object.assign(data, Abilities)))))))))))))));
+exports.abilities = data => Flygon.abilities(ChampionsUpdate.abilities(Minior.abilities(Touhou.abilities(Collab.abilities(Gourgeist.abilities(CreationTrio.abilities(Stall.abilities(AbyssShrine.abilities(Missingno.abilities(Christmas.abilities(Halloween.abilities(require('./balance-patch-1.js').patchAbsorbers(patchAbilities(unnerfAbilities(Object.assign(data, Abilities))))))))))))))));
 let moveTable = null;
 exports.moves = data => {
 	moveTable = ChampionsUpdate.moves(Gen1Wrap.moves(CorrosiveGas.moves(Touhou.moves(Collab.moves(Gourgeist.moves(CreationTrio.moves(Classic.moves(Frostbite.moves(AbyssShrine.moves(Missingno.moves(Christmas.moves(Halloween.moves(patchMoves(unnerfMoves(Object.assign(data, Moves))))))))))))))));
@@ -124,6 +127,7 @@ exports.formatsData = data => {
 	Halloween.formatsData(data);
 	Christmas.formatsData(data);
 	Minior.formatsData(data);
+	Flygon.formatsData(data);
 	Missingno.formatsData(data);
 	AbyssShrine.formatsData(data);
 	Collab.formatsData(data);
@@ -190,6 +194,7 @@ exports.items = data => {
 	NewItems.items(data);
 	RevealGlass.items(data);
 	Minior.items(data);
+	Flygon.items(data);
 	Touhou.items(data);
 	return data;
 };

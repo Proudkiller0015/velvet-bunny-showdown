@@ -90,6 +90,16 @@ const FIXED = {
 		nature: 'Timid',
 		evs: { hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 252 },
 	}],
+	// Special, with Desert Song's Ground moves: Flygon's own sets are physical.
+	flygonmegay: [{
+		role: 'Fast Attacker',
+		core: ['Earth Power', 'Bug Buzz', 'Draco Meteor'],
+		movepool: ['Earth Power', 'Bug Buzz', 'Draco Meteor', 'Dragon Pulse', 'Fire Blast', 'Roost', 'U-turn'],
+		abilities: ['Levitate'],
+		item: 'Flygonite Y',
+		nature: 'Timid',
+		evs: { hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 252 },
+	}],
 };
 
 /** Every move a species can learn, prevolutions and base forme included. */

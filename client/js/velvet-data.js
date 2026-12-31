@@ -226,6 +226,14 @@
 		builder: 'background-image:url(#SPRITES#minior-mega.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
 		shinyBuilder: 'background-image:url(#SPRITES#minior-mega-shiny.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
 	};
+	// Mega Flygon X (31 Dec 2026): the designer's own 128px pictures; the back is the front turned round.
+	ART.flygonmegax = {
+		still: { front: ['flygon-megax.png', 128, 128], back: ['flygon-megax-back.png', 128, 128] },
+		shiny: { still: { front: ['flygon-megax-shiny.png', 128, 128], back: ['flygon-megax-back-shiny.png', 128, 128] } },
+		icon: 'flygon-megax-icon.png',
+		builder: 'background-image:url(#SPRITES#flygon-megax.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
+		shinyBuilder: 'background-image:url(#SPRITES#flygon-megax-shiny.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
+	};
 	// Makuro and Raishin (data/velvet/abyss-shrine.js): pixelized from the owner's art
 	// onto standard 96x96 canvases, standing where a gen 5 sprite stands. The back is
 	// the front turned round until a real back view is drawn.
@@ -549,6 +557,24 @@
 			isMega: true,
 			battleOnly: "Minior",
 			tier: "UUBL",
+		},
+		// Mega Flygon X (data/velvet/flygon.js).
+		flygonmegax: {
+			num: 330,
+			name: "Flygon-Mega-X",
+			baseSpecies: "Flygon",
+			forme: "Mega-X",
+			types: ["Ground", "Dragon"],
+			baseStats: { hp: 80, atk: 180, def: 110, spa: 60, spd: 80, spe: 110 },
+			abilities: { 0: "Arena Trap" },
+			heightm: 2,
+			weightkg: 82,
+			color: "Green",
+			eggGroups: ["Bug", "Dragon"],
+			requiredItem: "Flygonite X",
+			isMega: true,
+			battleOnly: "Flygon",
+			tier: "OU",
 		},
 
 		// Reachable only by a Nuzleaf fainting with a Broken Pact, so the
