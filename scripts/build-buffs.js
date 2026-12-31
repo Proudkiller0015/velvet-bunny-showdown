@@ -391,7 +391,7 @@ for (const id of ['normalgem', ...require(path.join(PACKAGE, 'dist', 'data', 've
 }
 // The Water and Moon Stones change Hecatia's body (data/velvet/touhou.js).
 // Shed Shell can't be knocked off and dodges Pursuit (data/velvet/new-items.js).
-for (const id of ['waterstone', 'moonstone', 'shedshell']) overrides.items[id] = itemRow(Dex.items.get(id));
+for (const id of ['waterstone', 'moonstone', 'shedshell', ...(CHANGED.items || [])]) overrides.items[id] = itemRow(Dex.items.get(id));
 
 /*
  * The "awakened" search term: every Pokemon with one of our signature

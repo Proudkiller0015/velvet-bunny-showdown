@@ -1476,7 +1476,9 @@ function throwBall(battle, pokemon, ballId, sure = false, fail = false) {
  * own, so the past-gen RP tiers are already covered.
  */
 // The Warped Hourglass (8 turns of Trick Room) too: banned under Ubers (the owner, 30 Dec 2026).
-const UBERS_ONLY_ITEM = { banlist: ['Broken Pact', 'Warped Hourglass'] };
+// Soul Dew with its old 1.5x (data/velvet/unnerfs.js) as well (the owner, 31 Dec 2026); Generations 4 to 6 ban it from OU themselves, and in 3 the Latis are Uber.
+const SOUL_DEW = 'Soul Dew';
+const UBERS_ONLY_ITEM = { banlist: ['Broken Pact', 'Warped Hourglass', SOUL_DEW] };
 
 /* Assigned inside the list below; RP Wild Double Encounter borrows its handlers. */
 let WILD;
@@ -1986,9 +1988,9 @@ exports.Formats = [
 		column: 1,
 	},
 	rpTier('Ubers', '[Gen 8] National Dex Ubers', { gen: 8, rules: UNBAN_DYNAMAX }),
-	rpTier('OU', '[Gen 8] National Dex', { gen: 8, onBegin: underUberGimmicks }),
+	rpTier('OU', '[Gen 8] National Dex', { gen: 8, onBegin: underUberGimmicks, banlist: [SOUL_DEW] }),
 	rpTier('Ubers', '[Gen 7] Ubers', { gen: 7 }),
-	rpTier('OU', '[Gen 7] OU', { gen: 7 }),
+	rpTier('OU', '[Gen 7] OU', { gen: 7, banlist: [SOUL_DEW] }),
 	rpTier('Ubers', '[Gen 6] Ubers', { gen: 6 }),
 	rpTier('OU', '[Gen 6] OU', { gen: 6 }),
 	rpTier('Ubers', '[Gen 5] Ubers', { gen: 5 }),

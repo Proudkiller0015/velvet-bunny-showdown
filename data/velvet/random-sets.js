@@ -347,6 +347,14 @@ function installRandomSets() {
 		if (isRp(this) && ours(species) && ITEMS[species.id]) return ITEMS[species.id];
 		return item.apply(this, arguments);
 	};
+	// Soul Dew is an Ubers item in RP (1.5x Sp. Atk and Sp. Def, unnerfs.js), and the generator hands it to every Lati with a status move.
+	const first = RandomTeams.prototype.getPriorityItem;
+	if (first) {
+		RandomTeams.prototype.getPriorityItem = function () {
+			const got = first.apply(this, arguments);
+			return got === 'Soul Dew' && isRp(this) ? 'Life Orb' : got;
+		};
+	}
 
 	return true;
 }

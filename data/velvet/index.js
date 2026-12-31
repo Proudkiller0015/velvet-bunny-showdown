@@ -29,7 +29,7 @@ const { patchItems } = require('./items.js');
 const { applyBuffs } = require('./buffs.js');
 const { applyZaMegas, applyZaStones } = require('./za-megas.js');
 const { applyTiers } = require('./tiering.js');
-const { unnerfMoves, unnerfAbilities, unnerfSpecies } = require('./unnerfs.js');
+const { unnerfMoves, unnerfAbilities, unnerfSpecies, unnerfItems } = require('./unnerfs.js');
 // Halloween 2026: the Witching Hour Mega Banette skin, its stone, ability and signature.
 const Halloween = require('./halloween.js');
 // Christmas 2026: Mega Delibird, the Delibirdite and Present Power.
@@ -182,6 +182,7 @@ function teachHerEverything() {
 // its Fling and its sprite across and keeping them in step forever.
 exports.items = data => {
 	patchItems(data);
+	unnerfItems(data);
 	// The Z-A Mega stones, which are their own data file and their own refusal:
 	// National Dex reads an item's nonstandard flag directly, so a stone left
 	// marked 'Future' is refused however legal the Mega holding it is.

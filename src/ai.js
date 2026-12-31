@@ -1412,6 +1412,12 @@ class BattleAI {
 				// Scarlet Sisters (Remilia and Flandre, touhou.js): 1.5x Attack and Sp. Atk. The
 				// calculator has no ability like it, so the damage is scaled.
 				if (String(attacker.ability || '') === 'Scarlet Sisters' && move.category !== 'Status') scale *= 1.5;
+				// Soul Dew is Gen 6's 1.5x Sp. Atk and Sp. Def in RP again, but for the draft; the calculator's is 1.2x Dragon and Psychic.
+				if (gen.num >= 7 && /^gen\d+rp/.test(this.format || '') && this.format !== 'gen9rpdraft' && move.category === 'Special') {
+					const dewy = mon => mon.item === 'Soul Dew' && /^Lati[ao]s/.test(mon.name);
+					if (dewy(attacker)) scale *= /^(Dragon|Psychic)$/.test(move.type) ? 1.5 / 1.2 : 1.5;
+					if (dewy(defender) && !/^(Psyshock|Psystrike|Secret Sword)$/.test(move.name)) scale /= 1.5;
+				}
 				// Transistor is Gen 8's 1.5x here (data/velvet/unnerfs.js); the calculator's Gen 9 is 1.3x.
 				if (String(attacker.ability || '') === 'Transistor' && move.type === 'Electric') scale *= 1.5 / 1.3;
 				/*

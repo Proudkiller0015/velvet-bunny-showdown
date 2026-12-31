@@ -326,7 +326,31 @@ function unnerfSpecies(Pokedex) {
 	return Pokedex;
 }
 
+/**
+ * Soul Dew as it was until Generation 6: 1.5x Sp. Atk and Sp. Def, not 1.2x Dragon and Psychic power (the owner,
+ * 31 Dec 2026). For Ubers and up: SOUL_DEW in config/custom-formats.js bans it below. The Season 2 draft plays on
+ * its own copy of this folder and keeps the 1.2x one.
+ */
+function unnerfItems(Items) {
+	const dew = Items.souldew;
+	if (!dew) return Items;
+	const its = pokemon => pokemon.baseSpecies.num === 380 || pokemon.baseSpecies.num === 381;
+	const { onBasePower, onBasePowerPriority, ...rest } = dew;
+	Items.souldew = {
+		...rest,
+		onModifySpAPriority: 1,
+		onModifySpA(spa, pokemon) { if (its(pokemon)) return this.chainModify(1.5); },
+		onModifySpDPriority: 2,
+		onModifySpD(spd, pokemon) { if (its(pokemon)) return this.chainModify(1.5); },
+		shortDesc: 'If held by a Latias/Latios, its Sp. Atk and Sp. Def are 1.5x. Ubers and up only.',
+		desc: 'If held by a Latias/Latios, its Sp. Atk and Sp. Def are 1.5x, as until Generation 6. Banned below Ubers. (RP Draft keeps the newer one: its Dragon- and Psychic-type moves have 1.2x power.)',
+	};
+	return Items;
+}
+exports.unnerfItems = unnerfItems;
+
 exports.CHANGED = {
+	items: ['souldew'],
 	moves: ['darkvoid', ...Object.keys(RECOVERY_PP)],
 	abilities: ['protean', 'libero', 'battlebond', 'normalize', 'transistor', 'galewings', 'aerilate', 'galvanize', 'pixilate', 'refrigerate', 'dragonize'],
 	species: [...new Set([...Object.keys(SPECIES_STATS), ...Object.keys(SPECIES_TYPES), ...Object.keys(SPECIES_ABILITIES)])],
