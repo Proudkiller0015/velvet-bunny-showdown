@@ -1,0 +1,12 @@
+{
+	"id": "gen9rpou-5-tqx8jr",
+	"format": "[Gen 9] RP OU",
+	"players": [
+		"Bunny Stockfish",
+		"SlimeQueenSamantha"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆SlimeQueenSamantha\n|t:|1798742185\n|gametype|singles\n|badge|p2|silver|gen9rpou|2-2\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|SlimeQueenSamantha|queen.png|1444\n|gen|9\n|tier|[Gen 9] RP OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Luxray|\n|poke|p1|Ninetales|\n|poke|p1|Iron Treads|\n|poke|p1|Dragonite|\n|poke|p1|Togekiss|\n|poke|p1|Amoonguss|\n|poke|p2|Flygon|\n|poke|p2|Azelf|\n|poke|p2|Dragonite|\n|poke|p2|Greninja-*|\n|poke|p2|Gholdengo|\n|poke|p2|Volcarona|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798742192\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Dragonite|Dragonite|100/100\n|switch|p2a: Azelf|Azelf|100/100\n|turn|1\n|\n|t:|1798742194\n|move|p2a: Azelf|Taunt|p1a: Dragonite\n|-start|p1a: Dragonite|move: Taunt\n|move|p1a: Dragonite|Outrage|p2a: Azelf\n|-crit|p2a: Azelf\n|-enditem|p2a: Azelf|Focus Sash\n|-damage|p2a: Azelf|1/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798742199\n|move|p2a: Azelf|Explosion|p1a: Dragonite\n|-damage|p1a: Dragonite|9/100\n|faint|p2a: Azelf\n|move|p1a: Dragonite|Outrage|p2: Azelf|[from] lockedmove|[notarget]\n|-fail|p1a: Dragonite\n|\n|upkeep\n|\n|t:|1798742205\n|switch|p2a: Gholdengo|Gholdengo|100/100\n|turn|3\n|\n|t:|1798742207\n|move|p2a: Gholdengo|Shadow Ball|p1a: Dragonite\n|-damage|p1a: Dragonite|0 fnt\n|faint|p1a: Dragonite\n|\n|upkeep\n|\n|t:|1798742208\n|switch|p1a: Ninetales|Ninetales|100/100\n|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Ninetales\n|turn|4\n|\n|t:|1798742225\n|switch|p2a: Flygon|Flygon|100/100\n|move|p1a: Ninetales|Overheat|p2a: Flygon\n|-resisted|p2a: Flygon\n|-damage|p2a: Flygon|62/100\n|-unboost|p1a: Ninetales|spa|2\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798742228
+}
