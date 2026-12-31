@@ -224,6 +224,8 @@ function unnerfAbilities(Abilities) {
 	unnerfAte(Abilities.refrigerate, 'Ice');
 	// Mega Feraligatr's: the same family, missed when the others went back to 1.3x (24 Oct 2026).
 	unnerfAte(Abilities.dragonize, 'Dragon');
+	// Showdown files it under a later game, which nobody checks on a Mega. Flygon has it as itself (31 Dec 2026: every RP tier refused it).
+	if (Abilities.dragonize) Abilities.dragonize.isNonstandard = null;
 	buffNormalize(Abilities.normalize);
 	unnerfProtean(Abilities.protean, 'Protean');
 	unnerfProtean(Abilities.libero, 'Libero');

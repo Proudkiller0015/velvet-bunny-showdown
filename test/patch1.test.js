@@ -440,6 +440,20 @@ for (const [base, mega] of [['Meowstic', 'meowsticmmega'], ['Meowstic-F', 'meows
 	check(hurt < mon.maxhp && mon.hp === Math.min(mon.maxhp, hurt + Math.floor(mon.maxhp / 3)), 'Swampert heals a third when it switches out');
 }
 
+// Showdown marks what comes from a later game, and the validator then says it "does not exist". Nobody asks that of a
+// Mega's ability, but whoever has it as itself couldn't be used with it (Flygon's Dragonize, 31 Dec 2026).
+for (const id of ['gen9rpag', 'gen9rpru', 'gen9rpdraft']) {
+	const v = require('pokemon-showdown').TeamValidator.get(id);
+	const refused = [];
+	for (const s of v.dex.species.all()) {
+		if (s.num <= 0 || s.isNonstandard === 'CAP' || s.battleOnly || s.isMega) continue;
+		for (const name of Object.values(s.abilities)) if (!['Past', null].includes(v.dex.abilities.get(name).isNonstandard)) refused.push(`${s.name}: ${name}`);
+	}
+	check(!refused.length, `${id}: every ability a Pokemon has can be used ${refused.slice(0, 5).join(', ')}`);
+	const said = v.validateTeam([{ name: 'Flygon', species: 'Flygon', ability: 'Dragonize', item: 'Leftovers', moves: ['boomburst'], nature: 'Timid', level: 100, evs: { hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 252 }, ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 } }]) || [];
+	check(!said.some(line => /Flygon/.test(line)), `${id}: Flygon with Dragonize and Boomburst ${said.join(' | ')}`);
+}
+
 // Flygon (the owner, 30 Dec 2026): Dragonize, for a Boomburst that is Dragon-type with STAB.
 {
 	check(Object.values(Dex.species.get('flygon').abilities).includes('Dragonize') && Object.values(Dex.species.get('flygon').abilities).includes('Levitate') && ['trapinch', 'vibrava', 'flygon'].some(id => learns(id, 'boomburst')), 'Flygon: Dragonize beside Levitate, and Boomburst');

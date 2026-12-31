@@ -14,7 +14,7 @@ const { Dex } = require('pokemon-showdown');
 
 const FROZEN = {
 	'velvet-draft-s1': '4d077d6818b5c820c236552cd2dd04604b6f2eb08bcf655814f5f9e037982b86',
-	'velvet-draft-s2': '1bf2619a16f35541dff8294c9064031bacd4a6dd24d530a1c3267d9ac5a18125',
+	'velvet-draft-s2': '61bfb0d96c274e77aa812eced3da4c5a38fc0e01f3d4df87b6d02d88a6516d89',
 };
 
 let pass = 0, fail = 0;
