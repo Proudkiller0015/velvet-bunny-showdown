@@ -51,7 +51,7 @@ const TeamLogic = require('./team-logic');
 // How often a format's bot teams are dedicated stall (see stallTeam).
 const { stallShare } = require('./ladder-defaults');
 const WeatherPlan = require('./weather-plan');
-const { drawStaples, onlySets, ownSet, wear, wholeTeam } = require('./staples');
+const { BANNED_AS, drawStaples, onlySets, ownSet, wear, wholeTeam } = require('./staples');
 // About one built team in seven is a weather team, where the format can field one.
 const WEATHER_SHARE = 0.15;
 
@@ -2013,7 +2013,10 @@ class TeamBuilder {
 				try { this._local = require('../data/velvet/rp-usage.json'); } catch (e2) { this._local = null; }
 			}
 		}
-		return (this._local && this._local.formats && this._local.formats[formatId]) || null;
+		const table = (this._local && this._local.formats && this._local.formats[formatId]) || null;
+		// A Pokemon played here as a Mega since banned (src/staples.js) is no staple without it.
+		for (const name of (table && BANNED_AS[formatId]) || []) delete table[name];
+		return table;
 	}
 
 	threats(ctx) {

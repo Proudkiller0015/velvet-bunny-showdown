@@ -21,8 +21,8 @@ const DESIGNS = [
 		id: 'flygonmegax', name: 'Flygon-Mega-X', forme: 'Mega-X', stone: 'Flygonite X', stoneId: 'flygonitex', num: 3027, ready: true,
 		types: ['Ground', 'Dragon'], ability: 'Arena Trap',
 		baseStats: { hp: 80, atk: 180, def: 110, spa: 60, spd: 80, spe: 110 },
-		// The owner, 31 Dec 2026: 'X OU. I know it's crazy but I'll allow it for a bit'.
-		tier: 'OU', text: 'ability Arena Trap',
+		// The owner, 31 Dec 2026: OU "for a bit", and the same evening "ban mega flygon to uber, way too strong for even UUber".
+		tier: 'Uber', text: 'ability Arena Trap',
 	},
 	{
 		id: 'flygonmegay', name: 'Flygon-Mega-Y', forme: 'Mega-Y', stone: 'Flygonite Y', stoneId: 'flygonitey', num: 3028,

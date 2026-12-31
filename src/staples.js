@@ -2,8 +2,8 @@
 /**
  * Pokemon the owner calls top picks of one of our formats, whatever the numbers say.
  *
- * Usage only knows what has been played: Zamazenta has four games here and Mega Flygon X is
- * days old, but both are top usage picks of RP OU on paper (owner, 31 Dec 2026). Each is
+ * Usage only knows what has been played: Zamazenta has four games here, but on paper it is
+ * a top usage pick of RP OU (owner, 31 Dec 2026). Each is
  * put on this share of the bots' drafted teams, on top of the ordinary draw. `sets` are
  * whole sets to use instead of the builder's own; without them it builds one as usual.
  */
@@ -11,15 +11,6 @@ const FAST = { hp: 4, atk: 252, def: 0, spa: 0, spd: 0, spe: 252 };
 const STAPLES = {
 	gen9rpou: [
 		{ species: 'Zamazenta', share: 0.2 },
-		// Arena Trap keeps in what it can beat. Its own learnset draw gave it Boomburst.
-		{
-			species: 'Flygon', share: 0.2, sets: [
-				{ item: 'Flygonite X', ability: 'Levitate', nature: 'Jolly', evs: FAST, moves: ['Dragon Dance', 'Earthquake', 'Dragon Rush', 'Stone Edge'] },
-				{ item: 'Flygonite X', ability: 'Levitate', nature: 'Jolly', evs: FAST, moves: ['Dragon Dance', 'Earthquake', 'Dragon Rush', 'Fire Punch'] },
-				{ item: 'Flygonite X', ability: 'Levitate', nature: 'Adamant', evs: FAST, moves: ['Dragon Dance', 'Earthquake', 'Dragon Claw', 'Fire Punch'] },
-				{ item: 'Flygonite X', ability: 'Levitate', nature: 'Jolly', evs: FAST, moves: ['Earthquake', 'Dragon Rush', 'First Impression', 'U-turn'] },
-			],
-		},
 		/*
 		 * A nudge, not a place (owner, same day: "i like its teams its original so dont fully
 		 * overwrite em"): these are considered more often - their own team of the day, and what
@@ -57,67 +48,10 @@ const ONLY = {
 const onlySets = (formatId, species) => (ONLY[formatId] || {})[species] || null;
 
 /** Whole teams of the owner's, brought as they are once in a while ("this exact team can be brought by the bot"). */
-const WHOLE = {
-	gen9rpou: [{
-		share: 0.05, team: `
-Flygon @ Flygonite X
-Ability: Levitate
-EVs: 252 Atk / 4 SpD / 252 Spe
-Adamant Nature
-- Earthquake
-- Dragon Claw
-- Fire Punch
-- Dragon Dance
+const WHOLE = {}; // { format: [{ share, team: 'the export' }] }. Theirs of 31 Dec had Mega Flygon X, banned the same evening.
 
-Azelf @ Focus Sash
-Ability: Unbending Will
-EVs: 252 Atk / 252 Spe
-Jolly Nature
-- Resolute Strike
-- Stealth Rock
-- Explosion
-- Taunt
-
-Dragonite @ Heavy-Duty Boots
-Ability: Multiscale
-EVs: 220 HP / 32 Atk / 4 SpD / 252 Spe
-Adamant Nature
-- Dragon Dance
-- Earthquake
-- Dual Wingbeat
-- Ice Punch
-
-Greninja-Bond @ Choice Specs
-Ability: Battle Bond
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Water Shuriken
-- Hydro Pump
-- Dark Pulse
-- Flip Turn
-
-Gholdengo @ Choice Scarf
-Ability: Good as Gold
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Nasty Plot
-- Make It Rain
-- Shadow Ball
-- Trick
-
-Volcarona @ Firium Z
-Ability: Flame Body
-EVs: 252 SpA / 4 SpD / 252 Spe
-Modest Nature
-IVs: 0 Atk
-- Quiver Dance
-- Fire Blast
-- Bug Buzz
-- Hidden Power [Ground]
-`,
-	}],
-};
+/** Pokemon whose games in a format were as a Mega since banned from it: they say nothing about the Pokemon itself. */
+const BANNED_AS = { gen9rpou: ['Flygon'] };
 
 /** One of those teams' text, or null most of the time. */
 function wholeTeam(formatId, rng) {
@@ -144,4 +78,4 @@ function ownSet(formatId, set, rng) {
 const PERFECT = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
 const wear = (set, own) => (own ? Object.assign(set, own, { moves: own.moves.slice(), evs: { ...own.evs }, ivs: { ...PERFECT, ...own.ivs } }) : set);
 
-module.exports = { STAPLES, ONLY, onlySets, WHOLE, wholeTeam, drawStaples, ownSet, wear };
+module.exports = { BANNED_AS, STAPLES, ONLY, onlySets, WHOLE, wholeTeam, drawStaples, ownSet, wear };

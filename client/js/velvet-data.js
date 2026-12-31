@@ -574,7 +574,7 @@
 			requiredItem: "Flygonite X",
 			isMega: true,
 			battleOnly: "Flygon",
-			tier: "OU",
+			tier: "Uber",
 		},
 
 		// Reachable only by a Nuzleaf fainting with a Broken Pact, so the

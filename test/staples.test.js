@@ -19,7 +19,7 @@ const { TeamBuilder } = require('../src/teambuilder');
 			assert.notStrictEqual(set.moves, own.moves, 'the table is never shared');
 		}
 	}
-	for (const { team } of WHOLE.gen9rpou) {
+	for (const { team } of WHOLE.gen9rpou || []) {
 		const six = Teams.import(team);
 		assert.strictEqual(six.length, 6);
 		assert.deepStrictEqual(validator.validateTeam(six) || [], [], "the owner's team is legal");
@@ -64,10 +64,10 @@ const { TeamBuilder } = require('../src/teambuilder');
 	const teams = [];
 	for (const end = Date.now() + 25000; Date.now() < end && teams.length < 40;) teams.push(Teams.unpack(await builder.build('gen9rpou')));
 	const share = f => teams.filter(t => t.some(f)).length / teams.length;
-	const flygon = share(s => s.species === 'Flygon' && s.item === 'Flygonite X');
+	const flygon = share(s => s.species === 'Flygon'); // Mega Flygon X is Uber since 31 Dec 2026
 	const zamazenta = share(s => s.species === 'Zamazenta');
-	console.log(`${teams.length} teams: Mega Flygon X ${Math.round(100 * flygon)}%, Zamazenta ${Math.round(100 * zamazenta)}%`);
-	assert(teams.length >= 8 && flygon + zamazenta > 0.05 && flygon < 0.75 && zamazenta < 0.75);
+	console.log(`${teams.length} teams: Flygon ${Math.round(100 * flygon)}%, Zamazenta ${Math.round(100 * zamazenta)}%`);
+	assert(teams.length >= 8 && zamazenta > 0 && zamazenta < 0.75 && flygon < 0.25);
 	for (const t of teams) {
 		assert.strictEqual(t.length, 6);
 		assert(!validator.validateTeam(t), 'legal');
@@ -75,7 +75,7 @@ const { TeamBuilder } = require('../src/teambuilder');
 			if (s.species === 'Luxray') assert.strictEqual(s.ability, 'Prankster', 'Luxray only with Prankster');
 			if (s.species === 'Raichu') assert.strictEqual(s.item, 'Raichunite X', 'Raichu only as a Mega');
 		}
-		for (const s of t) if (s.species === 'Flygon' && s.item === 'Flygonite X') assert(s.moves.includes('Earthquake') && !s.moves.includes('Boomburst'), s.moves.join('/'));
+		assert(!t.some(s => s.item === 'Flygonite X'), 'Mega Flygon X is banned from RP OU');
 	}
 	console.log('staples: all checks passed');
 	process.exit(0);
