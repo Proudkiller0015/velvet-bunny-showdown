@@ -1,0 +1,12 @@
+{
+	"id": "gen9rpou-11-tqx8jr",
+	"format": "[Gen 9] RP OU",
+	"players": [
+		"Bunny Stockfish",
+		"SlimeQueenSamantha"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆SlimeQueenSamantha\n|t:|1798742797\n|gametype|singles\n|badge|p2|silver|gen9rpou|2-2\n|player|p1|Bunny Stockfish|bunny.png|1332\n|player|p2|SlimeQueenSamantha|queen.png|1486\n|gen|9\n|tier|[Gen 9] RP OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Enamorus-Therian|\n|poke|p1|Raging Bolt|\n|poke|p1|Vaporeon|\n|poke|p1|Clefable|\n|poke|p1|Excadrill|\n|poke|p1|Tinkaton|\n|poke|p2|Flygon|\n|poke|p2|Azelf|\n|poke|p2|Dragonite|\n|poke|p2|Greninja-*|\n|poke|p2|Gholdengo|\n|poke|p2|Volcarona|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798742808\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Tinkaton|Tinkaton|100/100\n|switch|p2a: Azelf|Azelf|100/100\n|-ability|p1a: Tinkaton|Mold Breaker\n|-item|p1a: Tinkaton|Air Balloon\n|turn|1\n|\n|t:|1798742811\n|switch|p1a: Vaporeon|Vaporeon|100/100\n|move|p2a: Azelf|Taunt|p1a: Vaporeon\n|-start|p1a: Vaporeon|move: Taunt\n|\n|upkeep\n|turn|2\n|\n|t:|1798742813\n|move|p2a: Azelf|Stealth Rock|p1a: Vaporeon\n|-sidestart|p1: Bunny Stockfish|move: Stealth Rock\n|move|p1a: Vaporeon|Scald|p2a: Azelf\n|-damage|p2a: Azelf|55/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798742816\n|move|p2a: Azelf|Explosion|p1a: Vaporeon\n|-damage|p1a: Vaporeon|0 fnt\n|faint|p2a: Azelf\n|faint|p1a: Vaporeon\n|\n|upkeep\n|\n|t:|1798742822\n|switch|p2a: Dragonite|Dragonite|100/100\n|switch|p1a: Excadrill|Excadrill|100/100\n|-damage|p1a: Excadrill|97/100|[from] Stealth Rock\n|-ability|p1a: Excadrill|Mold Breaker\n|turn|4\n|\n|t:|1798742825\n|switch|p1a: Tinkaton|Tinkaton|100/100\n|-damage|p1a: Tinkaton|94/100|[from] Stealth Rock\n|-ability|p1a: Tinkaton|Mold Breaker\n|-item|p1a: Tinkaton|Air Balloon\n|move|p2a: Dragonite|Earthquake|p1a: Tinkaton\n|-immune|p1a: Tinkaton\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798742828
+}
