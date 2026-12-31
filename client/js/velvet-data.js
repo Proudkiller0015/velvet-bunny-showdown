@@ -765,6 +765,7 @@
 		dexes.forEach(function (dex) {
 			if (dex && dex.cache) dex.cache = { Moves: {}, Items: {}, Abilities: {}, Species: {}, Types: {} };
 		});
+		redrawTeamIcons();
 		// (Not while somebody is typing in it.)
 		try { if (room && room.curTeam && !room.curSet && room.update) room.update(); } catch (e) { /* the next click draws it */ }
 	}
@@ -2906,7 +2907,24 @@
 				if (window.PS.update) window.PS.update();
 			}
 		} catch (e) { /* the next team change redraws them anyway */ }
+		redrawTeamIcons();
 		return true;
+	}
+	/*
+	 * The same for the classic client, which is the one we serve: its list of teams is drawn before
+	 * this file is in, so a team with Mega Flygon X or Mega Minior kept a "?" for the whole visit.
+	 */
+	function redrawTeamIcons() {
+		try {
+			var teams = window.Storage && window.Storage.teams;
+			if (!teams || !teams.length) return;
+			for (var t = 0; t < teams.length; t++) if (teams[t] && teams[t].iconCache !== '!') teams[t].iconCache = ''; // ('!' is one being edited)
+			var rooms = (window.app && window.app.rooms) || {};
+			var builder = rooms.teambuilder;
+			if (builder && !builder.curTeam && builder.update) builder.update();
+			var home = rooms[''];
+			if (home && home.updateTeams) home.updateTeams();
+		} catch (e) { /* the next team change redraws them anyway */ }
 	}
 	/**
 	 * The buffs: what this server added to Pokemon that already existed.
