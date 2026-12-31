@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-11-tqwj6t",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798718339\n|gametype|singles\n|badge|p1|silver|gen9nationaldexag|2-2\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1401\n|player|p2|Quinjets|265|1462\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Dragapult, F|\n|poke|p1|Toxapex, F|\n|poke|p1|Indeedee, M|\n|poke|p1|Clefable, M|\n|poke|p1|Skarmory, M|\n|poke|p1|Excadrill, F|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, M|\n|poke|p2|Gliscor, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798718347\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Clefable|Clefable, M|100/100\n|switch|p2a: Softpaws|Meowscarada, M|100/100\n|turn|1\n|\n|t:|1798718357\n|move|p2a: Softpaws|Flower Trick|p1a: Clefable\n|-start|p2a: Softpaws|typechange|Grass|[from] ability: Protean\n|-crit|p1a: Clefable\n|-damage|p1a: Clefable|62/100\n|move|p1a: Clefable|Moonblast|p2a: Softpaws\n|-damage|p2a: Softpaws|55/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798718366\n|move|p2a: Softpaws|Flower Trick|p1a: Clefable\n|-crit|p1a: Clefable\n|-damage|p1a: Clefable|24/100\n|move|p1a: Clefable|Moonblast|p2a: Softpaws\n|-damage|p2a: Softpaws|6/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798718368\n|switch|p1a: Skarmory|Skarmory, M|100/100\n|move|p2a: Softpaws|Flower Trick|p1a: Skarmory\n|-resisted|p1a: Skarmory\n|-crit|p1a: Skarmory\n|-damage|p1a: Skarmory|92/100\n|\n|upkeep\n|turn|4\n|\n|t:|1798718372\n|switch|p2a: Gargoyle|Gliscor, F|100/100\n|move|p1a: Skarmory|Body Press|p2a: Gargoyle\n|-resisted|p2a: Gargoyle\n|-damage|p2a: Gargoyle|91/100\n|\n|-status|p2a: Gargoyle|tox|[from] item: Toxic Orb\n|upkeep\n|turn|5\n|\n|t:|1798718373\n|move|p2a: Gargoyle|Stealth Rock|p1a: Skarmory\n|-sidestart|p1: Bunny Stockfish|move: Stealth Rock\n|move|p1a: Skarmory|Iron Defense|p1a: Skarmory\n|-boost|p1a: Skarmory|def|2\n|\n|-heal|p2a: Gargoyle|100/100 tox|[from] ability: Poison Heal\n|upkeep\n|turn|6\n|\n|t:|1798718381\n|switch|p2a: Patrick|Slowking, M|100/100\n|move|p1a: Skarmory|Iron Defense|p1a: Skarmory\n|-boost|p1a: Skarmory|def|2\n|\n|upkeep\n|turn|7\n",
+	"inputlog": null,
+	"uploadtime": 1798718383
+}
