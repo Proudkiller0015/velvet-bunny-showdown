@@ -213,7 +213,8 @@ for (const id of ['dialga', 'palkia', 'giratina']) check(!!Dex.data.Learnsets[id
 	b.makeChoices('move 1', 'move 2');
 	check(b.p2.active[0].hp < b.p2.active[0].maxhp, 'and it goes through Protect');
 }
-for (const [id, bp] of Object.entries({ dragonpulse: 100, icywind: 60, ancientpower: 70, ominouswind: 70, silverwind: 70 })) {
+check(Dex.moves.get('dragonrush').accuracy === 85, 'Dragon Rush has 85% accuracy');
+for (const [id, bp] of Object.entries({ dragonrush: 110, dragonpulse: 100, icywind: 60, ancientpower: 70, ominouswind: 70, silverwind: 70 })) {
 	check(Dex.moves.get(id).basePower === bp, `${Dex.moves.get(id).name} is ${bp} power`);
 }
 

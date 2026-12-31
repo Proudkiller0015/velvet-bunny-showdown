@@ -221,6 +221,8 @@ exports.moves = (data) => {
 	if (data.wickedblow) data.wickedblow = { ...data.wickedblow, basePower: 80 };
 	// Magma Storm: 75% accuracy up to 85% (the owner, 30 Sep 2026).
 	if (data.magmastorm) data.magmastorm = { ...data.magmastorm, accuracy: 85 };
+	// Dragon Rush: 100 power and 75% accuracy up to 110 and 85% (the owner, 31 Dec 2026).
+	if (data.dragonrush) data.dragonrush = { ...data.dragonrush, basePower: 110, accuracy: 85 };
 	// Power buffs (the owner, 10 Oct 2026): Dragon Pulse 85 -> 100, Icy Wind 55 -> 60, and the
 	// three all-stat moves - Ancient Power, Ominous Wind, Silver Wind - 60 -> 70.
 	for (const [id, power] of Object.entries({ dragonpulse: 100, icywind: 60, ancientpower: 70, ominouswind: 70, silverwind: 70 })) {
@@ -295,4 +297,4 @@ const Z_STATUS = {
 exports.Z_STATUS = Z_STATUS;
 
 // For the client's move descriptions (scripts/build-buffs.js): every move this file changes.
-exports.CHANGED_MOVES = ['punishment', 'bellydrum', 'rest', 'sleeptalk', 'hyperbeam', 'gigaimpact', 'blastburn', 'frenzyplant', 'hydrocannon', 'rockwrecker', 'roaroftime', 'prismaticlaser', 'eternabeam', 'meteorassault', 'magmastorm', 'wickedblow', 'twister', 'explosion', 'selfdestruct', 'mistyexplosion', 'dragonpulse', 'icywind', 'ancientpower', 'ominouswind', 'silverwind'];
+exports.CHANGED_MOVES = ['punishment', 'bellydrum', 'rest', 'sleeptalk', 'hyperbeam', 'gigaimpact', 'blastburn', 'frenzyplant', 'hydrocannon', 'rockwrecker', 'roaroftime', 'prismaticlaser', 'eternabeam', 'meteorassault', 'magmastorm', 'dragonrush', 'wickedblow', 'twister', 'explosion', 'selfdestruct', 'mistyexplosion', 'dragonpulse', 'icywind', 'ancientpower', 'ominouswind', 'silverwind'];
