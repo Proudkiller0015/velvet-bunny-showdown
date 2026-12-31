@@ -1086,7 +1086,23 @@ function repairSet(dex, set, options = {}) {
 	tidyMoves();
 	pressUp();
 	unwall();
+	upgrade();
 	return set;
+
+	/*
+	 * Voltaic Lance over Supercell Slam (owner, 31 Dec 2026: "iron hand should NEVER run supercell
+	 * over lance"): the same power, but it never misses, never crashes and makes no contact. The sets
+	 * from Smogon don't know it. Reckless is the one ability that wants the crash.
+	 */
+	function upgrade() {
+		const i = set.moves.findIndex(n => toID(n) === 'supercellslam');
+		if (i < 0 || toID(ability) === 'reckless') return;
+		const lance = dex.moves.get('voltaiclance');
+		if (has('voltaiclance')) {
+			const next = bestAttack(m => m.type !== 'Electric') || bestAttack(() => true);
+			if (next) set.moves[i] = next.name;
+		} else if (learns(lance)) set.moves[i] = lance.name;
+	}
 
 	/*
 	 * Walled by Steel (owner, 12 Oct 2026: "give Florges Hidden Fire, walled by Steel"): a set

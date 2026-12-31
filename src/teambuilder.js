@@ -51,7 +51,7 @@ const TeamLogic = require('./team-logic');
 // How often a format's bot teams are dedicated stall (see stallTeam).
 const { stallShare } = require('./ladder-defaults');
 const WeatherPlan = require('./weather-plan');
-const { drawStaples, ownSet, wear, wholeTeam } = require('./staples');
+const { drawStaples, onlySets, ownSet, wear, wholeTeam } = require('./staples');
 // About one built team in seven is a weather team, where the format can field one.
 const WEATHER_SHARE = 0.15;
 
@@ -1876,6 +1876,8 @@ class TeamBuilder {
 			if (candidates.length >= 18) break;
 			if (candidates.some(c => ctx.dex.species.get(c.species).baseSpecies === species.baseSpecies)) continue;
 			if (weather && WeatherPlan.clashes(ctx.dex, species, weather.name)) continue;
+			// Only worth it with a set of its own (src/staples.js ONLY), which the assembler doesn't hand out.
+			if (onlySets(ctx.id, species.name)) continue;
 			/*
 			 * Hyper offense has no room for a Pokemon that can only wall (Smogon: "no passive
 			 * Pokemon"; Pinkacross: mixing archetypes is the first mistake). A Blissey has no
@@ -2503,11 +2505,16 @@ class TeamBuilder {
 			for (const species of this.candidates(ctx, constraints, rng)) {
 				if (drafted.length >= draft) break;
 				if (drafted.some(t => ctx.dex.species.get(t.species).baseSpecies === species.baseSpecies)) continue;
+				// One that is only worth it as a Mega (src/staples.js ONLY) stays home when the team has its Mega.
+				const only = onlySets(ctx.id, species.name);
+				if (only && this.gimmickOf(ctx, only[0].item) && drafted.some(t => this.gimmickOf(ctx, t.item) === this.gimmickOf(ctx, only[0].item))) continue;
 				const set = this.buildSet(ctx, species, teamHas, rng, constraints);
 				if (set) drafted.push(wear(set, ownSet(ctx.id, set, rng)));
 			}
 			const chosen = this.chooseTeam(ctx, drafted, rng, constraints.archetype, staples);
 			if (this.drafts(ctx, constraints)) this.polish(ctx, chosen, rng, constraints);
+			// It also keeps its stone over a Mega drafted after it.
+			const claims = new Map(chosen.filter(s => onlySets(ctx.id, s.species) && this.gimmickOf(ctx, s.item)).map(s => [this.gimmickOf(ctx, s.item), s]));
 			for (const set of chosen) {
 				if (constraints.uniqueItems && set.item) {
 					/*
@@ -2530,7 +2537,7 @@ class TeamBuilder {
 				 */
 				const gimmick = this.gimmickOf(ctx, set.item);
 				if (gimmick) {
-					if (gimmicksUsed.has(gimmick)) {
+					if (gimmicksUsed.has(gimmick) || (claims.has(gimmick) && claims.get(gimmick) !== set)) {
 						// An item that suits the set (24 Sep 2026): a random one from the list put an Assault Vest on a Stealth Rock Glimmora.
 						const plain = ctx.items.filter(name => !this.gimmickOf(ctx, name) && !usedItems.has(name));
 						set.item = this.fitItem(ctx, set, usedItems) || (plain.length ? pick(rng, plain) : '');

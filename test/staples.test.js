@@ -2,7 +2,7 @@
 // The owner's top picks of RP OU (src/staples.js) and how much our own usage weighs in a draft.
 const assert = require('assert');
 const { Teams, TeamValidator } = require('pokemon-showdown');
-const { STAPLES, WHOLE, wear } = require('../src/staples');
+const { ONLY, STAPLES, WHOLE, wear } = require('../src/staples');
 const { TeamBuilder } = require('../src/teambuilder');
 
 (async () => {
@@ -33,6 +33,34 @@ const { TeamBuilder } = require('../src/teambuilder');
 		entry.share = was;
 		assert.deepStrictEqual(got.map(s => [s.species, s.item, s.moves.length]), six.map(s => [s.species, s.item, 4]));
 	}
+	// Voltaic Lance, never Supercell Slam, wherever the format has it (owner, 31 Dec 2026).
+	const slam = (format, species, ability, extra = []) => {
+		const c = builder.context(format);
+		const set = { name: species, species, ability, item: 'Leftovers', level: 100, moves: ['Supercell Slam', 'Drain Punch', 'Ice Punch', 'Fake Out'].slice(0, 4 - extra.length).concat(extra) };
+		builder.sane(c, c.dex.species.get(species), set, Math.random);
+		return set.moves.map(m => m.toLowerCase().replace(/[^a-z]/g, ''));
+	};
+	let moves = slam('gen9rpou', 'Iron Hands', 'Quark Drive');
+	assert(moves.includes('voltaiclance') && !moves.includes('supercellslam'), moves.join('/'));
+	moves = slam('gen9rpou', 'Iron Hands', 'Quark Drive', ['Voltaic Lance']);
+	assert(moves.length === 4 && moves.filter(m => m === 'voltaiclance').length === 1 && !moves.includes('supercellslam'), moves.join('/'));
+	moves = slam('gen9ou', 'Pawmot', 'Volt Absorb');
+	assert(!moves.includes('voltaiclance'), `the official format has no Voltaic Lance: ${moves.join('/')}`);
+	for (const [species, sets] of Object.entries(ONLY.gen9rpou)) {
+		for (const own of sets) {
+			const set = wear({ name: species, species, level: 100, ivs: { hp: 31, atk: 0, def: 31, spa: 31, spd: 31, spe: 31 } }, own);
+			assert.deepStrictEqual(validator.validateSet(set, {}) || [], [], `${species}: ${own.moves.join('/')}`);
+			assert.strictEqual(set.ivs.atk, 31, 'a physical set hits with full Attack');
+		}
+	}
+	let hands = 0;
+	for (let i = 0; i < 40; i++) {
+		const set = await Promise.resolve(builder.buildSet(ctx, ctx.dex.species.get('Iron Hands'), {}, Math.random, {}));
+		if (!set) continue;
+		hands++;
+		assert(!set.moves.some(m => m.toLowerCase().replace(/[^a-z]/g, '') === 'supercellslam'), set.moves.join('/'));
+	}
+	assert(hands > 20, `${hands} Iron Hands sets`);
 	const teams = [];
 	for (const end = Date.now() + 25000; Date.now() < end && teams.length < 40;) teams.push(Teams.unpack(await builder.build('gen9rpou')));
 	const share = f => teams.filter(t => t.some(f)).length / teams.length;
@@ -43,6 +71,10 @@ const { TeamBuilder } = require('../src/teambuilder');
 	for (const t of teams) {
 		assert.strictEqual(t.length, 6);
 		assert(!validator.validateTeam(t), 'legal');
+		for (const s of t) {
+			if (s.species === 'Luxray') assert.strictEqual(s.ability, 'Prankster', 'Luxray only with Prankster');
+			if (s.species === 'Raichu') assert.strictEqual(s.item, 'Raichunite X', 'Raichu only as a Mega');
+		}
 		for (const s of t) if (s.species === 'Flygon' && s.item === 'Flygonite X') assert(s.moves.includes('Earthquake') && !s.moves.includes('Boomburst'), s.moves.join('/'));
 	}
 	console.log('staples: all checks passed');

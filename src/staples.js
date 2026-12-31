@@ -36,6 +36,26 @@ const STAPLES = {
 	],
 };
 
+/*
+ * Pokemon that are only worth a place one way (owner, 31 Dec 2026: "raichu and luxray (non
+ * prankster/non mega) is pretty troll"). However the builder drew them, they get one of these.
+ */
+const BULKY = { hp: 252, atk: 252, def: 0, spa: 0, spd: 4, spe: 0 };
+const ONLY = {
+	gen9rpou: {
+		Luxray: [
+			{ item: 'Leftovers', ability: 'Prankster', nature: 'Adamant', evs: BULKY, moves: ['Gleamstalk', 'Voltaic Lance', 'Knock Off', 'Parting Shot'] },
+			{ item: 'Life Orb', ability: 'Prankster', nature: 'Adamant', evs: FAST, moves: ['Swords Dance', 'Voltaic Lance', 'Sucker Punch', 'Play Rough'] },
+			{ item: 'Leftovers', ability: 'Prankster', nature: 'Adamant', evs: BULKY, moves: ['Taunt', 'Voltaic Lance', 'Knock Off', 'Parting Shot'] },
+		],
+		Raichu: [
+			{ item: 'Raichunite X', ability: 'Lightning Rod', nature: 'Jolly', evs: FAST, moves: ['Voltaic Lance', 'Play Rough', 'Knock Off', 'Extreme Speed'] },
+			{ item: 'Raichunite X', ability: 'Lightning Rod', nature: 'Jolly', evs: FAST, moves: ['Voltaic Lance', 'Drain Punch', 'Knock Off', 'Encore'] },
+		],
+	},
+};
+const onlySets = (formatId, species) => (ONLY[formatId] || {})[species] || null;
+
 /** Whole teams of the owner's, brought as they are once in a while ("this exact team can be brought by the bot"). */
 const WHOLE = {
 	gen9rpou: [{
@@ -113,12 +133,15 @@ function drawStaples(formatId, rng) {
 
 /** The hand-made sets for a staple the ordinary draw brought with the same item, or null. */
 function ownSet(formatId, set, rng) {
+	const only = onlySets(formatId, set.species);
+	if (only) return only[Math.floor(rng() * only.length)];
 	const staple = (STAPLES[formatId] || []).find(s => s.sets && s.species === set.species);
 	const sets = staple ? staple.sets.filter(s => s.item === set.item) : [];
 	return sets.length ? sets[Math.floor(rng() * sets.length)] : null;
 }
 
-/** Put a hand-made set on a built one, sharing nothing with the table. */
-const wear = (set, own) => (own ? Object.assign(set, own, { moves: own.moves.slice(), evs: { ...own.evs } }) : set);
+/** Put a hand-made set on a built one, sharing nothing with the table (a special set's 0 Attack included). */
+const PERFECT = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
+const wear = (set, own) => (own ? Object.assign(set, own, { moves: own.moves.slice(), evs: { ...own.evs }, ivs: { ...PERFECT, ...own.ivs } }) : set);
 
-module.exports = { STAPLES, WHOLE, wholeTeam, drawStaples, ownSet, wear };
+module.exports = { STAPLES, ONLY, onlySets, WHOLE, wholeTeam, drawStaples, ownSet, wear };
