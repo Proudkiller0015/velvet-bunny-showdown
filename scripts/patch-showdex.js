@@ -43,6 +43,25 @@ if (!source.includes('VelvetShowdex.genOf')) {
 	console.log('  the generation of a format: done');
 }
 
+// Its key shortcuts belong to its panel. While anything else had the focus it cancelled every key of the whole
+// page - Ctrl+C, Ctrl+F, F5, Page Down - instead of leaving them alone (owner, 31 Dec 2026).
+{
+	const eaten = 'return void N7(r)}r.target?.isContentEditable';
+	const left = 'return}r.target?.isContentEditable';
+	if (!source.includes(left)) {
+		if (source.split(eaten).length !== 2) throw new Error('the keys outside the panel: not found, or more than once');
+		source = source.replace(eaten, () => left);
+		console.log('  the keys outside the panel: done');
+	}
+}
+// And its number fields (EVs, HP) took Up and Down whether or not one was being edited.
+if (!source.includes('{enabled:!v&&E,enableOnFormTags:E?')) {
+	const place = '{enabled:!v,enableOnFormTags:E?["INPUT"]:void 0}';
+	if (source.split(place).length !== 2) throw new Error('the keys of a number field: not found, or more than once');
+	source = source.replace(place, () => place.replace('!v,', '!v&&E,'));
+	console.log('  the keys of a number field: done');
+}
+
 // The PP a move may have lost where nobody says who has Pressure (to the third generation: from 1 to 2). Showdex keeps
 // the battle's own list of the two and freezes it, and the battle stops at the next use of the move.
 if (!source.includes('Array.isArray(i)?i.slice():i||0')) {
