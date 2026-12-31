@@ -1,0 +1,12 @@
+{
+	"id": "gen4uu-5-tqvp9o",
+	"format": "[Gen 4] UU",
+	"players": [
+		"weed&pokemon101",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆weed&pokemon101\n|j|☆Velvet Bunny\n|t:|1798682701\n|gametype|singles\n|player|p1|weed&pokemon101|1|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|4\n|tier|[Gen 4] UU\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Sleep Moves Clause: Sleep-inducing moves are banned\n|\n|t:|1798682702\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Registeel|Registeel|100/100\n|switch|p2a: Nidoking|Nidoking, M|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **stockfish**. (PM me to change it.)\n|\n|t:|1798682711\n|move|p2a: Nidoking|Earth Power|p1a: Registeel\n|-supereffective|p1a: Registeel\n|-damage|p1a: Registeel|50/100\n|-damage|p2a: Nidoking|91/100|[from] item: Life Orb\n|move|p1a: Registeel|Stealth Rock|p2a: Nidoking\n|-sidestart|p2: Velvet Bunny|move: Stealth Rock\n|\n|-heal|p1a: Registeel|57/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798682723\n|move|p2a: Nidoking|Earth Power|p1a: Registeel\n|-supereffective|p1a: Registeel\n|-crit|p1a: Registeel\n|-damage|p1a: Registeel|0 fnt\n|faint|p1a: Registeel\n|-damage|p2a: Nidoking|81/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1798682728\n|switch|p1a: Mismagius|Mismagius, F|100/100\n|turn|3\n|\n|t:|1798682732\n|switch|p2a: Clefable|Clefable, M|100/100\n|move|p1a: Mismagius|Shadow Ball|p2a: Clefable\n|-immune|p2a: Clefable\n|\n|upkeep\n|turn|4\n|\n|t:|1798682738\n|switch|p1a: Milotic|Milotic, M|100/100\n|move|p2a: Clefable|Thunder Wave|p1a: Milotic\n|-status|p1a: Milotic|par\n|\n|upkeep\n|turn|5\n|\n|t:|1798682744\n|move|p2a: Clefable|Seismic Toss|p1a: Milotic\n|-damage|p1a: Milotic|75/100 par\n|move|p1a: Milotic|Surf|p2a: Clefable\n|-damage|p2a: Clefable|80/100\n|\n|-heal|p2a: Clefable|86/100|[from] item: Leftovers\n|-heal|p1a: Milotic|81/100 par|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798682751
+}
