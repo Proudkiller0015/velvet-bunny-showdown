@@ -39,14 +39,24 @@ const BOT_IDS = new Set(['velvetbunny', ...require('../src/ladder-defaults').lad
 let TITLES = [];
 try { TITLES = Object.values(require('../src/encounters').TRAINER_CLASSES).map(c => c.title || c.name).filter(Boolean); } catch (e) { /* no classes: bots by name only */ }
 TITLES.push('Leader', 'Elite Four', 'Champion', 'Wild');
+// The AI-played leagues, sparring partners and our own test accounts (31 Dec 2026).
+const AI_NAMES = /^(cjl|prevsparring|clank|magnabot|thehouseedge|superstockfish|ptest|testing)/;
+/*
+ * Whose games also count for a format (owner, 31 Dec 2026: "all matches ever played in
+ * draft and OU are relevant"). The draft has the most different people in it, which is
+ * what RP OU's own games lack.
+ */
+const ALSO = { gen9rpdraft: ['gen9rpou'] };
 function isBot(name) {
 	const n = String(name || '').trim();
 	if (!n) return true;
-	if (BOT_IDS.has(toId(n))) return true;
+	if (BOT_IDS.has(toId(n)) || AI_NAMES.test(toId(n))) return true;
 	return TITLES.some(t => n === t || n.startsWith(t + ' '));
 }
 
 function cell(per, species, player) {
+	species = species.replace(/-\*$/, '');   // team preview hides the forme: Urshifu-*
+	player = toId(player);
 	const bySpecies = (per[species] = per[species] || {});
 	return (bySpecies[player] = bySpecies[player] || { games: 0, kos: 0, faints: 0, wins: 0 });
 }
@@ -64,10 +74,13 @@ function mine() {
 		let replay;
 		try { replay = JSON.parse(fs.readFileSync(path.join(DIR, file), 'utf8')); } catch (e) { continue; }
 		const format = formatOf(replay.id);
-		if (!/^gen\d/.test(format)) continue;
-		const lines = String(replay.log || '').split('\n');
-		const per = (table[format] = table[format] || {});
+		// Our own formats only: Smogon's statistics are the better guide to Smogon's.
+		if (!/^gen\d+rp/.test(format) || /random/.test(format)) continue;
 		games++;
+		for (const target of [format, ...(ALSO[format] || [])]) count(replay, (table[target] = table[target] || {}));
+	}
+	function count(replay, per) {
+		const lines = String(replay.log || '').split('\n');
 		// Who each Pokemon belonged to, and who won: appearing often means nothing if
 		// its side keeps losing (the bots' own Dragonite led the appearance count).
 		const winner = (/\|win\|(.+)/.exec(replay.log) || [])[1];

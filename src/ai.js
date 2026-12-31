@@ -2563,6 +2563,30 @@ class BattleAI {
 			const theirs = (ctx.foes || [])[0];
 			return theirs && theirs.volatiles && theirs.volatiles.has('weewitchsgift') ? -30 : 30;
 		}
+		/*
+		 * A Choice item and Trick (owner, 31 Dec 2026, on Scarf Gholdengo): against a defensive
+		 * Pokemon the item is the gift - lure in Blissey or Clodsire and lock it into one move for
+		 * good - and into fast offense it stays on and attacks. A flat 22 knew neither.
+		 */
+		if (this.cfg.sanity !== false && !this.cfg.naive) {
+			const bare = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+			const myItem = bare(ctx.entry && ctx.entry.item);
+			const choice = /^choice(scarf|band|specs)$/.test(myItem);
+			if (/^(trick|switcheroo)$/.test(move.id) && ctx.entry) {
+				const theirs = (ctx.foes || [])[0] || {};
+				const held = theirs.item ? PkmnDex.forGen(9).items.get(theirs.item) : null;
+				// Fails, or takes back the Choice item it was just given.
+				if (foeAbility === 'stickyhold' || /^choice/.test(bare(theirs.item)) || (held && (held.megaStone || held.zMove)) || /-mega/i.test(String((foe && foe.name) || ''))) return -25;
+				if (choice) {
+					const sheet = foe && foe.species && foe.species.baseStats;
+					const wall = !!sheet && Math.max(sheet.atk, sheet.spa) <= 100 && sheet.hp + sheet.def + sheet.spd >= 250;
+					const passive = [...(theirs.moves || [])].some(m => { const seen = PkmnDex.forGen(9).moves.get(m); return !!seen && (seen.heal || seen.id === 'wish' || seen.id === 'rest'); });
+					return wall ? 58 : passive ? 40 : -10;
+				}
+			}
+			// A boost is thrown away on the switch a Choice item forces next.
+			if (choice && isSetup && move.category === 'Status') return -25;
+		}
 		// Gleamstalk (Luxray): paralysis, +2 Speed and a Charge. Best early; spent
 		// once Luxray is already fast and charged.
 		if (move.id === 'gleamstalk') {

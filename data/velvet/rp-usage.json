@@ -1,29 +1,310 @@
 {
-	"updated": "2026-09-24T07:08:20.393Z",
-	"games": 727,
+	"updated": "2026-12-31T18:54:38.465Z",
+	"games": 1568,
 	"formats": {
+		"gen3rpou": {
+			"Dugtrio": {
+				"games": 39,
+				"kos": 66,
+				"faints": 19,
+				"wins": 35,
+				"players": 1,
+				"kosPerGame": 1.6923076923076923,
+				"faintsPerGame": 0.48717948717948717,
+				"breadth": 0.333,
+				"score": 0.77239
+			},
+			"Raikou": {
+				"games": 8,
+				"kos": 16,
+				"faints": 3,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 2,
+				"faintsPerGame": 0.375,
+				"breadth": 0.333,
+				"score": 0.75682
+			},
+			"Starmie": {
+				"games": 5,
+				"kos": 9,
+				"faints": 2,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 1.8,
+				"faintsPerGame": 0.4,
+				"breadth": 0.333,
+				"score": 0.75298
+			},
+			"Swampert": {
+				"games": 45,
+				"kos": 65,
+				"faints": 28,
+				"wins": 39,
+				"players": 1,
+				"kosPerGame": 1.4444444444444444,
+				"faintsPerGame": 0.6222222222222222,
+				"breadth": 0.333,
+				"score": 0.69561
+			},
+			"Tyranitar": {
+				"games": 43,
+				"kos": 48,
+				"faints": 21,
+				"wins": 38,
+				"players": 1,
+				"kosPerGame": 1.1162790697674418,
+				"faintsPerGame": 0.4883720930232558,
+				"breadth": 0.333,
+				"score": 0.68307
+			},
+			"Blissey": {
+				"games": 43,
+				"kos": 29,
+				"faints": 14,
+				"wins": 40,
+				"players": 1,
+				"kosPerGame": 0.6744186046511628,
+				"faintsPerGame": 0.32558139534883723,
+				"breadth": 0.333,
+				"score": 0.66272
+			},
+			"Gengar": {
+				"games": 6,
+				"kos": 6,
+				"faints": 5,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.8333333333333334,
+				"breadth": 0.333,
+				"score": 0.61364
+			},
+			"Zapdos": {
+				"games": 33,
+				"kos": 33,
+				"faints": 29,
+				"wins": 29,
+				"players": 1,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.8787878787878788,
+				"breadth": 0.333,
+				"score": 0.60311
+			},
+			"Salamence": {
+				"games": 7,
+				"kos": 9,
+				"faints": 7,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 1.2857142857142858,
+				"faintsPerGame": 1,
+				"breadth": 0.333,
+				"score": 0.59722
+			},
+			"Celebi": {
+				"games": 8,
+				"kos": 6,
+				"faints": 4,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 0.75,
+				"faintsPerGame": 0.5,
+				"breadth": 0.333,
+				"score": 0.57917
+			},
+			"Skarmory": {
+				"games": 55,
+				"kos": 9,
+				"faints": 32,
+				"wins": 51,
+				"players": 1,
+				"kosPerGame": 0.16363636363636364,
+				"faintsPerGame": 0.5818181818181818,
+				"breadth": 0.333,
+				"score": 0.54278
+			},
+			"Registeel": {
+				"games": 7,
+				"kos": 4,
+				"faints": 6,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0.5714285714285714,
+				"faintsPerGame": 0.8571428571428571,
+				"breadth": 0.333,
+				"score": 0.51603
+			}
+		},
+		"gen6rpou": {
+			"Slowbro": {
+				"games": 3,
+				"kos": 4,
+				"faints": 1,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 1.3333333333333333,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.525
+			},
+			"Shaymin": {
+				"games": 3,
+				"kos": 3,
+				"faints": 1,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.5125
+			},
+			"Gliscor": {
+				"games": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.50417
+			},
+			"Infernape": {
+				"games": 3,
+				"kos": 0,
+				"faints": 1,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.475
+			},
+			"Chansey": {
+				"games": 3,
+				"kos": 0,
+				"faints": 1,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.475
+			},
+			"Mandibuzz": {
+				"games": 3,
+				"kos": 0,
+				"faints": 1,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.475
+			}
+		},
+		"gen9rpag": {
+			"Makuro": {
+				"games": 3,
+				"kos": 0,
+				"faints": 1,
+				"wins": 0,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.45625
+			},
+			"Raishin": {
+				"games": 3,
+				"kos": 0,
+				"faints": 1,
+				"wins": 0,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.45625
+			},
+			"Chimai": {
+				"games": 3,
+				"kos": 0,
+				"faints": 1,
+				"wins": 0,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.45625
+			}
+		},
 		"gen9rpbattle": {
 			"Banette": {
-				"games": 57,
-				"kos": 83,
-				"faints": 0,
-				"wins": 57,
-				"players": 2,
-				"kosPerGame": 1.456140350877193,
-				"faintsPerGame": 0,
-				"breadth": 0.667,
-				"score": 1.41091
+				"games": 183,
+				"kos": 195,
+				"faints": 4,
+				"wins": 182,
+				"players": 3,
+				"kosPerGame": 1.0655737704918034,
+				"faintsPerGame": 0.02185792349726776,
+				"breadth": 1,
+				"score": 1.48754
 			},
-			"Helioptile": {
-				"games": 26,
-				"kos": 17,
+			"Kecleon": {
+				"games": 86,
+				"kos": 41,
+				"faints": 3,
+				"wins": 84,
+				"players": 3,
+				"kosPerGame": 0.47674418604651164,
+				"faintsPerGame": 0.03488372093023256,
+				"breadth": 1,
+				"score": 1.16804
+			},
+			"Archen": {
+				"games": 6,
+				"kos": 8,
 				"faints": 1,
-				"wins": 25,
+				"wins": 6,
 				"players": 2,
-				"kosPerGame": 0.6538461538461539,
-				"faintsPerGame": 0.038461538461538464,
+				"kosPerGame": 1.3333333333333333,
+				"faintsPerGame": 0.16666666666666666,
 				"breadth": 0.667,
-				"score": 1.10613
+				"score": 1.14286
+			},
+			"Burmy": {
+				"games": 9,
+				"kos": 14,
+				"faints": 1,
+				"wins": 8,
+				"players": 2,
+				"kosPerGame": 1.5555555555555556,
+				"faintsPerGame": 0.1111111111111111,
+				"breadth": 0.667,
+				"score": 1.08333
+			},
+			"Miraidon": {
+				"games": 32,
+				"kos": 69,
+				"faints": 1,
+				"wins": 30,
+				"players": 1,
+				"kosPerGame": 2.15625,
+				"faintsPerGame": 0.03125,
+				"breadth": 0.333,
+				"score": 1.0381
+			},
+			"Froakie": {
+				"games": 108,
+				"kos": 78,
+				"faints": 9,
+				"wins": 104,
+				"players": 2,
+				"kosPerGame": 0.7222222222222222,
+				"faintsPerGame": 0.08333333333333333,
+				"breadth": 0.667,
+				"score": 1.00233
 			},
 			"Infernape": {
 				"games": 15,
@@ -36,82 +317,159 @@
 				"breadth": 0.333,
 				"score": 0.97794
 			},
-			"Gouging Fire": {
-				"games": 15,
-				"kos": 26,
+			"Frogadier": {
+				"games": 12,
+				"kos": 33,
 				"faints": 2,
-				"wins": 15,
+				"wins": 12,
 				"players": 1,
-				"kosPerGame": 1.7333333333333334,
-				"faintsPerGame": 0.13333333333333333,
+				"kosPerGame": 2.75,
+				"faintsPerGame": 0.16666666666666666,
 				"breadth": 0.333,
-				"score": 0.94247
+				"score": 0.97194
 			},
-			"Kecleon": {
-				"games": 80,
-				"kos": 31,
-				"faints": 1,
-				"wins": 79,
-				"players": 2,
-				"kosPerGame": 0.3875,
-				"faintsPerGame": 0.0125,
-				"breadth": 0.667,
-				"score": 0.91804
-			},
-			"Nuzleaf": {
-				"games": 15,
-				"kos": 4,
-				"faints": 2,
-				"wins": 13,
-				"players": 4,
-				"kosPerGame": 0.26666666666666666,
-				"faintsPerGame": 0.13333333333333333,
-				"breadth": 1,
-				"score": 0.80903
-			},
-			"Monferno": {
-				"games": 277,
-				"kos": 202,
-				"faints": 6,
-				"wins": 276,
-				"players": 1,
-				"kosPerGame": 0.7292418772563177,
-				"faintsPerGame": 0.021660649819494584,
-				"breadth": 0.333,
-				"score": 0.79511
-			},
-			"Flutter Mane": {
-				"games": 209,
-				"kos": 143,
-				"faints": 4,
-				"wins": 208,
-				"players": 1,
-				"kosPerGame": 0.6842105263157895,
-				"faintsPerGame": 0.019138755980861243,
-				"breadth": 0.333,
-				"score": 0.78423
-			},
-			"Fletchling": {
-				"games": 37,
-				"kos": 20,
-				"faints": 5,
-				"wins": 35,
-				"players": 2,
-				"kosPerGame": 0.5405405405405406,
-				"faintsPerGame": 0.13513513513513514,
-				"breadth": 0.667,
-				"score": 0.73117
-			},
-			"Nidoqueen": {
-				"games": 74,
-				"kos": 30,
+			"Roaring Moon": {
+				"games": 8,
+				"kos": 13,
 				"faints": 0,
-				"wins": 74,
+				"wins": 8,
 				"players": 1,
-				"kosPerGame": 0.40540540540540543,
+				"kosPerGame": 1.625,
 				"faintsPerGame": 0,
 				"breadth": 0.333,
-				"score": 0.72173
+				"score": 0.96563
+			},
+			"Umbreon": {
+				"games": 13,
+				"kos": 19,
+				"faints": 0,
+				"wins": 13,
+				"players": 1,
+				"kosPerGame": 1.4615384615384615,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.94936
+			},
+			"Nuzleaf": {
+				"games": 54,
+				"kos": 18,
+				"faints": 9,
+				"wins": 52,
+				"players": 4,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0.16666666666666666,
+				"breadth": 1,
+				"score": 0.90639
+			},
+			"Pawniard": {
+				"games": 10,
+				"kos": 12,
+				"faints": 0,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 1.2,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.87917
+			},
+			"Gouging Fire": {
+				"games": 21,
+				"kos": 26,
+				"faints": 2,
+				"wins": 21,
+				"players": 1,
+				"kosPerGame": 1.2380952380952381,
+				"faintsPerGame": 0.09523809523809523,
+				"breadth": 0.333,
+				"score": 0.86366
+			},
+			"Buneary": {
+				"games": 13,
+				"kos": 14,
+				"faints": 0,
+				"wins": 13,
+				"players": 1,
+				"kosPerGame": 1.0769230769230769,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.85962
+			},
+			"Flutter Mane": {
+				"games": 308,
+				"kos": 196,
+				"faints": 7,
+				"wins": 307,
+				"players": 1,
+				"kosPerGame": 0.6363636363636364,
+				"faintsPerGame": 0.022727272727272728,
+				"breadth": 0.333,
+				"score": 0.77242
+			},
+			"Monferno": {
+				"games": 379,
+				"kos": 230,
+				"faints": 10,
+				"wins": 378,
+				"players": 1,
+				"kosPerGame": 0.6068601583113457,
+				"faintsPerGame": 0.026385224274406333,
+				"breadth": 0.333,
+				"score": 0.76433
+			},
+			"Iron Valiant": {
+				"games": 13,
+				"kos": 18,
+				"faints": 3,
+				"wins": 11,
+				"players": 1,
+				"kosPerGame": 1.3846153846153846,
+				"faintsPerGame": 0.23076923076923078,
+				"breadth": 0.333,
+				"score": 0.7625
+			},
+			"Larvesta": {
+				"games": 6,
+				"kos": 2,
+				"faints": 0,
+				"wins": 6,
+				"players": 2,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.75
+			},
+			"Smeargle": {
+				"games": 395,
+				"kos": 0,
+				"faints": 7,
+				"wins": 392,
+				"players": 4,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.017721518987341773,
+				"breadth": 1,
+				"score": 0.74803
+			},
+			"Sawsbuck": {
+				"games": 38,
+				"kos": 18,
+				"faints": 0,
+				"wins": 38,
+				"players": 1,
+				"kosPerGame": 0.47368421052631576,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.73421
+			},
+			"Helioptile": {
+				"games": 45,
+				"kos": 26,
+				"faints": 4,
+				"wins": 44,
+				"players": 1,
+				"kosPerGame": 0.5777777777777777,
+				"faintsPerGame": 0.08888888888888889,
+				"breadth": 0.333,
+				"score": 0.72183
 			},
 			"Chimchar": {
 				"games": 5,
@@ -124,27 +482,71 @@
 				"breadth": 0.333,
 				"score": 0.71726
 			},
-			"Doduo": {
-				"games": 4,
-				"kos": 3,
-				"faints": 0,
-				"wins": 4,
-				"players": 2,
-				"kosPerGame": 0.75,
-				"faintsPerGame": 0,
-				"breadth": 0.667,
-				"score": 0.71111
+			"Whimsicott": {
+				"games": 29,
+				"kos": 20,
+				"faints": 6,
+				"wins": 29,
+				"players": 1,
+				"kosPerGame": 0.6896551724137931,
+				"faintsPerGame": 0.20689655172413793,
+				"breadth": 0.333,
+				"score": 0.71371
 			},
-			"Smeargle": {
-				"games": 272,
-				"kos": 0,
+			"Rattata": {
+				"games": 14,
+				"kos": 2,
 				"faints": 3,
-				"wins": 271,
-				"players": 5,
-				"kosPerGame": 0,
-				"faintsPerGame": 0.011029411764705883,
-				"breadth": 1,
-				"score": 0.70701
+				"wins": 13,
+				"players": 2,
+				"kosPerGame": 0.14285714285714285,
+				"faintsPerGame": 0.21428571428571427,
+				"breadth": 0.667,
+				"score": 0.70341
+			},
+			"Fletchling": {
+				"games": 50,
+				"kos": 28,
+				"faints": 6,
+				"wins": 48,
+				"players": 1,
+				"kosPerGame": 0.56,
+				"faintsPerGame": 0.12,
+				"breadth": 0.333,
+				"score": 0.70313
+			},
+			"Nidoqueen": {
+				"games": 157,
+				"kos": 50,
+				"faints": 0,
+				"wins": 157,
+				"players": 1,
+				"kosPerGame": 0.3184713375796178,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.70254
+			},
+			"Horsea": {
+				"games": 11,
+				"kos": 6,
+				"faints": 1,
+				"wins": 11,
+				"players": 1,
+				"kosPerGame": 0.5454545454545454,
+				"faintsPerGame": 0.09090909090909091,
+				"breadth": 0.333,
+				"score": 0.70192
+			},
+			"Zangoose": {
+				"games": 33,
+				"kos": 14,
+				"faints": 1,
+				"wins": 32,
+				"players": 1,
+				"kosPerGame": 0.42424242424242425,
+				"faintsPerGame": 0.030303030303030304,
+				"breadth": 0.333,
+				"score": 0.70084
 			},
 			"Volbeat": {
 				"games": 4,
@@ -157,6 +559,17 @@
 				"breadth": 0.333,
 				"score": 0.69444
 			},
+			"Doduo": {
+				"games": 30,
+				"kos": 10,
+				"faints": 1,
+				"wins": 30,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0.03333333333333333,
+				"breadth": 0.333,
+				"score": 0.6875
+			},
 			"Azumarill": {
 				"games": 115,
 				"kos": 31,
@@ -167,6 +580,17 @@
 				"faintsPerGame": 0.008695652173913044,
 				"breadth": 0.333,
 				"score": 0.68697
+			},
+			"Sizzlipede": {
+				"games": 5,
+				"kos": 3,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0.6,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.68155
 			},
 			"Beedrill": {
 				"games": 14,
@@ -179,27 +603,60 @@
 				"breadth": 0.333,
 				"score": 0.68125
 			},
-			"Froakie": {
-				"games": 41,
-				"kos": 14,
-				"faints": 5,
-				"wins": 37,
+			"Squawkabilly-Yellow": {
+				"games": 24,
+				"kos": 9,
+				"faints": 1,
+				"wins": 23,
+				"players": 1,
+				"kosPerGame": 0.375,
+				"faintsPerGame": 0.041666666666666664,
+				"breadth": 0.333,
+				"score": 0.67962
+			},
+			"Sneasel-Hisui": {
+				"games": 10,
+				"kos": 3,
+				"faints": 0,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 0.3,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.67292
+			},
+			"Zigzagoon-Galar": {
+				"games": 17,
+				"kos": 3,
+				"faints": 2,
+				"wins": 16,
 				"players": 2,
-				"kosPerGame": 0.34146341463414637,
-				"faintsPerGame": 0.12195121951219512,
+				"kosPerGame": 0.17647058823529413,
+				"faintsPerGame": 0.11764705882352941,
 				"breadth": 0.667,
-				"score": 0.68095
+				"score": 0.67188
 			},
 			"Wingull": {
-				"games": 13,
+				"games": 14,
 				"kos": 2,
 				"faints": 2,
-				"wins": 12,
+				"wins": 13,
 				"players": 2,
-				"kosPerGame": 0.15384615384615385,
-				"faintsPerGame": 0.15384615384615385,
+				"kosPerGame": 0.14285714285714285,
+				"faintsPerGame": 0.14285714285714285,
 				"breadth": 0.667,
-				"score": 0.66429
+				"score": 0.66875
+			},
+			"Meowth": {
+				"games": 6,
+				"kos": 2,
+				"faints": 0,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.66667
 			},
 			"Togepi": {
 				"games": 66,
@@ -212,6 +669,17 @@
 				"breadth": 0.333,
 				"score": 0.65865
 			},
+			"Gumshoos": {
+				"games": 19,
+				"kos": 6,
+				"faints": 1,
+				"wins": 18,
+				"players": 1,
+				"kosPerGame": 0.3157894736842105,
+				"faintsPerGame": 0.05263157894736842,
+				"breadth": 0.333,
+				"score": 0.65774
+			},
 			"Rotom-Heat": {
 				"games": 15,
 				"kos": 3,
@@ -223,6 +691,28 @@
 				"breadth": 0.333,
 				"score": 0.65735
 			},
+			"Hattrem": {
+				"games": 59,
+				"kos": 23,
+				"faints": 4,
+				"wins": 57,
+				"players": 2,
+				"kosPerGame": 0.3898305084745763,
+				"faintsPerGame": 0.06779661016949153,
+				"breadth": 0.667,
+				"score": 0.65537
+			},
+			"Naganadel": {
+				"games": 12,
+				"kos": 5,
+				"faints": 1,
+				"wins": 11,
+				"players": 1,
+				"kosPerGame": 0.4166666666666667,
+				"faintsPerGame": 0.08333333333333333,
+				"breadth": 0.333,
+				"score": 0.65522
+			},
 			"Staravia": {
 				"games": 118,
 				"kos": 14,
@@ -233,6 +723,17 @@
 				"faintsPerGame": 0.00847457627118644,
 				"breadth": 0.333,
 				"score": 0.65
+			},
+			"Regigigas": {
+				"games": 13,
+				"kos": 13,
+				"faints": 6,
+				"wins": 11,
+				"players": 1,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.46153846153846156,
+				"breadth": 0.333,
+				"score": 0.64868
 			},
 			"Stufful": {
 				"games": 6,
@@ -256,27 +757,38 @@
 				"breadth": 0.333,
 				"score": 0.63971
 			},
-			"Gumshoos": {
-				"games": 13,
+			"Zacian-Crowned": {
+				"games": 4,
 				"kos": 4,
 				"faints": 1,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.25,
+				"breadth": 0.333,
+				"score": 0.63889
+			},
+			"Pidgey": {
+				"games": 13,
+				"kos": 6,
+				"faints": 3,
 				"wins": 12,
 				"players": 1,
-				"kosPerGame": 0.3076923076923077,
-				"faintsPerGame": 0.07692307692307693,
+				"kosPerGame": 0.46153846153846156,
+				"faintsPerGame": 0.23076923076923078,
 				"breadth": 0.333,
-				"score": 0.6381
+				"score": 0.63229
 			},
 			"Skarmory": {
-				"games": 95,
+				"games": 170,
 				"kos": 8,
 				"faints": 2,
-				"wins": 94,
+				"wins": 169,
 				"players": 1,
-				"kosPerGame": 0.08421052631578947,
-				"faintsPerGame": 0.021052631578947368,
+				"kosPerGame": 0.047058823529411764,
+				"faintsPerGame": 0.011764705882352941,
 				"breadth": 0.333,
-				"score": 0.63499
+				"score": 0.63071
 			},
 			"Noibat": {
 				"games": 51,
@@ -289,6 +801,17 @@
 				"breadth": 0.333,
 				"score": 0.6299
 			},
+			"Applin": {
+				"games": 9,
+				"kos": 1,
+				"faints": 0,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 0.1111111111111111,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.62753
+			},
 			"Magnemite": {
 				"games": 10,
 				"kos": 1,
@@ -300,40 +823,128 @@
 				"breadth": 0.333,
 				"score": 0.62708
 			},
+			"Iron Bundle": {
+				"games": 6,
+				"kos": 2,
+				"faints": 1,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0.16666666666666666,
+				"breadth": 0.333,
+				"score": 0.625
+			},
 			"Milotic": {
-				"games": 10,
-				"kos": 3,
-				"faints": 1,
-				"wins": 9,
-				"players": 1,
-				"kosPerGame": 0.3,
-				"faintsPerGame": 0.1,
-				"breadth": 0.333,
-				"score": 0.62121
-			},
-			"Zigzagoon-Galar": {
-				"games": 15,
-				"kos": 2,
-				"faints": 1,
-				"wins": 14,
-				"players": 1,
-				"kosPerGame": 0.13333333333333333,
-				"faintsPerGame": 0.06666666666666667,
-				"breadth": 0.333,
-				"score": 0.60938
-			},
-			"Ariados": {
 				"games": 13,
-				"kos": 2,
+				"kos": 3,
 				"faints": 1,
 				"wins": 12,
 				"players": 1,
-				"kosPerGame": 0.15384615384615385,
+				"kosPerGame": 0.23076923076923078,
 				"faintsPerGame": 0.07692307692307693,
+				"breadth": 0.333,
+				"score": 0.62262
+			},
+			"Samantha": {
+				"games": 8,
+				"kos": 17,
+				"faints": 3,
+				"wins": 3,
+				"players": 3,
+				"kosPerGame": 2.125,
+				"faintsPerGame": 0.375,
+				"breadth": 1,
+				"score": 0.62202
+			},
+			"Liepard": {
+				"games": 11,
+				"kos": 3,
+				"faints": 1,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 0.2727272727272727,
+				"faintsPerGame": 0.09090909090909091,
+				"breadth": 0.333,
+				"score": 0.62179
+			},
+			"Ariados": {
+				"games": 56,
+				"kos": 2,
+				"faints": 1,
+				"wins": 55,
+				"players": 1,
+				"kosPerGame": 0.03571428571428571,
+				"faintsPerGame": 0.017857142857142856,
+				"breadth": 0.333,
+				"score": 0.62061
+			},
+			"Vivillon": {
+				"games": 27,
+				"kos": 1,
+				"faints": 1,
+				"wins": 27,
+				"players": 1,
+				"kosPerGame": 0.037037037037037035,
+				"faintsPerGame": 0.037037037037037035,
+				"breadth": 0.333,
+				"score": 0.61638
+			},
+			"Tentacool": {
+				"games": 12,
+				"kos": 0,
+				"faints": 0,
+				"wins": 12,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
 				"breadth": 0.333,
 				"score": 0.60714
 			},
-			"Tentacool": {
+			"Ditto": {
+				"games": 13,
+				"kos": 2,
+				"faints": 4,
+				"wins": 12,
+				"players": 2,
+				"kosPerGame": 0.15384615384615385,
+				"faintsPerGame": 0.3076923076923077,
+				"breadth": 0.667,
+				"score": 0.60417
+			},
+			"Drifloon": {
+				"games": 3,
+				"kos": 2,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.60417
+			},
+			"Murkrow": {
+				"games": 3,
+				"kos": 2,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.60417
+			},
+			"Darumaka-Galar": {
+				"games": 10,
+				"kos": 0,
+				"faints": 0,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.60417
+			},
+			"Greavard": {
 				"games": 10,
 				"kos": 0,
 				"faints": 0,
@@ -355,16 +966,27 @@
 				"breadth": 0.667,
 				"score": 0.60417
 			},
+			"Pansage": {
+				"games": 13,
+				"kos": 4,
+				"faints": 2,
+				"wins": 10,
+				"players": 2,
+				"kosPerGame": 0.3076923076923077,
+				"faintsPerGame": 0.15384615384615385,
+				"breadth": 0.667,
+				"score": 0.60083
+			},
 			"Snorlax": {
-				"games": 159,
+				"games": 162,
 				"kos": 26,
 				"faints": 1,
-				"wins": 156,
+				"wins": 159,
 				"players": 2,
-				"kosPerGame": 0.16352201257861634,
-				"faintsPerGame": 0.006289308176100629,
+				"kosPerGame": 0.16049382716049382,
+				"faintsPerGame": 0.006172839506172839,
 				"breadth": 0.667,
-				"score": 0.59841
+				"score": 0.59775
 			},
 			"Indeedee-F": {
 				"games": 7,
@@ -399,27 +1021,27 @@
 				"breadth": 0.333,
 				"score": 0.59444
 			},
-			"Pidgey": {
-				"games": 8,
-				"kos": 4,
-				"faints": 3,
-				"wins": 7,
+			"Zacian": {
+				"games": 6,
+				"kos": 0,
+				"faints": 0,
+				"wins": 6,
 				"players": 1,
-				"kosPerGame": 0.5,
-				"faintsPerGame": 0.375,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
 				"breadth": 0.333,
-				"score": 0.59318
+				"score": 0.59375
 			},
-			"Budew": {
-				"games": 7,
-				"kos": 2,
-				"faints": 1,
-				"wins": 5,
-				"players": 2,
-				"kosPerGame": 0.2857142857142857,
-				"faintsPerGame": 0.14285714285714285,
-				"breadth": 0.667,
-				"score": 0.59167
+			"Taillow": {
+				"games": 6,
+				"kos": 0,
+				"faints": 0,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.59375
 			},
 			"Krabby": {
 				"games": 13,
@@ -433,15 +1055,15 @@
 				"score": 0.59167
 			},
 			"Diglett": {
-				"games": 16,
+				"games": 18,
 				"kos": 0,
 				"faints": 1,
-				"wins": 15,
+				"wins": 17,
 				"players": 1,
 				"kosPerGame": 0,
-				"faintsPerGame": 0.0625,
+				"faintsPerGame": 0.05555555555555555,
 				"breadth": 0.333,
-				"score": 0.58415
+				"score": 0.58816
 			},
 			"Beautifly": {
 				"games": 14,
@@ -454,6 +1076,28 @@
 				"breadth": 0.333,
 				"score": 0.57917
 			},
+			"Groudon": {
+				"games": 4,
+				"kos": 3,
+				"faints": 2,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0.75,
+				"faintsPerGame": 0.5,
+				"breadth": 0.333,
+				"score": 0.5787
+			},
+			"Grimer-Alola": {
+				"games": 5,
+				"kos": 1,
+				"faints": 1,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0.2,
+				"faintsPerGame": 0.2,
+				"breadth": 0.333,
+				"score": 0.5744
+			},
 			"Charizard-Mega-Y": {
 				"games": 5,
 				"kos": 1,
@@ -465,6 +1109,17 @@
 				"breadth": 0.333,
 				"score": 0.5744
 			},
+			"Bayleef": {
+				"games": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.57083
+			},
 			"Happiny": {
 				"games": 7,
 				"kos": 2,
@@ -475,6 +1130,72 @@
 				"faintsPerGame": 0.2857142857142857,
 				"breadth": 0.333,
 				"score": 0.56944
+			},
+			"Giratina-Origin": {
+				"games": 6,
+				"kos": 1,
+				"faints": 2,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 0.16666666666666666,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.56641
+			},
+			"Butterfree": {
+				"games": 70,
+				"kos": 0,
+				"faints": 2,
+				"wins": 69,
+				"players": 3,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.02857142857142857,
+				"breadth": 1,
+				"score": 0.56299
+			},
+			"Budew": {
+				"games": 10,
+				"kos": 3,
+				"faints": 3,
+				"wins": 7,
+				"players": 2,
+				"kosPerGame": 0.3,
+				"faintsPerGame": 0.3,
+				"breadth": 0.667,
+				"score": 0.55778
+			},
+			"Whismur": {
+				"games": 4,
+				"kos": 0,
+				"faints": 0,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.55556
+			},
+			"Bidoof": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.55208
+			},
+			"Joltik": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.55208
 			},
 			"Chikorita": {
 				"games": 13,
@@ -509,16 +1230,16 @@
 				"breadth": 0.667,
 				"score": 0.54167
 			},
-			"Butterfree": {
-				"games": 67,
+			"Togekiss": {
+				"games": 3,
 				"kos": 0,
-				"faints": 1,
-				"wins": 66,
-				"players": 2,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
 				"kosPerGame": 0,
-				"faintsPerGame": 0.014925373134328358,
-				"breadth": 0.667,
-				"score": 0.53799
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
 			},
 			"Trubbish": {
 				"games": 3,
@@ -530,39 +1251,6 @@
 				"faintsPerGame": 0,
 				"breadth": 0.333,
 				"score": 0.5375
-			},
-			"Whimsicott": {
-				"games": 3,
-				"kos": 0,
-				"faints": 0,
-				"wins": 3,
-				"players": 1,
-				"kosPerGame": 0,
-				"faintsPerGame": 0,
-				"breadth": 0.333,
-				"score": 0.5375
-			},
-			"Rattata": {
-				"games": 8,
-				"kos": 0,
-				"faints": 2,
-				"wins": 7,
-				"players": 1,
-				"kosPerGame": 0,
-				"faintsPerGame": 0.25,
-				"breadth": 0.333,
-				"score": 0.535
-			},
-			"Hattrem": {
-				"games": 9,
-				"kos": 2,
-				"faints": 3,
-				"wins": 7,
-				"players": 2,
-				"kosPerGame": 0.2222222222222222,
-				"faintsPerGame": 0.3333333333333333,
-				"breadth": 0.667,
-				"score": 0.52778
 			},
 			"Elekid": {
 				"games": 5,
@@ -608,27 +1296,60 @@
 				"breadth": 0.333,
 				"score": 0.50926
 			},
-			"Samantha": {
-				"games": 6,
-				"kos": 15,
-				"faints": 3,
-				"wins": 1,
-				"players": 3,
-				"kosPerGame": 2.5,
-				"faintsPerGame": 0.5,
-				"breadth": 1,
-				"score": 0.50417
+			"Lotad": {
+				"games": 13,
+				"kos": 0,
+				"faints": 2,
+				"wins": 10,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.15384615384615385,
+				"breadth": 0.667,
+				"score": 0.50917
 			},
-			"Burmy": {
+			"Raging Bolt": {
 				"games": 3,
 				"kos": 0,
-				"faints": 1,
+				"faints": 2,
 				"wins": 2,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.6666666666666666,
+				"breadth": 0.667,
+				"score": 0.48958
+			},
+			"Hoppip": {
+				"games": 4,
+				"kos": 0,
+				"faints": 2,
+				"wins": 1,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.5,
+				"breadth": 0.667,
+				"score": 0.46444
+			},
+			"Toedscool": {
+				"games": 3,
+				"kos": 0,
+				"faints": 2,
+				"wins": 0,
 				"players": 1,
 				"kosPerGame": 0,
-				"faintsPerGame": 0.3333333333333333,
+				"faintsPerGame": 0.6666666666666666,
 				"breadth": 0.333,
-				"score": 0.49375
+				"score": 0.4525
+			},
+			"Tsareena": {
+				"games": 3,
+				"kos": 0,
+				"faints": 2,
+				"wins": 0,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.6666666666666666,
+				"breadth": 0.333,
+				"score": 0.4525
 			},
 			"Primarina": {
 				"games": 4,
@@ -642,61 +1363,461 @@
 				"score": 0.41444
 			}
 		},
-		"gen9rpbattlewildencounter": {
-			"Banette": {
-				"games": 14,
-				"kos": 9,
+		"gen9rpbattledoubles": {
+			"Flutter Mane": {
+				"games": 17,
+				"kos": 18,
 				"faints": 0,
-				"wins": 14,
-				"players": 2,
-				"kosPerGame": 0.6428571428571429,
+				"wins": 17,
+				"players": 1,
+				"kosPerGame": 1.0588235294117647,
 				"faintsPerGame": 0,
-				"breadth": 0.667,
-				"score": 0.98854
+				"breadth": 0.333,
+				"score": 0.86262
 			},
-			"Kecleon": {
-				"games": 31,
-				"kos": 8,
-				"faints": 0,
-				"wins": 29,
+			"Banette": {
+				"games": 22,
+				"kos": 14,
+				"faints": 2,
+				"wins": 22,
 				"players": 2,
-				"kosPerGame": 0.25806451612903225,
-				"faintsPerGame": 0,
+				"kosPerGame": 0.6363636363636364,
+				"faintsPerGame": 0.09090909090909091,
 				"breadth": 0.667,
-				"score": 0.82699
+				"score": 0.8125
+			},
+			"Whimsicott": {
+				"games": 4,
+				"kos": 4,
+				"faints": 0,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 1,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.69444
+			},
+			"Smeargle": {
+				"games": 19,
+				"kos": 4,
+				"faints": 2,
+				"wins": 19,
+				"players": 2,
+				"kosPerGame": 0.21052631578947367,
+				"faintsPerGame": 0.10526315789473684,
+				"breadth": 0.667,
+				"score": 0.67917
+			},
+			"Nidoqueen": {
+				"games": 15,
+				"kos": 2,
+				"faints": 0,
+				"wins": 15,
+				"players": 1,
+				"kosPerGame": 0.13333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.64167
+			},
+			"Naganadel": {
+				"games": 3,
+				"kos": 5,
+				"faints": 1,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 1.6666666666666667,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.6375
+			},
+			"Miraidon": {
+				"games": 7,
+				"kos": 4,
+				"faints": 3,
+				"wins": 7,
+				"players": 1,
+				"kosPerGame": 0.5714285714285714,
+				"faintsPerGame": 0.42857142857142855,
+				"breadth": 0.333,
+				"score": 0.61944
+			},
+			"Iron Valiant": {
+				"games": 3,
+				"kos": 8,
+				"faints": 2,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 2.6666666666666665,
+				"faintsPerGame": 0.6666666666666666,
+				"breadth": 0.333,
+				"score": 0.6175
 			},
 			"Monferno": {
-				"games": 27,
-				"kos": 16,
-				"faints": 0,
-				"wins": 26,
+				"games": 17,
+				"kos": 1,
+				"faints": 1,
+				"wins": 17,
 				"players": 1,
-				"kosPerGame": 0.5925925925925926,
+				"kosPerGame": 0.058823529411764705,
+				"faintsPerGame": 0.058823529411764705,
+				"breadth": 0.333,
+				"score": 0.61184
+			},
+			"Skarmory": {
+				"games": 14,
+				"kos": 0,
+				"faints": 0,
+				"wins": 14,
+				"players": 1,
+				"kosPerGame": 0,
 				"faintsPerGame": 0,
 				"breadth": 0.333,
-				"score": 0.74569
+				"score": 0.60938
 			},
-			"Froakie": {
-				"games": 31,
-				"kos": 9,
-				"faints": 1,
-				"wins": 31,
-				"players": 2,
-				"kosPerGame": 0.2903225806451613,
-				"faintsPerGame": 0.03225806451612903,
-				"breadth": 0.667,
-				"score": 0.72135
-			},
-			"Flutter Mane": {
-				"games": 54,
-				"kos": 27,
+			"Ditto": {
+				"games": 4,
+				"kos": 1,
 				"faints": 0,
-				"wins": 48,
+				"wins": 4,
 				"players": 1,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.59028
+			},
+			"Nuzleaf": {
+				"games": 4,
+				"kos": 3,
+				"faints": 2,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0.75,
+				"faintsPerGame": 0.5,
+				"breadth": 0.333,
+				"score": 0.5787
+			},
+			"Frogadier": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Gouging Fire": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Bayleef": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Regigigas": {
+				"games": 4,
+				"kos": 1,
+				"faints": 2,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0.5,
+				"breadth": 0.333,
+				"score": 0.53241
+			}
+		},
+		"gen9rpbattlewilddoubles": {
+			"Smeargle": {
+				"games": 4,
+				"kos": 2,
+				"faints": 0,
+				"wins": 4,
+				"players": 2,
 				"kosPerGame": 0.5,
 				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.73333
+			},
+			"Miraidon": {
+				"games": 7,
+				"kos": 4,
+				"faints": 0,
+				"wins": 7,
+				"players": 1,
+				"kosPerGame": 0.5714285714285714,
+				"faintsPerGame": 0,
 				"breadth": 0.333,
-				"score": 0.70313
+				"score": 0.72421
+			},
+			"Regigigas": {
+				"games": 5,
+				"kos": 2,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0.4,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.64583
+			},
+			"Banette": {
+				"games": 5,
+				"kos": 2,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0.4,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.64583
+			},
+			"Nuzleaf": {
+				"games": 5,
+				"kos": 1,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0.2,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.61012
+			},
+			"Iron Valiant": {
+				"games": 3,
+				"kos": 2,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.60417
+			},
+			"Frogadier": {
+				"games": 5,
+				"kos": 0,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5744
+			},
+			"Ditto": {
+				"games": 5,
+				"kos": 0,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5744
+			},
+			"Giratina-Origin": {
+				"games": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.57083
+			},
+			"Zacian": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Naganadel": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Kecleon": {
+				"games": 4,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.52222
+			}
+		},
+		"gen9rpbattlewildencounter": {
+			"Kecleon": {
+				"games": 47,
+				"kos": 14,
+				"faints": 0,
+				"wins": 45,
+				"players": 3,
+				"kosPerGame": 0.2978723404255319,
+				"faintsPerGame": 0,
+				"breadth": 1,
+				"score": 1.02669
+			},
+			"Banette": {
+				"games": 68,
+				"kos": 12,
+				"faints": 1,
+				"wins": 59,
+				"players": 4,
+				"kosPerGame": 0.17647058823529413,
+				"faintsPerGame": 0.014705882352941176,
+				"breadth": 1,
+				"score": 0.94891
+			},
+			"Zacian-Crowned": {
+				"games": 7,
+				"kos": 5,
+				"faints": 0,
+				"wins": 7,
+				"players": 1,
+				"kosPerGame": 0.7142857142857143,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.75595
+			},
+			"Froakie": {
+				"games": 148,
+				"kos": 26,
+				"faints": 3,
+				"wins": 145,
+				"players": 2,
+				"kosPerGame": 0.17567567567567569,
+				"faintsPerGame": 0.02027027027027027,
+				"breadth": 0.667,
+				"score": 0.69971
+			},
+			"Regigigas": {
+				"games": 29,
+				"kos": 9,
+				"faints": 0,
+				"wins": 29,
+				"players": 1,
+				"kosPerGame": 0.3103448275862069,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.69202
+			},
+			"Nuzleaf": {
+				"games": 73,
+				"kos": 4,
+				"faints": 2,
+				"wins": 72,
+				"players": 2,
+				"kosPerGame": 0.0547945205479452,
+				"faintsPerGame": 0.0273972602739726,
+				"breadth": 0.667,
+				"score": 0.68524
+			},
+			"Buneary": {
+				"games": 9,
+				"kos": 3,
+				"faints": 0,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.67803
+			},
+			"Flutter Mane": {
+				"games": 75,
+				"kos": 31,
+				"faints": 0,
+				"wins": 64,
+				"players": 1,
+				"kosPerGame": 0.41333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.67327
+			},
+			"Frogadier": {
+				"games": 15,
+				"kos": 4,
+				"faints": 0,
+				"wins": 15,
+				"players": 1,
+				"kosPerGame": 0.26666666666666666,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.67304
+			},
+			"Smeargle": {
+				"games": 81,
+				"kos": 1,
+				"faints": 0,
+				"wins": 60,
+				"players": 2,
+				"kosPerGame": 0.012345679012345678,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.67271
+			},
+			"Monferno": {
+				"games": 52,
+				"kos": 20,
+				"faints": 1,
+				"wins": 46,
+				"players": 1,
+				"kosPerGame": 0.38461538461538464,
+				"faintsPerGame": 0.019230769230769232,
+				"breadth": 0.333,
+				"score": 0.6706
+			},
+			"Doduo": {
+				"games": 34,
+				"kos": 7,
+				"faints": 0,
+				"wins": 34,
+				"players": 1,
+				"kosPerGame": 0.20588235294117646,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.6681
+			},
+			"Stufful": {
+				"games": 7,
+				"kos": 0,
+				"faints": 0,
+				"wins": 7,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.65833
 			},
 			"Chikorita": {
 				"games": 8,
@@ -709,16 +1830,82 @@
 				"breadth": 0.333,
 				"score": 0.65625
 			},
-			"Smeargle": {
-				"games": 13,
-				"kos": 0,
+			"Murkrow": {
+				"games": 8,
+				"kos": 2,
 				"faints": 0,
-				"wins": 13,
+				"wins": 8,
+				"players": 1,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.65625
+			},
+			"Groudon": {
+				"games": 17,
+				"kos": 3,
+				"faints": 0,
+				"wins": 17,
+				"players": 1,
+				"kosPerGame": 0.17647058823529413,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.65364
+			},
+			"Hattrem": {
+				"games": 81,
+				"kos": 2,
+				"faints": 0,
+				"wins": 80,
 				"players": 2,
-				"kosPerGame": 0,
+				"kosPerGame": 0.024691358024691357,
 				"faintsPerGame": 0,
 				"breadth": 0.667,
-				"score": 0.64881
+				"score": 0.65321
+			},
+			"Sizzlipede": {
+				"games": 9,
+				"kos": 2,
+				"faints": 0,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 0.2222222222222222,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.65278
+			},
+			"Pidgey": {
+				"games": 10,
+				"kos": 2,
+				"faints": 0,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 0.2,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.65
+			},
+			"Helioptile": {
+				"games": 43,
+				"kos": 5,
+				"faints": 0,
+				"wins": 43,
+				"players": 1,
+				"kosPerGame": 0.11627906976744186,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.64787
+			},
+			"Archen": {
+				"games": 11,
+				"kos": 2,
+				"faints": 0,
+				"wins": 11,
+				"players": 1,
+				"kosPerGame": 0.18181818181818182,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.64773
 			},
 			"Chimchar": {
 				"games": 5,
@@ -731,7 +1918,73 @@
 				"breadth": 0.333,
 				"score": 0.64583
 			},
-			"Pidgey": {
+			"Purrloin": {
+				"games": 5,
+				"kos": 2,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0.4,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.64583
+			},
+			"Sawsbuck": {
+				"games": 53,
+				"kos": 4,
+				"faints": 0,
+				"wins": 53,
+				"players": 1,
+				"kosPerGame": 0.07547169811320754,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.63898
+			},
+			"Zangoose": {
+				"games": 56,
+				"kos": 5,
+				"faints": 1,
+				"wins": 56,
+				"players": 1,
+				"kosPerGame": 0.08928571428571429,
+				"faintsPerGame": 0.017857142857142856,
+				"breadth": 0.333,
+				"score": 0.63793
+			},
+			"Squawkabilly-Yellow": {
+				"games": 41,
+				"kos": 3,
+				"faints": 0,
+				"wins": 41,
+				"players": 1,
+				"kosPerGame": 0.07317073170731707,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.63705
+			},
+			"Giratina-Origin": {
+				"games": 22,
+				"kos": 2,
+				"faints": 0,
+				"wins": 22,
+				"players": 1,
+				"kosPerGame": 0.09090909090909091,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.63636
+			},
+			"Fletchling": {
+				"games": 30,
+				"kos": 2,
+				"faints": 0,
+				"wins": 30,
+				"players": 1,
+				"kosPerGame": 0.06666666666666667,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.63333
+			},
+			"Cramorant": {
 				"games": 6,
 				"kos": 1,
 				"faints": 0,
@@ -742,16 +1995,82 @@
 				"breadth": 0.333,
 				"score": 0.63021
 			},
-			"Gumshoos": {
-				"games": 8,
+			"Budew": {
+				"games": 7,
 				"kos": 1,
 				"faints": 0,
-				"wins": 8,
+				"wins": 7,
 				"players": 1,
-				"kosPerGame": 0.125,
+				"kosPerGame": 0.14285714285714285,
 				"faintsPerGame": 0,
 				"breadth": 0.333,
-				"score": 0.62813
+				"score": 0.62897
+			},
+			"Ariados": {
+				"games": 72,
+				"kos": 4,
+				"faints": 2,
+				"wins": 72,
+				"players": 1,
+				"kosPerGame": 0.05555555555555555,
+				"faintsPerGame": 0.027777777777777776,
+				"breadth": 0.333,
+				"score": 0.62829
+			},
+			"Gouging Fire": {
+				"games": 9,
+				"kos": 1,
+				"faints": 0,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 0.1111111111111111,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.62753
+			},
+			"Tentacool": {
+				"games": 9,
+				"kos": 1,
+				"faints": 0,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 0.1111111111111111,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.62753
+			},
+			"Liepard": {
+				"games": 10,
+				"kos": 1,
+				"faints": 0,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 0.1,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.62708
+			},
+			"Iron Valiant": {
+				"games": 13,
+				"kos": 1,
+				"faints": 0,
+				"wins": 13,
+				"players": 1,
+				"kosPerGame": 0.07692307692307693,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.62628
+			},
+			"Gumshoos": {
+				"games": 14,
+				"kos": 1,
+				"faints": 0,
+				"wins": 14,
+				"players": 1,
+				"kosPerGame": 0.07142857142857142,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.62612
 			},
 			"Dwebble": {
 				"games": 4,
@@ -764,7 +2083,51 @@
 				"breadth": 0.333,
 				"score": 0.625
 			},
-			"Tentacool": {
+			"Miraidon": {
+				"games": 75,
+				"kos": 21,
+				"faints": 0,
+				"wins": 59,
+				"players": 1,
+				"kosPerGame": 0.28,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.62435
+			},
+			"Ditto": {
+				"games": 28,
+				"kos": 0,
+				"faints": 0,
+				"wins": 28,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.61667
+			},
+			"Zacian": {
+				"games": 22,
+				"kos": 0,
+				"faints": 0,
+				"wins": 22,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.61458
+			},
+			"Nidoqueen": {
+				"games": 21,
+				"kos": 3,
+				"faints": 0,
+				"wins": 18,
+				"players": 1,
+				"kosPerGame": 0.14285714285714285,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.61102
+			},
+			"Poliwag": {
 				"games": 5,
 				"kos": 1,
 				"faints": 0,
@@ -774,6 +2137,28 @@
 				"faintsPerGame": 0,
 				"breadth": 0.333,
 				"score": 0.61012
+			},
+			"Vivillon": {
+				"games": 30,
+				"kos": 0,
+				"faints": 1,
+				"wins": 30,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.03333333333333333,
+				"breadth": 0.333,
+				"score": 0.60938
+			},
+			"Naganadel": {
+				"games": 13,
+				"kos": 0,
+				"faints": 0,
+				"wins": 13,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.60833
 			},
 			"Volbeat": {
 				"games": 3,
@@ -786,13 +2171,13 @@
 				"breadth": 0.333,
 				"score": 0.60417
 			},
-			"Helioptile": {
-				"games": 3,
-				"kos": 2,
+			"Skarmory": {
+				"games": 10,
+				"kos": 0,
 				"faints": 0,
-				"wins": 3,
+				"wins": 10,
 				"players": 1,
-				"kosPerGame": 0.6666666666666666,
+				"kosPerGame": 0,
 				"faintsPerGame": 0,
 				"breadth": 0.333,
 				"score": 0.60417
@@ -808,29 +2193,106 @@
 				"breadth": 0.333,
 				"score": 0.60417
 			},
-			"Nidoqueen": {
-				"games": 8,
+			"Umbreon": {
+				"games": 9,
 				"kos": 0,
 				"faints": 0,
-				"wins": 8,
+				"wins": 9,
 				"players": 1,
 				"kosPerGame": 0,
 				"faintsPerGame": 0,
 				"breadth": 0.333,
-				"score": 0.6
-			},
-			"Skarmory": {
-				"games": 8,
-				"kos": 0,
-				"faints": 0,
-				"wins": 8,
-				"players": 1,
-				"kosPerGame": 0,
-				"faintsPerGame": 0,
-				"breadth": 0.333,
-				"score": 0.6
+				"score": 0.60227
 			},
 			"Wingull": {
+				"games": 8,
+				"kos": 0,
+				"faints": 2,
+				"wins": 8,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.25,
+				"breadth": 0.667,
+				"score": 0.59722
+			},
+			"Iron Bundle": {
+				"games": 7,
+				"kos": 0,
+				"faints": 0,
+				"wins": 7,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.59722
+			},
+			"Meowth": {
+				"games": 6,
+				"kos": 0,
+				"faints": 0,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.59375
+			},
+			"Snorlax": {
+				"games": 4,
+				"kos": 1,
+				"faints": 0,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.59028
+			},
+			"Taillow": {
+				"games": 4,
+				"kos": 1,
+				"faints": 0,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.59028
+			},
+			"Raticate": {
+				"games": 4,
+				"kos": 1,
+				"faints": 0,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.59028
+			},
+			"Furret": {
+				"games": 4,
+				"kos": 1,
+				"faints": 0,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.59028
+			},
+			"Rattata": {
+				"games": 6,
+				"kos": 0,
+				"faints": 1,
+				"wins": 6,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.16666666666666666,
+				"breadth": 0.667,
+				"score": 0.58333
+			},
+			"Butterfree": {
 				"games": 4,
 				"kos": 0,
 				"faints": 0,
@@ -841,7 +2303,150 @@
 				"breadth": 0.667,
 				"score": 0.58333
 			},
-			"Budew": {
+			"Oddish": {
+				"games": 4,
+				"kos": 0,
+				"faints": 0,
+				"wins": 4,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.57778
+			},
+			"Whimsicott": {
+				"games": 24,
+				"kos": 1,
+				"faints": 0,
+				"wins": 19,
+				"players": 1,
+				"kosPerGame": 0.041666666666666664,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.57532
+			},
+			"Beedrill": {
+				"games": 5,
+				"kos": 1,
+				"faints": 0,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0.2,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5744
+			},
+			"Drifloon": {
+				"games": 5,
+				"kos": 0,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5744
+			},
+			"Luvdisc": {
+				"games": 5,
+				"kos": 0,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5744
+			},
+			"Applin": {
+				"games": 5,
+				"kos": 0,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5744
+			},
+			"Lotad": {
+				"games": 5,
+				"kos": 0,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5744
+			},
+			"Swablu": {
+				"games": 5,
+				"kos": 0,
+				"faints": 0,
+				"wins": 5,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5744
+			},
+			"Pansage": {
+				"games": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.57083
+			},
+			"Sneasel-Hisui": {
+				"games": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.57083
+			},
+			"Pawniard": {
+				"games": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.57083
+			},
+			"Dottler": {
+				"games": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.57083
+			},
+			"Lechonk": {
+				"games": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.57083
+			},
+			"Bunnelby": {
 				"games": 3,
 				"kos": 1,
 				"faints": 0,
@@ -863,18 +2468,18 @@
 				"breadth": 0.333,
 				"score": 0.57083
 			},
-			"Bayleef": {
-				"games": 4,
-				"kos": 1,
+			"Horsea": {
+				"games": 10,
+				"kos": 0,
 				"faints": 0,
-				"wins": 3,
+				"wins": 8,
 				"players": 1,
-				"kosPerGame": 0.25,
+				"kosPerGame": 0,
 				"faintsPerGame": 0,
 				"breadth": 0.333,
-				"score": 0.55556
+				"score": 0.5625
 			},
-			"Stufful": {
+			"Fletchinder": {
 				"games": 4,
 				"kos": 0,
 				"faints": 0,
@@ -885,19 +2490,19 @@
 				"breadth": 0.333,
 				"score": 0.55556
 			},
-			"Ariados": {
-				"games": 5,
+			"Hoppip": {
+				"games": 4,
 				"kos": 0,
-				"faints": 1,
-				"wins": 5,
+				"faints": 0,
+				"wins": 4,
 				"players": 1,
 				"kosPerGame": 0,
-				"faintsPerGame": 0.2,
+				"faintsPerGame": 0,
 				"breadth": 0.333,
-				"score": 0.54464
+				"score": 0.55556
 			},
-			"Hattrem": {
-				"games": 4,
+			"Burmy": {
+				"games": 3,
 				"kos": 0,
 				"faints": 0,
 				"wins": 3,
@@ -905,7 +2510,7 @@
 				"kosPerGame": 0,
 				"faintsPerGame": 0,
 				"breadth": 0.667,
-				"score": 0.54444
+				"score": 0.55208
 			},
 			"Tarountula": {
 				"games": 3,
@@ -918,13 +2523,101 @@
 				"breadth": 0.333,
 				"score": 0.5375
 			},
-			"Beedrill": {
+			"Milotic": {
 				"games": 3,
-				"kos": 1,
+				"kos": 0,
 				"faints": 0,
-				"wins": 2,
+				"wins": 3,
 				"players": 1,
-				"kosPerGame": 0.3333333333333333,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Togekiss": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Skiploom": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Bounsweet": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Darumaka-Galar": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Greavard": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Larvesta": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Shelmet": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.5375
+			},
+			"Ferroseed": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
 				"faintsPerGame": 0,
 				"breadth": 0.333,
 				"score": 0.5375
@@ -951,7 +2644,7 @@
 				"breadth": 0.333,
 				"score": 0.5375
 			},
-			"Gouging Fire": {
+			"Pyukumuku": {
 				"games": 3,
 				"kos": 0,
 				"faints": 0,
@@ -962,7 +2655,7 @@
 				"breadth": 0.333,
 				"score": 0.5375
 			},
-			"Nuzleaf": {
+			"Diglett": {
 				"games": 3,
 				"kos": 0,
 				"faints": 0,
@@ -972,63 +2665,769 @@
 				"faintsPerGame": 0,
 				"breadth": 0.333,
 				"score": 0.5375
+			},
+			"Bayleef": {
+				"games": 9,
+				"kos": 1,
+				"faints": 1,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 0.1111111111111111,
+				"faintsPerGame": 0.1111111111111111,
+				"breadth": 0.333,
+				"score": 0.53409
+			},
+			"Hatenna": {
+				"games": 10,
+				"kos": 0,
+				"faints": 1,
+				"wins": 7,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.1,
+				"breadth": 0.333,
+				"score": 0.52652
+			},
+			"Raging Bolt": {
+				"games": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.50417
+			},
+			"Latios": {
+				"games": 20,
+				"kos": 2,
+				"faints": 0,
+				"wins": 8,
+				"players": 1,
+				"kosPerGame": 0.1,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.4875
+			},
+			"Great Tusk": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.4875
+			},
+			"MissingNo.": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.4875
+			},
+			"Iron Crown": {
+				"games": 3,
+				"kos": 0,
+				"faints": 0,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.4875
+			},
+			"Chandelure": {
+				"games": 10,
+				"kos": 0,
+				"faints": 0,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.45833
+			}
+		},
+		"gen9rpdraft": {
+			"Ursaluna": {
+				"games": 8,
+				"kos": 14,
+				"faints": 2,
+				"wins": 7,
+				"players": 1,
+				"kosPerGame": 1.75,
+				"faintsPerGame": 0.25,
+				"breadth": 0.333,
+				"score": 0.815
+			},
+			"Delphox": {
+				"games": 11,
+				"kos": 17,
+				"faints": 3,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 1.5454545454545454,
+				"faintsPerGame": 0.2727272727272727,
+				"breadth": 0.333,
+				"score": 0.79808
+			},
+			"Tapu Koko": {
+				"games": 11,
+				"kos": 22,
+				"faints": 3,
+				"wins": 8,
+				"players": 1,
+				"kosPerGame": 2,
+				"faintsPerGame": 0.2727272727272727,
+				"breadth": 0.333,
+				"score": 0.78297
+			},
+			"Gholdengo": {
+				"games": 4,
+				"kos": 6,
+				"faints": 2,
+				"wins": 4,
+				"players": 2,
+				"kosPerGame": 1.5,
+				"faintsPerGame": 0.5,
+				"breadth": 0.667,
+				"score": 0.77083
+			},
+			"Gyarados": {
+				"games": 11,
+				"kos": 21,
+				"faints": 5,
+				"wins": 9,
+				"players": 2,
+				"kosPerGame": 1.9090909090909092,
+				"faintsPerGame": 0.45454545454545453,
+				"breadth": 0.667,
+				"score": 0.7381
+			},
+			"Urshifu": {
+				"games": 6,
+				"kos": 6,
+				"faints": 1,
+				"wins": 5,
+				"players": 2,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.16666666666666666,
+				"breadth": 0.667,
+				"score": 0.72619
+			},
+			"Garchomp": {
+				"games": 13,
+				"kos": 13,
+				"faints": 5,
+				"wins": 10,
+				"players": 3,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.38461538461538464,
+				"breadth": 1,
+				"score": 0.69071
+			},
+			"Regieleki": {
+				"games": 11,
+				"kos": 7,
+				"faints": 3,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 0.6363636363636364,
+				"faintsPerGame": 0.2727272727272727,
+				"breadth": 0.333,
+				"score": 0.64698
+			},
+			"Great Tusk": {
+				"games": 4,
+				"kos": 3,
+				"faints": 2,
+				"wins": 4,
+				"players": 2,
+				"kosPerGame": 0.75,
+				"faintsPerGame": 0.5,
+				"breadth": 0.667,
+				"score": 0.625
+			},
+			"Snorlax": {
+				"games": 11,
+				"kos": 16,
+				"faints": 10,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 1.4545454545454546,
+				"faintsPerGame": 0.9090909090909091,
+				"breadth": 0.333,
+				"score": 0.62225
+			},
+			"Sylveon": {
+				"games": 9,
+				"kos": 2,
+				"faints": 2,
+				"wins": 8,
+				"players": 2,
+				"kosPerGame": 0.2222222222222222,
+				"faintsPerGame": 0.2222222222222222,
+				"breadth": 0.667,
+				"score": 0.61667
+			},
+			"Leafeon": {
+				"games": 11,
+				"kos": 8,
+				"faints": 6,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 0.7272727272727273,
+				"faintsPerGame": 0.5454545454545454,
+				"breadth": 0.333,
+				"score": 0.61143
+			},
+			"Dragapult": {
+				"games": 4,
+				"kos": 2,
+				"faints": 2,
+				"wins": 2,
+				"players": 2,
+				"kosPerGame": 0.5,
+				"faintsPerGame": 0.5,
+				"breadth": 0.667,
+				"score": 0.60417
+			},
+			"Gouging Fire": {
+				"games": 3,
+				"kos": 5,
+				"faints": 2,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 1.6666666666666667,
+				"faintsPerGame": 0.6666666666666666,
+				"breadth": 0.333,
+				"score": 0.5975
+			},
+			"Arcanine": {
+				"games": 11,
+				"kos": 7,
+				"faints": 4,
+				"wins": 9,
+				"players": 2,
+				"kosPerGame": 0.6363636363636364,
+				"faintsPerGame": 0.36363636363636365,
+				"breadth": 0.667,
+				"score": 0.5641
+			},
+			"Zeraora": {
+				"games": 4,
+				"kos": 1,
+				"faints": 0,
+				"wins": 2,
+				"players": 2,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.5625
+			},
+			"Iron Hands": {
+				"games": 12,
+				"kos": 3,
+				"faints": 4,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.55915
+			},
+			"Tapu Fini": {
+				"games": 12,
+				"kos": 6,
+				"faints": 4,
+				"wins": 9,
+				"players": 2,
+				"kosPerGame": 0.5,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.667,
+				"score": 0.55903
+			},
+			"Dhelmise": {
+				"games": 11,
+				"kos": 5,
+				"faints": 6,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 0.45454545454545453,
+				"faintsPerGame": 0.5454545454545454,
+				"breadth": 0.333,
+				"score": 0.556
+			},
+			"Infernape": {
+				"games": 10,
+				"kos": 7,
+				"faints": 6,
+				"wins": 7,
+				"players": 1,
+				"kosPerGame": 0.7,
+				"faintsPerGame": 0.6,
+				"breadth": 0.333,
+				"score": 0.55208
+			},
+			"Torkoal": {
+				"games": 3,
+				"kos": 3,
+				"faints": 1,
+				"wins": 2,
+				"players": 1,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.55
+			},
+			"Toxapex": {
+				"games": 10,
+				"kos": 0,
+				"faints": 2,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.2,
+				"breadth": 0.333,
+				"score": 0.54861
+			},
+			"Landorus-Therian": {
+				"games": 13,
+				"kos": 10,
+				"faints": 13,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 0.7692307692307693,
+				"faintsPerGame": 1,
+				"breadth": 0.333,
+				"score": 0.53718
+			},
+			"Jolteon": {
+				"games": 12,
+				"kos": 8,
+				"faints": 7,
+				"wins": 9,
+				"players": 2,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 0.5833333333333334,
+				"breadth": 0.667,
+				"score": 0.53125
+			},
+			"Cresselia": {
+				"games": 3,
+				"kos": 1,
+				"faints": 2,
+				"wins": 2,
+				"players": 2,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0.6666666666666666,
+				"breadth": 0.667,
+				"score": 0.50521
+			},
+			"Kingambit": {
+				"games": 3,
+				"kos": 2,
+				"faints": 3,
+				"wins": 2,
+				"players": 3,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 1,
+				"breadth": 1,
+				"score": 0.50208
+			},
+			"Luxray": {
+				"games": 3,
+				"kos": 0,
+				"faints": 1,
+				"wins": 2,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.333,
+				"score": 0.49375
+			},
+			"Absol": {
+				"games": 4,
+				"kos": 4,
+				"faints": 2,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.5,
+				"breadth": 0.333,
+				"score": 0.49074
+			},
+			"Rotom-Wash": {
+				"games": 3,
+				"kos": 1,
+				"faints": 3,
+				"wins": 2,
+				"players": 2,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 1,
+				"breadth": 0.667,
+				"score": 0.46615
+			},
+			"Flareon": {
+				"games": 4,
+				"kos": 3,
+				"faints": 4,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0.75,
+				"faintsPerGame": 1,
+				"breadth": 0.333,
+				"score": 0.46528
+			},
+			"Torterra": {
+				"games": 4,
+				"kos": 1,
+				"faints": 4,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 1,
+				"breadth": 0.333,
+				"score": 0.45139
+			},
+			"Tapu Lele": {
+				"games": 4,
+				"kos": 0,
+				"faints": 4,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 1,
+				"breadth": 0.333,
+				"score": 0.44444
+			},
+			"Glaceon": {
+				"games": 4,
+				"kos": 0,
+				"faints": 4,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 1,
+				"breadth": 0.333,
+				"score": 0.44444
+			},
+			"Jirachi": {
+				"games": 11,
+				"kos": 0,
+				"faints": 7,
+				"wins": 9,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.6363636363636364,
+				"breadth": 0.667,
+				"score": 0.42188
 			}
 		},
 		"gen9rpou": {
-			"Glaceon": {
-				"games": 84,
-				"kos": 121,
-				"faints": 54,
-				"wins": 68,
+			"Flygon": {
+				"games": 10,
+				"kos": 21,
+				"faints": 3,
+				"wins": 9,
 				"players": 2,
-				"kosPerGame": 1.4404761904761905,
-				"faintsPerGame": 0.6428571428571429,
+				"kosPerGame": 2.1,
+				"faintsPerGame": 0.3,
 				"breadth": 0.667,
-				"score": 0.82647
+				"score": 1.15909
 			},
-			"Spiritomb": {
-				"games": 51,
-				"kos": 43,
-				"faints": 1,
-				"wins": 45,
+			"Registeel": {
+				"games": 23,
+				"kos": 51,
+				"faints": 4,
+				"wins": 19,
+				"players": 3,
+				"kosPerGame": 2.217391304347826,
+				"faintsPerGame": 0.17391304347826086,
+				"breadth": 1,
+				"score": 1.0621
+			},
+			"Great Tusk": {
+				"games": 27,
+				"kos": 19,
+				"faints": 11,
+				"wins": 20,
+				"players": 4,
+				"kosPerGame": 0.7037037037037037,
+				"faintsPerGame": 0.4074074074074074,
+				"breadth": 1,
+				"score": 0.92739
+			},
+			"Gholdengo": {
+				"games": 15,
+				"kos": 11,
+				"faints": 6,
+				"wins": 12,
+				"players": 4,
+				"kosPerGame": 0.7333333333333333,
+				"faintsPerGame": 0.4,
+				"breadth": 1,
+				"score": 0.91426
+			},
+			"Lugia": {
+				"games": 20,
+				"kos": 32,
+				"faints": 2,
+				"wins": 17,
 				"players": 1,
-				"kosPerGame": 0.8431372549019608,
-				"faintsPerGame": 0.0196078431372549,
+				"kosPerGame": 1.6,
+				"faintsPerGame": 0.1,
 				"breadth": 0.333,
-				"score": 0.76724
+				"score": 0.85847
 			},
-			"Kingambit": {
-				"games": 38,
-				"kos": 58,
-				"faints": 17,
-				"wins": 28,
+			"Gyarados": {
+				"games": 23,
+				"kos": 33,
+				"faints": 15,
+				"wins": 18,
+				"players": 4,
+				"kosPerGame": 1.434782608695652,
+				"faintsPerGame": 0.6521739130434783,
+				"breadth": 1,
+				"score": 0.85531
+			},
+			"Tapu Koko": {
+				"games": 25,
+				"kos": 26,
+				"faints": 10,
+				"wins": 19,
 				"players": 2,
-				"kosPerGame": 1.5263157894736843,
-				"faintsPerGame": 0.4473684210526316,
+				"kosPerGame": 1.04,
+				"faintsPerGame": 0.4,
 				"breadth": 0.667,
-				"score": 0.7659
+				"score": 0.81868
+			},
+			"Ursaluna": {
+				"games": 8,
+				"kos": 14,
+				"faints": 2,
+				"wins": 7,
+				"players": 1,
+				"kosPerGame": 1.75,
+				"faintsPerGame": 0.25,
+				"breadth": 0.333,
+				"score": 0.815
+			},
+			"Gouging Fire": {
+				"games": 16,
+				"kos": 24,
+				"faints": 9,
+				"wins": 11,
+				"players": 2,
+				"kosPerGame": 1.5,
+				"faintsPerGame": 0.5625,
+				"breadth": 0.667,
+				"score": 0.81
+			},
+			"Delphox": {
+				"games": 11,
+				"kos": 17,
+				"faints": 3,
+				"wins": 10,
+				"players": 1,
+				"kosPerGame": 1.5454545454545454,
+				"faintsPerGame": 0.2727272727272727,
+				"breadth": 0.333,
+				"score": 0.79808
+			},
+			"Heatran": {
+				"games": 6,
+				"kos": 3,
+				"faints": 2,
+				"wins": 5,
+				"players": 2,
+				"kosPerGame": 0.5,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.667,
+				"score": 0.76389
 			},
 			"Togekiss": {
-				"games": 46,
-				"kos": 59,
-				"faints": 12,
-				"wins": 40,
+				"games": 48,
+				"kos": 64,
+				"faints": 14,
+				"wins": 42,
 				"players": 1,
-				"kosPerGame": 1.2826086956521738,
-				"faintsPerGame": 0.2608695652173913,
+				"kosPerGame": 1.3333333333333333,
+				"faintsPerGame": 0.2916666666666667,
 				"breadth": 0.333,
-				"score": 0.76158
+				"score": 0.76339
+			},
+			"Spiritomb": {
+				"games": 73,
+				"kos": 56,
+				"faints": 3,
+				"wins": 64,
+				"players": 1,
+				"kosPerGame": 0.7671232876712328,
+				"faintsPerGame": 0.0410958904109589,
+				"breadth": 0.333,
+				"score": 0.74276
+			},
+			"Cinderace": {
+				"games": 16,
+				"kos": 22,
+				"faints": 12,
+				"wins": 9,
+				"players": 3,
+				"kosPerGame": 1.375,
+				"faintsPerGame": 0.75,
+				"breadth": 1,
+				"score": 0.73292
+			},
+			"Urshifu": {
+				"games": 8,
+				"kos": 6,
+				"faints": 2,
+				"wins": 7,
+				"players": 3,
+				"kosPerGame": 0.75,
+				"faintsPerGame": 0.25,
+				"breadth": 1,
+				"score": 0.72619
+			},
+			"Glaceon": {
+				"games": 93,
+				"kos": 125,
+				"faints": 62,
+				"wins": 72,
+				"players": 3,
+				"kosPerGame": 1.3440860215053763,
+				"faintsPerGame": 0.6666666666666666,
+				"breadth": 1,
+				"score": 0.72443
+			},
+			"Kingambit": {
+				"games": 57,
+				"kos": 73,
+				"faints": 27,
+				"wins": 39,
+				"players": 5,
+				"kosPerGame": 1.280701754385965,
+				"faintsPerGame": 0.47368421052631576,
+				"breadth": 1,
+				"score": 0.72415
+			},
+			"Absol-Mega-Z": {
+				"games": 3,
+				"kos": 4,
+				"faints": 1,
+				"wins": 2,
+				"players": 2,
+				"kosPerGame": 1.3333333333333333,
+				"faintsPerGame": 0.3333333333333333,
+				"breadth": 0.667,
+				"score": 0.70833
+			},
+			"Pecharunt": {
+				"games": 7,
+				"kos": 1,
+				"faints": 1,
+				"wins": 5,
+				"players": 3,
+				"kosPerGame": 0.14285714285714285,
+				"faintsPerGame": 0.14285714285714285,
+				"breadth": 1,
+				"score": 0.70833
+			},
+			"Corviknight": {
+				"games": 57,
+				"kos": 18,
+				"faints": 22,
+				"wins": 43,
+				"players": 6,
+				"kosPerGame": 0.3157894736842105,
+				"faintsPerGame": 0.38596491228070173,
+				"breadth": 1,
+				"score": 0.6994
+			},
+			"Leafeon": {
+				"games": 25,
+				"kos": 24,
+				"faints": 15,
+				"wins": 19,
+				"players": 2,
+				"kosPerGame": 0.96,
+				"faintsPerGame": 0.6,
+				"breadth": 0.667,
+				"score": 0.69023
+			},
+			"Vaporeon": {
+				"games": 22,
+				"kos": 3,
+				"faints": 2,
+				"wins": 18,
+				"players": 2,
+				"kosPerGame": 0.13636363636363635,
+				"faintsPerGame": 0.09090909090909091,
+				"breadth": 0.667,
+				"score": 0.68364
+			},
+			"Dragapult": {
+				"games": 8,
+				"kos": 4,
+				"faints": 4,
+				"wins": 4,
+				"players": 4,
+				"kosPerGame": 0.5,
+				"faintsPerGame": 0.5,
+				"breadth": 1,
+				"score": 0.67292
 			},
 			"Lucario": {
-				"games": 46,
-				"kos": 43,
-				"faints": 17,
-				"wins": 40,
+				"games": 48,
+				"kos": 44,
+				"faints": 19,
+				"wins": 42,
 				"players": 1,
-				"kosPerGame": 0.9347826086956522,
-				"faintsPerGame": 0.3695652173913043,
+				"kosPerGame": 0.9166666666666666,
+				"faintsPerGame": 0.3958333333333333,
 				"breadth": 0.333,
-				"score": 0.67667
+				"score": 0.67022
+			},
+			"Raging Bolt": {
+				"games": 18,
+				"kos": 15,
+				"faints": 4,
+				"wins": 14,
+				"players": 1,
+				"kosPerGame": 0.8333333333333334,
+				"faintsPerGame": 0.2222222222222222,
+				"breadth": 0.333,
+				"score": 0.65625
+			},
+			"Minior-Mega": {
+				"games": 5,
+				"kos": 7,
+				"faints": 2,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 1.4,
+				"faintsPerGame": 0.4,
+				"breadth": 0.333,
+				"score": 0.65094
+			},
+			"Flygon-Mega-X": {
+				"games": 3,
+				"kos": 7,
+				"faints": 2,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 2.3333333333333335,
+				"faintsPerGame": 0.6666666666666666,
+				"breadth": 0.333,
+				"score": 0.6175
 			},
 			"Haxorus": {
 				"games": 32,
@@ -1041,6 +3440,28 @@
 				"breadth": 0.333,
 				"score": 0.61635
 			},
+			"Clefable": {
+				"games": 5,
+				"kos": 0,
+				"faints": 0,
+				"wins": 5,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.61458
+			},
+			"Infernape": {
+				"games": 29,
+				"kos": 26,
+				"faints": 18,
+				"wins": 18,
+				"players": 2,
+				"kosPerGame": 0.896551724137931,
+				"faintsPerGame": 0.6206896551724138,
+				"breadth": 0.667,
+				"score": 0.61391
+			},
 			"Pawmot": {
 				"games": 27,
 				"kos": 26,
@@ -1052,38 +3473,82 @@
 				"breadth": 0.333,
 				"score": 0.61383
 			},
-			"Vaporeon": {
-				"games": 5,
-				"kos": 2,
-				"faints": 0,
-				"wins": 4,
+			"Gliscor": {
+				"games": 9,
+				"kos": 6,
+				"faints": 4,
+				"wins": 8,
 				"players": 1,
-				"kosPerGame": 0.4,
-				"faintsPerGame": 0,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 0.4444444444444444,
 				"breadth": 0.333,
-				"score": 0.60417
+				"score": 0.61101
+			},
+			"Clodsire": {
+				"games": 22,
+				"kos": 7,
+				"faints": 5,
+				"wins": 20,
+				"players": 1,
+				"kosPerGame": 0.3181818181818182,
+				"faintsPerGame": 0.22727272727272727,
+				"breadth": 0.333,
+				"score": 0.60995
+			},
+			"Regieleki": {
+				"games": 22,
+				"kos": 10,
+				"faints": 12,
+				"wins": 15,
+				"players": 2,
+				"kosPerGame": 0.45454545454545453,
+				"faintsPerGame": 0.5454545454545454,
+				"breadth": 0.667,
+				"score": 0.60275
 			},
 			"Roserade": {
-				"games": 46,
+				"games": 48,
 				"kos": 31,
-				"faints": 26,
-				"wins": 40,
+				"faints": 28,
+				"wins": 42,
 				"players": 1,
-				"kosPerGame": 0.6739130434782609,
-				"faintsPerGame": 0.5652173913043478,
+				"kosPerGame": 0.6458333333333334,
+				"faintsPerGame": 0.5833333333333334,
 				"breadth": 0.333,
-				"score": 0.60337
+				"score": 0.59849
 			},
-			"Gyarados": {
-				"games": 7,
-				"kos": 8,
-				"faints": 6,
+			"Diancie": {
+				"games": 11,
+				"kos": 3,
+				"faints": 5,
 				"wins": 6,
+				"players": 2,
+				"kosPerGame": 0.2727272727272727,
+				"faintsPerGame": 0.45454545454545453,
+				"breadth": 0.667,
+				"score": 0.59821
+			},
+			"Volcarona": {
+				"games": 12,
+				"kos": 10,
+				"faints": 7,
+				"wins": 9,
+				"players": 2,
+				"kosPerGame": 0.8333333333333334,
+				"faintsPerGame": 0.5833333333333334,
+				"breadth": 0.667,
+				"score": 0.59299
+			},
+			"Cloyster": {
+				"games": 6,
+				"kos": 6,
+				"faints": 1,
+				"wins": 3,
 				"players": 1,
-				"kosPerGame": 1.1428571428571428,
-				"faintsPerGame": 0.8571428571428571,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.16666666666666666,
 				"breadth": 0.333,
-				"score": 0.59936
+				"score": 0.58929
 			},
 			"Simipour": {
 				"games": 7,
@@ -1096,27 +3561,71 @@
 				"breadth": 0.333,
 				"score": 0.58333
 			},
-			"Stakataka": {
-				"games": 3,
-				"kos": 5,
-				"faints": 3,
-				"wins": 3,
-				"players": 1,
-				"kosPerGame": 1.6666666666666667,
-				"faintsPerGame": 1,
-				"breadth": 0.333,
-				"score": 0.57083
+			"Blissey": {
+				"games": 25,
+				"kos": 1,
+				"faints": 2,
+				"wins": 21,
+				"players": 2,
+				"kosPerGame": 0.04,
+				"faintsPerGame": 0.08,
+				"breadth": 0.667,
+				"score": 0.575
 			},
-			"Torterra": {
-				"games": 5,
-				"kos": 2,
-				"faints": 1,
-				"wins": 4,
+			"Raichu": {
+				"games": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 1,
+				"players": 2,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.57292
+			},
+			"Walking Wake": {
+				"games": 14,
+				"kos": 14,
+				"faints": 6,
+				"wins": 8,
 				"players": 1,
-				"kosPerGame": 0.4,
-				"faintsPerGame": 0.2,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.42857142857142855,
 				"breadth": 0.333,
+				"score": 0.57188
+			},
+			"Stakataka": {
+				"games": 19,
+				"kos": 20,
+				"faints": 12,
+				"wins": 12,
+				"players": 1,
+				"kosPerGame": 1.0526315789473684,
+				"faintsPerGame": 0.631578947368421,
+				"breadth": 0.333,
+				"score": 0.5697
+			},
+			"Iron Valiant": {
+				"games": 5,
+				"kos": 4,
+				"faints": 4,
+				"wins": 3,
+				"players": 2,
+				"kosPerGame": 0.8,
+				"faintsPerGame": 0.8,
+				"breadth": 0.667,
 				"score": 0.56944
+			},
+			"Arcanine": {
+				"games": 11,
+				"kos": 7,
+				"faints": 4,
+				"wins": 9,
+				"players": 2,
+				"kosPerGame": 0.6363636363636364,
+				"faintsPerGame": 0.36363636363636365,
+				"breadth": 0.667,
+				"score": 0.5641
 			},
 			"Simisear": {
 				"games": 5,
@@ -1129,16 +3638,27 @@
 				"breadth": 0.333,
 				"score": 0.56324
 			},
-			"Flareon": {
+			"Zeraora": {
 				"games": 4,
-				"kos": 5,
-				"faints": 3,
-				"wins": 3,
+				"kos": 1,
+				"faints": 0,
+				"wins": 2,
+				"players": 2,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0,
+				"breadth": 0.667,
+				"score": 0.5625
+			},
+			"Dragonite": {
+				"games": 17,
+				"kos": 8,
+				"faints": 6,
+				"wins": 12,
 				"players": 1,
-				"kosPerGame": 1.25,
-				"faintsPerGame": 0.75,
+				"kosPerGame": 0.47058823529411764,
+				"faintsPerGame": 0.35294117647058826,
 				"breadth": 0.333,
-				"score": 0.55952
+				"score": 0.56093
 			},
 			"Diancie-Mega": {
 				"games": 3,
@@ -1151,16 +3671,71 @@
 				"breadth": 0.333,
 				"score": 0.5575
 			},
-			"Corviknight": {
-				"games": 23,
-				"kos": 5,
-				"faints": 9,
-				"wins": 18,
+			"Iron Hands": {
+				"games": 14,
+				"kos": 3,
+				"faints": 5,
+				"wins": 12,
 				"players": 1,
-				"kosPerGame": 0.21739130434782608,
-				"faintsPerGame": 0.391304347826087,
+				"kosPerGame": 0.21428571428571427,
+				"faintsPerGame": 0.35714285714285715,
 				"breadth": 0.333,
-				"score": 0.54125
+				"score": 0.55674
+			},
+			"Dhelmise": {
+				"games": 11,
+				"kos": 5,
+				"faints": 6,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 0.45454545454545453,
+				"faintsPerGame": 0.5454545454545454,
+				"breadth": 0.333,
+				"score": 0.556
+			},
+			"Florges-Blue": {
+				"games": 10,
+				"kos": 3,
+				"faints": 5,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 0.3,
+				"faintsPerGame": 0.5,
+				"breadth": 0.333,
+				"score": 0.55556
+			},
+			"Toxapex": {
+				"games": 10,
+				"kos": 0,
+				"faints": 2,
+				"wins": 9,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.2,
+				"breadth": 0.333,
+				"score": 0.54861
+			},
+			"Magearna": {
+				"games": 30,
+				"kos": 32,
+				"faints": 13,
+				"wins": 14,
+				"players": 1,
+				"kosPerGame": 1.0666666666666667,
+				"faintsPerGame": 0.43333333333333335,
+				"breadth": 0.333,
+				"score": 0.54397
+			},
+			"Azelf": {
+				"games": 9,
+				"kos": 5,
+				"faints": 8,
+				"wins": 8,
+				"players": 1,
+				"kosPerGame": 0.5555555555555556,
+				"faintsPerGame": 0.8888888888888888,
+				"breadth": 0.333,
+				"score": 0.54345
 			},
 			"Garganacl": {
 				"games": 8,
@@ -1173,14 +3748,14 @@
 				"breadth": 0.333,
 				"score": 0.53864
 			},
-			"Clefable": {
-				"games": 3,
-				"kos": 0,
-				"faints": 0,
-				"wins": 3,
+			"Torkoal": {
+				"games": 18,
+				"kos": 10,
+				"faints": 10,
+				"wins": 12,
 				"players": 1,
-				"kosPerGame": 0,
-				"faintsPerGame": 0,
+				"kosPerGame": 0.5555555555555556,
+				"faintsPerGame": 0.5555555555555556,
 				"breadth": 0.333,
 				"score": 0.5375
 			},
@@ -1195,115 +3770,225 @@
 				"breadth": 0.333,
 				"score": 0.5375
 			},
-			"Tapu Koko": {
-				"games": 14,
-				"kos": 4,
+			"Greninja": {
+				"games": 22,
+				"kos": 7,
+				"faints": 4,
+				"wins": 15,
+				"players": 3,
+				"kosPerGame": 0.3181818181818182,
+				"faintsPerGame": 0.18181818181818182,
+				"breadth": 1,
+				"score": 0.53366
+			},
+			"Tyranitar": {
+				"games": 4,
+				"kos": 3,
+				"faints": 1,
+				"wins": 2,
+				"players": 1,
+				"kosPerGame": 0.75,
+				"faintsPerGame": 0.25,
+				"breadth": 0.333,
+				"score": 0.53333
+			},
+			"Jolteon": {
+				"games": 12,
+				"kos": 8,
 				"faints": 7,
+				"wins": 9,
+				"players": 2,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 0.5833333333333334,
+				"breadth": 0.667,
+				"score": 0.53125
+			},
+			"Samurott-Hisui": {
+				"games": 5,
+				"kos": 3,
+				"faints": 3,
+				"wins": 3,
+				"players": 2,
+				"kosPerGame": 0.6,
+				"faintsPerGame": 0.6,
+				"breadth": 0.667,
+				"score": 0.53125
+			},
+			"Snorlax": {
+				"games": 19,
+				"kos": 20,
+				"faints": 17,
 				"wins": 11,
 				"players": 1,
-				"kosPerGame": 0.2857142857142857,
-				"faintsPerGame": 0.5,
+				"kosPerGame": 1.0526315789473684,
+				"faintsPerGame": 0.8947368421052632,
 				"breadth": 0.333,
-				"score": 0.53571
+				"score": 0.52976
 			},
-			"Magearna": {
-				"games": 12,
-				"kos": 18,
-				"faints": 5,
-				"wins": 4,
-				"players": 1,
-				"kosPerGame": 1.5,
-				"faintsPerGame": 0.4166666666666667,
-				"breadth": 0.333,
-				"score": 0.53256
-			},
-			"Clodsire": {
-				"games": 3,
-				"kos": 1,
-				"faints": 2,
-				"wins": 3,
-				"players": 1,
-				"kosPerGame": 0.3333333333333333,
-				"faintsPerGame": 0.6666666666666666,
-				"breadth": 0.333,
-				"score": 0.5175
-			},
-			"Empoleon": {
-				"games": 3,
-				"kos": 1,
-				"faints": 2,
-				"wins": 3,
-				"players": 1,
-				"kosPerGame": 0.3333333333333333,
-				"faintsPerGame": 0.6666666666666666,
-				"breadth": 0.333,
-				"score": 0.5175
-			},
-			"Espeon": {
-				"games": 6,
-				"kos": 0,
-				"faints": 2,
+			"Banette-Mega-Halloween": {
+				"games": 9,
+				"kos": 10,
+				"faints": 8,
 				"wins": 5,
 				"players": 1,
-				"kosPerGame": 0,
-				"faintsPerGame": 0.3333333333333333,
+				"kosPerGame": 1.1111111111111112,
+				"faintsPerGame": 0.8888888888888888,
 				"breadth": 0.333,
-				"score": 0.51563
+				"score": 0.52741
 			},
-			"Blissey": {
+			"Landorus-Therian": {
+				"games": 43,
+				"kos": 18,
+				"faints": 23,
+				"wins": 28,
+				"players": 1,
+				"kosPerGame": 0.4186046511627907,
+				"faintsPerGame": 0.5348837209302325,
+				"breadth": 0.333,
+				"score": 0.52391
+			},
+			"Slowbro": {
+				"games": 3,
+				"kos": 2,
+				"faints": 0,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 0,
+				"breadth": 0.333,
+				"score": 0.52083
+			},
+			"Ninetales-Alola": {
+				"games": 6,
+				"kos": 2,
+				"faints": 1,
+				"wins": 3,
+				"players": 1,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0.16666666666666666,
+				"breadth": 0.333,
+				"score": 0.51786
+			},
+			"Torterra": {
+				"games": 9,
+				"kos": 3,
+				"faints": 5,
+				"wins": 5,
+				"players": 2,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0.5555555555555556,
+				"breadth": 0.667,
+				"score": 0.51042
+			},
+			"Dracozolt": {
+				"games": 4,
+				"kos": 5,
+				"faints": 4,
+				"wins": 2,
+				"players": 1,
+				"kosPerGame": 1.25,
+				"faintsPerGame": 1,
+				"breadth": 0.333,
+				"score": 0.51042
+			},
+			"Cresselia": {
+				"games": 3,
+				"kos": 1,
+				"faints": 2,
+				"wins": 2,
+				"players": 2,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0.6666666666666666,
+				"breadth": 0.667,
+				"score": 0.50521
+			},
+			"Banette": {
+				"games": 26,
+				"kos": 16,
+				"faints": 15,
+				"wins": 13,
+				"players": 1,
+				"kosPerGame": 0.6153846153846154,
+				"faintsPerGame": 0.5769230769230769,
+				"breadth": 0.333,
+				"score": 0.50305
+			},
+			"Leavanny": {
+				"games": 9,
+				"kos": 2,
+				"faints": 5,
+				"wins": 6,
+				"players": 1,
+				"kosPerGame": 0.2222222222222222,
+				"faintsPerGame": 0.5555555555555556,
+				"breadth": 0.333,
+				"score": 0.5
+			},
+			"Meloetta-Pirouette": {
+				"games": 4,
+				"kos": 3,
+				"faints": 1,
+				"wins": 1,
+				"players": 2,
+				"kosPerGame": 0.75,
+				"faintsPerGame": 0.25,
+				"breadth": 0.667,
+				"score": 0.5
+			},
+			"Absol": {
+				"games": 19,
+				"kos": 14,
+				"faints": 11,
+				"wins": 9,
+				"players": 2,
+				"kosPerGame": 0.7368421052631579,
+				"faintsPerGame": 0.5789473684210527,
+				"breadth": 0.667,
+				"score": 0.49898
+			},
+			"Flareon": {
+				"games": 9,
+				"kos": 9,
+				"faints": 8,
+				"wins": 4,
+				"players": 3,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.8888888888888888,
+				"breadth": 1,
+				"score": 0.49554
+			},
+			"Ferrothorn": {
+				"games": 8,
+				"kos": 2,
+				"faints": 3,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0.375,
+				"breadth": 0.333,
+				"score": 0.48864
+			},
+			"Sylveon": {
+				"games": 13,
+				"kos": 3,
+				"faints": 5,
+				"wins": 9,
+				"players": 4,
+				"kosPerGame": 0.23076923076923078,
+				"faintsPerGame": 0.38461538461538464,
+				"breadth": 1,
+				"score": 0.48833
+			},
+			"Meganium": {
 				"games": 3,
 				"kos": 0,
 				"faints": 0,
-				"wins": 2,
+				"wins": 1,
 				"players": 1,
 				"kosPerGame": 0,
 				"faintsPerGame": 0,
 				"breadth": 0.333,
-				"score": 0.5125
-			},
-			"Garchomp": {
-				"games": 53,
-				"kos": 9,
-				"faints": 39,
-				"wins": 43,
-				"players": 1,
-				"kosPerGame": 0.16981132075471697,
-				"faintsPerGame": 0.7358490566037735,
-				"breadth": 0.333,
-				"score": 0.50978
-			},
-			"Heatran": {
-				"games": 4,
-				"kos": 1,
-				"faints": 2,
-				"wins": 3,
-				"players": 1,
-				"kosPerGame": 0.25,
-				"faintsPerGame": 0.5,
-				"breadth": 0.333,
-				"score": 0.50926
-			},
-			"Landorus-Therian": {
-				"games": 11,
-				"kos": 2,
-				"faints": 4,
-				"wins": 7,
-				"players": 1,
-				"kosPerGame": 0.18181818181818182,
-				"faintsPerGame": 0.36363636363636365,
-				"breadth": 0.333,
-				"score": 0.50833
-			},
-			"Swampert": {
-				"games": 3,
-				"kos": 1,
-				"faints": 2,
-				"wins": 2,
-				"players": 1,
-				"kosPerGame": 0.3333333333333333,
-				"faintsPerGame": 0.6666666666666666,
-				"breadth": 0.333,
-				"score": 0.4975
+				"score": 0.4875
 			},
 			"Tinkaton": {
 				"games": 10,
@@ -1316,38 +4001,49 @@
 				"breadth": 0.333,
 				"score": 0.4875
 			},
-			"Banette": {
-				"games": 7,
-				"kos": 5,
-				"faints": 5,
-				"wins": 3,
-				"players": 1,
-				"kosPerGame": 0.7142857142857143,
-				"faintsPerGame": 0.7142857142857143,
-				"breadth": 0.333,
-				"score": 0.48611
-			},
-			"Dragonite": {
-				"games": 7,
+			"Metagross": {
+				"games": 3,
 				"kos": 2,
 				"faints": 2,
-				"wins": 3,
+				"wins": 1,
 				"players": 1,
-				"kosPerGame": 0.2857142857142857,
-				"faintsPerGame": 0.2857142857142857,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 0.6666666666666666,
 				"breadth": 0.333,
-				"score": 0.48611
+				"score": 0.4875
 			},
-			"Ferrothorn": {
-				"games": 4,
+			"Weavile": {
+				"games": 3,
+				"kos": 2,
+				"faints": 2,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 0.6666666666666666,
+				"breadth": 0.333,
+				"score": 0.4875
+			},
+			"Umbreon": {
+				"games": 23,
 				"kos": 0,
+				"faints": 7,
+				"wins": 18,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.30434782608695654,
+				"breadth": 0.667,
+				"score": 0.48348
+			},
+			"Tornadus-Therian": {
+				"games": 5,
+				"kos": 1,
 				"faints": 1,
 				"wins": 2,
-				"players": 1,
-				"kosPerGame": 0,
-				"faintsPerGame": 0.25,
-				"breadth": 0.333,
-				"score": 0.48333
+				"players": 3,
+				"kosPerGame": 0.2,
+				"faintsPerGame": 0.2,
+				"breadth": 1,
+				"score": 0.47917
 			},
 			"Genesect": {
 				"games": 3,
@@ -1361,48 +4057,136 @@
 				"score": 0.4775
 			},
 			"Ursaluna-Bloodmoon": {
-				"games": 5,
-				"kos": 2,
-				"faints": 1,
-				"wins": 1,
+				"games": 21,
+				"kos": 4,
+				"faints": 9,
+				"wins": 10,
 				"players": 1,
-				"kosPerGame": 0.4,
-				"faintsPerGame": 0.2,
+				"kosPerGame": 0.19047619047619047,
+				"faintsPerGame": 0.42857142857142855,
 				"breadth": 0.333,
-				"score": 0.46528
+				"score": 0.47464
 			},
-			"Diancie": {
-				"games": 9,
-				"kos": 1,
-				"faints": 4,
-				"wins": 4,
-				"players": 1,
-				"kosPerGame": 0.1111111111111111,
-				"faintsPerGame": 0.4444444444444444,
-				"breadth": 0.333,
-				"score": 0.46241
-			},
-			"Regieleki": {
-				"games": 10,
-				"kos": 3,
-				"faints": 8,
-				"wins": 4,
-				"players": 1,
-				"kosPerGame": 0.3,
-				"faintsPerGame": 0.8,
-				"breadth": 0.333,
-				"score": 0.45023
-			},
-			"Hatterene": {
-				"games": 7,
+			"Excadrill": {
+				"games": 4,
 				"kos": 0,
-				"faints": 4,
-				"wins": 3,
+				"faints": 2,
+				"wins": 2,
 				"players": 1,
 				"kosPerGame": 0,
-				"faintsPerGame": 0.5714285714285714,
+				"faintsPerGame": 0.5,
 				"breadth": 0.333,
-				"score": 0.44571
+				"score": 0.47222
+			},
+			"Tapu Fini": {
+				"games": 25,
+				"kos": 15,
+				"faints": 15,
+				"wins": 17,
+				"players": 2,
+				"kosPerGame": 0.6,
+				"faintsPerGame": 0.6,
+				"breadth": 0.667,
+				"score": 0.47125
+			},
+			"Annihilape": {
+				"games": 4,
+				"kos": 4,
+				"faints": 3,
+				"wins": 1,
+				"players": 2,
+				"kosPerGame": 1,
+				"faintsPerGame": 0.75,
+				"breadth": 0.667,
+				"score": 0.46889
+			},
+			"Swampert": {
+				"games": 4,
+				"kos": 1,
+				"faints": 3,
+				"wins": 3,
+				"players": 2,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0.75,
+				"breadth": 0.667,
+				"score": 0.46889
+			},
+			"Ogerpon-Wellspring": {
+				"games": 3,
+				"kos": 2,
+				"faints": 3,
+				"wins": 1,
+				"players": 2,
+				"kosPerGame": 0.6666666666666666,
+				"faintsPerGame": 1,
+				"breadth": 0.667,
+				"score": 0.46875
+			},
+			"Rotom-Wash": {
+				"games": 3,
+				"kos": 1,
+				"faints": 3,
+				"wins": 2,
+				"players": 2,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 1,
+				"breadth": 0.667,
+				"score": 0.46615
+			},
+			"Hatterene": {
+				"games": 29,
+				"kos": 5,
+				"faints": 17,
+				"wins": 15,
+				"players": 3,
+				"kosPerGame": 0.1724137931034483,
+				"faintsPerGame": 0.5862068965517241,
+				"breadth": 1,
+				"score": 0.46306
+			},
+			"Hippowdon": {
+				"games": 4,
+				"kos": 0,
+				"faints": 4,
+				"wins": 2,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 1,
+				"breadth": 0.333,
+				"score": 0.45833
+			},
+			"Espeon": {
+				"games": 8,
+				"kos": 1,
+				"faints": 3,
+				"wins": 5,
+				"players": 2,
+				"kosPerGame": 0.125,
+				"faintsPerGame": 0.375,
+				"breadth": 0.667,
+				"score": 0.45313
+			},
+			"Empoleon": {
+				"games": 16,
+				"kos": 4,
+				"faints": 11,
+				"wins": 11,
+				"players": 2,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0.6875,
+				"breadth": 0.667,
+				"score": 0.44701
+			},
+			"Tapu Lele": {
+				"games": 4,
+				"kos": 0,
+				"faints": 4,
+				"wins": 1,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 1,
+				"breadth": 0.333,
+				"score": 0.44444
 			},
 			"Enamorus-Therian": {
 				"games": 4,
@@ -1414,19 +4198,107 @@
 				"faintsPerGame": 0,
 				"breadth": 0.333,
 				"score": 0.44444
+			},
+			"Luxray": {
+				"games": 11,
+				"kos": 0,
+				"faints": 5,
+				"wins": 4,
+				"players": 1,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.45454545454545453,
+				"breadth": 0.333,
+				"score": 0.44111
+			},
+			"Garchomp": {
+				"games": 75,
+				"kos": 25,
+				"faints": 50,
+				"wins": 57,
+				"players": 6,
+				"kosPerGame": 0.3333333333333333,
+				"faintsPerGame": 0.6666666666666666,
+				"breadth": 1,
+				"score": 0.44025
+			},
+			"Jirachi": {
+				"games": 11,
+				"kos": 0,
+				"faints": 7,
+				"wins": 9,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.6363636363636364,
+				"breadth": 0.667,
+				"score": 0.42188
+			},
+			"Minior": {
+				"games": 21,
+				"kos": 43,
+				"faints": 9,
+				"wins": 15,
+				"players": 2,
+				"kosPerGame": 2.0476190476190474,
+				"faintsPerGame": 0.42857142857142855,
+				"breadth": 0.667,
+				"score": null
+			},
+			"Zamazenta": {
+				"games": 4,
+				"kos": 1,
+				"faints": 1,
+				"wins": 0,
+				"players": 2,
+				"kosPerGame": 0.25,
+				"faintsPerGame": 0.25,
+				"breadth": 0.667,
+				"score": 0.41667
+			},
+			"Articuno": {
+				"games": 3,
+				"kos": 0,
+				"faints": 3,
+				"wins": 0,
+				"players": 2,
+				"kosPerGame": 0,
+				"faintsPerGame": 1,
+				"breadth": 0.667,
+				"score": 0.41146
+			},
+			"Gourgeist": {
+				"games": 14,
+				"kos": 1,
+				"faints": 6,
+				"wins": 2,
+				"players": 1,
+				"kosPerGame": 0.07142857142857142,
+				"faintsPerGame": 0.42857142857142855,
+				"breadth": 0.333,
+				"score": 0.41016
+			},
+			"Iron Treads": {
+				"games": 10,
+				"kos": 0,
+				"faints": 3,
+				"wins": 4,
+				"players": 3,
+				"kosPerGame": 0,
+				"faintsPerGame": 0.3,
+				"breadth": 1,
+				"score": 0.34881
 			}
 		},
 		"gen9rptutorial": {
 			"Pikachu": {
-				"games": 34,
-				"kos": 3,
+				"games": 36,
+				"kos": 4,
 				"faints": 0,
-				"wins": 23,
-				"players": 21,
-				"kosPerGame": 0.08823529411764706,
+				"wins": 25,
+				"players": 22,
+				"kosPerGame": 0.1111111111111111,
 				"faintsPerGame": 0,
 				"breadth": 1,
-				"score": 0.60714
+				"score": 0.61439
 			}
 		}
 	}

@@ -3,6 +3,20 @@
 const NEW_SPECIES_USAGE = 0.03;
 // The weight Pokemon our tier table moved into a format are drafted at (see rank()).
 const MOVED_USAGE = 0.08;
+/*
+ * How much of a draw our own players' usage decides (owner, 31 Dec 2026: "dont have it
+ * determine the full meta but the bot should bring some of em more often"). The rest is
+ * Smogon's usage. It was a fixed 3x before, which grew with every match counted until
+ * our numbers were nearly the whole draw.
+ */
+const LOCAL_SHARE = 0.3;
+/** What one point of our own usage weighs, so that all of it together is LOCAL_SHARE of the draw. */
+function localWeight(list, usageOf, localOf) {
+	let usage = 0, local = 0;
+	for (const x of list) { usage += usageOf(x); local += localOf(x); }
+	if (!local) return 0;
+	return usage ? (LOCAL_SHARE / (1 - LOCAL_SHARE)) * usage / local : 1;   // no Smogon numbers at all: ours are what there is
+}
 /**
  * Legal team generation for ANY Pokemon Showdown format.
  *
@@ -37,6 +51,7 @@ const TeamLogic = require('./team-logic');
 // How often a format's bot teams are dedicated stall (see stallTeam).
 const { stallShare } = require('./ladder-defaults');
 const WeatherPlan = require('./weather-plan');
+const { drawStaples, ownSet, wear, wholeTeam } = require('./staples');
 // About one built team in seven is a weather team, where the format can field one.
 const WEATHER_SHARE = 0.15;
 
@@ -1669,8 +1684,9 @@ class TeamBuilder {
 		const byUsage = list => {
 			const remaining = list.slice();
 			const out = [];
+			const lw = localWeight(list, usageOrMoved, localOf);
 			while (remaining.length) {
-				const weights = remaining.map(s => usageOrMoved(s) + 3 * localOf(s) + 0.001);
+				const weights = remaining.map(s => usageOrMoved(s) + lw * localOf(s) + 0.001);
 				const total = weights.reduce((a, b) => a + b, 0);
 				let r = rng() * total, i = 0;
 				for (; i < remaining.length; i++) { r -= weights[i]; if (r <= 0) break; }
@@ -1784,8 +1800,8 @@ class TeamBuilder {
 			const species = megaOf.get(given.name) || given;
 			const bst = Object.values(species.baseStats).reduce((a, b) => a + b, 0);
 			const row = here && (here[species.name] || here[species.baseSpecies]);
-			// What has won games here is worth more than its stat total says.
-			return bst * (1 + Math.min(0.3, ((row && row.score) || 0) * ((row && row.breadth) ?? 1)));
+			// What has won games here is worth a little more than its stat total says.
+			return bst * (1 + Math.min(0.1, 0.1 * ((row && row.score) || 0) * ((row && row.breadth) ?? 1)));
 		};
 		/*
 		 * A weather team (src/weather-plan.js): its setter and two of its users are on the
@@ -2006,12 +2022,13 @@ class TeamBuilder {
 			const e = stats && stats[name];
 			return e && e.usage ? (e.usage.weighted || e.usage.raw || 0) : 0;
 		};
-		// What has actually knocked things out here counts for more than what Smogon's ladder plays.
+		// Smogon's ladder, and a share for what people actually bring here.
 		const localOf = name => {
 			const row = here && (here[name] || here[String(name).split('-')[0]]);
 			return row ? row.score * (row.breadth ?? 1) : 0;
 		};
-		const scored = ctx.pool.map(s => ({ s, use: usageOf(s.name) + 3 * localOf(s.name) }))
+		const lw = localWeight(ctx.pool, s => usageOf(s.name), s => localOf(s.name));
+		const scored = ctx.pool.map(s => ({ s, use: usageOf(s.name) + lw * localOf(s.name) }))
 			.filter(x => x.use > 0)
 			.sort((a, b) => b.use - a.use)
 			.slice(0, 16);
@@ -2081,7 +2098,7 @@ class TeamBuilder {
 	 * shared weaknesses, both attacking sides, answers to setup - with usage
 	 * still counting, so a team is not built out of fringe picks to tick boxes.
 	 */
-	chooseTeam(ctx, drafted, rng, archetype = null) {
+	chooseTeam(ctx, drafted, rng, archetype = null, keep = []) {
 		if (drafted.length <= ctx.size) return drafted;
 		const stage = ctx.gen >= 4 ? 'full' : 'basics';
 		const rankOf = new Map(drafted.map((set, i) => [set, 1 - i / drafted.length]));
@@ -2104,6 +2121,7 @@ class TeamBuilder {
 			improved = false;
 			for (let slot = 0; slot < team.length; slot++) {
 				for (const incoming of drafted) {
+					if (keep.includes(team[slot])) break;
 					if (team.includes(incoming)) continue;
 					const trial = team.slice();
 					trial[slot] = incoming;
@@ -2420,6 +2438,14 @@ class TeamBuilder {
 			const team = this.stallTeam(ctx, constraints, rng);
 			if (team) return Teams.pack(team);
 		}
+		// One of the owner's own teams, once in a while (src/staples.js).
+		const whole = options.archetype || options.weather || options.plain ? null : wholeTeam(ctx.id, rng);
+		if (whole) {
+			const team = Teams.import(whole);
+			let problems;
+			try { problems = team && ctx.validator.validateTeam(team); } catch (e) { problems = [String(e.message || e)]; }
+			if (team && (!problems || !problems.length)) return Teams.pack(team);
+		}
 		// A weather team, some of the time (src/weather-plan.js). Drawn once per build.
 		constraints.weather = this.pickWeather(ctx, constraints, rng, options);
 		// `options.plain`: build as before the plan reached the assembler (for comparing the two).
@@ -2465,13 +2491,22 @@ class TeamBuilder {
 			// checklist applies to; the best six of them are the team.
 			const draft = this.drafts(ctx, constraints) ? ctx.size * 2 : ctx.size;
 			const drafted = [];
+			// The owner's top picks of this format (src/staples.js); after three refused teams, without.
+			const staples = [];
+			for (const { species, set: own, nudge } of pass < 3 && this.drafts(ctx, constraints) ? drawStaples(ctx.id, rng) : []) {
+				const found = ctx.pool.find(s => s.name === species);
+				const set = found && this.buildSet(ctx, found, teamHas, rng, constraints);
+				if (!set) continue;
+				drafted.push(wear(set, own));
+				if (!nudge) staples.push(set);
+			}
 			for (const species of this.candidates(ctx, constraints, rng)) {
 				if (drafted.length >= draft) break;
 				if (drafted.some(t => ctx.dex.species.get(t.species).baseSpecies === species.baseSpecies)) continue;
 				const set = this.buildSet(ctx, species, teamHas, rng, constraints);
-				if (set) drafted.push(set);
+				if (set) drafted.push(wear(set, ownSet(ctx.id, set, rng)));
 			}
-			const chosen = this.chooseTeam(ctx, drafted, rng, constraints.archetype);
+			const chosen = this.chooseTeam(ctx, drafted, rng, constraints.archetype, staples);
 			if (this.drafts(ctx, constraints)) this.polish(ctx, chosen, rng, constraints);
 			for (const set of chosen) {
 				if (constraints.uniqueItems && set.item) {

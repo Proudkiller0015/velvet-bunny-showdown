@@ -645,6 +645,23 @@ console.log('\n--- moves that only work on the way in ---');
 	check('and never again while it stands there', ai.decide(stale.request, stale.state), c => !/move 1\b/.test(c));
 }
 
+console.log('\n--- Scarf Gholdengo: Trick for the wall, attack the rest ---');
+{
+	// The owner, 31 Dec 2026: "lure blissey or clodsire into tanking a scarf", and "run it as a scarf attacker into fast offense".
+	const ai = new BattleAI({ difficulty: 'champion' });
+	const kit = ['Nasty Plot', 'Make It Rain', 'Shadow Ball', 'Trick'];
+	const into = (foe, foeMoves, item = 'choicescarf') => {
+		const s = scenario({ me: 'Gholdengo', myMoves: kit, foe, foeMoves });
+		s.request.side.pokemon[0].item = item;
+		return ai.decide(s.request, s.state);
+	};
+	check('Blissey gets the Scarf', into('Blissey', ['Soft-Boiled', 'Seismic Toss']), c => /move 4\b/.test(c));
+	check('so does Clodsire', into('Clodsire', ['Recover', 'Toxic']), c => /move 4\b/.test(c));
+	check('Weavile gets hit', into('Weavile', ['Ice Spinner']), c => /move [23]\b/.test(c) || /switch/.test(c));
+	check('Dragapult gets hit', into('Dragapult', ['Draco Meteor']), c => /move [23]\b/.test(c) || /switch/.test(c));
+	check('no Nasty Plot while the Scarf locks it in', into('Blissey', ['Soft-Boiled']), c => !/move 1\b/.test(c));
+}
+
 console.log('\n--- phazing a sweeper ---');
 {
 	/*
