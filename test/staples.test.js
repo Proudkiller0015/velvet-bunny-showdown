@@ -59,6 +59,13 @@ const { TeamBuilder } = require('../src/teambuilder');
 			assert(got.length === 4 && got.filter(m => m === 'High Horsepower').length === 1 && !got.includes('Earthquake'), `${format}: ${got.join('/')}`);
 		}
 	}
+	// Dragon Darts, never Outrage, for who has it (owner, 31 Dec 2026).
+	for (const format of ['gen9rpou', 'gen9ou']) {
+		for (const rest of [['Phantom Force', 'U-turn', 'Sucker Punch'], ['Dragon Darts', 'U-turn', 'Sucker Punch']]) {
+			const got = quake(format, 'Dragapult', 'Clear Body', ['Outrage', ...rest]);
+			assert(got.length === 4 && got.filter(m => m === 'Dragon Darts').length === 1 && !got.includes('Outrage'), `${format}: ${got.join('/')}`);
+		}
+	}
 	assert(quake('gen9rpou', 'Garchomp', 'Rough Skin', ['Earthquake', 'Dragon Claw', 'Swords Dance', 'Stone Edge']).includes('Earthquake'), 'everyone else keeps it');
 	for (const [species, sets] of Object.entries(ONLY.gen9rpou)) {
 		for (const own of sets) {

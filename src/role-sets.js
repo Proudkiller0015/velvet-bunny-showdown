@@ -1095,6 +1095,8 @@ function repairSet(dex, set, options = {}) {
 	 * from Smogon don't know it. Reckless is the one ability that wants the crash.
 	 */
 	function upgrade() {
+		// 100 power in two hits, with no lock and no confusion after (owner, same day, on Dragapult).
+		better('outrage', 'dragondarts');
 		if (toID(ability) !== 'reckless') better('supercellslam', 'voltaiclance');
 		// Its own Grassy Terrain halves Earthquake and Bulldoze, not High Horsepower (owner, same day, on Rillaboom).
 		if (toID(ability) === 'grassysurge') for (const id of ['earthquake', 'bulldoze']) better(id, 'highhorsepower');
