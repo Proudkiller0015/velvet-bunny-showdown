@@ -29,6 +29,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { logIn } = require('./login');
+const { loginOrder } = require('./recycle');
 
 // One queue per difficulty, so each carries its OWN rating. That is the whole
 // point: if a single account played at whatever difficulty each opponent asked
@@ -401,9 +402,11 @@ function startLadderBots(options) {
 	 */
 	const spacing = Number(process.env.PS_LADDER_LOGIN_SPACING_MS || 9000);
 	status.reason = `${bots.length} queue(s) starting, ${spacing}ms apart`;
-	bots.forEach((bot, i) => {
+	// After a restart the ones people were playing come back first, not after two minutes.
+	const order = loginOrder(bots.map(bot => bot.name), options.played);
+	bots.forEach(bot => {
 		noteQueue(bot.name, { difficulty: bot.difficulty, connected: false, error: null, searching: [] });
-		const timer = setTimeout(() => bot.connect(), i * spacing);
+		const timer = setTimeout(() => bot.connect(), order.indexOf(bot.name) * spacing);
 		if (timer.unref) timer.unref();
 	});
 	writeStatus();

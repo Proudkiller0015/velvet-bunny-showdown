@@ -62,8 +62,8 @@ services:
       # generation that is never freed, and in the wrapper that took the server
       # down with it. Measured running every format one after another: wrapper
       # rss 52MB (heap 5), bots rss ~250MB (heap ~180). The bots restart
-      # themselves when their heap passes PS_BOTS_RECYCLE_MB with nobody
-      # playing, and a crash only restarts the bots.
+      # themselves between two games when the memory gets high
+      # (src/recycle.js), and a crash only restarts the bots.
       - key: NODE_OPTIONS
         value: --max-old-space-size=200 --max-semi-space-size=4
       - key: PS_SERVER_HEAP_MB

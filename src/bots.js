@@ -14,7 +14,7 @@
  * ran inside the wrapper, the wrapper dying took the battle server with it.
  * Here, a crash costs the bots a reconnect and nothing else.
  *
- * And so it rarely comes to a crash: when the heap is past PS_BOTS_RECYCLE_MB
+ * And so it rarely comes to a crash: when the memory gets high (src/recycle.js)
  * and nobody is in a battle, searching, or being challenged by one of these,
  * the process exits on purpose and comes back fresh. Nobody is mid-anything
  * when that happens, so nobody notices.
@@ -28,35 +28,9 @@ const PORT = Number(process.env.PORT) || 8000;
 const HOST = '127.0.0.1';
 const url = `ws://${HOST}:${PORT}/showdown/websocket`;
 
-// 24 Sep 2026: 150 -> 120. The box is killed at 512MB and idles at ~356MB rss
-// for all three processes. A bots heap of 150MB is ~220MB rss; add the server
-// at its measured 130MB heap peak (~200MB rss) and the wrapper's ~50MB and it
-// is 470MB before anyone's battle allocates anything. At 120MB heap (~190MB
-// rss) the same sum is ~440MB, about 70MB of slack. It is still well above a
-// fresh process with a few formats loaded, and MIN_UPTIME_S keeps it from
-// turning into a restart loop if that ever stops being true.
-const RECYCLE_MB = Number(process.env.PS_BOTS_RECYCLE_MB || 120);
 const CHECK_MS = Number(process.env.PS_BOTS_CHECK_MS || 30000);
-
-// 18 Nov 2026: the whole box was killed at 512MB, which ends every battle on the
-// server, while this process sat under its own threshold. Idle, the three
-// processes now hold ~410MB of memory that cannot be dropped ("anon" in the
-// control group), so the heap rule above alone leaves too little room. When the
-// container's anon memory passes PS_BOTS_PRESSURE_MB and nobody is playing a bot,
-// the bots restart too, whatever their own heap: a few seconds without bots
-// instead of the server going down with everyone in it.
-const PRESSURE_MB = Number(process.env.PS_BOTS_PRESSURE_MB || 450);
-// A fresh process is 100-112MB of heap on Render; below this a restart would give
-// back too little to be worth it, and with the server holding the rest it would
-// repeat on every check. Above it, the bots have loaded formats they can drop.
-const PRESSURE_MIN_HEAP_MB = Number(process.env.PS_BOTS_PRESSURE_MIN_HEAP_MB || 125);
-// The ladder queues take ~2 minutes to log in after a start; never sooner than this.
-const PRESSURE_MIN_UPTIME_S = Number(process.env.PS_BOTS_PRESSURE_MIN_UPTIME_S ?? 300);
-
-// 29 Dec 2026: three Partner battles took the container from 320 to 432MB, and letting their
-// Pokemon go gave 45 back: the heap shrinks, the process keeps the pages. So once Partner
-// battles are over and nobody is playing, start fresh above this (a fresh box is at 280-330).
-const PARTNER_PRESSURE_MB = Number(process.env.PS_BOTS_PARTNER_PRESSURE_MB || 370);
+// How often it looks whether this is the moment to start fresh (src/recycle.js has the rules).
+const WATCH_MS = Number(process.env.PS_BOTS_WATCH_MS || 2000);
 
 /** The container's anon memory in MB, or null where there is no Linux control group. */
 function containerAnonMB() {
@@ -68,9 +42,6 @@ function containerAnonMB() {
 		return null;
 	}
 }
-// Never sooner than this after starting, so a threshold set below what a fresh
-// process needs cannot turn into a restart every minute.
-const MIN_UPTIME_S = Number(process.env.PS_BOTS_MIN_UPTIME_S ?? 600);
 
 // If the wrapper goes, so do we: an orphan holding the bot names would lock the
 // next boot's bots out of their own accounts.
@@ -82,6 +53,7 @@ const difficultyFor = new Map();
 const { ShowdownBot, expireIdleBattles } = require('./bot');
 const aiDex = require('./ai-dex');
 const { tidy } = require('./tidy');
+const { due, HEAP_MB } = require('./recycle');
 const bot = new ShowdownBot({ url, difficultyFor });
 bot.connect();
 players.push(bot);
@@ -97,6 +69,11 @@ if (process.env.PS_NO_RP_BOT !== '1') {
 const { describeBrain } = require('./brain');
 console.log(`[bots] ${describeBrain()}`);
 
+// When each bot last played, kept over a restart: whoever was just being played logs in first.
+const playedFile = path.join(process.env.PS_CACHE_DIR || os.tmpdir(), 'velvet-bots-played.json');
+let played = {};
+try { played = JSON.parse(fs.readFileSync(playedFile, 'utf8')) || {}; } catch (e) {}
+
 const { startLadderBots } = require('./ladder');
 const ladder = startLadderBots({
 	url,
@@ -104,6 +81,7 @@ const ladder = startLadderBots({
 	builder: bot.builder,
 	difficulty: bot.defaultDifficulty,
 	difficultyFor,
+	played,
 	log: (...a) => console.log('[ladder]', ...a),
 });
 players.push(...ladder);
@@ -120,9 +98,8 @@ function busyWith() {
 }
 
 const statusFile = path.join(process.env.PS_CACHE_DIR || os.tmpdir(), 'velvet-bots.json');
-let highChecks = 0;
-let pressureChecks = 0;
 let recycling = false;
+let quietSince = null;   // since when nobody has been playing
 let partnerChecks = 0;
 let hadPartner = false;   // this process has loaded the Partner section, and let it go
 
@@ -156,37 +133,40 @@ function check() {
 			heapUsed: memory.heapUsed,
 			heapTotal: memory.heapTotal,
 			external: memory.external,
-			recycleMB: RECYCLE_MB,
+			recycleMB: HEAP_MB,
 			busy,
 			at: new Date().toISOString(),
 		}));
 	} catch (e) {
 		// Diagnostics must never be the thing that breaks the bots.
 	}
+}
 
-	// Twice in a row, so one garbage-heavy moment is not mistaken for the leak.
-	highChecks = memory.heapUsed > RECYCLE_MB * 1048576 ? highChecks + 1 : 0;
-	const anon = containerAnonMB();
-	const afterPartner = hadPartner && !aiDex.knowsPartner() && anon > PARTNER_PRESSURE_MB;
-	pressureChecks = anon !== null && (afterPartner || (anon > PRESSURE_MB && memory.heapUsed > PRESSURE_MIN_HEAP_MB * 1048576)) ?
-		pressureChecks + 1 : 0;
-	const heapDue = highChecks >= 2 && process.uptime() >= MIN_UPTIME_S;
-	const pressureDue = pressureChecks >= 2 && process.uptime() >= PRESSURE_MIN_UPTIME_S;
-	if ((heapDue || pressureDue) && !busy && !recycling) {
-		recycling = true;
-		const heapMB = Math.round(memory.heapUsed / 1048576);
-		console.log(pressureDue && !heapDue ?
-			`[bots] container at ${Math.round(anon)}MB (heap ${heapMB}MB) and nobody is playing: restarting fresh` :
-			`[bots] heap ${heapMB}MB and nobody is playing: restarting fresh`);
-		for (const p of players) {
-			try { if (p.ws) p.ws.close(); } catch (e) {}
-		}
-		// A moment for the closes to reach the server, then go.
-		setTimeout(() => process.exit(0), 500);
+/** Start fresh when it is time to (src/recycle.js). Looks often: between two games there are only seconds. */
+function watch() {
+	if (recycling) return;
+	const now = Date.now();
+	for (const p of players) if (p.battles && p.battles.size) played[p.name] = now;
+	if (busyWith()) { quietSince = null; return; }
+	quietSince = quietSince || now;
+	const { heapUsed, rss } = process.memoryUsage();
+	const why = due({
+		anon: containerAnonMB(), heap: heapUsed / 1048576, rss: rss / 1048576, uptime: process.uptime(),
+		quiet: (now - quietSince) / 1000, afterPartner: hadPartner && !aiDex.knowsPartner(),
+	});
+	if (!why) return;
+	recycling = true;
+	console.log(`[bots] ${why} and nobody is playing: restarting fresh`);
+	try { fs.writeFileSync(playedFile, JSON.stringify(played)); } catch (e) {}
+	for (const p of players) {
+		try { if (p.ws) p.ws.close(); } catch (e) {}
 	}
+	// A moment for the closes to reach the server, then go.
+	setTimeout(() => process.exit(0), 500);
 }
 check();
 setInterval(check, CHECK_MS);
+setInterval(watch, WATCH_MS);
 
 /*
  * Garbage goes while there is little of it (src/tidy.js): what loading leaves behind, a team's 30 MB once
