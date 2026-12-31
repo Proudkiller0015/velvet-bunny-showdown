@@ -451,6 +451,12 @@ class BattleState {
 		case '-ability': {
 			const id = this.slotOf(args[0]);
 			if (id && this.opponent[id.slot] && id.side !== this.myPlayer) this.opponent[id.slot].ability = args[1];
+			// Our own Trace says what the Pokemon it copied has (31 Dec 2026: three Energy Balls into a traced Bedrock Core).
+			if (id && id.side === this.myPlayer && parts.includes('[from] ability: Trace')) {
+				const from = parts.find(p => p.startsWith('[of] '));
+				const traced = from && this.slotOf(from.slice(5));
+				if (traced && traced.side !== this.myPlayer && this.opponent[traced.slot]) this.opponent[traced.slot].ability = args[1];
+			}
 			// Keystone Legion announces itself only when it saves its holder: spent until a faint, even across switches.
 			if (id && args[1] === 'Keystone Legion') (this.legionCracked || (this.legionCracked = {}))[`${id.side}|${(id.side === this.myPlayer ? this.mine : this.opponent)[id.slot]?.species || id.name}`] = true;
 			break;

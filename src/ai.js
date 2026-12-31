@@ -383,7 +383,7 @@ function changedSpecies() {
 const CALC_ABILITY = {
 	'Kindled Fury': 'Guts', 'Diamond Dust': 'Slush Rush', 'Solstice': 'Chlorophyll',
 	'Prescience': 'Magic Guard', 'Liquid Body': 'Water Absorb', 'Static Needles': 'Volt Absorb', 'Ribbon Hymn': 'Pixilate',
-	'Mudflat Ambush': 'Volt Absorb',
+	'Mudflat Ambush': 'Volt Absorb', 'Colossus Unbound': 'Mold Breaker',
 	"Reinvigorated Fleece": 'Mold Breaker', // and Fluffy: CALC_ABILITY_HIT
 	// Funerfly's (data/velvet/collab.js): the counter is no damage, its Technician is.
 	'Qliphoth Counter': 'Technician',
@@ -397,6 +397,55 @@ const CALC_ABILITY = {
 };
 /** The same for one that is two in one: what the calculator is told about the Pokemon that is hit. */
 const CALC_ABILITY_HIT = { "Reinvigorated Fleece": 'Fluffy' };
+/*
+ * This server's own abilities that change a hit's damage (data/velvet/balance-patch-1.js, touhou.js), which
+ * the calculator has never heard of: it read Energy Ball into Bedrock Core as 80% when it is 39%, and a Mega
+ * Alakazam clicked it three turns running (the owner, 31 Dec 2026). `h`: the move, its type, category and flags,
+ * eff (above or below 0: super or not very effective), both Pokemon, the field. test/own-abilities.test.js
+ * holds every one of them against the battle itself.
+ */
+const kinds = (types, by) => h => (types.includes(h.type) ? by : 1);
+const OWN_HIT = {
+	'World Turtle': kinds(['Grass', 'Ground'], 1.3), 'Sapling Shell': kinds(['Grass', 'Ground'], 1.2),
+	"Emperor's Pride": kinds(['Water', 'Steel'], 1.3), 'Proud Chick': kinds(['Water', 'Steel'], 1.2),
+	'Crown of Flame': h => kinds(['Fire', 'Fighting'], 1.3)(h) * (h.flags.punch ? 1.2 : 1) * (h.eff > 0 ? 1.2 : 1),
+	'Kindling Crown': h => kinds(['Fire', 'Fighting'], 1.2)(h) * (h.flags.punch ? 1.1 : 1),
+	'Bulldog Grip': h => (h.flags.bite ? 1.5 : 1),
+	'Deadly Venom': kinds(['Poison'], 1.5), 'Volcanic Core': kinds(['Fire'], 1.2),
+	'Unbending Will': h => (h.eff < 0 ? 2 : 1),
+	'Colossus Unbound': h => (h.physical && h.attacker.curHP() > h.attacker.maxHP() / 2 ? 1.2 : 1),
+	'Present Power': h => (h.physical ? 2 : 1),
+	'Bashful King': h => (speedNow(h.attacker) > speedNow(h.defender) ? 1.3 : 1),
+	Anemic: h => (h.physical ? 1 : 1.2),
+	'Black and White': h => (h.eff > 0 ? 1.5 : h.eff < 0 ? 0.5 : 1),
+	'Dragon Eater': h => (h.types.includes('Dragon') ? 1.5 : 1),
+	'Winter Hearth': h => (h.type === 'Fire' && /^(Hail|Snow)$/.test(h.weather) ? 2 : 1),
+};
+const OWN_TAKEN = {
+	'Bedrock Core': kinds(['Water', 'Grass'], 0.5), 'Permafrost Core': kinds(['Fire', 'Fighting'], 0.5),
+	'Polar Mantle': kinds(['Rock'], 0.5), 'Brain of the Moon': kinds(['Psychic', 'Dark'], 0.5), 'Dark Border': kinds(['Fairy', 'Fire'], 0.5),
+	'World Turtle': h => (h.eff > 0 ? 0.75 : 1), 'Mind Keeper': h => (h.eff > 0 ? 0.75 : 1),
+	'Present Power': h => (h.physical ? 0.5 : 1),
+	'Bashful King': h => (speedNow(h.attacker) > speedNow(h.defender) ? 2 / 3 : 1),
+};
+const speedNow = mon => mon.rawStats.spe * (2 + Math.max(0, mon.boosts.spe || 0)) / (2 - Math.min(0, mon.boosts.spe || 0));
+const PAST_ABILITIES = /^(Mold Breaker|Teravolt|Turboblaze|Colossus Unbound|Reinvigorated Fleece)$/;
+/** What the two abilities (by their own names) make of a hit: a factor. */
+function ownAbilities(gen, hitter, guard, move, attacker, defender, field) {
+	const hit = OWN_HIT[hitter];
+	const taken = PAST_ABILITIES.test(hitter) ? null : OWN_TAKEN[guard];
+	if (!hit && !taken) return 1;
+	const chart = PkmnDex.forGen(gen.num);
+	const types = (defender.teraType ? [defender.teraType] : defender.types) || [];
+	let eff = 0;
+	for (const t of types) {
+		const row = chart.types.get(t);
+		const code = row && row.damageTaken ? row.damageTaken[move.type] : 0;
+		eff += code === 1 || (move.name === 'Freeze-Dry' && t === 'Water') ? 1 : code === 2 ? -1 : 0;
+	}
+	const h = { type: move.type, physical: move.category === 'Physical', flags: move.flags || {}, eff, types, attacker, defender, weather: String((field && field.weather) || '') };
+	return (hit ? hit(h) : 1) * (taken ? taken(h) : 1);
+}
 /** What Partner: Xenoverse's moves and abilities do that the calculator cannot know (data/velvet/partner-xenoverse.js). */
 const XENOVERSE = /^(Equalize|Scalate|Synthesizer|Cream Shield|Mystic Wind|Solar Prominence|Water Stream)$/;
 function xenoverse(move, attacker, defender) {
@@ -1158,9 +1207,11 @@ class BattleAI {
 		if (!plausible.length) plausible = abilities;
 		if (plausible.length === 1) return [{ mon: this.foePokemon(gen, { ...foe, ability: plausible[0] }), weight: 1 }];
 
+		// An ability this server made for it is what it is played for here, and no usage table has heard of it.
+		const made = !this.cfg.naive && /^gen\d+rp/.test(this.format || '') ? plausible.filter(a => OWN_HIT[a] || OWN_TAKEN[a]) : [];
 		return plausible.map(ability => ({
 			mon: this.foePokemon(gen, { ...foe, ability }),
-			weight: table ? (table[ability] || 0.02) : 1,
+			weight: made.length ? (made.includes(ability) ? 1 : 0.1) : table ? (table[ability] || 0.02) : 1,
 		}));
 	}
 
@@ -1391,6 +1442,7 @@ class BattleAI {
 					if ((item && !stuck) || (!item && defender.velvetItemUnknown)) scale *= 150 / 110;
 				}
 			}
+			const hitter = String(attacker.ability || ''), guard = String(defender.ability || '');
 			if (CALC_ABILITY[String(attacker.ability || '')]) {
 				attacker = attacker.clone();
 				attacker.ability = CALC_ABILITY[String(attacker.ability)];
@@ -1483,6 +1535,7 @@ class BattleAI {
 			const dmg = result.damage;
 			const rolls = Array.isArray(dmg) ? dmg.flat().filter(n => typeof n === 'number') : [dmg];
 			if (!rolls.length) return 0;
+			if (!this.cfg.naive) scale *= ownAbilities(gen, hitter, guard, move, attacker, defender, field);
 			let avg = birdStab * charged * scale * dragonize * typeChangerBoost(attacker, move, result) * rolls.reduce((a, b) => a + b, 0) / rolls.length;
 			// Glitched Data: a hit takes at most a quarter of its maximum HP, unless the attacker ignores abilities.
 			if (String(defender.ability || '') === 'Glitched Data' && !/^(Mold Breaker|Teravolt|Turboblaze)$/.test(String(attacker.ability || ''))) {
@@ -4513,4 +4566,5 @@ class BattleAI {
 	}
 }
 
+Object.assign(BattleAI, { OWN_HIT, OWN_TAKEN }); // for test/own-abilities.test.js
 module.exports = { BattleAI, TEMPO, STYLE_RULES };
