@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-16-tqwj6t",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798719273\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1336\n|player|p2|Quinjets|265|1529\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Fezandipiti, M|\n|poke|p1|Quagsire, F|\n|poke|p1|Arceus|\n|poke|p1|Appletun, F|\n|poke|p1|Skeledirge, F|\n|poke|p1|Chansey, F|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798719291\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Arceus|Arceus|100/100\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|turn|1\n|\n|t:|1798719298\n|switch|p1a: Chansey|Chansey, F|100/100\n|-terastallize|p2a: Bike|Electric\n|move|p2a: Bike|Electro Drift|p1a: Chansey\n|-damage|p1a: Chansey|65/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798719300\n|move|p2a: Bike|Volt Switch|p1a: Chansey\n|-damage|p1a: Chansey|41/100\n|\n|t:|1798719302\n|switch|p2a: Softpaws|Meowscarada, F|100/100|[from] Volt Switch\n|move|p1a: Chansey|Soft-Boiled|p1a: Chansey\n|-heal|p1a: Chansey|91/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798719304\n|switch|p1a: Fezandipiti|Fezandipiti, M|100/100\n|move|p2a: Softpaws|Knock Off|p1a: Fezandipiti\n|-start|p2a: Softpaws|typechange|Dark|[from] ability: Protean\n|-resisted|p1a: Fezandipiti\n|-damage|p1a: Fezandipiti|76/100\n|-enditem|p1a: Fezandipiti|Black Sludge|[from] move: Knock Off|[of] p2a: Softpaws\n|\n|upkeep\n|turn|4\n|\n|t:|1798719311\n|switch|p2a: Chomper|Mawile, F|100/100\n|-ability|p2a: Chomper|Intimidate|boost\n|-unboost|p1a: Fezandipiti|atk|1\n|move|p1a: Fezandipiti|Sludge Bomb|p2a: Chomper\n|-immune|p2a: Chomper\n|\n|upkeep\n|turn|5\n|\n|t:|1798719317\n|switch|p1a: Skeledirge|Skeledirge, F|100/100\n|move|p2a: Chomper|Swords Dance|p2a: Chomper\n|-boost|p2a: Chomper|atk|2\n|\n|-fieldend|move: Electric Terrain\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798719323
+}
