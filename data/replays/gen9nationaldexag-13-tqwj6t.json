@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-13-tqwj6t",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798718809\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1370\n|player|p2|Quinjets|265|1493\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Tyranitar, F|\n|poke|p1|Kyurem-White|\n|poke|p1|Zapdos-Galar|\n|poke|p1|Blissey, F|\n|poke|p1|Ceruledge, M|\n|poke|p1|Hatterene, F|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, M|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, M|\n|poke|p2|Gliscor, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798718832\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Zapdos|Zapdos-Galar|100/100\n|switch|p2a: Softpaws|Meowscarada, M|100/100\n|turn|1\n|\n|t:|1798718837\n|move|p2a: Softpaws|Triple Axel|p1a: Zapdos\n|-start|p2a: Softpaws|typechange|Ice|[from] ability: Protean\n|-supereffective|p1a: Zapdos\n|-damage|p1a: Zapdos|76/100\n|-supereffective|p1a: Zapdos\n|-damage|p1a: Zapdos|24/100\n|-supereffective|p1a: Zapdos\n|-damage|p1a: Zapdos|0 fnt\n|faint|p1a: Zapdos\n|-hitcount|p1: Zapdos|3\n|\n|upkeep\n|\n|t:|1798718838\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|-ability|p1a: Kyurem|Turboblaze\n|turn|2\n|\n|t:|1798718852\n|move|p2a: Softpaws|Triple Axel|p1a: Kyurem\n|-damage|p1a: Kyurem|92/100\n|-damage|p1a: Kyurem|73/100\n|-damage|p1a: Kyurem|48/100\n|-hitcount|p1a: Kyurem|3\n|move|p1a: Kyurem|Fusion Flare|p2a: Softpaws\n|-supereffective|p2a: Softpaws\n|-damage|p2a: Softpaws|0 fnt\n|faint|p2a: Softpaws\n|\n|upkeep\n|\n|t:|1798718886\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|turn|3\n|l|☆Quinjets\n|player|p2|\n|j|☆Quinjets\n|player|p2|Quinjets|265|\n|\n|t:|1798718934\n|-terastallize|p2a: Bike|Electric\n|move|p2a: Bike|Electro Drift|p1a: Kyurem\n|-resisted|p1a: Kyurem\n|-damage|p1a: Kyurem|8/100\n|move|p1a: Kyurem|Fusion Flare|p2a: Bike\n|-damage|p2a: Bike|63/100\n|\n|upkeep\n|turn|4\n|\n|t:|1798718940\n|move|p2a: Bike|Electro Drift|p1a: Kyurem\n|-resisted|p1a: Kyurem\n|-damage|p1a: Kyurem|0 fnt\n|faint|p1a: Kyurem\n|\n|upkeep\n|\n|t:|1798718940\n|switch|p1a: Blissey|Blissey, F|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798718943
+}
