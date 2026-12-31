@@ -1095,13 +1095,18 @@ function repairSet(dex, set, options = {}) {
 	 * from Smogon don't know it. Reckless is the one ability that wants the crash.
 	 */
 	function upgrade() {
-		const i = set.moves.findIndex(n => toID(n) === 'supercellslam');
-		if (i < 0 || toID(ability) === 'reckless') return;
-		const lance = dex.moves.get('voltaiclance');
-		if (has('voltaiclance')) {
-			const next = bestAttack(m => m.type !== 'Electric') || bestAttack(() => true);
+		if (toID(ability) !== 'reckless') better('supercellslam', 'voltaiclance');
+		// Its own Grassy Terrain halves Earthquake and Bulldoze, not High Horsepower (owner, same day, on Rillaboom).
+		if (toID(ability) === 'grassysurge') for (const id of ['earthquake', 'bulldoze']) better(id, 'highhorsepower');
+	}
+	function better(worse, id) {
+		const i = set.moves.findIndex(n => toID(n) === worse);
+		if (i < 0) return;
+		const move = dex.moves.get(id);
+		if (has(id)) {
+			const next = bestAttack(m => m.type !== move.type) || bestAttack(m => m.id !== worse);
 			if (next) set.moves[i] = next.name;
-		} else if (learns(lance)) set.moves[i] = lance.name;
+		} else if (learns(move)) set.moves[i] = move.name;
 	}
 
 	/*

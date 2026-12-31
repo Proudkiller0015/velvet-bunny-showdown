@@ -46,6 +46,20 @@ const { TeamBuilder } = require('../src/teambuilder');
 	assert(moves.length === 4 && moves.filter(m => m === 'voltaiclance').length === 1 && !moves.includes('supercellslam'), moves.join('/'));
 	moves = slam('gen9ou', 'Pawmot', 'Volt Absorb');
 	assert(!moves.includes('voltaiclance'), `the official format has no Voltaic Lance: ${moves.join('/')}`);
+	// High Horsepower, never Earthquake, in its own Grassy Terrain (owner, 31 Dec 2026).
+	const quake = (format, species, ability, moves) => {
+		const c = builder.context(format);
+		const set = { name: species, species, ability, item: 'Leftovers', level: 100, moves };
+		builder.sane(c, c.dex.species.get(species), set, Math.random);
+		return set.moves;
+	};
+	for (const format of ['gen9rpou', 'gen9ou']) {
+		for (const rest of [['Grassy Glide', 'Knock Off', 'U-turn'], ['Grassy Glide', 'High Horsepower', 'U-turn']]) {
+			const got = quake(format, 'Rillaboom', 'Grassy Surge', ['Earthquake', ...rest]);
+			assert(got.length === 4 && got.filter(m => m === 'High Horsepower').length === 1 && !got.includes('Earthquake'), `${format}: ${got.join('/')}`);
+		}
+	}
+	assert(quake('gen9rpou', 'Garchomp', 'Rough Skin', ['Earthquake', 'Dragon Claw', 'Swords Dance', 'Stone Edge']).includes('Earthquake'), 'everyone else keeps it');
 	for (const [species, sets] of Object.entries(ONLY.gen9rpou)) {
 		for (const own of sets) {
 			const set = wear({ name: species, species, level: 100, ivs: { hp: 31, atk: 0, def: 31, spa: 31, spd: 31, spe: 31 } }, own);
