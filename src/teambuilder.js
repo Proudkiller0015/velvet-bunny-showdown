@@ -2502,7 +2502,7 @@ class TeamBuilder {
 				const found = ctx.pool.find(s => s.name === species);
 				const set = found && this.buildSet(ctx, found, teamHas, rng, constraints);
 				if (!set) continue;
-				drafted.push(wear(set, own));
+				drafted.push(wear(set, own || ownSet(ctx.id, set, rng)));
 				if (!nudge) staples.push(set);
 			}
 			for (const species of this.candidates(ctx, constraints, rng)) {

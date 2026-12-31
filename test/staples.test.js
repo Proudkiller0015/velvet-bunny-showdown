@@ -2,8 +2,9 @@
 // The owner's top picks of RP OU (src/staples.js) and how much our own usage weighs in a draft.
 const assert = require('assert');
 const { Teams, TeamValidator } = require('pokemon-showdown');
-const { ONLY, STAPLES, WHOLE, wear } = require('../src/staples');
+const { ONLY, STAPLES, WHOLE, drawStaples, wear } = require('../src/staples');
 const { TeamBuilder } = require('../src/teambuilder');
+const toId = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 (async () => {
 	const builder = new TeamBuilder();
@@ -99,12 +100,15 @@ const { TeamBuilder } = require('../src/teambuilder');
 	const flygon = share(s => s.species === 'Flygon'); // Mega Flygon X is Uber since 31 Dec 2026
 	const zamazenta = share(s => s.species === 'Zamazenta');
 	console.log(`${teams.length} teams: Flygon ${Math.round(100 * flygon)}%, Zamazenta ${Math.round(100 * zamazenta)}%`);
-	assert(teams.length >= 8 && zamazenta > 0 && zamazenta < 0.75 && flygon < 0.25);
+	assert(teams.length >= 8 && zamazenta < 0.75 && flygon < 0.25);
+	// Ten teams can miss a one-in-four by chance: that it is put on a team at all is asked of the draw.
+	assert(Array.from({ length: 300 }, () => drawStaples('gen9rpou', Math.random)).some(drawn => drawn.some(s => s.species === 'Zamazenta')));
 	for (const t of teams) {
 		assert.strictEqual(t.length, 6);
 		assert(!validator.validateTeam(t), 'legal');
 		for (const s of t) {
 			if (s.species === 'Luxray') assert.strictEqual(s.ability, 'Prankster', 'Luxray only with Prankster');
+			if (s.species === 'Zamazenta') assert(ONLY.gen9rpou.Zamazenta.some(own => own.moves.every(m => s.moves.map(toId).includes(toId(m)))), `Zamazenta @ ${s.item}: ${s.moves.join('/')}`);
 			if (s.species === 'Raichu') assert.strictEqual(s.item, 'Raichunite X', 'Raichu only as a Mega');
 		}
 		assert(!t.some(s => s.item === 'Flygonite X'), 'Mega Flygon X is banned from RP OU');

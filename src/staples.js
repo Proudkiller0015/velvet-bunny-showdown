@@ -29,11 +29,18 @@ const STAPLES = {
 
 /*
  * Pokemon that are only worth a place one way (owner, 31 Dec 2026: "raichu and luxray (non
- * prankster/non mega) is pretty troll"). However the builder drew them, they get one of these.
+ * prankster/non mega) is pretty troll"), or that the builder's own sets waste. However the builder drew them, they get one of these.
  */
 const BULKY = { hp: 252, atk: 252, def: 0, spa: 0, spd: 4, spe: 0 };
 const ONLY = {
 	gen9rpou: {
+		// It got Light Clay, Hidden Power and a Body Press nothing backed up; Zapdos sat in front of it for three games.
+		Zamazenta: [
+			{ item: 'Heavy-Duty Boots', ability: 'Dauntless Shield', nature: 'Jolly', evs: FAST, moves: ['Close Combat', 'Crunch', 'Stone Edge', 'Ice Fang'] },
+			{ item: 'Choice Band', ability: 'Dauntless Shield', nature: 'Jolly', evs: FAST, moves: ['Close Combat', 'Crunch', 'Stone Edge', 'Ice Fang'] },
+			{ item: 'Life Orb', ability: 'Dauntless Shield', nature: 'Jolly', evs: FAST, moves: ['Close Combat', 'Crunch', 'Stone Edge', 'Wild Charge'] },
+			{ item: 'Leftovers', ability: 'Dauntless Shield', nature: 'Jolly', evs: { hp: 252, atk: 0, def: 4, spa: 0, spd: 0, spe: 252 }, moves: ['Iron Defense', 'Body Press', 'Crunch', 'Stone Edge'] },
+		],
 		Luxray: [
 			{ item: 'Leftovers', ability: 'Prankster', nature: 'Adamant', evs: BULKY, moves: ['Gleamstalk', 'Voltaic Lance', 'Knock Off', 'Parting Shot'] },
 			{ item: 'Life Orb', ability: 'Prankster', nature: 'Adamant', evs: FAST, moves: ['Swords Dance', 'Voltaic Lance', 'Sucker Punch', 'Play Rough'] },
