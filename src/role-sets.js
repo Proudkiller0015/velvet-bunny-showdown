@@ -628,6 +628,8 @@ function itemFor(dex, species, set, moves, stat, allowed = null, { oneUse = true
 	const mixed = real.filter(m => m.category === 'Physical').length >= 2 && real.filter(m => m.category === 'Special').length >= 2;
 	const rockWeak = dex.getEffectiveness('Rock', species.types) >= 1 && dex.getImmunity('Rock', species.types);
 	const nfe = species.nfe;
+	// Already past everybody: a Scarf only takes its power (a Zeraora with one, the owner, 31 Dec 2026: "WHAT? why").
+	const quick = species.baseStats.spe >= 120;
 	const wants = [];
 	/*
 	 * Self-status abilities want their orb (24 Sep 2026): Guts, Flare Boost,
@@ -653,7 +655,7 @@ function itemFor(dex, species, set, moves, stat, allowed = null, { oneUse = true
 	if (vestPress) wants.push('Assault Vest');
 	if (rockWeak) wants.push('Heavy-Duty Boots');
 	// Trick is for handing over a Choice item.
-	if (moveData.some(m => m.id === 'trick' || m.id === 'switcheroo')) wants.unshift(stat === 'Physical' ? 'Choice Band' : 'Choice Scarf');
+	if (moveData.some(m => m.id === 'trick' || m.id === 'switcheroo')) wants.unshift(stat === 'Physical' ? 'Choice Band' : quick ? 'Choice Specs' : 'Choice Scarf');
 	/*
 	 * An easy click (24 Sep 2026): a Band or Specs user is locked into one move,
 	 * so its best STAB has to be one most of the format takes at least neutral
@@ -680,9 +682,9 @@ function itemFor(dex, species, set, moves, stat, allowed = null, { oneUse = true
 	 * or Specs instead. Without a threat list, as before.
 	 */
 	case 'Fast Attacker': {
-		const scarf = allAttacks && !mixed && (!threats || !threats.length || scarfPays(dex, species, threats));
+		const scarf = !quick && allAttacks && !mixed && (!threats || !threats.length || scarfPays(dex, species, threats));
 		const power = stat === 'Physical' ? 'Choice Band' : 'Choice Specs';
-		if (allAttacks && !mixed) wants.push(...(scarf ? ['Choice Scarf', power] : easyClick ? [power, 'Choice Scarf'] : ['Life Orb', power]));
+		if (allAttacks && !mixed) wants.push(...(scarf ? ['Choice Scarf', power] : easyClick ? [power, quick ? 'Life Orb' : 'Choice Scarf'] : ['Life Orb', power]));
 		else wants.push('Life Orb', 'Leftovers');
 		break;
 	}
@@ -1083,6 +1085,8 @@ function repairSet(dex, set, options = {}) {
 		}
 		if (items && problems.some(p => ['trap-item', 'wrong-side', 'lo-passive'].includes(p.code))) reItem();
 	}
+	// The same for a Scarf that came with a drawn set. (Meowscarada's and Greninja's, at 122 and 123, are real ones.)
+	if (items && itemId() === 'choicescarf' && species.baseStats.spe >= 130) reItem();
 	tidyMoves();
 	pressUp();
 	unwall();

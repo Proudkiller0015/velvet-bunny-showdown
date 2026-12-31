@@ -74,6 +74,17 @@ const { TeamBuilder } = require('../src/teambuilder');
 			assert.strictEqual(set.ivs.atk, 31, 'a physical set hits with full Attack');
 		}
 	}
+	// No Choice Scarf on what is already faster than everybody (owner, 31 Dec 2026, on a Zeraora).
+	for (const species of ['Zeraora', 'Dragapult', 'Jolteon', 'Regieleki']) {
+		if (!ctx.pool.some(s => s.name === species)) continue;
+		for (let i = 0; i < 15; i++) {
+			const set = builder.buildSet(ctx, ctx.dex.species.get(species), {}, Math.random, {});
+			assert(!set || (set.item && set.item !== 'Choice Scarf'), `${species} @ ${set && set.item}: ${set && set.moves.join('/')}`);
+		}
+		const set = { name: species, species, ability: ctx.dex.species.get(species).abilities[0], item: 'Choice Scarf', level: 100, moves: ['Volt Switch', 'Thunderbolt', 'U-turn', 'Hidden Power Ice'] };
+		builder.sane(ctx, ctx.dex.species.get(species), set, Math.random);
+		assert(set.item && set.item !== 'Choice Scarf', `${species} came with one and keeps ${set.item}`);
+	}
 	let hands = 0;
 	for (let i = 0; i < 40; i++) {
 		const set = await Promise.resolve(builder.buildSet(ctx, ctx.dex.species.get('Iron Hands'), {}, Math.random, {}));
