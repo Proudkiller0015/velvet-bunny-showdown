@@ -222,6 +222,7 @@
 	ART.miniormega = {
 		still: { front: ['minior-mega.png', 128, 128], back: ['minior-mega-back.png', 128, 128] },
 		shiny: { still: { front: ['minior-mega-shiny.png', 128, 128], back: ['minior-mega-back-shiny.png', 128, 128] } },
+		icon: 'minior-mega-icon.png', // the designer's own too
 		builder: 'background-image:url(#SPRITES#minior-mega.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
 		shinyBuilder: 'background-image:url(#SPRITES#minior-mega-shiny.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
 	};
@@ -727,7 +728,7 @@
 		for (var ns in fresh) if (window.BattlePokedex[ns] !== fresh[ns]) window.BattlePokedex[ns] = fresh[ns];
 		// Mini icons: a forme with no icon of its own borrows the one it is a skin of
 		// (the witch Mega Banette shows Mega Banette's, not plain Banette's).
-		var ICON_OF = { banettemegahalloween: 'banettemega', delibirdmega: 'delibird', miniormega: 'minior' };
+		var ICON_OF = { banettemegahalloween: 'banettemega', delibirdmega: 'delibird' };
 		var icons = window.BattlePokemonIconIndexes;
 		if (icons) for (var ic in ICON_OF) if (icons[ic] === undefined && icons[ICON_OF[ic]] !== undefined) icons[ic] = icons[ICON_OF[ic]];
 		if (window.BattleMovedex) {
