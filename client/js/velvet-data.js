@@ -5208,6 +5208,49 @@
 				},
 			};
 		}
+		// Chilling Mist (the owner, 31 Dec 2026): Will-O-Wisp's path with a wisp of frost, which breaks into
+		// a cloud of freezing mist around the target. Our own pictures: client/fx/frostwisp.png, frostmist.png.
+		if (!anims.chillingmist && window.BattleOtherAnims) {
+			var frost = { url: '/fx/frostwisp.png', w: 72, h: 72 };
+			var mist = { url: '/fx/frostmist.png', w: 110, h: 110 };
+			new Image().src = frost.url;
+			new Image().src = mist.url;
+			anims.chillingmist = {
+				velvetFrom: 'willowisp+own art',
+				anim: function (scene, sprites) {
+					var attacker = sprites[0], defender = sprites[1];
+					var missed = defender.isMissedPokemon;
+					scene.backgroundEffect('#0b2c4a', missed ? 700 : 1500, 0.4);
+					// The breath it comes from, and the wisp drifting over with mist trailing behind it.
+					scene.showEffect(mist, { x: attacker.x, y: attacker.y, z: attacker.z, scale: 0.2, opacity: 0.7 },
+						{ scale: 1.1, opacity: 0, time: 500 }, 'decel');
+					var side = { x: defender.leftof(40), y: defender.y + 15, z: defender.z };
+					[0, 90, 180].forEach(function (late, i) {
+						scene.showEffect(i ? mist : frost, { x: attacker.x, y: attacker.y, z: attacker.z, scale: i ? 0.25 : 0.4, opacity: 0, time: late },
+							{ x: side.x, y: side.y, z: side.z, scale: i ? 0.5 : 0.9, opacity: i ? 0.35 : 0.9, time: 520 + late }, 'decel', 'fade');
+					});
+					if (missed) return;
+					// Round the target, as Will-O-Wisp goes...
+					scene.showEffect(frost, { x: side.x, y: side.y, z: side.z, scale: 0.9, opacity: 0.9, time: 520 },
+						{ x: defender.leftof(-40), y: defender.y, z: defender.z, scale: 0.8, opacity: 1, time: 740 }, 'swing', 'fade');
+					scene.showEffect(frost, { x: defender.leftof(-40), y: defender.y, z: defender.z, scale: 0.8, opacity: 1, time: 740 },
+						{ x: defender.x, y: defender.y - 5, z: defender.z, scale: 0.9, opacity: 1, time: 940 }, 'swing', 'explode');
+					// ...and the mist closes over it, creeping outward along the ground.
+					[[-45, -18, 0.5], [40, -22, 0.45], [-8, 18, 0.55], [22, 34, 0.4], [-34, 26, 0.4]].forEach(function (p, i) {
+						scene.showEffect(mist, { x: defender.x, y: defender.y - 5, z: defender.z, scale: 0.3, opacity: 0.1, time: 920 + i * 45 },
+							{ x: defender.x + p[0], y: defender.y + p[1], z: defender.behind(-8), scale: 1.25, opacity: p[2] + 0.25, time: 1280 + i * 45 }, 'decel', 'fade');
+					});
+					[[-38, 28], [34, 40], [6, -30]].forEach(function (p, i) {
+						scene.showEffect('icicle', { x: defender.x + p[0], y: defender.y + p[1], z: defender.z, scale: 0.1, opacity: 0, time: 1040 + i * 90 },
+							{ scale: 0.55, opacity: 0.8, time: 1260 + i * 90 }, 'decel', 'fade');
+					});
+					// It shivers.
+					defender.delay(980);
+					[-4, 4, -4, 4, 0].forEach(function (x) { defender.anim({ x: defender.x + x, time: 70 }, 'swing'); });
+					scene.wait(1450);
+				},
+			};
+		}
 		if (!anims.continentalheave && anims.gigaimpact) {
 			anims.continentalheave = {
 				velvetFrom: 'gigaimpact+earthquake',
