@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-30-tqyyni",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Normal",
+		"fyshsbsnz"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆fyshsbsnz\n|t:|1798825282\n|gametype|singles\n|player|p1|Bunny Normal|bunny.png|1253\n|player|p2|fyshsbsnz|2|1071\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798825283\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Magmortar|Magmortar, L88, F|100/100\n|switch|p2a: Rabsca|Rabsca, L91, F|100/100\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798825319\n|switch|p2a: Zebstrika|Zebstrika, L87, M|100/100\n|move|p1a: Magmortar|Fire Blast|p2a: Zebstrika\n|-damage|p2a: Zebstrika|24/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798825325\n|-terastallize|p2a: Zebstrika|Ground\n|move|p2a: Zebstrika|High Horsepower|p1a: Magmortar\n|-supereffective|p1a: Magmortar\n|-damage|p1a: Magmortar|0 fnt\n|faint|p1a: Magmortar\n|-damage|p2a: Zebstrika|14/100|[from] item: Life Orb\n|\n|upkeep\n|\n|t:|1798825325\n|switch|p1a: Leafeon|Leafeon, L88, M|100/100\n|-weather|SunnyDay|[from] ability: Solstice|[of] p1a: Leafeon\n|turn|3\n|\n|t:|1798825339\n|move|p1a: Leafeon|Leaf Blade|p2a: Zebstrika\n|-ability|p2a: Zebstrika|Sap Sipper|boost\n|-boost|p2a: Zebstrika|atk|1\n|move|p2a: Zebstrika|Overheat|p1a: Leafeon\n|-supereffective|p1a: Leafeon\n|-damage|p1a: Leafeon|0 fnt\n|-unboost|p2a: Zebstrika|spa|2\n|faint|p1a: Leafeon\n|-damage|p2a: Zebstrika|5/100|[from] item: Life Orb\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798825339\n|switch|p1a: Typhlosion|Typhlosion, L84, M|100/100\n|turn|4\n|\n|t:|1798825347\n|move|p1a: Typhlosion|Eruption|p2a: Zebstrika\n|-damage|p2a: Zebstrika|0 fnt\n|faint|p2a: Zebstrika\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|\n|t:|1798825368\n|switch|p2a: Hariyama|Hariyama, L87, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798825374
+}
