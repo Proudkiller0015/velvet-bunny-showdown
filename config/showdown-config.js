@@ -355,6 +355,12 @@ const BOT_DIFFICULTIES = [...new Set(BOT_QUEUES.map(queue => queue.difficulty))]
 
 const BOT_IDS = botAccountIds(BOT_BASE, BOT_QUEUES);
 const BOT_RUNG = botDifficulties(BOT_BASE, BOT_QUEUES);
+// Super Stockfish, from the owner's PC: in the two lists above only while it is logged in (src/super-rung.js).
+const { SuperRung, SUPER } = require('../../../src/super-rung');
+const superRung = new SuperRung({
+	botIds: BOT_IDS, rungs: BOT_RUNG, getUser: id => Users.get(id), log: msg => console.log(`[config] ${msg}`),
+	verify: body => require('../../../src/rp-server').verify(body),
+});
 // Last avatar test battle per user (/avatartestbattle), so the button cannot be spammed.
 const avatarTestAt = new Map();
 
@@ -796,6 +802,12 @@ exports.commands = {
 		// have set it themselves.
 		this.parse(`/msg ${BOT_BASE}, difficulty ${choice}`);
 	},
+	/** Super Stockfish says whether it can play (src/super-rung.js). */
+	superbot(target, room, user, connection) {
+		const error = superRung.command(target, connection);
+		if (error) throw new Chat.ErrorMessage(error);
+	},
+
 	/** The "Allow real players" box next to Battle! (client/js/velvet-matchmaking.js), which adds "quiet". */
 	allowplayers(target, room, user) {
 		const on = !/^(off|no|false)/.test(toID(target));
@@ -1273,6 +1285,7 @@ function summonBots(botIds) {
 
 	const rungAt = new Map();     // `${format}|${player}|${rung wanted}` -> when a bot was last rung for them
 	const RING_AGAIN_MS = 15000;  // a bot still building a team is not rung twice
+	const SUPER_ANSWER_MS = 12000; // Super Stockfish searches within this, or Stockfish comes
 	const RELEASE_MS = 60000;     // how long a bot waits in a format nobody is in
 
 	/** Start the first battle these searches allow; true when there was one. */
@@ -1303,6 +1316,7 @@ function summonBots(botIds) {
 	let lastPrune = Date.now();
 	const tick = () => {
 		const now = Date.now();
+		superRung.check();
 		// 24 Sep 2026: rungAt got a key per player, format and preference that
 		// ever searched, and nothing removed them. A key only matters for
 		// RING_AGAIN_MS, so anything older is dropped once a minute.
@@ -1331,7 +1345,23 @@ function summonBots(botIds) {
 				if (playerWaitLeft(human, formatid)) continue;
 				const rung = rungFor(human, formatid);
 				if (!rung) continue;
-				const id = RUNG_ID.get(rung);
+				let id = RUNG_ID.get(rung);
+				/*
+				 * Super Stockfish instead of Stockfish while it can take a game. Rung once and still not searching a while
+				 * later: whoever waits gets Stockfish after all.
+				 */
+				if (rung === SUPER.rung && superRung.takes(formatid)) {
+					const key = `${formatid}|${human.userid}|${SUPER.id}`;
+					const at = rungAt.get(key);
+					if (!at || at < human.time || now - at < SUPER_ANSWER_MS) {
+						id = SUPER.id;
+						if (botsIn.has(id)) continue;
+						if (at && at >= human.time) continue;
+						rungAt.set(key, now);
+						online(id).send(`|velvetsummon|${formatid}`);
+						continue;
+					}
+				}
 				// Already served: the rung they asked for is searching, or, with no
 				// preference, any bot is.
 				if (wantedRung.get(human.userid) ? botsIn.has(id) : botsIn.size) continue;
@@ -1401,6 +1431,12 @@ function exemptBots(botIds) {
 	const original = proto.validateToken;
 	proto.validateToken = function (token, name, userid, connection) {
 		const from = connection && connection.ip;
+		// Super Stockfish comes from outside, with its own proof; nobody else gets the name.
+		if (userid === SUPER.id) {
+			if (superRung.login(token, connection)) return Promise.resolve('1');
+			this.send(`|nametaken|${name}|That name belongs to the server's bot.`);
+			return Promise.resolve(null);
+		}
 		if (!token && botIds.has(userid) && LOOPBACK.includes(from)) {
 			// '1' is what Showdown itself returns for an accepted unproven name.
 			return Promise.resolve('1');
@@ -3032,6 +3068,7 @@ exports.startuphook = function () {
 		// Bot rank for the bot, which is what it is for. It can post the lobby
 		// format picker because the bot group is granted editroom above, rather
 		// than because it was handed the keys to the server.
+		superRung.check();
 		for (const id of botIds) {
 			const bot = Users.get(id);
 			if (bot && bot.connected && bot.tempGroup !== '*') {
