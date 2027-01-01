@@ -46,6 +46,7 @@ function localWeight(list, usageOf, localOf) {
  */
 
 const PS = require('pokemon-showdown');
+const OFFICIAL = require('@pkmn/dex').Dex.forGen(9);
 const { Dex, TeamValidator, Teams } = PS;
 const TeamLogic = require('./team-logic');
 // How often a format's bot teams are dedicated stall (see stallTeam).
@@ -681,6 +682,8 @@ class TeamBuilder {
 			oneUse, gameType: ctx.gameType, avoid: this.refused.get(set) || null,
 			canLearn: name => { if (!cache.has(name)) cache.set(name, this.canLearn(ctx, species, name)); return cache.get(name); },
 		});
+		// The Mega it will be decides the attacks, not the Pokemon it starts as.
+		if (!noItems) RS.buildForMega(ctx.dex, set, { canLearn: name => this.canLearn(ctx, species, name) });
 		// The repair can trade one status move for another (Guzzlord's Grand Feast for Toxic): then the vest goes, not the move.
 		if (!noItems && toID(set.item) === 'assaultvest' && set.moves.some(m => ctx.dex.moves.get(m).category === 'Status')) {
 			const allowed = new Set([...this.itemIds(ctx)].filter(id => id !== 'assaultvest'));
@@ -895,10 +898,14 @@ class TeamBuilder {
 	 */
 	ourAbilities(ctx, species) {
 		const out = [];
+		// A third kind sits in an ordinary slot that was empty: Gengar's Levitate, Florges's Unaware. Only the official
+		// list tells those apart, and only the RP formats have them.
+		const real = /^gen9rp/.test((ctx.format || {}).id || '') ? OFFICIAL.species.get(species.name) : null;
+		const official = real && real.exists && real.num > 0 ? new Set(Object.values(real.abilities)) : null;
 		for (const [slot, name] of Object.entries(species.abilities || {})) {
 			const ability = ctx.dex.abilities.get(name);
 			if (!ability.exists) continue;
-			if (slot.startsWith('V') || ability.num < 0) out.push(ability.name);
+			if (slot.startsWith('V') || ability.num < 0 || (official && !official.has(ability.name))) out.push(ability.name);
 		}
 		return out;
 	}
@@ -918,8 +925,17 @@ class TeamBuilder {
 		if (!set.ability) return;
 		const ours = this.ourAbilities(ctx, species);
 		if (!ours.length || ours.includes(set.ability)) return;
-		if (rng() > 0.5) return;
-		set.ability = pick(rng, ours);
+		/*
+		 * Half the time where the two are a choice; nearly always where ours is plainly the better one. Bots left Gengar
+		 * on Cursed Body, Florges on Flower Veil and Leavanny on Chlorophyll (1 Jan 2027).
+		 */
+		const { ABILITIES } = require('./paper-strength');
+		const MORE = { sharpness: 12, stormdrain: 6, sapsipper: 6, lightningrod: 6, slushrush: 6, sandforce: 4, chlorophyll: 4, swiftswim: 6, dragonize: 10, toughclaws: 8 };
+		const worth = name => ABILITIES[toID(name)] || MORE[toID(name)] || (ctx.dex.abilities.get(name).num < 0 ? 8 : 2);
+		const next = pick(rng, ours);
+		const gain = worth(next) - worth(set.ability);
+		if (rng() > (gain >= 4 ? 0.9 : gain >= 0 ? 0.5 : 0.25)) return;
+		set.ability = next;
 	}
 
 	/**
@@ -1351,6 +1367,14 @@ class TeamBuilder {
 		if (set.item !== undefined && !constraints.noItems) this.considerOurItems(ctx, species, set, rng);
 		if (set.item !== undefined && !constraints.noItems) this.considerMegaStone(ctx, species, set, rng);
 		this.sane(ctx, species, set, rng, constraints);
+		// Once in a while a Choice set is Trick and a boost: more often when it has Trick already.
+		if (!constraints.onlyMove && !constraints.noItems && ctx.gameType !== 'doubles') {
+			const RS = require('./role-sets');
+			const tricks = set.moves.some(m => ['trick', 'switcheroo'].includes(toID(m)));
+			if (RS.CHOICE_ITEMS.includes(toID(set.item)) && rng() < (tricks ? 0.3 : 0.1)) {
+				RS.trickBoost(ctx.dex, set, { rng, canLearn: name => this.canLearn(ctx, species, name) });
+			}
+		}
 		// Cross Evolution: the set is validated as the target species, so the
 		// ability has to be one the target can legally have.
 		if (constraints.crossEvo) {

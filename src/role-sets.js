@@ -239,6 +239,15 @@ function abilityPower(move, ability) {
 	if (id === 'technician') return move.basePower <= 60 ? 1.5 : 1;
 	if (id === 'reckless') return move.recoil || move.hasCrashDamage ? 1.2 : 1;
 	if (id === 'sheerforce') return move.secondary || move.secondaries ? 1.3 : 1;
+	// Nothing misses: Hurricane is 110, Focus Blast 120.
+	if (id === 'noguard') return move.accuracy === true ? 1 : 1 / Math.pow(move.accuracy / 100, 1.5);
+	// Its own sun: Weather Ball is a 100 power Fire move, Solar Nectar 135, Solar Beam has no charge turn.
+	if (['drought', 'orichalcumpulse', 'desolateland', 'megasol'].includes(id)) {
+		if (move.id === 'weatherball') return 3;
+		if (move.id === 'solarnectar') return 135 / 80;
+		if (move.id === 'solarbeam' || move.id === 'solarblade') return 2.5; // (attackValue marks a charge move down to 0.4)
+		return move.type === 'Fire' ? 1.5 : move.type === 'Water' ? 0.5 : 1;
+	}
 	return typed[id] && typed[id][0] === move.type ? typed[id][1] : 1;
 }
 
@@ -963,6 +972,74 @@ function inferRole(dex, set) {
 }
 
 /** The side a set attacks from, 'Physical' or 'Special', by its attacks (Body Press physical), else its stats. */
+/**
+ * A Mega is built for what it becomes. Its sets came from the base Pokemon, with the stone handed over after: Mega
+ * Meganium (92 Attack, 143 Sp. Atk, its own sun) used Earthquake, Mega Pidgeot (80 and 135, No Guard) Brave Bird
+ * (the owner, 1 Jan 2027). With most of its attacks on the weaker side it gets new ones, the spread and nature to go with
+ * them, and keeps the status moves that still fit; otherwise only an attack its new ability makes far better is swapped.
+ */
+const WARDS = { Adamant: 'Modest', Jolly: 'Timid', Brave: 'Quiet', Lonely: 'Mild', Naughty: 'Rash', Impish: 'Bold', Careful: 'Calm', Relaxed: 'Relaxed', Sassy: 'Sassy' };
+function buildForMega(dex, set, { canLearn = null } = {}) {
+	const stone = dex.items.get(set.item);
+	const species = dex.species.get(set.species);
+	if (!stone.exists || !stone.megaStone || !species.exists || !Array.isArray(set.moves)) return set;
+	const mega = dex.species.get(typeof stone.megaStone === 'string' ? stone.megaStone : stone.megaStone[species.name] || stone.megaStone[species.baseSpecies]);
+	if (!mega.exists) return set;
+	const ability = mega.abilities[0];
+	const id = toID(ability);
+	const gap = mega.baseStats.atk * (['hugepower', 'purepower'].includes(id) ? 2 : 1) - mega.baseStats.spa;
+	const side = gap > 0 ? 'Physical' : 'Special';
+	const moves = set.moves.map(n => dex.moves.get(n));
+	const plain = m => m.category !== 'Status' && m.basePower > 0 && !m.overrideOffensiveStat && !m.damage;
+	const attacks = moves.filter(plain);
+	const wrong = attacks.filter(m => m.category !== side).length;
+	const sunny = abilityPower(dex.moves.get('weatherball'), ability) === 3;
+	// Weather Ball counts as the type it will be.
+	const seen = m => (sunny && m.id === 'weatherball' ? { ...m, type: 'Fire' } : m);
+	const value = m => attackValue(mega, seen(m), side) * abilityPower(m, ability);
+	const options = [...learnable(dex, species)].map(x => dex.moves.get(x)).filter(m => m.exists && plain(m) && m.category === side && m.basePower >= 50 &&
+		!m.isZ && !m.isMax && !m.id.startsWith('hiddenpower') && m.id !== 'terablast' && !FAILS_ALONE.includes(m.id) && !(m.priority < 0) && !m.ohko &&
+		(!AWKWARD.includes(m.id) || chargeSkipped(dex, m.id, '', ability)) && !(m.flags.charge && !chargeSkipped(dex, m.id, '', ability)) &&
+		(m.isNonstandard !== 'Unobtainable' && m.isNonstandard !== 'LGPE') && (!canLearn || canLearn(m.name)));
+	if (Math.abs(gap) < 25 || wrong * 2 <= attacks.length) {
+		set.moves = moves.map(m => {
+			if (!plain(m) || m.category !== side || m.priority > 0 || PIVOTS.includes(m.id) || WITH_A_JOB.includes(m.id)) return m.name;
+			const better = options.filter(o => o.type === m.type && !moves.includes(o) && abilityPower(o, ability) > 1 && value(o) >= value(m) * 1.25).sort((a, b) => value(b) - value(a))[0];
+			return better && !moves.some(o => o.id === better.id) ? better.name : m.name;
+		}).filter((n, i, all) => all.indexOf(n) === i);
+		return set;
+	}
+	const wrongSetup = side === 'Special' ? PHYSICAL_SETUP : SPECIAL_SETUP;
+	const keep = moves.filter(m => !plain(m) && !wrongSetup.includes(m.id)).slice(0, 2);
+	// A pivot or a hazard laid by a hit is worth its slot on either side.
+	if (keep.length < 2) keep.push(...attacks.filter(m => m.category !== side && (PIVOTS.includes(m.id) || ['rapidspin', 'mortalspin'].includes(m.id))).slice(0, 1));
+	if (!keep.length) {
+		const extra = [...(side === 'Special' ? SPECIAL_SETUP : PHYSICAL_SETUP), ...RECOVERY].map(x => dex.moves.get(x)).find(m => learnable(dex, species).has(m.id) && (!canLearn || canLearn(m.name)));
+		if (extra) keep.push(extra);
+	}
+	const chosen = [];
+	while (chosen.length + keep.length < 4) {
+		const left = options.filter(o => !chosen.some(c => c.id === o.id || c.type === seen(o).type));
+		if (!left.length) break;
+		const first = chosen.length === 0;
+		const worth = m => value(m) * (first && !mega.types.includes(m.type) ? 0.5 : 1) * (1 + 0.15 * coverageGain(dex, chosen, seen(m)));
+		chosen.push(seen(left.sort((a, b) => worth(b) - worth(a))[0]));
+	}
+	if (chosen.length < 2) return set;
+	set.moves = [...chosen, ...keep].map(m => m.name);
+	const [to, from] = side === 'Special' ? ['spa', 'atk'] : ['atk', 'spa'];
+	const evs = { ...(set.evs || {}) };
+	set.evs = { ...evs, [to]: Math.max(evs[to] || 0, evs[from] || 0), [from]: 0 };
+	if (!set.evs[to]) set.evs = { hp: 4, [to]: 252, spe: 252 };
+	// Fast once it is a Mega (Pidgeot, 121): Speed, not HP.
+	const fast = mega.baseStats.spe >= 100 && !((set.evs.spe || 0) > 100);
+	if (fast) set.evs = { [to]: 252, spd: 4, spe: 252 };
+	const swap = side === 'Special' ? WARDS : Object.fromEntries(Object.entries(WARDS).map(([a, b]) => [b, a]));
+	if (swap[set.nature]) set.nature = swap[set.nature];
+	if (fast) set.nature = side === 'Special' ? 'Timid' : 'Jolly';
+	return set;
+}
+
 function sideOf(dex, set) {
 	const species = dex.species.get(set.species);
 	let physical = 0, special = 0;
@@ -1483,9 +1560,48 @@ function buildSet(dex, name, { role = null, rng = Math.random, level = 100, allo
 	};
 }
 
+/**
+ * A Choice item, Trick and a boost: lock their wall with the item, then set up on it (the owner's Scarf Gengar, 1 Jan 2027).
+ * Gives a Choice set that shape when it can learn it; true when it did.
+ */
+function trickBoost(dex, set, { canLearn = null, rng = Math.random } = {}) {
+	const species = dex.species.get(set.species);
+	if (!species.exists || !CHOICE_ITEMS.includes(toID(set.item)) || (set.moves || []).length < 4) return false;
+	const moves = set.moves.map(n => dex.moves.get(n));
+	if (moves.some(m => SETUP.includes(m.id))) return false;
+	const pool = learnable(dex, species);
+	const can = id => pool.has(id) && dex.moves.get(id).exists && (!canLearn || canLearn(dex.moves.get(id).name));
+	const side = sideOf(dex, set);
+	const trick = moves.find(m => ['trick', 'switcheroo'].includes(m.id)) || ['trick', 'switcheroo'].filter(can).map(id => dex.moves.get(id))[0];
+	const boost = (side === 'Special' ? ['nastyplot', 'tailglow'] : ['swordsdance']).filter(can).map(id => dex.moves.get(id))[0];
+	if (!trick || !boost) return false;
+	const attacks = moves.filter(m => m.category === side && usefulMove(dex, m) && m.id !== 'fakeout');
+	// Two attacks that together hit every typing well; any pair about as good as the best (Shadow Ball with Focus Blast or Sludge Wave).
+	const value = m => attackValue(species, m, side) * abilityPower(m, set.ability || '');
+	const types = dex.types.names().filter(t => t !== 'Stellar');
+	const hits = (m, on) => (dex.getImmunity(m.type, on) ? value(m) * 2 ** dex.getEffectiveness(m.type, on) : 0);
+	const pairs = [];
+	for (const stab of attacks.filter(m => isStab(species, m, set.ability))) {
+		for (const second of attacks.filter(m => m.type !== stab.type)) {
+			let worth = 0;
+			for (let x = 0; x < types.length; x++) for (let y = x; y < types.length; y++) {
+				const on = x === y ? [types[x]] : [types[x], types[y]];
+				worth += Math.sqrt(Math.min(200, Math.max(hits(stab, on), hits(second, on))));
+			}
+			pairs.push([worth, stab, second]);
+		}
+	}
+	if (!pairs.length) return false;
+	const top = Math.max(...pairs.map(p => p[0]));
+	const close = pairs.filter(p => p[0] >= top * 0.9);
+	const [, stab, second] = close[Math.floor(rng() * close.length)];
+	set.moves = [stab.name, second.name, trick.name, boost.name];
+	return true;
+}
+
 module.exports = {
-	roleSets, buildSet, pickMoves, chooseTera, itemFor, spreadFor, learnable, attackValue, coverageGain,
+	trickBoost, roleSets, buildSet, pickMoves, chooseTera, itemFor, spreadFor, learnable, attackValue, coverageGain,
 	threatGain, priorityValue, selfDrop, hitOn, STRONG_PRIORITY, ONE_USE,
-	setProblems, repairSet, usefulMove, chargeSkipped, abilityPower, hitPower, AWKWARD, WITH_A_JOB, isStab, inferRole, sideOf, archetypeFit, ivsFor, scarfPays, CHOICE_ITEMS, TRAP_ITEMS,
+	setProblems, repairSet, buildForMega, usefulMove, chargeSkipped, abilityPower, hitPower, AWKWARD, WITH_A_JOB, isStab, inferRole, sideOf, archetypeFit, ivsFor, scarfPays, CHOICE_ITEMS, TRAP_ITEMS,
 	SETUP, RECOVERY, HAZARDS, PIVOTS, STATUS, UTILITY, BULKY_ROLES, SETUP_ROLES, SUPPORT_ROLES,
 };

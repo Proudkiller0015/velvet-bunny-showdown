@@ -59,6 +59,11 @@ const ONLY = {
 			{ item: 'Raichunite X', ability: 'Lightning Rod', nature: 'Jolly', evs: FAST, moves: ['Voltaic Lance', 'Play Rough', 'Knock Off', 'Extreme Speed'] },
 			{ item: 'Raichunite X', ability: 'Lightning Rod', nature: 'Jolly', evs: FAST, moves: ['Voltaic Lance', 'Drain Punch', 'Knock Off', 'Encore'] },
 		],
+		// Its Mega brings its own sun: 135 power Solar Nectar that heals half of it, Weather Ball as Fire ("no weather ball/ep?", 1 Jan 2027).
+		Meganium: [
+			{ item: 'Meganiumite', ability: 'Overgrow', nature: 'Modest', evs: { hp: 252, spa: 252, spd: 4 }, moves: ['Solar Nectar', 'Weather Ball', 'Earth Power', 'Synthesis'] },
+			{ item: 'Meganiumite', ability: 'Overgrow', nature: 'Modest', evs: { hp: 176, spa: 252, spe: 80 }, moves: ['Solar Nectar', 'Weather Ball', 'Earth Power', 'Dazzling Gleam'] },
+		],
 	},
 };
 const onlySets = (formatId, species) => (ONLY[formatId] || {})[species] || null;

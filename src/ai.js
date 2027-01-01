@@ -679,7 +679,26 @@ class BattleAI {
 	gen(n) { return GENS.get(Math.max(1, Math.min(9, n || 9))); }
 
 	/** Build a calc Pokemon for one of our own mon (we know everything). */
-	myPokemon(gen, entry, state) {
+	/**
+	 * The Mega its stone makes of this Pokemon, when it can evolve this turn: { name, ability, stats }. It does so before it
+	 * moves, and a move chosen as the base Pokemon was Mega Meganium's Earthquake (the owner's game, 1 Jan 2027).
+	 */
+	megaOf(entry) {
+		try {
+			const dex = aiDex();
+			const stone = dex.items.get(entry.item || '');
+			const own = dex.species.get((entry.details || '').split(',')[0].trim());
+			if (!stone.exists || !stone.megaStone || !own.exists) return null;
+			const mega = dex.species.get(typeof stone.megaStone === 'string' ? stone.megaStone : stone.megaStone[own.name] || stone.megaStone[own.baseSpecies]);
+			if (!mega.exists || mega.name === own.name) return null;
+			const level = +((/, L(\d+)/.exec(entry.details || '') || [])[1] || 100);
+			const stats = { ...(entry.stats || {}) };
+			for (const k of Object.keys(stats)) if (mega.baseStats[k]) stats[k] += Math.round((mega.baseStats[k] - own.baseStats[k]) * 2 * level / 100);
+			return { name: mega.name, ability: mega.abilities[0], stats: entry.stats ? stats : undefined };
+		} catch (e) { return null; }
+	}
+
+	myPokemon(gen, entry, state, mega = null) {
 		const ownSpecies = (entry.details || entry.ident || '').split(',')[0].replace(/^p[1-4][a-c]?: /, '').trim();
 		const level = (/, L(\d+)/.exec(entry.details || '') || [])[1];
 		const cond = /^(\d+)\/(\d+)/.exec(entry.condition || '');
@@ -696,7 +715,9 @@ class BattleAI {
 		// makes it look useless, and the bot throws it away or refuses to send it
 		// in. Its HP stays its own, which is why the condition is still applied.
 		const transformed = live && live.transformed ? live.transformed : null;
-		const species = transformed || (live && live.species) || ownSpecies;
+		if (mega && !transformed) entry = { ...entry, ability: mega.ability, stats: mega.stats };
+		else mega = null;
+		const species = mega ? mega.name : transformed || (live && live.species) || ownSpecies;
 
 		const opts = {
 			level: level ? +level : 100,
@@ -1221,7 +1242,10 @@ class BattleAI {
 		if (plausible.length === 1) return [{ mon: this.foePokemon(gen, { ...foe, ability: plausible[0] }), weight: 1 }];
 
 		// An ability this server made for it is what it is played for here, and no usage table has heard of it.
-		const made = !this.cfg.naive && /^gen\d+rp/.test(this.format || '') ? plausible.filter(a => OWN_HIT[a] || OWN_TAKEN[a]) : [];
+		// Nor of one it was given here: National Dex has Gengar at 100% Cursed Body, and Earthquake went into its Levitate
+		// (the owner's game, 1 Jan 2027).
+		const official = new Set(Object.values((species && species.abilities) || {}));
+		const made = !this.cfg.naive && /^gen\d+rp/.test(this.format || '') ? plausible.filter(a => OWN_HIT[a] || OWN_TAKEN[a] || !official.has(a)) : [];
 		return plausible.map(ability => ({
 			mon: this.foePokemon(gen, { ...foe, ability }),
 			weight: made.length ? (made.includes(ability) ? 1 : 0.1) : table ? (table[ability] || 0.02) : 1,
@@ -1342,6 +1366,12 @@ class BattleAI {
 	/** Percent of the target's remaining HP a move is expected to remove. */
 	damagePct(gen, attacker, defender, moveName, field) {
 		try {
+			// Mega Sol (Mega Meganium): its own moves are used as in sun, whatever the weather. Weather Ball into a Ferrothorn
+			// read 6%, and it used Earthquake (the owner's game, 1 Jan 2027).
+			if (attacker.ability === 'Mega Sol' && !/Sun/.test(String((field && field.weather) || ''))) {
+				field = field ? field.clone() : new calc.Field();
+				field.weather = 'Sun';
+			}
 			let move = new calc.Move(gen, moveName);
 			/*
 			 * Bird, MissingNo.'s glitch type (data/velvet/missingno.js). The calculator has no
@@ -2577,6 +2607,33 @@ class BattleAI {
 		return Math.round(Math.min(65, 8 + value * 0.65 * early) * (removal ? 0.7 : 1));
 	}
 
+	/**
+	 * What handing over our Choice item is worth (the owner's rules, 1 Jan 2027). Into their defensive answer, or a team we
+	 * outspeed without the Scarf; never to an attacker that would enjoy it (Infernape with a Scarf); and first, into a
+	 * Pokemon about to set up: Dragonite is then stuck on Dragon Dance.
+	 */
+	trickScore(gen, me, foe, theirs, state, incoming, { item, wall, passive, movesFirst }) {
+		const RS = require('./role-sets');
+		const bare = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+		if (movesFirst && incoming < (me.originalCurHP / me.maxHP()) * 100 && !Object.values(theirs.boosts || {}).some(v => v >= 2)) {
+			const isSetup = m => RS.SETUP.includes(bare(m));
+			const shown = [...(theirs.moves || [])];
+			if (shown.some(isSetup)) return isSetup(theirs.lastMove) || incoming < 60 ? 55 : 30;
+			const { sets } = this.foeGuess(theirs);
+			if (shown.length < 4 && incoming < 60 && sets.length && sets.filter(s => s.ids.some(isSetup)).length >= sets.length / 2) return 42;
+		}
+		const sheet = (foe && foe.species && foe.species.baseStats) || { atk: 0, spa: 0 };
+		const stat = item === 'choiceband' ? sheet.atk : item === 'choicespecs' ? sheet.spa : Math.max(sheet.atk, sheet.spa);
+		if (!wall && !passive && stat >= 90) return -20;
+		// Nobody left on their side outruns us without it: the Scarf has done its job.
+		const own = item === 'choicescarf' ? this.speedOf({ stats: me.stats, ability: me.ability }, me.boosts, me.status, state.weather) : 0;
+		const team = own && typeof state.foeTeam === 'function' ? state.foeTeam() : [];
+		const spare = team.length > 0 && team.every(f => this.foeSpeed(gen, f, state.weather) < own);
+		if (wall) return spare ? 64 : 58;
+		if (passive) return spare ? 46 : 40;
+		return spare ? 25 : -10;
+	}
+
 	/** Score a status move by what it is actually worth this turn. */
 	statusScore(gen, moveName, me, foe, state, incoming, ctx = {}) {
 		const move = PkmnDex.forGen(gen.num).moves.get(moveName);
@@ -2677,7 +2734,7 @@ class BattleAI {
 					const sheet = foe && foe.species && foe.species.baseStats;
 					const wall = !!sheet && Math.max(sheet.atk, sheet.spa) <= 100 && sheet.hp + sheet.def + sheet.spd >= 250;
 					const passive = [...(theirs.moves || [])].some(m => { const seen = PkmnDex.forGen(9).moves.get(m); return !!seen && (seen.heal || seen.id === 'wish' || seen.id === 'rest'); });
-					return wall ? 58 : passive ? 40 : -10;
+					return this.trickScore(gen, me, foe, theirs, state, incoming, { item: myItem, wall, passive, movesFirst: ctx.movesFirst });
 				}
 			}
 			// A boost is thrown away on the switch a Choice item forces next.
@@ -3990,13 +4047,18 @@ class BattleAI {
 			this.inferScarf(gen, state, request);
 			this.learnFoeScale(gen, state, request);
 		}
-		const me = this.myPokemon(gen, entry, state);
+		const me = this.myPokemon(gen, entry, state, active.canMegaEvo && !this.cfg.naive ? this.megaOf(entry) : null);
 		const foes = state.foes();
 		// switchPressure/sweepPotential need to know what we can actually click.
 		this.myMoveNames = (active.moves || []).map(m => m.move || toName(m.id, 'moves'));
-		const legal = (active.moves || []).map((m, i) => ({ ...m, n: i + 1 }))
+		const usable = (active.moves || []).map((m, i) => ({ ...m, n: i + 1 }))
 			.filter(m => !m.disabled && (m.pp === undefined || m.pp > 0));
-		if (!legal.length) return 'move 1';
+		if (!usable.length) return 'move 1';
+		// No boost while it still holds a Choice item: it would be stuck on it. After Trick it may (the owner, 1 Jan 2027).
+		const { SETUP, CHOICE_ITEMS } = require('./role-sets');
+		const idOf = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+		const held = CHOICE_ITEMS.includes(idOf(entry.item)) && !this.cfg.naive ? usable.filter(m => !SETUP.includes(idOf(m.id || m.move))) : usable;
+		const legal = held.length ? held : usable;
 
 		// A weaker opponent should feel like a weaker player, not an unlucky one:
 		// it simply does not work the position out some of the time.
@@ -4224,6 +4286,15 @@ class BattleAI {
 					 * first, it does not kill, and their best hit only kills us through the drop.
 					 */
 					if (movesFirst && pct < 60 && this.dropOpensKo(gen, me, foe, data, field)) s -= 25;
+					/*
+					 * Ceaseless Edge and Stone Axe lay a layer with the hit, and only the hit was counted. The layer stays whoever
+					 * comes in, so it is the click when a switch is likely (the owner, 1 Jan 2027: "more often when not sure").
+					 */
+					const lays = !this.cfg.naive && data && pct > 0 ? { ceaselessedge: 'Spikes', stoneaxe: 'Stealth Rock' }[data.id] : null;
+					if (lays) {
+						const layer = this.hazardScore(gen, { name: lays }, state);
+						if (layer > 0) s += layer * (0.8 + 0.4 * Math.min(1, this.switchPressure(gen, me, foes, field)));
+					}
 					if (this.staffWorth && pct > 0) s += this.staffWorth(data, me, foe, pct); // (src/staff.js)
 					// We are dead before this lands unless it kills or it has priority.
 					/*

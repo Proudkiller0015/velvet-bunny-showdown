@@ -52,6 +52,10 @@ class Player {
 	// Ratings far apart, so the two are no match until one has waited out their time.
 	const table = path.join(ROOT, 'node_modules/pokemon-showdown/config/ladders/gen8randombattle.tsv');
 	const ours = !fs.existsSync(table);
+	// Every run rates these players again on this PC, until the two are too far apart to meet: they start new each time.
+	const rated = path.join(path.dirname(table), 'gen9randombattle.tsv');
+	const forget = () => { try { fs.writeFileSync(rated, fs.readFileSync(rated, 'utf8').split('\n').filter(l => !/\tWaiter(low|high|plain)\t/.test(l)).join('\n')); } catch (e) { /* no table yet */ } };
+	forget();
 	if (ours) fs.writeFileSync(table, 'Elo\tUsername\tW\tL\tT\tLast update\r\n1900\tWaiterhigh\t9\t1\t0\tx\r\n');
 	const cache = fs.mkdtempSync(path.join(os.tmpdir(), 'velvet-allow-'));
 	let log = '';
@@ -66,6 +70,7 @@ class Player {
 	server.stderr.on('data', d => { log += d; });
 	const end = code => {
 		server.kill();
+		forget();
 		if (ours) try { fs.unlinkSync(table); } catch (e) { /* gone */ }
 		if (code) console.log(log.split('\n').slice(-15).join('\n'));
 		process.exit(code);

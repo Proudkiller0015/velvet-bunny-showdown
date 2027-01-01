@@ -5,6 +5,7 @@ const calc = require('@smogon/calc');
 const { BattleAI } = require('../src/ai');
 const { BattleState } = require('../src/battle');
 const RS = require('../src/role-sets');
+const { onlySets } = require('../src/staples');
 const dex = require('../src/rp-dex')();
 const gen = calc.Generations.get(9);
 
@@ -97,4 +98,115 @@ for (let i = 0; i < 60; i++) {
 // A Z-Crystal with its move, or the crystal of a move it has.
 assert.strictEqual(fixed('Cinderace', 'Fightinium Z', 'Libero', ['Swords Dance', 'Pyro Ball', 'Double-Edge', 'Sucker Punch']).item, 'Firium Z');
 assert.strictEqual(fixed('Cinderace', 'Fightinium Z', 'Libero', ['Swords Dance', 'Pyro Ball', 'High Jump Kick', 'Sucker Punch']).item, 'Fightinium Z');
+
+// A Mega is built for what it becomes (the owner, on a Mega Meganium with Earthquake: "no weather ball/ep?").
+const asMega = (species, item, ability, moves, nature = 'Adamant', evs = { hp: 252, atk: 252, spd: 4 }) => RS.buildForMega(dex, { species, item, ability, moves, nature, evs });
+const meganium = asMega('Meganium', 'Meganiumite', 'Overgrow', ['Petal Blizzard', 'Swords Dance', 'Earthquake', 'Knock Off']);
+assert(meganium.moves.includes('Solar Nectar') && meganium.moves.includes('Weather Ball') && meganium.moves.length === 4, meganium.moves.join('/'));
+assert(meganium.nature === 'Modest' && meganium.evs.spa === 252 && !meganium.evs.atk);
+const pidgeot = asMega('Pidgeot', 'Pidgeotite', 'Big Pecks', ['Brave Bird', 'Roost', 'U-turn', 'Double-Edge']);
+assert(pidgeot.moves.includes('Hurricane') && pidgeot.nature === 'Timid' && pidgeot.evs.spe === 252, JSON.stringify(pidgeot));
+const lopunny = ['Close Combat', 'Fake Out', 'Triple Axel', 'Hustle Up'];
+assert.deepStrictEqual(asMega('Lopunny', 'Lopunnite', 'Limber', [...lopunny], 'Jolly').moves, lopunny, 'one that was right stays');
+for (const own of onlySets('gen9rpou', 'Meganium')) assert(own.moves.includes('Weather Ball') && own.moves.includes('Earth Power'));
+// And the bot counts on its sun when it picks a move.
+const sol = ai.foePokemon(gen, { ...foe('Meganium-Mega'), ability: 'Mega Sol' });
+const into = (name, move) => ai.damagePct(gen, sol, new calc.Pokemon(gen, name, { evs: { hp: 252 } }), move, new calc.Field());
+assert(into('Ferrothorn', 'Weather Ball') > 100 && into('Ferrothorn', 'Weather Ball') > into('Ferrothorn', 'Earth Power'), `Weather Ball ${into('Ferrothorn', 'Weather Ball')}`);
+// On the turn it evolves it already thinks as the Mega: Weather Ball into the Ferrothorn of that game, never Earth Power.
+{
+	const state = new BattleState('t');
+	state.myPlayer = 'p1';
+	state.gen = 9;
+	for (const line of ['player|p1|Bot|1|', 'player|p2|T|1|', 'switch|p1a: Meganium|Meganium|364/364', 'switch|p2a: Ferrothorn|Ferrothorn|100/100', 'turn|1']) state.line(line.split('|'));
+	const names = ['Solar Nectar', 'Weather Ball', 'Earth Power', 'Synthesis'];
+	const moves = names.map(move => ({ move, id: move.toLowerCase().replace(/ /g, ''), pp: 16, maxpp: 16, target: 'normal', disabled: false }));
+	const side = { name: 'Bot', id: 'p1', pokemon: [{ ident: 'p1: Meganium', details: 'Meganium', condition: '364/364', active: true, stats: { atk: 169, def: 236, spa: 291, spd: 237, spe: 196 },
+		moves: moves.map(m => m.id), baseAbility: 'overgrow', ability: 'overgrow', item: 'meganiumite', pokeball: 'pokeball' }] };
+	const seen = ai.megaOf(side.pokemon[0]);
+	assert(seen.name === 'Meganium-Mega' && seen.ability === 'Mega Sol' && seen.stats.spa > 400, JSON.stringify(seen));
+	for (let i = 0; i < 5; i++) assert.strictEqual(ai.decide({ active: [{ moves, canMegaEvo: true }], side }, state), 'move 2 mega');
+}
+// An ability given here is expected, whatever Smogon's numbers say of the official one: Gengar has Levitate in RP (not in OU).
+const reads = format => {
+	const bot = new BattleAI({ difficulty: 'stockfish' });
+	bot.setFormat(format);
+	bot.setUsage({ Gengar: { abilities: { 'Cursed Body': 1 } } });
+	return bot.damageToFoe(gen, new calc.Pokemon(gen, 'Iron Treads', { evs: { atk: 252 } }), foe('Gengar'), 'Earthquake', new calc.Field());
+};
+assert(reads('gen9rpou') < 40 && reads('gen9ou') > 100, `Earthquake into Gengar: ${reads('gen9rpou')} / ${reads('gen9ou')}`);
+// And the bots' own use it: nearly always where it is plainly better, seldom over a Regenerator.
+const share = (name, from, to) => {
+	const builder = new TeamBuilder();
+	const ctx = { dex, format: { id: 'gen9rpou' } };
+	let n = 0;
+	for (let i = 0; i < 400; i++) {
+		const set = { ability: from };
+		builder.considerOurAbilities(ctx, dex.species.get(name), set, rng);
+		if (set.ability === to) n++;
+	}
+	return n / 400;
+};
+assert(share('Gengar', 'Cursed Body', 'Levitate') > 0.8, 'Gengar with Levitate');
+assert(share('Florges', 'Flower Veil', 'Unaware') > 0.8, 'Florges with Unaware');
+assert(share('Slowking', 'Regenerator', 'Unaware') < 0.5, 'Slowking keeps Regenerator');
+
+// A Choice item and a boost: only with Trick, never clicked while it holds the item, and a set the bots may run.
+const plot = ['Shadow Ball', 'Focus Blast', 'Sludge Wave', 'Nasty Plot'];
+const noTrick = fixed('Gengar', 'Choice Scarf', 'Levitate', [...plot]);
+assert(!(RS.CHOICE_ITEMS.includes(dex.items.get(noTrick.item).id) && noTrick.moves.includes('Nasty Plot')), JSON.stringify(noTrick));
+const withTrick = fixed('Gengar', 'Choice Scarf', 'Levitate', ['Shadow Ball', 'Focus Blast', 'Trick', 'Nasty Plot']);
+assert(withTrick.item === 'Choice Scarf' && withTrick.moves.includes('Nasty Plot'), JSON.stringify(withTrick));
+const pairs = new Set();
+for (let i = 0; i < 60; i++) {
+	const made = { species: 'Gengar', item: 'Choice Scarf', ability: 'Levitate', moves: ['Shadow Ball', 'Focus Blast', 'Sludge Wave', 'Trick'] };
+	assert(RS.trickBoost(dex, made, { rng }) && made.moves.slice(2).join() === 'Trick,Nasty Plot', JSON.stringify(made));
+	pairs.add(made.moves.slice(0, 2).join());
+}
+assert(pairs.has('Shadow Ball,Focus Blast'), [...pairs].join(' / '));
+const band = { species: 'Weavile', item: 'Choice Band', ability: 'Pickpocket', moves: ['Triple Axel', 'Knock Off', 'Ice Shard', 'Low Kick'] };
+assert(!RS.trickBoost(dex, band, { rng }) && band.moves.length === 4, 'no Trick, no change');
+
+const gengar = new calc.Pokemon(gen, 'Gengar', { item: 'Choice Scarf', nature: 'Timid', evs: { spa: 252, spe: 252 } });
+const trick = (species, { incoming = 20, first = true, moves = [] } = {}) => {
+	const them = foe(species);
+	for (const m of moves) them.moves.add(m);
+	return ai.statusScore(gen, 'Trick', gengar, ai.foePokemon(gen, them), { turn: 3, hazards: {}, foes: () => [them], foeTeam: () => [them] }, incoming,
+		{ foes: [them], field: new calc.Field(), entry: { item: 'Choice Scarf' }, movesFirst: first });
+};
+assert(trick('Blissey') >= 58, `a wall: ${trick('Blissey')}`);
+assert(trick('Infernape', { moves: ['Close Combat', 'U-turn', 'Flare Blitz', 'Mach Punch'] }) <= -20, 'no gift to an attacker');
+assert(trick('Dragonite', { moves: ['Dragon Dance'] }) >= 50, 'into a Dragon Dance');
+assert(trick('Dragonite', { moves: ['Dragon Dance'], first: false }) < 0, 'not when it dances first');
+for (const [item, wanted] of [['Choice Scarf', false], ['Leftovers', true]]) {
+	const bot = new BattleAI({ difficulty: 'stockfish' });
+	bot.setFormat('gen9rpou');
+	bot.statusScore = (g, name) => (/Nasty Plot/.test(name) ? 500 : -100);
+	const state = new BattleState('t');
+	state.myPlayer = 'p1';
+	state.gen = 9;
+	for (const line of ['player|p1|Bot|1|', 'player|p2|T|1|', 'switch|p1a: Gengar|Gengar, L100|261/261', 'switch|p2a: X|Blissey, L100|100/100']) state.line(['', ...line.split('|')].slice(1));
+	const list = ['Shadow Ball', 'Focus Blast', 'Trick', 'Nasty Plot'].map(m => ({ move: m, id: dex.moves.get(m).id, pp: 8, maxpp: 8, target: 'normal', disabled: false }));
+	const entry = { ident: 'p1: Gengar', details: 'Gengar, L100', condition: '261/261', active: true, stats: { atk: 121, def: 156, spa: 359, spd: 187, spe: 350 }, moves: list.map(m => m.id), item: dex.items.get(item).id, ability: 'levitate', baseAbility: 'levitate' };
+	const choice = bot.decide({ active: [{ moves: list }], side: { id: 'p1', name: 'Bot', pokemon: [entry] } }, state);
+	assert.strictEqual(/^move 4/.test(choice), wanted, `${item}: ${choice}`);
+}
+// Ceaseless Edge lays Spikes with the hit: the click while there is a layer to lay, unless something else knocks out.
+const samurottUses = (species, { spikes = 0, hp = 100 } = {}) => {
+	const bot = new BattleAI({ difficulty: 'stockfish' });
+	bot.setFormat('gen9rpou');
+	const state = new BattleState('t');
+	state.myPlayer = 'p1';
+	state.gen = 9;
+	for (const line of ['player|p1|Bot|1|', 'player|p2|T|1|', 'poke|p2|Garchomp, L100|', 'poke|p2|Blissey, L100|', 'poke|p2|Heatran, L100|', 'poke|p2|Zapdos, L100|', `poke|p2|${species}, L100|`,
+		'switch|p1a: S|Samurott-Hisui, L100|321/321', `switch|p2a: X|${species}, L100|${hp}/100`, 'turn|3']) state.line(['', ...line.split('|')].slice(1));
+	if (spikes) state.hazards.p2 = { Spikes: spikes };
+	const list = ['Razor Shell', 'Knock Off', 'Ceaseless Edge', 'Aqua Jet'].map(m => ({ move: m, id: dex.moves.get(m).id, pp: 8, maxpp: 8, target: 'normal', disabled: false }));
+	const entry = { ident: 'p1: S', details: 'Samurott-Hisui, L100', condition: '321/321', active: true, stats: { atk: 315, def: 196, spa: 212, spd: 166, spe: 295 }, moves: list.map(m => m.id), item: 'lifeorb', ability: 'sharpness', baseAbility: 'sharpness' };
+	return list[+bot.decide({ active: [{ moves: list }], side: { id: 'p1', name: 'Bot', pokemon: [entry] } }, state).match(/^move (\d)/)[1] - 1].move;
+};
+for (const species of ['Corviknight', 'Rotom-Wash', 'Volcanion']) assert.strictEqual(samurottUses(species), 'Ceaseless Edge', species);
+assert.strictEqual(samurottUses('Heatran'), 'Razor Shell', 'the knockout first');
+assert.strictEqual(samurottUses('Corviknight', { spikes: 3 }), 'Razor Shell', 'nothing left to lay');
+assert.strictEqual(samurottUses('Clefable'), 'Razor Shell', 'not a resisted hit over more than twice the damage');
 console.log('bot reads: all checks passed');
