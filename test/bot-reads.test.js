@@ -65,4 +65,22 @@ const wall = require('../src/stall-builder').profile(Dex.forFormat('gen9rpou'), 
 assert(wall.attacks.length && !wall.attacks.some(([m]) => m.id === 'steelroller'), 'nor on a stall team');
 const random = Teams.getGenerator('gen9rprandombattle', [1, 2, 3, 4]);
 for (let i = 0; i < 250; i++) for (const set of random.getTeam()) assert(!set.moves.some(m => /^steel ?roller$/i.test(m)), `RP Random Battle: ${set.species}`);
+
+// Air Balloon "can be neat but it has logic": one a team, on somebody Ground hurts, never on a wall or a Flying type.
+const { TeamBuilder } = require('../src/teambuilder');
+const builder = new TeamBuilder();
+const ctx = builder.context('gen9rpou');
+const held = (...sets) => builder.balloons(ctx, sets.map(([species, ability, ...moves]) => ({ name: species, species, ability, item: 'Air Balloon', moves, nature: 'Jolly', evs: {} })))
+	.filter(set => set.item === 'Air Balloon').map(set => set.species);
+const tinkaton = ['Tinkaton', 'Mold Breaker', 'Gigaton Hammer', 'Stealth Rock', 'Knock Off', 'Encore'];
+const ceruledge = ['Ceruledge', 'Flash Fire', 'Swords Dance', 'Bitter Blade', 'Shadow Sneak', 'Close Combat'];
+const pecharunt = ['Pecharunt', 'Poison Puppeteer', 'Malignant Chain', 'Shadow Ball', 'Parting Shot', 'Recover'];
+assert.deepStrictEqual(held(tinkaton, pecharunt, ceruledge), ['Ceruledge'], 'the three of 1 January');
+assert.deepStrictEqual(held(tinkaton), ['Tinkaton']);
+assert.deepStrictEqual(held(pecharunt), [], 'a wall');
+assert.deepStrictEqual(held(ceruledge, ['Heatran', 'Flash Fire', 'Magma Storm', 'Earth Power', 'Flash Cannon', 'Taunt']), ['Heatran'], '4x first');
+assert.deepStrictEqual(held(['Corviknight', 'Pressure', 'Brave Bird', 'U-turn', 'Body Press', 'Defog'], ['Weavile', 'Pressure', 'Knock Off', 'Ice Shard', 'Triple Axel', 'Swords Dance']), [], 'not weak to Ground');
+// In play it is immune while the balloon is there, and the bot counts on it.
+const quake = item => ai.damagePct(gen, new calc.Pokemon(gen, 'Garchomp'), new calc.Pokemon(gen, 'Heatran', { item }), 'Earthquake', new calc.Field());
+assert(quake('Air Balloon') === 0 && quake('Leftovers') > 100, 'Earthquake into a balloon');
 console.log('bot reads: all checks passed');

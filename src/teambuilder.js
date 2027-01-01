@@ -2384,6 +2384,33 @@ class TeamBuilder {
 	}
 
 	/**
+	 * Air Balloon where it does something (the owner, 1 Jan 2027: "can be neat but it has logic", after a team with three).
+	 * Each holder was sensible alone - every set comes from statistics that don't see the team. One balloon a team, on
+	 * somebody Ground really hurts: 4x before 2x, then the one that turns the free turn into a boost, then the Ghost that
+	 * blocks a spin. Not on a wall, whose balloon is gone at the first hit it was brought to take.
+	 */
+	balloons(ctx, team, constraints = {}) {
+		const RS = require('./role-sets');
+		const worth = set => {
+			const species = ctx.dex.species.get(set.species);
+			const ids = set.moves.map(toID);
+			if (!ctx.dex.getImmunity('Ground', species.types) || ['levitate', 'eartheater'].includes(toID(set.ability))) return 0;
+			const weak = ctx.dex.getEffectiveness('Ground', species.types);
+			const boosts = ids.some(id => RS.SETUP.includes(id));
+			if (weak < 1 || (!boosts && ids.some(id => RS.RECOVERY.includes(id)) && RS.BULKY_ROLES.includes(set.role || RS.inferRole(ctx.dex, set)))) return 0;
+			return weak * 4 + (boosts ? 2 : 0) + (species.types.includes('Ghost') ? 1 : 0);
+		};
+		const holders = team.filter(set => toID(set.item) === 'airballoon').sort((a, b) => worth(b) - worth(a));
+		for (const [i, set] of holders.entries()) {
+			if (i === 0 && worth(set)) continue;
+			const allowed = new Set([...this.itemIds(ctx)].filter(id => id !== 'airballoon'));
+			set.item = RS.itemFor(ctx.dex, ctx.dex.species.get(set.species), { role: RS.inferRole(ctx.dex, { ...set, item: '' }), ability: set.ability }, set.moves, RS.sideOf(ctx.dex, set),
+				allowed, { oneUse: !['balance', 'stall'].includes(constraints.archetype), threats: this.threats(ctx) }) || (allowed.has('leftovers') ? 'Leftovers' : '');
+		}
+		return team;
+	}
+
+	/**
 	 * @param {string} formatId
 	 * @returns {string|null} packed team, or null when the server generates it
 	 */
@@ -2538,6 +2565,7 @@ class TeamBuilder {
 			}
 			const chosen = this.chooseTeam(ctx, drafted, rng, constraints.archetype, staples);
 			if (this.drafts(ctx, constraints)) this.polish(ctx, chosen, rng, constraints);
+			if (this.drafts(ctx, constraints)) this.balloons(ctx, chosen, constraints);
 			// It also keeps its stone over a Mega drafted after it.
 			const claims = new Map(chosen.filter(s => onlySets(ctx.id, s.species) && this.gimmickOf(ctx, s.item)).map(s => [this.gimmickOf(ctx, s.item), s]));
 			for (const set of chosen) {
