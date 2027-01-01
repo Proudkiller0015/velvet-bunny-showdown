@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-4-tqz30l",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Easy",
+		"ovoWIBD"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Easy\n|j|☆ovoWIBD\n|t:|1798826553\n|gametype|singles\n|player|p1|Bunny Easy|bunny.png|1203\n|player|p2|ovoWIBD|2|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798826554\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Duraludon|Duraludon, L82, F|100/100\n|switch|p2a: Kingambit|Kingambit, L74, M|100/100\n|turn|1\n|c|☆Bunny Easy|Good luck! Playing on **easy**.\n|\n|t:|1798826584\n|move|p2a: Kingambit|Sucker Punch|p1a: Duraludon\n|-damage|p1a: Duraludon|84/100\n|move|p1a: Duraludon|Draco Meteor|p2a: Kingambit\n|-resisted|p2a: Kingambit\n|-damage|p2a: Kingambit|66/100\n|-unboost|p1a: Duraludon|spa|2\n|\n|-heal|p2a: Kingambit|72/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798826595\n|move|p1a: Duraludon|Draco Meteor|p2a: Kingambit\n|-resisted|p2a: Kingambit\n|-crit|p2a: Kingambit\n|-damage|p2a: Kingambit|26/100\n|-unboost|p1a: Duraludon|spa|2\n|move|p2a: Kingambit|Kowtow Cleave|p1a: Duraludon\n|-damage|p1a: Duraludon|64/100\n|\n|-heal|p2a: Kingambit|32/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798826711\n|-end|p2a: Kingambit|fallenundefined|[silent]\n|switch|p2a: Iron Crown|Iron Crown, L78|100/100\n|-terastallize|p1a: Duraludon|Fighting\n|move|p1a: Duraludon|Draco Meteor|p2a: Iron Crown\n|-resisted|p2a: Iron Crown\n|-damage|p2a: Iron Crown|92/100\n|-unboost|p1a: Duraludon|spa|2\n|\n|upkeep\n|turn|4\n|\n|t:|1798826718\n|move|p2a: Iron Crown|Psyshock|p1a: Duraludon\n|-supereffective|p1a: Duraludon\n|-damage|p1a: Duraludon|7/100\n|move|p1a: Duraludon|Draco Meteor|p2a: Iron Crown\n|-resisted|p2a: Iron Crown\n|-damage|p2a: Iron Crown|84/100\n|\n|upkeep\n|turn|5\n|\n|t:|1798826723\n|move|p2a: Iron Crown|Psyshock|p1a: Duraludon\n|-supereffective|p1a: Duraludon\n|-damage|p1a: Duraludon|0 fnt\n|faint|p1a: Duraludon\n|\n|upkeep\n|\n|t:|1798826723\n|switch|p1a: Great Tusk|Great Tusk, L77|100/100\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798826730
+}
