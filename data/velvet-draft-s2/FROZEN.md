@@ -13,3 +13,4 @@ Agreed changes:
 - 30 Dec 2026: Meloetta from B (40) to A+ (80), by the owner. It was already drafted, so its coach was offered a switch.
 - 30 Dec 2026: 33 strong pre-evolutions (Bisharp, Scyther, Duraludon, Porygon2, Haunter...) got real prices instead of the flat 1-2, by the owner. Prices only; none was drafted.
 - 31 Dec 2026: bug fix. Flygon's Dragonize was refused as an ability that "does not exist"; it was meant to work since 30 Dec.
+- 1 Jan 2027: Chilling Mist works on Fire types, by the owner. Only Ice types are safe from it.

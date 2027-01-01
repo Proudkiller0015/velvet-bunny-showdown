@@ -582,8 +582,8 @@ exports.MOVES = {
 	/*
 	 * Chilling Mist - Will-O-Wisp for the cold (the owner, 29 Sep 2026): Ice, status,
 	 * 85% accurate, frostbites the target - the new special-side burn
-	 * (data/velvet/frostbite.js). Fire types are immune to the move itself, not to
-	 * frostbite from elsewhere; Ice types can't be frostbitten at all.
+	 * (data/velvet/frostbite.js). Only Ice types are safe from it, as from any frostbite;
+	 * Fire types were too until 1 Jan 2027 (the owner, for the draft as well).
 	 */
 	/*
 	 * Guzzlord's kit (the owner, 29 Sep 2026: "a massive Guzzlord buff" - Beast Boost
@@ -657,14 +657,11 @@ exports.MOVES = {
 		onModifyMove(move, pokemon) {
 			if (pokemon.hasType('Ice')) move.accuracy = true;
 		},
-		onTryImmunity(target) {
-			return !target.hasType('Fire');
-		},
 		secondary: null,
 		target: "normal", contestType: "Beautiful", velvetShared: true,
 		flavor: "A biting, ghostly mist that numbs whatever it settles on.",
-		shortDesc: "Frostbites the target. Fire immune. Ice-type user: never misses.",
-		desc: "Frostbites the target: its Special Attack is halved and it loses 1/16 of its maximum HP at the end of each turn. Ice types cannot be frostbitten, and Fire-type Pokemon are immune to this move. If the user is an Ice type, this move can't miss.",
+		shortDesc: "Frostbites the target. Ice-type user: never misses.",
+		desc: "Frostbites the target: its Special Attack is halved and it loses 1/16 of its maximum HP at the end of each turn. Ice types cannot be frostbitten. If the user is an Ice type, this move can't miss.",
 	},
 	velvetpress: {
 		num: -51, gen: 9, name: "Velvet Press", type: "Fairy", category: "Special",
