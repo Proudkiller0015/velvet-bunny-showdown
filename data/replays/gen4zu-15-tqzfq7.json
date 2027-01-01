@@ -1,0 +1,12 @@
+{
+	"id": "gen4zu-15-tqzfq7",
+	"format": "[Gen 4] ZU",
+	"players": [
+		"Bunny Hard",
+		"Weed&Pokemon101"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆Weed&Pokemon101\n|t:|1798845702\n|gametype|singles\n|player|p1|Bunny Hard|bunny.png|1000\n|player|p2|Weed&Pokemon101|266|1000\n|gen|4\n|tier|[Gen 4] ZU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Baton Pass Clause: Limit one Baton Passer, can't pass Spe and other stats simultaneously\n|\n|t:|1798845702\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Swalot|Swalot, F|100/100\n|switch|p2a: Crawdaunt|Crawdaunt, M|100/100\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1798845718\n|move|p1a: Swalot|Gunk Shot|p2a: Crawdaunt\n|-damage|p2a: Crawdaunt|65/100\n|move|p2a: Crawdaunt|Waterfall|p1a: Swalot\n|-damage|p1a: Swalot|37/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798845723\n|switch|p1a: Crawdaunt|Crawdaunt, F|100/100\n|move|p2a: Crawdaunt|Waterfall|p1a: Crawdaunt\n|-resisted|p1a: Crawdaunt\n|-damage|p1a: Crawdaunt|57/100\n|\n|upkeep\n|turn|3\n|\n|t:|1798845731\n|switch|p2a: Bronzor|Bronzor|100/100\n|move|p1a: Crawdaunt|Superpower|p2a: Bronzor\n|-damage|p2a: Bronzor|23/100\n|-unboost|p1a: Crawdaunt|atk|1\n|-unboost|p1a: Crawdaunt|def|1\n|\n|-heal|p2a: Bronzor|28/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798845737\n|move|p1a: Crawdaunt|Superpower|p2a: Bronzor\n|-damage|p2a: Bronzor|0 fnt\n|-unboost|p1a: Crawdaunt|atk|1\n|-unboost|p1a: Crawdaunt|def|1\n|faint|p2a: Bronzor\n|\n|upkeep\n|\n|t:|1798845742\n|switch|p2a: Yanma|Yanma, M|100/100\n|turn|5\n|\n|t:|1798845744\n|switch|p1a: Fearow|Fearow, M|100/100\n|move|p2a: Yanma|Protect||[still]\n|-fail|p2a: Yanma\n|\n|-ability|p2a: Yanma|Speed Boost|boost\n|-boost|p2a: Yanma|spe|1\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798845744
+}
