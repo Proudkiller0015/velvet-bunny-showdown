@@ -64,7 +64,66 @@ const ONLY = {
 const onlySets = (formatId, species) => (ONLY[formatId] || {})[species] || null;
 
 /** Whole teams of the owner's, brought as they are once in a while ("this exact team can be brought by the bot"). */
-const WHOLE = {}; // { format: [{ share, team: 'the export' }] }. Theirs of 31 Dec had Mega Flygon X, banned the same evening.
+// { format: [{ share, team: 'the export' }] }. Theirs of 31 Dec had Mega Flygon X, banned the same evening.
+const WHOLE = {
+	gen9rpou: [
+		// "The Geneva Suggestions" (the owner, 1 Jan 2027: "have the bot bring it 1/500 time"): all six of them explode.
+		{ share: 1 / 500, team: `Landorus-Therian (M) @ Focus Sash
+Ability: Intimidate
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Stealth Rock
+- Taunt
+- Explosion
+- Earthquake
+
+Infernape @ Choice Scarf
+Ability: Crown of Flame
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Pyre Strike
+- Ice Punch
+- Explosion
+- Close Combat
+
+Diancie @ Diancite
+Ability: Clear Body
+EVs: 4 Atk / 252 SpA / 252 Spe
+Hasty Nature
+- Diamond Storm
+- Earth Power
+- Misty Explosion
+- Moonblast
+
+Volcanion @ Choice Specs
+Ability: Water Absorb
+EVs: 4 Def / 252 SpA / 252 Spe
+Modest Nature
+- Steam Eruption
+- Flamethrower
+- Sludge Wave
+- Explosion
+
+Ferrothorn @ Leftovers
+Ability: Iron Barbs
+EVs: 252 HP / 4 Atk / 252 Def
+Impish Nature
+- Spikes
+- Knock Off
+- Leech Seed
+- Explosion
+
+Gengar @ Choice Scarf
+Ability: Levitate
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Focus Blast
+- Sludge Wave
+- Explosion
+` },
+	],
+};
 
 /** Pokemon whose games in a format were as a Mega since banned from it: they say nothing about the Pokemon itself. */
 const BANNED_AS = { gen9rpou: ['Flygon'] };

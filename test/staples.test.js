@@ -2,7 +2,7 @@
 // The owner's top picks of RP OU (src/staples.js) and how much our own usage weighs in a draft.
 const assert = require('assert');
 const { Teams, TeamValidator } = require('pokemon-showdown');
-const { ONLY, STAPLES, WHOLE, drawStaples, wear } = require('../src/staples');
+const { ONLY, STAPLES, WHOLE, wholeTeam, drawStaples, wear } = require('../src/staples');
 const { TeamBuilder } = require('../src/teambuilder');
 const toId = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -20,19 +20,22 @@ const toId = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 			assert.notStrictEqual(set.moves, own.moves, 'the table is never shared');
 		}
 	}
-	for (const { team } of WHOLE.gen9rpou || []) {
-		const six = Teams.import(team);
+	for (const entry of WHOLE.gen9rpou || []) {
+		const six = Teams.import(entry.team);
 		assert.strictEqual(six.length, 6);
-		assert.deepStrictEqual(validator.validateTeam(six) || [], [], "the owner's team is legal");
-		// It really comes out of the builder, as written.
+		assert.deepStrictEqual(validator.validateTeam(Teams.import(entry.team)) || [], [], "the owner's team is legal");
+		// It really comes out of the builder, as written, and only as often as asked.
 		const always = new TeamBuilder();
-		const [entry] = WHOLE.gen9rpou;
 		const was = entry.share;
+		const read = team => team.map(s => [s.species || s.name, toId(s.item), s.moves.map(toId)]);
 		entry.share = 1;
 		let got;
-		for (let i = 0; i < 6 && !(got && got.some(s => s.species === 'Azelf' && got.some(x => x.item === 'Firium Z'))); i++) got = Teams.unpack(await always.build('gen9rpou'));
+		for (let i = 0; i < 6 && !(got && got[0].item === six[0].item && got[0].species === six[0].species); i++) got = Teams.unpack(await always.build('gen9rpou'));
 		entry.share = was;
-		assert.deepStrictEqual(got.map(s => [s.species, s.item, s.moves.length]), six.map(s => [s.species, s.item, 4]));
+		assert.deepStrictEqual(read(got), read(six));
+		let drawn = 0;
+		for (let i = 0; i < 200000; i++) if (wholeTeam('gen9rpou', Math.random)) drawn++;
+		assert(Math.abs(drawn / 200000 - was) < was / 2, `brought ${drawn} times in 200,000`);
 	}
 	// Voltaic Lance, never Supercell Slam, wherever the format has it (owner, 31 Dec 2026).
 	const slam = (format, species, ability, extra = []) => {
