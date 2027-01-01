@@ -1175,7 +1175,8 @@ class TeamBuilder {
 		 * The middle is about right, and about as much as this is meant to know.
 		 */
 		const fixed = !move.basePower && (move.damage || move.damageCallback || /counter|toss|shade|gambit|call/i.test(move.name));
-		const power = fixed ? 60 : (move.basePower || 0) * stab;
+		const RS = require('./role-sets');
+		const power = fixed ? 60 : RS.hitPower(move, set.ability) * stab;
 		// Priority is worth a lot on something that is not fast, and little on
 		// something that outruns the room anyway.
 		const speed = species.baseStats ? species.baseStats.spe : 80;
@@ -1184,7 +1185,15 @@ class TeamBuilder {
 		const attack = move.category === 'Physical' ? species.baseStats.atk : species.baseStats.spa;
 		const other = move.category === 'Physical' ? species.baseStats.spa : species.baseStats.atk;
 		const wrongSide = attack < other - 20 ? 0.6 : 1;
-		return (power + priority) * wrongSide;
+		/*
+		 * The rest of what it does (the owner, 1 Jan 2027, on a Samurott-Hisui that clicked Superpower all game): the ability
+		 * behind it, the Attack it costs, the hazard it lays, the item it takes, the switch it makes.
+		 */
+		const drops = (move.self && move.self.boosts) || {};
+		const cost = ['atk', 'spa'].some(s => drops[s] < 0) ? 0.7 : RS.selfDrop(move) ? 0.9 : 1;
+		const extra = ['ceaselessedge', 'stoneaxe'].includes(move.id) ? 60 : ['knockoff', 'rapidspin', 'mortalspin'].includes(move.id) ? 30 : move.selfSwitch ? 40 : 0;
+		const acc = move.accuracy === true ? 1 : Math.pow((move.accuracy || 100) / 100, 1.5);
+		return (power * RS.abilityPower(move, set.ability) * cost * acc + priority + extra) * wrongSide;
 	}
 
 	/**
@@ -1237,7 +1246,13 @@ class TeamBuilder {
 			.filter(move => !set.moves.includes(move.name));
 		if (!ours.length) return;
 
+		// An attack is only a gain over the one of its type already there.
+		const covered = move => move.category !== 'Status' && set.moves.some(name => {
+			const have = ctx.dex.moves.get(name);
+			return have.category !== 'Status' && have.type === move.type && this.moveWorth(ctx, species, have, set) >= this.moveWorth(ctx, species, move, set);
+		});
 		const best = ours
+			.filter(move => !covered(move))
 			.map(move => ({ move, worth: this.moveWorth(ctx, species, move, set) }))
 			.sort((a, b) => b.worth - a.worth)[0];
 		if (!best) return;
@@ -1247,7 +1262,11 @@ class TeamBuilder {
 		// Two in three, so the same Pokemon is not always carrying it.
 		if (rng() > 0.66) return;
 
+		// What most people who play it run is the set, not a slot to fill (Ceaseless Edge, on 99.6% of them).
+		const stats = this.usage.get(ctx.id);
+		const common = ((stats && stats[species.name]) || {}).moves || {};
 		const ranked = set.moves
+			.filter(name => !(common[ctx.dex.moves.get(name).name] >= 0.6))
 			.map(name => ({ name, worth: this.moveWorth(ctx, species, ctx.dex.moves.get(name), set) }))
 			.sort((a, b) => a.worth - b.worth);
 		const weakest = ranked[0];

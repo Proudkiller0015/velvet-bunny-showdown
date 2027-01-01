@@ -83,4 +83,18 @@ assert.deepStrictEqual(held(['Corviknight', 'Pressure', 'Brave Bird', 'U-turn', 
 // In play it is immune while the balloon is there, and the bot counts on it.
 const quake = item => ai.damagePct(gen, new calc.Pokemon(gen, 'Garchomp'), new calc.Pokemon(gen, 'Heatran', { item }), 'Earthquake', new calc.Field());
 assert(quake('Air Balloon') === 0 && quake('Leftovers') > 100, 'Earthquake into a balloon');
+
+// Moves are judged with the ability, every hit and the job they do (the owner: "the bot always click super power on samurott hisui").
+const power = (name, ability) => RS.hitPower(dex.moves.get(name), ability) * RS.abilityPower(dex.moves.get(name), ability);
+assert(power('Sacred Sword', 'Sharpness') > power('Superpower', 'Sharpness') && power('Triple Axel') === 120 && power('Dragon Darts') === 100);
+const samurott = ctx.dex.species.get('Samurott-Hisui');
+for (let i = 0; i < 60; i++) {
+	const set = builder.dressSet(ctx, samurott, { moves: ['Razor Shell', 'Ceaseless Edge', 'Sucker Punch', 'Knock Off'], item: 'Assault Vest', ability: 'Sharpness', nature: 'Adamant', evs: { atk: 252 } }, Math.random, {});
+	assert(set.moves.includes('Ceaseless Edge') && !set.moves.includes('Superpower'), set.moves.join('/'));
+	const weavile = builder.dressSet(ctx, ctx.dex.species.get('Weavile'), { moves: ['Triple Axel', 'Knock Off', 'Ice Shard', 'Pursuit'], item: 'Choice Band', ability: 'Pressure', nature: 'Adamant', evs: { atk: 252 } }, Math.random, {});
+	assert(weavile.moves.includes('Triple Axel') && weavile.moves.includes('Pursuit'), weavile.moves.join('/'));
+}
+// A Z-Crystal with its move, or the crystal of a move it has.
+assert.strictEqual(fixed('Cinderace', 'Fightinium Z', 'Libero', ['Swords Dance', 'Pyro Ball', 'Double-Edge', 'Sucker Punch']).item, 'Firium Z');
+assert.strictEqual(fixed('Cinderace', 'Fightinium Z', 'Libero', ['Swords Dance', 'Pyro Ball', 'High Jump Kick', 'Sucker Punch']).item, 'Fightinium Z');
 console.log('bot reads: all checks passed');

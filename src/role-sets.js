@@ -200,6 +200,48 @@ const ABILITY_COVERS = { caretaker: ['healbell', 'aromatherapy'], grassysurge: G
 /** ...and what takes the freed slot: stall Blissey's Toxic (Thunder Wave read as speed control and a setup answer, and teams built round it stopped adding a breaker). */
 const ABILITY_ADDS = { caretaker: { swap: ['thunderwave'], add: ['toxic', 'velvetpress'] } };
 
+/*
+ * Attacks that do a job their power does not show, so they are never the weaker twin of another or a slot to fill:
+ * hazards laid by a hit, Pursuit, Freeze-Dry on Water, Grassy Glide's priority, Stored Power after a boost, Weather Ball.
+ */
+const WITH_A_JOB = ['knockoff', 'rapidspin', 'mortalspin', 'ceaselessedge', 'stoneaxe', 'pursuit', 'freezedry', 'grassyglide', 'thousandarrows',
+	'boltbeak', 'fishiousrend', 'storedpower', 'powertrip', 'weatherball', 'saltcure'];
+
+/**
+ * The power of all its hits. The dex gives one hit's: Triple Axel read as 20 and was thrown off every Weavile as a weaker
+ * Ice Shard (1 Jan 2027). Two to five hits are 3.1 on average, and each later one of Population Bomb can miss.
+ */
+function hitPower(move, ability = '') {
+	const one = move.basePower || 0;
+	// Twice as strong when it moves first, which is what they are brought for.
+	if (move.id === 'boltbeak' || move.id === 'fishiousrend') return one * 1.7;
+	if (move.id === 'tripleaxel' || move.id === 'triplekick') return one * 6;
+	if (move.id === 'populationbomb') return one * 5.9;
+	if (Array.isArray(move.multihit)) return one * (toID(ability) === 'skilllink' ? move.multihit[1] : move.multihit[0] === 2 && move.multihit[1] === 5 ? 3.1 : (move.multihit[0] + move.multihit[1]) / 2);
+	return one * (move.multihit || 1);
+}
+
+/**
+ * What an ability adds to the power of a move. Chosen on bare power, a Sharpness Samurott-Hisui ran Superpower (120, and
+ * its own Attack down) over Sacred Sword (90, 135 with Sharpness): the owner, 1 Jan 2027.
+ */
+function abilityPower(move, ability) {
+	const flags = move.flags || {};
+	const typed = { steelworker: ['Steel', 1.5], transistor: ['Electric', 1.3], dragonsmaw: ['Dragon', 1.5], rockypayload: ['Rock', 1.5], waterbubble: ['Water', 2] };
+	const id = toID(ability);
+	if (!move.basePower) return 1;
+	if (id === 'sharpness') return flags.slicing ? 1.5 : 1;
+	if (id === 'strongjaw') return flags.bite ? 1.5 : 1;
+	if (id === 'megalauncher') return flags.pulse ? 1.5 : 1;
+	if (id === 'ironfist') return flags.punch ? 1.2 : 1;
+	if (id === 'toughclaws') return flags.contact ? 1.3 : 1;
+	if (id === 'punkrock') return flags.sound ? 1.3 : 1;
+	if (id === 'technician') return move.basePower <= 60 ? 1.5 : 1;
+	if (id === 'reckless') return move.recoil || move.hasCrashDamage ? 1.2 : 1;
+	if (id === 'sheerforce') return move.secondary || move.secondaries ? 1.3 : 1;
+	return typed[id] && typed[id][0] === move.type ? typed[id][1] : 1;
+}
+
 function attackValue(species, move, stat) {
 	/*
 	 * Seismic Toss and Night Shade deal 100 at level 100 whatever the user's stats,
@@ -210,7 +252,7 @@ function attackValue(species, move, stat) {
 	 */
 	const fixed = ['seismictoss', 'nightshade'].includes(move.id);
 	const best = Math.max(species.baseStats.atk, species.baseStats.spa, 1);
-	let power = move.basePower || (fixed ? 75 * Math.max(1, (130 / best) ** 2) : 0);
+	let power = hitPower(move) || (fixed ? 75 * Math.max(1, (130 / best) ** 2) : 0);
 	// Body Press and Velvet Press hit with Defense / Sp. Def: worth more to a wall whose
 	// defence dwarfs its attack (Blissey's 135 Sp. Def against 75 Sp. Atk).
 	// Only where that stat far outstrips its attacks (1.4x): Corviknight (105/87) giving up U-turn for
@@ -1020,7 +1062,7 @@ function repairSet(dex, set, options = {}) {
 		const chosen = set.moves.map(n => dex.moves.get(n));
 		const list = options_().filter(m => m.category !== 'Status' && usefulMove(dex, m) && !has(m.id) && !AWKWARD.includes(m.id) && filter(m));
 		if (!list.length) return null;
-		const value = m => attackValue(species, m, side) * (isStab(species, m, ability) ? 1.2 : 1) *
+		const value = m => attackValue(species, m, side) * abilityPower(m, ability) * (isStab(species, m, ability) ? 1.2 : 1) *
 			(1 + 0.15 * (threats && threats.length ? threatGain(dex, chosen, m, threats) + 0.2 * coverageGain(dex, chosen, m) : coverageGain(dex, chosen, m)));
 		return list.sort((a, b) => value(b) - value(a))[0];
 	};
@@ -1035,7 +1077,7 @@ function repairSet(dex, set, options = {}) {
 			else if (m.category === 'Status') v = 60;
 			else {
 				const sameType = set.moves.filter(x => dex.moves.get(x).category !== 'Status' && dex.moves.get(x).type === m.type).length;
-				v = attackValue(species, m, sideOf(dex, set)) * (sameType > 1 ? 0.5 : 1) * (isStab(species, m, ability) && sameType === 1 ? 3 : 1);
+				v = attackValue(species, m, sideOf(dex, set)) * abilityPower(m, ability) * (sameType > 1 ? 0.5 : 1) * (isStab(species, m, ability) && sameType === 1 ? 3 : 1);
 			}
 			if (v < worstValue) { worstValue = v; worst = i; }
 		});
@@ -1118,7 +1160,23 @@ function repairSet(dex, set, options = {}) {
 	pressUp();
 	unwall();
 	upgrade();
+	crystal();
 	return set;
+
+	/*
+	 * A Z-Crystal needs its move: Cinderace held Fightinium Z beside Double-Edge (1 Jan 2027), as sets list crystals and
+	 * moves apart. The crystal of its best attack then, or an ordinary item.
+	 */
+	function crystal() {
+		const held = dex.items.get(set.item);
+		if (!items || !held.exists || !held.zMove) return;
+		const moves = set.moves.map(n => dex.moves.get(n));
+		if (held.zMoveFrom ? has(toID(held.zMoveFrom)) : moves.some(m => m.type === held.zMoveType && (m.category !== 'Status' || m.zMove))) return;
+		const best = moves.filter(m => m.category !== 'Status' && m.basePower >= 60).sort((a, b) => attackValue(species, b, b.category) - attackValue(species, a, a.category))[0];
+		const other = best && dex.items.all().find(i => i.zMove === true && i.zMoveType === best.type);
+		if (other && (!allowedItems || allowedItems.has(other.id))) set.item = other.name;
+		else { set.item = ''; reItem(); }
+	}
 
 	/*
 	 * Voltaic Lance over Supercell Slam (owner, 31 Dec 2026: "iron hand should NEVER run supercell
@@ -1156,7 +1214,7 @@ function repairSet(dex, set, options = {}) {
 		if (attacks.some(steelHit)) return;
 		const fairy = attacks.some(m => m.type === 'Fairy');
 		const side = sideOf(dex, set);
-		const keepIt = m => (m.num < 0 && !m.velvetShared) || PIVOTS.includes(m.id) || m.priority > 0 || ['velvetpress', 'bodypress'].includes(m.id);
+		const keepIt = m => (m.num < 0 && !m.velvetShared) || PIVOTS.includes(m.id) || m.priority > 0 || ['velvetpress', 'bodypress', ...WITH_A_JOB].includes(m.id);
 		// The slot: Protect or Substitute first, then the weaker of the attacks Steel walls (not the best one).
 		const best = attacks.slice().sort((x, y) => attackValue(species, y, y.category) - attackValue(species, x, x.category))[0];
 		// Wish + Protect is one move in two slots (owner): Protect stays when Wish is there.
@@ -1227,9 +1285,9 @@ function repairSet(dex, set, options = {}) {
 	 */
 	function tidyMoves() {
 		// Each attack on its own stat: a Special coverage move on a physical set is not filler for that.
-		const valueOf = m => attackValue(species, m, m.category);
-		// Their own reason to be there: a pivot, priority, Knock Off, fixed damage, spinners, a signature.
-		const kept = m => PIVOTS.includes(m.id) || m.priority > 0 || ['knockoff', 'rapidspin', 'mortalspin'].includes(m.id) ||
+		const valueOf = m => attackValue(species, m, m.category) * abilityPower(m, ability);
+		// Their own reason to be there: a pivot, priority, fixed damage, a job of its own, a signature.
+		const kept = m => PIVOTS.includes(m.id) || m.priority > 0 || WITH_A_JOB.includes(m.id) ||
 			m.damage || !m.basePower || (m.num < 0 && !m.velvetShared);
 		const hpOk = pool.has('hiddenpower') && !(avoid && avoid.has('hiddenpower')) && (!canLearn || canLearn('Hidden Power'));
 		for (let round = 0; round < 2; round++) {
@@ -1428,6 +1486,6 @@ function buildSet(dex, name, { role = null, rng = Math.random, level = 100, allo
 module.exports = {
 	roleSets, buildSet, pickMoves, chooseTera, itemFor, spreadFor, learnable, attackValue, coverageGain,
 	threatGain, priorityValue, selfDrop, hitOn, STRONG_PRIORITY, ONE_USE,
-	setProblems, repairSet, usefulMove, chargeSkipped, AWKWARD, isStab, inferRole, sideOf, archetypeFit, ivsFor, scarfPays, CHOICE_ITEMS, TRAP_ITEMS,
+	setProblems, repairSet, usefulMove, chargeSkipped, abilityPower, hitPower, AWKWARD, WITH_A_JOB, isStab, inferRole, sideOf, archetypeFit, ivsFor, scarfPays, CHOICE_ITEMS, TRAP_ITEMS,
 	SETUP, RECOVERY, HAZARDS, PIVOTS, STATUS, UTILITY, BULKY_ROLES, SETUP_ROLES, SUPPORT_ROLES,
 };
