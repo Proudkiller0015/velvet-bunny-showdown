@@ -96,6 +96,21 @@ const CACHE_DIR = process.env.PS_CACHE_DIR || path.join(__dirname, '..', 'cache'
 const REMOTE = 'https://data.pkmn.cc';
 const CACHE_TTL = 7 * 24 * 3600 * 1000;
 
+/*
+ * Usage statistics without what nothing here reads: who it is played with and against, and every spread somebody tried
+ * once. National Dex took 12.5 MB of the bots' heap, on a host with 512 MB for everything.
+ */
+const KEPT_SPREADS = 25;
+function slim(kind, data) {
+	if (kind !== 'stats' || !data || !data.pokemon) return data;
+	for (const entry of Object.values(data.pokemon)) {
+		for (const key of ['teammates', 'counters', 'happinesses', 'lead', 'count', 'viability']) delete entry[key];
+		if (entry.spreads) entry.spreads = Object.fromEntries(Object.entries(entry.spreads).sort((a, b) => b[1] - a[1]).slice(0, KEPT_SPREADS));
+	}
+	// A fresh copy: the trimmed one keeps the room of what was taken out.
+	return JSON.parse(JSON.stringify(data));
+}
+
 const STAT_ORDER = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 
 /*
@@ -285,7 +300,15 @@ class TeamBuilder {
 		if (gen) {
 			if (/doubles/.test(id)) out.push(`gen${gen}doublesou`);
 			else if (/vgc|bss|battlestadium/.test(id)) out.push(`gen${gen}vgc2024regh`, `gen${gen}battlestadiumsingles`);
-			else out.push(`gen${gen}ou`);
+			else {
+				/*
+				 * Our own singles read National Dex, not Gen 9 OU (the owner, 1 Jan 2027: "this meta is closer to gen 8"):
+				 * Megas, Z-Moves, Pursuit and every old Pokemon. Of what people brought to 316 RP OU games it knows 79%,
+				 * Gen 9 OU 64% and Gen 8 OU 49%.
+				 */
+				if (/^gen9rp/.test(id)) out.push('gen9nationaldex');
+				out.push(`gen${gen}ou`);
+			}
 		}
 		return [...new Set(out)];
 	}
@@ -300,7 +323,7 @@ class TeamBuilder {
 					 * One parse per file, however many formats read it.
 					 *
 					 * Formats Smogon has no page for borrow a neighbour's -
-					 * RP Battle and RP OU both fall back to gen9ou - and each was
+					 * RP Battle and RP OU both fall back to National Dex - and each was
 					 * given its own parse of the same file: 4.5MB of heap apiece
 					 * for identical usage statistics, sitting side by side from
 					 * the moment the ladder queues came up. Same file, same
@@ -312,7 +335,7 @@ class TeamBuilder {
 						return seen.data;
 					}
 					const raw = fs.readFileSync(file, 'utf8');
-					const data = raw === 'null' ? null : JSON.parse(raw);
+					const data = raw === 'null' ? null : slim(kind, JSON.parse(raw));
 					this.parsed.set(file, { mtimeMs: stat.mtimeMs, data });
 					if (data === null) continue;
 					return data;
@@ -328,7 +351,7 @@ class TeamBuilder {
 				fs.mkdirSync(path.join(CACHE_DIR, kind), { recursive: true });
 				fs.writeFileSync(file, JSON.stringify(data));
 			} catch (e) { /* read-only fs is fine */ }
-			if (data) return data;
+			if (data) return slim(kind, data);
 		}
 		return null;
 	}
@@ -2154,7 +2177,7 @@ class TeamBuilder {
 	stallTeam(ctx, constraints, rng) {
 		const SB = require('./stall-builder');
 		/*
-		 * Our own formats take nothing from Smogon here: their "usage" is gen9ou's
+		 * Our own formats take nothing from Smogon here: their "usage" is National Dex's
 		 * (remoteAliases), a metagame without this server's Pokemon, buffs, Megas
 		 * or bans (the owner: "a lot is different in RP, and that matters"). What
 		 * tips a choice there is what wins here (data/velvet/rp-usage.json) and
