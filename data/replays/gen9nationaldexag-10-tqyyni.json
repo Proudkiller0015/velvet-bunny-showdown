@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-10-tqyyni",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798822624\n|gametype|singles\n|badge|p1|bronze|gen9nationaldexag|3-3\n|badge|p2|gold|gen9nationaldexag|1-1\n|player|p1|Bunny Stockfish|bunny.png|1389\n|player|p2|Quinjets|266|1494\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Skeledirge, M|\n|poke|p1|Great Tusk|\n|poke|p1|Toxapex, F|\n|poke|p1|Umbreon, F|\n|poke|p1|Corviknight, F|\n|poke|p1|Tyranitar, F|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, F|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798822632\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Great Tusk|Great Tusk|100/100\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|turn|1\n|\n|t:|1798822639\n|move|p1a: Great Tusk|Headlong Rush|p2a: Bike\n|-supereffective|p2a: Bike\n|-damage|p2a: Bike|0 fnt\n|-unboost|p1a: Great Tusk|def|1\n|-unboost|p1a: Great Tusk|spd|1\n|faint|p2a: Bike\n|\n|upkeep\n|\n|t:|1798822647\n|switch|p2a: Mumble|Iron Bundle|100/100\n|-item|p2a: Mumble|Air Balloon\n|-activate|p2a: Mumble|ability: Quark Drive\n|-start|p2a: Mumble|quarkdrivespe\n|turn|2\n|\n|t:|1798822653\n|-end|p1a: Great Tusk|Protosynthesis|[silent]\n|switch|p1a: Toxapex|Toxapex, F|100/100\n|move|p2a: Mumble|Hydro Pump|p1a: Toxapex|[miss]\n|-miss|p2a: Mumble|p1a: Toxapex\n|\n|upkeep\n|turn|3\n|\n|t:|1798822655\n|move|p2a: Mumble|Freeze-Dry|p1a: Toxapex\n|-supereffective|p1a: Toxapex\n|-damage|p1a: Toxapex|61/100\n|move|p1a: Toxapex|Sludge Bomb|p2a: Mumble\n|-damage|p2a: Mumble|50/100\n|-enditem|p2a: Mumble|Air Balloon\n|\n|upkeep\n|turn|4\n|\n|t:|1798822657\n|move|p2a: Mumble|Freeze-Dry|p1a: Toxapex\n|-supereffective|p1a: Toxapex\n|-crit|p1a: Toxapex\n|-damage|p1a: Toxapex|5/100\n|move|p1a: Toxapex|Sludge Bomb|p2a: Mumble\n|-damage|p2a: Mumble|0 fnt\n|faint|p2a: Mumble\n|-end|p2a: Mumble|Quark Drive|[silent]\n|\n|upkeep\n|\n|t:|1798822671\n|switch|p2a: Chomper|Mawile, F|100/100\n|-ability|p2a: Chomper|Intimidate|boost\n|-unboost|p1a: Toxapex|atk|1\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798822673
+}
