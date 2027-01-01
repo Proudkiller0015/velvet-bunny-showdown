@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-16-tqyyni",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798823191\n|gametype|singles\n|badge|p1|gold|gen9nationaldexag|1-1\n|badge|p2|silver|gen9nationaldexag|2-2\n|player|p1|Bunny Stockfish|bunny.png|1458\n|player|p2|Quinjets|266|1425\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Hatterene, F|\n|poke|p1|Skarmory, F|\n|poke|p1|Greninja-*, M|\n|poke|p1|Kyurem-White|\n|poke|p1|Glimmora, M|\n|poke|p1|Great Tusk|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, M|\n|poke|p2|Slowking, M|\n|poke|p2|Gliscor, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798823196\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1798823198\n|move|p2a: Bike|Draco Meteor|p1a: Kyurem\n|-supereffective|p1a: Kyurem\n|-damage|p1a: Kyurem|0 fnt\n|-unboost|p2a: Bike|spa|2\n|faint|p1a: Kyurem\n|\n|upkeep\n|\n|t:|1798823200\n|switch|p1a: Great Tusk|Great Tusk|100/100\n|-enditem|p1a: Great Tusk|Booster Energy\n|-activate|p1a: Great Tusk|ability: Protosynthesis|[fromitem]\n|-start|p1a: Great Tusk|protosynthesisspe\n|turn|2\n|\n|t:|1798823209\n|switch|p2a: Mumble|Iron Bundle|100/100\n|-item|p2a: Mumble|Air Balloon\n|-activate|p2a: Mumble|ability: Quark Drive\n|-start|p2a: Mumble|quarkdrivespe\n|move|p1a: Great Tusk|Headlong Rush|p2a: Mumble\n|-immune|p2a: Mumble\n|\n|upkeep\n|turn|3\n|\n|t:|1798823219\n|-terastallize|p1a: Great Tusk|Poison\n|move|p2a: Mumble|Freeze-Dry|p1a: Great Tusk\n|-damage|p1a: Great Tusk|50/100\n|move|p1a: Great Tusk|Head Smash|p2a: Mumble\n|-supereffective|p2a: Mumble\n|-damage|p2a: Mumble|1/100\n|-enditem|p2a: Mumble|Air Balloon\n|-damage|p1a: Great Tusk|21/100|[from] Recoil\n|\n|upkeep\n|turn|4\n|\n|t:|1798823229\n|move|p2a: Mumble|Freeze-Dry|p1a: Great Tusk\n|-damage|p1a: Great Tusk|0 fnt\n|faint|p1a: Great Tusk\n|-end|p1a: Great Tusk|Protosynthesis|[silent]\n|\n|upkeep\n|\n|t:|1798823230\n|switch|p1a: Glimmora|Glimmora, M|100/100\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798823233
+}
