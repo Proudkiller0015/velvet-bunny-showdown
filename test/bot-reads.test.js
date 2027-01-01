@@ -1,0 +1,59 @@
+'use strict';
+/** The bot expects the ability a Pokemon is played with, and no Meteor Beam without its Power Herb (the owner, 1 Jan 2027).  node test/bot-reads.test.js */
+const assert = require('assert');
+const calc = require('@smogon/calc');
+const { BattleAI } = require('../src/ai');
+const { BattleState } = require('../src/battle');
+const RS = require('../src/role-sets');
+const dex = require('../src/rp-dex')();
+const gen = calc.Generations.get(9);
+
+const ai = new BattleAI({ difficulty: 'stockfish' });
+ai.setFormat('gen9rpou');
+const foe = species => {
+	const state = new BattleState('t');
+	state.myPlayer = 'p1';
+	state.gen = 9;
+	for (const line of ['player|p1|Bot|1|', 'player|p2|T|1|', 'switch|p1a: Empoleon|Empoleon, L100|372/372', `switch|p2a: X|${species}, L100|100/100`]) state.line(['', ...line.split('|')].slice(1));
+	return Object.values(state.opponent).find(Boolean);
+};
+// Empoleon in on an unrevealed Cinderace: Libero's High Jump Kick is a knockout.
+const cinderace = ai.foePokemon(gen, foe('Cinderace'));
+assert.strictEqual(cinderace.ability, 'Libero');
+const empoleon = new calc.Pokemon(gen, 'Empoleon', { nature: 'Modest', evs: { hp: 252, spa: 252 } });
+assert(ai.damagePct(gen, cinderace, empoleon, 'High Jump Kick', new calc.Field()) >= 100, 'High Jump Kick knocks Empoleon out');
+assert(ai.foeAttacks(gen, foe('Cinderace')).includes('High Jump Kick'), 'and it is expected');
+// What the battle has shown wins.
+assert.strictEqual(ai.foePokemon(gen, { ...foe('Cinderace'), ability: 'Blaze' }).ability, 'Blaze');
+
+// Sets: Meteor Beam comes with the herb, or goes when the item has to stay.
+const fixed = (species, item, ability, moves) => RS.repairSet(dex, { species, item, ability, moves, nature: 'Modest', evs: { spa: 252, spe: 252 } }, {});
+const moth = ['Meteor Beam', 'Fiery Dance', 'Sludge Wave', 'Energy Ball'];
+assert.strictEqual(fixed('Iron Moth', 'Life Orb', 'Quark Drive', [...moth]).item, 'Power Herb');
+assert.strictEqual(fixed('Iron Moth', 'Power Herb', 'Quark Drive', [...moth]).item, 'Power Herb');
+const mega = fixed('Glimmora', 'Glimmoranite', 'Toxic Debris', ['Meteor Beam', 'Sludge Wave', 'Earth Power', 'Spikes']);
+assert(mega.item === 'Glimmoranite' && !mega.moves.includes('Meteor Beam') && mega.moves.length === 4, JSON.stringify(mega));
+const minior = fixed('Minior', 'Miniorite', 'Shields Down', ['Meteor Beam', 'Psychic', 'Earth Power', 'Calm Mind']);
+assert(minior.item === 'Miniorite' && minior.moves.includes('Meteor Beam'), 'Meteor Storm needs no herb');
+let seed = 7;
+const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (const name of ['Armarouge', 'Glimmora', 'Iron Jugulis', 'Iron Moth', 'Archaludon']) {
+	for (const { role } of RS.roleSets(dex, name)) {
+		for (const archetype of ['hyper offense', 'stall']) {
+			const set = RS.buildSet(dex, name, { role, rng, archetype });
+			assert(!set.moves.includes('Meteor Beam') || set.item === 'Power Herb', `${name}: ${JSON.stringify(set)}`);
+		}
+	}
+}
+
+// In play: with the herb it is a hit now, without it is not; rain and sun count.
+const later = (move, item, ability = 'Stamina', weather) => ai.landsLater(dex.moves.get(move), { item, ability }, new calc.Field(weather ? { weather } : {}));
+assert.strictEqual(later('Meteor Beam', 'Power Herb'), false);
+assert.strictEqual(later('Meteor Beam', ''), true);
+assert.strictEqual(later('Meteor Beam', '', 'Meteor Storm'), false);
+assert.strictEqual(later('Meteor Beam', 'Miniorite', 'Shields Down'), false);
+assert.strictEqual(later('Electro Shot', 'Leftovers'), true);
+assert.strictEqual(later('Electro Shot', 'Leftovers', 'Stamina', 'Rain'), false);
+assert.strictEqual(later('Solar Beam', '', 'Blaze', 'Sun'), false);
+assert.strictEqual(later('Flash Cannon', ''), false);
+console.log('bot reads: all checks passed');

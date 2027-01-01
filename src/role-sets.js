@@ -618,7 +618,7 @@ const ONE_USE = ['focussash', 'sitrusberry', 'lumberry', 'oranberry', 'boosteren
 function itemFor(dex, species, set, moves, stat, allowed = null, { oneUse = true, threats = null } = {}) {
 	// A forme that is only itself with its item (Pirouette Meloetta's Reveal Glass).
 	if (species.requiredItem && !species.battleOnly && !species.isMega) return species.requiredItem;
-	if (!oneUse) {
+	if (!oneUse && !moves.some(n => HERB_MOVES.includes(toID(n)))) {
 		return itemFor(dex, species, set, moves, stat, allowed ? new Set([...allowed].filter(id => !ONE_USE.includes(toID(id)))) : null, { oneUse: 'never', threats }) ||
 			(allowed ? itemFor(dex, species, set, moves, stat, allowed, { threats }) : '');
 	}
@@ -640,6 +640,8 @@ function itemFor(dex, species, set, moves, stat, allowed = null, { oneUse = true
 	 * cannot be poisoned either). Only when the set attacks.
 	 */
 	const ability = toID(set.ability || (set.abilities || [])[0]);
+	// Meteor Beam and Geomancy are played for the Power Herb, on any team.
+	if (moveData.some(m => HERB_MOVES.includes(m.id) && !chargeSkipped(dex, m.id, '', ability)) && (!allowed || allowed.has('powerherb'))) return 'Power Herb';
 	const attacksAtAll = moveData.some(m => m.category !== 'Status');
 	const burnable = !species.types.includes('Fire');
 	const poisonable = !species.types.includes('Poison') && !species.types.includes('Steel');
@@ -768,18 +770,36 @@ const DOUBLES_USEFUL = ['helpinghand', 'followme', 'ragepowder', 'allyswitch', '
 	'wideguard', 'quickguard', 'icywind', 'electroweb', 'snarl'];
 
 /** Whether a move does something a strong player would spend a slot on. */
-// Charge moves a real set runs: the charge turn is the point (Meteor Beam raises SpA) or protects (Phantom Force).
-const CHARGE_OK = ['meteorbeam', 'electroshot', 'phantomforce', 'shadowforce', 'geomancy'];
+// Charge moves a real set runs: the charge turn protects (Phantom Force), or a teammate's rain skips it (Electro Shot).
+const CHARGE_OK = ['electroshot', 'phantomforce', 'shadowforce'];
+// Worth a Power Herb of their own, and nothing without one (the owner, 1 Jan 2027: "meteor beam without power herb by the bot").
+const HERB_MOVES = ['meteorbeam', 'geomancy'];
+/** Does this move hit at once: Power Herb, its weather, or an ability (its Mega's too)? `weather` is what is up now, if anything. */
+function chargeSkipped(dex, moveId, item, ability, weather = '') {
+	if (toID(item) === 'powerherb') return true;
+	const held = dex.items.get(item || '');
+	const abilities = [toID(ability)];
+	for (const forme of Object.values((held && held.exists && typeof held.megaStone === 'object' && held.megaStone) || {})) {
+		abilities.push(toID((dex.species.get(forme).abilities || {})[0]));
+	}
+	const any = (...ids) => ids.some(id => abilities.includes(id));
+	const sky = toID(weather);
+	if (moveId === 'solarbeam' || moveId === 'solarblade') return any('drought', 'orichalcumpulse', 'desolateland', 'megasol') || ['sun', 'harshsunshine'].includes(sky);
+	if (moveId === 'electroshot') return any('drizzle', 'primordialsea') || ['rain', 'heavyrain'].includes(sky);
+	if (moveId === 'meteorbeam') return any('meteorstorm');
+	return false;
+}
 function usefulMove(dex, move, options = {}) {
 	const { gameType = 'singles' } = options;
 	if (!move || !move.exists) return false;
 	if (move.category !== 'Status') {
 		// A charge turn with no Power Herb or weather to skip it is a free turn for the foe (Fly, Dig, Sky Attack).
-		if (move.flags && move.flags.charge && !CHARGE_OK.includes(move.id) && !options.skipsCharge) return false;
+		if (move.flags && move.flags.charge && !CHARGE_OK.includes(move.id) && !(options.skips && options.skips(move.id))) return false;
 		return (move.basePower || 0) > 0 || !!move.basePowerCallback || !!move.damage || !!move.damageCallback || !!move.ohko;
 	}
 	if (gameType !== 'singles' && DOUBLES_USEFUL.includes(move.id)) return true;
 	if (NOT_USEFUL.includes(move.id)) return false;
+	if (move.id === 'geomancy' && !(options.skips && options.skips(move.id))) return false;
 	// This server's own moves were each written with a job in mind (Twilight Exit sets Trick Room and pivots).
 	if (move.num < 0) return true;
 	if (move.selfSwitch || move.heal || move.status || move.sideCondition || move.weather || move.terrain || move.pseudoWeather ||
@@ -948,8 +968,9 @@ function setProblems(dex, set, { gameType = 'singles' } = {}) {
 	}
 	if (item === 'lifeorb' && attacks.length <= 1) out.push({ code: 'lo-passive', text: 'Life Orb on a set with at most one attack' });
 	// Power Herb, or the weather that skips the charge (Drought for Solar Beam), makes a charge move a real attack.
-	const skipsCharge = item === 'powerherb' || ['drought', 'orichalcumpulse', 'desolateland', 'drizzle', 'primordialsea'].includes(toID(set.ability));
-	const useful = moves.filter(m => usefulMove(dex, m, { gameType, skipsCharge }));
+	// No item yet: it can still get the herb.
+	const skips = id => chargeSkipped(dex, id, item, set.ability) || (!item && HERB_MOVES.includes(id));
+	const useful = moves.filter(m => usefulMove(dex, m, { gameType, skips }));
 	if (useful.length < 3) {
 		out.push({ code: 'thin', text: `only ${useful.length} useful move${useful.length === 1 ? '' : 's'} (${moves.map(m => m.name).join(', ')})` });
 	} else if (useful.length < moves.length) {
@@ -992,7 +1013,7 @@ function repairSet(dex, set, options = {}) {
 	const options_ = () => candidates || (candidates = [...pool].map(id => dex.moves.get(id)).filter(learns));
 	const ability = set.ability || '';
 	const itemId = () => toID(set.item);
-	const skips = () => itemId() === 'powerherb' || ['drought', 'orichalcumpulse', 'desolateland', 'drizzle', 'primordialsea'].includes(toID(ability));
+	const skips = id => chargeSkipped(dex, id, set.item, ability) || (!set.item && HERB_MOVES.includes(id));
 	const has = id => set.moves.some(n => toID(n) === id);
 	const bestAttack = (filter) => {
 		const side = sideOf(dex, set);
@@ -1010,7 +1031,7 @@ function repairSet(dex, set, options = {}) {
 			const m = dex.moves.get(n);
 			if (keep(m)) return;
 			let v;
-			if (!usefulMove(dex, m, { gameType, skipsCharge: skips() })) v = -100;
+			if (!usefulMove(dex, m, { gameType, skips })) v = -100;
 			else if (m.category === 'Status') v = 60;
 			else {
 				const sameType = set.moves.filter(x => dex.moves.get(x).category !== 'Status' && dex.moves.get(x).type === m.type).length;
@@ -1026,6 +1047,12 @@ function repairSet(dex, set, options = {}) {
 		const next = itemFor(dex, species, role, set.moves, sideOf(dex, set), allowedItems, { oneUse, threats });
 		set.item = next || '';
 	};
+
+	// Meteor Beam with anything else takes the herb, unless its item is what makes it that Pokemon; then the move goes.
+	if (items && set.item && set.moves.some(n => HERB_MOVES.includes(toID(n)) && !skips(toID(n))) && (!allowedItems || allowedItems.has('powerherb'))) {
+		const held = dex.items.get(set.item);
+		if (!held.megaStone && !held.zMove && !held.onPlate && !held.forcedForme && toID(species.requiredItem) !== held.id) set.item = 'Power Herb';
+	}
 
 	// Duplicates first: they hide how many moves the set really has.
 	set.moves = set.moves.filter((n, i) => set.moves.findIndex(x => toID(x) === toID(n)) === i);
@@ -1061,7 +1088,7 @@ function repairSet(dex, set, options = {}) {
 				set.moves.push(next.name);
 			}
 			for (let i = 0; i < set.moves.length; i++) {
-				if (usefulMove(dex, dex.moves.get(set.moves[i]), { gameType, skipsCharge: skips() })) continue;
+				if (usefulMove(dex, dex.moves.get(set.moves[i]), { gameType, skips })) continue;
 				const next = bestAttack(() => true);
 				if (next) set.moves[i] = next.name;
 			}
@@ -1401,6 +1428,6 @@ function buildSet(dex, name, { role = null, rng = Math.random, level = 100, allo
 module.exports = {
 	roleSets, buildSet, pickMoves, chooseTera, itemFor, spreadFor, learnable, attackValue, coverageGain,
 	threatGain, priorityValue, selfDrop, hitOn, STRONG_PRIORITY, ONE_USE,
-	setProblems, repairSet, usefulMove, isStab, inferRole, sideOf, archetypeFit, ivsFor, scarfPays, CHOICE_ITEMS, TRAP_ITEMS,
+	setProblems, repairSet, usefulMove, chargeSkipped, isStab, inferRole, sideOf, archetypeFit, ivsFor, scarfPays, CHOICE_ITEMS, TRAP_ITEMS,
 	SETUP, RECOVERY, HAZARDS, PIVOTS, STATUS, UTILITY, BULKY_ROLES, SETUP_ROLES, SUPPORT_ROLES,
 };

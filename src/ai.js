@@ -884,6 +884,7 @@ class BattleAI {
 			opts.evs = { ...guess.bulk, [side === 'Special' ? 'spa' : 'atk']: 252 };
 			if (side === 'Mixed') { opts.evs.atk = 252; opts.evs.spa = 252; }
 			opts.nature = side === 'Physical' ? 'Adamant' : side === 'Special' ? 'Modest' : 'Hardy';
+			if (!opts.ability && guess.ability) opts.ability = toName(guess.ability, 'abilities');
 		}
 		try {
 			opts.overrides = this.speciesOverrides(gen, species, opts.overrides);
@@ -946,7 +947,7 @@ class BattleAI {
 					const phys = attacks.filter(m => m.category === 'Physical').length, spec = attacks.length - phys;
 					sets.push({
 						ids: moves.map(m => m.id), attacks: attacks.map(m => m.name),
-						item: String(built.item || '').toLowerCase().replace(/[^a-z0-9]/g, ''),
+						item: String(built.item || '').toLowerCase().replace(/[^a-z0-9]/g, ''), ability: built.ability || '',
 						evs: built.evs || {}, side: phys === spec ? null : phys > spec ? 'Physical' : 'Special',
 					});
 				}
@@ -971,7 +972,7 @@ class BattleAI {
 			const phys = attacks.filter(m => m.category === 'Physical').length, spec = attacks.length - phys;
 			return {
 				ids: moves.map(m => m.id), attacks: attacks.map(m => m.name),
-				item: String(set.item || '').toLowerCase().replace(/[^a-z0-9]/g, ''),
+				item: String(set.item || '').toLowerCase().replace(/[^a-z0-9]/g, ''), ability: set.ability || '',
 				evs: set.evs || {}, side: phys === spec ? null : phys > spec ? 'Physical' : 'Special',
 			};
 		});
@@ -1024,8 +1025,13 @@ class BattleAI {
 		// The item's damage, averaged over the sets: Band or Specs 1.5 on their side, Life Orb 1.3.
 		const boost = (item, cat) => (item === 'lifeorb' ? 1.3 : !free && ((item === 'choiceband' && cat === 'Physical') || (item === 'choicespecs' && cat === 'Special')) ? 1.5 : 1);
 		const factor = cat => (itemKnown || !sets.length ? 1 : sets.reduce((n, s) => n + boost(s.item, cat), 0) / sets.length);
+		// The ability most of them have, not the species' first: every built Cinderace is Libero, and read as Blaze its
+		// High Jump Kick took 85% of an Empoleon that stayed in and lost 128% (the owner's game, 1 Jan 2027).
+		const abilities = new Map();
+		for (const s of sets) if (s.ability) abilities.set(s.ability, (abilities.get(s.ability) || 0) + 1);
+		const [ability] = [...abilities.entries()].sort((a, b) => b[1] - a[1])[0] || [];
 		const out = {
-			sets, side, bulk, attacks,
+			sets, side, bulk, attacks, ability,
 			factor: { Physical: factor('Physical'), Special: factor('Special') },
 			scarf: itemKnown || free || !sets.length ? 0 : sets.filter(s => s.item === 'choicescarf').length / sets.length,
 			scarfSpe: Math.max(0, ...sets.filter(s => s.item === 'choicescarf').map(s => s.evs.spe || 0)),
@@ -1270,6 +1276,13 @@ class BattleAI {
 			weight += v.weight;
 		}
 		return weight > 0 ? total / weight : 0;
+	}
+
+	/** An attack that does nothing this turn: Future Sight, or a charge turn that nothing skips. */
+	landsLater(data, me, field) {
+		if (this.cfg.sanity === false || this.cfg.naive || !data || data.category === 'Status' || !data.flags) return false;
+		if (data.flags.futuremove) return true;
+		return !!data.flags.charge && !require('./role-sets').chargeSkipped(aiDex(), data.id, me.item || '', me.ability, (field && field.weather) || '');
 	}
 
 	/** Usage statistics for the format being played, if the bot handed them over. */
@@ -4233,10 +4246,12 @@ class BattleAI {
 				 * foe (a share of the maximum, not of what this one has left), discounted
 				 * for the wait; the playout sees no damage this turn.
 				 */
-				const delayed = this.cfg.sanity !== false && !this.cfg.naive && data && data.flags && data.flags.futuremove;
+				// So does a charge move with nothing to skip the charge (Meteor Beam once the herb is gone): the foe gets a free
+				// turn first, and may not be there any more.
+				const delayed = this.landsLater(data, me, field);
 				if (delayed && foes[0]) {
 					const ofMax = Math.min(100, this.damageToFoe(gen, me, foes[0], name, field) * (foes[0].hp === undefined ? 1 : foes[0].hp / (foes[0].maxhp || 100)));
-					score = ofMax * 0.6;
+					score = ofMax > 0 || data.flags.futuremove ? ofMax * 0.6 : -35;
 				}
 				// A second Future Sight before the first lands fails (the Stockfish reviews).
 				if (this.cfg.sanity !== false && data && /^(futuresight|doomdesire)$/.test(data.id) && state.futureSight &&
@@ -4263,11 +4278,11 @@ class BattleAI {
 			ranked.push({
 				kind: 'move', n: move.n, target, name, score,
 				// A delayed hit (Future Sight) does nothing this turn: the playout takes its heuristic worth.
-				damage: data && data.category !== 'Status' && !(this.cfg.sanity !== false && !this.cfg.naive && data.flags && data.flags.futuremove)
+				damage: data && data.category !== 'Status' && !this.landsLater(data, me, field)
 					? Math.max(0, ...foes.map(f => this.damagePct(gen, me, this.foePokemon(gen, f), name, field)))
 					: 0,
 				priority: data ? (data.priority || 0) : 0,
-				heuristic: data && (data.category === 'Status' || (this.cfg.sanity !== false && !this.cfg.naive && data.flags && data.flags.futuremove)) ? score : 0,
+				heuristic: data && (data.category === 'Status' || this.landsLater(data, me, field)) ? score : 0,
 				// What a heal restores, for the search to play out (recovery).
 				heal: (this.cfg.recovery || (stall && rules.heal)) && data && RECOVERY.includes(data.name) && !(data.id === 'rest' && me.status === 'slp')
 					? this.healShare(data, state) : 0,
