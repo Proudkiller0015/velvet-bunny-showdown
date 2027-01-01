@@ -1,0 +1,12 @@
+{
+	"id": "gen9rprandombattle-1-tqz30l",
+	"format": "[Gen 9] RP Random Battle",
+	"players": [
+		"Bunny Stockfish",
+		"Verahs"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Verahs\n|t:|1798826136\n|gametype|singles\n|badge|p1|silver|gen9rprandombattle|2-2\n|player|p1|Bunny Stockfish|bunny.png|1379\n|player|p2|Verahs|verahs.png|1000\n|gen|9\n|tier|[Gen 9] RP Random Battle\n|rated|\n|rule|Species Clause: Limit one of each Pokémon\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798826136\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Ogerpon|Ogerpon, L80, F|259/259\n|switch|p2a: Salazzle|Salazzle, L83, F|249/249\n|turn|1\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|-message|Verahs forfeited.\n|l|☆Verahs\n|player|p2|\n|\n|win|Bunny Stockfish\n",
+	"inputlog": ">start {\"formatid\":\"gen9rprandombattle\",\"seed\":\"sodium,a12ea2c2d392362f68e1b98f036c7d9a\",\"rated\":\"Rated battle\"}\n>player p1 {\"name\":\"Bunny Stockfish\",\"avatar\":\"bunny.png\",\"rating\":1379,\"seed\":\"sodium,30f224cb13cc545f170ca82629e384cf\"}\n>player p2 {\"name\":\"Verahs\",\"avatar\":\"verahs.png\",\"rating\":1000,\"seed\":\"sodium,98570cd29977bf14d6f1ee55ceda4cdd\"}\n>chat ☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n>forcelose p2",
+	"uploadtime": 1798826146
+}
