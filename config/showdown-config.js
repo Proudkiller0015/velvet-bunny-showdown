@@ -357,6 +357,15 @@ const BOT_IDS = botAccountIds(BOT_BASE, BOT_QUEUES);
 const BOT_RUNG = botDifficulties(BOT_BASE, BOT_QUEUES);
 // Super Stockfish, from the owner's PC: in the two lists above only while it is logged in (src/super-rung.js).
 const { SuperRung, SUPER } = require('../../../src/super-rung');
+// For the health page: a game between two of the bots can be cut off by a deploy.
+global.velvetJustBots = battle => superRung.justBots(battle);
+/** What the box holds that it can't give back, in MB, or null where there is no Linux control group. */
+function containerAnonMB() {
+	try {
+		const found = /^anon (\d+)$/m.exec(require('fs').readFileSync('/sys/fs/cgroup/memory.stat', 'utf8'));
+		return found ? Number(found[1]) / 1048576 : null;
+	} catch (e) { return null; }
+}
 const superRung = new SuperRung({
 	botIds: BOT_IDS, rungs: BOT_RUNG, getUser: id => Users.get(id), log: msg => console.log(`[config] ${msg}`),
 	verify: body => require('../../../src/rp-server').verify(body),
@@ -379,7 +388,7 @@ const PLAYER_WAIT_LONG_MS = Number(process.env.PS_PLAYER_WAIT_LONG_MS || 60000);
 /** Other people searching this format now. */
 function othersLooking(search, formatid) {
 	const table = Ladders.searches.get(formatid);
-	return table ? [...table.searches.values()].filter(other => other.userid !== search.userid && !BOT_IDS.has(other.userid)).length : 0;
+	return table ? [...table.searches.values()].filter(other => other.userid !== search.userid && !BOT_IDS.has(other.userid) && !superRung.isUndercover(other.userid)).length : 0;
 }
 /** How long this search still holds out for a person, in ms; 0 when a bot may come. */
 function playerWaitLeft(search, formatid) {
@@ -1103,7 +1112,7 @@ exports.commands = {
 exports.loginfilter = function (user, oldUser, usertype) {
 	try {
 		if (!user || !user.named) return;
-		velvetRoster().see(user.id, user.name, { skip: id => BOT_IDS.has(id) });
+		velvetRoster().see(user.id, user.name, { skip: id => BOT_IDS.has(id) || superRung.isUndercover(id) });
 	} catch (e) {
 		// Never let the guest book break a login.
 	}
@@ -1153,6 +1162,13 @@ function fixMatchmaking(botIds) {
 		// The bots are here for people. Left to themselves they play each other
 		// all day, and beat each other into meaningless ratings.
 		if (users.every(user => botIds.has(user.id))) return false;
+		// The one under cover (src/super-rung.js): whoever it was rung for, whatever the ratings; never "players only", and a bot only when it was sent to play that one.
+		const undercover = users.find(user => superRung.isUndercover(user.id));
+		if (undercover) {
+			const met = users.every(user => user === undercover || (botIds.has(user.id) ? superRung.grinds(user.id) : superRung.meets(user.id)));
+			if (met) for (let i = 0; i < users.length; i++) users[i].lastMatch = users[(i + 1) % users.length].id;
+			return met;
+		}
 
 		// If someone picked a rung, give them that rung and nothing else. Rating
 		// proximity is how you find a fair opponent when you have not asked for
@@ -1309,7 +1325,7 @@ function summonBots(botIds) {
 		const user = Users.get(search.userid);
 		if (!user || !user.connected) return;
 		let online = 0;
-		for (const other of Users.users.values()) if (other.connected && other.named && other !== user && !botIds.has(other.id)) online++;
+		for (const other of Users.users.values()) if (other.connected && other.named && other !== user && !botIds.has(other.id) && !superRung.isUndercover(other.id)) online++;
 		user.send(`|queryresponse|velvetsearch|${JSON.stringify({ format: formatid, left: playerWaitLeft(search, formatid), looking: othersLooking(search, formatid), online })}`);
 	};
 
@@ -1317,6 +1333,7 @@ function summonBots(botIds) {
 	const tick = () => {
 		const now = Date.now();
 		superRung.check();
+		superRung.prune(id => [...Ladders.searches.values()].some(table => table.searches.has(id)));
 		// 24 Sep 2026: rungAt got a key per player, format and preference that
 		// ever searched, and nothing removed them. A key only matters for
 		// RING_AGAIN_MS, so anything older is dropped once a minute.
@@ -1329,10 +1346,17 @@ function summonBots(botIds) {
 			for (const id of wantedRung.keys()) if (!Users.get(id)) wantedRung.delete(id);
 			for (const id of wantsPlayers) if (!Users.get(id)) wantsPlayers.delete(id);
 		}
+		for (const formatid of SUPER.formats) {
+			const game = superRung.grind(formatid, [...RUNG_ID.values()].filter(online), () =>
+				(containerAnonMB() || 0) < 385 && ![...Ladders.searches.values()].some(table => table.searches.size) &&
+				![...Rooms.rooms.values()].some(room => room.battle && !room.battle.ended));
+			if (game) for (const id of [game.cover, game.bot]) online(id).send(`|velvetsummon|${formatid}`);
+		}
 		for (const [formatid, table] of Ladders.searches) {
 			if (!table || table.playerCount > 2) continue;
 			const searches = [...table.searches.values()];
-			const humans = searches.filter(search => !botIds.has(search.userid));
+			const humans = searches.filter(search => !botIds.has(search.userid) && !superRung.isUndercover(search.userid));
+			const hidden = searches.find(search => superRung.isUndercover(search.userid));
 			const botsIn = new Set(searches.filter(search => botIds.has(search.userid)).map(search => search.userid));
 
 			if (humans.some(search => wantsPlayers.has(search.userid))) {
@@ -1342,6 +1366,13 @@ function summonBots(botIds) {
 			}
 
 			for (const human of humans) {
+				// Sometimes the one under cover comes instead. Decided once for each search.
+				const wanted = wantedRung.get(human.userid);
+				const cover = humans.length === 1 && wanted !== PVP ? superRung.undercoverFor(formatid) : null;
+				// Seldom for somebody who picked one of the weaker bots.
+				const plan = superRung.plan(human, cover, wantsPlayers.has(human.userid), ['easy', 'normal', 'hard'].includes(wanted) ? 0.15 : undefined);
+				if (plan === 'ring') online(cover).send(`|velvetsummon|${formatid}`);
+				if (plan) continue;
 				if (playerWaitLeft(human, formatid)) continue;
 				const rung = rungFor(human, formatid);
 				if (!rung) continue;
@@ -1376,6 +1407,7 @@ function summonBots(botIds) {
 				if (process.env.PS_DEBUG_SUMMON) console.log(`[summon] ${formatid}: ${human.userid} (${human.rating}) -> ${id}`);
 			}
 
+			if (hidden && !superRung.grinds() && !humans.some(human => superRung.meets(human.userid)) && now - hidden.time > 5000 && online(hidden.userid)) online(hidden.userid).send(`|velvetunsummon|${formatid}`);
 			if (humans.length) continue;
 			for (const id of botsIn) {
 				const search = table.searches.get(id);
@@ -1437,6 +1469,7 @@ function exemptBots(botIds) {
 			this.send(`|nametaken|${name}|That name belongs to the server's bot.`);
 			return Promise.resolve(null);
 		}
+		if (SuperRung.looksSigned(token) && superRung.login(token, connection, userid)) return Promise.resolve('1');
 		if (!token && botIds.has(userid) && LOOPBACK.includes(from)) {
 			// '1' is what Showdown itself returns for an accepted unproven name.
 			return Promise.resolve('1');
@@ -1664,7 +1697,7 @@ function replaySnapshots() {
 		for (const room of Rooms.rooms.values()) {
 			try {
 				const battle = room.battle;
-				if (!battle || battle.ended || !room.uploadReplay || isHidden(room)) continue;
+				if (!battle || battle.ended || !room.uploadReplay || isHidden(room) || superRung.justBots(battle)) continue;
 				const turn = currentTurn(room);
 				if (turn < 1 || turn - (battle.velvetSnapshotTurn || 0) < SNAPSHOT_TURNS) continue;
 				battle.velvetSnapshotTurn = turn;
@@ -2896,7 +2929,7 @@ function roleplay() {
 		try {
 			// Every RP battle keeps a replay, so it can be posted on Discord - PvP
 			// ones included. The name is known before the upload finishes.
-			if (!wasEnded && /^gen\d+rp/.test(this.format) && !this.rpInvalid && !isHidden(this.room)) {
+			if (!wasEnded && /^gen\d+rp/.test(this.format) && !this.rpInvalid && !isHidden(this.room) && !superRung.justBots(this)) {
 				const boot = typeof LoginServer !== 'undefined' && LoginServer.velvetReplayBoot;
 				const { id } = this.room.getReplayData();
 				if (boot && id) replay = `/replay/${id}-${boot}`;

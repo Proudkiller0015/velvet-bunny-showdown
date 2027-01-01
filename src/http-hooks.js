@@ -511,9 +511,12 @@ function serveHealth(url, res) {
 
 	// Battles in progress, of any kind: scripts/deploy.js will not restart the server over one.
 	const battles = [];
+	let botGames = 0;
 	try {
 		for (const room of (typeof Rooms !== 'undefined' ? Rooms.rooms.values() : [])) {
 			if (room.battle && !room.battle.ended) {
+				// Two of our bots: nobody minds, so it isn't in the way of a deploy.
+				if (global.velvetJustBots && global.velvetJustBots(room.battle)) { botGames++; continue; }
 				battles.push({ format: room.battle.format, turn: global.velvetCurrentTurn ? global.velvetCurrentTurn(room) : 0, players: room.battle.players.map(p => p.name) });
 			}
 		}
@@ -523,6 +526,7 @@ function serveHealth(url, res) {
 	try { const h = require('./deploy-hold').state; deployHold = { held: h.held, until: h.until }; } catch (e) { /* not loaded */ }
 	const body = {
 		battles,
+		botGames,
 		deployHold,
 		container,
 		wrapper,

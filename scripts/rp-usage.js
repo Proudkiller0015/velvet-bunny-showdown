@@ -40,6 +40,9 @@ let TITLES = [];
 try { TITLES = Object.values(require('../src/encounters').TRAINER_CLASSES).map(c => c.title || c.name).filter(Boolean); } catch (e) { /* no classes: bots by name only */ }
 TITLES.push('Leader', 'Elite Four', 'Champion', 'Wild');
 // The AI-played leagues, sparring partners and our own test accounts (31 Dec 2026).
+// (One plays under cover: its name is only here as a fingerprint.)
+const UNDERCOVER = new Set(['c0349111fa2004d9d7d180077e893008d9fb1d604ab7eef713996a464676a93c']);
+const fingerprint = id => require('crypto').createHash('sha256').update(id).digest('hex');
 const AI_NAMES = /^(cjl|prevsparring|clank|magnabot|thehouseedge|superstockfish|ptest|testing)/;
 /*
  * Whose games also count for a format (owner, 31 Dec 2026: "all matches ever played in
@@ -50,7 +53,7 @@ const ALSO = { gen9rpdraft: ['gen9rpou'] };
 function isBot(name) {
 	const n = String(name || '').trim();
 	if (!n) return true;
-	if (BOT_IDS.has(toId(n)) || AI_NAMES.test(toId(n))) return true;
+	if (BOT_IDS.has(toId(n)) || AI_NAMES.test(toId(n)) || UNDERCOVER.has(fingerprint(toId(n)))) return true;
 	return TITLES.some(t => n === t || n.startsWith(t + ' '));
 }
 
