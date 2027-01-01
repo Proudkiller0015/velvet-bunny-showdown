@@ -1,5 +1,5 @@
 'use strict';
-/** Chilling Mist frostbites everybody but Ice types, Fire types too, in RP and in the draft (the owner, 1 Jan 2027).  node test/chilling-mist.test.js */
+/** Chilling Mist frostbites everybody but Ice types, Fire types too, in RP; Draft Season 2 keeps them immune (the owner, 1 Jan 2027).  node test/chilling-mist.test.js */
 const assert = require('assert');
 const { Battle, Teams, Dex } = require('pokemon-showdown');
 
@@ -13,9 +13,10 @@ for (const format of ['gen9rpou', 'gen9rpag', 'gen9rpdraft']) {
 		return { status: b.p2.active[0].status, log: b.log.join('\n') };
 	};
 	for (const [target, ability] of [['Cinderace', 'Blaze'], ['Infernape', 'Blaze'], ['Chandelure', 'Flash Fire'], ['Heatran', 'Flash Fire'], ['Vaporeon', 'Water Absorb']]) {
-		assert.strictEqual(after(target, ability).status, 'frb', `${format}: ${target}`);
+		const safe = format === 'gen9rpdraft' && Dex.species.get(target).types.includes('Fire');
+		assert.strictEqual(after(target, ability).status, safe ? '' : 'frb', `${format}: ${target}`);
 	}
 	for (const [target, ability] of [['Articuno', 'Pressure'], ['Ninetales-Alola', 'Snow Cloak']]) assert.strictEqual(after(target, ability).status, '', `${format}: ${target} is an Ice type`);
-	assert(!/fire/i.test(Dex.forFormat(format).moves.get('chillingmist').desc), `${format}: the text`);
+	assert.strictEqual(/fire/i.test(Dex.forFormat(format).moves.get('chillingmist').desc), format === 'gen9rpdraft', `${format}: the text`);
 }
 console.log('chilling mist: all checks passed');

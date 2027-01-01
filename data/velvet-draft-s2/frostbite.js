@@ -12,7 +12,8 @@
  * the Aspear Berry, which thaws, also warms a frostbite here. The client learns to
  * read and draw it in client/js/velvet-data.js (installFrostbite).
  *
- * Inflicted by Chilling Mist (data/velvet/balance-patch-1.js).
+ * Inflicted by Chilling Mist (data/velvet/balance-patch-1.js), which Fire types are
+ * immune to - the move, not the status.
  */
 
 exports.conditions = (data) => {

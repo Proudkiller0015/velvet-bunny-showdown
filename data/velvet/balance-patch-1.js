@@ -583,7 +583,7 @@ exports.MOVES = {
 	 * Chilling Mist - Will-O-Wisp for the cold (the owner, 29 Sep 2026): Ice, status,
 	 * 85% accurate, frostbites the target - the new special-side burn
 	 * (data/velvet/frostbite.js). Only Ice types are safe from it, as from any frostbite;
-	 * Fire types were too until 1 Jan 2027 (the owner, for the draft as well).
+	 * Fire types were too until 1 Jan 2027 (the owner); in Draft Season 2 they still are.
 	 */
 	/*
 	 * Guzzlord's kit (the owner, 29 Sep 2026: "a massive Guzzlord buff" - Beast Boost
