@@ -86,10 +86,18 @@
 .velvet-opponent select[name=velvetrung][disabled] {
 	opacity: 0.5;
 }
+.velvet-opponent .velvet-opponent-players {
+	display: block;
+	margin: 4px 0 0 0;
+}
 .velvet-opponent .velvet-opponent-note {
 	display: block;
-	margin: 2px 0 0 74px;
+	margin: 2px 0 0 4px;
 	color: #888;
+}
+/* The countdown of a search has to be readable over the background. */
+.velvet-opponent .velvet-opponent-players + .velvet-opponent-note {
+	color: inherit;
 }
 @media (max-width: 640px) {
 	.velvet-opponent .velvet-opponent-note {

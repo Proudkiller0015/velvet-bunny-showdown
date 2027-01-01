@@ -364,6 +364,25 @@ const MEDALS = ['🥇 ', '🥈 ', '🥉 '];
 const wantedRung = new Map();
 
 /*
+ * "Allow real players" (the owner, 1 Jan 2027): a search first waits for a person, and a bot is only rung when none
+ * came. Longer while somebody else is searching the same format, so the two can find each other.
+ */
+const wantsPlayers = new Set();
+const PLAYER_WAIT_MS = Number(process.env.PS_PLAYER_WAIT_MS || 25000);
+const PLAYER_WAIT_LONG_MS = Number(process.env.PS_PLAYER_WAIT_LONG_MS || 60000);
+/** Other people searching this format now. */
+function othersLooking(search, formatid) {
+	const table = Ladders.searches.get(formatid);
+	return table ? [...table.searches.values()].filter(other => other.userid !== search.userid && !BOT_IDS.has(other.userid)).length : 0;
+}
+/** How long this search still holds out for a person, in ms; 0 when a bot may come. */
+function playerWaitLeft(search, formatid) {
+	if (!wantsPlayers.has(search.userid) || wantedRung.get(search.userid) === PVP) return 0;
+	const limit = othersLooking(search, formatid) ? PLAYER_WAIT_LONG_MS : PLAYER_WAIT_MS;
+	return Math.max(0, search.time + limit - Date.now());
+}
+
+/*
  * The guest book, made once and written out on a timer.
  *
  * Lazily, because this file is loaded by more than one process - the config is
@@ -777,6 +796,15 @@ exports.commands = {
 		// have set it themselves.
 		this.parse(`/msg ${BOT_BASE}, difficulty ${choice}`);
 	},
+	/** The "Allow real players" box next to Battle! (client/js/velvet-matchmaking.js), which adds "quiet". */
+	allowplayers(target, room, user) {
+		const on = !/^(off|no|false)/.test(toID(target));
+		if (on) wantsPlayers.add(user.id); else wantsPlayers.delete(user.id);
+		if (/quiet/.test(toID(target))) return;
+		this.sendReply(on ? `Battle! now looks for a real player for ${Math.round(PLAYER_WAIT_MS / 1000)} seconds (longer while others are looking), then sends a bot.` :
+			'Battle! sends a bot straight away again.');
+	},
+	allowplayershelp: [`/allowplayers on - Battle! looks for a real player first, and sends a bot when nobody came. /allowplayers off - a bot straight away.`],
 	/*
 	 * `/rank` is deliberately NOT an alias for this.
 	 *
@@ -1126,6 +1154,8 @@ function fixMatchmaking(botIds) {
 		// because it is a refusal rather than a preference - there is no rung that
 		// would satisfy it.
 		if (bots.length && asked.includes(PVP)) return false;
+		// Still holding out for a person: no bot yet, not even one that is already here for somebody else.
+		if (bots.length && matches.some(([search, user]) => !botIds.has(user.id) && playerWaitLeft(search, toID(this.formatid)))) return false;
 
 		if (bots.length && asked.length) {
 			if (!bots.every(bot => asked.includes(BOT_RUNG.get(bot.id)))) return false;
@@ -1154,7 +1184,10 @@ function fixMatchmaking(botIds) {
 		if (range > 600) range = 600;
 
 		const ratings = matches.map(([search]) => search.rating);
-		if (Math.max(...ratings) - Math.min(...ratings) > range) return false;
+		// Two who both want a person, one of whom has waited out their time: each other, whatever the ratings.
+		const anyRating = users.some(user => wantsPlayers.has(user.id)) && Date.now() - Math.min(...times) >= PLAYER_WAIT_MS &&
+			users.every(user => wantsPlayers.has(user.id) || wantedRung.get(user.id) === PVP);
+		if (!anyRating && Math.max(...ratings) - Math.min(...ratings) > range) return false;
 
 		// Showdown records this to avoid pairing the same two people twice in a
 		// row. Here the bot is often the only opponent there is, so a rematch has
@@ -1242,6 +1275,31 @@ function summonBots(botIds) {
 	const RING_AGAIN_MS = 15000;  // a bot still building a team is not rung twice
 	const RELEASE_MS = 60000;     // how long a bot waits in a format nobody is in
 
+	/** Start the first battle these searches allow; true when there was one. */
+	const pair = (formatid, table, searches) => {
+		const ladder = Ladders(formatid);
+		for (let i = 0; i < searches.length; i++) {
+			for (let j = i + 1; j < searches.length; j++) {
+				const two = [searches[i], searches[j]];
+				if (!two.some(search => wantsPlayers.has(search.userid))) continue;
+				const users = two.map(search => ladder.getSearcher(search));
+				if (!users[0] || !users[1] || !ladder.matchmakingOK(two.map((search, n) => [search, users[n]]))) continue;
+				for (const search of two) table.searches.delete(search.userid);
+				ladder.constructor.match(two);
+				return true;
+			}
+		}
+		return false;
+	};
+	/** For the line under the box: how long is left, and how many people there are to find. */
+	const tellWait = (search, formatid) => {
+		const user = Users.get(search.userid);
+		if (!user || !user.connected) return;
+		let online = 0;
+		for (const other of Users.users.values()) if (other.connected && other.named && other !== user && !botIds.has(other.id)) online++;
+		user.send(`|queryresponse|velvetsearch|${JSON.stringify({ format: formatid, left: playerWaitLeft(search, formatid), looking: othersLooking(search, formatid), online })}`);
+	};
+
 	let lastPrune = Date.now();
 	const tick = () => {
 		const now = Date.now();
@@ -1255,6 +1313,7 @@ function summonBots(botIds) {
 			// server has let go of their user object (they left and did not come
 			// back) the preference goes too; the client sends it again on connect.
 			for (const id of wantedRung.keys()) if (!Users.get(id)) wantedRung.delete(id);
+			for (const id of wantsPlayers) if (!Users.get(id)) wantsPlayers.delete(id);
 		}
 		for (const [formatid, table] of Ladders.searches) {
 			if (!table || table.playerCount > 2) continue;
@@ -1262,7 +1321,14 @@ function summonBots(botIds) {
 			const humans = searches.filter(search => !botIds.has(search.userid));
 			const botsIn = new Set(searches.filter(search => botIds.has(search.userid)).map(search => search.userid));
 
+			if (humans.some(search => wantsPlayers.has(search.userid))) {
+				// Showdown looks at a queue again once a minute, which is longer than these wait.
+				if (pair(formatid, table, searches)) continue;
+				for (const human of humans) if (wantsPlayers.has(human.userid)) tellWait(human, formatid);
+			}
+
 			for (const human of humans) {
+				if (playerWaitLeft(human, formatid)) continue;
 				const rung = rungFor(human, formatid);
 				if (!rung) continue;
 				const id = RUNG_ID.get(rung);
@@ -1810,6 +1876,7 @@ function serverHelpBox(user) {
 			`Ladder formats match you against a house bot when nobody else is queuing.`,
 			`${cmd('/bot')} picks which bot: ${cmd('/bot easy')}, ${cmd('normal')}, ${cmd('hard')}, ${cmd('champion')} or ${cmd('stockfish')}. ` +
 			`${cmd('/bot pvp')} for players only, ${cmd('/bot anyone')} to match on rating again.`,
+			`Tick <b>Allow real players</b> next to Battle! to look for a person first: a bot only comes when nobody did.`,
 			`You can also challenge a bot directly, in any format.`,
 		]) +
 
