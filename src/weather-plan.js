@@ -77,7 +77,7 @@ const USERS = {
 	chlorophyll: 'sun', solarpower: 'sun', flowergift: 'sun', harvest: 'sun', protosynthesis: 'sun',
 	swiftswim: 'rain', raindish: 'rain', hydration: 'rain', dryskin: 'rain',
 	sandrush: 'sand', sandforce: 'sand',
-	slushrush: 'snow', icebody: 'snow', iceface: 'snow',
+	slushrush: 'snow', snowstalker: 'snow', icebody: 'snow', iceface: 'snow',
 };
 
 /*
@@ -86,7 +86,7 @@ const USERS = {
  * (Ice Body, Rain Dish) is a perk, not a reason to be on the team.
  */
 const USER_WORTH = {
-	chlorophyll: 1.3, swiftswim: 1.3, sandrush: 1.3, slushrush: 1.3,
+	chlorophyll: 1.3, swiftswim: 1.3, sandrush: 1.3, slushrush: 1.3, snowstalker: 1.3,
 	protosynthesis: 1.25, solarpower: 1.15, sandforce: 1.1,
 	flowergift: 0.85, harvest: 0.7, dryskin: 0.7, hydration: 0.6, raindish: 0.6, icebody: 0.6, iceface: 0.7,
 };

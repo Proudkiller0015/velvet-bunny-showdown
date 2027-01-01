@@ -930,7 +930,7 @@ class TeamBuilder {
 		 * on Cursed Body, Florges on Flower Veil and Leavanny on Chlorophyll (1 Jan 2027).
 		 */
 		const { ABILITIES } = require('./paper-strength');
-		const MORE = { sharpness: 12, stormdrain: 6, sapsipper: 6, lightningrod: 6, slushrush: 6, sandforce: 4, chlorophyll: 4, swiftswim: 6, dragonize: 10, toughclaws: 8 };
+		const MORE = { sharpness: 12, stormdrain: 6, sapsipper: 6, lightningrod: 6, slushrush: 6, snowstalker: 6, sandforce: 4, chlorophyll: 4, swiftswim: 6, dragonize: 10, toughclaws: 8 };
 		const worth = name => ABILITIES[toID(name)] || MORE[toID(name)] || (ctx.dex.abilities.get(name).num < 0 ? 8 : 2);
 		const next = pick(rng, ours);
 		const gain = worth(next) - worth(set.ability);

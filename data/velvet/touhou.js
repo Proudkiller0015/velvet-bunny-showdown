@@ -1727,6 +1727,7 @@ function dexterous(entry) {
 	const own = condition.onSwitchIn;
 	condition.onSwitchIn = function (pokemon) {
 		if (pokemon.hasAbility(['dexterity', 'volcaniccore'])) return;
+		if (pokemon.hasAbility('snowstalker') && this.field.isWeather(['hail', 'snowscape'])) return;
 		return own.apply(this, arguments);
 	};
 	return { ...entry, condition };
@@ -1741,7 +1742,7 @@ exports.moves = (data) => {
 	// ("made up for Smogon CAP"), so the Scarlets' grant never worked. Here it is an ordinary shared
 	// move; build-buffs ships the corrected row so the builder lists it too.
 	if (data.shadowstrike) data.shadowstrike = { ...data.shadowstrike, isNonstandard: null, gen: 9, velvetShared: true };
-	// Dexterity (Yamame Kurodani): Toxic Spikes and Sticky Web pass it by as well.
+	// Dexterity (Yamame Kurodani): Toxic Spikes and Sticky Web pass it by as well. So they do Volcanic Core, and Snow Stalker in snow.
 	for (const id of ['toxicspikes', 'stickyweb']) if (data[id] && data[id].condition) data[id] = dexterous(data[id]);
 	// Hyperspace Fury: Junko can use it, as Hoopa-Unbound can.
 	if (data.hyperspacefury && data.hyperspacefury.onTry) {
@@ -1857,7 +1858,7 @@ const ABILITIES = {
 	netherworldsspring: {
 		num: -208, rating: 2, flags: {},
 		onResidual(pokemon) {
-			if (pokemon.hp && pokemon.hp < pokemon.baseMaxhp && this.field.isWeather('snow')) {
+			if (pokemon.hp && pokemon.hp < pokemon.baseMaxhp && this.field.isWeather(['snow', 'snowscape'])) {
 				if (this.field.clearWeather()) this.heal(pokemon.baseMaxhp / 3, pokemon, pokemon);
 			}
 		},
@@ -2222,7 +2223,7 @@ const ABILITIES = {
 	winterhearth: {
 		num: -235, rating: 2, flags: {},
 		onBasePower(basePower, attacker, defender, move) {
-			if (this.field.isWeather(['hail', 'snow']) && move.type === 'Fire') return this.chainModify(2);
+			if (this.field.isWeather(['hail', 'snow', 'snowscape']) && move.type === 'Fire') return this.chainModify(2);
 		},
 		name: 'Winter Hearth',
 		shortDesc: 'Fire moves have 2x power in Snow.',

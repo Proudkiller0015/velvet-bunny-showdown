@@ -426,6 +426,7 @@ const OWN_HIT = {
 	Anemic: h => (h.physical ? 1 : 1.2),
 	'Black and White': h => (h.eff > 0 ? 1.5 : h.eff < 0 ? 0.5 : 1),
 	'Dragon Eater': h => (h.types.includes('Dragon') ? 1.5 : 1),
+	'Snow Stalker': h => (/^(Hail|Snow)$/.test(h.weather) ? 1.3 : 1),
 	'Winter Hearth': h => (h.type === 'Fire' && /^(Hail|Snow)$/.test(h.weather) ? 2 : 1),
 };
 const OWN_TAKEN = {

@@ -163,22 +163,39 @@ check(Dex.moves.get('craghammer').accuracy === 100 && Dex.moves.get('craghammer'
 }
 check(Object.values(Dex.species.get('stunfiskgalar').abilities).includes('Mudflat Ambush'), 'Galarian Stunfisk has it too');
 
-// Snow Stalker: in snow, Stealth Rock and Spikes don't hurt Weavile; Toxic Spikes still poison it.
+// Snow Stalker: in snow, no hazard does anything to Weavile.
 {
 	const lost = weather => {
 		const b = battle(
 			[{ species: 'Blissey', ability: 'Natural Cure', moves: ['splash', weather] }, { species: 'Weavile', ability: 'Snow Stalker', moves: ['splash'] }],
-			[{ species: 'Forretress', ability: 'Sturdy', moves: ['stealthrock', 'spikes', 'toxicspikes', 'splash'] }],
+			[{ species: 'Forretress', ability: 'Sturdy', moves: ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb'] }],
 		);
-		for (const move of ['move 1', 'move 2', 'move 3']) b.makeChoices('move 1', move);
-		b.makeChoices('move 2', 'move 4');
-		b.makeChoices('switch 2', 'move 4');
+		for (const move of ['move 1', 'move 2', 'move 3', 'move 4']) b.makeChoices('move 1', move);
+		b.makeChoices('move 2', 'move 1');
+		b.makeChoices('switch 2', 'move 1');
 		const mon = b.p1.active[0];
-		return { hurt: (log(b).match(/-damage\|p1a: Weavile.*\[from\] (Stealth Rock|Spikes)/g) || []).length, psn: mon.status === 'psn', name: mon.species.name };
+		return { hurt: (log(b).match(/-damage\|p1a: Weavile.*\[from\] (Stealth Rock|Spikes)/g) || []).length, psn: mon.status === 'psn', slow: mon.boosts.spe, name: mon.species.name };
 	};
 	const snow = lost('snowscape'), sun = lost('sunnyday');
-	check(snow.name === 'Weavile' && snow.hurt === 0 && snow.psn, 'Snow Stalker: no hazard damage in snow, Toxic Spikes still work');
-	check(sun.hurt > 0, 'and without snow they hurt as usual');
+	check(snow.name === 'Weavile' && snow.hurt === 0 && !snow.psn && snow.slow === 0, 'Snow Stalker: all four hazards do nothing in snow');
+	check(sun.hurt > 0 && sun.psn && sun.slow === -1, 'and without snow they all work');
+}
+{
+	// And 1.3x on every move, contact or not.
+	const dealt = (ability, weather, move) => {
+		const b = battle(
+			[{ species: 'Weavile', ability, moves: [move, weather] }],
+			[{ species: 'Blissey', ability: 'Natural Cure', moves: ['splash'] }],
+		);
+		b.makeChoices('move 2', 'move 1');
+		b.randomizer = n => n;
+		const active = b.dex.getActiveMove(move); active.willCrit = false;
+		return b.actions.getDamage(b.p1.active[0], b.p2.active[0], active);
+	};
+	for (const move of ['knockoff', 'iceshard', 'snarl']) {
+		const snow = dealt('Snow Stalker', 'snowscape', move) / dealt('Pressure', 'snowscape', move);
+		check(Math.abs(snow - 1.3) < 0.05 && dealt('Snow Stalker', 'sunnyday', move) === dealt('Pressure', 'sunnyday', move), `Snow Stalker: ${move} is x${snow.toFixed(2)} in snow, as usual without it`);
+	}
 }
 check(Object.values(Dex.species.get('weavile').abilities).includes('Snow Stalker'), 'Weavile has Snow Stalker');
 

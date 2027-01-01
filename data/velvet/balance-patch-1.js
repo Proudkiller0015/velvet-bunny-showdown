@@ -1160,8 +1160,8 @@ exports.ABILITIES = {
 	/*
 	 * Snow Stalker - Weavile's (the owner, 1 Jan 2027).
 	 *
-	 * In snow, Stealth Rock and Spikes do nothing to it, so it can hold something other than Heavy-Duty Boots next to
-	 * a snow setter. Damage only: Toxic Spikes and Sticky Web still work.
+	 * In snow its moves have Tough Claws' 1.3x, all of them, and no hazard does anything to it, so it can hold
+	 * something other than Heavy-Duty Boots next to a snow setter. Toxic Spikes and Sticky Web: touhou.js, dexterous().
 	 */
 	snowstalker: {
 		name: "Snow Stalker",
@@ -1169,13 +1169,17 @@ exports.ABILITIES = {
 			if (!effect || !['stealthrock', 'spikes', 'gmaxsteelsurge'].includes(effect.id)) return;
 			if (this.field.isWeather(['hail', 'snowscape'])) return false;
 		},
+		onBasePowerPriority: 21,
+		onBasePower() {
+			if (this.field.isWeather(['hail', 'snowscape'])) return this.chainModify([5325, 4096]);
+		},
 		flags: {},
-		rating: 1.5,
+		rating: 2.5,
 		num: -325,
 		gen: 9,
 		flavor: "It knows where everything is buried, and never leaves a track.",
-		shortDesc: "While it is snowing, this Pokemon takes no damage from entry hazards.",
-		desc: "If the weather is Snow or Hail, this Pokemon takes no damage from Stealth Rock, Spikes and G-Max Steelsurge. Toxic Spikes and Sticky Web still affect it.",
+		shortDesc: "In snow: its moves have 1.3x power, and entry hazards don't affect it.",
+		desc: "If the weather is Snow or Hail, this Pokemon's moves have their power multiplied by 1.3, and it is not affected by Stealth Rock, Spikes, Toxic Spikes, Sticky Web and G-Max Steelsurge when it comes in.",
 	},
 	/*
 	 * Polar Mantle - Articuno's.

@@ -4721,6 +4721,7 @@
 		deadlyvenom: { name: 'Deadly Venom', types: { Poison: 1.5 } },
 		volcaniccore: { name: 'Volcanic Core', types: { Fire: 1.2 } },
 		witchinghour: { name: 'Witching Hour', types: { Ghost: 1.5 } },
+		snowstalker: { name: 'Snow Stalker', weather: /^(hail|snow|snowscape)$/, all: 1.3 },
 	};
 	// How a move type does against a target's types: 2, 4 (super effective), 1, 0.5, 0...
 	function superEffectiveness(moveType, target, move) {
@@ -4853,7 +4854,9 @@
 				 * hits is damage, not power, so it is not part of this number.
 				 */
 				var boost = ABILITY_POWER[ability];
+				if (boost && boost.weather && !(this.battle && boost.weather.test(this.battle.weather || ''))) boost = null;
 				if (boost && move && out && out.modify) {
+					if (boost.all && move.category !== 'Status') out.modify(boost.all, boost.name);
 					if (boost.types && boost.types[moveType]) out.modify(boost.types[moveType], boost.name);
 					var flags = move.flags || {};
 					for (var flag in (boost.flags || {})) {

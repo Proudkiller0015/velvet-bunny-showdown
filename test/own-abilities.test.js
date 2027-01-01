@@ -64,6 +64,13 @@ console.log(`${checked} hits held against the battle, ${wrong.length} wrong`);
 if (wrong.length) console.log(wrong.slice(0, 40).join('\n'));
 assert(!wrong.length);
 
+// Snow Stalker: 1.3x on everything, in snow only.
+for (const weather of ['Snow', undefined]) {
+	const hit = ability => ai.damagePct(gen, ...[['Weavile', ability], ['Regirock', 'Run Away']].map(([s, a]) => new calc.Pokemon(gen, s, { ability: a, nature: 'Serious', evs: EVS })), 'Knock Off', new calc.Field({ weather }));
+	const ratio = hit('Snow Stalker') / hit('Run Away');
+	assert(Math.abs(ratio - (weather ? 1.3 : 1)) < 0.03, `Snow Stalker in ${weather || 'no weather'}: x${ratio.toFixed(2)}`);
+}
+
 // A move this server gave another power is read at that power, and at its own in the official formats.
 for (const move of ['Dragon Pulse', 'Dragon Rush', 'First Impression', 'Beak Blast', 'Gear Grind']) {
 	const from = ['Mew', 'Run Away'], to = ['Regirock', 'Run Away'];
