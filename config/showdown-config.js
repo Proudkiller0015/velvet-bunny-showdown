@@ -2245,6 +2245,25 @@ function saveRanks(ranks) {
 
 savedRanks = loadRanks();
 
+/*
+ * A word from the owner for one person, shown once as a popup when they are next on with their rank. Past `until` it is
+ * over, so a lost file cannot bring it back at every deploy.
+ */
+const NOTICES = [{ id: 'verahs', rank: '~', text: 'u have been promoted to global admin', until: Date.UTC(2027, 0, 15) }];
+const NOTICE_FILE = require('path').join(__dirname, 'velvet-notices.json');
+function giveNotice(user) {
+	const notice = NOTICES.find(n => n.id === user.id && n.rank === user.tempGroup && Date.now() < n.until && !n.given);
+	if (!notice || !user.connected) return;
+	notice.given = true;
+	const fs = require('fs');
+	let given = [];
+	try { given = JSON.parse(fs.readFileSync(NOTICE_FILE, 'utf8')); } catch (e) { /* none yet */ }
+	const key = `${notice.id}|${notice.text}`;
+	if (given.includes(key)) return;
+	user.popup(notice.text);
+	try { fs.writeFileSync(NOTICE_FILE, JSON.stringify([...given, key])); } catch (e) { /* once per start, then */ }
+}
+
 /**
  * Put someone's avatar on them.
  *
@@ -2979,7 +2998,7 @@ exports.startuphook = function () {
 	const owners = (process.env.PS_OWNERS || 'SlimeQueenSamantha')
 		.split(',').map(n => toID(n)).filter(n => n);
 	// Global administrators: everything short of owner.
-	const admins = (process.env.PS_ADMINS || 'Unseen Face,Keiko_Sama')
+	const admins = (process.env.PS_ADMINS || 'Unseen Face,Keiko_Sama,Verahs')
 		.split(',').map(n => toID(n)).filter(n => n);
 	// Staff who help run the place, but do not own it.
 	// Global moderators: the real staff rank below Administrator. They moderate
@@ -3108,6 +3127,7 @@ exports.startuphook = function () {
 			else {
 				lastApplied.set(user.id, now);
 			}
+			giveNotice(user);
 		}
 		// 24 Sep 2026: every id that ever connected, guests included, stayed here
 		// for good. Only connected users are looked at above, so an entry for
