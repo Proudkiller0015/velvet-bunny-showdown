@@ -93,8 +93,8 @@ const FIXED = {
 	// Special, with Desert Song's Ground moves: Flygon's own sets are physical.
 	flygonmegay: [{
 		role: 'Fast Attacker',
-		core: ['Earth Power', 'Bug Buzz', 'Draco Meteor'],
-		movepool: ['Earth Power', 'Bug Buzz', 'Draco Meteor', 'Dragon Pulse', 'Fire Blast', 'Roost', 'U-turn'],
+		core: ['Boomburst', 'Bug Buzz', 'Draco Meteor'],
+		movepool: ['Boomburst', 'Bug Buzz', 'Draco Meteor', 'Dragon Pulse', 'Fire Blast', 'Roost', 'U-turn'],
 		abilities: ['Levitate'],
 		item: 'Flygonite Y',
 		nature: 'Timid',
@@ -751,7 +751,7 @@ const TRAP_ITEMS = ['widelens', 'scopelens', 'shellbell', 'quickclaw', 'kingsroc
 // An orb that burns or poisons its holder is a trap unless the set turns the status into power or healing.
 const ORB_USERS = ['guts', 'poisonheal', 'toxicboost', 'flareboost', 'marvelscale', 'quickfeet', 'magicguard'];
 // The -ate abilities turn Normal moves into their own type: Pixilate Hyper Voice is Sylveon's STAB.
-const ATE = { pixilate: 'Fairy', aerilate: 'Flying', refrigerate: 'Ice', galvanize: 'Electric', normalize: 'Normal' };
+const ATE = { pixilate: 'Fairy', aerilate: 'Flying', refrigerate: 'Ice', galvanize: 'Electric', normalize: 'Normal', desertsong: 'Ground' };
 // Status moves that do nothing worth a turn in a real game: a stat drop on the foe, a turn spent on nothing.
 const NOT_USEFUL = ['growl', 'tailwhip', 'leer', 'sandattack', 'smokescreen', 'kinesis', 'flash', 'harden', 'withdraw', 'defensecurl',
 	'splash', 'celebrate', 'holdhands', 'charge', 'focusenergy', 'laserfocus', 'minimize', 'doubleteam', 'sweetscent', 'stringshot',

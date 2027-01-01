@@ -8,9 +8,18 @@
  * whole sets to use instead of the builder's own; without them it builds one as usual.
  */
 const FAST = { hp: 4, atk: 252, def: 0, spa: 0, spd: 0, spe: 252 };
+const CASTER = { hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 252 };
 const STAPLES = {
 	gen9rpou: [
 		{ species: 'Zamazenta', share: 0.2 },
+		// Mega Flygon Y, new on 1 Jan 2027: nobody has played it yet, so no number brings it. Boomburst is its Ground move.
+		{
+			species: 'Flygon', share: 0.15, sets: [
+				{ item: 'Flygonite Y', ability: 'Levitate', nature: 'Timid', evs: CASTER, moves: ['Boomburst', 'Bug Buzz', 'Draco Meteor', 'U-turn'] },
+				{ item: 'Flygonite Y', ability: 'Levitate', nature: 'Timid', evs: CASTER, moves: ['Boomburst', 'Bug Buzz', 'Dragon Pulse', 'Roost'] },
+				{ item: 'Flygonite Y', ability: 'Levitate', nature: 'Timid', evs: CASTER, moves: ['Boomburst', 'Bug Buzz', 'Draco Meteor', 'Fire Blast'] },
+			],
+		},
 		/*
 		 * A nudge, not a place (owner, same day: "i like its teams its original so dont fully
 		 * overwrite em"): these are considered more often - their own team of the day, and what

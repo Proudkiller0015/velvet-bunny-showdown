@@ -1,9 +1,8 @@
 'use strict';
 /**
- * Mega Flygon X, and Mega Flygon Y, which waits for its sprite (data/velvet/flygon.js).
+ * Mega Flygon X and Mega Flygon Y (data/velvet/flygon.js).
  *   node test/mega-flygon.test.js      (after `npm run setup`)
  */
-process.env.FLYGON_Y = '1'; // Y only exists in here
 const assert = require('assert');
 const { execFileSync } = require('child_process');
 const { Battle, TeamValidator, Dex } = require('pokemon-showdown');
@@ -24,11 +23,11 @@ let passed = 0;
 const test = (name, run) => { run(); passed++; console.log('  ok   ' + name); };
 const canLeave = b => !b.p2.active[0].trapped && !b.p2.activeRequest.active[0].trapped && !b.p2.activeRequest.active[0].maybeTrapped;
 
-test('X is legal from its tier up and refused below', () => {
+test('Both are legal from their tier up and refused below', () => {
 	const problems = (f, z) => TeamValidator.get(f).validateTeam([flygon(z)]) || [];
-	for (const z of [false]) {
+	for (const z of [false, true]) {
 		const order = ['gen9rpubers', 'gen9rpuuber', 'gen9rpou', 'gen9rpuu', 'gen9rpru', 'gen9rpnu'];
-		const from = { Uber: 0, UUber: 1, OU: 2 }[tiers.flygonmegax];
+		const from = { Uber: 0, UUber: 1, OU: 2 }[tiers[z ? 'flygonmegay' : 'flygonmegax']];
 		order.forEach((f, i) => assert.strictEqual(!problems(f, z).length, i <= from, `${f} ${z} ${problems(f, z)}`));
 	}
 	assert.strictEqual((TeamValidator.get('gen9rpou').validateTeam([{ ...flygon(false), item: 'Leftovers' }]) || []).length, 0, 'plain Flygon stays in OU');
@@ -94,8 +93,9 @@ test('Desert Song: Normal moves become Ground at 1.1, with STAB, and miss what f
 	b.makeChoices('move boomburst', 'move 2');
 	assert(b.p2.active[0].hp < b.p2.active[0].maxhp, 'in a real turn too');
 });
-test('without its sprite Mega Flygon Y is nowhere, and X is', () => {
-	const out = execFileSync(process.execPath, ['-e', "const Dex = require('./src/rp-dex')(); console.log([Dex.species.get('Flygon-Mega-X').exists, Dex.items.get('Flygonite X').exists, Dex.species.get('Flygon-Mega-Y').exists, Dex.items.get('Flygonite Y').exists, Dex.abilities.get('Desert Song').exists, Dex.species.get('Flygon').otherFormes].join())"], { cwd: require('path').join(__dirname, '..'), env: { ...process.env, FLYGON_Y: '' } });
-	assert.strictEqual(String(out).trim(), 'true,true,false,false,false,Flygon-Mega-X');
+test('both are in the game, and the draft that has started knows neither', () => {
+	const out = execFileSync(process.execPath, ['-e', "const Dex = require('./src/rp-dex')(); console.log([Dex.species.get('Flygon-Mega-X').exists, Dex.items.get('Flygonite X').exists, Dex.species.get('Flygon-Mega-Y').exists, Dex.items.get('Flygonite Y').exists, Dex.abilities.get('Desert Song').exists, Dex.species.get('Flygon').otherFormes].join())"], { cwd: require('path').join(__dirname, '..') });
+	assert.strictEqual(String(out).trim(), 'true,true,true,true,true,Flygon-Mega-X,Flygon-Mega-Y');
+	assert(TeamValidator.get('gen9rpdraft').validateTeam([flygon(true)]), 'not in the draft');
 });
 console.log(`${passed} passed, 0 failed`);

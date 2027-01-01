@@ -94,13 +94,18 @@ const toId = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 		assert(!set.moves.some(m => m.toLowerCase().replace(/[^a-z]/g, '') === 'supercellslam'), set.moves.join('/'));
 	}
 	assert(hands > 20, `${hands} Iron Hands sets`);
+	// Its Mega X is banned here: it gets the other stone, and every staple can be built.
+	assert.strictEqual(builder.megaStoneFor(ctx, ctx.dex.species.get('Flygon')), 'Flygonite Y');
+	for (const { species } of STAPLES.gen9rpou) {
+		assert(Array.from({ length: 10 }).some(() => builder.buildSet(ctx, ctx.dex.species.get(species), {}, Math.random, {})), `${species} gets a set`);
+	}
 	const teams = [];
 	for (const end = Date.now() + 25000; Date.now() < end && teams.length < 40;) teams.push(Teams.unpack(await builder.build('gen9rpou')));
 	const share = f => teams.filter(t => t.some(f)).length / teams.length;
-	const flygon = share(s => s.species === 'Flygon'); // Mega Flygon X is Uber since 31 Dec 2026
+	const flygon = share(s => s.species === 'Flygon'); // as Mega Y; X is Uber since 31 Dec 2026
 	const zamazenta = share(s => s.species === 'Zamazenta');
 	console.log(`${teams.length} teams: Flygon ${Math.round(100 * flygon)}%, Zamazenta ${Math.round(100 * zamazenta)}%`);
-	assert(teams.length >= 8 && zamazenta < 0.75 && flygon < 0.25);
+	assert(teams.length >= 8 && zamazenta < 0.75 && flygon < 0.65);
 	// Ten teams can miss a one-in-four by chance: that it is put on a team at all is asked of the draw.
 	assert(Array.from({ length: 300 }, () => drawStaples('gen9rpou', Math.random)).some(drawn => drawn.some(s => s.species === 'Zamazenta')));
 	for (const t of teams) {

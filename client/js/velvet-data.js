@@ -234,6 +234,14 @@
 		builder: 'background-image:url(#SPRITES#flygon-megax.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
 		shinyBuilder: 'background-image:url(#SPRITES#flygon-megax-shiny.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
 	};
+	// Mega Flygon Y (1 Jan 2027): the same; its back waits for one of its own too.
+	ART.flygonmegay = {
+		still: { front: ['flygon-megay.png', 128, 128], back: ['flygon-megay-back.png', 128, 128] },
+		shiny: { still: { front: ['flygon-megay-shiny.png', 128, 128], back: ['flygon-megay-back-shiny.png', 128, 128] } },
+		icon: 'flygon-megay-icon.png',
+		builder: 'background-image:url(#SPRITES#flygon-megay.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
+		shinyBuilder: 'background-image:url(#SPRITES#flygon-megay-shiny.png);background-size:104px 104px;background-position:6px 0px;background-repeat:no-repeat;',
+	};
 	// Makuro and Raishin (data/velvet/abyss-shrine.js): pixelized from the owner's art
 	// onto standard 96x96 canvases, standing where a gen 5 sprite stands. The back is
 	// the front turned round until a real back view is drawn.
@@ -558,7 +566,7 @@
 			battleOnly: "Minior",
 			tier: "UUBL",
 		},
-		// Mega Flygon X (data/velvet/flygon.js).
+		// Mega Flygon X and Y (data/velvet/flygon.js).
 		flygonmegax: {
 			num: 330,
 			name: "Flygon-Mega-X",
@@ -575,6 +583,23 @@
 			isMega: true,
 			battleOnly: "Flygon",
 			tier: "Uber",
+		},
+		flygonmegay: {
+			num: 330,
+			name: "Flygon-Mega-Y",
+			baseSpecies: "Flygon",
+			forme: "Mega-Y",
+			types: ["Bug", "Dragon"],
+			baseStats: { hp: 80, atk: 129, def: 60, spa: 165, spd: 60, spe: 126 },
+			abilities: { 0: "Desert Song" },
+			heightm: 2,
+			weightkg: 82,
+			color: "Green",
+			eggGroups: ["Bug", "Dragon"],
+			requiredItem: "Flygonite Y",
+			isMega: true,
+			battleOnly: "Flygon",
+			tier: "OU",
 		},
 
 		// Reachable only by a Nuzleaf fainting with a Broken Pact, so the

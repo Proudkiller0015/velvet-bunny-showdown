@@ -31,6 +31,12 @@ const { presetsFor } = require('./presets');
 
 // Moves whose damage the calculator cannot give from two Pokemon alone (they answer a hit, or always KO).
 const NO_CALC_POWER = new Set(['Counter', 'Mirror Coat', 'Metal Burst', 'Comeuppance', 'Bide', 'Fissure', 'Guillotine', 'Horn Drill', 'Sheer Cold', 'Beat Up', 'Present', 'Fling', 'Spit Up', 'Final Gambit']);
+/** The move with another type or category, in its overrides as well: the calculator clones it again and reads them there. */
+function changed(move, to) {
+	const copy = move.clone();
+	copy.overrides = { ...copy.overrides, ...to };
+	return Object.assign(copy, to);
+}
 /** This server's own data for a move, for what the calculator has never heard of. */
 function velvetMove(name) {
 	try {
@@ -385,6 +391,7 @@ const CALC_ABILITY = {
 	'Prescience': 'Magic Guard', 'Liquid Body': 'Water Absorb', 'Static Needles': 'Volt Absorb', 'Ribbon Hymn': 'Pixilate',
 	'Mudflat Ambush': 'Volt Absorb', 'Colossus Unbound': 'Mold Breaker',
 	"Reinvigorated Fleece": 'Mold Breaker', // and Fluffy: CALC_ABILITY_HIT
+	'Desert Song': 'Tinted Lens', // and its Ground moves: damagePct()
 	// Funerfly's (data/velvet/collab.js): the counter is no damage, its Technician is.
 	'Qliphoth Counter': 'Technician',
 	// Sakuya's (data/velvet/touhou.js): Sharpness's 1.5x, plus a priority the calculator has no use for.
@@ -1362,6 +1369,13 @@ class BattleAI {
 				if (known && known.type === 'Bird') birdMove = true;
 				if (known && known.basePower > 0) move = new calc.Move(gen, moveName, { overrides: { basePower: known.basePower, type: known.type === 'Bird' ? 'Normal' : known.type, category: known.category, flags: { ...(known.flags || {}) }, priority: known.priority || 0, target: known.target || 'normal' } });
 			}
+			// A move the calculator does know, at the power it has here: RP's Dragon Pulse is 100, not 85, and 28 more (1 Jan 2027).
+			else if (move.bp && !this.cfg.naive && /^gen9rp/.test(this.format || '') && !POWER_LIKE[move.name]) {
+				const known = velvetMove(moveName);
+				if (known && known.basePower && known.basePower !== move.bp && !known.basePowerCallback && known.type === move.type) {
+					move = new calc.Move(gen, moveName, { overrides: { basePower: known.basePower } });
+				}
+			}
 			/*
 			 * Fixed damage: Seismic Toss, Night Shade, Super Fang, Ruination... have no
 			 * base power, and returning 0 for them made a Blissey or a Ting-Lu think it
@@ -1436,7 +1450,7 @@ class BattleAI {
 				if (move.name === 'Peck of Sin' && attacker.name === 'Punibird-Angry') scale *= 6;
 				if (String(attacker.ability || '') === 'Dear Friends' && defender.velvetGift) scale *= 1.3;
 				if (move.name === 'Arcana Slave') {
-					if (attacker.stats && attacker.stats.atk > attacker.stats.spa) { move = move.clone(); move.category = 'Physical'; }
+					if (attacker.stats && attacker.stats.atk > attacker.stats.spa) move = changed(move, { category: 'Physical' });
 					if (attacker.name !== 'Hatrequeen-Hatred') scale *= 0.5;
 				}
 				if (move.name === "Witch's Snatch") {
@@ -1519,14 +1533,21 @@ class BattleAI {
 					return s;
 				};
 				const best = TYPE_CHOOSERS[move.name].reduce((a, b) => (score(b) > score(a) ? b : a));
-				if (best !== move.type) { move = move.clone(); move.type = best; }
+				if (best !== move.type) move = changed(move, { type: best });
 			}
 			// Dragonize (Mega Feraligatr) is newer than the calculator: the retype and its 1.3x are done here.
 			let dragonize = 1;
 			if (String(attacker.ability || '') === 'Dragonize' && move.type === 'Normal' && !move.isZ && !move.isMax && !NO_TYPE_CHANGE.has(move.name)) {
-				move = move.clone();
-				move.type = 'Dragon';
+				move = changed(move, { type: 'Dragon' });
 				dragonize = 1.3;
+			}
+			// Desert Song (Mega Flygon Y): Normal moves are Ground at 1.1x, and Ground moves get STAB without the type.
+			if (hitter === 'Desert Song') {
+				if (move.type === 'Normal' && !move.isZ && !move.isMax && !NO_TYPE_CHANGE.has(move.name)) {
+					move = changed(move, { type: 'Ground' });
+					scale *= 1.1;
+				}
+				if (move.type === 'Ground' && !(attacker.types || []).includes('Ground') && attacker.teraType !== 'Ground') scale *= 1.5;
 			}
 			if (birdMove) {
 				defender = retype(defender, ['Water']);
@@ -1539,10 +1560,13 @@ class BattleAI {
 			}
 			const result = calc.calculate(gen, attacker, defender, move, field);
 			const dmg = result.damage;
+			// A move that hits more than once has a list for every hit. Averaged as one it counted a single hit:
+			// Dragon Darts at half, Surging Strikes at a third (1 Jan 2027).
+			const hits = Array.isArray(dmg) && Array.isArray(dmg[0]) && !this.cfg.naive ? dmg.length : 1;
 			const rolls = Array.isArray(dmg) ? dmg.flat().filter(n => typeof n === 'number') : [dmg];
 			if (!rolls.length) return 0;
 			if (!this.cfg.naive) scale *= ownAbilities(gen, hitter, guard, move, attacker, defender, field);
-			let avg = birdStab * charged * scale * dragonize * typeChangerBoost(attacker, move, result) * rolls.reduce((a, b) => a + b, 0) / rolls.length;
+			let avg = birdStab * charged * scale * dragonize * typeChangerBoost(attacker, move, result) * hits * rolls.reduce((a, b) => a + b, 0) / rolls.length;
 			// Glitched Data: a hit takes at most a quarter of its maximum HP, unless the attacker ignores abilities.
 			if (String(defender.ability || '') === 'Glitched Data' && !/^(Mold Breaker|Teravolt|Turboblaze)$/.test(String(attacker.ability || ''))) {
 				avg = Math.min(avg, Math.floor(defender.maxHP() / 4));

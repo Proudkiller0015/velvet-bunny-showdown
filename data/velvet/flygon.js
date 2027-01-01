@@ -7,12 +7,9 @@
  *                   its Ground moves get STAB although it is no Ground type ("so triple stab"), and its
  *                   Normal moves become Ground at 1.1x power
  *
- * X's pictures are the designer's own. Insurgence's Mega Flygon is another one, "Flygon-Mega".
+ * Both have the designer's own pictures (Y's came on 1 Jan 2027). Insurgence's Mega Flygon is another one, "Flygon-Mega".
  *
- * The owner wants Desert Song's Boomburst as strong as it is, and Y in OU once it is out.
- * Y WAITS FOR ITS SPRITE (the owner: "add it in the files with the ability, once we have a sprite we
- * add it in"). Until then it is in no list and its stone does not exist. To let it out: `ready: true`
- * below, and in client/js/velvet-data.js its pictures in ART and its row in SPECIES, both like X's.
+ * The owner wants Desert Song's Boomburst as strong as it is, and Y in OU.
  */
 
 const ABILITY = 'Desert Song';
@@ -25,8 +22,7 @@ const DESIGNS = [
 		tier: 'Uber', text: 'ability Arena Trap',
 	},
 	{
-		id: 'flygonmegay', name: 'Flygon-Mega-Y', forme: 'Mega-Y', stone: 'Flygonite Y', stoneId: 'flygonitey', num: 3028,
-		ready: typeof process !== 'undefined' && !!process.env && process.env.FLYGON_Y === '1', // for its test (the calculator has no process)
+		id: 'flygonmegay', name: 'Flygon-Mega-Y', forme: 'Mega-Y', stone: 'Flygonite Y', stoneId: 'flygonitey', num: 3028, ready: true,
 		types: ['Bug', 'Dragon'], ability: ABILITY,
 		baseStats: { hp: 80, atk: 129, def: 60, spa: 165, spd: 60, spe: 126 },
 		tier: 'OU', text: "ability Desert Song (resisted moves deal double damage, Ground moves get STAB, and Normal moves become Ground at 1.1x power)",

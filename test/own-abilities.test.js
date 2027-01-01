@@ -26,6 +26,7 @@ function inBattle(from, to, name) {
 	const move = b.dex.getActiveMove(name);
 	b.setActiveMove(move, a, d);
 	b.singleEvent('ModifyType', a.getAbility(), a.abilityState, a, d, move, move);
+	if (from[1] === 'Desert Song') b.singleEvent('ModifyMove', a.getAbility(), a.abilityState, a, d, move, move); // its STAB for Ground moves
 	move.willCrit = false;
 	b.randomizer = n => n;
 	return b.actions.getDamage(a, d, move) || 0;
@@ -62,6 +63,44 @@ for (const [table, hitting] of [[OWN_HIT, true], [OWN_TAKEN, false]]) {
 console.log(`${checked} hits held against the battle, ${wrong.length} wrong`);
 if (wrong.length) console.log(wrong.slice(0, 40).join('\n'));
 assert(!wrong.length);
+
+// A move this server gave another power is read at that power, and at its own in the official formats.
+for (const move of ['Dragon Pulse', 'Dragon Rush', 'First Impression', 'Beak Blast', 'Gear Grind']) {
+	const from = ['Mew', 'Run Away'], to = ['Regirock', 'Run Away'];
+	const real = inBattle(from, to, move), bot = byBot(from, to, move) * new calc.Pokemon(gen, 'Regirock', { evs: EVS }).maxHP() / 100;
+	assert(Math.abs(bot / (move === 'Gear Grind' ? 2 : 1) - real * 0.925) <= Math.max(3, real * 0.04), `${move}: bot ${bot.toFixed(0)}, battle ${real}`);
+}
+// Every hit of a move that has more than one counts.
+for (const [move, hits] of [['Dragon Darts', 2], ['Surging Strikes', 3], ['Triple Axel', 3], ['Bullet Seed', 3]]) {
+	const [a, d] = ['Mew', 'Regirock'].map(s => new calc.Pokemon(gen, s, { ability: 'Run Away', nature: 'Serious', evs: EVS }));
+	const result = calc.calculate(gen, a, d, new calc.Move(gen, move));
+	assert.strictEqual(result.damage.length, hits, `${move} is ${hits} lists`);
+	const mid = result.range().reduce((x, y) => x + y) / 2, bot = ai.damagePct(gen, a, d, move, new calc.Field()) * d.maxHP() / 100;
+	assert(Math.abs(bot - mid) <= 3, `${move}: bot ${bot.toFixed(0)}, really ${mid}`);
+}
+ai.setFormat('gen9ou');
+const official = byBot(['Mew', 'Run Away'], ['Regirock', 'Run Away'], 'Dragon Pulse');
+ai.setFormat(FORMAT);
+assert(Math.abs(byBot(['Mew', 'Run Away'], ['Regirock', 'Run Away'], 'Dragon Pulse') / official - 100 / 85) < 0.03, 'official formats keep the official power');
+
+// Mega Flygon Y's Desert Song: Normal moves are Ground at 1.1x, Ground gets STAB, what is resisted counts double.
+for (const other of ['Slowbro', 'Regirock', 'Breloom', 'Gengar', 'Skarmory', 'Flygon']) {
+	for (const move of ['Boomburst', 'Earth Power', 'Hyper Voice', 'Bug Buzz', 'Fire Blast', 'Dragon Pulse', 'Giga Drain']) {
+		const real = inBattle(['Flygon-Mega-Y', 'Desert Song'], [other, 'Run Away'], move);
+		const mega = dex.species.get('Flygon-Mega-Y');
+		const from = new calc.Pokemon(gen, 'Flygon', { ability: 'Desert Song', nature: 'Serious', evs: EVS, overrides: { types: mega.types, baseStats: mega.baseStats } });
+		const to = new calc.Pokemon(gen, other, { ability: 'Run Away', nature: 'Serious', evs: EVS });
+		const bot = ai.damagePct(gen, from, to, move, new calc.Field()) * to.maxHP() / 100;
+		// The battle gives its highest roll, the bot the average of them (0.925 of it).
+		assert(Math.abs(bot - real * 0.925) <= Math.max(3, real * 0.04), `Desert Song ${move} into ${other}: bot ${bot.toFixed(0)}, battle ${real}`);
+	}
+}
+
+// Dragonize: into a Steel type and a Dragon, where the type decides.
+for (const other of ['Regirock', 'Registeel', 'Garchomp', 'Gengar']) {
+	const real = inBattle(['Mew', 'Dragonize'], [other, 'Run Away'], 'Hyper Voice'), bot = byBot(['Mew', 'Dragonize'], [other, 'Run Away'], 'Hyper Voice') * new calc.Pokemon(gen, other, { evs: EVS }).maxHP() / 100;
+	assert(Math.abs(bot - real * 0.925) <= Math.max(3, real * 0.04), `Dragonize Hyper Voice into ${other}: bot ${bot.toFixed(0)}, battle ${real}`);
+}
 
 // Mold Breaker goes past them, Regigigas's own kind too.
 for (const breaker of ['Mold Breaker', 'Colossus Unbound']) {

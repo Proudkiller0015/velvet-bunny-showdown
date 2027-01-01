@@ -991,9 +991,6 @@ class TeamBuilder {
 		if (ctx.stones) return ctx.stones[species.id] || null;
 		if (!this.megaStonesWork(ctx)) return null;
 		const base = species.baseSpecies || species.name;
-		const forme = (species.otherFormes || []).find(name => name.includes('-Mega'));
-		if (!forme) return null;
-
 		/*
 		 * `Past` is not `no`.
 		 *
@@ -1005,8 +1002,10 @@ class TeamBuilder {
 		 */
 		const past = !ctx.format.fanGame || ctx.validator.ruleTable.has('+tag:past');
 		const barred = mark => mark && !(past && mark === 'Past');
-		const mega = ctx.dex.species.get(forme);
-		if (!mega.exists || barred(mega.isNonstandard)) return null;
+		// The first of its Megas this format allows: with X banned, Flygon kept being handed the X stone and never got onto a team (1 Jan 2027).
+		const mega = (species.otherFormes || []).filter(name => name.includes('-Mega')).map(name => ctx.dex.species.get(name))
+			.find(m => m.exists && !barred(m.isNonstandard) && !ctx.validator.ruleTable.isBannedSpecies(m));
+		if (!mega) return null;
 
 		for (const item of ctx.dex.items.all()) {
 			if (!item.exists || !item.megaStone || barred(item.isNonstandard)) continue;
@@ -1022,7 +1021,7 @@ class TeamBuilder {
 			const target = item.megaStone;
 			const matches = typeof target === 'string' ?
 				(target === mega.name || item.megaEvolves === base) :
-				!!(target && (target[base] || target[species.name]));
+				!!target && [target[base], target[species.name]].includes(mega.name);
 			if (matches) return item.name;
 		}
 		return null;
