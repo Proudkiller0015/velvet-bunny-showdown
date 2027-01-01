@@ -1,0 +1,12 @@
+{
+	"id": "gen6randombattle-4-tqz52s",
+	"format": "[Gen 6] Random Battle",
+	"players": [
+		"Bunny Normal",
+		"0p9o9i8"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Normal\n|j|☆0p9o9i8\n|t:|1798829288\n|gametype|singles\n|badge|p1|gold|gen6randombattle|1-1\n|badge|p2|silver|gen6randombattle|2-2\n|player|p1|Bunny Normal|bunny.png|1211\n|player|p2|0p9o9i8|266|1178\n|gen|6\n|tier|[Gen 6] Random Battle\n|rated|\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level\n|\n|t:|1798829289\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Gourgeist|Gourgeist-Super, L87, F|100/100\n|switch|p2a: Deoxys|Deoxys-Speed, L81|100/100\n|-ability|p2a: Deoxys|Pressure\n|-item|p2a: Deoxys|Focus Sash|[from] ability: Frisk|[of] p1a: Gourgeist\n|turn|1\n|c|☆Bunny Normal|Good luck! Playing on **normal**.\n|\n|t:|1798829319\n|move|p2a: Deoxys|Knock Off|p1a: Gourgeist\n|-supereffective|p1a: Gourgeist\n|-damage|p1a: Gourgeist|65/100\n|-enditem|p1a: Gourgeist|Leftovers|[from] move: Knock Off|[of] p2a: Deoxys\n|move|p1a: Gourgeist|Seed Bomb|p2a: Deoxys\n|-damage|p2a: Deoxys|58/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798829322\n|move|p1a: Gourgeist|Shadow Sneak|p2a: Deoxys\n|-supereffective|p2a: Deoxys\n|-damage|p2a: Deoxys|16/100\n|move|p2a: Deoxys|Psycho Boost|p1a: Gourgeist\n|-damage|p1a: Gourgeist|16/100\n|-unboost|p2a: Deoxys|spa|2\n|\n|upkeep\n|turn|3\n|\n|t:|1798829329\n|move|p1a: Gourgeist|Shadow Sneak|p2a: Deoxys\n|-supereffective|p2a: Deoxys\n|-damage|p2a: Deoxys|0 fnt\n|faint|p2a: Deoxys\n|\n|upkeep\n|\n|t:|1798829349\n|switch|p2a: Kricketune|Kricketune, L98, M|100/100\n|turn|4\n|\n|t:|1798829353\n|switch|p1a: Volcanion|Volcanion, L79|100/100\n|move|p2a: Kricketune|Sticky Web|p1a: Volcanion\n|-sidestart|p1: Bunny Normal|move: Sticky Web\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798829359
+}
