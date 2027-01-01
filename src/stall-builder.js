@@ -175,7 +175,9 @@ function profile(dex, species, { learn, mega = null, eviolite = true } = {}) {
 	if (toID(ability) === 'caretaker') jobs.cleric = jobs.cleric.filter(id => !['healbell', 'aromatherapy'].includes(id));
 	// Attacks: the best few by stall worth. Unlearnable ones are skipped before the costly check.
 	const attacks = [...pool].map(id => dex.moves.get(id))
-		.filter(m => m.exists && !m.isNonstandard && !m.isZ && !m.isMax && m.category !== 'Status' && (m.basePower >= 50 || FIXED_DAMAGE.includes(m.id)) && !RS.selfDrop(m) && !m.id.startsWith('hiddenpower'))
+		.filter(m => m.exists && !m.isNonstandard && !m.isZ && !m.isMax && m.category !== 'Status' && (m.basePower >= 50 || FIXED_DAMAGE.includes(m.id)) && !RS.selfDrop(m) && !m.id.startsWith('hiddenpower') &&
+			// (The owner, 1 Jan 2027: a Registeel with Steel Roller, which fails with no terrain up.)
+			RS.usefulMove(dex, m) && !RS.AWKWARD.includes(m.id))
 		.map(m => [m, attackWorth(body, m, b)])
 		.sort((x, y) => y[1] - x[1])
 		.filter(([m]) => can(m.id)).slice(0, 8);

@@ -228,7 +228,8 @@ function buffedTable(dex, base) {
 			const physical = attacks.filter(m => m.category === 'Physical').length >= attacks.length / 2;
 			const side = physical ? 'Physical' : 'Special';
 			const fits = m => {
-				if (pool.some(p => p.id === m.id)) return false;
+				// Steel Roller fails with no terrain up, whatever its power.
+				if (m.id === 'steelroller' || pool.some(p => p.id === m.id)) return false;
 				// No filler: an attack only if it would actually be picked - real power, or
 				// priority, a switch, or Knock Off. (Adding every learnable move is how weak
 				// moves like Bite or Flame Charge end up crowding out good ones.)

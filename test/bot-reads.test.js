@@ -56,4 +56,13 @@ assert.strictEqual(later('Electro Shot', 'Leftovers'), true);
 assert.strictEqual(later('Electro Shot', 'Leftovers', 'Stamina', 'Rain'), false);
 assert.strictEqual(later('Solar Beam', '', 'Blaze', 'Sun'), false);
 assert.strictEqual(later('Flash Cannon', ''), false);
+
+// Steel Roller fails with no terrain up (the owner, 1 Jan 2027: "bot gave registeel STEELROLLER"): in no set, and not clicked.
+const roller = fixed('Registeel', 'Leftovers', 'Clear Body', ['Steel Roller', 'Stealth Rock', 'Toxic', 'Rest']);
+assert(roller.moves.length === 4 && !roller.moves.includes('Steel Roller'), JSON.stringify(roller));
+const { Teams, Dex } = require('pokemon-showdown');
+const wall = require('../src/stall-builder').profile(Dex.forFormat('gen9rpou'), Dex.forFormat('gen9rpou').species.get('Registeel'));
+assert(wall.attacks.length && !wall.attacks.some(([m]) => m.id === 'steelroller'), 'nor on a stall team');
+const random = Teams.getGenerator('gen9rprandombattle', [1, 2, 3, 4]);
+for (let i = 0; i < 250; i++) for (const set of random.getTeam()) assert(!set.moves.some(m => /^steel ?roller$/i.test(m)), `RP Random Battle: ${set.species}`);
 console.log('bot reads: all checks passed');

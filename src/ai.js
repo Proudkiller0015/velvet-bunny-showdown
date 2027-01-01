@@ -4266,6 +4266,8 @@ class BattleAI {
 				 * move's damage still looked like the best number on the board,
 				 * because nothing in the scoring knew it would not happen at all.
 				 */
+				// Steel Roller fails with no terrain up (a Forretress clicked it six times); some fan games' takes weather too.
+				if (this.cfg.sanity !== false && data && data.id === 'steelroller' && !state.terrain && !(aiDex.fanGame() && state.weather)) score = -35;
 				// It came in on turn N (the switch line follows |turn|N), so turn N+1 is its first move -
 				// the test used to be "after turn N", which made Fake Out fail on its one good turn too.
 				if (this.cfg.sanity !== false && data && /^(fakeout|firstimpression|matblock)$/.test(data.id) &&

@@ -791,7 +791,7 @@ function chargeSkipped(dex, moveId, item, ability, weather = '') {
 }
 function usefulMove(dex, move, options = {}) {
 	const { gameType = 'singles' } = options;
-	if (!move || !move.exists) return false;
+	if (!move || !move.exists || FAILS_ALONE.includes(move.id)) return false;
 	if (move.category !== 'Status') {
 		// A charge turn with no Power Herb or weather to skip it is a free turn for the foe (Fly, Dig, Sky Attack).
 		if (move.flags && move.flags.charge && !CHARGE_OK.includes(move.id) && !(options.skips && options.skips(move.id))) return false;
@@ -1428,6 +1428,6 @@ function buildSet(dex, name, { role = null, rng = Math.random, level = 100, allo
 module.exports = {
 	roleSets, buildSet, pickMoves, chooseTera, itemFor, spreadFor, learnable, attackValue, coverageGain,
 	threatGain, priorityValue, selfDrop, hitOn, STRONG_PRIORITY, ONE_USE,
-	setProblems, repairSet, usefulMove, chargeSkipped, isStab, inferRole, sideOf, archetypeFit, ivsFor, scarfPays, CHOICE_ITEMS, TRAP_ITEMS,
+	setProblems, repairSet, usefulMove, chargeSkipped, AWKWARD, isStab, inferRole, sideOf, archetypeFit, ivsFor, scarfPays, CHOICE_ITEMS, TRAP_ITEMS,
 	SETUP, RECOVERY, HAZARDS, PIVOTS, STATUS, UTILITY, BULKY_ROLES, SETUP_ROLES, SUPPORT_ROLES,
 };
