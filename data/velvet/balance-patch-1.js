@@ -1158,6 +1158,26 @@ exports.ABILITIES = {
 		desc: "Pokemon making contact with this Pokemon lose 1/8 of their maximum HP, rounded down, and have a 30% chance to be paralyzed. This Pokemon is immune to Electric-type moves and restores 1/4 of its maximum HP, rounded down, when hit by one.",
 	},
 	/*
+	 * Snow Stalker - Weavile's (the owner, 1 Jan 2027).
+	 *
+	 * In snow, Stealth Rock and Spikes do nothing to it, so it can hold something other than Heavy-Duty Boots next to
+	 * a snow setter. Damage only: Toxic Spikes and Sticky Web still work.
+	 */
+	snowstalker: {
+		name: "Snow Stalker",
+		onDamage(damage, target, source, effect) {
+			if (!effect || !['stealthrock', 'spikes', 'gmaxsteelsurge'].includes(effect.id)) return;
+			if (this.field.isWeather(['hail', 'snowscape'])) return false;
+		},
+		flags: {},
+		rating: 1.5,
+		num: -325,
+		gen: 9,
+		flavor: "It knows where everything is buried, and never leaves a track.",
+		shortDesc: "While it is snowing, this Pokemon takes no damage from entry hazards.",
+		desc: "If the weather is Snow or Hail, this Pokemon takes no damage from Stealth Rock, Spikes and G-Max Steelsurge. Toxic Spikes and Sticky Web still affect it.",
+	},
+	/*
 	 * Polar Mantle - Articuno's.
 	 *
 	 * Ice/Flying's whole problem is Rock: a quarter of its HP to Stealth Rock on
@@ -2028,6 +2048,7 @@ const ABILITY_GRANTS = {
 	leavanny: 'Sharpness', // the owner, 30 Dec 2026
 	swampert: 'Regenerator', // the owner, 30 Dec 2026
 	gengar: 'Levitate', // as it had before Generation 7 (the owner, 30 Dec 2026)
+	weavile: 'Snow Stalker', // the owner, 1 Jan 2027
 	flygon: 'Dragonize', // a Dragon-type Boomburst (the owner, 30 Dec 2026)
 	darmanitan: 'Zen Sanctum',
 	plusle: 'Motor Drive',

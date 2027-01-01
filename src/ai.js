@@ -2578,6 +2578,7 @@ class BattleAI {
 		const { list, unknown } = this.foeRemaining(state);
 		const each = (types, ability, item) => {
 			if (item === 'heavydutyboots' || ability === 'magicguard') return 0;
+			if (ability === 'snowstalker' && /snow|hail/i.test(String(state.weather || ''))) return 0;
 			const grounded = !types.includes('Flying') && ability !== 'levitate' && item !== 'airballoon';
 			if (move.name === 'Stealth Rock') {
 				let mult = 1;
@@ -3395,6 +3396,7 @@ class BattleAI {
 		const item = String((entry && entry.item) || '').toLowerCase().replace(/[^a-z]/g, '');
 		const ability = String((entry && (entry.ability || entry.baseAbility)) || '').toLowerCase().replace(/[^a-z]/g, '');
 		if (item === 'heavydutyboots' || ability === 'magicguard') return 0;
+		if (ability === 'snowstalker' && /snow|hail/i.test(String(state.weather || ''))) return 0;
 		const types = (mon && mon.types) || [];
 		const dex = PkmnDex.forGen(gen.num);
 		let pct = 0;

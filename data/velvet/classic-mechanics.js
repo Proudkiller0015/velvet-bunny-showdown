@@ -223,6 +223,16 @@ exports.moves = (data) => {
 	if (data.magmastorm) data.magmastorm = { ...data.magmastorm, accuracy: 85 };
 	// Dragon Rush: 100 power and 75% accuracy up to 110 and 85% (the owner, 31 Dec 2026).
 	if (data.dragonrush) data.dragonrush = { ...data.dragonrush, basePower: 110, accuracy: 85 };
+	// Triple Axel: one accuracy check for all three hits (the owner, 1 Jan 2027). They used to miss one by one, so
+	// all three landed 73% of the time.
+	if (data.tripleaxel) {
+		data.tripleaxel = {
+			...data.tripleaxel,
+			multiaccuracy: undefined,
+			shortDesc: "Hits 3 times. Power rises with each hit. Accuracy is checked once.",
+			desc: "Hits three times. Power increases to 40 for the second hit and 60 for the third. Accuracy is checked once, before the first hit: if it lands, all three do. If one of the hits breaks the target's substitute, it will take damage for the remaining hits.",
+		};
+	}
 	// Power buffs (the owner, 10 Oct 2026): Dragon Pulse 85 -> 100, Icy Wind 55 -> 60, and the
 	// three all-stat moves - Ancient Power, Ominous Wind, Silver Wind - 60 -> 70.
 	for (const [id, power] of Object.entries({ dragonpulse: 100, icywind: 60, ancientpower: 70, ominouswind: 70, silverwind: 70 })) {
@@ -297,4 +307,4 @@ const Z_STATUS = {
 exports.Z_STATUS = Z_STATUS;
 
 // For the client's move descriptions (scripts/build-buffs.js): every move this file changes.
-exports.CHANGED_MOVES = ['punishment', 'bellydrum', 'rest', 'sleeptalk', 'hyperbeam', 'gigaimpact', 'blastburn', 'frenzyplant', 'hydrocannon', 'rockwrecker', 'roaroftime', 'prismaticlaser', 'eternabeam', 'meteorassault', 'magmastorm', 'dragonrush', 'wickedblow', 'twister', 'explosion', 'selfdestruct', 'mistyexplosion', 'dragonpulse', 'icywind', 'ancientpower', 'ominouswind', 'silverwind'];
+exports.CHANGED_MOVES = ['punishment', 'bellydrum', 'rest', 'sleeptalk', 'hyperbeam', 'gigaimpact', 'blastburn', 'frenzyplant', 'hydrocannon', 'rockwrecker', 'roaroftime', 'prismaticlaser', 'eternabeam', 'meteorassault', 'magmastorm', 'dragonrush', 'tripleaxel', 'wickedblow', 'twister', 'explosion', 'selfdestruct', 'mistyexplosion', 'dragonpulse', 'icywind', 'ancientpower', 'ominouswind', 'silverwind'];

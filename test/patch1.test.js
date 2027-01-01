@@ -163,6 +163,25 @@ check(Dex.moves.get('craghammer').accuracy === 100 && Dex.moves.get('craghammer'
 }
 check(Object.values(Dex.species.get('stunfiskgalar').abilities).includes('Mudflat Ambush'), 'Galarian Stunfisk has it too');
 
+// Snow Stalker: in snow, Stealth Rock and Spikes don't hurt Weavile; Toxic Spikes still poison it.
+{
+	const lost = weather => {
+		const b = battle(
+			[{ species: 'Blissey', ability: 'Natural Cure', moves: ['splash', weather] }, { species: 'Weavile', ability: 'Snow Stalker', moves: ['splash'] }],
+			[{ species: 'Forretress', ability: 'Sturdy', moves: ['stealthrock', 'spikes', 'toxicspikes', 'splash'] }],
+		);
+		for (const move of ['move 1', 'move 2', 'move 3']) b.makeChoices('move 1', move);
+		b.makeChoices('move 2', 'move 4');
+		b.makeChoices('switch 2', 'move 4');
+		const mon = b.p1.active[0];
+		return { hurt: (log(b).match(/-damage\|p1a: Weavile.*\[from\] (Stealth Rock|Spikes)/g) || []).length, psn: mon.status === 'psn', name: mon.species.name };
+	};
+	const snow = lost('snowscape'), sun = lost('sunnyday');
+	check(snow.name === 'Weavile' && snow.hurt === 0 && snow.psn, 'Snow Stalker: no hazard damage in snow, Toxic Spikes still work');
+	check(sun.hurt > 0, 'and without snow they hurt as usual');
+}
+check(Object.values(Dex.species.get('weavile').abilities).includes('Snow Stalker'), 'Weavile has Snow Stalker');
+
 // Articuno: Polar Mantle sets snow and halves Rock; Aurora Squall hits both foes and never misses in snow.
 {
 	const b = battle(

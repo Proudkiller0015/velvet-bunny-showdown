@@ -218,5 +218,23 @@ for (const [id, bp] of Object.entries({ dragonrush: 110, dragonpulse: 100, icywi
 	check(Dex.moves.get(id).basePower === bp, `${Dex.moves.get(id).name} is ${bp} power`);
 }
 
+{
+	// Triple Axel: one accuracy check, so it is three hits or none.
+	const hits = ability => {
+		const seen = new Set();
+		for (let i = 0; i < 60; i++) {
+			const b = new Battle({ formatid: 'gen9rpou', seed: [i, 2, 3, 4] });
+			b.setPlayer('p1', { team: [{ species: 'Weavile', ability, moves: ['tripleaxel'], level: 50, evs: {}, ivs: {}, nature: 'Hardy' }] });
+			b.setPlayer('p2', { team: [{ species: 'Blissey', ability: 'Natural Cure', moves: ['splash'], level: 100, evs: { hp: 252, def: 252 }, ivs: {}, nature: 'Hardy' }] });
+			b.makeChoices('team 1', 'team 1');
+			b.makeChoices('move 1', 'move 1');
+			seen.add(b.log.filter(l => /^\|-damage\|p2a.*\/100$/.test(l)).length);
+		}
+		return [...seen].sort().join();
+	};
+	check(hits('Pressure') === '0,3', 'Triple Axel lands all three hits or none');
+	check(hits('Compound Eyes') === '3', 'and with Compound Eyes it always does');
+}
+
 if (failed) { console.log(`\n${failed} failed`); process.exit(1); }
 console.log('\nall passed');
