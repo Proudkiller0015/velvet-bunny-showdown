@@ -377,6 +377,8 @@ const avatarTestAt = new Map();
 const MEDALS = ['🥇 ', '🥈 ', '🥉 '];
 /** userid -> the rung they want to be matched against, or PVP for no bots. */
 const wantedRung = new Map();
+/** Who asked for Super Stockfish by name. To the matchmaking that is Stockfish: in RP OU it comes instead while it can. */
+const askedSuper = new Set();
 
 /*
  * "Allow real players" (the owner, 1 Jan 2027): a search first waits for a person, and a bot is only rung when none
@@ -781,8 +783,11 @@ exports.commands = {
 				return `<button class="button${on ? ' disabled' : ''}" name="send" value="/bot ${value}">` +
 					`${on ? '<b>' : ''}${text}${on ? '</b>' : ''}</button>`;
 			};
-			const buttons = names.map(name => pick(name, name.charAt(0).toUpperCase() + name.slice(1))).join(' ');
+			const named = askedSuper.has(user.id) && current === SUPER.rung;
+			const buttons = names.map(name => pick(name, name.charAt(0).toUpperCase() + name.slice(1))).join(' ') +
+				` <button class="button" name="send" value="/bot super">${named ? '<b>' : ''}${SUPER.name} (RP OU)${named ? '</b>' : ''}</button>`;
 			const now = current === PVP ? 'players only - no bots'
+				: named ? `<b>${SUPER.name}</b> in RP OU, Stockfish everywhere else`
 				: current ? `<b>${current}</b>`
 				: 'whoever is closest to your rating';
 			return this.sendReplyBox(
@@ -793,6 +798,16 @@ exports.commands = {
 			);
 		}
 
+		askedSuper.delete(user.id);
+		if (choice === 'super' || choice === SUPER.id) {
+			wantedRung.set(user.id, SUPER.rung);
+			askedSuper.add(user.id);
+			this.sendReply(superRung.takes(SUPER.formats[0]) ?
+				`${SUPER.name} it is. Pick RP OU and hit Battle!. In other formats, and in direct challenges, you get regular Stockfish.` :
+				`${SUPER.name} is away or busy right now: until it is back, Battle! sends regular Stockfish.`);
+			this.parse(`/msg ${BOT_BASE}, difficulty ${SUPER.rung}`);
+			return;
+		}
 		if (choice === 'anyone' || choice === 'any' || choice === 'off') {
 			wantedRung.delete(user.id);
 			return this.sendReply('You will be matched with whichever bot is closest to your rating.');
@@ -1030,7 +1045,7 @@ exports.commands = {
 
 	bothelp: [
 		`/bot - pick who the ladder should match you against.`,
-		`/bot [difficulty] - always face that rung. /bot pvp - players only, no bots.`,
+		`/bot [difficulty] - always face that rung. /bot super - Super Stockfish, in RP OU. /bot pvp - players only, no bots.`,
 		`/bot anyone - go back to matching on rating.`,
 	],
 
@@ -1368,7 +1383,7 @@ function summonBots(botIds) {
 			// wantedRung likewise kept every player who ever picked a rung. Once the
 			// server has let go of their user object (they left and did not come
 			// back) the preference goes too; the client sends it again on connect.
-			for (const id of wantedRung.keys()) if (!Users.get(id)) wantedRung.delete(id);
+			for (const id of wantedRung.keys()) if (!Users.get(id)) { wantedRung.delete(id); askedSuper.delete(id); }
 			for (const id of wantsPlayers) if (!Users.get(id)) wantsPlayers.delete(id);
 		}
 		for (const formatid of SUPER.formats) {
@@ -1968,7 +1983,7 @@ function serverHelpBox(user) {
 
 		section('Battling the bots', [
 			`Ladder formats match you against a house bot when nobody else is queuing.`,
-			`${cmd('/bot')} picks which bot: ${cmd('/bot easy')}, ${cmd('normal')}, ${cmd('hard')}, ${cmd('champion')} or ${cmd('stockfish')}. ` +
+			`${cmd('/bot')} picks which bot: ${cmd('/bot easy')}, ${cmd('normal')}, ${cmd('hard')}, ${cmd('champion')}, ${cmd('stockfish')} or, in RP OU, ${cmd('/bot super')}. ` +
 			`${cmd('/bot pvp')} for players only, ${cmd('/bot anyone')} to match on rating again.`,
 			`Tick <b>Allow real players</b> next to Battle! to look for a person first: a bot only comes when nobody did.`,
 			`You can also challenge a bot directly, in any format.`,

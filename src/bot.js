@@ -21,6 +21,9 @@ const DIFFICULTY_BLURB = {
 	stockfish: 'EXPERIMENTAL - searches its options against your likely replies. Strength comes from self-play training, so it will change over time.',
 };
 
+/** Not one of this bot's own: it plays RP OU from outside (src/super-rung.js), so it is offered next to them. */
+const SUPER_BUTTON = '<button class="button" name="send" value="/bot super">Super Stockfish (RP OU)</button>';
+
 class ShowdownBot {
 	constructor(options = {}) {
 		this.url = options.url || `ws://localhost:${process.env.PORT || 8000}/showdown/websocket`;
@@ -253,7 +256,7 @@ class ShowdownBot {
 		const pvpButton = `<button class="button" name="send" value="/bot pvp">Players only</button>`;
 		const diffButtons = BattleAI.difficulties().map(d =>
 			`<button class="button" name="send" value="/bot ${d}">` +
-			`${esc(label(d))}</button>`).join(' ');
+			`${esc(label(d))}</button>`).join(' ') + ` ${SUPER_BUTTON}`;
 
 		// Dex order matches the order the client lists formats in, so the sections
 		// come out in the order players already expect to see them.
@@ -307,9 +310,10 @@ class ShowdownBot {
 			const mark = d === current ? ' style="font-weight:bold;border:1px solid #8a2be2"' : '';
 			return `<button class="button" name="send" value="/bot ${d}"${mark}>` +
 				`${d[0].toUpperCase()}${d.slice(1)}</button>`;
-		}).join(' ');
+		}).join(' ') + ` ${SUPER_BUTTON}`;
 		const rows = BattleAI.difficulties()
-			.map(d => `<li><b>${d}</b> - ${DIFFICULTY_BLURB[d] || ''}</li>`).join('');
+			.map(d => `<li><b>${d}</b> - ${DIFFICULTY_BLURB[d] || ''}</li>`).join('') +
+			'<li><b>super stockfish</b> - the strongest one. RP OU with the Battle! button; when it is away, Stockfish comes.</li>';
 
 		const html = `<div style="padding:6px">` +
 			`<b>Pick a difficulty, then hit Battle! or challenge me in any format.</b><br/>` +
