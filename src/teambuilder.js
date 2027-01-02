@@ -197,6 +197,13 @@ function shuffled(rng, a) {
 	return out;
 }
 
+/** Abilities that make their holder resist or ignore a type: see resistGaps. */
+const TAKES = {
+	flashfire: ['Fire'], wellbakedbody: ['Fire'], heatproof: ['Fire'], waterbubble: ['Fire'], thickfat: ['Fire', 'Ice'],
+	waterabsorb: ['Water'], stormdrain: ['Water'], dryskin: ['Water'], voltabsorb: ['Electric'], lightningrod: ['Electric'], motordrive: ['Electric'],
+	levitate: ['Ground'], eartheater: ['Ground'], sapsipper: ['Grass'], purifyingsalt: ['Ghost'],
+};
+
 class TeamBuilder {
 	constructor() {
 		// Each cached format context costs roughly 4MB (its own TeamValidator, a
@@ -2176,6 +2183,34 @@ class TeamBuilder {
 	}
 
 	/**
+	 * What a team pays for the attacking types nobody on it resists ("brought 0 fire resist", the owner, 2 Jan 2027:
+	 * Iron Treads and Mega Meganium weak to it, and nothing to send in). Worse when two or more are weak to it as well.
+	 * Abilities that take the type count, and a Mega Stone's holder counts as its Mega.
+	 */
+	resistGaps(ctx, team) {
+		const dex = ctx.dex;
+		const members = team.map(set => {
+			const stone = dex.items.get(set.item).megaStone;
+			const species = dex.species.get(set.species);
+			const mega = stone && (typeof stone === 'string' ? stone : stone[species.name] || stone[species.baseSpecies]);
+			const now = mega ? dex.species.get(mega) : species;
+			return { types: now.types, ability: toID(mega ? now.abilities[0] : set.ability) };
+		});
+		let cost = 0;
+		for (const type of dex.types.names()) {
+			if (type === 'Stellar') continue;
+			let resists = 0, weak = 0;
+			for (const m of members) {
+				const mod = dex.getEffectiveness(type, m.types);
+				if ((TAKES[m.ability] || []).includes(type) || !dex.getImmunity(type, m.types) || mod < 0) resists++;
+				else if (mod > 0) weak++;
+			}
+			if (!resists) cost += weak > 1 ? 12 : weak ? 7 : 3;
+		}
+		return cost;
+	}
+
+	/**
 	 * Six sets that make a team, out of the draft.
 	 *
 	 * Sets come in usage order, so earlier ones are what the format actually
@@ -2199,7 +2234,9 @@ class TeamBuilder {
 			// A team that came out as the archetype it aimed at earns a soft rule's worth (see pickArchetype).
 			let plan = 0;
 			if (archetype) { try { plan = TeamLogic.analyze(ctx.dex, team).style === archetype ? 3 : 0; } catch (e) { plan = 0; } }
-			return logic + 20 * usage + 30 * cover + plan + rng() * 0.01;
+			let gaps = 0;
+			if (ctx.gen >= 4 && !ctx.ruleTable.has('sametypeclause')) { try { gaps = this.resistGaps(ctx, team); } catch (e) { gaps = 0; } }
+			return logic + 20 * usage + 30 * cover + plan - gaps + rng() * 0.01;
 		};
 		let team = drafted.slice(0, ctx.size);
 		let best = value(team);
