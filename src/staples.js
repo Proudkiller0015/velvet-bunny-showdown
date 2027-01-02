@@ -50,10 +50,14 @@ const ONLY = {
 			{ item: 'Life Orb', ability: 'Dauntless Shield', nature: 'Jolly', evs: FAST, moves: ['Close Combat', 'Crunch', 'Stone Edge', 'Wild Charge'] },
 			{ item: 'Leftovers', ability: 'Dauntless Shield', nature: 'Jolly', evs: { hp: 252, atk: 0, def: 4, spa: 0, spd: 0, spe: 252 }, moves: ['Iron Defense', 'Body Press', 'Crunch', 'Stone Edge'] },
 		],
+		// "mainly trick room settler and screens, either or", Gleamstalk + Lance "being an option rather than always his main set",
+		// "could run knock too" (owner, 2 Jan 2027). `slow`: only on a team with slow attackers to bring in (fitTeam).
 		Luxray: [
+			{ item: 'Light Clay', ability: 'Prankster', nature: 'Adamant', evs: BULKY, moves: ['Reflect', 'Light Screen', 'Voltaic Lance', 'Parting Shot'] },
+			{ item: 'Light Clay', ability: 'Prankster', nature: 'Adamant', evs: BULKY, moves: ['Reflect', 'Light Screen', 'Knock Off', 'Parting Shot'] },
 			{ item: 'Leftovers', ability: 'Prankster', nature: 'Adamant', evs: BULKY, moves: ['Gleamstalk', 'Voltaic Lance', 'Knock Off', 'Parting Shot'] },
-			{ item: 'Life Orb', ability: 'Prankster', nature: 'Adamant', evs: FAST, moves: ['Swords Dance', 'Voltaic Lance', 'Sucker Punch', 'Play Rough'] },
-			{ item: 'Leftovers', ability: 'Prankster', nature: 'Adamant', evs: BULKY, moves: ['Taunt', 'Voltaic Lance', 'Knock Off', 'Parting Shot'] },
+			{ slow: true, item: 'Leftovers', ability: 'Prankster', nature: 'Adamant', evs: BULKY, moves: ['Twilight Exit', 'Voltaic Lance', 'Knock Off', 'Taunt'] },
+			{ slow: true, item: 'Leftovers', ability: 'Prankster', nature: 'Adamant', evs: BULKY, moves: ['Twilight Exit', 'Voltaic Lance', 'Knock Off', 'Light Screen'] },
 		],
 		Raichu: [
 			{ item: 'Raichunite X', ability: 'Lightning Rod', nature: 'Jolly', evs: FAST, moves: ['Voltaic Lance', 'Play Rough', 'Knock Off', 'Extreme Speed'] },
@@ -67,6 +71,10 @@ const ONLY = {
 	},
 };
 const onlySets = (formatId, species) => (ONLY[formatId] || {})[species] || null;
+
+/** Niche ones the draw brought too often: the share of its draws that count ("Luxray is seen way too often for how niche it is", 2 Jan 2027). */
+const SELDOM = { gen9rpou: { Luxray: 0.25 } };
+const tooOften = (formatId, species, rng) => { const share = (SELDOM[formatId] || {})[species]; return share !== undefined && rng() >= share; };
 
 /** Whole teams of the owner's, brought as they are once in a while ("this exact team can be brought by the bot"). */
 // { format: [{ share, team: 'the export' }] }. Theirs of 31 Dec had Mega Flygon X, banned the same evening.
@@ -148,7 +156,9 @@ function drawStaples(formatId, rng) {
 /** The hand-made sets for a staple the ordinary draw brought with the same item, or null. */
 function ownSet(formatId, set, rng) {
 	const only = onlySets(formatId, set.species);
-	if (only) return only[Math.floor(rng() * only.length)];
+	// Whether the team is slow shows once it is chosen: fitTeam.
+	const plain = only && only.filter(s => !s.slow);
+	if (plain) return plain[Math.floor(rng() * plain.length)];
 	const staple = (STAPLES[formatId] || []).find(s => s.sets && s.species === set.species);
 	const sets = staple ? staple.sets.filter(s => s.item === set.item) : [];
 	return sets.length ? sets[Math.floor(rng() * sets.length)] : null;
@@ -156,6 +166,26 @@ function ownSet(formatId, set, rng) {
 
 /** Put a hand-made set on a built one, sharing nothing with the table (a special set's 0 Attack included). */
 const PERFECT = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
-const wear = (set, own) => (own ? Object.assign(set, own, { moves: own.moves.slice(), evs: { ...own.evs }, ivs: { ...PERFECT, ...own.ivs } }) : set);
+function wear(set, own) {
+	if (!own) return set;
+	const { slow, ...worn } = own;
+	return Object.assign(set, worn, { moves: own.moves.slice(), evs: { ...own.evs }, ivs: { ...PERFECT, ...own.ivs } });
+}
 
-module.exports = { BANNED_AS, STAPLES, ONLY, onlySets, WHOLE, wholeTeam, drawStaples, ownSet, wear };
+/** One that Trick Room is for: slow, and it hits. */
+function slowAttacker(set, dex) {
+	const b = dex.species.get(set.species).baseStats, hits = (set.moves || []).filter(m => dex.moves.get(m).category !== 'Status').length;
+	return b.spe <= 60 && Math.max(b.atk, b.spa) >= 100 && hits >= 2;
+}
+/** Whether this one comes as the Trick Room setter it also is: then two slow attackers come with it. */
+const setsRoom = (formatId, species, rng) => (onlySets(formatId, species) || []).some(s => s.slow) && rng() < 0.5;
+
+/** With two slow attackers next to it, a Pokemon with a Trick Room set of its own (`slow`) wears that one. */
+function fitTeam(formatId, team, dex, rng) {
+	for (const set of team) {
+		const sets = (onlySets(formatId, set.species) || []).filter(s => s.slow);
+		if (sets.length && team.filter(other => other !== set && slowAttacker(other, dex)).length >= 2) wear(set, sets[Math.floor(rng() * sets.length)]);
+	}
+}
+
+module.exports = { BANNED_AS, STAPLES, ONLY, onlySets, WHOLE, wholeTeam, drawStaples, ownSet, tooOften, slowAttacker, setsRoom, fitTeam, wear };

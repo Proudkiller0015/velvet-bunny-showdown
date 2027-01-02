@@ -52,7 +52,7 @@ const TeamLogic = require('./team-logic');
 // How often a format's bot teams are dedicated stall (see stallTeam).
 const { stallShare } = require('./ladder-defaults');
 const WeatherPlan = require('./weather-plan');
-const { BANNED_AS, drawStaples, onlySets, ownSet, wear, wholeTeam } = require('./staples');
+const { BANNED_AS, drawStaples, fitTeam, onlySets, ownSet, setsRoom, slowAttacker, tooOften, wear, wholeTeam } = require('./staples');
 // About one built team in seven is a weather team, where the format can field one.
 const WEATHER_SHARE = 0.15;
 
@@ -2616,14 +2616,29 @@ class TeamBuilder {
 			for (const species of this.candidates(ctx, constraints, rng)) {
 				if (drafted.length >= draft) break;
 				if (drafted.some(t => ctx.dex.species.get(t.species).baseSpecies === species.baseSpecies)) continue;
+				if (tooOften(ctx.id, species.name, rng)) continue;
 				// One that is only worth it as a Mega (src/staples.js ONLY) stays home when the team has its Mega.
 				const only = onlySets(ctx.id, species.name);
 				if (only && this.gimmickOf(ctx, only[0].item) && drafted.some(t => this.gimmickOf(ctx, t.item) === this.gimmickOf(ctx, only[0].item))) continue;
 				const set = this.buildSet(ctx, species, teamHas, rng, constraints);
 				if (set) drafted.push(wear(set, ownSet(ctx.id, set, rng)));
+				if (!set || staples.length > 1 || !this.drafts(ctx, constraints) || !setsRoom(ctx.id, species.name, rng)) continue;
+				// A Trick Room setter, with two to use it.
+				const users = drafted.filter(s => s !== set && slowAttacker(s, ctx.dex)).slice(0, 2);
+				for (const other of this.candidates(ctx, constraints, rng)) {
+					if (users.length >= 2) break;
+					if (other.baseStats.spe > 60 || Math.max(other.baseStats.atk, other.baseStats.spa) < 100) continue;
+					if (drafted.some(t => ctx.dex.species.get(t.species).baseSpecies === other.baseSpecies)) continue;
+					const slow = this.buildSet(ctx, other, teamHas, rng, constraints);
+					if (!slow) continue;
+					wear(slow, ownSet(ctx.id, slow, rng));
+					if (slowAttacker(slow, ctx.dex)) { drafted.push(slow); users.push(slow); }
+				}
+				if (users.length === 2) staples.push(set, ...users.filter(s => !staples.includes(s)));
 			}
 			const chosen = this.chooseTeam(ctx, drafted, rng, constraints.archetype, staples);
 			if (this.drafts(ctx, constraints)) this.polish(ctx, chosen, rng, constraints);
+			if (this.drafts(ctx, constraints)) fitTeam(ctx.id, chosen, ctx.dex, rng);
 			if (this.drafts(ctx, constraints)) this.balloons(ctx, chosen, constraints);
 			// It also keeps its stone over a Mega drafted after it.
 			const claims = new Map(chosen.filter(s => onlySets(ctx.id, s.species) && this.gimmickOf(ctx, s.item)).map(s => [this.gimmickOf(ctx, s.item), s]));

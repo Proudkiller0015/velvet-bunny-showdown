@@ -439,6 +439,12 @@ console.log('\n--- the Stockfish reviews: moves that fail, setup into its answer
 	for (const difficulty of ['champion', 'stockfish']) {
 		check(`${difficulty}: no Reflect while Reflect is up`, pickWith({ me: 'Grimmsnarl', myMoves: ['Reflect', 'Spirit Break', 'Thunder Wave', 'Light Screen'], foe: 'Great Tusk', foeMoves: ['Headlong Rush'] },
 			difficulty, (r, s) => { s.hazards.p2 = { Reflect: 1 }; }), c => c !== 'Reflect');
+		const luxray = { me: 'Luxray', foe: 'Ferrothorn', foeMoves: ['Spikes'] };
+		const slowOnes = [1, 2].map(i => benchMon(i === 1 ? 'Ursaluna' : 'Iron Hands', ['Earthquake'], { stats: { atk: 400, def: 250, spa: 100, spd: 200, spe: 120 } }));
+		check(`${difficulty}: a screens set puts one up`, pickWith({ ...luxray, myMoves: ['Reflect', 'Light Screen', 'Voltaic Lance', 'Parting Shot'] }, difficulty), 'Reflect');
+		check(`${difficulty}: Twilight Exit for the slow attackers`, pickWith({ ...luxray, myMoves: ['Twilight Exit', 'Voltaic Lance', 'Taunt'], bench: slowOnes }, difficulty), 'Twilight Exit');
+		check(`${difficulty}: and not to end it again`, pickWith({ ...luxray, myMoves: ['Twilight Exit', 'Voltaic Lance', 'Taunt'], bench: slowOnes, trickRoom: true }, difficulty), c => c !== 'Twilight Exit');
+		check(`${difficulty}: no Twilight Exit for a fast team`, pickWith({ ...luxray, myMoves: ['Twilight Exit', 'Voltaic Lance', 'Taunt'], bench: [benchMon('Dragapult', ['Shadow Ball'], { stats: { atk: 300, def: 200, spa: 300, spd: 200, spe: 420 } })] }, difficulty), c => c !== 'Twilight Exit');
 		check(`${difficulty}: no Thunder Wave into a Ground type`, pickWith({ me: 'Clefable', myMoves: ['Thunder Wave', 'Calm Mind', 'Moonlight'], foe: 'Garchomp', foeMoves: ['Stealth Rock'] },
 			difficulty), c => c !== 'Thunder Wave');
 		check(`${difficulty}: no second Protect in a row`, pickWith({ me: 'Toxapex', myMoves: ['Protect', 'Scald', 'Recover'], foe: 'Great Tusk', foeMoves: ['Rapid Spin'] },

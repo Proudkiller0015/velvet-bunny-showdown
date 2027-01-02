@@ -2801,6 +2801,17 @@ class BattleAI {
 			if (SCREENS[move.id]) {
 				if (ours[SCREENS[move.id]]) return -30;
 				if (move.id === 'auroraveil' && !/snow|hail/i.test(String(state.weather || ''))) return -30;
+				// It went for 6, like any move nobody thought about, so a screens set never put one up (2 Jan 2027).
+				const b = (foe && foe.species && foe.species.baseStats) || null;
+				const suits = !b || move.id === 'auroraveil' || (move.id === 'reflect' ? b.atk >= b.spa : b.spa >= b.atk);
+				return suits ? 38 : 28;
+			}
+			// Trick Room and our own Twilight Exit (the same, and it leaves): for the slow attackers still on the team, or to end theirs.
+			if (move.id === 'trickroom' || move.id === 'twilightexit') {
+				const slow = ((ctx.side || {}).pokemon || []).filter(p => !/fnt/.test(p.condition || '') && p.stats &&
+					!(p.active && move.id === 'twilightexit') && p.stats.spe <= 170 && Math.max(p.stats.atk, p.stats.spa) >= 230).length;
+				if (state.trickRoom) return slow ? -30 : 30;
+				return slow >= 2 ? 30 + 5 * Math.min(3, slow) : slow ? 20 : -15;
 			}
 			const live = ctx.live;
 			if (PROTECTS.has(move.id) && live && live.lastMoveTurn === state.turn - 1 &&
@@ -4187,7 +4198,7 @@ class BattleAI {
 				// A greedy player sees status moves as "the ones that do no damage".
 				if (this.cfg.greedy) score = 2;
 				else score = foe
-					? this.statusScore(gen, name, me, this.foePokemon(gen, foe), state, incoming, { foes, field, entry, live: state.mine && state.mine['abc'[index]], movesFirst, ...stallCtx })
+					? this.statusScore(gen, name, me, this.foePokemon(gen, foe), state, incoming, { foes, field, entry, side: request.side, live: state.mine && state.mine['abc'[index]], movesFirst, ...stallCtx })
 					: 5;
 				// Nothing set up on the turn we are knocked out ever gets used.
 				// (Except Protect with a Wish landing this turn: that is the whole point of it.)
