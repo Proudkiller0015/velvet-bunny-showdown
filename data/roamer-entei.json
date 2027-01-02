@@ -1,18 +1,13 @@
 {
  "species": "Entei",
  "individual": {
-  "nature": "Modest"
+  "nature": "Hasty"
  },
- "seed": "befa5135b094a228",
- "moves": 2,
- "hp": 16,
- "seen": 3,
- "caught": {
-  "userid": "simiaignis",
-  "name": "simia ignis",
-  "at": "2026-10-16T04:01:57.761Z"
- },
+ "seed": "7ac8ad0f0be72446",
+ "moves": 0,
+ "hp": null,
+ "seen": 0,
+ "caught": null,
  "holder": null,
- "awayUntil": 0,
- "forced": null
+ "awayUntil": 0
 }
