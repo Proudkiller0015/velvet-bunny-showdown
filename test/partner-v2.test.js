@@ -134,6 +134,7 @@ const TESTS = {
 		is(c.foe.status, '', 'not on an Ice type');
 	},
 	'the rules'() {
+		is(Object.keys(v2.data().tiers), ['AG', 'Uber', 'OU', 'UUBL', 'UU', 'RUBL', 'RU', 'NFE', 'LC'], 'the tiers go from the top down in the builder');
 		for (const who of ['Kyogre', 'Mewtwo']) refused(who, dex.species.get(who).abilities[0], '', ['protect']);
 		for (const who of ['Samantha', 'Makuro', 'Remilia Scarlet', 'Eternamax']) refused(who, 'Pressure', '', ['protect']);
 		refused('Chandelure', 'Flash Fire', 'Chandelurite', ['protect'].concat('samanthasword'));

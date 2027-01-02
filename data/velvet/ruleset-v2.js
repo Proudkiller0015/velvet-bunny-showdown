@@ -94,8 +94,10 @@ function data() {
 		put(mon, tier);
 	}
 	for (const mon in MEGAS) put(mon, 'OU');
-	for (const tier in tiers) tiers[tier] = tiers[tier].join(' ');
-	made = { tiers, own, species, learnsets, moves: {} };
+	// From the top down: the builder's list goes by this order.
+	const order = require('./ruleset.js').TIERS.filter(tier => tiers[tier]);
+	if (order.length !== Object.keys(tiers).length) throw new Error(`V2: a tier it does not know: ${Object.keys(tiers)}`);
+	made = { tiers: Object.fromEntries(order.map(tier => [tier, tiers[tier].join(' ')])), own, species, learnsets, moves: {} };
 	return made;
 }
 
