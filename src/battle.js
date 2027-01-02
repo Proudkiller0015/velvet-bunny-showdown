@@ -284,7 +284,7 @@ class BattleState {
 			const species = String(args[1] || '').split(',')[0].trim();
 			// -formechange is an in-battle forme (Aegislash, Meloetta): it goes back on switch,
 			// which is fine, because a switch replaces the entry anyway.
-			if (store[id.slot] && species) store[id.slot].species = species;
+			if (store[id.slot] && species) Object.assign(store[id.slot], { species, typesNow: null, typeAdded: null });
 			break;
 		}
 		case 'faint': {
@@ -527,7 +527,19 @@ class BattleState {
 			const vmon = vid && (vid.side === this.myPlayer ? this.mine : this.opponent)[vid.slot];
 			if (vmon) {
 				const what = String(args[1] || '').replace(/^move: /, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-				if (what === 'typechange') vmon.typesNow = cmd === '-start' ? String(args[2] || '').split('/') : null; // (read by src/staff.js)
+				/*
+				 * Its types as they are now (Soak, Protean, W Seed) and one added on top (Harvest Lantern, Trick-or-Treat):
+				 * read by ai.js and staff.js. A change takes the added one away. Reflect Type names no type, only whose it copied.
+				 */
+				if (what === 'typechange') {
+					const named = cmd === '-start' && args[2] && !/^\[/.test(args[2]) ? String(args[2]).split('/') : null;
+					const from = !named && cmd === '-start' && this.slotOf(String((args.find(a => /^\[of\] /.test(a)) || '')).slice(5));
+					const copied = from && (from.side === this.myPlayer ? this.mine : this.opponent)[from.slot];
+					const sheet = copied && (dex(String(this.room || '')) || { species: new Map() }).species.get(copied.transformed || copied.species);
+					vmon.typesNow = named || (copied && (copied.typesNow || (sheet && sheet.types.slice()))) || null;
+					vmon.typeAdded = null;
+				}
+				if (what === 'typeadd') vmon.typeAdded = cmd === '-start' ? args[2] : null;
 				const count = /^perish(\d)$/.exec(what);
 				if (count) vmon.perish = cmd === '-start' ? +count[1] : 0;
 				else if (cmd === '-start') (vmon.volatiles || (vmon.volatiles = new Set())).add(what);

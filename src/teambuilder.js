@@ -1312,6 +1312,22 @@ class TeamBuilder {
 		return { moves: this.chooseMoves(ctx, species, pool.map(m => m.name), rng), source: 'synth' };
 	}
 
+	/**
+	 * The ability for a set that names none: what players run on it, as often as they do. It was any legal one, so a
+	 * third of Ursaluna came with a Flame Orb and no Guts, Tyranitar without its sand and Dondozo without Unaware, in our
+	 * own teams and in what the bots expect of a foe (2 Jan 2027).
+	 */
+	likelyAbility(ctx, species, abilities, rng, item) {
+		if (!abilities.length) return undefined;
+		const orb = { flameorb: ['Guts', 'Flare Boost', 'Magic Guard', 'Quick Feet', 'Marvel Scale'], toxicorb: ['Poison Heal', 'Toxic Boost', 'Guts', 'Magic Guard', 'Quick Feet', 'Marvel Scale'] }[toID(item)];
+		const fits = orb && orb.find(a => abilities.includes(a));
+		if (fits) return fits;
+		const stats = this.usage.get(ctx.id);
+		const entry = stats && (stats[species.name] || (this.sameAsBase(ctx, species) && stats[species.baseSpecies]));
+		const run = Object.fromEntries(Object.entries((entry && entry.abilities) || {}).filter(([name, share]) => share >= 0.05 && abilities.includes(name)));
+		return (Object.keys(run).length && pickWeighted(rng, run)) || pick(rng, abilities);
+	}
+
 	dressSet(ctx, species, raw, rng, constraints) {
 		const gen = ctx.gen;
 		const set = {
@@ -1324,7 +1340,7 @@ class TeamBuilder {
 
 		if (gen >= 2 && !constraints.noItems) {
 			const abilities = Object.values(species.abilities || {}).filter(a => a);
-			set.ability = raw.ability || (abilities.length ? pick(rng, abilities) : undefined);
+			set.ability = raw.ability || this.likelyAbility(ctx, species, abilities, rng, raw.item);
 			/*
 			 * No item from the source (Random Battle sets, a set built from the
 			 * learnset): one that suits the moves, given in sane() (24 Sep 2026).
@@ -1335,7 +1351,7 @@ class TeamBuilder {
 			if (set.item && this.weatherOnlyMega(ctx, set.item)) set.item = '';
 		} else if (gen >= 2) {
 			const abilities = Object.values(species.abilities || {}).filter(a => a);
-			if (abilities.length) set.ability = raw.ability || pick(rng, abilities);
+			if (abilities.length) set.ability = raw.ability || this.likelyAbility(ctx, species, abilities, rng);
 		}
 		if (gen >= 3 && !constraints.noEVs) {
 			const phys = set.moves.filter(m => ctx.dex.moves.get(m).category === 'Physical').length;

@@ -231,4 +231,53 @@ assert.deepStrictEqual([...Object.values(clefable.opponent).find(Boolean).moves]
 	assert(hit(foe('Cresselia')) > 15, 'an item not seen yet');
 	assert.strictEqual(hit(foe('Cresselia', { itemGone: true })), 0, 'its item is gone');
 }
+// Types changed or added in battle count: two Close Combats went into a Florges a Gourgeist had made part Ghost (2 Jan 2027).
+{
+	const calc = require('@smogon/calc');
+	const bot = new BattleAI({ difficulty: 'stockfish' });
+	bot.setFormat('gen9rpou');
+	const gen = bot.gen(9);
+	const after = (species, ...more) => {
+		const state = new BattleState('battle-gen9rpou-1');
+		state.myPlayer = 'p1';
+		state.gen = 9;
+		for (const line of ['player|p1|Bot|1|', 'player|p2|T|1|', 'switch|p1a: Z|Zamazenta, L100|325/325', `switch|p2a: X|${species}, L100|100/100`, ...more]) state.line(['', ...line.split('|')].slice(1));
+		return state;
+	};
+	const hit = (move, species, ...more) => bot.damagePct(gen, new calc.Pokemon(gen, 'Zamazenta'), bot.foePokemon(gen, Object.values(after(species, ...more).opponent).find(Boolean)), move, new calc.Field({}));
+	const near = (a, b) => assert(Math.abs(a - b) < Math.max(1, b * 0.03), `${a} is not ${b}`);
+	const ghost = '-start|p2a: X|typeadd|Ghost|[from] ability: Harvest Lantern|[of] p1a: G';
+	assert(hit('Close Combat', 'Florges') > 15);
+	assert.strictEqual(hit('Close Combat', 'Florges', ghost), 0, 'one type and Ghost');
+	assert.strictEqual(hit('Close Combat', 'Ferrothorn', ghost), 0, 'two types and Ghost');
+	near(hit('Crunch', 'Ferrothorn', ghost), 2 * hit('Crunch', 'Ferrothorn'));
+	near(hit('Iron Head', 'Ferrothorn', ghost), hit('Iron Head', 'Ferrothorn'));
+	near(hit('Close Combat', 'Ferrothorn', ghost, 'switch|p2a: X|Ferrothorn, L100|100/100'), hit('Close Combat', 'Ferrothorn'));
+	near(hit('Crunch', 'Kingambit', '-start|p2a: X|typechange|Steel'), 2 * hit('Crunch', 'Kingambit'));
+	assert.strictEqual(hit('Earthquake', 'Ferrothorn', '-start|p2a: X|typechange|Flying'), 0);
+	near(hit('Close Combat', 'Florges', '-start|p2a: X|typechange|[from] move: Reflect Type|[of] p1a: Z'), hit('Close Combat', 'Florges', '-start|p2a: X|typechange|Fighting'));
+	// And it is not the move it picks.
+	for (const [line, no] of [[null, 'Crunch'], [ghost, 'Close Combat']]) {
+		const list = ['Close Combat', 'Crunch', 'Iron Defense', 'Roar'].map(m => ({ move: m, id: dex.moves.get(m).id, pp: 8, maxpp: 8, target: 'normal', disabled: false }));
+		const entry = { ident: 'p1: Z', details: 'Zamazenta, L100', condition: '325/325', active: true, stats: { atk: 339, def: 359, spa: 128, spd: 266, spe: 412 }, moves: list.map(m => m.id), item: 'leftovers', ability: 'dauntlessshield', baseAbility: 'dauntlessshield' };
+		const state = after('Blissey', ...(line ? [line] : []), 'turn|3');
+		const choice = bot.decide({ active: [{ moves: list }], side: { id: 'p1', name: 'Bot', pokemon: [entry] } }, state);
+		assert.notStrictEqual(list[+choice.match(/^move (\d)/)[1] - 1].move, no, `${line}: ${choice}`);
+	}
+}
+// A set that names no ability gets the one players run: a Flame Orb Ursaluna had Unnerve (2 Jan 2027).
+{
+	const { TeamBuilder } = require('../src/teambuilder');
+	const builder = new TeamBuilder();
+	builder.usage.set('gen9rpou', { Ursaluna: { abilities: { Guts: 0.98, Bulletproof: 0.02 } }, Excadrill: { abilities: { 'Sand Rush': 0.75, 'Mold Breaker': 0.25 } } });
+	const ctx = builder.context('gen9rpou');
+	const gets = (name, item) => {
+		const species = ctx.dex.species.get(name);
+		return [...new Set(Array.from({ length: 300 }, () => builder.likelyAbility(ctx, species, Object.values(species.abilities), Math.random, item)))].sort().join();
+	};
+	assert.strictEqual(gets('Ursaluna'), 'Guts');
+	assert.strictEqual(gets('Excadrill'), 'Mold Breaker,Sand Rush');
+	assert.strictEqual(gets('Gliscor', 'Toxic Orb'), 'Poison Heal', 'no usage: what the orb is for');
+	assert(ctx.dex.species.get('Snorlax') && gets('Snorlax').split(',').length > 1, 'nothing known: any of its own');
+}
 console.log('bot reads: all checks passed');

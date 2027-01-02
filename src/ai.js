@@ -68,11 +68,25 @@ function keepStats(mon) {
 	return mon;
 }
 
+/** The types a calc Pokemon has now, through every clone: a clone merges them into its species' own, so a dropped one came back. */
+function setTypes(mon, types) {
+	const clone = mon.clone;
+	mon.species = Object.assign({}, mon.species, { types: types.slice() });
+	mon.types = types.slice();
+	mon.clone = function () { return setTypes(clone.call(this), types); };
+	return mon;
+}
+
 function retype(mon, types) {
-	const copy = mon.clone();
-	copy.species = Object.assign({}, copy.species, { types: types.slice() });
-	copy.types = types.slice();
-	return copy;
+	return setTypes(mon.clone(), types);
+}
+
+/** What the battle did to its types: changed (Soak, Protean) or one added (Harvest Lantern, Trick-or-Treat). */
+function liveTypes(mon, live) {
+	if (!live || (!live.typesNow && !live.typeAdded)) return mon;
+	const types = (live.typesNow || mon.types).slice();
+	if (live.typeAdded && !types.includes(live.typeAdded)) types.push(live.typeAdded);
+	return setTypes(mon, types);
 }
 
 /**
@@ -739,6 +753,7 @@ class BattleAI {
 		opts.overrides = this.speciesOverrides(gen, species, opts.overrides);
 		try {
 			const mon = new calc.Pokemon(gen, species, opts);
+			if (!mega && !this.cfg.naive) liveTypes(mon, live);
 			if (live && live.charged) mon.velvetCharged = true;
 			if (live && live.volatiles && live.volatiles.has('weewitchsgift')) mon.velvetGift = true;
 			if (entry.stats && !transformed) {
@@ -915,6 +930,7 @@ class BattleAI {
 			// No item shown and none knocked off: it probably holds one (Witch's Snatch in damagePct).
 			if (!foe.item && !foe.itemGone) mon.velvetItemUnknown = true;
 			mon.velvetFoe = true;
+			if (!this.cfg.naive) liveTypes(mon, foe);
 			// Carrying Laetitia's gift (data/velvet/collab-laetitia.js): Dear Friends in damagePct.
 			if (foe.volatiles && foe.volatiles.has('weewitchsgift')) mon.velvetGift = true;
 			if (guess && !bare) {
@@ -1366,6 +1382,18 @@ class BattleAI {
 
 	/** Percent of the target's remaining HP a move is expected to remove. */
 	damagePct(gen, attacker, defender, moveName, field) {
+		// A third type: the calculator reads two, so what it makes of the hit is worked out by itself (two Close Combats
+		// into a Florges that a Gourgeist had made part Ghost, gen9rpou-10-tqzqdk, 2 Jan 2027).
+		if (!defender.teraType && defender.types && defender.types.length > 2) {
+			const into = types => {
+				const copy = retype(defender, types);
+				for (const k of Object.keys(defender)) if (/^velvet/.test(k)) copy[k] = defender[k];
+				return this.damagePct(gen, attacker, copy, moveName, field);
+			};
+			const third = into([defender.types[2]]);
+			const plain = third && into(['???']);
+			return plain ? into(defender.types.slice(0, 2)) * third / plain : 0;
+		}
 		try {
 			// Mega Sol (Mega Meganium): its own moves are used as in sun, whatever the weather. Weather Ball into a Ferrothorn
 			// read 6%, and it used Earthquake (the owner's game, 1 Jan 2027).
