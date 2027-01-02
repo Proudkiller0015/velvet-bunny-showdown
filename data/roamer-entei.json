@@ -4,10 +4,11 @@
   "nature": "Hasty"
  },
  "seed": "7ac8ad0f0be72446",
- "moves": 0,
- "hp": null,
- "seen": 0,
+ "moves": 1,
+ "hp": 134,
+ "seen": 1,
  "caught": null,
  "holder": null,
- "awayUntil": 0
+ "awayUntil": 0,
+ "forced": null
 }
