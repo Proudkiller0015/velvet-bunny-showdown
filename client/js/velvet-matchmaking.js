@@ -33,7 +33,15 @@
 	// What to offer when the server's own list cannot be read. These are the
 	// rungs this server has always run; the fetch below replaces them with
 	// whatever is actually queued, which is the honest list.
-	var FALLBACK = ['easy', 'normal', 'hard', 'champion'];
+	var FALLBACK = ['easy', 'normal', 'hard', 'champion', 'stockfish'];
+
+	/*
+	 * Super Stockfish (the owner, 2 Jan 2027: "his main menu difficulty selection stops at stockfish"). Not one of the
+	 * queues: it comes from outside, for RP OU only, and it is not always there. `/bot super` asks for it, and the server
+	 * sends Stockfish when it can't come.
+	 */
+	var SUPER = { id: 'super', label: 'Super Stockfish' };
+	var superUp = null;       // whether it can take a game, from the last good status read
 
 	var rungs = null;         // [{ id, label }] once the status is in
 	var online = null;        // rung id -> connected, from the last good status read
@@ -124,6 +132,7 @@
 				if (rungs && before !== next.map(function (r) { return r.id; }).join()) rungsChanged = true;
 				rungs = next;
 				online = up;
+				superUp = typeof status['super'] === 'boolean' ? status['super'] : null;
 			} else if (!rungs) {
 				rungs = FALLBACK.map(function (id) { return { id: id, label: title(id) }; });
 			}
@@ -149,8 +158,9 @@
 	function build(choice) {
 		var options = ['<option value="anyone"' + (choice.rung === 'anyone' ? ' selected' : '') +
 			'>Anyone (closest to your rating)</option>'];
-		for (var i = 0; i < rungs.length; i++) {
-			var rung = rungs[i];
+		var offered = rungs.concat(SUPER);
+		for (var i = 0; i < offered.length; i++) {
+			var rung = offered[i];
 			options.push('<option value="' + rung.id + '"' + (choice.rung === rung.id ? ' selected' : '') +
 				'>' + rung.label + '</option>');
 		}
@@ -182,6 +192,12 @@
 			return;
 		}
 		if (choice.players) { $note.text(waitText()); return; }
+		if (choice.rung === SUPER.id) {
+			var format = $row.closest('form').find('button[name=format]').val();
+			$note.text(format && format !== 'gen9rpou' ? 'It only plays RP OU. Here you get regular Stockfish.' :
+				superUp === false ? 'It is away or busy right now, so you get regular Stockfish.' : '');
+			return;
+		}
 		if (!online) { $note.text(''); return; }
 		var up = choice.rung && choice.rung !== 'anyone' ? !!online[choice.rung] : Object.keys(online).length > 0;
 		$note.text(up ? '' : 'That bot is offline right now - you will wait for a player.');

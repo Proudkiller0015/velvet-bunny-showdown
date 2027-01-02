@@ -394,12 +394,15 @@ function serveReplay(url, res, log) {
  * and the rest is a format, a boolean and an error string.
  */
 const LADDER_STATUS = path.join(process.env.PS_CACHE_DIR || os.tmpdir(), 'velvet-ladder-status.json');
+const SUPER_STATUS = path.join(process.env.PS_CACHE_DIR || os.tmpdir(), 'velvet-super-status.json');
 
 function serveLadderStatus(url, res) {
 	if (url.split('?')[0] !== '/velvet/ladder.json') return false;
 	let body;
 	try {
 		body = fs.readFileSync(LADDER_STATUS, 'utf8');
+		// Whether Super Stockfish can take a game: the main process's own note (config/showdown-config.js).
+		try { body = JSON.stringify(Object.assign(JSON.parse(body), JSON.parse(fs.readFileSync(SUPER_STATUS, 'utf8'))), null, 1); } catch (e) { /* not written yet */ }
 	} catch (e) {
 		body = JSON.stringify({
 			reason: 'no status file: the ladder has not started in this deploy',

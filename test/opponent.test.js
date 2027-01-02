@@ -29,6 +29,7 @@ const TARGET = process.argv[2] ||
 const CASES = [
 	{ send: '/bot pvp', expect: /players only|wait for a real opponent/i, what: 'players only' },
 	{ send: '/bot hard', expect: /set to hard/i, what: 'a difficulty' },
+	{ send: '/bot super', expect: /Super Stockfish (it is|is away)/i, what: 'Super Stockfish' },
 	{ send: '/bot anyone', expect: /closest to your rating/i, what: 'anyone' },
 ];
 

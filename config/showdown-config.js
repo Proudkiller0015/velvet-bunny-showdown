@@ -1370,9 +1370,18 @@ function summonBots(botIds) {
 	};
 
 	let lastPrune = Date.now();
+	let superSaid = null;
 	const tick = () => {
 		const now = Date.now();
 		superRung.check();
+		// For the main menu's list (/velvet/ladder.json, which another process serves).
+		const superUp = superRung.takes(SUPER.formats[0]);
+		if (superUp !== superSaid) {
+			superSaid = superUp;
+			try {
+				require('fs').writeFileSync(require('path').join(process.env.PS_CACHE_DIR || require('os').tmpdir(), 'velvet-super-status.json'), JSON.stringify({ super: superUp }));
+			} catch (e) { /* the menu then says nothing about it */ }
+		}
 		superRung.prune(id => [...Ladders.searches.values()].some(table => table.searches.has(id)));
 		// 24 Sep 2026: rungAt got a key per player, format and preference that
 		// ever searched, and nothing removed them. A key only matters for
