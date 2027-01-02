@@ -1,0 +1,12 @@
+{
+	"id": "gen9brokencup-25-tr0qq7",
+	"format": "[Gen 9] Broken Cup",
+	"players": [
+		"GospelBillie",
+		"Velvet Bunny"
+	],
+	"rating": null,
+	"log": "|j|☆GospelBillie\n|j|☆Velvet Bunny\n|t:|1798910574\n|gametype|singles\n|player|p1|GospelBillie|170|\n|player|p2|Velvet Bunny|bunny.png|\n|gen|9\n|tier|[Gen 9] Broken Cup\n|rule|HP Percentage Mod: HP is shown in percentages\n|\n|t:|1798910575\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Lunala|Lunala, L65|100/100\n|switch|p2a: Pinsir|Pinsir-Mega, L69, F|100/100\n|turn|1\n|c|☆Velvet Bunny|Good luck! Playing on **hard**. (PM me to change it.)\n|\n|t:|1798910605\n|move|p1a: Lunala|Surf|p2a: Pinsir\n|-damage|p2a: Pinsir|75/100\n|move|p2a: Pinsir|Bleakwind Storm|p1a: Lunala\n|-damage|p1a: Lunala|82/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798910606\n|move|p1a: Lunala|Surf|p2a: Pinsir\n|-crit|p2a: Pinsir\n|-damage|p2a: Pinsir|39/100\n|move|p2a: Pinsir|Snarl|p1a: Lunala\n|-supereffective|p1a: Lunala\n|-damage|p1a: Lunala|56/100\n|-unboost|p1a: Lunala|spa|1\n|\n|upkeep\n|turn|3\n|\n|t:|1798910607\n|move|p1a: Lunala|Surf|p2a: Pinsir\n|-damage|p2a: Pinsir|23/100\n|move|p2a: Pinsir|Snarl|p1a: Lunala\n|-supereffective|p1a: Lunala\n|-damage|p1a: Lunala|29/100\n|-unboost|p1a: Lunala|spa|1\n|\n|upkeep\n|turn|4\n|\n|t:|1798910611\n|move|p1a: Lunala|Sunsteel Strike|p2a: Pinsir\n|-damage|p2a: Pinsir|6/100\n|move|p2a: Pinsir|Snarl|p1a: Lunala\n|-supereffective|p1a: Lunala\n|-damage|p1a: Lunala|0 fnt\n|faint|p1a: Lunala\n|\n|upkeep\n|\n|t:|1798910614\n|switch|p1a: Sharpedo|Sharpedo-Mega, L71, F|100/100\n|turn|5\n|\n|t:|1798910615\n|move|p1a: Sharpedo|Torch Song|p2a: Pinsir\n|-supereffective|p2a: Pinsir\n|-damage|p2a: Pinsir|0 fnt\n|-boost|p1a: Sharpedo|spa|1\n|faint|p2a: Pinsir\n|\n|upkeep\n",
+	"inputlog": null,
+	"uploadtime": 1798910615
+}
