@@ -1,0 +1,12 @@
+{
+	"id": "gen4uu-1-tqzqdk",
+	"format": "[Gen 4] UU",
+	"players": [
+		"Bunny Hard",
+		"Weed&Pokemon101"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆Weed&Pokemon101\n|t:|1798856343\n|gametype|singles\n|player|p1|Bunny Hard|bunny.png|1000\n|player|p2|Weed&Pokemon101|1|1000\n|gen|4\n|tier|[Gen 4] UU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Sleep Moves Clause: Sleep-inducing moves are banned\n|\n|t:|1798856343\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Skuntank|Skuntank, M|100/100\n|switch|p2a: Ambipom|Ambipom, M|100/100\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1798856351\n|move|p2a: Ambipom|Fake Out|p1a: Skuntank\n|-damage|p1a: Skuntank|67/100\n|cant|p1a: Skuntank|flinch\n|\n|upkeep\n|turn|2\n|\n|t:|1798856356\n|move|p1a: Skuntank|Sucker Punch|p2a: Ambipom\n|-damage|p2a: Ambipom|29/100\n|-damage|p1a: Skuntank|57/100|[from] item: Life Orb\n|move|p2a: Ambipom|U-turn|p1a: Skuntank\n|-damage|p1a: Skuntank|30/100\n|\n|t:|1798856364\n|switch|p2a: Registeel|Registeel|100/100|[from] U-turn\n|\n|upkeep\n|turn|3\n|\n|t:|1798856367\n|switch|p1a: Registeel|Registeel|100/100\n|move|p2a: Registeel|Stealth Rock|p1a: Registeel\n|-sidestart|p1: Bunny Hard|move: Stealth Rock\n|\n|upkeep\n|turn|4\n|\n|t:|1798856374\n|move|p1a: Registeel|Explosion|p2a: Registeel\n|-resisted|p2a: Registeel\n|-damage|p2a: Registeel|58/100\n|faint|p1a: Registeel\n|move|p2a: Registeel|Thunder Wave|p1: Registeel|[notarget]\n|-notarget|p2a: Registeel\n|\n|-heal|p2a: Registeel|64/100|[from] item: Leftovers\n|upkeep\n|\n|t:|1798856374\n|switch|p1a: Sceptile|Sceptile, M|100/100\n|-damage|p1a: Sceptile|88/100|[from] Stealth Rock\n|turn|5\n|\n|t:|1798856378\n|move|p1a: Sceptile|Earthquake|p2a: Registeel\n|-supereffective|p2a: Registeel\n|-damage|p2a: Registeel|19/100\n|-damage|p1a: Sceptile|78/100|[from] item: Life Orb\n|move|p2a: Registeel|Thunder Wave|p1a: Sceptile\n|-status|p1a: Sceptile|par\n|\n|-heal|p2a: Registeel|25/100|[from] item: Leftovers\n|upkeep\n|turn|6\n",
+	"inputlog": null,
+	"uploadtime": 1798856382
+}
