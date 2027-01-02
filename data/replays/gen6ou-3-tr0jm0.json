@@ -1,0 +1,12 @@
+{
+	"id": "gen6ou-3-tr0jm0",
+	"format": "[Gen 6] OU",
+	"players": [
+		"Bunny Hard",
+		"Weed&Pokemon101"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆Weed&Pokemon101\n|t:|1798894540\n|gametype|singles\n|badge|p1|silver|gen6ou|2-2\n|badge|p2|bronze|gen6ou|3-3\n|player|p1|Bunny Hard|bunny.png|1299\n|player|p2|Weed&Pokemon101|102|1088\n|gen|6\n|tier|[Gen 6] OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|clearpoke\n|poke|p1|Skarmory, F|item\n|poke|p1|Mew|item\n|poke|p1|Keldeo|item\n|poke|p1|Thundurus, M|item\n|poke|p1|Weavile, F|item\n|poke|p1|Amoonguss, F|item\n|poke|p2|Lopunny, M|item\n|poke|p2|Kyurem-Black|item\n|poke|p2|Slowbro, M|item\n|poke|p2|Heatran, F|item\n|poke|p2|Donphan, M|item\n|poke|p2|Ferrothorn, M|item\n|teampreview\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1798894551\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Keldeo|Keldeo|100/100\n|switch|p2a: Heatran|Heatran, F|100/100\n|-item|p2a: Heatran|Air Balloon\n|turn|1\n|\n|t:|1798894554\n|switch|p2a: Slowbro|Slowbro, M|100/100\n|move|p1a: Keldeo|Secret Sword|p2a: Slowbro\n|-resisted|p2a: Slowbro\n|-damage|p2a: Slowbro|82/100\n|\n|upkeep\n|turn|2\n|\n|t:|1798894559\n|switch|p1a: Thundurus|Thundurus, M|100/100\n|move|p2a: Slowbro|Toxic|p1a: Thundurus\n|-status|p1a: Thundurus|tox\n|\n|-damage|p1a: Thundurus|94/100 tox|[from] psn\n|upkeep\n|turn|3\n|\n|t:|1798894564\n|switch|p2a: Ferrothorn|Ferrothorn, M|100/100\n|move|p1a: Thundurus|Thunderbolt|p2a: Ferrothorn\n|-resisted|p2a: Ferrothorn\n|-damage|p2a: Ferrothorn|81/100\n|\n|-heal|p1a: Thundurus|100/100 tox|[from] item: Leftovers\n|-damage|p1a: Thundurus|88/100 tox|[from] psn\n|upkeep\n|turn|4\n|\n|t:|1798894569\n|move|p1a: Thundurus|Nasty Plot|p1a: Thundurus\n|-boost|p1a: Thundurus|spa|2\n|move|p2a: Ferrothorn|Leech Seed|p1a: Thundurus\n|-start|p1a: Thundurus|move: Leech Seed\n|\n|-heal|p1a: Thundurus|94/100 tox|[from] item: Leftovers\n|-damage|p1a: Thundurus|82/100 tox|[from] Leech Seed|[of] p2a: Ferrothorn\n|-heal|p2a: Ferrothorn|91/100|[silent]\n|-damage|p1a: Thundurus|64/100 tox|[from] psn\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798894572
+}
