@@ -1,0 +1,12 @@
+{
+	"id": "gen4uu-4-tqzqdk",
+	"format": "[Gen 4] UU",
+	"players": [
+		"Bunny Hard",
+		"Weed&Pokemon101"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆Weed&Pokemon101\n|t:|1798856515\n|gametype|singles\n|badge|p1|gold|gen4uu|1-1\n|badge|p2|silver|gen4uu|2-2\n|player|p1|Bunny Hard|bunny.png|1283\n|player|p2|Weed&Pokemon101|1|1045\n|gen|4\n|tier|[Gen 4] UU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Sleep Moves Clause: Sleep-inducing moves are banned\n|\n|t:|1798856515\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Clefable|Clefable, M|100/100\n|switch|p2a: Ambipom|Ambipom, F|100/100\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1798856519\n|move|p2a: Ambipom|Fake Out|p1a: Clefable\n|-damage|p1a: Clefable|71/100\n|cant|p1a: Clefable|flinch\n|\n|-heal|p1a: Clefable|77/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798856522\n|move|p2a: Ambipom|Taunt|p1a: Clefable\n|-start|p1a: Clefable|move: Taunt\n|cant|p1a: Clefable|move: Taunt|Stealth Rock\n|\n|-heal|p1a: Clefable|83/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798856528\n|switch|p1a: Torterra|Torterra, M|100/100\n|move|p2a: Ambipom|Double Hit|p1a: Torterra\n|-damage|p1a: Torterra|86/100\n|-damage|p1a: Torterra|73/100\n|-hitcount|p1a: Torterra|2\n|\n|-heal|p1a: Torterra|79/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798856536\n|move|p2a: Ambipom|U-turn|p1a: Torterra\n|-supereffective|p1a: Torterra\n|-damage|p1a: Torterra|54/100\n|\n|t:|1798856538\n|switch|p2a: Hitmontop|Hitmontop, M|100/100|[from] U-turn\n|-ability|p2a: Hitmontop|Intimidate|boost\n|-unboost|p1a: Torterra|atk|1\n|move|p1a: Torterra|Earthquake|p2a: Hitmontop\n|-damage|p2a: Hitmontop|71/100\n|\n|-heal|p2a: Hitmontop|77/100|[from] item: Leftovers\n|-heal|p1a: Torterra|60/100|[from] item: Leftovers\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798856542
+}
