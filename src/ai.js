@@ -1497,6 +1497,15 @@ class BattleAI {
 					if (attacker.stats && attacker.stats.atk > attacker.stats.spa) move = changed(move, { category: 'Physical' });
 					if (attacker.name !== 'Hatrequeen-Hatred') scale *= 0.5;
 				}
+				/*
+				 * Poltergeist only needs the target to hold something. The calculator answers 0 when it knows of no
+				 * item, so nobody clicked it before the item had shown, and it reads a Mega Stone as none: 0 into
+				 * every Mega, which then got knocked out by it (2 Jan 2027).
+				 */
+				if (move.name === 'Poltergeist' && (defender.velvetItemUnknown || (defender.item && !gen.items.get(String(defender.item).toLowerCase().replace(/[^a-z0-9]/g, ''))))) {
+					defender = defender.clone();
+					defender.item = 'Leftovers';
+				}
 				if (move.name === "Witch's Snatch") {
 					const item = String(defender.item || '');
 					const data = item ? PkmnDex.forGen(9).items.get(item) : null;

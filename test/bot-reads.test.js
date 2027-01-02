@@ -217,4 +217,18 @@ for (const line of ['player|p1|Bot|1|', 'player|p2|T|1|', 'switch|p1a: R|Rotom-W
 	'move|p2a: C|Stealth Rock||[from] ability: Magic Bounce', 'move|p2a: C|Defog|p1a: R|[from] ability: Magic Bounce', 'move|p2a: C|Will-O-Wisp|p1a: R|[from] move: Copycat',
 	'move|p2a: C|Moonblast|p1a: R', 'move|p2a: C|Outrage|p1a: R|[from] lockedmove']) clefable.line(['', ...line.split('|')].slice(1));
 assert.deepStrictEqual([...Object.values(clefable.opponent).find(Boolean).moves], ['Moonblast', 'Outrage']);
+// Poltergeist hits whatever holds an item: one not seen yet counts, and so does a Mega Stone; a bare target doesn't (2 Jan 2027).
+{
+	const calc = require('@smogon/calc');
+	const bot = new BattleAI({ difficulty: 'stockfish' });
+	bot.setFormat('gen9rpou');
+	const gen = bot.gen(9);
+	const foe = (species, more) => bot.foePokemon(gen, { species, hp: 100, maxhp: 100, moves: new Set(), boosts: {}, ...more });
+	const mine = (species, item) => bot.myPokemon(gen, { details: species, condition: '343/343', stats: { atk: 394, def: 317, spa: 149, spd: 236, spe: 186 }, item, ability: 'technician' }, null);
+	const hit = target => bot.damagePct(gen, foe('Gourgeist-Super'), target, 'Poltergeist', new calc.Field({}));
+	assert(hit(mine('Scizor-Mega', 'scizorite')) > 15, 'a Mega Stone is an item');
+	assert.strictEqual(hit(mine('Scizor', '')), 0, 'nothing held');
+	assert(hit(foe('Cresselia')) > 15, 'an item not seen yet');
+	assert.strictEqual(hit(foe('Cresselia', { itemGone: true })), 0, 'its item is gone');
+}
 console.log('bot reads: all checks passed');
