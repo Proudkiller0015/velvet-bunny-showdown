@@ -464,7 +464,10 @@ class BattleState {
 		case 'move': {
 			const id = this.slotOf(args[0]);
 			if (!id) break;
-			if (id.side !== this.myPlayer && this.opponent[id.slot]) this.opponent[id.slot].moves.add(args[1]);
+			// A bounced, copied or borrowed move is not in its set: a Mega Clefable that bounced Stealth Rock
+			// and Defog looked like all four moves were known. (2 Jan 2027)
+			const borrowed = parts.some(p => /^\[from\]\s*(ability:|(move:\s*)?(Metronome|Copycat|Assist|Me First|Mirror Move|Nature Power|Magic Coat|Snatch)\b)/i.test(p));
+			if (id.side !== this.myPlayer && this.opponent[id.slot] && !borrowed) this.opponent[id.slot].moves.add(args[1]);
 			{
 				const store = id.side === this.myPlayer ? this.mine : this.opponent;
 				const mon = store[id.slot];

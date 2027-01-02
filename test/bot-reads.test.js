@@ -209,4 +209,12 @@ for (const species of ['Corviknight', 'Rotom-Wash', 'Volcanion']) assert.strictE
 assert.strictEqual(samurottUses('Heatran'), 'Razor Shell', 'the knockout first');
 assert.strictEqual(samurottUses('Corviknight', { spikes: 3 }), 'Razor Shell', 'nothing left to lay');
 assert.strictEqual(samurottUses('Clefable'), 'Razor Shell', 'not a resisted hit over more than twice the damage');
+// A bounced or copied move is not one of its four (Mega Clefable, 2 Jan 2027); its own moves still are.
+const clefable = new BattleState('t');
+clefable.myPlayer = 'p1';
+clefable.gen = 9;
+for (const line of ['player|p1|Bot|1|', 'player|p2|T|1|', 'switch|p1a: R|Rotom-Wash, L100|304/304', 'switch|p2a: C|Clefable, L100|100/100', 'turn|1',
+	'move|p2a: C|Stealth Rock||[from] ability: Magic Bounce', 'move|p2a: C|Defog|p1a: R|[from] ability: Magic Bounce', 'move|p2a: C|Will-O-Wisp|p1a: R|[from] move: Copycat',
+	'move|p2a: C|Moonblast|p1a: R', 'move|p2a: C|Outrage|p1a: R|[from] lockedmove']) clefable.line(['', ...line.split('|')].slice(1));
+assert.deepStrictEqual([...Object.values(clefable.opponent).find(Boolean).moves], ['Moonblast', 'Outrage']);
 console.log('bot reads: all checks passed');
