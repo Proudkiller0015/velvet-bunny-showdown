@@ -219,6 +219,13 @@ const MEGA_ABILITIES = {
 	// Trace made both a weaker Mega Alakazam (the owner, 30 Dec 2026).
 	meowsticmmega: { abilities: ['Psychic Surge'], sole: true },
 	meowsticfmega: { abilities: ['Psychic Surge'], sole: true },
+	// Instead of Stalwart: v.2's idea, taken over for RP by the owner (2 Jan 2027).
+	skarmorymega: { abilities: ['Good as Gold'], sole: true },
+};
+
+/** Also v.2's (the owner, 2 Jan 2027). Rock Head, its own ability, takes the recoil of both. */
+const AERODACTYL = {
+	aerodactyl: { moves: ['headsmash', 'bravebird'] },
 };
 
 exports.Buffs = {
@@ -228,6 +235,7 @@ exports.Buffs = {
 	...NUZLEAF,
 	...OBSTAGOON,
 	...MEGA_ABILITIES,
+	...AERODACTYL,
 };
 
 /*
