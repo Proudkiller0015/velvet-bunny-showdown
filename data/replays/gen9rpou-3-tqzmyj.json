@@ -1,0 +1,12 @@
+{
+	"id": "gen9rpou-3-tqzmyj",
+	"format": "[Gen 9] RP OU",
+	"players": [
+		"Super Stockfish",
+		"The House Edge"
+	],
+	"rating": null,
+	"log": "|j|☆Super Stockfish\n|j|☆The House Edge\n|t:|1798852896\n|gametype|singles\n|player|p1|Super Stockfish|1|1343\n|player|p2|The House Edge|house-edge.png|1238\n|gen|9\n|tier|[Gen 9] RP OU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Clause: Evasion abilities, items, and moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|rule|Terastal Clause: You cannot Terastallize\n|rule|Dynamax Clause: You cannot dynamax\n|clearpoke\n|poke|p1|Greninja-*|\n|poke|p1|Iron Treads|\n|poke|p1|Zapdos|\n|poke|p1|Landorus-Therian|\n|poke|p1|Cinderace|\n|poke|p1|Dondozo|\n|poke|p2|Dragapult|\n|poke|p2|Gengar|\n|poke|p2|Landorus-Therian, M|\n|poke|p2|Ogerpon-Wellspring, F|\n|poke|p2|Scizor|\n|poke|p2|Rotom-Wash|\n|teampreview\n|c|☆Super Stockfish|Good luck! You've got **Super Stockfish**.\n|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by The House Edge)\n|\n|t:|1798852903\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Zapdos|Zapdos|100/100\n|switch|p2a: Rotom|Rotom-Wash|100/100\n|turn|1\n|\n|t:|1798852908\n|move|p1a: Zapdos|Hurricane|p2a: Rotom\n|-resisted|p2a: Rotom\n|-damage|p2a: Rotom|78/100\n|move|p2a: Rotom|Volt Switch|p1a: Zapdos\n|-damage|p1a: Zapdos|74/100\n|\n|t:|1798852913\n|switch|p2a: Dragapult|Dragapult|100/100|[from] Volt Switch\n|\n|upkeep\n|turn|2\n|\n|t:|1798852913\n|switch|p1a: Iron Treads|Iron Treads|100/100\n|move|p2a: Dragapult|Draco Meteor|p1a: Iron Treads|[miss]\n|-miss|p2a: Dragapult|p1a: Iron Treads\n|\n|upkeep\n|turn|3\n|\n|t:|1798852918\n|switch|p2a: Landorus|Landorus-Therian, M|100/100\n|-ability|p2a: Landorus|Intimidate|boost\n|-unboost|p1a: Iron Treads|atk|1\n|-end|p1a: Iron Treads|Quark Drive|[silent]\n|switch|p1a: Zapdos|Zapdos|74/100\n|\n|upkeep\n|turn|4\n|\n|t:|1798852928\n|switch|p2a: Rotom|Rotom-Wash|78/100\n|move|p1a: Zapdos|Hurricane|p2a: Rotom\n|-resisted|p2a: Rotom\n|-damage|p2a: Rotom|54/100\n|\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798852933
+}
