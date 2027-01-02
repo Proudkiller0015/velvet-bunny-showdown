@@ -938,6 +938,31 @@ exports.commands = {
 	forcejoinhelp: [
 		`/forcejoin [link or room] - join a room or battle even if it is private or invite-only; the short link of a battle that went private works too. Requires: & ~`,
 	],
+	/**
+	 * A new avatar without a restart: fetched from avatars/ in our repository and put on them at once
+	 * (src/avatar-fetch.js). Showdown's own /addavatar only asks which of its two commands was meant; those, and
+	 * /removeavatar, are as they were.
+	 */
+	async addavatar(target, room, user) {
+		this.checkCan('bypassall');   // owner and administrator only
+		const [name, file] = this.splitOne(target).map(s => s.trim());
+		if (!name || !file) return this.parse('/help addavatar');
+		if (!Users.isUsername(name)) throw new Chat.ErrorMessage(`"${name}" is not a valid username.`);
+		const id = toID(name);
+		try { await require('../../../src/avatar-fetch').fetchAvatar(file.toLowerCase()); } catch (e) { throw new Chat.ErrorMessage(e.message); }
+		const avatar = file.toLowerCase();
+		// Theirs already (a new drawing of it, or offered before): worn from now on all the same.
+		if (!Users.Avatars.addPersonal(id, avatar)) Users.Avatars.setDefault(id, avatar);
+		Users.Avatars.save(true);
+		const wearer = Users.getExact(id);
+		if (wearer) applyAvatar(wearer);
+		this.globalModlog('PERSONAL AVATAR', id, avatar);
+		this.sendReplyBox(`<img src="${Config.publicurl}/avatars/${encodeURIComponent(avatar)}?${Date.now()}" width="80" height="80" alt=""> <b>${Chat.escapeHTML(name)}</b> ${wearer ? 'is wearing it' : 'gets it at their next login'}.`);
+	},
+	addavatarhelp: [
+		`/addavatar [player], [file] - give a player an avatar from the repository's avatars folder, without a restart. Requires: & ~`,
+		`/removeavatar [player], [file] - take it away again.`,
+	],
 	customavatars: 'avatarlist',
 	avatars2: 'avatarlist',
 	/**
