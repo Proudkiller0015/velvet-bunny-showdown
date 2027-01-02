@@ -4,21 +4,21 @@
  *
  * Bots can climb, but a run of losses to people used to drag a rung down until
  * beating it was worth almost nothing. Each rung is held at its own floor (its
- * starting rating, BOT_FLOORS in src/ladder-seed.js), so there is always rating
+ * starting rating, src/ladder-seed.js; Super Stockfish has its own), so there is always rating
  * to win from it. Showdown still prints its own rating lines; this adds one saying
  * why the bot didn't go down.
  *
  * @param {object} proto   Showdown's LadderStore.prototype
  * @param {(userid: string) => string|undefined} rungOf  bot userid -> difficulty
  */
-function installPlateaus(proto, rungOf, { floors = require('./ladder-seed').BOT_FLOORS, escape = s => String(s) } = {}) {
+function installPlateaus(proto, rungOf, { floorFor = require('./ladder-seed').floorFor, escape = s => String(s) } = {}) {
 	if (!proto || proto.velvetPlateau) return false;
 	proto.velvetPlateau = true;
 
 	const updateRow = proto.updateRow;
 	proto.updateRow = function (row, score, foeElo) {
 		updateRow.call(this, row, score, foeElo);
-		const floor = floors[rungOf(row[0])];
+		const floor = floorFor(row[0], rungOf(row[0]));
 		if (floor && Number(row[1]) < floor) {
 			row[1] = floor;
 			(this.velvetPlateaued || (this.velvetPlateaued = [])).push({ name: row[2], floor });

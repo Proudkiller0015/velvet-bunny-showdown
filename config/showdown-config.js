@@ -1078,9 +1078,9 @@ exports.commands = {
 		const name = String(target || user.name).trim();
 		const id = toID(name);
 		if (!id) return this.parse('/help rank');
-		const { BOT_FLOORS } = require('../../../src/ladder-seed.js');
-		// A bot's floor belongs to the rung it plays, not to its name.
-		const floorOf = who => BOT_FLOORS[BOT_RUNG.get(who)];
+		const { floorFor } = require('../../../src/ladder-seed.js');
+		// A bot's floor belongs to the rung it plays, not to its name (except Super Stockfish's own).
+		const floorOf = who => floorFor(who, BOT_RUNG.get(who));
 		const rows = [];
 		for (const format of Dex.formats.all()) {
 			if (!format.searchShow) continue;

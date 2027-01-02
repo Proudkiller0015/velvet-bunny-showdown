@@ -43,6 +43,10 @@ const MEASURED = {
 const BOT_FLOORS = MEASURED;
 const BOT_FLOOR = Math.min(...Object.values(MEASURED));
 
+/** Plateaus that belong to one account, not to a rung (the owner, 2 Jan 2027: Super Stockfish never under 1425). */
+const ACCOUNT_FLOORS = { superstockfish: 1425 };
+const floorFor = (userid, rung) => (Object.hasOwn(ACCOUNT_FLOORS, userid) ? ACCOUNT_FLOORS[userid] : BOT_FLOORS[rung]);
+
 const HEADER = 'Elo\tUsername\tW\tL\tT\tLast update';
 
 /**
@@ -64,6 +68,13 @@ function seedLadder(dir, format, queues, log = () => {}) {
 		rows = [];                                    // no ladder yet, which is fine
 	}
 
+	// A plateau set after the account had played: it starts from there, not after its next game.
+	let raised = 0;
+	for (const row of rows) {
+		const floor = ACCOUNT_FLOORS[String(row[1] || '').toLowerCase().replace(/[^a-z0-9]/g, '')];
+		if (floor && Number(row[0]) < floor) { row[0] = String(floor); raised++; }
+	}
+
 	const present = new Set(rows.map(r => String(r[1] || '').toLowerCase().replace(/[^a-z0-9]/g, '')));
 	let added = 0;
 	for (const queue of queues) {
@@ -74,14 +85,14 @@ function seedLadder(dir, format, queues, log = () => {}) {
 		rows.push([String(rating), queue.name, '0', '0', '0', '']);
 		added++;
 	}
-	if (!added) return 0;
+	if (!added && !raised) return 0;
 
 	// Showdown keeps the file in rating order, and so does its own writer.
 	rows.sort((a, b) => Number(b[0]) - Number(a[0]));
 	fs.mkdirSync(dir, { recursive: true });
 	fs.writeFileSync(file, `${HEADER}\r\n${rows.map(r => r.join('\t')).join('\r\n')}\r\n`);
-	log(`seeded ${added} bot rating(s) on ${format}`);
+	log(`seeded ${added} bot rating(s) on ${format}${raised ? `, raised ${raised} to its plateau` : ''}`);
 	return added;
 }
 
-module.exports = { seedLadder, MEASURED, BOT_FLOOR, BOT_FLOORS };
+module.exports = { seedLadder, MEASURED, BOT_FLOOR, BOT_FLOORS, ACCOUNT_FLOORS, floorFor };

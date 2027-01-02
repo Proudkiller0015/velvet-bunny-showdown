@@ -23,7 +23,7 @@ const pkg = path.dirname(require.resolve('pokemon-showdown/package.json'));
 const FS = require(path.join(pkg, 'dist/lib/fs.js')).FS;
 const { LadderStore } = require(path.join(pkg, 'dist/server/ladders-local.js'));
 const { installPlateaus } = require('../src/ladder-plateau');
-const { BOT_FLOORS, MEASURED, BOT_FLOOR } = require('../src/ladder-seed');
+const { BOT_FLOORS, MEASURED, BOT_FLOOR, seedLadder } = require('../src/ladder-seed');
 
 check(BOT_FLOOR === 1003 && MEASURED.easy === 1003, 'the lowest rung starts at 1003');
 check(MEASURED.easy < MEASURED.normal && MEASURED.normal < MEASURED.hard && MEASURED.hard < MEASURED.champion && MEASURED.champion < MEASURED.stockfish, 'rungs are in order');
@@ -39,6 +39,7 @@ installPlateaus(LadderStore.prototype, id => rungs.get(id));
 		['bunnyeasy', 1003, 'Bunny Easy', 0, 0, 0, ''],
 		['bunnyhard', 1400, 'Bunny Hard', 0, 0, 0, ''],
 		['someplayer', 1000, 'Some Player', 0, 0, 0, ''],
+		['superstockfish', 1425, 'Super Stockfish', 0, 0, 0, ''],
 	];
 	ladder.getLadder = async () => ladder.ladder;
 	const said = [];
@@ -56,6 +57,14 @@ installPlateaus(LadderStore.prototype, id => rungs.get(id));
 
 	const [, , easyWin] = await ladder.updateRating('Some Player', 'Bunny Easy', 0, room);
 	check(easyWin > 1003, `bots can climb above their plateau (${Math.round(easyWin)})`);
+
+	const [, , superAfter] = await ladder.updateRating('Some Player', 'Super Stockfish', 1, room);
+	check(superAfter === 1425, `Super Stockfish never drops below 1425, also while it is not in the rung list (${superAfter})`);
+
+	fs.writeFileSync(path.join(dir, 'gen9x.tsv'), 'Elo\tUsername\tW\tL\tT\tLast update\r\n1602\tSome Player\t9\t1\t0\tx\r\n1376.5\tSuper Stockfish\t20\t15\t0\tx\r\n');
+	seedLadder(dir, 'gen9x', []);
+	const rows = fs.readFileSync(path.join(dir, 'gen9x.tsv'), 'utf8').split('\r\n');
+	check(rows[1] === '1602\tSome Player\t9\t1\t0\tx' && rows[2] === '1425\tSuper Stockfish\t20\t15\t0\tx', 'a saved rating under it is raised at the next start, the rest stays');
 
 	fs.rmSync(dir, { recursive: true, force: true });
 	void FS;
