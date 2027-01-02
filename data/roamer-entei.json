@@ -5,9 +5,13 @@
  },
  "seed": "7ac8ad0f0be72446",
  "moves": 2,
- "hp": 116,
- "seen": 2,
- "caught": null,
+ "hp": 32,
+ "seen": 3,
+ "caught": {
+  "userid": "simiaignis",
+  "name": "simia ignis",
+  "at": "2027-01-02T15:07:31.181Z"
+ },
  "holder": null,
  "awayUntil": 0,
  "forced": null
