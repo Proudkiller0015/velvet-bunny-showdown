@@ -153,6 +153,16 @@ const RULESETS = {
 			'': { cap: 'MTDL', team: 'randomStaff', rules: ['Team Preview', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Endless Battle Clause'], bans: [] },
 		},
 	},
+	v2: {
+		name: 'V2', section: 'V2', written: true, learn: 'all', zMoves: true,
+		about: "v.2's format: National Dex OU with the RP buffs v.2 likes, and some new ones",
+		formats: {
+			OU: {
+				cap: 'OU', rules: ['Standard NatDex', 'Terastal Clause'],
+				bans: ['Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', "King's Rock", 'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail'],
+			},
+		},
+	},
 };
 
 const genOf = id => RULESETS[id].gen || 9;

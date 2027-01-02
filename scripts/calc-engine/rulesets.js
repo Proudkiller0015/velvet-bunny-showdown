@@ -19,7 +19,7 @@
  */
 const { Dex } = require('pokemon-showdown');
 
-const SECTIONS = ['Fangames', 'Partner'];
+const SECTIONS = ['Fangames', 'Partner', 'V2'];
 /** Rules that change a stat or the damage. */
 const COUNT = ['overflowstatmod', 'inversemod'];
 /** By mod: the id it goes by, and what cannot be read off a format. */

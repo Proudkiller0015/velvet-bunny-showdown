@@ -2005,6 +2005,16 @@ exports.Formats = [
 	rpTier('OU', '[Gen 1] OU', { gen: 1 }),
 
 	/*
+	 * v.2's own format (#v2-format on Discord; the owner, 2 Jan 2027): National Dex OU with a part of RP's buffs and
+	 * some new ones. All of it is in data/velvet/ruleset-v2.js, and none of it reaches RP.
+	 */
+	{
+		section: "V2",
+		column: 1,
+	},
+	...require('../data/velvet/ruleset.js').formats('V2'),
+
+	/*
 	 * The partner server's Pokemon (data/velvet/partner.js), away from RP (the owner, 28 Dec 2026).
 	 *
 	 * Not RP formats: the section doesn't start with "RP", so they get neither RP's data nor its
