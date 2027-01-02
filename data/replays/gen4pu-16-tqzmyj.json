@@ -1,0 +1,12 @@
+{
+	"id": "gen4pu-16-tqzmyj",
+	"format": "[Gen 4] PU",
+	"players": [
+		"Bunny Hard",
+		"Weed&Pokemon101"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Hard\n|j|☆Weed&Pokemon101\n|t:|1798854705\n|gametype|singles\n|badge|p1|gold|gen4pu|1-1\n|badge|p2|silver|gen4pu|2-2\n|player|p1|Bunny Hard|bunny.png|1289\n|player|p2|Weed&Pokemon101|169|1041\n|gen|4\n|tier|[Gen 4] PU\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Beat Up Nicknames Mod: Beat Up will not reveal any party members\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|rule|Species Clause: Limit one of each Pokémon\n|rule|OHKO Clause: OHKO moves are banned\n|rule|Evasion Items Clause: Evasion items are banned\n|rule|Evasion Moves Clause: Evasion moves are banned\n|rule|Evasion Abilities Clause: Evasion abilities are banned\n|rule|Sleep Clause Mod: Limit one foe put to sleep\n|\n|t:|1798854705\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Grotle|Grotle, F|100/100\n|switch|p2a: Persian|Persian, M|100/100\n|turn|1\n|c|☆Bunny Hard|Good luck! Playing on **hard**.\n|\n|t:|1798854711\n|move|p2a: Persian|Fake Out|p1a: Grotle\n|-damage|p1a: Grotle|83/100\n|cant|p1a: Grotle|flinch\n|\n|-heal|p1a: Grotle|89/100|[from] item: Leftovers\n|upkeep\n|turn|2\n|\n|t:|1798854715\n|move|p2a: Persian|Taunt|p1a: Grotle\n|-start|p1a: Grotle|move: Taunt\n|cant|p1a: Grotle|move: Taunt|Stealth Rock\n|\n|-heal|p1a: Grotle|95/100|[from] item: Leftovers\n|upkeep\n|turn|3\n|\n|t:|1798854719\n|move|p2a: Persian|U-turn|p1a: Grotle\n|-supereffective|p1a: Grotle\n|-damage|p1a: Grotle|69/100\n|\n|t:|1798854726\n|switch|p2a: Victreebel|Victreebel, M|100/100|[from] U-turn\n|move|p1a: Grotle|Seed Bomb|p2a: Victreebel\n|-resisted|p2a: Victreebel\n|-damage|p2a: Victreebel|91/100\n|\n|-heal|p1a: Grotle|75/100|[from] item: Leftovers\n|upkeep\n|turn|4\n|\n|t:|1798854731\n|switch|p1a: Slaking|Slaking, M|100/100\n|move|p2a: Victreebel|Sunny Day|p2a: Victreebel\n|-weather|SunnyDay\n|\n|-weather|SunnyDay|[upkeep]\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798854733
+}
