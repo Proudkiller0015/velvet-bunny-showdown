@@ -1,0 +1,12 @@
+{
+	"id": "gen9nationaldexag-29-tqzqdk",
+	"format": "[Gen 9] National Dex AG",
+	"players": [
+		"Bunny Stockfish",
+		"Quinjets"
+	],
+	"rating": null,
+	"log": "|j|☆Bunny Stockfish\n|j|☆Quinjets\n|t:|1798858739\n|gametype|singles\n|badge|p1|gold|gen9nationaldexag|1-1\n|badge|p2|silver|gen9nationaldexag|2-2\n|player|p1|Bunny Stockfish|bunny.png|1452\n|player|p2|Quinjets|102|1431\n|gen|9\n|tier|[Gen 9] National Dex AG\n|rated|\n|rule|HP Percentage Mod: HP is shown in percentages\n|rule|Endless Battle Clause: Forcing endless battles is banned\n|clearpoke\n|poke|p1|Gholdengo|\n|poke|p1|Cinderace, F|\n|poke|p1|Blissey, F|\n|poke|p1|Iron Jugulis|\n|poke|p1|Kyurem-White|\n|poke|p1|Hydreigon, F|\n|poke|p2|Miraidon|\n|poke|p2|Mawile, F|\n|poke|p2|Iron Bundle|\n|poke|p2|Meowscarada, F|\n|poke|p2|Slowking, F|\n|poke|p2|Gliscor, M|\n|teampreview\n|c|☆Bunny Stockfish|Good luck! Playing on **stockfish**.\n|\n|t:|1798858769\n|teamsize|p1|6\n|teamsize|p2|6\n|start\n|switch|p1a: Kyurem|Kyurem-White|100/100\n|switch|p2a: Bike|Miraidon|100/100\n|-fieldstart|move: Electric Terrain|[from] ability: Hadron Engine|[of] p2a: Bike\n|-ability|p1a: Kyurem|Turboblaze\n|turn|1\n|\n|t:|1798858771\n|move|p2a: Bike|Draco Meteor|p1a: Kyurem\n|-supereffective|p1a: Kyurem\n|-enditem|p1a: Kyurem|Focus Sash\n|-damage|p1a: Kyurem|1/100\n|-unboost|p2a: Bike|spa|2\n|move|p1a: Kyurem|Draco Meteor|p2a: Bike\n|-supereffective|p2a: Bike\n|-damage|p2a: Bike|0 fnt\n|-unboost|p1a: Kyurem|spa|2\n|faint|p2a: Bike\n|\n|upkeep\n|\n|t:|1798858781\n|switch|p2a: Softpaws|Meowscarada, F|100/100\n|turn|2\n|\n|t:|1798858785\n|switch|p1a: Cinderace|Cinderace, F|100/100\n|move|p2a: Softpaws|Knock Off|p1a: Cinderace\n|-start|p2a: Softpaws|typechange|Dark|[from] ability: Protean\n|-damage|p1a: Cinderace|28/100\n|-enditem|p1a: Cinderace|Heavy-Duty Boots|[from] move: Knock Off|[of] p2a: Softpaws\n|\n|upkeep\n|turn|3\n|\n|t:|1798858795\n|move|p2a: Softpaws|Knock Off|p1a: Cinderace\n|-damage|p1a: Cinderace|0 fnt\n|faint|p1a: Cinderace\n|\n|upkeep\n|\n|t:|1798858795\n|switch|p1a: Iron Jugulis|Iron Jugulis|100/100\n|-activate|p1a: Iron Jugulis|ability: Quark Drive\n|-start|p1a: Iron Jugulis|quarkdrivespe\n|turn|4\n|\n|t:|1798858839\n|switch|p2a: Gargoyle|Gliscor, M|100/100\n|move|p1a: Iron Jugulis|Hurricane|p2a: Gargoyle\n|-damage|p2a: Gargoyle|32/100\n|\n|-status|p2a: Gargoyle|tox|[from] item: Toxic Orb\n|upkeep\n|turn|5\n",
+	"inputlog": null,
+	"uploadtime": 1798858842
+}
